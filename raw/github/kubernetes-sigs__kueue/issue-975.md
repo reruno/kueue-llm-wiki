@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/975
 
-**Last updated**: 2026-11-23T20:00:41Z
+**Last updated**: 2026-11-25T15:25:30Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@ahg-g](https://github.com/ahg-g)
 - **Created**: 2023-07-11T17:25:03Z
-- **Updated**: 2026-11-23T20:00:41Z
+- **Updated**: 2026-11-25T15:25:30Z
 - **Closed**: —
 - **Labels**: `kind/feature`
 - **Assignees**: [@zhengchenyu](https://github.com/zhengchenyu)
-- **Comments**: 29
+- **Comments**: 30
 
 ## Description
 
@@ -341,3 +341,15 @@ In response to [this](https://github.com/kubernetes-sigs/kueue/issues/975#issuec
 
 Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
 </details>
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-25T15:25:30Z
+
+Inspired by previous discussions and the WIP PR: https://github.com/kubernetes-sigs/kueue/pull/19519 I started to expore approaches.
+
+I arrived with something like this: https://github.com/kubernetes-sigs/kueue/compare/main...mimowo:kueue:partial-preemption-bucketing2
+
+It looks reasonable, but I'm still reviewing gain / effort and risk, because this is a lot of new code, and we haven't collected prod based feedback about the current algorithm yet.
+
+So, I'm thinking one release with plain (shrinkPass -> evictionPass) might be healthy to collect feedback and assess real importance of the bucketing / cost model. I'm open to improvements, and I can fully understand why other cost models might be better, at the same time, I think it is healthy to start simple and keep improving.
+
+let me know your opinion folks, cc @zhengchenyu @sweinberg-netflix @sohankunkerkar @tenzen-y @reruno
