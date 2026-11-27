@@ -4,20 +4,20 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/6587
 
-**Last updated**: 2026-05-02T17:37:43Z
+**Last updated**: 2026-11-25T19:42:20Z
 
 ---
 
 ## Metadata
 
-- **State**: closed (not_planned)
+- **State**: open (reopened)
 - **Author**: [@kannon92](https://github.com/kannon92)
 - **Created**: 2025-08-15T03:35:38Z
-- **Updated**: 2026-05-02T17:37:43Z
-- **Closed**: 2026-05-02T17:37:42Z
+- **Updated**: 2026-11-25T19:42:20Z
+- **Closed**: —
 - **Labels**: `kind/feature`, `lifecycle/rotten`
 - **Assignees**: _none_
-- **Comments**: 23
+- **Comments**: 25
 
 ## Description
 
@@ -467,6 +467,32 @@ In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6587#issue
 >/close not-planned
 >
 >[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+
+
+Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
+</details>
+
+### Comment by [@kannon92](https://github.com/kannon92) — 2026-11-25T19:42:10Z
+
+/reopen
+
+We had a lot of discussions around this at KubeCon. Openeing it up as I think its still a relevant ask.
+
+cc @catblade @ArangoGutierrez
+
+### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-11-25T19:42:20Z
+
+@kannon92: Reopened this issue.
+
+<details>
+
+In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7172654180):
+
+>/reopen
+>
+>We had a lot of discussions around this at KubeCon. Openeing it up as I think its still a relevant ask.
+>
+>cc @catblade @ArangoGutierrez 
 
 
 Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.

@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/8249
 
-**Last updated**: 2026-11-13T01:42:19Z
+**Last updated**: 2026-11-27T08:10:35Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open
 - **Author**: [@dominikgrewe](https://github.com/dominikgrewe)
 - **Created**: 2025-12-15T17:16:19Z
-- **Updated**: 2026-11-13T01:42:19Z
+- **Updated**: 2026-11-27T08:10:35Z
 - **Closed**: —
 - **Labels**: `kind/feature`, `priority/important-soon`
 - **Assignees**: _none_
-- **Comments**: 16
+- **Comments**: 20
 
 ## Description
 
@@ -173,3 +173,25 @@ We'd like to see this land, mainly `priority_class` on `kueue_pending_workloads`
 On the perf concern from #10323, I wonder if the pending trackers added in #13469 could help here, with priority class as one more key. Happy to help with this if that direction makes sense.
 
 cc @mimowo @mbobrovskyi
+
+### Comment by [@rishabhsai](https://github.com/rishabhsai) — 2026-11-26T05:30:45Z
+
+I'd like to help get this in, scoped the way @prash2512 described: `priority_class` on the ClusterQueue `kueue_pending_workloads`, `kueue_reserving_active_workloads` and `kueue_admitted_active_workloads`, with the LocalQueue metrics left for later.
+
+For pending, I'd add priority class as one more key on the #13469 trackers. For reserving and admitted, I'd keep a per-priority-class count in the cache that is updated on admit and evict, so nothing is recomputed when metrics are reported.
+
+@prash2512, are you already working on this, or would you like to split it? @mimowo, would that avoid the performance problem you raised, and should the label go behind a feature gate?
+
+### Comment by [@prash2512](https://github.com/prash2512) — 2026-11-26T16:40:41Z
+
+Hi @rishabhsai 
+Thanks for offering to help
+I'm already tracking and working on this. It needs few design inputs before beginning work.
+
+### Comment by [@rishabhsai](https://github.com/rishabhsai) — 2026-11-26T22:50:29Z
+
+Sounds good, I'll leave it with you. Happy to review or help test once you have a PR up.
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T08:10:35Z
+
+Also note that we now have the CustomLabels mechanism which allows users to extend the metrics by any label, so potentially also priority. I think we miss the support for `kueue_reserving_active_workloads`. Still, built-in support for priority label makes sense anyway.

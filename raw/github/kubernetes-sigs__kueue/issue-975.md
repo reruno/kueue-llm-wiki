@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/975
 
-**Last updated**: 2026-11-25T15:25:30Z
+**Last updated**: 2026-11-27T08:15:45Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@ahg-g](https://github.com/ahg-g)
 - **Created**: 2023-07-11T17:25:03Z
-- **Updated**: 2026-11-25T15:25:30Z
+- **Updated**: 2026-11-27T08:15:45Z
 - **Closed**: —
 - **Labels**: `kind/feature`
 - **Assignees**: [@zhengchenyu](https://github.com/zhengchenyu)
-- **Comments**: 30
+- **Comments**: 32
 
 ## Description
 
@@ -353,3 +353,15 @@ It looks reasonable, but I'm still reviewing gain / effort and risk, because thi
 So, I'm thinking one release with plain (shrinkPass -> evictionPass) might be healthy to collect feedback and assess real importance of the bucketing / cost model. I'm open to improvements, and I can fully understand why other cost models might be better, at the same time, I think it is healthy to start simple and keep improving.
 
 let me know your opinion folks, cc @zhengchenyu @sweinberg-netflix @sohankunkerkar @tenzen-y @reruno
+
+### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-11-27T01:49:54Z
+
+@mimowo This is a great abstraction — it allows a single codebase to implement both bucket partial preemption and ordinary partial preemption.
+
+I have issue: we do all this abstraction to be compatible with fair preemption. But I feel that perhaps iterBands doesn't quite fit fair preemption. I think for fair preemption, the bands should be divided based on priorities within the ClusterQueue, and the next candidate should be selected from the ClusterQueue with the lowest DRS. Therefore, the candidate ordering for fair preemption is not sorted by band.
+
+Another issue: when we iterate through the candidates, we assume that a candidate has been completely removed in order to determine whether to select it as a victim. Should we consider selecting a candidate based on a snapshot state in which only partial of the candidate has been removed?
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T08:15:45Z
+
+Yes, I intentionally simplified the FairSharing (single band) just to minimize the diff. I think it can be easily extended to cover the model your describe.
