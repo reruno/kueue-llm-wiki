@@ -4,17 +4,17 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/7874
 
-**Last updated**: 2026-11-11T17:33:59Z
+**Last updated**: 2026-11-30T08:55:09Z
 
 ---
 
 ## Metadata
 
-- **State**: open
+- **State**: closed (completed)
 - **Author**: [@mimowo](https://github.com/mimowo)
 - **Created**: 2025-11-25T10:13:19Z
-- **Updated**: 2026-11-11T17:33:59Z
-- **Closed**: —
+- **Updated**: 2026-11-30T08:55:09Z
+- **Closed**: 2026-11-30T08:55:09Z
 - **Labels**: `priority/important-longterm`, `kind/documentation`
 - **Assignees**: [@YevheniiOrlovEngineering](https://github.com/YevheniiOrlovEngineering)
 - **Comments**: 8

@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/975
 
-**Last updated**: 2026-11-27T08:15:45Z
+**Last updated**: 2026-11-27T13:17:45Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@ahg-g](https://github.com/ahg-g)
 - **Created**: 2023-07-11T17:25:03Z
-- **Updated**: 2026-11-27T08:15:45Z
+- **Updated**: 2026-11-27T13:17:45Z
 - **Closed**: —
 - **Labels**: `kind/feature`
 - **Assignees**: [@zhengchenyu](https://github.com/zhengchenyu)
-- **Comments**: 32
+- **Comments**: 34
 
 ## Description
 
@@ -365,3 +365,13 @@ Another issue: when we iterate through the candidates, we assume that a candidat
 ### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T08:15:45Z
 
 Yes, I intentionally simplified the FairSharing (single band) just to minimize the diff. I think it can be easily extended to cover the model your describe.
+
+### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-11-27T12:52:19Z
+
+> Yes, I intentionally simplified the FairSharing (single band) just to minimize the diff. I think it can be easily extended to cover the model your describe.
+
+I'm afraid fair preemption cannot work with a single band. If within a single queue we still want to first shrink+evict lower-priority jobs before shrinking+evicting higher-priority jobs, it seems that bands are still needed within each queue.
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T13:17:45Z
+
+Yes, I know, that was just a simplifying assumption for the prototype.

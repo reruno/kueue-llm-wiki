@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/8249
 
-**Last updated**: 2026-11-27T08:10:35Z
+**Last updated**: 2026-11-27T18:08:11Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open
 - **Author**: [@dominikgrewe](https://github.com/dominikgrewe)
 - **Created**: 2025-12-15T17:16:19Z
-- **Updated**: 2026-11-27T08:10:35Z
+- **Updated**: 2026-11-27T18:08:11Z
 - **Closed**: —
 - **Labels**: `kind/feature`, `priority/important-soon`
 - **Assignees**: _none_
-- **Comments**: 20
+- **Comments**: 21
 
 ## Description
 
@@ -195,3 +195,15 @@ Sounds good, I'll leave it with you. Happy to review or help test once you have 
 ### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T08:10:35Z
 
 Also note that we now have the CustomLabels mechanism which allows users to extend the metrics by any label, so potentially also priority. I think we miss the support for `kueue_reserving_active_workloads`. Still, built-in support for priority label makes sense anyway.
+
+### Comment by [@prash2512](https://github.com/prash2512) — 2026-11-27T17:01:14Z
+
+Thanks @mimowo, agreed on built-in. The Pod side of the same use case is in #18596 
+
+A few things I'd like to agree on before starting:
+1. Custom labels only read labels and annotations, so they'd miss a priority from the Pod template's priorityClassName or a default class.
+2. Pending now keeps per-label counts as workloads come and go, so priority class would be one more part of that count, with nothing recomputed on each report.
+3. I'd do pending after #19176, since it reworks the same counts. Reserving can go first.
+4. Reserving is one total per ClusterQueue today. I'd change it to count per workload like admitted, which also adds the custom labels support you mentioned.
+
+Would you like a KEP for this, or should I open a PR and we settle the details in review?

@@ -4,17 +4,17 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/6791
 
-**Last updated**: 2026-11-17T13:15:03Z
+**Last updated**: 2026-11-27T13:58:57Z
 
 ---
 
 ## Metadata
 
-- **State**: open (reopened)
+- **State**: closed (completed)
 - **Author**: [@mimowo](https://github.com/mimowo)
 - **Created**: 2025-09-11T09:20:37Z
-- **Updated**: 2026-11-17T13:15:03Z
-- **Closed**: —
+- **Updated**: 2026-11-27T13:58:57Z
+- **Closed**: 2026-11-27T13:58:57Z
 - **Labels**: `kind/feature`, `lifecycle/rotten`
 - **Assignees**: [@jimangel](https://github.com/jimangel), [@helayoty](https://github.com/helayoty)
 - **Comments**: 15

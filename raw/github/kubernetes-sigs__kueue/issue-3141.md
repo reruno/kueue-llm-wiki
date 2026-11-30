@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/3141
 
-**Last updated**: 2026-11-24T17:10:35Z
+**Last updated**: 2026-11-27T14:10:58Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open
 - **Author**: [@mimowo](https://github.com/mimowo)
 - **Created**: 2024-09-26T09:13:11Z
-- **Updated**: 2026-11-24T17:10:35Z
+- **Updated**: 2026-11-27T14:10:58Z
 - **Closed**: —
 - **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 20
+- **Assignees**: [@yuluo-yx](https://github.com/yuluo-yx)
+- **Comments**: 21
 
 ## Description
 
@@ -367,3 +367,9 @@ Please send feedback to sig-contributor-experience at [kubernetes/community](htt
 ### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-24T17:10:28Z
 
 /unassign
+
+### Comment by [@yuluo-yx](https://github.com/yuluo-yx) — 2026-11-27T14:10:55Z
+
+/assign
+
+This looks like an interesting problem—I’d like to give it a try. Please assign it to me for now; I’ll take a look.

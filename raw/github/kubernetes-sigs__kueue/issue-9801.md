@@ -4,20 +4,20 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/9801
 
-**Last updated**: 2026-11-20T16:54:38Z
+**Last updated**: 2026-11-27T13:18:56Z
 
 ---
 
 ## Metadata
 
-- **State**: open (reopened)
+- **State**: closed (completed)
 - **Author**: [@gabesaba](https://github.com/gabesaba)
 - **Created**: 2026-03-11T10:49:30Z
-- **Updated**: 2026-11-20T16:54:38Z
-- **Closed**: —
+- **Updated**: 2026-11-27T13:18:56Z
+- **Closed**: 2026-11-27T13:18:56Z
 - **Labels**: `kind/feature`
 - **Assignees**: [@mimowo](https://github.com/mimowo), [@JanKaczmarski](https://github.com/JanKaczmarski)
-- **Comments**: 10
+- **Comments**: 11
 
 ## Description
 
@@ -121,3 +121,8 @@ I think we are on good way to close this issue when https://github.com/kubernete
 ### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-20T16:54:38Z
 
 sgtm
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T13:18:56Z
+
+/close
+I believe the premise of the issue is delivered. We have one follow up which can be handled separately: https://github.com/kubernetes-sigs/kueue/issues/19862
