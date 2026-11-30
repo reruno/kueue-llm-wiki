@@ -1,5 +1,5 @@
 {
-  "high_water": "2026-11-30T17:01:18Z",
+  "high_water": "2026-11-30T19:10:02Z",
   "items": {
     "issue-10": {
       "filename": "issue-10.md",
@@ -6519,8 +6519,8 @@
     },
     "issue-17156": {
       "filename": "issue-17156.md",
-      "state": "open",
-      "updated_at": "2026-10-14T17:43:31Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T18:45:03Z"
     },
     "issue-17164": {
       "filename": "issue-17164.md",
@@ -7386,8 +7386,8 @@
     },
     "issue-17986": {
       "filename": "issue-17986.md",
-      "state": "open",
-      "updated_at": "2026-11-28T19:59:18Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:19:32Z"
     },
     "issue-17987": {
       "filename": "issue-17987.md",
@@ -8743,8 +8743,8 @@
     },
     "issue-19346": {
       "filename": "issue-19346.md",
-      "state": "open",
-      "updated_at": "2026-11-28T04:07:45Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:07:35Z"
     },
     "issue-19351": {
       "filename": "issue-19351.md",
@@ -9235,8 +9235,8 @@
     },
     "issue-19819": {
       "filename": "issue-19819.md",
-      "state": "open",
-      "updated_at": "2026-11-28T04:08:55Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:01:35Z"
     },
     "issue-1982": {
       "filename": "issue-1982.md",
@@ -9284,7 +9284,7 @@
     "issue-19858": {
       "filename": "issue-19858.md",
       "state": "open",
-      "updated_at": "2026-11-28T07:59:20Z"
+      "updated_at": "2026-11-30T17:08:33Z"
     },
     "issue-1986": {
       "filename": "issue-1986.md",
@@ -9346,8 +9346,8 @@
     },
     "issue-19900": {
       "filename": "issue-19900.md",
-      "state": "open",
-      "updated_at": "2026-11-27T22:24:57Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T18:05:05Z"
     },
     "issue-19902": {
       "filename": "issue-19902.md",
@@ -9371,8 +9371,8 @@
     },
     "issue-19917": {
       "filename": "issue-19917.md",
-      "state": "open",
-      "updated_at": "2026-11-28T08:09:11Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:43:03Z"
     },
     "issue-19918": {
       "filename": "issue-19918.md",
@@ -9381,8 +9381,8 @@
     },
     "issue-19920": {
       "filename": "issue-19920.md",
-      "state": "open",
-      "updated_at": "2026-11-28T08:40:28Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:43:14Z"
     },
     "issue-19923": {
       "filename": "issue-19923.md",
@@ -9446,7 +9446,7 @@
     "issue-19948": {
       "filename": "issue-19948.md",
       "state": "open",
-      "updated_at": "2026-11-28T21:02:27Z"
+      "updated_at": "2026-11-30T17:44:04Z"
     },
     "issue-19953": {
       "filename": "issue-19953.md",
@@ -9546,6 +9546,16 @@
     "issue-2004": {
       "filename": "issue-2004.md",
       "updated_at": "2024-05-29T14:13:45Z"
+    },
+    "issue-20042": {
+      "filename": "issue-20042.md",
+      "state": "open",
+      "updated_at": "2026-11-30T18:41:36Z"
+    },
+    "issue-20045": {
+      "filename": "issue-20045.md",
+      "state": "open",
+      "updated_at": "2026-11-30T19:04:39Z"
     },
     "issue-2009": {
       "filename": "issue-2009.md",
@@ -14101,7 +14111,7 @@
     "issue-6334": {
       "filename": "issue-6334.md",
       "state": "open",
-      "updated_at": "2026-11-19T18:56:04Z"
+      "updated_at": "2026-11-30T18:58:19Z"
     },
     "issue-6335": {
       "filename": "issue-6335.md",
@@ -37867,7 +37877,7 @@
     "pr-16936": {
       "filename": "pr-16936.md",
       "state": "open",
-      "updated_at": "2026-11-30T08:55:12Z"
+      "updated_at": "2026-11-30T18:45:42Z"
     },
     "pr-16937": {
       "filename": "pr-16937.md",
@@ -39775,7 +39785,7 @@
     "pr-17365": {
       "filename": "pr-17365.md",
       "state": "open",
-      "updated_at": "2026-11-30T16:44:42Z"
+      "updated_at": "2026-11-30T17:45:59Z"
     },
     "pr-17366": {
       "filename": "pr-17366.md",
@@ -40162,7 +40172,7 @@
     "pr-17453": {
       "filename": "pr-17453.md",
       "state": "open",
-      "updated_at": "2026-11-29T15:24:06Z"
+      "updated_at": "2026-11-30T18:53:26Z"
     },
     "pr-17454": {
       "filename": "pr-17454.md",
@@ -42166,8 +42176,8 @@
     },
     "pr-17909": {
       "filename": "pr-17909.md",
-      "state": "open",
-      "updated_at": "2026-11-30T15:15:09Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T18:32:46Z"
     },
     "pr-1791": {
       "filename": "pr-1791.md",
@@ -42491,7 +42501,7 @@
     "pr-17990": {
       "filename": "pr-17990.md",
       "state": "open",
-      "updated_at": "2026-11-28T19:47:49Z"
+      "updated_at": "2026-11-30T19:08:19Z"
     },
     "pr-17991": {
       "filename": "pr-17991.md",
@@ -43169,8 +43179,8 @@
     },
     "pr-18147": {
       "filename": "pr-18147.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:31:49Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T18:47:29Z"
     },
     "pr-18148": {
       "filename": "pr-18148.md",
@@ -44660,7 +44670,7 @@
     "pr-18496": {
       "filename": "pr-18496.md",
       "state": "open",
-      "updated_at": "2026-11-28T05:32:32Z"
+      "updated_at": "2026-11-30T19:07:58Z"
     },
     "pr-18497": {
       "filename": "pr-18497.md",
@@ -45235,7 +45245,7 @@
     "pr-18627": {
       "filename": "pr-18627.md",
       "state": "open",
-      "updated_at": "2026-11-27T05:37:11Z"
+      "updated_at": "2026-11-30T19:04:41Z"
     },
     "pr-18628": {
       "filename": "pr-18628.md",
@@ -46563,7 +46573,7 @@
     "pr-18922": {
       "filename": "pr-18922.md",
       "state": "open",
-      "updated_at": "2026-11-24T15:30:14Z"
+      "updated_at": "2026-11-30T17:11:27Z"
     },
     "pr-18923": {
       "filename": "pr-18923.md",
@@ -46681,7 +46691,7 @@
     "pr-18948": {
       "filename": "pr-18948.md",
       "state": "open",
-      "updated_at": "2026-11-26T05:54:03Z"
+      "updated_at": "2026-11-30T18:35:09Z"
     },
     "pr-18949": {
       "filename": "pr-18949.md",
@@ -47461,7 +47471,7 @@
     "pr-19114": {
       "filename": "pr-19114.md",
       "state": "open",
-      "updated_at": "2026-11-30T06:20:16Z"
+      "updated_at": "2026-11-30T18:57:43Z"
     },
     "pr-19115": {
       "filename": "pr-19115.md",
@@ -47481,7 +47491,7 @@
     "pr-19118": {
       "filename": "pr-19118.md",
       "state": "open",
-      "updated_at": "2026-11-30T14:59:28Z"
+      "updated_at": "2026-11-30T18:20:57Z"
     },
     "pr-19119": {
       "filename": "pr-19119.md",
@@ -47757,7 +47767,7 @@
     "pr-19178": {
       "filename": "pr-19178.md",
       "state": "open",
-      "updated_at": "2026-11-25T14:12:19Z"
+      "updated_at": "2026-11-30T18:45:19Z"
     },
     "pr-19179": {
       "filename": "pr-19179.md",
@@ -48188,7 +48198,7 @@
     "pr-19266": {
       "filename": "pr-19266.md",
       "state": "open",
-      "updated_at": "2026-11-23T17:08:54Z"
+      "updated_at": "2026-11-30T18:58:13Z"
     },
     "pr-19267": {
       "filename": "pr-19267.md",
@@ -49062,7 +49072,7 @@
     "pr-19472": {
       "filename": "pr-19472.md",
       "state": "open",
-      "updated_at": "2026-11-27T08:50:14Z"
+      "updated_at": "2026-11-30T17:03:21Z"
     },
     "pr-19473": {
       "filename": "pr-19473.md",
@@ -49473,7 +49483,7 @@
     "pr-19568": {
       "filename": "pr-19568.md",
       "state": "closed",
-      "updated_at": "2026-11-30T16:51:39Z"
+      "updated_at": "2026-11-30T17:25:38Z"
     },
     "pr-19569": {
       "filename": "pr-19569.md",
@@ -50116,7 +50126,7 @@
     "pr-19708": {
       "filename": "pr-19708.md",
       "state": "open",
-      "updated_at": "2026-11-28T05:46:33Z"
+      "updated_at": "2026-11-30T18:21:02Z"
     },
     "pr-19709": {
       "filename": "pr-19709.md",
@@ -50541,7 +50551,7 @@
     "pr-19803": {
       "filename": "pr-19803.md",
       "state": "open",
-      "updated_at": "2026-11-30T16:11:53Z"
+      "updated_at": "2026-11-30T17:40:10Z"
     },
     "pr-19804": {
       "filename": "pr-19804.md",
@@ -50831,8 +50841,8 @@
     },
     "pr-19872": {
       "filename": "pr-19872.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:41:51Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:01:37Z"
     },
     "pr-19874": {
       "filename": "pr-19874.md",
@@ -50943,8 +50953,8 @@
     },
     "pr-19901": {
       "filename": "pr-19901.md",
-      "state": "open",
-      "updated_at": "2026-11-30T08:48:30Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T18:15:52Z"
     },
     "pr-19903": {
       "filename": "pr-19903.md",
@@ -51007,8 +51017,8 @@
     },
     "pr-19919": {
       "filename": "pr-19919.md",
-      "state": "open",
-      "updated_at": "2026-11-28T08:32:17Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:44:32Z"
     },
     "pr-1992": {
       "filename": "pr-1992.md",
@@ -51017,12 +51027,12 @@
     "pr-19921": {
       "filename": "pr-19921.md",
       "state": "open",
-      "updated_at": "2026-11-28T08:51:33Z"
+      "updated_at": "2026-11-30T17:35:32Z"
     },
     "pr-19922": {
       "filename": "pr-19922.md",
-      "state": "open",
-      "updated_at": "2026-11-28T09:42:02Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:44:40Z"
     },
     "pr-19926": {
       "filename": "pr-19926.md",
@@ -51051,12 +51061,12 @@
     "pr-19930": {
       "filename": "pr-19930.md",
       "state": "open",
-      "updated_at": "2026-11-30T07:34:46Z"
+      "updated_at": "2026-11-30T17:48:27Z"
     },
     "pr-19932": {
       "filename": "pr-19932.md",
       "state": "open",
-      "updated_at": "2026-11-30T14:15:46Z"
+      "updated_at": "2026-11-30T18:39:25Z"
     },
     "pr-19934": {
       "filename": "pr-19934.md",
@@ -51071,7 +51081,7 @@
     "pr-19938": {
       "filename": "pr-19938.md",
       "state": "open",
-      "updated_at": "2026-11-30T14:15:10Z"
+      "updated_at": "2026-11-30T18:40:38Z"
     },
     "pr-19940": {
       "filename": "pr-19940.md",
@@ -51101,7 +51111,7 @@
     "pr-19949": {
       "filename": "pr-19949.md",
       "state": "open",
-      "updated_at": "2026-11-29T06:10:32Z"
+      "updated_at": "2026-11-30T17:51:35Z"
     },
     "pr-1995": {
       "filename": "pr-1995.md",
@@ -51110,7 +51120,7 @@
     "pr-19950": {
       "filename": "pr-19950.md",
       "state": "open",
-      "updated_at": "2026-11-29T21:03:49Z"
+      "updated_at": "2026-11-30T18:49:40Z"
     },
     "pr-19951": {
       "filename": "pr-19951.md",
@@ -51159,7 +51169,7 @@
     "pr-19961": {
       "filename": "pr-19961.md",
       "state": "open",
-      "updated_at": "2026-11-30T06:15:42Z"
+      "updated_at": "2026-11-30T17:28:46Z"
     },
     "pr-19963": {
       "filename": "pr-19963.md",
@@ -51264,12 +51274,12 @@
     "pr-19988": {
       "filename": "pr-19988.md",
       "state": "open",
-      "updated_at": "2026-11-30T12:18:00Z"
+      "updated_at": "2026-11-30T18:36:12Z"
     },
     "pr-19989": {
       "filename": "pr-19989.md",
       "state": "open",
-      "updated_at": "2026-11-30T12:18:20Z"
+      "updated_at": "2026-11-30T18:35:25Z"
     },
     "pr-1999": {
       "filename": "pr-1999.md",
@@ -51282,8 +51292,8 @@
     },
     "pr-19991": {
       "filename": "pr-19991.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:50:26Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:34:47Z"
     },
     "pr-19992": {
       "filename": "pr-19992.md",
@@ -51302,13 +51312,13 @@
     },
     "pr-19996": {
       "filename": "pr-19996.md",
-      "state": "open",
-      "updated_at": "2026-11-30T17:01:00Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:19:33Z"
     },
     "pr-19997": {
       "filename": "pr-19997.md",
       "state": "open",
-      "updated_at": "2026-11-30T16:46:43Z"
+      "updated_at": "2026-11-30T18:29:52Z"
     },
     "pr-19998": {
       "filename": "pr-19998.md",
@@ -51350,8 +51360,8 @@
     },
     "pr-20008": {
       "filename": "pr-20008.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:48:20Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:01:47Z"
     },
     "pr-20009": {
       "filename": "pr-20009.md",
@@ -51418,13 +51428,13 @@
     },
     "pr-20022": {
       "filename": "pr-20022.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:46:41Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:14:50Z"
     },
     "pr-20023": {
       "filename": "pr-20023.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:26:23Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:01:31Z"
     },
     "pr-20024": {
       "filename": "pr-20024.md",
@@ -51438,28 +51448,93 @@
     },
     "pr-20026": {
       "filename": "pr-20026.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:28:52Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:01:32Z"
     },
     "pr-20027": {
       "filename": "pr-20027.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:27:44Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:01:41Z"
     },
     "pr-20028": {
       "filename": "pr-20028.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:51:55Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:35:03Z"
     },
     "pr-20029": {
       "filename": "pr-20029.md",
-      "state": "open",
-      "updated_at": "2026-11-30T16:46:10Z"
+      "state": "closed",
+      "updated_at": "2026-11-30T17:19:19Z"
     },
     "pr-20030": {
       "filename": "pr-20030.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T17:19:29Z"
+    },
+    "pr-20031": {
+      "filename": "pr-20031.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T17:25:46Z"
+    },
+    "pr-20032": {
+      "filename": "pr-20032.md",
       "state": "open",
-      "updated_at": "2026-11-30T16:46:55Z"
+      "updated_at": "2026-11-30T18:42:17Z"
+    },
+    "pr-20033": {
+      "filename": "pr-20033.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T17:23:02Z"
+    },
+    "pr-20034": {
+      "filename": "pr-20034.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T18:19:04Z"
+    },
+    "pr-20035": {
+      "filename": "pr-20035.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T17:57:02Z"
+    },
+    "pr-20036": {
+      "filename": "pr-20036.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T18:33:11Z"
+    },
+    "pr-20037": {
+      "filename": "pr-20037.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T18:33:21Z"
+    },
+    "pr-20038": {
+      "filename": "pr-20038.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T18:33:32Z"
+    },
+    "pr-20039": {
+      "filename": "pr-20039.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T18:43:04Z"
+    },
+    "pr-20040": {
+      "filename": "pr-20040.md",
+      "state": "closed",
+      "updated_at": "2026-11-30T18:25:17Z"
+    },
+    "pr-20041": {
+      "filename": "pr-20041.md",
+      "state": "open",
+      "updated_at": "2026-11-30T18:32:58Z"
+    },
+    "pr-20043": {
+      "filename": "pr-20043.md",
+      "state": "open",
+      "updated_at": "2026-11-30T19:02:21Z"
+    },
+    "pr-20044": {
+      "filename": "pr-20044.md",
+      "state": "open",
+      "updated_at": "2026-11-30T18:48:15Z"
     },
     "pr-2005": {
       "filename": "pr-2005.md",
@@ -78933,5 +79008,5 @@
       "updated_at": "2026-03-20T16:01:25Z"
     }
   },
-  "last_run": "2026-11-30T17:10:03Z"
+  "last_run": "2026-11-30T19:10:09Z"
 }

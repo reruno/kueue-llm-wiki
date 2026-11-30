@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/6334
 
-**Last updated**: 2026-11-19T18:56:04Z
+**Last updated**: 2026-11-30T18:58:19Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open
 - **Author**: [@ichekrygin](https://github.com/ichekrygin)
 - **Created**: 2025-07-31T16:23:50Z
-- **Updated**: 2026-11-19T18:56:04Z
+- **Updated**: 2026-11-30T18:58:19Z
 - **Closed**: —
 - **Labels**: `kind/feature`, `priority/important-longterm`
 - **Assignees**: [@ichekrygin](https://github.com/ichekrygin)
-- **Comments**: 35
+- **Comments**: 36
 
 ## Description
 
@@ -1152,3 +1152,7 @@ Thank you @mimowo for such a prompt response! Yes deployment vs replicaSet level
 ### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-19T18:56:04Z
 
 i think KEP is fine. We know we need it, so KEP is good place to discuss technical details
+
+### Comment by [@mrajashree](https://github.com/mrajashree) — 2026-11-30T18:52:32Z
+
+quick update: I was out last week, will open the KEP by tomorrow
