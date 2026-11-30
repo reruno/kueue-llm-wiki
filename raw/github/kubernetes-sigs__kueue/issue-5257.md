@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/5257
 
-**Last updated**: 2026-06-25T18:31:56Z
+**Last updated**: 2026-11-30T14:26:10Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@kannon92](https://github.com/kannon92)
 - **Created**: 2025-05-15T14:46:08Z
-- **Updated**: 2026-06-25T18:31:56Z
+- **Updated**: 2026-11-30T14:26:10Z
 - **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
+- **Labels**: `kind/feature`, `lifecycle/stale`
 - **Assignees**: _none_
-- **Comments**: 28
+- **Comments**: 31
 
 ## Description
 
@@ -378,3 +378,33 @@ Instructions for interacting with me using PR comments are available [here](http
 @mimowo called out an edge case for this for workloads if pods are modified underneath a workload controller.
 
 https://gist.github.com/kannon92/19077d8cf352ef51299bcde2152f4715
+
+### Comment by [@tallclair](https://github.com/tallclair) — 2026-06-30T16:41:26Z
+
+/remove-lifecycle rotten
+
+### Comment by [@gshaibi](https://github.com/gshaibi) — 2026-09-01T13:47:45Z
+
+Following [kubernetes/kubernetes#131835](https://github.com/kubernetes/kubernetes/issues/131835), I've drafted a [KEP outline](https://docs.google.com/document/d/1xlXgVAGK48HDillOHAdAtIiYLdfErZlJKWXyeM5QYFw/edit?usp=sharing) for resize gates - a hold on pod resource growth that an external controller admits before the kubelet actuates it.
+
+Would that fit your need for admit-if-fits on resizes? Would Kueue plan to leverage it if it lands?
+
+### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-30T14:26:07Z
+
+The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
+
+This bot triages un-triaged issues according to the following rules:
+- After 90d of inactivity, `lifecycle/stale` is applied
+- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
+- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
+
+You can:
+- Mark this issue as fresh with `/remove-lifecycle stale`
+- Close this issue with `/close`
+- Offer to help out with [Issue Triage][1]
+
+Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
+
+/lifecycle stale
+
+[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
