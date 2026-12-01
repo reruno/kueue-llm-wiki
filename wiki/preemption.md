@@ -114,6 +114,10 @@ An AdmissionCheck flipping to `Rejected` while an eviction is in flight used to 
 - **Flavors without quota count as borrowed** in Fair Sharing, so such a CQ can be preempted by a peer reclaiming nominal quota (see [[fair-sharing]]) (source: pr-18827.md).
 - **Timed requeue** when `PreemptionConfig` filters exclude candidates only until a known time: see [[configurable-preemptions]] (source: pr-18271.md).
 
+## Deleted preemption targets count as preempted (pr-19268, cherry-picks pr-19801 / pr-19802)
+
+`IssuePreemptions` evicts each target in turn. If a target is deleted while Kueue is evicting it, `Evict` returns NotFound (`workloads.kueue.x-k8s.io "mid" not found`). That used to be reported as `Failed doing preemption` and cancelled the evictions of the **other** targets. A new `targetDeleted` helper in the NotFound branch after `Evict` now counts the deleted target as preempted and continues. Backported to release-0.20 and release-0.19 (pr-19801, pr-19802); the 0.20 pick is a distilled change because release-0.20 has no partial preemption (source: pr-19801.md, pr-19802.md).
+
 ## Related pages
 
 - [[admission]] — preemption happens during the scheduling cycle.

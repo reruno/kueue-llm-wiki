@@ -90,6 +90,14 @@ Elastic Jobs with a ProvisioningRequest check rely on per-pod (not per-template)
 
 After quota reservation the provisioning controller creates a ProvisioningRequest and its companion PodTemplate, then **moves the controller owner reference of the PodTemplate from the Workload to the ProvisioningRequest** (`controllerutil.SetControllerReference`, which sets `blockOwnerDeletion: true`) so old PodTemplates are garbage-collected on retry or deletion. With `OwnerReferencesPermissionEnforcement` enabled (OpenShift default), kube-apiserver demands `update` on `provisioningrequests/finalizers` and rejected the PodTemplate update with 403. The manager role (kubebuilder markers, `config/` and Helm) now grants `get`, `update` on `provisioningrequests/finalizers` in `autoscaling.x-k8s.io`; an integration test runs the manager with that plugin enabled. Backports: pr-19650 (release-0.20), pr-19651 (release-0.19) (source: pr-19633.md).
 
+## PodTemplate comparison ignores API defaults (pr-19694, fixes issue-19757)
+
+`syncPodTemplate` (CapacityBuffer) compared the PodTemplate built from the Workload with the stored object. The API server defaults container fields such as `imagePullPolicy`, so a template Kueue had just created looked divergent and was deleted and recreated on the next reconcile. CapacityBuffer and ProvisioningRequest now share `CompareProvisioningPodTemplates`: it checks node selector and affinity, then applies the PodTemplate API defaults to a copy of the desired template before comparing containers. An owned template that differs only by defaults is kept (same UID); a template left over from another flavor is still replaced. **Known gap (open, issue-19799):** the comparison can keep a PodTemplate whose `volumes` differ (source: pr-19694.md, issue-19799.md).
+
+## PodTemplate ownership transfer survives informer-cache lag (pr-19803, fixes issue-19774)
+
+After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` moves the PodTemplate's controller owner from the Workload to the ProvisioningRequest. It used to look the PodTemplate up in the informer cache and ignore NotFound, and nothing re-triggered a reconcile because PodTemplates were not watched, so the template could stay owned by the Workload and outlive its ProvisioningRequest. Now `ensurePodTemplate` and `createProvisioningRequest` **return** the PodTemplates they create or select and the transfer uses those objects, and the controller watches PodTemplates with `.Owns(&corev1.PodTemplate{})` so a later event retries a failed ownership update. The existing get/list/watch RBAC suffices (source: pr-19803.md, pr-19712.md).
+
 ## Related pages
 
 - [[admission-check]] — the general admission-check framework this check plugs into.

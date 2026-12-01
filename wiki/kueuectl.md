@@ -144,6 +144,10 @@ The coveredResources ordering fix and `delete workload` background propagation s
 
 **Release-note convention.** kueuectl fixes use the `CLI:` prefix in release notes (maintainers ask for it in review; source: pr-17055.md).
 
+## `kueuectl delete workload` confirmation order (pr-19848, fixes issue-19847)
+
+The confirmation prompt listed Workloads in map-iteration order and inserted blank lines (trailing `\n` plus `strings.Join(..., "\n")`). Owner resources are now held in an ordered slice: the prompt and the deletions follow the order given on the command line, or list order with `--all`. It does **not** sort by namespace or name. Workloads without associated resources are skipped in the prompt; UID preconditions, dry-run and NotFound handling are unchanged (source: pr-19848.md).
+
 ## Related pages
 
 - [[kueue-overview]] — what Kueue is and where the CLI fits.

@@ -382,7 +382,7 @@ Not graduated: `PrioritySortingWithinCohort` (Beta/on since 0.6). The GA PR (pr-
 | `TASRecomputeAssignmentWithinSchedulingCycle` | 0.19 Beta on |
 | `TASRejectFalseUnconstrainedTopology` | 0.20 Alpha off |
 | `TASReplaceMultipleFailedNodes` | 0.20 Alpha off |
-| `TASReplaceNodeDueToNotReadyOverFixedTime` | 0.17 Beta on → 0.19 Deprecated off |
+| `TASReplaceNodeDueToNotReadyOverFixedTime` | 0.17 Beta on → 0.19 Deprecated off → **removed in 0.21** (pr-19806) |
 | `TASReplaceNodeOnNodeTaints` | 0.17 Beta on |
 | `TASReplaceNodeOnPodTermination` | 0.13 Alpha off → 0.14 Beta on |
 | `TASRespectNodeAffinityPreferred` | 0.18 Alpha off |
@@ -414,6 +414,10 @@ Examples: `RayClusterHeadPodReady` is `{0.21, Beta, on}` on main and `{0.20, Alp
 Gate *dependencies* are also tracked differently per branch: `main` uses the `defaultFeatureGateDependencies` map in `pkg/features`, while release branches use `validateFeatureGateDependency` in `pkg/config/validation.go`. Both surface as a startup configuration error. ([[pr-14804]], [[pr-14256]])
 
 **Alpha-enabled manifest (`manifests-alpha-enabled.yaml`, pr-18184, merged 2026-11-04; v0.20.5 / v0.19.12 changelog).** `config/alpha-enabled/kustomization.yaml` referenced only `../default`, so the alpha CRDs (`DynamicQuotaOrchestrator`, `CapacityProvider`, `PreemptionConfig`, in `config/components/crd/alpha`) were missing; it now includes `../components/crd/alpha`. Its `--feature-gates=AllAlpha=true` also crashed the manager on Kubernetes 1.37+, where `GenericWorkload` is Beta/off while its dependents (`WorkloadWithJob`, `CompositePodGroup`, `TopologyAwareWorkloadScheduling`, `PodGroupPreemptionPolicy`) are Alpha: `AllAlpha` enables only Alpha gates, so the dependency check failed at startup. The patch now sets compatible gates explicitly. Lesson: when a gate's stage differs from its dependents', `AllAlpha=true` is not a safe way to test all alpha features.
+
+## `TASReplaceNodeDueToNotReadyOverFixedTime` removed (v0.21, pr-19806)
+
+The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting it in `featureGates` is now an error, so remove it before upgrading. See [[topology-aware-scheduling]] for the resulting node-failure behaviour (source: pr-19806.md).
 
 ## Related pages
 

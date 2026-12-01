@@ -129,6 +129,10 @@ The pending heap and the visibility snapshot both read LocalQueue weights from t
 
 Scheduling-equivalence hashing does not compose correctly with usage-based admission fair sharing ([[issue-14231]], open).
 
+## Sampling continues while the ClusterQueue is inactive (pr-19307, backports pr-19697 / pr-19698)
+
+A LocalQueue whose ClusterQueue was inactive (for example `stopPolicy: Hold`) stopped sampling its consumed usage, so a Workload that finished or was evicted in that window was undercounted once the ClusterQueue became active again. Sampling now continues while the ClusterQueue is inactive (source: pr-19697.md, pr-19698.md; flake issue-19705 covered the held-ClusterQueue test).
+
 ## Related pages
 
 - [[fair-sharing]]

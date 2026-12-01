@@ -1114,3 +1114,29 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - `index.md`: blurbs for the three pages above.
 
 **Left open / unverified**: pr-19686's `PreemptionLimit` text was not ingested (runtime wiring unmerged when it was written); the `timeConstraints` field names come from the docs PR and the filter PR description, not from the Go types; the release in which pr-19667/19668 ship is not confirmed.
+
+## 2026-12-01 — Ingest of data-collection 43d48c06fb653173fd42a8a43bec58cb03cdadd4: 5 CVEs, 35 issues, 140 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 43d48c06fb653173fd42a8a43bec58cb03cdadd4
+- **Method**: PR and issue states were read from each file's metadata. About 90 of the PRs are `Use maps for test cases` refactors, release-branch cherry-picks of them, test-gate cleanups, reviewer-skill and CI/Prow/CodeRabbit PRs, dependency bumps, release-prep PRs (`Prepare release v0.20.8`/`v0.19.15`, issue-19796), KEP/docs-only PRs, logging cleanup (pr-19778) and flakes. They were skimmed by title and excluded. Open PRs (19708, 19709, 19741, 19758, 19788, 19805, 19828, 19831, 19834, 19838, 19856, 19857, 19687, 19689) and open issues were not used as shipped behaviour, except that selected open bugs are recorded as labelled **known gaps** (issue-19773/19770, 19721, 19763, 19800, 19855 read in part; issue-19794 and 19799 from title and first lines only). The five CVEs are ecosystem advisories, none for Kueue.
+- **Source files analysed**: the 5 CVE files (CVE-2026-135150, 137480, 137566, 137573, 64845); issue-19693 … 19858 and pr-19687 … 19861 as listed in the task, all under `raw/github/kubernetes-sigs__kueue/`. Read for their description and release notes: pr-19694, 19695, 19702, 19703, 19710, 19711, 19712, 19729, 19738, 19756, 19762, 19777, 19787, 19801, 19803, 19806, 19816-19820, 19824, 19829, 19842, 19846, 19848, 19860, 19697, 19699; issue-19706, 19721, 19728, 19737, 19757, 19763, 19770, 19773, 19774, 19800, 19839. Diffs were not read.
+
+**Pages updated (no new pages created)**
+- `dra.md`: new section on `KueueDRADeviceFeasibility` follow-ups (preemption gives devices back, moved-PodSet devices, out-of-order Pod/claim counting, UID matching, per-snapshot count cache, per-resource extended-resource decisions); two older bullets marked superseded.
+- `configurable-preemptions.md`: `PreemptionLimit` controller, evaluator/`Preemptor` and scheduler wiring (Alpha `ConfigurablePreemptionLimits`), fail-closed behaviour, leader-only gap.
+- `preemption.md`: a target deleted while being evicted counts as preempted (pr-19268, picks pr-19801/19802).
+- `topology-aware-scheduling.md`: `TASReplaceNodeDueToNotReadyOverFixedTime` removed; NotReady node is failed immediately without `TASReplaceNodeOnPodTermination` (supersedes the 30 s statement from pr-18746); 30 s heuristic clarification.
+- `feature-gates.md`: removal of `TASReplaceNodeDueToNotReadyOverFixedTime` (table row and section).
+- `provisioning-request.md`: default-aware `CompareProvisioningPodTemplates`; PodTemplate ownership transfer made cache-safe and PodTemplates watched (pr-19803).
+- `importer.md`: `pods/finalizers` RBAC under `OwnerReferencesPermissionEnforcement`; UID/queue revalidation after update conflicts.
+- `multikueue.md`: no nomination while a Workload is `Evicted=True` (pr-19738); two open known gaps (rejected-check churn, shared remote Job on slice deletion).
+- `concurrent-admission.md`: queue-move fix (pr-19070) and `RetainFirstAdmission` migration fix (pr-19860); open PodsReady gap.
+- `cohort.md`: requeue when a borrowing member leaves (pr-18834, picks pr-19824/19826).
+- `metrics.md`: gauge resync for relabeled terminating ClusterQueues (pr-18770, picks pr-19820/19854); related refactors.
+- `admission-fair-sharing.md`: usage sampling continues while the ClusterQueue is inactive (pr-19307, picks pr-19697/19698).
+- `kueuectl.md`: `delete workload` confirmation keeps input order, no blank lines (pr-19848).
+- `security.md`: five ecosystem CVEs, corpus 876 → 881 (High 327 → 330, Medium 322 → 323, Unknown 68 → 69).
+- `index.md`: CVE count and updated blurbs for the pages above.
+
+**Left open / unverified**: the originals pr-19070, 18834, 18770, 19268, 19307 and 19302 were described from their release-branch cherry-picks, not read; issue-19706 (MultiKueue `managedBy` not set for a Job created while its LocalQueue is held) was closed on 2026-12-01 but its fix PR is not in this batch, so it is not recorded as shipped; the release carrying pr-19806/19818 is assumed to be v0.21 (main) and not confirmed; the `PreemptionLimit` API field names were not recorded because only controller and scheduler PRs were read.

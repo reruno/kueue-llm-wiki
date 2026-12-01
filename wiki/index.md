@@ -2,7 +2,7 @@
 
 **Summary**: Table of contents for the Kueue knowledge base. Each entry is one link and a one-line blurb.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/` (scraped issues and PRs from `kubernetes-sigs/kueue`, through 2026-12-01), `raw/kueue/` (source snapshot, kueue@966f00d21) and `raw/cve/` (Kubernetes-ecosystem CVE corpus, 876 entries).
+**Sources**: `raw/github/kubernetes-sigs__kueue/` (scraped issues and PRs from `kubernetes-sigs/kueue`, through 2026-12-01), `raw/kueue/` (source snapshot, kueue@966f00d21) and `raw/cve/` (Kubernetes-ecosystem CVE corpus, 881 entries).
 
 **Last updated**: 2026-12-01
 
@@ -12,14 +12,14 @@
 
 - [[kueue-overview]] — What Kueue is, who uses it, and the class of problems it solves.
 - [[architecture]] — Controllers, scheduler, webhooks, manager, and how they fit together.
-- [[feature-gates]] — Feature gate lifecycle and how features graduate from alpha → beta → GA; 2026-11 batch of graduations, removals and new gates.
+- [[feature-gates]] — Feature gate lifecycle and how features graduate from alpha → beta → GA; 2026-11 batch of graduations, removals (incl. `TASReplaceNodeDueToNotReadyOverFixedTime`) and new gates.
 - [[api-versions]] — **[Action required in v0.20]** `v1beta1` is no longer served (and is deleted entirely on main); migrating stored objects and `storedVersions` to `v1beta2`, the migration script.
 
 ## Core API objects
 
 - [[cluster-queue]] — Cluster-scoped quota pool; flavors, resource groups, cohort membership, preemption policy.
 - [[local-queue]] — Namespace-scoped handle that binds Workloads to a ClusterQueue.
-- [[cohort]] — Group of ClusterQueues that can borrow/lend unused quota; supports hierarchy.
+- [[cohort]] — Group of ClusterQueues that can borrow/lend unused quota; supports hierarchy; pending Workloads are requeued when a borrowing member leaves.
 - [[resource-flavor]] — Label/toleration descriptor that differentiates otherwise-equivalent resources (GPU models, spot vs on-demand).
 - [[workload]] — Kueue's internal representation of a gated job; the unit that gets admitted, preempted, and counted against quota.
 - [[workload-resource-adjustment]] — How a Workload's effective (quota-counted) requests are recomputed from LimitRange defaults, and the raw-vs-adjusted gotchas.
@@ -28,29 +28,29 @@
 
 - [[admission]] — The admission flow: QuotaReservation, AdmissionChecks, and `.spec.suspend` toggling.
 - [[admission-check]] — Pluggable gates after quota reservation (ProvisioningRequest, MultiKueue dispatch, custom checks).
-- [[provisioning-request]] — Canonical capacity-gating check; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned.
+- [[provisioning-request]] — Canonical capacity-gating check; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned; PodTemplate default-aware comparison and cache-safe ownership transfer.
 - [[queueing-strategy]] — StrictFIFO vs BestEffortFIFO and priority-within-queue behavior.
-- [[preemption]] — Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing.
+- [[preemption]] — Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing; a target deleted mid-eviction counts as preempted.
 - [[fair-sharing]] — DRF-style sharing of unused quota across a cohort; preemption strategies, final-target verification, partial-borrowing loop fix, weighted-share edge cases, equal-share Cohort tie-break.
-- [[admission-fair-sharing]] — **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix.
+- [[admission-fair-sharing]] — **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix; usage sampling continues while the ClusterQueue is inactive.
 - [[borrowing-and-lending]] — Borrowing limits, lending limits, and how cohorts redistribute idle capacity.
 - [[workload-priority]] — PriorityClass vs WorkloadPriorityClass, priority-sorting within cohort.
 - [[preemption-cost]] — **[Alpha]** External controllers dynamically boost a workload's effective priority via annotation.
 - [[wait-for-pods-ready]] — WaitForPodsReady config, defaults, per-workload override, unscheduled timeout, succeeded pods counted as ready.
-- [[configurable-preemptions]] — PreemptionConfig API, evaluator, candidate filters including `priorityClassSelector` and `timeConstraints`, eviction reasons, RBAC (Alpha, 0.20).
+- [[configurable-preemptions]] — PreemptionConfig API, evaluator, candidate filters including `priorityClassSelector` and `timeConstraints`, eviction reasons, RBAC, `PreemptionLimit` controller/scheduler wiring and its fail-closed behaviour (Alpha, 0.20).
 - [[dynamic-quota-orchestration]] — DQO / CapacityProvider: externally orchestrated flavor quota, per-flavor resource limit, `ObservedGeneration` contract (Alpha).
 - [[unadmitted-workloads-observability]] — Tiered QuotaReserved reasons and pending-workload gauges.
 - [[gang-scheduling]] — All-or-nothing admission via WaitForPodsReady and scheduler ordering.
 - [[elastic-jobs]] — Dynamic scale-up/scale-down of admitted jobs via WorkloadSlices.
-- [[concurrent-admission]] — **[Alpha]** Pursue multiple ResourceFlavors simultaneously via Variant Workloads.
+- [[concurrent-admission]] — **[Alpha]** Pursue multiple ResourceFlavors simultaneously via Variant Workloads; v0.21 fixes for queue moves and `RetainFirstAdmission` migration.
 - [[admission-gated-by-annotation]] — **[Beta]** Delay admission until an external controller clears a gate annotation.
 
 ## Advanced scheduling
 
-- [[topology-aware-scheduling]] — Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency.
-- [[multikueue]] — Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue.
+- [[topology-aware-scheduling]] — Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed.
+- [[multikueue]] — Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue, no nomination while evicting, open churn/shared-Job gaps.
 - [[multikueue-orchestrated-preemption]] — **[Beta]** Serialize preemption across MultiKueue worker clusters to avoid unnecessary disruptions; a missing gate state means closed.
-- [[dra]] — **[Beta]** Quota management for DRA-based devices (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21.
+- [[dra]] — **[Beta]** Quota management for DRA-based devices (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21; device-feasibility preemption release, per-resource extended-resource decisions.
 - [[resource-transformer]] — **[Stable]** Rewrite workload resource requests into quota units (MIG GPU slicing, budget credits).
 
 ## Integrations
@@ -71,12 +71,12 @@
 
 ## Operator tooling
 
-- [[kueuectl]] — The `kubectl-kueue` CLI, including pass-through commands and their aliases (`cohort`, `topology`).
+- [[kueuectl]] — The `kubectl-kueue` CLI, including pass-through commands and their aliases (`cohort`, `topology`); `delete workload` confirmation order.
 - [[visibility-api]] — Pending-workload visibility per ClusterQueue and LocalQueue.
-- [[metrics]] — Prometheus metrics surface; custom metric labels, execution-time histograms, gauge-staleness fixes, **[Alpha]** `MetricsAccessControl` for loopback scraping.
+- [[metrics]] — Prometheus metrics surface; custom metric labels, execution-time histograms, gauge-staleness fixes (relabeled terminating ClusterQueues), **[Alpha]** `MetricsAccessControl` for loopback scraping.
 - [[dashboard]] — KueueViz web UI; per-user SubjectAccessReview authz on WebSockets, auth-mode validation, shutdown behaviour.
 - [[webhooks]] — Validating and mutating admission webhooks.
-- [[importer]] — The `kueue-importer` tool for onboarding existing workloads.
+- [[importer]] — The `kueue-importer` tool for onboarding existing workloads; in-cluster `pods/finalizers` RBAC and conflict revalidation.
 - [[local-queue-defaulting]] — **[Stable]** Auto-assign a default LocalQueue to jobs that lack a queue-name label.
 - [[manage-jobs-selectively]] — **[Stable]** `manageJobsWithoutQueueName` + `managedJobsNamespaceSelector` for per-namespace control.
 - [[workload-garbage-collection]] — **[Stable]** Auto-delete finished or deactivated Workload objects after a retention period.
@@ -110,7 +110,7 @@
 
 ## Code security
 
-- [[security]] — Threat model for Kueue and how the 876-CVE corpus in `raw/cve/` (none a Kueue advisory) maps to its code surface.
+- [[security]] — Threat model for Kueue and how the 881-CVE corpus in `raw/cve/` (none a Kueue advisory) maps to its code surface.
 - [[security-code-patterns]] — Master checklist of patterns to flag in review, grouped by category and CWE.
 - [[security-denial-of-service]] — DoS patterns: unbounded loops, missing timeouts, nil-pointer crashes, invalid-spec wedges.
 - [[security-authn-authz]] — Authentication bypass, RBAC misconfiguration, privilege escalation, MultiKueue credential boundary, opt-in NetworkPolicies.

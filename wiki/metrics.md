@@ -266,6 +266,10 @@ issue-11843 asked for a `reason` label on `kueue_pending_workloads`. It was clos
 
 When a ClusterQueue custom-label value changes, the gauge series is rebuilt: the old series is cleared and `clusterQueue.resyncAdmittedActiveWorkloads` adds 1 per admitted Workload under the cache **read** lock. `ClusterQueueReconciler.resyncClusterQueueGaugeMetrics` used to clear the series **before** taking that lock. A Workload removed between the clear and the rebuild wrote -1 into the series for the new label value (two admitted Workloads ended at 0 instead of 1), and a Workload admitted in the window was counted twice. Now `resyncAdmittedActiveWorkloads` clears the series itself (`metrics.ClearClusterQueueAdmittedActiveWorkloadsSeries`) inside the read lock, and a per-ClusterQueue `admittedActiveResync` mutex stops two concurrent rebuilds from interleaving clear and add, the same pattern the LocalQueue series already had (`lqAdmittedActiveResync`). Invariant: a gauge series is cleared and refilled in one critical section, never across two (source: pr-19533.md, issue-19532.md; merged 2026-11-24, main only).
 
+## Gauges for relabeled terminating ClusterQueues (pr-18770)
+
+With `CustomMetricLabels` on, changing a custom label on a **terminating** ClusterQueue left its gauges under the old label value, and `kueue_admitted_active_workloads` could go negative under the new value. Gauges are now resynced for the relabeled queue. Backports pr-19820 (0.20), pr-19854 (0.19). Sibling fix: the admitted-active gauge rebuild under the cache lock (pr-19533, backports pr-19859 / pr-19861; pr-19825 closed unmerged). Prep refactors without behaviour change: `CustomLabels.WithWorkloadValues` for pending-workload gauges (pr-19846) and one `updateWorkloadUsage` for LocalQueue usage (pr-19842) (source: pr-19820.md, pr-19846.md, pr-19842.md).
+
 ## Related pages
 
 - [[cluster-queue]] — where per-CQ labels come from.

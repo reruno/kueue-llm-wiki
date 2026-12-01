@@ -168,6 +168,12 @@ ClusterQueue `status.pendingWorkloads` / `kueue_pending_workloads` and LocalQueu
 
 Each reservation obtained by a more-preferred Variant can settle another entry penalty; deduplication per Workload and LocalQueue is not implemented ([[admission-fair-sharing#Accounting anchor: quota reservation, not admission (v0.20, Beta)]]).
 
+## v0.21 fixes: queue move and `RetainFirstAdmission` (pr-19070, pr-19860)
+
+- **Moving a pending Workload into a ConcurrentAdmission queue (pr-19070; cherry-picks pr-19787 to 0.20, pr-19789 to 0.19).** If a pending Workload was moved to a LocalQueue whose ClusterQueue has `concurrentAdmissionPolicy`, it stayed queued in its previous LocalQueue and ClusterQueue (`pkg/cache/queue/manager.go`). The previous ClusterQueue could admit it and briefly start the Job before Kueue evicted it. The Workload is now removed from the old queue on the move (source: pr-19787.md).
+- **`RetainFirstAdmission` must never migrate (pr-19860, fixes issue-19809).** `isMigrationAllowed` in the scheduler checked only `LastAcceptableFlavorName` and never `Migration.Mode`; `RetainFirstAdmission` does not set `LastAcceptableFlavorName`, so migration looked allowed. When a less preferred Variant was admitted first and the scheduler picked up a more preferred sibling before `concurrent-admission-controller` had deactivated it, the scheduler evicted the admitted Variant with `EvictedDueToFlavorMigration` while the controller deactivated the other, and neither stayed admitted. `isMigrationAllowed` now returns false for this mode and the check runs earlier in `processEntry`; the entry stays `notNominated` in `inadmissibleWorkloads` (source: pr-19860.md).
+- **Known gap (open, issue-19794):** a `waitForPodsReady` timeout evicts only the parent Workload, so the Job restarts immediately.
+
 ## Related pages
 
 - [[admission]]

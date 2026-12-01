@@ -71,6 +71,10 @@ A ClusterQueue or Cohort moving between two active DynamicQuotaOrchestrator subt
 
 Opt-in expiration: `spec.capacityDistribution.effectiveQuotasTTLSeconds` on the DQO (60 to 604800, no default) makes the DQO write `status.effectiveQuotas.expirationTime` (now + TTL on each successful distribution; kept while the quota is unchanged and more than half the TTL remains). ClusterQueue and Cohort controllers set condition `EffectiveQuotaActive` (`True` reason `Issued`/`Renewed`, `False` reason `Expired`) and requeue at `expirationTime`; cache, queue manager, metrics and the MultiKueue capacity provider fall back to `spec.resourceGroups` only when the condition is `False` (they read the condition, not the clock). Cohort also gains `status.conditions` (source: pr-18314.md).
 
+## Requeue when a member leaves a Cohort (pr-18834, backports pr-19824 / pr-19826)
+
+When a ClusterQueue, or a child Cohort, that had **borrowed** quota from a Cohort left it or moved to another Cohort, pending Workloads in the old Cohort were not retried, so they stayed pending after the quota was freed. The Cohort the member leaves is now requeued. Backported to release-0.20 and release-0.19 (source: pr-19824.md, pr-19826.md).
+
 ## Related pages
 
 - [[cluster-queue]] — member of a cohort.

@@ -155,6 +155,15 @@ A candidate selector can carry `timeConstraints` with `execution` and/or `sinceC
 
 The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `PreemptionConfig` candidates are appended tier by tier (`Always`, then `InsufficientQuota`, then `QuotaFeasibleAndInsufficientTopology`) **after** classical/fair-sharing candidates, not merged with them. `PreemptionLimit` (`ConfigurablePreemptionLimits`) was still being wired on main and is not described here (source: pr-19673.md, pr-19686.md).
 
+## `PreemptionLimit` wiring on main (Alpha, `ConfigurablePreemptionLimits`, off)
+
+The runtime pieces merged on 2026-11-25..27 (KEP #16925; source: pr-19756.md, pr-19777.md, pr-19762.md, issue-19763.md, issue-19800.md, issue-19855.md). The gate is Alpha and defaults to `false`; the CRD needs the alpha CRDs as above.
+
+- **Controller (pr-19756).** A `PreemptionLimit` reconciler syncs the objects into an in-memory tracker, prunes expired events on a periodic interval and writes per-limit event counts to status. The tracker is created in `main` and passed to both controller setup and the scheduler (`preemption.New` takes it). RBAC for `preemptionlimits` and `preemptionlimits/status` was added to the Helm chart and config manifests. **Gotcha (open, issue-19763):** the controller runs on the leader only, so after a leader change the new leader's in-memory state may be unpopulated and preemptions can briefly violate limits stored in the API server.
+- **Evaluator and `Preemptor` (pr-19777).** `NewEvaluatorForPreemptionConfig` **fails closed** when the gate is on and the limits snapshot is nil or contains an invalid `PreemptionLimit`. `FindCandidates` shares one `PreemptionLimitBudget` across candidate iteration, attaches `ConsumedLimits` to selected targets, and records the earliest `RetryAt()` and the `BlockingLimit()` when candidates are skipped because of limits. `IssuePreemptions` records confirmed configurable preemptions in both the tracker and the cycle's snapshot. Constructor errors only reach the logs (open, issue-19800: not visible to end users).
+- **Scheduler (pr-19762).** The limits are snapshotted once per scheduling cycle. When a limit blocked candidate selection and the Workload cannot fit, `BlockingPreemptionLimit.Message()` is appended to the inadmissible message while `retryAt` still drives the delayed requeue. If earlier preemptions in the same cycle exhaust a limit, `updateAssignmentIfNeeded` recomputes the entry's assignment: it can fall back to another flavor, and defers via `DeferredFit` when the recomputed fit still relies on in-flight preemptions. `processEntry` has a dedicated `waitingForOverlappingPreemptions` branch so the `default` branch keeps a caller-set `inadmissibleMsg`.
+- Metrics for limit recomputations are only requested (issue-19855, open).
+
 ## Related pages
 
 - [[preemption]] — classical triggers this feature extends.
