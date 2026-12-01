@@ -1078,3 +1078,24 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - `index.md`: CVE count, DRA blurb.
 
 **Left open / unverified**: the multikueue-Secret namespace rule in the new security section is not checked against code; `PartialPreemption` and PreemptionLimit remain Alpha/unreleased; the v0.19.14 row's "as far as release-0.19 has the code" is inferred from the cherry-pick PRs, not from CHANGELOG-0.19 line by line; DRA issue-19258 (search ignores other requests' device needs) is open.
+
+## 2026-12-01 — Ingest of data-collection 357f08c85a56f3e8be2c02abca03973c23393047 (kueue@b75cd1fef): 1 CVE, 30 issues, 110 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 357f08c85a56f3e8be2c02abca03973c23393047 (`[data-collection] 141 new,144 updated items from kubernetes-sigs/kueue, kueue@b75cd1fef`)
+- **Method**: PR states were read from each file's metadata. Of the merged PRs, about 80 are `Use maps for test cases` refactors and their release-branch cherry-picks, dependency bumps, flake fixes, reviewer self-nominations, CI/doc tooling (kueuectl-docs `--cache-dir`, pr-19619) or test-only changes (pr-19569 aside from its note in [[multikueue]]); they were skimmed by title. Unreleased work was left out: the CapacityBuffer admission check (pr-19550, 19557, 19570; in v0.21.0-rc.2 only), the PreemptionLimit family (pr-19548, 19635, 19644, 19660; issues 19530, 19531, 19541), the elastic TrainJob request (issue-19554) and the MultiKueue cordon proposal (issue-19573/19574). Open issues were not used as shipped behaviour (issue-19537 Pod loss on MultiKueue, issue-19636/19638 kueuectl validation, issue-19639 TAS priority-aware domain selection).
+- **Source files analysed**: all files in the list of the task, i.e. `raw/cve/CVE-2026-136451.md`, issue-15420, 15452, 19530-19532, 19535, 19537, 19541, 19544-19547, 19549, 19552, 19554, 19563, 19564, 19571-19574, 19593, 19606, 19608, 19616, 19636-19639, and pr-19187, pr-19525 … pr-19661 (the exact list given in the task). Read in full or by description: CVE-2026-136451; pr-19187, 19526, 19533, 19539, 19550, 19551, 19557, 19562, 19567, 19569, 19570, 19619, 19620, 19633, 19634, 19658, 19661; issue-19532, 19537, 19552, 19571, 19573, 19636, 19638.
+
+**Pages updated (no new pages created)**
+- `metrics.md`: `kueue_admitted_active_workloads` rebuild now clears and refills under the cache lock with a per-ClusterQueue mutex (pr-19533).
+- `debugging-guide.md`: four new symptom rows (gauge drift, TAS node-failure eviction panic, 403 on `/finalizers`, ownerless evicted Workload).
+- `multikueue.md`: kubeconfig load failure after restart now leaves the worker tracked as disconnected (pr-19539); elastic-job prebuilt-slice race and backports, leak check for unadopted slices (pr-19551/19555/19569, issue-19571).
+- `integration-spark.md`, `provisioning-request.md`: manager RBAC for `sparkapplications/finalizers` and `provisioningrequests/finalizers` under `OwnerReferencesPermissionEnforcement` (pr-19562, pr-19633).
+- `fair-sharing.md`: equal-share sibling Cohort tie-break by candidate ordering (pr-19658); flagged Alpha `FairSharingPreemptWithinClusterQueueFallback` on release-0.20 (pr-19567).
+- `dra.md`: per-node Pod counting and unbound-Pod device holds under `KueueDRADeviceFeasibility` (pr-19620, pr-19634).
+- `topology-aware-scheduling.md`: node-failure eviction with custom metric labels (pr-19187).
+- `workload.md`: ownerless evicted unadmitted Workloads release quota (pr-19661).
+- `security.md`: CVE-2026-136451 (Keycloak Operator secret-derived hashes), corpus 875 → 876, Medium 321 → 322.
+- `index.md`: snapshot header, CVE count, fair-sharing blurb.
+
+**Left open / unverified**: main-branch stage of `FairSharingPreemptWithinClusterQueueFallback` (only the release-0.20 Alpha pick was read); pr-19661 was read from its description and AI summary, not the diff; the `SkipChildJobSuspension` child-job race (issue-19571/19572) is closed but no fix PR is in this batch.

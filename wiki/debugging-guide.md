@@ -2,9 +2,9 @@
 
 **Summary**: A practical guide to diagnosing why Kueue workloads are stuck — covering quota exhaustion, flavor mismatches, admission check hangs, TAS failures, and preemption issues — with the specific commands and conditions to check.
 
-**Sources**: `raw/kueue/pkg/controller/core/workload_controller.go`, `raw/kueue/pkg/debugger/`, `raw/github/kubernetes-sigs__kueue/` (issues), `raw/kueue/pkg/controller/core/clusterqueue_controller.go`, pr-13271.md, pr-14348.md, pr-14411.md, pr-16670.md, pr-16833.md, pr-16890.md, pr-16581.md, pr-16743.md, pr-16379.md, pr-16984.md, pr-16609.md, pr-16667.md, pr-16531.md, pr-16981.md, pr-16510.md, pr-16739.md, pr-16392.md, pr-16793.md, issue-16789.md, raw/kueue/pkg/features/kube_features.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, pr-16343.md, pr-16438.md, pr-16627.md, issue-16486.md, pr-16421.md, pr-16514.md, pr-17052.md, pr-13775.md, pr-16470.md, pr-16870.md; 2026-10-21 batch: raw/kueue/CHANGELOG/CHANGELOG-0.19.md (v0.19.9), CHANGELOG-0.20.md (v0.20.2), pr-17227.md, pr-17093.md, pr-16483.md, pr-16630.md, pr-17041.md, pr-17336.md, pr-17088.md, pr-17143.md, pr-17105.md, pr-17272.md, pr-17273.md, raw/kueue/pkg/scheduler/scheduler.go, CHANGELOG-0.20.md (v0.20.3), CHANGELOG-0.19.md (v0.19.10), pr-17370.md, pr-17371.md, pr-17746.md, pr-17835.md, pr-17839.md, pr-17782.md, pr-17826.md, pr-17828.md, issue-17761.md, pr-17195.md, pr-17665.md, pr-17685.md, pr-13307.md, pr-17798.md, pr-17851.md, pr-17856.md, pr-17868.md, issue-17796.md, pr-17578.md, pr-17582.md
+**Sources**: `raw/kueue/pkg/controller/core/workload_controller.go`, `raw/kueue/pkg/debugger/`, `raw/github/kubernetes-sigs__kueue/` (issues), `raw/kueue/pkg/controller/core/clusterqueue_controller.go`, pr-13271.md, pr-14348.md, pr-14411.md, pr-16670.md, pr-16833.md, pr-16890.md, pr-16581.md, pr-16743.md, pr-16379.md, pr-16984.md, pr-16609.md, pr-16667.md, pr-16531.md, pr-16981.md, pr-16510.md, pr-16739.md, pr-16392.md, pr-16793.md, issue-16789.md, raw/kueue/pkg/features/kube_features.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, pr-16343.md, pr-16438.md, pr-16627.md, issue-16486.md, pr-16421.md, pr-16514.md, pr-17052.md, pr-13775.md, pr-16470.md, pr-16870.md; 2026-10-21 batch: raw/kueue/CHANGELOG/CHANGELOG-0.19.md (v0.19.9), CHANGELOG-0.20.md (v0.20.2), pr-17227.md, pr-17093.md, pr-16483.md, pr-16630.md, pr-17041.md, pr-17336.md, pr-17088.md, pr-17143.md, pr-17105.md, pr-17272.md, pr-17273.md, raw/kueue/pkg/scheduler/scheduler.go, CHANGELOG-0.20.md (v0.20.3), CHANGELOG-0.19.md (v0.19.10), pr-17370.md, pr-17371.md, pr-17746.md, pr-17835.md, pr-17839.md, pr-17782.md, pr-17826.md, pr-17828.md, issue-17761.md, pr-17195.md, pr-17665.md, pr-17685.md, pr-13307.md, pr-17798.md, pr-17851.md, pr-17856.md, pr-17868.md, issue-17796.md, pr-17578.md, pr-17582.md; pr-19187.md, pr-19533.md, pr-19562.md, pr-19633.md, pr-19661.md
 
-**Last updated**: 2026-10-28
+**Last updated**: 2026-12-01
 
 ---
 
@@ -414,6 +414,15 @@ Before v0.20.0, a single pending Workload with nil `spec.priority` (typically a 
 | KueueViz workload page fails after its LocalQueue was deleted; ResourceFlavor page shows "None" for node labels/taints; preemptor UID not linked | fixed on main (pr-17105, pr-17272, pr-17273); shipped in v0.20.3 and v0.19.10 |
 | KueueViz `/ws/namespaces` stops sending live updates to some users after upgrading to v0.20.2 | by design: live updates now need cluster-wide `watch localqueues`; the initial snapshot is still sent (pr-17180). Grant `watch` if those users should see updates |
 | Integration suite fails in teardown | `verifyLogs` (`test/integration/framework/framework.go`) found an Error-level write-conflict log entry: log handled conflicts as diagnostics, not errors. Before pr-16793 (issue-16789) an Error entry whose `error` field was not a string (e.g. `zap.Bool("error", true)`) panicked `behavioral.IsLoggedEntryAConcurrentModification`; it now uses a checked type assertion. See [[testing-integration]] |
+
+### Added 2026-12-01
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `kueue_admitted_active_workloads` off by one or negative right after a ClusterQueue custom-label change | the series was cleared outside the cache lock, so a concurrent Workload add/remove hit the half-rebuilt series | pr-19533 (fixes issue-19532; main) |
+| `tas_node_controller` logs `panic: inconsistent label cardinality`; a Workload evicted after several node failures has no `kueue_evicted_workloads_total{reason="NodeFailures"}` sample and no eviction Event | the eviction metric call omitted the configured custom label values (panic recovered by controller-runtime; the eviction was already written, so retries skip the Workload) | pr-19187 (main, release-0.20 pr-19578, release-0.19 pr-19579); see [[topology-aware-scheduling]] |
+| Workload create or PodTemplate ownership update returns 403 on OpenShift or any cluster with `OwnerReferencesPermissionEnforcement` | manager role lacks `<owner resource>/finalizers` update | `sparkapplications/finalizers` (pr-19562), `provisioningrequests/finalizers` (pr-19633, 0.20 pr-19650, 0.19 pr-19651) |
+| MultiKueue worker Workload shows `Evicted=True` and `QuotaReserved=True` forever | no owner, so no job reconciler releases quota | pr-19661; see [[workload]] |
 
 ## Related pages
 

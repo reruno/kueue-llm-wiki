@@ -2,9 +2,9 @@
 
 **Summary**: Fair sharing (KEP-1714) is an optional admission policy that distributes unused [[cohort]] capacity across ClusterQueues in proportion to configured weights, DRF-style. Without it, first-come-first-served + nominal quota is the rule; with it, a noisy CQ borrowing heavily cannot starve its siblings.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-16343.md, pr-16911.md, pr-16912.md, pr-16738.md, issue-16665.md, issue-16666.md, pr-16487.md, pr-16488.md, pr-16528.md, pr-16581.md, pr-17057.md, issue-16530.md, pr-14348.md, pr-16360.md, pr-16361.md, pr-13433.md, pr-10776.md, issue-16529.md, issue-17022.md, pr-17034.md, pr-17349.md, pr-17390.md, pr-17285.md, pr-17171.md, pr-17196.md, pr-13307.md, pr-17798.md, pr-17851.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, raw/kueue/pkg/scheduler/preemption/preemption.go, raw/kueue/pkg/features/kube_features.go, raw/kueue/pkg/scheduler/preemption/fair_strategy.go, raw/kueue/pkg/scheduler/preemption/fairsharing/ordering.go, raw/kueue/pkg/cache/scheduler/fair_sharing.go, raw/kueue/pkg/scheduler/preemption/fairsharing/target.go, raw/kueue/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go, raw/kueue/pkg/cache/scheduler/cohort_snapshot.go, raw/kueue/pkg/cache/scheduler/resource_node.go, issue-14090.md, issue-18826.md, pr-18626.md, pr-18827.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-16343.md, pr-16911.md, pr-16912.md, pr-16738.md, issue-16665.md, issue-16666.md, pr-16487.md, pr-16488.md, pr-16528.md, pr-16581.md, pr-17057.md, issue-16530.md, pr-14348.md, pr-16360.md, pr-16361.md, pr-13433.md, pr-10776.md, issue-16529.md, issue-17022.md, pr-17034.md, pr-17349.md, pr-17390.md, pr-17285.md, pr-17171.md, pr-17196.md, pr-13307.md, pr-17798.md, pr-17851.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, raw/kueue/pkg/scheduler/preemption/preemption.go, raw/kueue/pkg/features/kube_features.go, raw/kueue/pkg/scheduler/preemption/fair_strategy.go, raw/kueue/pkg/scheduler/preemption/fairsharing/ordering.go, raw/kueue/pkg/cache/scheduler/fair_sharing.go, raw/kueue/pkg/scheduler/preemption/fairsharing/target.go, raw/kueue/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go, raw/kueue/pkg/cache/scheduler/cohort_snapshot.go, raw/kueue/pkg/cache/scheduler/resource_node.go, issue-14090.md, issue-18826.md, pr-18626.md, pr-18827.md; pr-19658.md, pr-19567.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -172,6 +172,14 @@ A ClusterQueue can contribute several candidates to one cycle: Workloads awaitin
 ## Usage on flavors the ClusterQueue has no quota for counts as borrowed (pr-18827)
 
 After a flavor is removed from a ClusterQueue, admitted Workloads keep running, so their usage remains in the CQ's and Cohorts' `Usage` but there is no `SubtreeQuota` entry. `dominantResourceShare` iterated only `SubtreeQuota`, so the CQ had DRS 0 and looked non-borrowing; `TargetClusterQueueOrdering` pruned it, so a peer could not reclaim its nominal quota (`InCohortReclamation`). It now also counts usage on flavor-resources without a `SubtreeQuota` entry against quota 0, for Cohorts too. Visible side effect: that CQ's `status.fairSharing.weightedShare` and metric are no longer 0 (source: pr-18827.md, fixes issue-18826.md).
+
+## Tie between sibling Cohorts with equal share value (pr-19658, fixes #10131)
+
+In a Cohort tree the target search walks down from the root and enters the child with the highest share value. For equal share values among child Cohorts it used to enter whichever came last in `ChildCohorts()`, a set, so the choice was random. Two symptoms: priority ignored (a high-priority Workload in team-a was picked as often as a normal-priority one in team-b), and **over-preemption**: while the first target was still being evicted, the next cycle could enter the other Cohort and preempt a second Workload, then both incoming and second victim were admitted again. Now, when several child Cohorts share the highest share value, the search enters **each** and returns the target whose next candidate ranks first under `policy.CandidatesOrdering`: already being evicted, then lower priority, then most recently admitted. Ties between a Cohort and a ClusterQueue still go to the Cohort; a ClusterQueue replaces the best Cohort target only if its next candidate ranks strictly first (the ClusterQueue-vs-ClusterQueue case came from pr-6764). Pruning while trying a Cohort that is not chosen is safe because a node is pruned only when it has nothing left to offer. Code: `pkg/scheduler/preemption/fairsharing/ordering.go` (source: pr-19658.md; main).
+
+## Own-ClusterQueue fallback after a rejected plan (`FairSharingPreemptWithinClusterQueueFallback`)
+
+Cherry-picked to release-0.20 as an **Alpha, off by default** gate (pr-19567, from main pr-19009; its main-branch stage was not checked in this ingest). When on and the final fair-sharing check (`FairSharingVerifyFinalTargets`, which it depends on) rejects the targets, Kueue retries using only Workloads of the preemptor's own ClusterQueue that `withinClusterQueue` lets it preempt (source: pr-19567.md).
 
 ## Related pages
 

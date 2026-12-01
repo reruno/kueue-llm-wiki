@@ -2,9 +2,9 @@
 
 **Summary**: Kueue's beta integration (`KueueDRAIntegration`, on by default since v0.18) with Kubernetes Dynamic Resource Allocation (DRA) enables quota management, borrowing, and preemption for workloads that request devices via ResourceClaimTemplates or extended resources backed by DRA DeviceClasses.
 
-**Sources**: `raw/kueue/keps/2941-DRA/README.md`, `raw/kueue/keps/2941-DRA/kep.yaml`, `raw/kueue/pkg/dra/claims.go`, `raw/kueue/pkg/dra/extended_resources.go`, `raw/github/kubernetes-sigs__kueue/pr-14951.md`, `issue-14964.md`, pr-14200, pr-14367, pr-15577, pr-15888, pr-15961, pr-15983, pr-16081, pr-16098, pr-16169, pr-16317, issue-14393, issue-15769, pr-13642, pr-16469, issue-13599, issue-14035, pr-16625, pr-16652, pr-17141, pr-17434, pr-14562, pr-17208, pr-17211, issue-14535, pr-17093, pr-17294, pr-17445, pr-17447, pr-17314, pr-17368, pr-17424, pr-17443, pr-17444, issue-17422, issue-14372, pr-17649, pr-17706, pr-17751, issue-14573, pr-17803, pr-17864, pr-17867, pr-16857, issue-16855; `raw/kueue/pkg/dra/counters.go`, `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `raw/kueue/CHANGELOG/CHANGELOG-0.19.md`, `raw/kueue/pkg/cache/queue/manager.go`, `raw/kueue/pkg/controller/core/workload_controller.go`, `raw/kueue/pkg/features/kube_features.go`, `raw/kueue/pkg/cache/scheduler/dra/`, `raw/kueue/pkg/cache/scheduler/tas_dra.go`, issue-17705.md, issue-17769.md, issue-18171.md, pr-17916.md, pr-18133.md, pr-18632.md, pr-18749.md, pr-18809.md
+**Sources**: `raw/kueue/keps/2941-DRA/README.md`, `raw/kueue/keps/2941-DRA/kep.yaml`, `raw/kueue/pkg/dra/claims.go`, `raw/kueue/pkg/dra/extended_resources.go`, `raw/github/kubernetes-sigs__kueue/pr-14951.md`, `issue-14964.md`, pr-14200, pr-14367, pr-15577, pr-15888, pr-15961, pr-15983, pr-16081, pr-16098, pr-16169, pr-16317, issue-14393, issue-15769, pr-13642, pr-16469, issue-13599, issue-14035, pr-16625, pr-16652, pr-17141, pr-17434, pr-14562, pr-17208, pr-17211, issue-14535, pr-17093, pr-17294, pr-17445, pr-17447, pr-17314, pr-17368, pr-17424, pr-17443, pr-17444, issue-17422, issue-14372, pr-17649, pr-17706, pr-17751, issue-14573, pr-17803, pr-17864, pr-17867, pr-16857, issue-16855; `raw/kueue/pkg/dra/counters.go`, `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `raw/kueue/CHANGELOG/CHANGELOG-0.19.md`, `raw/kueue/pkg/cache/queue/manager.go`, `raw/kueue/pkg/controller/core/workload_controller.go`, `raw/kueue/pkg/features/kube_features.go`, `raw/kueue/pkg/cache/scheduler/dra/`, `raw/kueue/pkg/cache/scheduler/tas_dra.go`, issue-17705.md, issue-17769.md, issue-18171.md, pr-17916.md, pr-18133.md, pr-18632.md, pr-18749.md, pr-18809.md; pr-19620.md, pr-19634.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -295,6 +295,11 @@ kube-scheduler fails a whole claim if any named class is missing (in a request o
 ## Note on device tests and LimitRange
 
 A LimitRange-derived device request depends on the Workload and LimitRange watches; they are unordered, so the scheduler can admit from empty requests before the LimitRange reaches the manager cache (a test flake, not a product bug) (source: pr-18749.md).
+
+## `KueueDRADeviceFeasibility`: per-node Pod counts and unbound devices (main, Alpha)
+
+- **Pods per node (pr-19620, part of #17753).** The device check only said whether *one* Pod fits on a node, so TAS could place more GPU Pods on a node than it had GPUs. TAS now counts how many of a PodSet's Pods each node's devices can take and places no more than that. A PodSet group sees the devices that earlier groups of the same Workload take (source: pr-19620.md).
+- **Admitted but unbound Pods (pr-19634).** Until kube-scheduler binds an admitted Workload's Pods, their devices look free, so another Workload could be admitted onto them. The allocator, checker, snapshot and scheduler now hold those devices as taken until the Pods are bound; replacement and fit checks use the same holds (source: pr-19634.md).
 
 ## Related pages
 

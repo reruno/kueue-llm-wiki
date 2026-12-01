@@ -2,9 +2,9 @@
 
 **Summary**: A Workload is the Kueue-internal CRD that wraps an underlying job (Job, JobSet, RayJob, …) and exposes the fields Kueue needs: PodSets, priority, queue-name, admission state, conditions. Every admitted job has exactly one Workload, owned by the job via an ownerReference.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-16479.md, pr-14520.md, pr-13671.md, pr-16627.md, pr-13956.md, pr-17069.md, issue-16486.md, pr-16779.md, pr-16881.md, pr-17147.md, pr-17215.md, pr-17220.md, pr-17269.md, issue-14811.md, issue-17221.md, pr-17090.md, pr-17201.md, pr-17202.md, issue-13991.md, pr-17195.md, pr-17573.md, pr-17727.md, pr-17810.md, raw/kueue/pkg/workload/podsetscounts.go, pr-16857.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/webhooks/workload_webhook.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-18338.md, pr-18329.md, pr-18803.md, pr-18723.md, issue-18722.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-16479.md, pr-14520.md, pr-13671.md, pr-16627.md, pr-13956.md, pr-17069.md, issue-16486.md, pr-16779.md, pr-16881.md, pr-17147.md, pr-17215.md, pr-17220.md, pr-17269.md, issue-14811.md, issue-17221.md, pr-17090.md, pr-17201.md, pr-17202.md, issue-13991.md, pr-17195.md, pr-17573.md, pr-17727.md, pr-17810.md, raw/kueue/pkg/workload/podsetscounts.go, pr-16857.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/webhooks/workload_webhook.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-18338.md, pr-18329.md, pr-18803.md, pr-18723.md, issue-18722.md; pr-19661.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -117,6 +117,10 @@ When a job's queue-name and WorkloadPriorityClass labels change together, the jo
 ## LimitRange `type: Pod` max is checked against pod limits too (pr-18723)
 
 `ValidatePodSpec` compared a Pod-type LimitRange `max` only with summed pod requests, so a Workload whose summed Pod limits exceeded `max` was admitted, took quota, and then every Pod creation was forbidden by LimitRanger. The check now uses the larger of pod requests and pod limits (limits from `resourcehelpers.PodLimits`, overhead excluded because LimitRanger does not add it to limits; sidecar init containers counted like LimitRanger). The Workload is marked inadmissible with the LimitRange message (`requests must not be above the limitRange max`, reused from the container branch) and reserves no quota. `maxLimitRequestRatio` was not checked by this change (see issue-18800) (source: pr-18723.md, issue-18722.md).
+
+## Evicted Workloads without an owner release their quota (pr-19661, part of #19072)
+
+A Workload with **zero** `OwnerReferences` has no job reconciler to clear its reservation. The common case is a MultiKueue worker Workload before `Admitted=True`, since the manager creates the remote Job only after the remote Workload is admitted. If it held quota (`QuotaReserved=True`, `Admitted=False`) and was evicted (AdmissionCheck `Retry`, preemption), it stuck at `Evicted=True, QuotaReserved=True`: `WorkloadReconciler.reconcileBackoff` returns early while the Workload has a quota reservation, so backoff and retry never progressed, and MultiKueue ignores remote evictions while its own check is `Pending`. Now the Workload reconciler releases the reservation of an evicted, unadmitted, **ownerless** Workload for any eviction reason, and marks it `Requeued` only for preemption or node-failure evictions. Excluded: Workloads with any owner reference (PodGroups, StatefulSets, LeaderWorkerSets, Jobs, ConcurrentAdmission variants owned by their parent) and already-admitted ownerless Workloads, so external controllers can finish stopping them first (source: pr-19661.md; main).
 
 ## Related pages
 

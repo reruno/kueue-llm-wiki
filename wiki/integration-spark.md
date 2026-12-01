@@ -2,9 +2,9 @@
 
 **Summary**: Kueue integrates with the Kubeflow Spark Operator v2 to gate SparkApplication jobs through queue-based admission, managing driver and executor pods as separate PodSets.
 
-**Sources**: `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go`, `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go`, `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go`, pr-16364.md, issue-16363.md, pr-16976.md, pr-16967.md, pr-16968.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-17382.md, pr-17787.md, pr-18773.md, issue-18716.md, pr-18547.md, pr-18449.md, issue-18418.md, pr-18772.md, issue-18715.md, pr-18064.md, pr-18701.md, issue-18606.md, pr-18569.md, issue-18566.md, pr-18038.md
+**Sources**: `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go`, `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go`, `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go`, pr-16364.md, issue-16363.md, pr-16976.md, pr-16967.md, pr-16968.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-17382.md, pr-17787.md, pr-18773.md, issue-18716.md, pr-18547.md, pr-18449.md, issue-18418.md, pr-18772.md, issue-18715.md, pr-18064.md, pr-18701.md, issue-18606.md, pr-18569.md, issue-18566.md, pr-18038.md; pr-19562.md, issue-19549.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -83,6 +83,10 @@ Elastic SparkApplication support (#17127, KEP-77) is on main only (source: pr-18
 ## `ValidateRayAndSparkJobUpdates` is GA (pr-18038)
 
 The gate graduated to GA and is locked to `true` (Beta, default-on since v0.18). Only users who had explicitly disabled it are affected (source: pr-18038.md).
+
+## RBAC: `sparkapplications/finalizers` (pr-19562, fixes issue-19549)
+
+The manager role granted CRUD on `sparkapplications` but not `sparkapplications/finalizers`. Kueue creates the Workload with an owner reference that has `blockOwnerDeletion: true`; with the `OwnerReferencesPermissionEnforcement` admission plugin (default on OpenShift, off in vanilla kube-apiserver) the API server then requires `update` on `<owner>/finalizers`, so Workload creation failed with Forbidden and the SparkApplication stayed suspended with no Workload. The kubebuilder marker in `sparkapplication_controller.go`, `config/components/rbac/role.yaml` and the Helm role now grant `get`, `update` on `sparkapplications/finalizers` (source: pr-19562.md; main). General rule: every owner kind Kueue sets a blocking owner reference to needs its `/finalizers` permission.
 
 ## Related pages
 

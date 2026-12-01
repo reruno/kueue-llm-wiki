@@ -2,9 +2,9 @@
 
 **Summary**: ProvisioningRequest is the canonical [[admission-check]] that gates admission on node availability. Kueue creates a `ProvisioningRequest` (Cluster Autoscaler API) per Workload; when the autoscaler reports `Provisioned=True`, the check passes and the Workload can be admitted. It is how Kueue interoperates with cluster autoscalers to acquire GPU-class (or otherwise scarce) capacity just-in-time instead of forcing those nodes to sit idle.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md; pr-19633.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -85,6 +85,10 @@ Elastic Jobs with a ProvisioningRequest check rely on per-pod (not per-template)
 ## Name truncation must not end in a dot (pr-18803)
 
 `limitObjectNameWithReservedSuffix` (ProvisioningRequest and PodTemplate names) now cuts with `utilstrings.TruncateNamePrefix`, which drops a trailing `.` after truncation; a cut ending in `.` produced `.-<hash>`, which is not a valid DNS subdomain and failed with HTTP 422 (source: pr-18803.md).
+
+## RBAC: `provisioningrequests/finalizers` (pr-19633)
+
+After quota reservation the provisioning controller creates a ProvisioningRequest and its companion PodTemplate, then **moves the controller owner reference of the PodTemplate from the Workload to the ProvisioningRequest** (`controllerutil.SetControllerReference`, which sets `blockOwnerDeletion: true`) so old PodTemplates are garbage-collected on retry or deletion. With `OwnerReferencesPermissionEnforcement` enabled (OpenShift default), kube-apiserver demands `update` on `provisioningrequests/finalizers` and rejected the PodTemplate update with 403. The manager role (kubebuilder markers, `config/` and Helm) now grants `get`, `update` on `provisioningrequests/finalizers` in `autoscaling.x-k8s.io`; an integration test runs the manager with that plugin enabled. Backports: pr-19650 (release-0.20), pr-19651 (release-0.19) (source: pr-19633.md).
 
 ## Related pages
 
