@@ -88,6 +88,10 @@ The gate graduated to GA and is locked to `true` (Beta, default-on since v0.18).
 
 The manager role granted CRUD on `sparkapplications` but not `sparkapplications/finalizers`. Kueue creates the Workload with an owner reference that has `blockOwnerDeletion: true`; with the `OwnerReferencesPermissionEnforcement` admission plugin (default on OpenShift, off in vanilla kube-apiserver) the API server then requires `update` on `<owner>/finalizers`, so Workload creation failed with Forbidden and the SparkApplication stayed suspended with no Workload. The kubebuilder marker in `sparkapplication_controller.go`, `config/components/rbac/role.yaml` and the Helm role now grant `get`, `update` on `sparkapplications/finalizers` (source: pr-19562.md; main). General rule: every owner kind Kueue sets a blocking owner reference to needs its `/finalizers` permission.
 
+## `RestorePodSetsInfo` compares tolerations by value (pr-20148, fixes issue-20080; v0.21 pick pr-20156)
+
+`RestorePodSetsInfo` compared driver and executor tolerations with `slices.Equal`, which uses `==`. `Toleration.TolerationSeconds` is a pointer, so equal tolerations that came from different objects compared as different and the function reported a change for an already-restored SparkApplication. It now uses `equality.Semantic.DeepEqual` (the same comparison `podset.RestorePodSpec` uses since pr-19949); nil and empty slices still compare equal. No in-tree caller acts on the returned bool today (SparkApplication has no custom stop and the generic stop path ignores it), so there is no user-visible change. Constraint for new code: never compare PodSpec fields that contain pointers with `==`-based helpers when deciding whether a restore changed anything (source: pr-20148.md).
+
 ## Related pages
 
 - [[integrations]]

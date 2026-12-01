@@ -1226,3 +1226,18 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 
 **Excluded**: pr-20098, 20107, 20110, 20112, 20114, 20115 (refactors: cache snapshot, flavor assigner, scheduler `processEntry`, moving evict/finish into the workload package, evaluator TODO), pr-20109 (evaluator test), pr-20101, 20102, 20103 (dependency bumps), pr-20108 (OWNERS), pr-20116 (docs for the Alpha CapacityBuffer admission check), pr-20117 and issue-20100 (e2e NetworkPolicy flake), pr-20104 (KueueViz test fixture, open), issue-20105 and 20106 (unit-test chores), issue-20099 (v0.21.1 release tracker).
 **Left open, not recorded as shipped**: pr-20097 (batching elastic-job scale-ups), pr-20111 (KEP), issue-13702 (WAS preemption-simulation tracking), issue-15009 (strict TAS prebuilt Workload equivalence gate request).
+
+## 2026-12-01 — Ingest of data-collection ed540456ffee151d135ad7b22aabf3952a485ef2: 12 issues, 53 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: ed540456ffee151d135ad7b22aabf3952a485ef2
+- **Method**: state, branch, labels and release notes read from each file's metadata; pr-20119, pr-20148 and pr-20157 were read in full. Diffs were not read. About 95% of the batch was excluded: open items, cherry-pick bookkeeping for refactors, test and CI changes.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-14205, 14998, 20123, 20124, 20129, 20137, 20144, 20147, 20150, 20151, 20158, 20174; pr-20119, 20120, 20121, 20122, 20125, 20126, 20127, 20128, 20130, 20131, 20132, 20133, 20134, 20135, 20136, 20138, 20139, 20140, 20141, 20142, 20143, 20145, 20146, 20148, 20149, 20152, 20153, 20154, 20155, 20156, 20157, 20159, 20160, 20161, 20162, 20163, 20164, 20165, 20166, 20167, 20168, 20169, 20170, 20171, 20172, 20173, 20175, 20176, 20177, 20178, 20179.
+
+**Pages updated (no new pages created)**
+- `integration-spark.md`: new section: `RestorePodSetsInfo` compares tolerations with `equality.Semantic.DeepEqual` instead of pointer-comparing `slices.Equal` (pr-20148, pick pr-20156; fixes issue-20080).
+- `multikueue.md`: the held-LocalQueue `managedBy` defaulting section now records the merged v0.21 pick (pr-20119).
+- `provisioning-request.md`: the PodTemplate ownership-transfer section now records the merged v0.20 pick (pr-20157) and the still-open v0.21 pick (pr-20155).
+
+**Excluded**: pr-20120, 20127, 20128 (provisioning sync-helper refactor), pr-20121, 20131, 20135, 20145 (evict/finish moved to the workload package), pr-20126, 20130, 20134 (cache snapshot and `processEntry` refactors), pr-20149, 20152, 20176, 20177 (evaluator TODO and tests), pr-20139–20143, 20159–20166, 20172, 20173 (PodsReady integration-test restructuring), pr-20154, 20170 and issue-20144 (unused test field), pr-20122 (e2e NetworkPolicy flake), pr-20132, 20136 (dependency bumps), pr-20125 (community contact), pr-20169, 20178, 20179 (test/lint backports), pr-20171, issue-20151 and issue-20129 (CI/release tooling), issue-20147 and issue-20174 (chores).
+**Left open, not recorded as shipped**: pr-20133 and pr-20153 (elastic partial scale-up floors), pr-20138 and issue-20137 (PreemptionLimit retry time after the limit is lowered), pr-20146 (release ChatOps ordering), pr-20167 (KEP-2937), pr-20168 (limiter unit tests), pr-20175 and issues 20123 and 20124 (`WorkloadReconciler` simplification), issue-14205 (in-cycle recompute metric), issue-14998 (same-cycle commitments ignored by reserve placement and victim selection), issue-20150 (MultiKueue pending Workload not dispatched to a reconnecting worker), issue-20158 (partial preemption docs request).

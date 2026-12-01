@@ -67,7 +67,7 @@
 - [[integration-argo-workflow]] — Argo Workflows.
 - [[integration-plain-pod]] — Plain Pods and PodGroups; a controller-owned same-named Workload is never finalized by a pod group, annotation or not.
 - [[integration-statefulset]] — **[Stable]** StatefulSet; uses pod scheduling gates instead of spec.suspend.
-- [[integration-spark]] — **[Alpha]** SparkApplication (Kubeflow Spark Operator v2).
+- [[integration-spark]] — **[Alpha]** SparkApplication (Kubeflow Spark Operator v2); `RestorePodSetsInfo` compares tolerations by value.
 
 ## Operator tooling
 
