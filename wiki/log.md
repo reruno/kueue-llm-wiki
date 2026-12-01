@@ -1158,3 +1158,24 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - `index.md`: blurbs for the pages above.
 
 **Left open / unverified**: the v0.19.15 and v0.20.8 changelogs are not in the wiki, so those release rows are missing; the release carrying pr-19940 and pr-19963 on main is assumed to be v0.21 and not confirmed (pr-19943 is confirmed in v0.19.16); the `DeactivationTarget` UTF-8 truncation follow-up (#20013) was not in this batch; open bugs listed under Method were not recorded as shipped behaviour.
+
+## 2026-12-01 — Ingest of data-collection 21784fb8b4984b76185af80a627a646eba91ffac: 8 issues, 45 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 21784fb8b4984b76185af80a627a646eba91ffac
+- **Method**: state (open / merged) and labels were read from each file's metadata. Read in full: pr-20013, issue-20010, pr-20023, pr-20015, pr-19978 (description), pr-19988 to pr-19992. Everything else was classified from title, state and labels. Diffs were not read. About 85% of the batch was excluded: release-prep and "Update main with the latest ..." PRs, dependency bumps (pr-19975/19976/19977), test refactors and feature-gate cleanup in tests (pr-19983, 19993, 19996, 19998, 20017, 20018, 20022, 20027 to 20030), release-automation and OWNERS changes (pr-19987, 20000, 20002, 20008, 20011, 20012; issue-19986, 19994, 19999, 20001, 20007), open or unmerged items (pr-19997, 20006 partial preemption with TAS, 20009 closed unmerged, 20005 closed unmerged; issue-20004 partial-preemption feature request, issue-20014 Spark cleanup), and website copies of docs fixes (pr-19985, 19995, 20019, 20020, 20021).
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-19986, issue-19994, issue-19999, issue-20001, issue-20004, issue-20007, issue-20010, issue-20014; pr-19975, pr-19976, pr-19977, pr-19978, pr-19979, pr-19980, pr-19981, pr-19982, pr-19983, pr-19984, pr-19985, pr-19987, pr-19988, pr-19989, pr-19990, pr-19991, pr-19992, pr-19993, pr-19995, pr-19996, pr-19997, pr-19998, pr-20000, pr-20002, pr-20003, pr-20005, pr-20006, pr-20008, pr-20009, pr-20011, pr-20012, pr-20013, pr-20015, pr-20016, pr-20017, pr-20018, pr-20019, pr-20020, pr-20021, pr-20022, pr-20023, pr-20024, pr-20025, pr-20026, pr-20027, pr-20028, pr-20029, pr-20030.
+
+**Pages updated (no new pages created)**
+- `admission-check.md`: `truncateMessage` now cuts at a rune boundary, so truncated condition (32768 B) and event (1024 B) messages stay valid UTF-8; cherry-pick map for the `DeactivationTarget` and UTF-8 fixes (pr-20013, issue-20010, pr-20023..20026).
+- `metrics.md`: `kueue_cohort_subtree_quota` / `kueue_cohort_subtree_resource_reservations` written under the cache read lock; picks to 0.21 and 0.20 (pr-20015, pr-20016). Mechanism inferred from the release note.
+- `dynamic-quota-orchestration.md`: handoff-after-subtree-changes fix backported to release-0.20 (pr-19978).
+- `dra.md`: docs corrections: `constraints`/`config`/`adminAccess` are accepted; both-paths DeviceClass use is intentional; counter/capacity mappings reject extended-resource requests (pr-19988, pr-19989).
+- `multikueue.md`: `incrementalDispatcherConfig` requires `dispatcherName: kueue.x-k8s.io/multikueue-dispatcher-incremental`, otherwise Kueue fails startup validation; `MultiKueueAdaptersForCustomJobs` is Beta/on (pr-19991, pr-19990).
+- `admission-fair-sharing.md`: example field is `resourceGroups`, not `resources` (pr-19991).
+- `wait-for-pods-ready.md`: docs now state default-enabled behaviour and the `DisableWaitForPodsReady` escape hatch (pr-19992).
+- `feature-gates.md`: docs-stage corrections for `WorkloadPriorityClassDefaulting`, `MultiKueueAdaptersForCustomJobs`, `TASMultiLayerTopology` (pr-19990).
+- `release-process.md`: v0.20.9 and v0.21.0 rows (prepare PRs merged 2026-11-30).
+- `index.md`: blurbs for the pages above.
+
+**Left open / unverified**: the v0.20.9 and v0.21.0 changelogs are not in the wiki, so those rows list no contents; whether pr-19978 is in v0.20.9 and which release carries the release-0.21 picks is not confirmed; the original pr-18771 (Cohort gauges) and pr-18594 were not read here; open items (partial preemption with TAS, release chatops bugs) were not recorded as shipped behaviour.

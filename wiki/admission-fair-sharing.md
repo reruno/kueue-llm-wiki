@@ -2,7 +2,7 @@
 
 **Summary**: Admission fair sharing orders workloads at admission time based on each LocalQueue's or ClusterQueue's historical resource consumption, ensuring teams that have used less get priority for new admissions — without requiring preemption.
 
-**Sources**: `raw/kueue/keps/4136-admission-fair-sharing/README.md`, `raw/kueue/keps/4136-admission-fair-sharing/kep.yaml`, pr-15000.md, pr-16034.md, pr-16241.md, issue-15221.md, issue-13602.md, pr-12786.md, pr-13844.md, pr-13621.md, pr-13481.md, pr-13433.md, pr-12946.md, raw/kueue/pkg/util/admissionfairsharing/admission_fair_sharing.go, raw/kueue/pkg/util/resource/resource.go, pr-18838.md, pr-19665.md, issue-18837.md
+**Sources**: pr-19991.md, `raw/kueue/keps/4136-admission-fair-sharing/README.md`, `raw/kueue/keps/4136-admission-fair-sharing/kep.yaml`, pr-15000.md, pr-16034.md, pr-16241.md, issue-15221.md, issue-13602.md, pr-12786.md, pr-13844.md, pr-13621.md, pr-13481.md, pr-13433.md, pr-12946.md, raw/kueue/pkg/util/admissionfairsharing/admission_fair_sharing.go, raw/kueue/pkg/util/resource/resource.go, pr-18838.md, pr-19665.md, issue-18837.md
 
 **Last updated**: 2026-12-01
 
@@ -132,6 +132,9 @@ Scheduling-equivalence hashing does not compose correctly with usage-based admis
 ## Sampling continues while the ClusterQueue is inactive (pr-19307, backports pr-19697 / pr-19698)
 
 A LocalQueue whose ClusterQueue was inactive (for example `stopPolicy: Hold`) stopped sampling its consumed usage, so a Workload that finished or was evicted in that window was undercounted once the ClusterQueue became active again. Sampling now continues while the ClusterQueue is inactive (source: pr-19697.md, pr-19698.md; flake issue-19705 covered the held-ClusterQueue test).
+
+**Docs fix (pr-19991).** The ClusterQueue example on the concept page used `resources:`; the field is `spec.resourceGroups` (source: pr-19991.md).
+
 
 ## Related pages
 
