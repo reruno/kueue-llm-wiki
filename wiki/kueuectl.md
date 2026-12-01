@@ -2,7 +2,7 @@
 
 **Summary**: `kueuectl` (installable as the `kubectl-kueue` plugin) is Kueue's CLI for day-to-day operator and user tasks: creating ClusterQueues and LocalQueues, listing/stopping/resuming workloads, draining queues, and passing `get`/`describe`/`edit`/`patch`/`delete` on Kueue resource types through to `kubectl`.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-15376.md, pr-16040.md, pr-16510.md, pr-16531.md, pr-16609.md, pr-16633.md, pr-16667.md, pr-16850.md, pr-16981.md, pr-17055.md, issue-17054.md; 2026-10-28 batch: pr-17708.md, issue-17707.md, pr-17818.md, pr-17829.md, pr-17830.md, `raw/kueue/cmd/kueuectl/app/passthrough/passthrough.go`, `raw/kueue/test/integration/singlecluster/kueuectl/passthrough_test.go`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`.; 2026-11-24 batch: pr-18174.md, pr-18054.md, pr-18057.md, pr-18075.md, pr-18197.md, pr-18138.md, pr-18296.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md; 2026-12-01 batch: pr-19943.md, issue-19942.md, pr-19966.md, pr-19967.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-15376.md, pr-16040.md, pr-16510.md, pr-16531.md, pr-16609.md, pr-16633.md, pr-16667.md, pr-16850.md, pr-16981.md, pr-17055.md, issue-17054.md; 2026-10-28 batch: pr-17708.md, issue-17707.md, pr-17818.md, pr-17829.md, pr-17830.md, `raw/kueue/cmd/kueuectl/app/passthrough/passthrough.go`, `raw/kueue/test/integration/singlecluster/kueuectl/passthrough_test.go`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`.; 2026-11-24 batch: pr-18174.md, pr-18054.md, pr-18057.md, pr-18075.md, pr-18197.md, pr-18138.md, pr-18296.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md; 2026-12-01 batch: pr-19943.md, issue-19942.md, pr-19966.md, pr-19967.md; 2026-12-01 (second) batch: pr-20041.md
 
 **Last updated**: 2026-12-01
 
@@ -77,6 +77,8 @@ Open inconsistency: `kueuectl create clusterqueue` validates resource-group over
 
 ## `list pods --for` fixes
 
+- **Mixed label/annotation Pod groups (pr-17909, picked to release-0.21 as pr-20041, merged 2026-11-30).** `kueuectl list pods --for pod/NAME` could omit group members when some members of one Pod group carried the group name in the `kueue.x-k8s.io/pod-group-name` label and others in the annotation. Fixed (release note: "CLI: Fixed a bug where `kueuectl list pods --for pod/NAME` could omit Pod group members when some members used the group-name label and others used the annotation"). The diff was not read, so the mechanism is not recorded; no pick to release-0.20 appears in this batch (source: pr-20041.md).
+
 - **Structured output is one `PodList`.** `-o json` / `-o yaml` used to print each matching Pod as a separate document, which is not valid JSON for `jq`; non-empty results are now wrapped in one `v1/PodList`, consistent with `list workload -o json`. Other output formats still print per Pod. Shipped in v0.20.0, backported to release-0.18/0.19 (source: pr-15376.md; backports pr-15518, pr-15520). Related v0.20.0 fixes: `list` with `-o yaml|json` spanning more than one page (`KUEUECTL_LIST_REQUEST_LIMIT`, default 100) merges all pages into one document (#15348), and `list pods` no longer treats any output format containing `wide` (for example a JSONPath expression) as `-o wide` (#15156) (source: CHANGELOG-0.20.md).
 
 `--for pod/NAME` derives its selector from the Pod integration's `PodLabelSelector()`, which formats `kueue.x-k8s.io/pod-group-name=<value>` without checking the label exists.
@@ -86,7 +88,7 @@ Open inconsistency: `kueuectl create clusterqueue` validates resource-group over
 
 ### Annotation-group scan warning (v0.21, pr-18174)
 
-Kubernetes filters on label selectors server-side but not on annotations, so `kueuectl list pods --for pod/NAME` for a Pod group named by the `kueue.x-k8s.io/pod-group-name` **annotation** lists Pods in scope and filters client-side. The command now prints a warning to stderr first, stating the scan scope and the supplied label/field selectors and suggesting `--selector` when none was given. The scan stays in the anchor Pod's namespace, including with `--all-namespaces`. Label-based groups and standalone Pods stay silent, and the selected Pods are unchanged. (An earlier variant, pr-18173, described an all-namespaces scan and was not merged; pr-17909, the mixed label/annotation fix, was also still unmerged at this snapshot.) (source: pr-18174.md)
+Kubernetes filters on label selectors server-side but not on annotations, so `kueuectl list pods --for pod/NAME` for a Pod group named by the `kueue.x-k8s.io/pod-group-name` **annotation** lists Pods in scope and filters client-side. The command now prints a warning to stderr first, stating the scan scope and the supplied label/field selectors and suggesting `--selector` when none was given. The scan stays in the anchor Pod's namespace, including with `--all-namespaces`. Label-based groups and standalone Pods stay silent, and the selected Pods are unchanged. (An earlier variant, pr-18173, described an all-namespaces scan and was not merged; pr-17909, the mixed label/annotation fix, was still unmerged at that snapshot; it has since merged, see below.) (source: pr-18174.md)
 
 ## `list` request limit
 

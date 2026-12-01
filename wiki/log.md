@@ -1179,3 +1179,16 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - `index.md`: blurbs for the pages above.
 
 **Left open / unverified**: the v0.20.9 and v0.21.0 changelogs are not in the wiki, so those rows list no contents; whether pr-19978 is in v0.20.9 and which release carries the release-0.21 picks is not confirmed; the original pr-18771 (Cohort gauges) and pr-18594 were not read here; open items (partial preemption with TAS, release chatops bugs) were not recorded as shipped behaviour.
+
+## 2026-12-01 — Ingest of data-collection ee454e3e09a6ff7ea9166d7c1120ed3955cd03c0: 2 issues, 13 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: ee454e3e09a6ff7ea9166d7c1120ed3955cd03c0
+- **Method**: all files were opened and their metadata and descriptions read. Diffs were not read. Nearly everything was excluded as cherry-pick bookkeeping, refactors, OWNERS or docs-site changes.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20042, issue-20045; pr-20031, pr-20032, pr-20033, pr-20034, pr-20035, pr-20036, pr-20037, pr-20038, pr-20039, pr-20040, pr-20041, pr-20043, pr-20044.
+
+**Pages updated (no new pages created)**
+- `kueuectl.md`: the mixed label/annotation Pod-group fix for `list pods --for pod/NAME` (pr-17909) is now merged and picked to release-0.21 (pr-20041). The earlier "unmerged" note was corrected.
+
+**Excluded**: pr-20031 (closed unmerged; duplicate of pr-20034), pr-20034 (release-0.20 `cmd/kueue/app` startup refactor, release-note-none), pr-20035/20037 (RayCluster `UpdatePodSets` refactor picks), pr-20036/20039 (`selectOptimalDomainSetToFit` refactor picks), pr-20040 (`findTopologyAssignment` refactor pick), pr-20038 (test feature-gate cleanup), pr-20032 (OWNERS alias for configurable-preemptions), pr-20033 (website pick of pr-19991, already recorded in the previous entry), pr-20044 (website docs on when best-effort-atomic sets `Provisioned=true`; the file holds no content beyond the title, so nothing was recorded).
+**Left open, not recorded as shipped**: issue-20045 (open bug: stale merged ProvisioningRequests after the pr-18627 fix; the PodSet merge fix itself was not read), issue-20042 and pr-20043 (open docs PR; its description says `partial-preemption` and `scheduling-assignment-planner` are Alpha-gated, so excluded).

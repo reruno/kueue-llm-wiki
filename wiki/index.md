@@ -71,7 +71,7 @@
 
 ## Operator tooling
 
-- [[kueuectl]] — The `kubectl-kueue` CLI, including pass-through commands and their aliases (`cohort`, `topology`); `delete workload` confirmation order; `--for TYPE/NAME` format validation.
+- [[kueuectl]] — The `kubectl-kueue` CLI, including pass-through commands and their aliases (`cohort`, `topology`); `delete workload` confirmation order; `--for TYPE/NAME` format validation; mixed label/annotation Pod-group listing fix.
 - [[visibility-api]] — Pending-workload visibility per ClusterQueue and LocalQueue.
 - [[metrics]] — Prometheus metrics surface; Cohort subtree gauges written under the cache read lock; custom metric labels, execution-time histograms, gauge-staleness fixes (relabeled terminating ClusterQueues), **[Alpha]** `MetricsAccessControl` for loopback scraping.
 - [[dashboard]] — KueueViz web UI; per-user SubjectAccessReview authz on WebSockets, auth-mode validation, shutdown behaviour.
