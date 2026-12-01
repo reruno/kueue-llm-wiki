@@ -2,9 +2,9 @@
 
 **Summary**: `kueuectl` (installable as the `kubectl-kueue` plugin) is Kueue's CLI for day-to-day operator and user tasks: creating ClusterQueues and LocalQueues, listing/stopping/resuming workloads, draining queues, and passing `get`/`describe`/`edit`/`patch`/`delete` on Kueue resource types through to `kubectl`.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-15376.md, pr-16040.md, pr-16510.md, pr-16531.md, pr-16609.md, pr-16633.md, pr-16667.md, pr-16850.md, pr-16981.md, pr-17055.md, issue-17054.md; 2026-10-28 batch: pr-17708.md, issue-17707.md, pr-17818.md, pr-17829.md, pr-17830.md, `raw/kueue/cmd/kueuectl/app/passthrough/passthrough.go`, `raw/kueue/test/integration/singlecluster/kueuectl/passthrough_test.go`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`.; 2026-11-24 batch: pr-18174.md, pr-18054.md, pr-18057.md, pr-18075.md, pr-18197.md, pr-18138.md, pr-18296.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-15376.md, pr-16040.md, pr-16510.md, pr-16531.md, pr-16609.md, pr-16633.md, pr-16667.md, pr-16850.md, pr-16981.md, pr-17055.md, issue-17054.md; 2026-10-28 batch: pr-17708.md, issue-17707.md, pr-17818.md, pr-17829.md, pr-17830.md, `raw/kueue/cmd/kueuectl/app/passthrough/passthrough.go`, `raw/kueue/test/integration/singlecluster/kueuectl/passthrough_test.go`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`.; 2026-11-24 batch: pr-18174.md, pr-18054.md, pr-18057.md, pr-18075.md, pr-18197.md, pr-18138.md, pr-18296.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md; 2026-12-01 batch: pr-19943.md, issue-19942.md, pr-19966.md, pr-19967.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -99,6 +99,10 @@ Kubernetes filters on label selectors server-side but not on annotations, so `ku
 ## Ownership and test conventions
 
 `cmd/kueuectl` has `kueuectl-approvers` (mbobrovskyi, since pr-17846) and `kueuectl-reviewers` (henry3260 self-nominated, pr-18057) aliases, also applied to the kueuectl docs and test OWNERS (pr-18075). Tests were reshaped: the pass-through table became independent scenarios, a shared in-process execution helper exists (pr-18197), the create-clusterqueue tests use a single `wantErr` string and inline error sentinels (pr-18138, pr-18296), and the CI builds `kueuectl` only for test targets that run it. (source: pr-18057.md, pr-18075.md, pr-18197.md, pr-18138.md, pr-18296.md)
+
+## `--for` format validation
+
+`decodeResourceTypeName` (`cmd/kueuectl/app/list/helpers.go`) used to return `found = true` for `--for job/` or `--for /name`, so the list commands queried with `metadata.name=""` and printed a misleading "No resources found". It now requires both the TYPE and NAME parts to be non-empty. `list workload` and `list pods` share one error, `invalid value '%s' used in --for flag; value must be in the format TYPE[.API-GROUP]/NAME` (`list workload` previously used a different message). Released on main in pr-19943 and picked to release-0.20 and release-0.19 (pr-19966, pr-19967; in v0.19.16) (source: pr-19943.md, issue-19942.md, issue-19873.md).
 
 ## `list workload --for`
 

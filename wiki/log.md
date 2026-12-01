@@ -1140,3 +1140,21 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - `index.md`: CVE count and updated blurbs for the pages above.
 
 **Left open / unverified**: the originals pr-19070, 18834, 18770, 19268, 19307 and 19302 were described from their release-branch cherry-picks, not read; issue-19706 (MultiKueue `managedBy` not set for a Job created while its LocalQueue is held) was closed on 2026-12-01 but its fix PR is not in this batch, so it is not recorded as shipped; the release carrying pr-19806/19818 is assumed to be v0.21 (main) and not confirmed; the `PreemptionLimit` API field names were not recorded because only controller and scheduler PRs were read.
+
+## 2026-12-01 — Ingest of data-collection 1e4322c2a0ec84496be7281368c0b4ac9fe54c5c: 39 issues, 76 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 1e4322c2a0ec84496be7281368c0b4ac9fe54c5c
+- **Method**: state (open / merged) was read from each file's metadata. Only merged PRs with a user-facing release note, plus closed issues they fix, were used as shipped behaviour. About 85% of the batch was excluded: open PRs and issues (including open bug reports such as issue-19953/19954 partial preemption, 19971, 19933/19934, 19935/19936, 19937/19938, 19944/19945, 19946/19947, 19931/19932, 19907/19909, 19884/19885, 19970, 19972), test, flake, lint, Helm and CI PRs, refactors ("Simplify ...", "Split ... into helpers"), KEP/docs PRs, reviewer nominations, release-checklist mechanics, release-branch cherry-picks of fixes already recorded, and Alpha-only work (pr-19877 `scheduling-assignment-planner` annotation under `SchedulerLibraryDeepIntegration`; pr-19867/19870/19929/19927 `PreemptionLimit`).
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-15525, 19862, 19863, 19873, 19875, 19876, 19883, 19884, 19886, 19893, 19895, 19900, 19902, 19905, 19907, 19914, 19917, 19918, 19920, 19923, 19924, 19925, 19931, 19933, 19935, 19937, 19939, 19942, 19944, 19946, 19948, 19953, 19955, 19962, 19970, 19971, 19972, 19973; pr-19864 through pr-19969 and pr-19974 as listed in the task (all 76 PRs). Read in full: pr-19940, 19943, 19963, 19965, 19957, 19890; issue-19962, issue-19873 (changelog). pr-19877 read for its description. The rest were classified from title, state and labels only. Diffs were not read.
+
+**Pages updated (no new pages created)**
+- `scheduler-internals.md`: the scheduling hash now includes the resolved TAS spreading selector, namespace and PodSet group; failure scenario and the rule that any placement-relevant input must be hashed (pr-19963, issue-19962).
+- `topology-aware-scheduling.md`: cross-reference bullet for the spreading / `SchedulingEquivalenceHashing` interaction.
+- `admission-check.md`: `SetDeactivationTarget` truncates its message to the 32768-byte CRD limit; an over-long rejected-check message used to leave the Workload active and holding quota (pr-19940, issue-19939).
+- `kueuectl.md`: new `--for` format validation section (empty type or name rejected; one shared error for `list workload` and `list pods`; picks to 0.20 / 0.19) (pr-19943, issue-19942).
+- `wait-for-pods-ready.md`, `feature-gates.md`: `DisableWaitForPodsReady` deprecation announced in 0.21, removal moved from 0.21 to 0.23 (pr-19965, ACTION REQUIRED).
+- `release-process.md`: v0.19.16 (2026-11-30) row (issue-19873).
+- `index.md`: blurbs for the pages above.
+
+**Left open / unverified**: the v0.19.15 and v0.20.8 changelogs are not in the wiki, so those release rows are missing; the release carrying pr-19940 and pr-19963 on main is assumed to be v0.21 and not confirmed (pr-19943 is confirmed in v0.19.16); the `DeactivationTarget` UTF-8 truncation follow-up (#20013) was not in this batch; open bugs listed under Method were not recorded as shipped behaviour.

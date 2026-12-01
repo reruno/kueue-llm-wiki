@@ -2,9 +2,9 @@
 
 **Summary**: An AdmissionCheck is a pluggable gate that runs after QuotaReservation and before the Workload is `Admitted`. Checks can gate on capacity (ProvisioningRequest / cluster-autoscaler), dispatch ([[multikueue]]), or any custom condition. A [[cluster-queue]] lists the checks it requires; each must pass for the Workload to proceed.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/` (this update: pr-16514.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`., pr-18116.md, pr-18021.md, issue-17899.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/` (this update: pr-16514.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`., pr-18116.md, pr-18021.md, issue-17899.md; 2026-12-01 batch: pr-19940.md, issue-19939.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -57,6 +57,8 @@ A check can populate `status.admissionChecks[].podSetUpdates` with extra labels,
 | `Retry` check, evicted | evicting | skipped | unchanged — still skipped |
 
 The guard is *moved* rather than deleted because a `Retry` must not evict a Workload that is already being evicted. Rejection is terminal, and `SetDeactivationTarget` writes a condition whose consumer flips `spec.Active=false` independently of `Evicted`; `apimeta.SetStatusCondition` makes repeat reconciles a no-op, so no extra API requests. Easiest to hit under [[multikueue]] — a worker-side eviction flips the MultiKueue check to `Retry`, which evicts the manager Workload and resets every check to `Pending` — but the handling is not MultiKueue-specific.
+
+**`DeactivationTarget` message truncation** (source: pr-19940.md, fixes issue-19939.md; merged 2026-11-30). When checks are rejected, the workload controller builds the `DeactivationTarget` condition message from *every* rejected check's message, and each check message can already be up to 32768 bytes. `workload.SetDeactivationTarget` stored the message untruncated, so it could exceed the CRD `maxLength: 32768`; the API server then rejected the status patch on every retry and the Workload was never deactivated, staying active with its quota reserved. `SetDeactivationTarget` now passes the message through `api.TruncateConditionMessage`, like every other condition setter in `pkg/workload/workload.go`. The MultiKueue workload reconciler therefore no longer truncates its `Evicted on manager: ...` message itself (stored text unchanged). Invariant for new condition setters: truncate through `api.TruncateConditionMessage`. A rune-boundary (valid UTF-8) fix for the truncation helper was split into a separate PR (#20013, not in this batch).
 
 Follow-up [[pr-14874]] fixed the matching reactivation path for derived `DeactivatedDueTo<Cause>` reasons; see [[workload#Reactivation matches deactivation reasons by prefix]].
 
