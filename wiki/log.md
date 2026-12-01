@@ -1209,3 +1209,20 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 
 **Excluded**: DRA docs picks pr-20066, 20067, 20074, 20078 (already recorded in the previous ingest from pr-19988/19989); pr-20051 (release-0.21 refactor of an Alpha PreemptionLimit matcher); pr-20057, 20058, 20085, 20086, 20091, 20090, 20072 (refactors, typos); pr-20047, 20050, 20055, 20056, 20082, 20087, 20088 (cleanup, release automation, flake and CI fixes); pr-20060 (docs for the Alpha CapacityBuffer admission check, gate `CapacityBufferACC`); release tracker issue-20093 (v0.20.10).
 **Left open, not recorded as shipped**: pr-20048 (`--cohort` flag for `list clusterqueue`), pr-20064 and issue-20062 (ConcurrentAdmission variants created after parent deletion), pr-20065 (kueuectl Forbidden on pendingworkloads), pr-20069 (configurable-preemption init errors in status), pr-20094, pr-20095 and issue-20096 (elastic-job slice and pod-template bugs), pr-20061 (PDB-aware preemption, WIP), pr-20052 (KEP), pr-20079 (DRA CEL docs), issue-20059 and issue-20092 (elastic batching request). The v0.20.10 / v0.21.1 release contents are not known, so no release-process row was added.
+
+## 2026-12-01 — Ingest of data-collection 1aec50fb4ab23a78530d48a9178f2bcbb3ee9619: 6 issues, 18 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 1aec50fb4ab23a78530d48a9178f2bcbb3ee9619
+- **Method**: state, labels and release notes read from each file's metadata; pr-20113 and its pick pr-20118 were read in full. Diffs were not read. Over 90% of the batch was excluded (open items, refactors, dependency bumps, test/CI changes).
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-13702, 15009, 20099, 20100, 20105, 20106; pr-20097, 20098, 20101, 20102, 20103, 20104, 20107, 20108, 20109, 20110, 20111, 20112, 20113, 20114, 20115, 20116, 20117, 20118.
+
+**Pages updated (no new pages created)**
+- `multikueue.md`: new section: job webhooks default `spec.managedBy` for a job created in a held LocalQueue by resolving the ClusterQueue through the scheduler cache (pr-20113, pick pr-20118; fixes issue-19706).
+- `job-framework-interface.md`: `ApplyDefaultForManagedBy` now resolves the ClusterQueue via the cache, not the queue manager.
+- `local-queue.md`: note that held LocalQueues are absent from the queue manager but present in the cache.
+- `cache-architecture.md`: new section on `Cache.ClusterQueueForLocalQueue`.
+- `index.md`: `multikueue` blurb extended.
+
+**Excluded**: pr-20098, 20107, 20110, 20112, 20114, 20115 (refactors: cache snapshot, flavor assigner, scheduler `processEntry`, moving evict/finish into the workload package, evaluator TODO), pr-20109 (evaluator test), pr-20101, 20102, 20103 (dependency bumps), pr-20108 (OWNERS), pr-20116 (docs for the Alpha CapacityBuffer admission check), pr-20117 and issue-20100 (e2e NetworkPolicy flake), pr-20104 (KueueViz test fixture, open), issue-20105 and 20106 (unit-test chores), issue-20099 (v0.21.1 release tracker).
+**Left open, not recorded as shipped**: pr-20097 (batching elastic-job scale-ups), pr-20111 (KEP), issue-13702 (WAS preemption-simulation tracking), issue-15009 (strict TAS prebuilt Workload equivalence gate request).

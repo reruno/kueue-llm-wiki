@@ -158,6 +158,10 @@ With `CustomMetricLabels`, the scheduler cache stores a Workload's custom-label 
 
 The queue manager keeps popped ("inflight") Workloads keyed by `workload.Reference` per ClusterQueue rather than a single slot (pr-15844; dump includes inflight state), and a per-ClusterQueue `lqWeights` map (default `1.0`) used by both the heap comparator and the visibility snapshot; `Snapshot()` clones it under the read lock ([[fair-sharing#LocalQueue weight lookup: one cached path for heap and snapshot (AFS ordering)]]). `PopFrom` and `HasQueuedWorkloads` share one helper for "look up the ClusterQueue and check it is active" (pr-15994). The queue cache also feeds `kueue_unadmitted_workloads` ([[unadmitted-workloads-observability]]).
 
+## `Cache.ClusterQueueForLocalQueue` (pr-20113)
+
+Resolves a LocalQueue to its ClusterQueue from the scheduler cache. Unlike the queue manager, which removes LocalQueues with `stopPolicy` `Hold`/`HoldAndDrain`, the cache still has them. Job webhooks use it for `managedBy` defaulting so held queues are handled (source: pr-20113.md; see [[multikueue]]).
+
 ## Debugging cache state
 
 The `pkg/debugger` package can dump the in-memory cache state. This is exposed via the Kueue manager's debug HTTP endpoint when enabled. Useful for diagnosing why the scheduler's view of quota doesn't match what you see in `kubectl get clusterqueue -o yaml`. (source: pkg/scheduler/scheduler.go)

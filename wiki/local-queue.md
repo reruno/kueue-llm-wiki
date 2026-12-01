@@ -64,6 +64,8 @@ LocalQueue names are namespace-scoped, so `spec.queueName` alone is **not** an i
 
 A Workload that already holds a quota reservation is tied to the ClusterQueue in `status.admission.clusterQueue`, not to its LocalQueue. Since pr-16728 the queue manager resolves such a Workload's ClusterQueue from that field, and ClusterQueue events also enqueue Workloads found through the `status.admission.clusterQueue` index. So putting the ClusterQueue in `HoldAndDrain` now evicts admitted Workloads even when their LocalQueue is held (`stopPolicy: Hold`) or was deleted (source: pr-16728.md). See [[cluster-queue#Stop policies]].
 
+**A held LocalQueue is invisible to the queue manager but not to the cache.** The webhook that defaults `spec.managedBy` for [[multikueue]] therefore resolves the ClusterQueue with `Cache.ClusterQueueForLocalQueue` (scheduler cache, keeps held LocalQueues). Using the queue manager made jobs created during a hold miss `managedBy`, which is immutable, so MultiKueue rejected their Workloads after resume (source: pr-20113.md, pr-20118.md).
+
 ## Pending counts per LocalQueue are tracked incrementally
 
 The LocalQueue pending-workload metric no longer scans the whole ClusterQueue on every queue change; the queue manager keeps per-LocalQueue active and inadmissible counts, and per-LocalQueue custom-label breakdowns with `CustomMetricLabels` (pr-17414, pr-17448; fixes issue-17412). See [[cache-architecture#Queue manager: per-LocalQueue pending counts (pr-17414, pr-17448)]] and [[metrics]].
