@@ -2,7 +2,7 @@
 
 **Summary**: ProvisioningRequest is the canonical [[admission-check]] that gates admission on node availability. Kueue creates a `ProvisioningRequest` (Cluster Autoscaler API) per Workload; when the autoscaler reports `Provisioned=True`, the check passes and the Workload can be admitted. It is how Kueue interoperates with cluster autoscalers to acquire GPU-class (or otherwise scarce) capacity just-in-time instead of forcing those nodes to sit idle.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md; pr-19633.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, pr-20068.md, pr-20070.md, issue-20045.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md; pr-19633.md
 
 **Last updated**: 2026-12-01
 
@@ -97,6 +97,12 @@ After quota reservation the provisioning controller creates a ProvisioningReques
 ## PodTemplate ownership transfer survives informer-cache lag (pr-19803, fixes issue-19774)
 
 After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` moves the PodTemplate's controller owner from the Workload to the ProvisioningRequest. It used to look the PodTemplate up in the informer cache and ignore NotFound, and nothing re-triggered a reconcile because PodTemplates were not watched, so the template could stay owned by the Workload and outlive its ProvisioningRequest. Now `ensurePodTemplate` and `createProvisioningRequest` **return** the PodTemplates they create or select and the transfer uses those objects, and the controller watches PodTemplates with `.Owns(&corev1.PodTemplate{})` so a later event retries a failed ownership update. The existing get/list/watch RBAC suffices (source: pr-19803.md, pr-19712.md).
+
+## `IdenticalWorkloadSchedulingRequirements` merge compares limits-derived requests (pr-18627)
+
+With `ProvisioningRequestConfig.spec.podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets with identical scheduling requirements are merged into one ProvisioningRequest PodSet. The merge compared only explicit container requests. A resource set **only in container limits** (typically a GPU, where Kubernetes derives the request from the limit) was ignored, so two PodSets with equal explicit requests but a GPU in only one PodSet's limits were wrongly merged and the autoscaler was asked for the wrong capacity. The controller now takes requests from limits (via `utilresource`) before comparing, so such PodSets stay separate and the ProvisioningRequest gets one PodTemplate each. This matters because some cluster autoscalers accept only one PodTemplate per ProvisioningRequest. Backported to release-0.21 (pr-20068) and release-0.20 (pr-20070); the release-0.20 pick differs only in imports (source: pr-20068.md, pr-20070.md).
+
+**Known gap (open, issue-20045):** the fix only affects requests created after it. A *pending* ProvisioningRequest created by an older Kueue is reused on reconcile and keeps the incorrectly merged PodSets after upgrade. Detecting and repairing those, while leaving live bookings undisturbed, has been requested but is not shipped (source: issue-20045.md).
 
 ## Related pages
 

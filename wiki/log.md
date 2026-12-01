@@ -1192,3 +1192,20 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 
 **Excluded**: pr-20031 (closed unmerged; duplicate of pr-20034), pr-20034 (release-0.20 `cmd/kueue/app` startup refactor, release-note-none), pr-20035/20037 (RayCluster `UpdatePodSets` refactor picks), pr-20036/20039 (`selectOptimalDomainSetToFit` refactor picks), pr-20040 (`findTopologyAssignment` refactor pick), pr-20038 (test feature-gate cleanup), pr-20032 (OWNERS alias for configurable-preemptions), pr-20033 (website pick of pr-19991, already recorded in the previous entry), pr-20044 (website docs on when best-effort-atomic sets `Provisioned=true`; the file holds no content beyond the title, so nothing was recorded).
 **Left open, not recorded as shipped**: issue-20045 (open bug: stale merged ProvisioningRequests after the pr-18627 fix; the PodSet merge fix itself was not read), issue-20042 and pr-20043 (open docs PR; its description says `partial-preemption` and `scheduling-assignment-planner` are Alpha-gated, so excluded).
+
+## 2026-12-01 — Ingest of data-collection f582e415d634e37af7eb73b9fb42e1d13de2795b: 1 CVE, 12 issues, 48 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: f582e415d634e37af7eb73b9fb42e1d13de2795b
+- **Method**: state and labels were read from each file's metadata; the release notes and descriptions of the merged bug-fix PRs and the CVE were read. Diffs were not read. About 90% of the batch was excluded: open items, cherry-pick bookkeeping, refactors, test/CI changes and docs for Alpha features.
+- **Source files analysed**: raw/cve/CVE-2026-102735.md; raw/github/kubernetes-sigs__kueue/issue-20046, 20049, 20059, 20062, 20071, 20080, 20081, 20083, 20089, 20092, 20093, 20096; pr-20047, 20048, 20050, 20051, 20052, 20053, 20054, 20055, 20056, 20057, 20058, 20060, 20061, 20063, 20064, 20065, 20066, 20067, 20068, 20069, 20070, 20072, 20073, 20074, 20075, 20076, 20077, 20078, 20079, 20082, 20084, 20085, 20086, 20087, 20088, 20090, 20091, 20094, 20095. For pr-20068, 20070, 20076 and 20077 the originals pr-19266 and issue-15463 / issue-20045 were also read.
+
+**Pages updated (no new pages created)**
+- `provisioning-request.md`: new section: `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements` now compares limits-derived requests before merging PodSets (picks pr-20068, pr-20070), plus the open gap that pending requests created before the fix are not repaired (issue-20045).
+- `integration-plain-pod.md`: follow-up to the pod-group foreign-Workload guard: the `is-group-workload` annotation no longer exempts a controller-owned Workload from `ListChildWorkloads` (pr-19266; picks pr-20076, pr-20077). The older "lacks marker and has controller reference" description is marked as superseded.
+- `scheduler-internals.md`: TAS spreading-in-hash fix cherry-picked to release-0.21 / 0.20 (pr-20053, pr-20054).
+- `security.md`: CVE-2026-102735 (mcp-server-kubernetes SSE DNS rebinding, CWE-346, High 7.5); corpus 881 → 882, High 330 → 331; no Kueue impact.
+- `index.md`: blurbs for the pages above and the new corpus count.
+
+**Excluded**: DRA docs picks pr-20066, 20067, 20074, 20078 (already recorded in the previous ingest from pr-19988/19989); pr-20051 (release-0.21 refactor of an Alpha PreemptionLimit matcher); pr-20057, 20058, 20085, 20086, 20091, 20090, 20072 (refactors, typos); pr-20047, 20050, 20055, 20056, 20082, 20087, 20088 (cleanup, release automation, flake and CI fixes); pr-20060 (docs for the Alpha CapacityBuffer admission check, gate `CapacityBufferACC`); release tracker issue-20093 (v0.20.10).
+**Left open, not recorded as shipped**: pr-20048 (`--cohort` flag for `list clusterqueue`), pr-20064 and issue-20062 (ConcurrentAdmission variants created after parent deletion), pr-20065 (kueuectl Forbidden on pendingworkloads), pr-20069 (configurable-preemption init errors in status), pr-20094, pr-20095 and issue-20096 (elastic-job slice and pod-template bugs), pr-20061 (PDB-aware preemption, WIP), pr-20052 (KEP), pr-20079 (DRA CEL docs), issue-20059 and issue-20092 (elastic batching request). The v0.20.10 / v0.21.1 release contents are not known, so no release-process row was added.

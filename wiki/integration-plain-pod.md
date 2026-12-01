@@ -2,9 +2,9 @@
 
 **Summary**: The plain-Pod integration lets Kueue govern Pods that aren't owned by a supported higher-level controller. Kueue attaches a scheduling gate at Pod admission-webhook time, creates a Workload, and removes the gate once the Workload is admitted. Groups of related Pods can be treated as a gang using the `kueue.x-k8s.io/pod-group-name` label — a "PodGroup."
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-13014.md, pr-13945.md, pr-17123.md, pr-17124.md, pr-16358.md, pr-16365.md, pr-16385.md, pr-17077.md, pr-17087.md, issue-16517.md, pr-17053.md, pr-17173.md, pr-17204.md, issue-16901.md, pr-17454.md, pr-17501.md, pr-17505.md, pr-16044.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/controller/jobs/pod/pod_controller.go, raw/kueue/pkg/features/kube_features.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-17420.md, pr-17738.md, raw/kueue/pkg/controller/jobs/pod/pod_multikueue_adapter.go, pr-18266.md, pr-16156.md, pr-18195.md, issue-18154.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-13014.md, pr-19266.md, pr-20076.md, pr-20077.md, pr-13945.md, pr-17123.md, pr-17124.md, pr-16358.md, pr-16365.md, pr-16385.md, pr-17077.md, pr-17087.md, issue-16517.md, pr-17053.md, pr-17173.md, pr-17204.md, issue-16901.md, pr-17454.md, pr-17501.md, pr-17505.md, pr-16044.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/controller/jobs/pod/pod_controller.go, raw/kueue/pkg/features/kube_features.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-17420.md, pr-17738.md, raw/kueue/pkg/controller/jobs/pod/pod_multikueue_adapter.go, pr-18266.md, pr-16156.md, pr-18195.md, issue-18154.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -68,7 +68,7 @@ It never *deletes* the victim — the damage is Finish + de-finalize. The victim
 - Pods with `SuspendedByParentAnnotation` (`suspendByParent` gates the Pod but deliberately skips `AddFinalizer`);
 - namespace/pod-selector-excluded Pods, and Pods created while the webhook was down.
 
-**The fix.** `ListChildWorkloads` refuses a Workload that **lacks the `kueue.x-k8s.io/is-group-workload` marker *and* carries a controller reference**. `NewGroupWorkload` always stamps the marker, and a pod group only ever adds *non-controller* owner references, so a controller reference means the Workload belongs to someone else.
+**The fix (as first landed; the marker exemption was later removed, see the follow-up below).** `ListChildWorkloads` refuses a Workload that **lacks the `kueue.x-k8s.io/is-group-workload` marker *and* carries a controller reference**. `NewGroupWorkload` always stamps the marker, and a pod group only ever adds *non-controller* owner references, so a controller reference means the Workload belongs to someone else.
 
 Two design points worth remembering:
 
@@ -76,6 +76,8 @@ Two design points worth remembering:
 - The predicate needs **both** conditions. Checking only the marker would regress user-supplied **prebuilt pod-group Workloads**: the prebuilt branch bypasses `FindMatchingWorkloads`, and `isOrphanedWorkload` returns false while owner refs exist, so `finalizeWorkloads` is the only thing that removes their `resource-in-use` finalizer — they would leak it forever.
 
 See [[security-code-patterns]]: a client-supplied string used as a cross-object primary key is the pattern.
+
+**Follow-up: the marker no longer exempts a foreign controller owner (pr-19266, fixes issue-15463).** The `is-group-workload` annotation can be set by whoever creates a Workload, so it is not proof of ownership. A same-named Workload carrying the annotation *and* a controller reference to another object still had its `resource-in-use` finalizer removed (and its quota released) when an emptied pod group of that name was finalized. `Pod.ListChildWorkloads` now drops the annotation exemption: **any controller-referenced Workload is treated as not owned by the pod group**, because a pod group only adds non-controller owner references (`EnsureWorkloadOwnedByAllMembers`), prebuilt Workloads included. `ComposableJob.ListChildWorkloads` is now documented as returning only Workloads the job owns, so an empty result does not mean no Workload with that name exists. Unchanged: `FindMatchingWorkloads` still adopts any Workload with the annotation, controller reference or not; `FinalizeTerminatingPodGroups` reads the Workload by name in `Load` and so still keeps the group from being finalized. Gate: `PodIntegrationValidateGroupOwner` (Beta, default on); with it off, the foreign Workload is finalized as before. Backported to release-0.21 (pr-20076) and release-0.20 (pr-20077) (source: pr-19266.md, pr-20076.md, pr-20077.md).
 
 ### How the fix got there: merge, revert, re-land
 
