@@ -2,9 +2,9 @@
 
 **Summary**: `PreemptionConfig` (KEP-13396, `kueue.x-k8s.io/v1alpha1`, cluster-scoped) lets an administrator declare extra preemption rules with triggers and candidate selectors; a [[cluster-queue]] opts in through an annotation. **Alpha, feature gate `ConfigurablePreemptions`, off by default, new in v0.20.** Rules add *fallback candidates* on top of the classical and fair-sharing algorithms; they never replace them.
 
-**Sources**: pr-15889.md, pr-15913.md, pr-15992.md, pr-16062.md, pr-16124.md, pr-16130.md, pr-16139.md, pr-16202.md, pr-16208.md, pr-16269.md, pr-16324.md, issue-15892.md, issue-15893.md, issue-16295.md, raw/kueue/apis/kueue/v1alpha1/preemptionconfig_types.go, raw/kueue/pkg/scheduler/preemption/config/, raw/kueue/keps/13396-configurable-preemptions/README.md, pr-16374.md, pr-16390.md, pr-16598.md, pr-17091.md, pr-16695.md, pr-16343.md, pr-17216.md, pr-17128.md, pr-16684.md, pr-17019.md, pr-17746.md, raw/kueue/pkg/scheduler/preemption/config/filters/priority_filters.go, raw/kueue/pkg/scheduler/preemption/config/filters/factory.go, raw/kueue/pkg/scheduler/preemption/config/evaluator.go, pr-18271.md, pr-19011.md
+**Sources**: pr-15889.md, pr-15913.md, pr-15992.md, pr-16062.md, pr-16124.md, pr-16130.md, pr-16139.md, pr-16202.md, pr-16208.md, pr-16269.md, pr-16324.md, issue-15892.md, issue-15893.md, issue-16295.md, raw/kueue/apis/kueue/v1alpha1/preemptionconfig_types.go, raw/kueue/pkg/scheduler/preemption/config/, raw/kueue/keps/13396-configurable-preemptions/README.md, pr-16374.md, pr-16390.md, pr-16598.md, pr-17091.md, pr-16695.md, pr-16343.md, pr-17216.md, pr-17128.md, pr-16684.md, pr-17019.md, pr-17746.md, raw/kueue/pkg/scheduler/preemption/config/filters/priority_filters.go, raw/kueue/pkg/scheduler/preemption/config/filters/factory.go, raw/kueue/pkg/scheduler/preemption/config/evaluator.go, pr-18271.md, pr-19011.md, pr-17600.md, pr-19673.md, pr-19686.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -143,6 +143,17 @@ Part 1 of the time-based-filter work (issue-13396): plumbing so a Workload is re
 ## Retry inadmissible Workloads when a PreemptionConfig changes (pr-19011)
 
 A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`); label- and annotation-only updates are ignored. It only touches in-memory queues, so it runs on every replica (`NeedLeaderElection: false`) (source: pr-19011.md).
+
+## Time constraints (`timeConstraints`, Alpha, v0.21 development; pr-17600, pr-19673, docs pr-19686)
+
+A candidate selector can carry `timeConstraints` with `execution` and/or `sinceCreation` (at least one is required; when both are set a candidate must satisfy both, logical AND). Each constraint takes `minSeconds`, `maxSeconds` and `comparison`. Fields inside one constraint are ANDed, and `minSeconds` must be `<= maxSeconds` when both are set. Both filters feed the `WLTimeFilters` / retry-time plumbing above (*Timed requeue*).
+
+- **`execution`**: cumulative time in the `Admitted` state, i.e. `status.accumulatedPastExecutionTimeSeconds` plus the time since the current `Admitted` transition. Gotcha: because earlier admissions count, `execution.minSeconds` is **not** a grace period per admission. A Workload that ran for two minutes before an eviction can be preempted immediately after readmission.
+- **`sinceCreation`** (`NewSinceCreationFilter`, pr-19673): age measured from `metadata.creationTimestamp` to the preemption evaluation. A candidate younger than `minSeconds` is rejected and the filter returns the time it becomes eligible, which arms the timed requeue. Unsupported `comparison` values are rejected. `comparison: LessThan` selects only candidates created more recently than the preemptor.
+- Protection applies **only** to candidates selected by a config that sets `timeConstraints`. A peer ClusterQueue's rule with `scope: AnyClusterQueue` and no constraints can still pick a protected Workload, and `reclaimWithinCohort: Never` or `borrowWithinCohort.policy: Never` on the peer does not block that path. To protect across queues, every rule that can select the Workload must set the same constraints. To keep classical preemption from bypassing them, also set `spec.preemption.withinClusterQueue: Never` on the protected queue.
+- When time constraints (or exhausted `PreemptionLimit` windows) are the only thing blocking candidates, the scheduler computes the earliest `retryAt` across all evaluated flavors and skipped candidates and requeues the Workload then.
+
+The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `PreemptionConfig` candidates are appended tier by tier (`Always`, then `InsufficientQuota`, then `QuotaFeasibleAndInsufficientTopology`) **after** classical/fair-sharing candidates, not merged with them. `PreemptionLimit` (`ConfigurablePreemptionLimits`) was still being wired on main and is not described here (source: pr-19673.md, pr-19686.md).
 
 ## Related pages
 

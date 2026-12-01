@@ -32,12 +32,12 @@
 - [[queueing-strategy]] — StrictFIFO vs BestEffortFIFO and priority-within-queue behavior.
 - [[preemption]] — Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing.
 - [[fair-sharing]] — DRF-style sharing of unused quota across a cohort; preemption strategies, final-target verification, partial-borrowing loop fix, weighted-share edge cases, equal-share Cohort tie-break.
-- [[admission-fair-sharing]] — **[Beta]** Admission-time ordering by historical usage; fairness without preemption.
+- [[admission-fair-sharing]] — **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix.
 - [[borrowing-and-lending]] — Borrowing limits, lending limits, and how cohorts redistribute idle capacity.
 - [[workload-priority]] — PriorityClass vs WorkloadPriorityClass, priority-sorting within cohort.
 - [[preemption-cost]] — **[Alpha]** External controllers dynamically boost a workload's effective priority via annotation.
 - [[wait-for-pods-ready]] — WaitForPodsReady config, defaults, per-workload override, unscheduled timeout, succeeded pods counted as ready.
-- [[configurable-preemptions]] — PreemptionConfig API, evaluator, candidate filters including `priorityClassSelector`, eviction reasons, RBAC (Alpha, 0.20).
+- [[configurable-preemptions]] — PreemptionConfig API, evaluator, candidate filters including `priorityClassSelector` and `timeConstraints`, eviction reasons, RBAC (Alpha, 0.20).
 - [[dynamic-quota-orchestration]] — DQO / CapacityProvider: externally orchestrated flavor quota, per-flavor resource limit, `ObservedGeneration` contract (Alpha).
 - [[unadmitted-workloads-observability]] — Tiered QuotaReserved reasons and pending-workload gauges.
 - [[gang-scheduling]] — All-or-nothing admission via WaitForPodsReady and scheduler ordering.

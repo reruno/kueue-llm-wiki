@@ -2,9 +2,9 @@
 
 **Summary**: Admission fair sharing orders workloads at admission time based on each LocalQueue's or ClusterQueue's historical resource consumption, ensuring teams that have used less get priority for new admissions — without requiring preemption.
 
-**Sources**: `raw/kueue/keps/4136-admission-fair-sharing/README.md`, `raw/kueue/keps/4136-admission-fair-sharing/kep.yaml`, pr-15000.md, pr-16034.md, pr-16241.md, issue-15221.md, issue-13602.md, pr-12786.md, pr-13844.md, pr-13621.md, pr-13481.md, pr-13433.md, pr-12946.md, raw/kueue/pkg/util/admissionfairsharing/admission_fair_sharing.go, raw/kueue/pkg/util/resource/resource.go
+**Sources**: `raw/kueue/keps/4136-admission-fair-sharing/README.md`, `raw/kueue/keps/4136-admission-fair-sharing/kep.yaml`, pr-15000.md, pr-16034.md, pr-16241.md, issue-15221.md, issue-13602.md, pr-12786.md, pr-13844.md, pr-13621.md, pr-13481.md, pr-13433.md, pr-12946.md, raw/kueue/pkg/util/admissionfairsharing/admission_fair_sharing.go, raw/kueue/pkg/util/resource/resource.go, pr-18838.md, pr-19665.md, issue-18837.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-01
 
 ---
 
@@ -112,6 +112,14 @@ Admission fair-sharing preemption orders candidate Workloads from different Loca
 [[pr-14547]] (cherry-picks [[pr-14875]], [[pr-14876]]) compares the full namespace-qualified reference via `utilqueue.KeyFromWorkload`. The regression test uses exactly `team-a/default` vs `team-b/default` and asserts the higher-usage LocalQueue stays first in the candidate order; it fails on the unpatched code.
 
 This is the "namespace confusion" class — see [[security-code-patterns]] and the analogous ecosystem CVE noted in [[security-authn-authz]].
+
+## Candidate order must be sorted per ClusterQueue first (pr-18838)
+
+Fair-sharing preemption (`fairPreemptionStrategy`) used to sort the candidates of **all** ClusterQueues in the cohort with a single `CandidatesOrdering` call. That comparator only compares LocalQueue usage between Workloads of the **same ClusterQueue** and falls back to priority otherwise, so across ClusterQueues it is not a strict weak ordering. Example: `a` and `b` in an AFS ClusterQueue, `c` in another one; `a < b` by usage, but `b < c < a` by priority. The resulting order inside the AFS ClusterQueue then depended on the map iteration order in `findCandidates`, and the victim was sometimes a Workload from a lightly used LocalQueue instead of the most used one (the KEP-4136 rule).
+
+Fix: candidates are sorted by ClusterQueue first, then with `CandidatesOrdering`. Only the order **within** each ClusterQueue is consumed later (`MakeClusterQueueOrdering` and the retry candidates), so decisions across ClusterQueues are unchanged. The V(5) "Simulating fair preemption" log now lists candidates grouped by ClusterQueue. The regression test (`TestFairPreemptions`) repeats the preemption on one snapshot (`runs` field, 300 iterations) because the bug only shows through map iteration. Backport: pr-19665 to release-0.20.
+
+Gotcha: **classical** preemption (`classical/candidate_generator.go`) sorts mixed-ClusterQueue slices with the same comparator, but there the global order matters, so it was deliberately left unchanged; see issue-18837 (source: pr-18838.md, pr-19665.md, issue-18837.md).
 
 ## Weight lookup
 

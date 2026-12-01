@@ -1099,3 +1099,18 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - `index.md`: snapshot header, CVE count, fair-sharing blurb.
 
 **Left open / unverified**: main-branch stage of `FairSharingPreemptWithinClusterQueueFallback` (only the release-0.20 Alpha pick was read); pr-19661 was read from its description and AI summary, not the diff; the `SkipChildJobSuspension` child-job race (issue-19571/19572) is closed but no fix PR is in this batch.
+
+## 2026-12-01 — Ingest of data-collection 6e8525385dc304a93671637e82119611ee4d23d4: 4 issues, 21 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 6e8525385dc304a93671637e82119611ee4d23d4
+- **Method**: Of 25 files, most are cherry-picks of test refactors (`Use maps for test cases`, `Reduce scheduler unit test overhead`), CI-skill PRs (pr-19662, 19674, 19675), a closed WIP scheduler-library bump (pr-19676), KEP-only edits (pr-19672, 19677), a logging cleanup issue (issue-19666), a flake (issue-19681, pr-19663) and a website docs cherry-pick (pr-19678, diff not in the file). These were skimmed by title and excluded. pr-19664 repeats the MultiKueue leak check already recorded in [[multikueue]] (pr-19569). Open issues 19669 (elastic SparkApplication resource edit over-commits the ClusterQueue) and 19670 (`maximumExecutionTimeSeconds` restarts at each slice replacement) and open pr-19685 (stop elastic jobs on pod-template change) were not used as shipped behaviour.
+- **Source files analysed**: issue-19666, 19669, 19670, 19681; pr-19662 … 19665, 19667, 19668, 19671 … 19680, 19682 … 19686 (all `raw/github/kubernetes-sigs__kueue/`). Read in detail: pr-19665, 19667, 19668, 19673, 19686, and the originals pr-18838 and pr-18982 they backport or cite; the rest by metadata/title.
+
+**Pages updated (no new pages created)**
+- `admission-fair-sharing.md`: new section on sorting fair-preemption candidates by ClusterQueue before `CandidatesOrdering` (non-strict-weak ordering across ClusterQueues; pr-18838, backport pr-19665); classical preemption deliberately unchanged.
+- `topology-aware-scheduling.md`: `pod-index-offset` is now resolved in shared `ReadRanksForLabels`, fixing negative ranks and silent name-order fallback in `ElasticJobUngater` (pr-18982, backports pr-19667/0.19, pr-19668/0.20).
+- `configurable-preemptions.md`: new `timeConstraints` section (Alpha, v0.21 development): `execution` vs `sinceCreation` semantics, AND rules, cumulative-execution gotcha, cross-queue protection gotcha (pr-19673, docs pr-19686).
+- `index.md`: blurbs for the three pages above.
+
+**Left open / unverified**: pr-19686's `PreemptionLimit` text was not ingested (runtime wiring unmerged when it was written); the `timeConstraints` field names come from the docs PR and the filter PR description, not from the Go types; the release in which pr-19667/19668 ship is not confirmed.
