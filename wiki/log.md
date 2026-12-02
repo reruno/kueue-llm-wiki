@@ -1260,3 +1260,19 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 
 **Excluded**: CVE-2026-59434 (Spring Cloud Kubernetes) and CVE-2026-76630 (STACKIT Workflows) are not Kueue code or dependencies; pr-20181, 20183, 20186, 20188, 20191, 20193–20196, 20198–20202, 20205, 20209, 20210, 20218, 20220–20228 (lint/test/helper refactors, unit-test additions, CI); pr-20182 (LWS `defaultLeaderWorkerSetSize` cleanup, no release note); pr-20185 (DRA `markDRAInadmissible` cleanup); issue-20208, 20216 (e2e flake on release-0.20 Ray autoscaling), 20217, 20219, 15300 (chores/tests).
 **Left open, not recorded as shipped**: pr-20206 (closed unmerged), pr-20211 (KEP for Deployment), pr-20212 (MultiKueue child-job suspension with an unadopted admitted slice), pr-20214 (MultiKueue SparkApplication), pr-20215 (reconcile jobs on WorkloadPriorityClass creation), pr-20222 (cache index of covered slices), issue-14580 (indexing elastic jobs).
+
+## 2026-12-02 — Ingest of data-collection ace1a05f881cc854fddc3713ea17516114c4f584: 4 issues, 15 PRs
+
+- **Date**: 2026-12-02
+- **Data-collection commit**: ace1a05f881cc854fddc3713ea17516114c4f584
+- **Method**: metadata, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20229, 20230, 20238, 20247; pr-20231 through pr-20246 (all files in the batch list).
+
+**Pages created or updated**: none. Nothing in the batch is merged, shipped, user-visible Kueue behaviour that the wiki lacks.
+
+**Excluded**:
+- CI and test infrastructure: issue-20229 and pr-20236, 20240, 20241 (skillsaw image pull retry), pr-20239, 20243, 20244 (shellcheck image pull retry), issue-20230 (flake umbrella), pr-20233, 20245 (`cmp.Diff` in waitforpodsready tests), issue-20247 (umbrella for test-guidance fixes).
+- Dependency bumps: pr-20231, 20232, 20237 (kueueviz, site and e2e npm packages).
+- Docs: pr-20242 (adopters contact).
+- Behaviour-neutral refactor: pr-20234, 20235 (release-0.20 and release-0.21 picks of #20175, splitting `WorkloadReconciler.Reconcile` into helpers, release note NONE).
+- Open, not recorded as shipped: pr-20246 (MultiKueue: always call `Status().Update` in `clustersReconciler.updateStatus`, so the `Active` condition of a MultiKueueCluster updates to "not found" after its ClusterProfile is deleted) and its issue-20238 (flake). Record these once pr-20246 merges.
