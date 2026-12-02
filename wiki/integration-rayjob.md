@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-16870.md, pr-16882.md, pr-16897.md, pr-16908.md, pr-16915.md, pr-17060.md, pr-17097.md, pr-13244.md, pr-13996.md, pr-14036.md, pr-16853.md, pr-16854.md, pr-16884.md, pr-17366.md, pr-17367.md, pr-17205.md, pr-16259.md, pr-17466.md, pr-17464.md, pr-17513.md, raw/kueue/pkg/controller/jobs/raycluster/common.go, raw/kueue/pkg/controller/jobs/rayservice/rayservice_multikueue_adapter.go, raw/kueue/pkg/controller/jobs/ray/ray_multikueue_adapter.go, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, raw/kueue/pkg/controller/jobs/rayservice/rayservice_controller.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, pr-17591.md, pr-17603.md, pr-17604.md, pr-17643.md, raw/kueue/pkg/controller/jobs/raycluster/raycluster_controller.go, raw/kueue/pkg/controller/jobs/rayjob/rayjob_controller.go, raw/kueue/pkg/features/kube_features.go, pr-18568.md, pr-18613.md, issue-18566.md, pr-18038.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-02
 
 ---
 
@@ -167,9 +167,11 @@ For worker groups with `replicas` and `numOfHosts`, the worker PodSet's Topology
 
 KubeRay version support: maintainers intend to document support for only the last few KubeRay releases (N-2/N-3); issue-16906 is open (source: pr-16897.md).
 
+MultiKueue: a RayJob that completes on the worker while a replaced elastic slice is still referenced is finished on the manager via terminal-status sync; see [[multikueue#Terminal RayJob status through a replaced slice (pr-18555; release-0.20 pick pr-20187)]].
+
 ## Elastic RayCluster/RayJob/RayService reject required or preferred topology (pr-18568, pr-18613)
 
-With `ElasticJobsViaWorkloadSlicesWithTAS`, only unconstrained topology is supported for elastic jobs. The `batch/v1` Job webhook already rejected others, but the RayCluster, RayJob and RayService webhooks accepted them, leaving the Workload pending with `required topology is not supported with ElasticJobsViaWorkloadSlices` and the job suspended. Now (source: pr-18568.md, pr-18613.md, issue-18566.md):
+With `ElasticJobsViaWorkloadSlicesWithTAS`, only unconstrained topology is supported for elastic jobs. The `batch/v1` Job webhook already rejected others, but the RayCluster, RayJob and RayService webhooks accepted them, leaving the Workload pending with `required topology is not supported with ElasticJobsViaWorkloadSlices` and the job suspended. Now (source: pr-18568.md, pr-18613.md, issue-18566.md). Release-0.20 picks merged 2026-12-01: pr-20197 (RayCluster/RayJob/RayService) and pr-20203 (RayJob submitter topology):
 
 - The check is shared (`jobframework.ValidateElasticJobTopologyRequest`) and runs on **create only**, like the RayService upgrade-strategy check, so elastic jobs created earlier stay updatable (KubeRay autoscaler, Kueue unsuspend). Child RayClusters that KubeRay creates from a RayJob/RayService are still validated at their creation.
 - RayJob in `K8sJobMode`: the submitter Pod topology is validated too (pr-18613); previously the scheduler rejected the unsupported request on the `submitter` PodSet and the whole Workload stayed pending with no error at creation.

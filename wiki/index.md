@@ -42,13 +42,13 @@
 - [[unadmitted-workloads-observability]] — Tiered QuotaReserved reasons and pending-workload gauges.
 - [[gang-scheduling]] — All-or-nothing admission via WaitForPodsReady and scheduler ordering.
 - [[elastic-jobs]] — Dynamic scale-up/scale-down of admitted jobs via WorkloadSlices.
-- [[concurrent-admission]] — **[Alpha]** Pursue multiple ResourceFlavors simultaneously via Variant Workloads; v0.21 fixes for queue moves and `RetainFirstAdmission` migration.
+- [[concurrent-admission]] — **[Alpha]** Pursue multiple ResourceFlavors simultaneously via Variant Workloads; v0.21 fixes for queue moves and `RetainFirstAdmission` migration; stale reserved Variants replaced when a queued Parent changes.
 - [[admission-gated-by-annotation]] — **[Beta]** Delay admission until an external controller clears a gate annotation.
 
 ## Advanced scheduling
 
 - [[topology-aware-scheduling]] — Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash.
-- [[multikueue]] — Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue, no nomination while evicting, `managedBy` defaulted for jobs created in a held LocalQueue, open churn/shared-Job gaps.
+- [[multikueue]] — Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue, no nomination while evicting, `managedBy` defaulted for jobs created in a held LocalQueue, open churn/shared-Job gaps. Terminal RayJob status through replaced slices; deferred cleanup when a shared-worker cluster entry disconnects.
 - [[multikueue-orchestrated-preemption]] — **[Beta]** Serialize preemption across MultiKueue worker clusters to avoid unnecessary disruptions; a missing gate state means closed.
 - [[dra]] — **[Beta]** Quota management for DRA-based devices (docs corrections: constraints/config/adminAccess accepted, path separation) (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21; device-feasibility preemption release, per-resource extended-resource decisions.
 - [[resource-transformer]] — **[Stable]** Rewrite workload resource requests into quota units (MIG GPU slicing, budget credits).

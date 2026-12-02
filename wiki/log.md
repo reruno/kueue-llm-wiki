@@ -1241,3 +1241,22 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 
 **Excluded**: pr-20120, 20127, 20128 (provisioning sync-helper refactor), pr-20121, 20131, 20135, 20145 (evict/finish moved to the workload package), pr-20126, 20130, 20134 (cache snapshot and `processEntry` refactors), pr-20149, 20152, 20176, 20177 (evaluator TODO and tests), pr-20139–20143, 20159–20166, 20172, 20173 (PodsReady integration-test restructuring), pr-20154, 20170 and issue-20144 (unused test field), pr-20122 (e2e NetworkPolicy flake), pr-20132, 20136 (dependency bumps), pr-20125 (community contact), pr-20169, 20178, 20179 (test/lint backports), pr-20171, issue-20151 and issue-20129 (CI/release tooling), issue-20147 and issue-20174 (chores).
 **Left open, not recorded as shipped**: pr-20133 and pr-20153 (elastic partial scale-up floors), pr-20138 and issue-20137 (PreemptionLimit retry time after the limit is lowered), pr-20146 (release ChatOps ordering), pr-20167 (KEP-2937), pr-20168 (limiter unit tests), pr-20175 and issues 20123 and 20124 (`WorkloadReconciler` simplification), issue-14205 (in-cycle recompute metric), issue-14998 (same-cycle commitments ignored by reserve placement and victim selection), issue-20150 (MultiKueue pending Workload not dispatched to a reconnecting worker), issue-20158 (partial preemption docs request).
+
+## 2026-12-02 — Ingest of data-collection 116cf1990ecfc4577fee508c1c4090f6eb26bfdf: 6 issues, 49 PRs, 2 CVEs
+
+- **Date**: 2026-12-02
+- **Data-collection commit**: 116cf1990ecfc4577fee508c1c4090f6eb26bfdf
+- **Method**: state, branch, labels and release notes read from each file's metadata; backports' originals (pr-18797, pr-18555, pr-19405) were read for the mechanics because the picks carry only release notes. Diffs were not read. Most of the batch was excluded (release-branch cherry-picks of refactors, test and CI changes, open items).
+- **Source files analysed**: raw/cve/CVE-2026-59434, CVE-2026-76630; raw/github/kubernetes-sigs__kueue/issue-14580, 15300, 20208, 20216, 20217, 20219; pr-20180 through pr-20228 (all files in the batch list; pr-20180, 20184, 20187, 20189, 20190, 20192, 20197, 20203, 20204, 20207, 20213 contributed).
+
+**Pages updated (no new pages created)**
+- `concurrent-admission.md`: new section on replacing stale reserved Variants when a queued Parent's request changes (pr-18797, pick pr-20189), incl. the ProvisioningRequest owner-UID selection and preemption-gate deferral; pr-17176 pick pr-20180 recorded.
+- `multikueue.md`: new section on terminal RayJob status sync through a replaced slice (pr-18555, pick pr-20187); new bullet on deferring cleanup through another MultiKueueCluster while the workload's own cluster is disconnected (pr-19405, picks pr-20204/20207); pr-19173 now has a merged release-0.20 pick (pr-20192).
+- `integration-rayjob.md`: elastic-topology rejection picks pr-20197/20203 recorded; link to the terminal-status section.
+- `topology-aware-scheduling.md`: second-pass preemptor fix pick pr-20190 recorded.
+- `provisioning-request.md`: v0.21 pick pr-20213 of the PodTemplate ownership fix recorded.
+- `kueuectl.md`: release-0.20 pick pr-20184 recorded.
+- `index.md`: `concurrent-admission` and `multikueue` blurbs extended.
+
+**Excluded**: CVE-2026-59434 (Spring Cloud Kubernetes) and CVE-2026-76630 (STACKIT Workflows) are not Kueue code or dependencies; pr-20181, 20183, 20186, 20188, 20191, 20193–20196, 20198–20202, 20205, 20209, 20210, 20218, 20220–20228 (lint/test/helper refactors, unit-test additions, CI); pr-20182 (LWS `defaultLeaderWorkerSetSize` cleanup, no release note); pr-20185 (DRA `markDRAInadmissible` cleanup); issue-20208, 20216 (e2e flake on release-0.20 Ray autoscaling), 20217, 20219, 15300 (chores/tests).
+**Left open, not recorded as shipped**: pr-20206 (closed unmerged), pr-20211 (KEP for Deployment), pr-20212 (MultiKueue child-job suspension with an unadopted admitted slice), pr-20214 (MultiKueue SparkApplication), pr-20215 (reconcile jobs on WorkloadPriorityClass creation), pr-20222 (cache index of covered slices), issue-14580 (indexing elastic jobs).

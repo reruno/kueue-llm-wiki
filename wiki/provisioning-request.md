@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, pr-20068.md, pr-20070.md, issue-20045.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md; pr-19633.md
 
-**Last updated**: 2026-12-01
+**Last updated**: 2026-12-02
 
 ---
 
@@ -94,7 +94,7 @@ After quota reservation the provisioning controller creates a ProvisioningReques
 
 `syncPodTemplate` (CapacityBuffer) compared the PodTemplate built from the Workload with the stored object. The API server defaults container fields such as `imagePullPolicy`, so a template Kueue had just created looked divergent and was deleted and recreated on the next reconcile. CapacityBuffer and ProvisioningRequest now share `CompareProvisioningPodTemplates`: it checks node selector and affinity, then applies the PodTemplate API defaults to a copy of the desired template before comparing containers. An owned template that differs only by defaults is kept (same UID); a template left over from another flavor is still replaced. **Known gap (open, issue-19799):** the comparison can keep a PodTemplate whose `volumes` differ (source: pr-19694.md, issue-19799.md).
 
-## PodTemplate ownership transfer survives informer-cache lag (pr-19803, fixes issue-19774; v0.20 pick pr-20157 merged, v0.21 pick pr-20155 still open)
+## PodTemplate ownership transfer survives informer-cache lag (pr-19803, fixes issue-19774; v0.20 pick pr-20157 merged, v0.21 pick pr-20155 still open; a second v0.21 pick, pr-20213, was merged 2026-12-01)
 
 After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` moves the PodTemplate's controller owner from the Workload to the ProvisioningRequest. It used to look the PodTemplate up in the informer cache and ignore NotFound, and nothing re-triggered a reconcile because PodTemplates were not watched, so the template could stay owned by the Workload and outlive its ProvisioningRequest. Now `ensurePodTemplate` and `createProvisioningRequest` **return** the PodTemplates they create or select and the transfer uses those objects, and the controller watches PodTemplates with `.Owns(&corev1.PodTemplate{})` so a later event retries a failed ownership update. The existing get/list/watch RBAC suffices (source: pr-19803.md, pr-19712.md).
 

@@ -2,9 +2,9 @@
 
 **Summary**: An alpha feature that lets a Workload simultaneously pursue admission on multiple ResourceFlavors in parallel, enabling flavor migration and racing long-running AdmissionChecks across different accelerator types.
 
-**Sources**: `raw/kueue/keps/8691-concurrent-admission/README.md`, `raw/kueue/keps/8691-concurrent-admission/kep.yaml`, pr-15553.md, pr-15781.md, pr-15949.md, pr-16282.md, issue-15500.md, issue-15547.md, issue-15838.md, pr-15000.md, pr-17144.md, pr-17337.md, pr-17338.md, issue-16872.md, pr-17157.md, raw/kueue/pkg/controller/concurrentadmission/controller.go, pr-14954.md, pr-17946.md, pr-18222.md, pr-18086.md, pr-17012.md, pr-17176.md, pr-19075.md, issue-17944.md, issue-18079.md, issue-18093.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md
+**Sources**: `raw/kueue/keps/8691-concurrent-admission/README.md`, `raw/kueue/keps/8691-concurrent-admission/kep.yaml`, pr-15553.md, pr-15781.md, pr-15949.md, pr-16282.md, issue-15500.md, issue-15547.md, issue-15838.md, pr-15000.md, pr-17144.md, pr-17337.md, pr-17338.md, issue-16872.md, pr-17157.md, raw/kueue/pkg/controller/concurrentadmission/controller.go, pr-14954.md, pr-17946.md, pr-18222.md, pr-18086.md, pr-17012.md, pr-17176.md, pr-18797.md, pr-20180.md, pr-20189.md, pr-19075.md, issue-17944.md, issue-18079.md, issue-18093.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-02
 
 ---
 
@@ -156,9 +156,18 @@ Adding a flavor to a ClusterQueue enqueues all its Parents; `Reconcile` created 
 
 The webhook and controller already treated an empty `Mode` as `TryPreferredFlavors`, but the Go field was `+required` without a default, so the CRD rejected `concurrentAdmissionPolicy.migration` without `mode`. `ConcurrentAdmissionMigration.Mode` is now `*ConcurrentAdmissionMigrationMode` with `+kubebuilder:default=TryPreferredFlavors`. ACTION REQUIRED for Go consumers of `apis/kueue/v1beta2`: pass a pointer and handle nil when reading (source: pr-17012.md).
 
-### Admission checks of the admitted Variant are mirrored onto the Parent (pr-17176)
+### Admission checks of the admitted Variant are mirrored onto the Parent (pr-17176; release-0.20 pick pr-20180, merged 2026-12-01)
 
 Admission checks run on Variants, but the job starts from the Parent, which had no checks, so pod set updates (e.g. ProvisioningRequest `consume-provisioning-request` / `provisioning-class-name` annotations, node selectors) never reached the pods (pods unschedulable on DWS pools). `syncAdmissionStatus` now copies the admitted Variant's admission checks onto the Parent in the same patch that gives it its quota reservation and `Admitted`; stale checks from a Variant on another flavor are replaced, and they are reset when the Parent is evicted. The job reconciler reads the Parent's own checks. The workload controller already skips Parents when syncing/evicting on checks, and the **ProvisioningRequest controller now skips Parents** too (the requests belong to Variants; otherwise deleting the ProvisioningRequestConfig would flip the Parent's mirrored check to Pending and create a second request) (source: pr-17176.md).
+
+### Stale reserved Variants are replaced when a queued Parent changes (pr-18797; v0.20 pick pr-20189)
+
+A Variant can reserve quota while an AdmissionCheck is still Pending. If the **queued Parent** (no quota reservation yet) then changes its request, the old reservation used to survive: when the check turned Ready, the old admission was copied to the Parent. Example: a Variant reserved 100m for 1 Pod, the Parent became 3 Pods / 300m, and the Parent was admitted with count 1 and only 100m in its admission and ClusterQueue usage (issue-18794).
+
+- The controller treats a reserved candidate as stale when its `PodSets` or `QueueName` differ from a Parent that has no quota reservation. Comparison is exact equality first, `equality.Semantic` as fallback (equivalent CPU quantity spellings are not stale).
+- The stale Variant is **deleted** with UID and `resourceVersion` preconditions (a conflict returns to reconcile, never a forced delete). Existing delete handlers release the reservation from the cache and queues, and the existing watch plus `createVariants` recreate the candidate from the current Parent, so it gets fresh quota and a **fresh** admission check. There is no synchronous barrier between cache cleanup and re-creation, and no new deactivate/reactivate state machine.
+- Variants that are being deleted are excluded from activation/promotion (finalizer cleanup for removed flavors is kept), and the admission-transfer entry point (including its ClusterQueue-policy-removal caller) rejects mismatched or deleting candidates. Matching reservations and Parents that already hold quota are untouched; the scope is *queued* Parent mutation only.
+- The same PR (and so the 0.20 pick) also: the ProvisioningRequest controller selects requests only when an **owner UID matches the current Workload**, so a request left by a previous same-name Workload is replaced instead of marking the new one Ready; and the controller **defers opening the preemption gate of a lower-preference flavor** while an earlier desired flavor has no non-deleting Variant. In pr-20189 a reviewer noted the second commit was a separate fix folded into the pick (source: pr-18797.md, pr-20189.md).
 
 ### Pending counts count each Parent once (pr-19075 and cherry-picks; v0.20.7 / v0.19.14)
 
