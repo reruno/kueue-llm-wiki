@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/6334
 
-**Last updated**: 2026-11-30T18:58:19Z
+**Last updated**: 2026-12-02T01:40:50Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open
 - **Author**: [@ichekrygin](https://github.com/ichekrygin)
 - **Created**: 2025-07-31T16:23:50Z
-- **Updated**: 2026-11-30T18:58:19Z
+- **Updated**: 2026-12-02T01:40:50Z
 - **Closed**: —
 - **Labels**: `kind/feature`, `priority/important-longterm`
 - **Assignees**: [@ichekrygin](https://github.com/ichekrygin)
-- **Comments**: 36
+- **Comments**: 37
 
 ## Description
 
@@ -1156,3 +1156,8 @@ i think KEP is fine. We know we need it, so KEP is good place to discuss technic
 ### Comment by [@mrajashree](https://github.com/mrajashree) — 2026-11-30T18:52:32Z
 
 quick update: I was out last week, will open the KEP by tomorrow
+
+### Comment by [@mrajashree](https://github.com/mrajashree) — 2026-12-02T01:40:50Z
+
+Opened the KEP with details and evaluations: https://github.com/kubernetes-sigs/kueue/pull/20211
+Since the main decision of deployment-level workload vs replicase-level workload will be made through KEP review and is pending right now, the sections that depend on that decision are left empty on purpose
