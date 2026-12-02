@@ -1276,3 +1276,18 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - Docs: pr-20242 (adopters contact).
 - Behaviour-neutral refactor: pr-20234, 20235 (release-0.20 and release-0.21 picks of #20175, splitting `WorkloadReconciler.Reconcile` into helpers, release note NONE).
 - Open, not recorded as shipped: pr-20246 (MultiKueue: always call `Status().Update` in `clustersReconciler.updateStatus`, so the `Active` condition of a MultiKueueCluster updates to "not found" after its ClusterProfile is deleted) and its issue-20238 (flake). Record these once pr-20246 merges.
+
+## 2026-12-02 — Ingest of data-collection 7b8460a8a80a81b1070cc6bae7c9cf1a4dfd54eb: 1 CVE, 7 issues, 21 PRs
+
+- **Date**: 2026-12-02
+- **Data-collection commit**: 7b8460a8a80a81b1070cc6bae7c9cf1a4dfd54eb
+- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/cve/CVE-2026-142136; raw/github/kubernetes-sigs__kueue/issue-20253, 20255, 20261, 20263, 20265, 20266, 20267; pr-20248 through pr-20275 (all files in the batch list; only pr-20270 contributed).
+
+**Pages updated (no new pages created)**
+- `dynamic-quota-orchestration.md`: new short section on the fix that requeues orchestrators blocked with `EffectiveQuotasConflict` when an external controller releases the effective quota of a ClusterQueue or Cohort in their subtree (pr-19936, release-0.21 pick pr-20270). Mechanics limited to the release note.
+
+**Excluded**
+- CVE-2026-142136 (Keycloak Operator `KeycloakRealmImport`) is not Kueue code or a dependency.
+- CI/test/docs/cleanup: issue-20253, 20261, 20267; pr-20248, 20250, 20251, 20252, 20254, 20259, 20260, 20262, 20264, 20269, 20271, 20272, 20273, 20274, 20275; pr-20257/20258 (release-0.21/0.20 picks of the AdmissionFairSharing internal resource-type refactor, release note NONE).
+- **Open, not recorded as shipped**: pr-20268 (release-0.21 pick of pr-19909: AdmissionChecks match managed resources declared only at pod level; record once merged), pr-20256 and issue-20255 (CapacityBuffer reuse of ProvisioningRequest PodTemplate fixes), pr-20249 (KEP), issue-20263 (MultiKueue DisaggregatedSet request), issue-20265 and issue-20266 (scheduler panics in TAS: planner placing a pod on a Node outside the topology; elastic PodSet group scaling the leader from 0).

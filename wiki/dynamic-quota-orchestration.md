@@ -2,9 +2,9 @@
 
 **Summary**: Dynamic Quota Orchestration (KEP-12382) lets an external source of capacity (autoscaler, node inventory, cloud reservation) drive [[cluster-queue]] and [[cohort]] nominal quota through two alpha cluster-scoped APIs, `CapacityProvider` and `DynamicQuotaOrchestrator` (DQO). **Alpha, feature gate `DynamicQuotaOrchestration`, off by default, new in v0.20.**
 
-**Sources**: pr-19978.md, pr-15505.md, pr-16168.md, pr-15040.md, pr-15107.md, pr-15199.md, pr-15283.md, pr-15286.md, pr-16349.md, issue-16356.md, raw/kueue/pkg/util/resourcegroups/effective.go, raw/kueue/keps/12382-dynamic-quota-orchestration/README.md, raw/kueue/apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go, raw/kueue/apis/kueue/v1alpha1/capacityprovider_types.go, raw/kueue/pkg/controller/core/dqo/, pr-16767.md, raw/kueue/pkg/controller/core/dqo/discovery.go, pr-17698.md, issue-17697.md, pr-17523.md, pr-17709.md, issue-17522.md, raw/kueue/pkg/controller/core/dqo/reconciler.go, pr-18111.md, pr-18314.md, pr-18552.md, pr-18578.md, pr-18594.md, pr-16080.md, pr-18501.md, pr-18502.md, pr-18382.md, pr-18482.md, pr-18534.md, pr-18666.md, pr-18112.md, pr-18437.md, issue-18424.md, issue-18570.md, raw/kueue/pkg/controller/core/localcapacity/capacity.go, raw/kueue/pkg/controller/admissionchecks/multikueue/capacityprovider/reconciler.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md
+**Sources**: pr-20270.md, pr-19978.md, pr-15505.md, pr-16168.md, pr-15040.md, pr-15107.md, pr-15199.md, pr-15283.md, pr-15286.md, pr-16349.md, issue-16356.md, raw/kueue/pkg/util/resourcegroups/effective.go, raw/kueue/keps/12382-dynamic-quota-orchestration/README.md, raw/kueue/apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go, raw/kueue/apis/kueue/v1alpha1/capacityprovider_types.go, raw/kueue/pkg/controller/core/dqo/, pr-16767.md, raw/kueue/pkg/controller/core/dqo/discovery.go, pr-17698.md, issue-17697.md, pr-17523.md, pr-17709.md, issue-17522.md, raw/kueue/pkg/controller/core/dqo/reconciler.go, pr-18111.md, pr-18314.md, pr-18552.md, pr-18578.md, pr-18594.md, pr-16080.md, pr-18501.md, pr-18502.md, pr-18382.md, pr-18482.md, pr-18534.md, pr-18666.md, pr-18112.md, pr-18437.md, issue-18424.md, issue-18570.md, raw/kueue/pkg/controller/core/localcapacity/capacity.go, raw/kueue/pkg/controller/admissionchecks/multikueue/capacityprovider/reconciler.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md
 
-**Last updated**: 2026-12-01
+**Last updated**: 2026-12-02
 
 ---
 
@@ -95,6 +95,10 @@ Source: pr-18314.md (implements the KEP-12382 update pr-18111.md). Problem: afte
 ## Handoff after subtree changes ([[pr-18594]])
 
 A ClusterQueue or Cohort moved between two active DQO subtrees kept its `orchestratorRef`, so the destination DQO reported `EffectiveQuotasConflict` and blocked updates for **every** participant of its subtree. Now the destination can take over once the previous owner's **resolved subtree no longer covers the target**, and also when the previous owner changes its root. Foreign owners are protected; missing owner roots, missing targets and cycles are treated conservatively (no takeover); a referenced Cohort without an object is an implicit root and does not block a handoff elsewhere; hierarchy read errors **retry** instead of surfacing a conflict. Precedence between overlapping DQOs is unchanged. The membership check uses the controller cache, so an in-flight reconcile may briefly see an older subtree. An object moved outside every eligible DQO's subtree **keeps its last effective quota** (not cleared) (source: pr-18594.md, issue-18593 open). Backported to release-0.20 as pr-19978 (merged 2026-11-30, +836/-54 over 5 files; release note: "DynamicQuotaOrchestrator: Fixed a bug where moving a ClusterQueue or Cohort between managed subtrees could block effective quota updates for the destination subtree.") (source: pr-19978.md).
+
+## Requeue after an external release of effective quota (pr-19936, v0.21 pick pr-20270)
+
+An orchestrator that was blocked with `EffectiveQuotasConflict` stayed blocked after an external controller released the `status.effectiveQuotas` ownership of a [[cluster-queue]] or [[cohort]] in its subtree, because nothing re-enqueued it. Now the release of the effective quota of a ClusterQueue or Cohort requeues the orchestrators, so the conflict is re-evaluated and distribution resumes. The release note is the only description in the sources; the diff was not read, so the exact watch/enqueue path is unverified. (source: pr-20270.md)
 
 ## Built-in capacity providers (Alpha, v0.21)
 
