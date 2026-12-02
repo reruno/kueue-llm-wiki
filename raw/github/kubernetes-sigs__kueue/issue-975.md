@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/975
 
-**Last updated**: 2026-12-01T11:25:47Z
+**Last updated**: 2026-12-02T14:13:06Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@ahg-g](https://github.com/ahg-g)
 - **Created**: 2023-07-11T17:25:03Z
-- **Updated**: 2026-12-01T11:25:47Z
+- **Updated**: 2026-12-02T14:13:06Z
 - **Closed**: —
 - **Labels**: `kind/feature`
 - **Assignees**: [@zhengchenyu](https://github.com/zhengchenyu)
-- **Comments**: 35
+- **Comments**: 37
 
 ## Description
 
@@ -383,3 +383,15 @@ Yes, I know, that was just a simplifying assumption for the prototype.
 @mimowo Got it, that makes sense for FairSharing with a single band: each ClusterQueue iterates its own priority levels internally, so from the outside `iterBands` sees only one band.
 
 About https://github.com/kubernetes-sigs/kueue/compare/main...mimowo:kueue:partial-preemption-bucketing2: I understand that much of the new code exists to keep the same order as full eviction. Could we simplify it by iterating `strategy.candidates` directly? I think this also preserves the original order. The only difference is that partial victims come first, which is the expected behavior. It would make the code simpler.
+
+### Comment by [@reruno](https://github.com/reruno) — 2026-12-02T14:06:17Z
+
+Hi @zhengchenyu, are you actively working on the priority bucketing for partial preemption (the classical preemption item in the list above)? If not, I can take it. If you are, I am happy to help with reviews or a part of the work.
+
+cc @mimowo
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-12-02T14:13:06Z
+
+Folks, I think the prototype from me was just a quick feasibility check for the approach. 
+
+I think the next step is a KEP update to propose the new algorithm, and refined prototype.
