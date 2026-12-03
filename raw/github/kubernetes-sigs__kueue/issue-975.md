@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/975
 
-**Last updated**: 2026-12-02T14:13:06Z
+**Last updated**: 2026-12-03T09:43:51Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@ahg-g](https://github.com/ahg-g)
 - **Created**: 2023-07-11T17:25:03Z
-- **Updated**: 2026-12-02T14:13:06Z
+- **Updated**: 2026-12-03T09:43:51Z
 - **Closed**: —
 - **Labels**: `kind/feature`
 - **Assignees**: [@zhengchenyu](https://github.com/zhengchenyu)
-- **Comments**: 37
+- **Comments**: 39
 
 ## Description
 
@@ -395,3 +395,28 @@ cc @mimowo
 Folks, I think the prototype from me was just a quick feasibility check for the approach. 
 
 I think the next step is a KEP update to propose the new algorithm, and refined prototype.
+
+### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-12-03T00:41:34Z
+
+@reruno I submitted https://github.com/kubernetes-sigs/kueue/pull/19426, using two independent way. @mimowo made a suggestion to unify the code with iterBands in https://github.com/kubernetes-sigs/kueue/compare/main...mimowo:kueue:partial-preemption-bucketing2. What is your suggestion?
+
+I like iterBands, cycling through shrink->eviction within each band — it makes the code look quite elegant. However, should we consider simplifying it slightly?
+
+### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-12-03T02:39:28Z
+
+@mimowo 
+
+I think this approach solves two problems in  https://github.com/kubernetes-sigs/kueue/compare/main...mimowo:kueue:partial-preemption-bucketing2:
+
+* (1) It introduces the `iterBands` abstraction.
+* (2) It fixes over-preemption caused by selecting too many victims. Example (queue X has nominal quota 10; a has 6 with floor 3; b has 8 with floor 4): the shrink pass shrinks a (6→3) and b (8→4), and the eviction pass then evicts a (6→0). The final plan evicts a and also shrinks b, so X's usage drops to 4, far below its nominal quota of 10. That is more preemption than needed.
+
+I agree with (1), but (2) adds a lot of complexity. I would suggest solving it differently:
+
+- (a) Walk the candidates as full eviction does. This never over-selects victims, but it may miss cases where partial preemption alone would be enough.
+- (b) Do not revert the snapshot after the shrink pass, and walk the eviction candidates on the shrunk snapshot. We already prefer shrinking to evicting, so there is no need to keep the eviction order the same as before.
+
+I prefer (b). What do you think?
+> Note:  here is a simplified example: https://github.com/zhengchenyu/kueue/commit/11e7cfd736cdb2c7e3aa36bd7a7d9e0f15b5b7ca for (b)
+
+Also, I understood you were working on the priority bucketing. Could I simplify on this where possible? Or we ignore (2) and first focus on the iterBands abstraction to solve the priority issue.
