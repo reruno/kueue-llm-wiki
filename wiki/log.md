@@ -1291,3 +1291,22 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - CVE-2026-142136 (Keycloak Operator `KeycloakRealmImport`) is not Kueue code or a dependency.
 - CI/test/docs/cleanup: issue-20253, 20261, 20267; pr-20248, 20250, 20251, 20252, 20254, 20259, 20260, 20262, 20264, 20269, 20271, 20272, 20273, 20274, 20275; pr-20257/20258 (release-0.21/0.20 picks of the AdmissionFairSharing internal resource-type refactor, release note NONE).
 - **Open, not recorded as shipped**: pr-20268 (release-0.21 pick of pr-19909: AdmissionChecks match managed resources declared only at pod level; record once merged), pr-20256 and issue-20255 (CapacityBuffer reuse of ProvisioningRequest PodTemplate fixes), pr-20249 (KEP), issue-20263 (MultiKueue DisaggregatedSet request), issue-20265 and issue-20266 (scheduler panics in TAS: planner placing a pod on a Node outside the topology; elastic PodSet group scaling the leader from 0).
+
+## 2026-12-07 — Ingest of data-collection 80826e8ec1eac2a62be986a45ff6607d60eeda82: 2 CVEs, 10 issues, 46 PRs
+
+- **Date**: 2026-12-07
+- **Data-collection commit**: 80826e8ec1eac2a62be986a45ff6607d60eeda82
+- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/cve/CVE-2026-13438, CVE-2026-88943; raw/github/kubernetes-sigs__kueue/issue-20277, 20278, 20279, 20280, 20296, 20299, 20304, 20314, 20317, 20322; pr-20276, 20281 through 20295, 20297, 20298, 20300 through 20303, 20305 through 20313, 20315, 20316, 20318 through 20331 (all files in the batch list).
+
+**Pages updated (no new pages created)**
+- `wait-for-pods-ready.md`: bullet on re-validating the `wait-for-pods-ready` annotation against `maxTimeoutOnWorkload` when a queue-name is added to an existing object (pr-19178, release-0.21 pick pr-20284; ACTION REQUIRED).
+- `multikueue.md`: ClusterProfile section notes that `updateStatus` always updates status, so `Active` reflects a deleted ClusterProfile (pr-20246, pick pr-20294). This closes the item left open in the 2026-12-02 log entry.
+- `importer.md`: `End pods list` is logged per namespace as listing finishes (pr-18183, picks pr-20293, pr-20295).
+- `index.md`: one-line descriptions of the three pages refreshed.
+
+**Excluded**
+- CVE-2026-13438 and CVE-2026-88943 are Grafana (ShortURL and snapshot API authorization), not Kueue code or a dependency.
+- CI, test, release and dependency bumps: issue-20296, 20322; pr-20276, 20285-20292 (release-0.20/0.21 picks of refactors and test-runtime work, release note NONE), 20297, 20301-20302, 20305-20310, 20316, 20318-20319, 20325-20326, 20328-20331. Cleanup issues: 20277, 20278, 20279, 20280, 20304, 20314; pr-20303, 20313, 20315.
+- Docs or KEP: pr-20281 (DRA site docs, on hold), pr-20282 (KEP), pr-20311 (MultiKueue worker-side preemption docs, open).
+- **Open or unmerged, not recorded as shipped**: issue-20299 and pr-20300 (TAS: waiting for residual Pods blocks the ClusterQueue); issue-20317 (ProvisioningRequest merges PodSets with differing RuntimeClass overhead); pr-20298 (MultiKueue: reset manager Job status copied from a lost remote Job); pr-20312 (MultiKueue: requeue pending workloads for reconnected worker clusters); pr-20320 (release-0.20 pick of the DQO requeue fix); pr-20321 (release-0.21 pick of PreemptionConfig label-change retry); pr-20323, 20324 (Helm default image tags with `--reuse-values`, ACTION REQUIRED); pr-20327 (release-0.20 WaitForPodsReady pick). Record each once merged. pr-20283 was closed unmerged.

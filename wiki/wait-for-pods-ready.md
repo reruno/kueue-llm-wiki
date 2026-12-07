@@ -4,7 +4,7 @@
 
 **Sources**: pr-19992.md, pr-15503.md, pr-15672.md, pr-15734.md, pr-16059.md, pr-15531.md, pr-15627.md, pr-16217.md, issue-13502.md, raw/kueue/apis/config/v1beta2/configuration_types.go, raw/kueue/apis/config/v1beta2/defaults.go, raw/kueue/pkg/util/waitforpodsready/waitforpodsready.go, raw/kueue/pkg/controller/core/workload_controller.go, raw/kueue/pkg/controller/jobframework/validation.go, raw/kueue/pkg/config/validation.go, raw/kueue/pkg/features/kube_features.go, pr-15372.md, pr-15402.md, issue-16366.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, issue-14811.md, pr-17147.md, pr-17643.md, pr-17765.md, pr-17772.md, pr-16754.md, pr-17816.md, pr-17874.md, pr-17591.md, pr-17603.md, pr-17604.md, pr-17451.md, pr-17576.md, pr-17610.md, pr-17618.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/controller/jobframework/interface.go, raw/kueue/pkg/controller/jobs/job/job_controller.go, raw/kueue/pkg/controller/jobs/raycluster/raycluster_controller.go, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-18446.md, pr-18547.md, pr-18772.md; 2026-12-01 batch: pr-19965.md
 
-**Last updated**: 2026-12-01
+**Last updated**: 2026-12-07
 
 ---
 
@@ -36,6 +36,7 @@ Rules (source: raw/kueue/pkg/util/waitforpodsready/waitforpodsready.go, raw/kueu
 - Config validation refuses enabling the gate together with `DisableWaitForPodsReady`.
 - `maxTimeoutOnWorkload` has no effect on Workloads without an override.
 - The Configuration never lacks a `waitForPodsReady` block: v1beta2 defaulting always creates it (`cmp.Or(cfg.WaitForPodsReady, &WaitForPodsReady{})`) and defaults `timeout` to 30m. So `determineTimeouts` cannot hit a nil config when the annotation omits `recoveryTimeoutSeconds`. [[issue-16366]] (a feared nil-config panic) was closed for this reason (source: issue-16366.md, raw/kueue/apis/config/v1beta2/defaults.go).
+- **Adding a queue-name to an existing object re-validates the annotation (pr-19178; release-0.21 pick pr-20284, merged 2026-12-02).** Validation runs on update only when the annotation changed, so an object that was unmanaged (no `kueue.x-k8s.io/queue-name`) could carry an over-limit `kueue.x-k8s.io/wait-for-pods-ready` annotation and become managed when the label was added, bypassing `maxTimeoutOnWorkload`. The check now also runs when the queue-name label is added, even with an unchanged annotation. Affects unmanaged RayJob, RayCluster, RayService and SparkApplication that are later given a queue. Release note is **ACTION REQUIRED**: before adding the label to an object whose annotation exceeds the maximum, lower `timeoutSeconds` / `recoveryTimeoutSeconds` or raise `maxTimeoutOnWorkload`. An unchanged annotation on an object that already has the label is still accepted. Only relevant with `WorkloadLevelWaitForPodsReady` enabled (source: pr-20284.md). The release-0.20 pick (pr-20327) is still open and the first one (pr-20283) was closed unmerged.
 - Known gap, open as of this snapshot: a huge `timeoutSeconds` in the annotation can wrap around and bypass validation (issue-16970).
 
 ## Separate timeout for unscheduled Pods: `WaitForPodsReadyUnscheduledTimeout` (KEP-13502)

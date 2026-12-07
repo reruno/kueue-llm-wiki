@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`.
 
-**Last updated**: 2026-10-28
+**Last updated**: 2026-12-07
 
 ---
 
@@ -63,6 +63,10 @@ All of these shipped in v0.20.0 (source: CHANGELOG-0.20.md):
 
 - **`pods/finalizers` (pr-19711; backports pr-19714 to 0.20, pr-19717 to 0.19).** In-cluster with `--dry-run=false` the importer labels each Pod, creates a Workload whose controller owner is that Pod and marks it admitted. With the `OwnerReferencesPermissionEnforcement` admission plugin, an ownerReference with `blockOwnerDeletion: true` needs `update` on `<owner>/finalizers`, so the `kueue-importer` ClusterRole now grants `update` on `pods/finalizers`; before, Workload creation failed with 403. Same class as the manager RBAC in [[integration-spark]] and [[provisioning-request]].
 - **Revalidate after a conflict (pr-19302, backports pr-19699 / pr-19700).** After a Pod label update conflicts, the importer rechecks the Pod UID and LocalQueue label before retrying. It stops if the Pod was replaced under the same name or assigned to a different LocalQueue; an unrelated concurrent label change is preserved by the retry (source: pr-19711.md, pr-19699.md).
+
+## Logging: `End pods list` per namespace (pr-18183; release-0.21 pick pr-20293, release-0.20 pick pr-20295)
+
+The `End pods list` log line used to appear only after all namespaces had been listed, and in reverse order, so it could not be used to follow progress. The importer now logs it as each namespace's Pod listing finishes (source: pr-20293.md).
 
 ## Related pages
 
