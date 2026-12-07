@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/975
 
-**Last updated**: 2026-12-03T09:43:51Z
+**Last updated**: 2026-12-04T17:19:20Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@ahg-g](https://github.com/ahg-g)
 - **Created**: 2023-07-11T17:25:03Z
-- **Updated**: 2026-12-03T09:43:51Z
+- **Updated**: 2026-12-04T17:19:20Z
 - **Closed**: —
 - **Labels**: `kind/feature`
 - **Assignees**: [@zhengchenyu](https://github.com/zhengchenyu)
-- **Comments**: 39
+- **Comments**: 40
 
 ## Description
 
@@ -420,3 +420,28 @@ I prefer (b). What do you think?
 > Note:  here is a simplified example: https://github.com/zhengchenyu/kueue/commit/11e7cfd736cdb2c7e3aa36bd7a7d9e0f15b5b7ca for (b)
 
 Also, I understood you were working on the priority bucketing. Could I simplify on this where possible? Or we ignore (2) and first focus on the iterBands abstraction to solve the priority issue.
+
+### Comment by [@reruno](https://github.com/reruno) — 2026-12-04T17:19:20Z
+
+I made my own prototype to understand the problem better.
+
+The main addition is the `bandPass` function, which is called in `searchTargets`. This new functionality is behind a new feature gate.
+
+In classical mode, a band is a combination of `segment` + `priority`. In fair sharing, a band is a combination of `clusterQueue` + `priority`.
+
+`bandPass` works like this:
+
+1. A high-priority workload comes.
+2. Go through each candidate in the default order (the first candidates are the first for preemption).
+3. Shrink every candidate until the next candidate has a different band. If the high-priority workload still doesn't fit after each candidate is shrunk, start evicting whole candidates.
+4. Repeat the Shrink -> Evict step (3) until there is free space for the high-priority workload.
+
+The usual preemption path is not touched in my prototype.
+
+I am still wondering if we could fuse `bandPass` and the usual preemption code into one unified code path for usual preemption and partial preemption with priority bands. I will think about it.
+
+diff: https://github.com/kubernetes-sigs/kueue/compare/main...reruno:kueue:issue-975-partial-preemption-single-walk
+
+I think my prototype roughly matches (a) approach that @zhengchenyu proposed here https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7365713902
+
+cc @mimowo @zhengchenyu @sweinberg-netflix

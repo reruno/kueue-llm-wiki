@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/9734
 
-**Last updated**: 2026-11-12T18:48:59Z
+**Last updated**: 2026-12-04T09:26:12Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open (reopened)
 - **Author**: [@mukund-wayve](https://github.com/mukund-wayve)
 - **Created**: 2026-03-07T07:44:34Z
-- **Updated**: 2026-11-12T18:48:59Z
+- **Updated**: 2026-12-04T09:26:12Z
 - **Closed**: —
 - **Labels**: `kind/feature`, `lifecycle/rotten`
 - **Assignees**: _none_
-- **Comments**: 7
+- **Comments**: 8
 
 ## Description
 
@@ -152,3 +152,7 @@ Instructions for interacting with me using PR comments are available [here](http
 ### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-12T18:48:59Z
 
 cc @atosatto
+
+### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-12-04T09:26:12Z
+
+@aawayve is actively looking into this. We are looking to launch this internally in the next couple of weeks and raise KEP + implementation upstream soon after
