@@ -1310,3 +1310,25 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - CI, test, release and dependency bumps: issue-20296, 20322; pr-20276, 20285-20292 (release-0.20/0.21 picks of refactors and test-runtime work, release note NONE), 20297, 20301-20302, 20305-20310, 20316, 20318-20319, 20325-20326, 20328-20331. Cleanup issues: 20277, 20278, 20279, 20280, 20304, 20314; pr-20303, 20313, 20315.
 - Docs or KEP: pr-20281 (DRA site docs, on hold), pr-20282 (KEP), pr-20311 (MultiKueue worker-side preemption docs, open).
 - **Open or unmerged, not recorded as shipped**: issue-20299 and pr-20300 (TAS: waiting for residual Pods blocks the ClusterQueue); issue-20317 (ProvisioningRequest merges PodSets with differing RuntimeClass overhead); pr-20298 (MultiKueue: reset manager Job status copied from a lost remote Job); pr-20312 (MultiKueue: requeue pending workloads for reconnected worker clusters); pr-20320 (release-0.20 pick of the DQO requeue fix); pr-20321 (release-0.21 pick of PreemptionConfig label-change retry); pr-20323, 20324 (Helm default image tags with `--reuse-values`, ACTION REQUIRED); pr-20327 (release-0.20 WaitForPodsReady pick). Record each once merged. pr-20283 was closed unmerged.
+
+## 2026-12-07 — Ingest of data-collection a21da2ff8055a901ab3abf121770e070e4405ea8: 8 CVEs, 43 issues, ~130 PRs
+
+- **Date**: 2026-12-07
+- **Data-collection commit**: a21da2ff8055a901ab3abf121770e070e4405ea8
+- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/cve/CVE-2026-119101, 129109, 145237, 145369, 145372, 16789, 61830, 62360; raw/github/kubernetes-sigs__kueue/issue-15255, 20340, 20354, 20362, 20372, 20385, 20401, 20403, 20407, 20415, 20417, 20420, 20423, 20431, 20440, 20446, 20448, 20452, 20454, 20475-20477, 20480, 20481, 20487, 20488, 20505, 20507, 20508, 20512, 20518, 20526, 20527, 20537, 20538, 20544; pr-20333 through pr-20552 (all files in the batch list; those with shipped behaviour: pr-20333, 20373, 20392, 20405, 20406, 20408, 20437, 20438, 20460, 20468, 20469, 20483, 20484, 20489, 20490, 20510, 20539, 20541, 20547, 20550, 20552).
+
+**Pages updated (no new pages created)**
+- `provisioning-request.md`: new section: `IdenticalWorkloadSchedulingRequirements` now also compares `spec.overhead` and init-container sidecar-ness (pr-20406, pr-19828 picks); unbacked `volumeDevices` dropped for block-mode volumeClaimTemplates (pr-17853 picks).
+- `topology-aware-scheduling.md`: three sections: elastic from-zero leader panic fix (pr-20392, closes issue-20266); requeue when a replacement non-TAS Pod drops a resource request (pr-19155 picks); shallow copy of the PodSet template in `buildPodRequirements` (pr-20405).
+- `elastic-jobs.md`: pointer to the from-zero leader panic fix.
+- `integration-spark.md`: PodsReady counts running and ready executor Pods (pr-18547 pick pr-20460).
+- `dashboard.md`: implicit Cohorts are shown in KueueViz (pr-17778 picks).
+- `integration-leaderworkerset.md`: `FailedCreateWorkload` Warning events on the LWS (pr-19974 picks); open LWS bugs noted as not shipped.
+- `index.md`: one-line descriptions of the five pages refreshed.
+
+**Excluded**
+- CVEs (runc checkpoint/restore, Calico x2, Istio x3, RabbitMQ operator x2) are not Kueue code or dependencies of Kueue behaviour.
+- Alpha: pr-20373/pr-20408 (`ValidateEffectiveRequestsOnPodTemplateUpdate` gate, off by default), pr-20398 (`TASIndependentPodSetGroups`).
+- Test/CI/cleanup/flake: issue-20304, 20314, 20322, 20354, 20362, 20385, 20403, 20417, 20420, 20431, 20475-20477, 20480, 20481, 20487, 20488, 20507, 20508, 20512, 20518, 20526, 20537, 20538; merged PRs with release note NONE (pr-20342, 20368-20370, 20453, 20455, 20463, 20464, 20504, 20516, 20523, 20525, etc.).
+- **Open or unmerged, not recorded as shipped**: issue-20340 / 20372 / 20401 / 20407 / 20415 / 20423 / 20446 / 20448 / 20452 / 20454 / 20505 / 20544 (bugs) and issue-20440 / 20527 (feature requests); pr-20336, 20375, 20391, 20411, 20416, 20425, 20426, 20443, 20444, 20447, 20449, 20450, 20451, 20462, 20467, 20479, 20492, 20493, 20498, 20501, 20506 (open fixes: PreemptionLimit determinism, TAS TopologyPlacementFailed, elastic minCount, DRA claim-template requeue, StatefulSet scale validation, PodGroup deadline recheck, cohort reclaim, Cohort-deletion requeue, Variant delete ordering). Record each once merged. pr-20548 was closed unmerged.

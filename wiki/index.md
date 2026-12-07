@@ -28,7 +28,7 @@
 
 - [[admission]] — The admission flow: QuotaReservation, AdmissionChecks, and `.spec.suspend` toggling.
 - [[admission-check]] — Pluggable gates after quota reservation (ProvisioningRequest, MultiKueue dispatch, custom checks); `DeactivationTarget` message truncation; rune-aware (valid UTF-8) condition/event truncation.
-- [[provisioning-request]] — Canonical capacity-gating check; `IdenticalWorkloadSchedulingRequirements` merge now compares limits-derived requests; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned; PodTemplate default-aware comparison and cache-safe ownership transfer.
+- [[provisioning-request]] — Canonical capacity-gating check; `IdenticalWorkloadSchedulingRequirements` merge now compares limits-derived requests; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned; PodTemplate default-aware comparison and cache-safe ownership transfer. Merge policy also compares RuntimeClass overhead and sidecars; unbacked `volumeDevices` dropped.
 - [[queueing-strategy]] — StrictFIFO vs BestEffortFIFO and priority-within-queue behavior.
 - [[preemption]] — Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing; a target deleted mid-eviction counts as preempted.
 - [[fair-sharing]] — DRF-style sharing of unused quota across a cohort; preemption strategies, final-target verification, partial-borrowing loop fix, weighted-share edge cases, equal-share Cohort tie-break.
@@ -47,7 +47,7 @@
 
 ## Advanced scheduling
 
-- [[topology-aware-scheduling]] — Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash.
+- [[topology-aware-scheduling]] — Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash. Elastic from-zero leader panic fixed; non-TAS Pod resource drop requeues; shallow PodSet template copy.
 - [[multikueue]] — Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue, no nomination while evicting, `managedBy` defaulted for jobs created in a held LocalQueue, open churn/shared-Job gaps. Terminal RayJob status through replaced slices; deferred cleanup when a shared-worker cluster entry disconnects. `Active` condition updates when a ClusterProfile is deleted.
 - [[multikueue-orchestrated-preemption]] — **[Beta]** Serialize preemption across MultiKueue worker clusters to avoid unnecessary disruptions; a missing gate state means closed.
 - [[dra]] — **[Beta]** Quota management for DRA-based devices (docs corrections: constraints/config/adminAccess accepted, path separation) (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21; device-feasibility preemption release, per-resource extended-resource decisions.
@@ -62,19 +62,19 @@
 - [[integration-kubeflow]] — PyTorchJob, TFJob, MPIJob, PaddleJob, JAXJob, XGBoostJob (Training Operator v1).
 - [[integration-trainjob]] — **[Alpha]** TrainJob (Kubernetes Training Operator v2).
 - [[integration-rayjob]] — RayJob, RayCluster and RayService; `RayClusterHeadPodReady` head-based PodsReady.
-- [[integration-leaderworkerset]] — LeaderWorkerSet (LWS), including the MultiKueue adapter and shared remote LWS cleanup.
+- [[integration-leaderworkerset]] — LeaderWorkerSet (LWS), including the MultiKueue adapter and shared remote LWS cleanup. FailedCreateWorkload events.
 - [[integration-appwrapper]] — AppWrapper (Project CodeFlare).
 - [[integration-argo-workflow]] — Argo Workflows.
 - [[integration-plain-pod]] — Plain Pods and PodGroups; a controller-owned same-named Workload is never finalized by a pod group, annotation or not.
 - [[integration-statefulset]] — **[Stable]** StatefulSet; uses pod scheduling gates instead of spec.suspend.
-- [[integration-spark]] — **[Alpha]** SparkApplication (Kubeflow Spark Operator v2); `RestorePodSetsInfo` compares tolerations by value.
+- [[integration-spark]] — **[Alpha]** SparkApplication (Kubeflow Spark Operator v2); `RestorePodSetsInfo` compares tolerations by value. PodsReady counts running ready executor Pods.
 
 ## Operator tooling
 
 - [[kueuectl]] — The `kubectl-kueue` CLI, including pass-through commands and their aliases (`cohort`, `topology`); `delete workload` confirmation order; `--for TYPE/NAME` format validation; mixed label/annotation Pod-group listing fix.
 - [[visibility-api]] — Pending-workload visibility per ClusterQueue and LocalQueue.
 - [[metrics]] — Prometheus metrics surface; Cohort subtree gauges written under the cache read lock; custom metric labels, execution-time histograms, gauge-staleness fixes (relabeled terminating ClusterQueues), **[Alpha]** `MetricsAccessControl` for loopback scraping.
-- [[dashboard]] — KueueViz web UI; per-user SubjectAccessReview authz on WebSockets, auth-mode validation, shutdown behaviour.
+- [[dashboard]] — KueueViz web UI; per-user SubjectAccessReview authz on WebSockets, auth-mode validation, shutdown behaviour. Implicit Cohorts shown.
 - [[webhooks]] — Validating and mutating admission webhooks.
 - [[importer]] — The `kueue-importer` tool for onboarding existing workloads; in-cluster `pods/finalizers` RBAC and conflict revalidation; per-namespace `End pods list` logging.
 - [[local-queue-defaulting]] — **[Stable]** Auto-assign a default LocalQueue to jobs that lack a queue-name label.

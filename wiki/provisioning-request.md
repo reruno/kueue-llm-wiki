@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, pr-20068.md, pr-20070.md, issue-20045.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md; pr-19633.md
 
-**Last updated**: 2026-12-02
+**Last updated**: 2026-12-07
 
 ---
 
@@ -103,6 +103,17 @@ After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` move
 With `ProvisioningRequestConfig.spec.podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets with identical scheduling requirements are merged into one ProvisioningRequest PodSet. The merge compared only explicit container requests. A resource set **only in container limits** (typically a GPU, where Kubernetes derives the request from the limit) was ignored, so two PodSets with equal explicit requests but a GPU in only one PodSet's limits were wrongly merged and the autoscaler was asked for the wrong capacity. The controller now takes requests from limits (via `utilresource`) before comparing, so such PodSets stay separate and the ProvisioningRequest gets one PodTemplate each. This matters because some cluster autoscalers accept only one PodTemplate per ProvisioningRequest. Backported to release-0.21 (pr-20068) and release-0.20 (pr-20070); the release-0.20 pick differs only in imports (source: pr-20068.md, pr-20070.md).
 
 **Known gap (open, issue-20045):** the fix only affects requests created after it. A *pending* ProvisioningRequest created by an older Kueue is reused on reconcile and keeps the incorrectly merged PodSets after upgrade. Detecting and repairing those, while leaving live bookings undisturbed, has been requested but is not shipped (source: issue-20045.md).
+
+## Merge policy also compares overhead and sidecars; block-mode volumes (pr-20406, pr-19828, pr-17853)
+
+Under `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets merge only when their containers and init containers have equal requests and the other scheduling fields match. Two more fields now take part (in addition to limits-derived requests above):
+
+- **`spec.overhead`.** A Pod's RuntimeClass overhead adds to its requests but was not compared. Repro (issue-20317): a pod group with two Pods requesting 1 CPU each under RuntimeClasses with 100m and 500m overhead reserved 2.6 CPU of quota, but the ProvisioningRequest asked for two Pods of the first PodTemplate (2.2 CPU). PodSets with different overhead now get separate PodTemplates. The RuntimeClass **name** is not compared: pod-group Pods already carry the overhead, node selector and tolerations (all compared), and other integrations build PodSets from a job template that normally has no overhead (the RuntimeClass admission controller sets it only on Pods). `IdenticalPodTemplates` compares whole templates and is unchanged. Picks: pr-20484 (0.21), pr-20483 (0.20) (source: pr-20406.md, pr-20483.md, pr-20484.md).
+- **Sidecar-ness of init containers.** Init containers with equal requests but different `restartPolicy: Always` (sidecar) were merged, so one PodSet's Pods got the wrong capacity. Such PodSets now stay separate. Picks: pr-20490 (0.21), pr-20489 (0.20) (source: pr-20489.md, pr-20490.md).
+- **Trade-off.** The GKE cluster autoscaler supports only one PodTemplate per ProvisioningRequest, so a Workload whose PodSets now differ gets a request GKE does not support. A ProvisioningRequest created before the fix keeps its PodTemplates; a new one (including a retry) uses the new comparison.
+- **Block-mode `volumeClaimTemplates`** (pr-17853, picks pr-20550 (0.21), pr-20552 (0.20)): PodTemplates for workloads using block-mode volume claim templates could fail to be created because `volumeDevices` referenced volumes that are not in the template; the unbacked `volumeDevices` are now dropped from the PodTemplate (source: pr-20550.md, pr-20552.md).
+
+**Still open**: the Job's ProvisioningRequest PodTemplate itself carries no RuntimeClass overhead (issue-20407, pr-20425).
 
 ## Related pages
 

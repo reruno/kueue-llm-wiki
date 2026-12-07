@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-14405.md, pr-16402.md, pr-16423.md, pr-13316.md, pr-16401.md, pr-13775.md, pr-17255.md, pr-17307.md, pr-17310.md, issue-17251.md, pr-16474.md, pr-17309.md, pr-17313.md, issue-16333.md, pr-17504.md, pr-15142.md, pr-15412.md, raw/kueue/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go, raw/kueue/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go, raw/kueue/pkg/controller/jobframework/validation.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, pr-16612.md, pr-17644.md, pr-17647.md, raw/kueue/pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go, raw/kueue/pkg/controller/admissionchecks/multikueue/workload.go, pr-17903.md, pr-18250.md, pr-18591.md, pr-18783.md, pr-18434.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-07
 
 ---
 
@@ -159,6 +159,12 @@ If a reconcile runs before the Workload cache sees a Workload an earlier reconci
 ## Default size constant (pr-18434)
 
 The reconciler used a literal `1` for an unset `spec.leaderWorkerTemplate.size` in `podSets()` and for the pod-group-total-count annotation; it now uses `defaultLeaderWorkerSetSize`, as the webhook does (no behaviour change) (source: pr-18434.md).
+
+## Workload creation errors surface as events (pr-19974)
+
+Workload creation validation errors are reported as `FailedCreateWorkload` Warning events on the owning LeaderWorkerSet. Picks: pr-20333 (0.21), pr-20510 (0.20) (source: pr-20333.md, pr-20510.md).
+
+**Still open (not shipped)**: a failed Workload create/update for one group keeps the Pods of all groups gated (issue-20401, pr-20450); the deactivation-retention path deletes member Pods instead of the owner (issue-20423, pr-20449).
 
 ## Related pages
 

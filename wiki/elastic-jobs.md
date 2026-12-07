@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16125.md, pr-16601.md, pr-16613.md, pr-16371.md, pr-16400.md, pr-16514.md, pr-16521.md, pr-16743.md, pr-16780.md, pr-16473.md, pr-16740.md, pr-16776.md, pr-13996.md, pr-12964.md, pr-12965.md, pr-12963.md, pr-14283.md, pr-15106.md, issue-16443.md, issue-16623.md; this update: pr-17119.md, pr-17359.md, pr-16771.md, pr-16189.md, pr-17224.md, issue-15323.md, pr-17107.md, pr-17146.md; this update (2026-10-28): pr-16662.md, pr-17561.md, pr-17580.md, issue-16657.md, pr-17643.md, pr-17765.md, pr-17772.md, pr-16754.md, pr-17816.md, pr-17874.md, pr-17591.md, pr-17161.md, pr-17682.md, pr-17688.md, issue-14230.md, pr-17690.md, pr-17692.md, pr-17700.md, pr-17460.md), `raw/kueue/pkg/workloadslicing/`, `raw/kueue/pkg/scheduler/scheduler.go`, `raw/kueue/pkg/scheduler/flavorassigner/flavorassigner.go`, `raw/kueue/pkg/controller/jobframework/reconciler.go`, `raw/kueue/pkg/controller/jobframework/interface.go`, `raw/kueue/pkg/controller/jobs/job/job_controller.go`, `raw/kueue/pkg/workload/workload.go`, `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `raw/kueue/CHANGELOG/CHANGELOG-0.19.md`., pr-18397.md, issue-18396.md, issue-17948.md, pr-18064.md, pr-18568.md, pr-18569.md, pr-18613.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-07
 
 ---
 
@@ -242,6 +242,8 @@ With the `partial` strategy a pending scale-up slice (the probe after a partial 
 - The **initial** Workload keeps its `minCount` until admitted, so its first admission stays all-or-nothing (lowering it would let a 4 → 1 → 5 sequence admit partially, a KEP-12100 non-goal).
 - A lowered `minCount` on a pending slice does not permit a smaller admission while the replaced slice is admitted: the scheduler still requires the replacement to grow past the replaced slice's grant.
 - For RayCluster this is the path the KubeRay autoscaler takes when it lowers `replicas` on an idle cluster (source: pr-19249.md).
+
+A scheduler panic when an elastic group's leader scales up from zero while the workers keep or reduce their count is fixed in [[topology-aware-scheduling#Elastic PodSet group: leader scaling up from zero no longer panics (pr-20392)]] (source: pr-20392.md).
 
 ## Related pages
 

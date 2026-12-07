@@ -4,7 +4,7 @@
 
 **Sources**: `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go`, `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go`, `raw/kueue/pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go`, pr-16364.md, issue-16363.md, pr-16976.md, pr-16967.md, pr-16968.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-17382.md, pr-17787.md, pr-18773.md, issue-18716.md, pr-18547.md, pr-18449.md, issue-18418.md, pr-18772.md, issue-18715.md, pr-18064.md, pr-18701.md, issue-18606.md, pr-18569.md, issue-18566.md, pr-18038.md; pr-19562.md, issue-19549.md
 
-**Last updated**: 2026-12-01
+**Last updated**: 2026-12-07
 
 ---
 
@@ -91,6 +91,10 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 ## `RestorePodSetsInfo` compares tolerations by value (pr-20148, fixes issue-20080; v0.21 pick pr-20156)
 
 `RestorePodSetsInfo` compared driver and executor tolerations with `slices.Equal`, which uses `==`. `Toleration.TolerationSeconds` is a pointer, so equal tolerations that came from different objects compared as different and the function reported a change for an already-restored SparkApplication. It now uses `equality.Semantic.DeepEqual` (the same comparison `podset.RestorePodSpec` uses since pr-19949); nil and empty slices still compare equal. No in-tree caller acts on the returned bool today (SparkApplication has no custom stop and the generic stop path ignores it), so there is no user-visible change. Constraint for new code: never compare PodSpec fields that contain pointers with `==`-based helpers when deciding whether a restore changed anything (source: pr-20148.md).
+
+## PodsReady counts running and ready executor Pods (pr-18547)
+
+`PodsReady` used to rely on the operator's `status.executorState`. Applications whose executors the Spark Operator no longer tracks there were evicted although running, and completed executors were counted as ready. Kueue now counts executor Pods that are running and ready. Pick: pr-20460 (release-0.20) (source: pr-20460.md).
 
 ## Related pages
 

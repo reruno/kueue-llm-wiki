@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-13970.md, pr-16392.md, pr-16394.md, pr-16696.md, pr-16739.md, pr-16608.md; 2026-10-21 batch: pr-17088.md, pr-17135.md, pr-17143.md, pr-17230.md, pr-17246.md, pr-17249.md, pr-16849.md, pr-17104.md, pr-17105.md, pr-17175.md, pr-17235.md, pr-17236.md, pr-17272.md, pr-17273.md, pr-17491.md, pr-17493.md, pr-16278.md, issue-17073.md, issue-17142.md, issue-17178.md, issue-17248.md, issue-16694.md, issue-17102.md, issue-17103.md, issue-17232.md, issue-17270.md, issue-17271.md, issue-17492.md and their backports; 2026-10-28 batch: pr-17207.md, pr-17755.md, issue-17177.md, pr-17536.md, pr-17667.md, pr-17669.md, issue-17532.md, pr-17537.md, pr-17555.md, pr-17568.md, issue-17533.md, pr-16522.md, pr-17791.md, pr-14142.md; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`; `raw/kueue/cmd/kueueviz/backend/`, `raw/kueue/cmd/kueueviz/OWNERS`, `raw/kueue/charts/kueue/templates/networkpolicy/` (CHANGELOG v0.20.3 / v0.19.10 read at kueue@966f00d21).; 2026-11-24 batch: pr-17906.md, pr-17908.md, pr-18014.md, pr-18349.md, pr-18678.md, pr-18679.md, pr-18633.md, pr-18667.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-07
 
 ---
 
@@ -174,6 +174,10 @@ Still open (issues with open PRs): pages show the previous object's data after s
 ## ClusterQueue detail: LocalQueues without reservation data (pr-19063)
 
 The ClusterQueue detail page rendered each LocalQueue link inside its reservation resource rows, so a LocalQueue with no reservation resources vanished from the table, and if its first flavor had no resources the remaining rows lost the link. It now shows a fallback row with the namespace-qualified link and "No reservation data"; with data, the link is attached to the first populated flavor and spans its rows (backports pr-19507, pr-19508). Cohorts in a parent cycle are also kept in the tree view (pr-18917, pr-18918) (source: pr-19063.md).
+
+## Implicit Cohorts (pr-17778)
+
+Cohorts referenced by a ClusterQueue or another Cohort without a `Cohort` object were missing from the Cohorts page and failed to open; they are now listed and open. Picks: pr-20469 (0.21), pr-20468 (0.20) (source: pr-20468.md, pr-20469.md).
 
 ## Related pages
 
