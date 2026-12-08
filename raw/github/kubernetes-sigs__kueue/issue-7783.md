@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/7783
 
-**Last updated**: 2026-11-20T20:57:04Z
+**Last updated**: 2026-12-07T15:24:52Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open
 - **Author**: [@mimowo](https://github.com/mimowo)
 - **Created**: 2025-11-20T13:13:29Z
-- **Updated**: 2026-11-20T20:57:04Z
+- **Updated**: 2026-12-07T15:24:52Z
 - **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-soon`, `lifecycle/rotten`
+- **Labels**: `kind/feature`, `priority/important-soon`
 - **Assignees**: [@chethanv28](https://github.com/chethanv28), [@chethanuk](https://github.com/chethanuk)
-- **Comments**: 11
+- **Comments**: 12
 
 ## Description
 
@@ -134,3 +134,7 @@ Here's the plan, as implemented in #19117 (CI is green; happy to change anything
 Two questions:
 1. Are you OK with an optional jobframework interface, or would you rather keep this JobSet-only?
 2. Is jobs-level detail enough for now, or do you want pod names too?
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-12-07T15:24:48Z
+
+/remove-lifecycle rotten
