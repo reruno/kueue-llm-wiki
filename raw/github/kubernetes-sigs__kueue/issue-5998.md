@@ -4,20 +4,20 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/5998
 
-**Last updated**: 2026-11-16T16:05:59Z
+**Last updated**: 2026-12-08T13:16:43Z
 
 ---
 
 ## Metadata
 
-- **State**: open
+- **State**: closed (completed)
 - **Author**: [@and-1](https://github.com/and-1)
 - **Created**: 2025-07-16T17:02:19Z
-- **Updated**: 2026-11-16T16:05:59Z
-- **Closed**: —
+- **Updated**: 2026-12-08T13:16:43Z
+- **Closed**: 2026-12-08T13:16:42Z
 - **Labels**: `kind/bug`, `priority/important-longterm`, `lifecycle/rotten`
 - **Assignees**: _none_
-- **Comments**: 12
+- **Comments**: 14
 
 ## Description
 
@@ -195,3 +195,45 @@ Please send feedback to sig-contributor-experience at [kubernetes/community](htt
 /lifecycle rotten
 
 [1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+
+### Comment by [@pajakd](https://github.com/pajakd) — 2026-12-08T13:16:34Z
+
+This issue was fixed by #12006 (commit `fbc717fcb`, *"TAS: Use PodSpec resources for node capacity tracking"*).
+
+### Root cause in `v0.12.4`
+In `v0.12.4`, `totalRequestsFromAdmission` (`pkg/workload/workload.go`) populated `TopologyDomainRequests.SinglePodRequests` from `psa.ResourceUsage`. When `pods` was included in `ClusterQueue.spec.resourceGroups[].coveredResources`, `psa.ResourceUsage` contained `pods: count`, so `SinglePodRequests` carried `pods: 1`. `TASFlavorCache.updateUsage` (`pkg/cache/scheduler/tas_flavor.go`) then added `corev1.ResourcePods: tr.Count` a second time on top of `tr.TotalRequests()`, double-counting pods in TAS capacity tracking.
+
+### Verification on `main` (`05af04a9e`)
+Since #12006 derives `SinglePodRequests` directly from `PodSpec` (`resources.NewRequestsFromPodSpec`), `pods` is no longer double-counted. Reproducing the scenario from this issue (1 node with `cpu=100`, `memory=100Gi`, `pods=100`; ClusterQueue with `coveredResources: [cpu, memory, pods]` and `nominalQuota: pods=100`; 100 single-pod workloads requesting `100m` CPU / `100Mi` memory) admits all **100 / 100** workloads.
+
+*(Note: on a live cluster with non-Kueue system pods running on the node, TAS intentionally subtracts those non-TAS pods from available node capacity, so the maximum number of user pods will still reflect the remaining node allocatable capacity.)*
+
+*AI disclosure: Root-cause verification and this comment were prepared with AI assistance.*
+
+/close
+
+### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-12-08T13:16:43Z
+
+@pajakd: Closing this issue.
+
+<details>
+
+In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5998#issuecomment-7518150506):
+
+>This issue was fixed by #12006 (commit `fbc717fcb`, *"TAS: Use PodSpec resources for node capacity tracking"*).
+>
+>### Root cause in `v0.12.4`
+>In `v0.12.4`, `totalRequestsFromAdmission` (`pkg/workload/workload.go`) populated `TopologyDomainRequests.SinglePodRequests` from `psa.ResourceUsage`. When `pods` was included in `ClusterQueue.spec.resourceGroups[].coveredResources`, `psa.ResourceUsage` contained `pods: count`, so `SinglePodRequests` carried `pods: 1`. `TASFlavorCache.updateUsage` (`pkg/cache/scheduler/tas_flavor.go`) then added `corev1.ResourcePods: tr.Count` a second time on top of `tr.TotalRequests()`, double-counting pods in TAS capacity tracking.
+>
+>### Verification on `main` (`05af04a9e`)
+>Since #12006 derives `SinglePodRequests` directly from `PodSpec` (`resources.NewRequestsFromPodSpec`), `pods` is no longer double-counted. Reproducing the scenario from this issue (1 node with `cpu=100`, `memory=100Gi`, `pods=100`; ClusterQueue with `coveredResources: [cpu, memory, pods]` and `nominalQuota: pods=100`; 100 single-pod workloads requesting `100m` CPU / `100Mi` memory) admits all **100 / 100** workloads.
+>
+>*(Note: on a live cluster with non-Kueue system pods running on the node, TAS intentionally subtracts those non-TAS pods from available node capacity, so the maximum number of user pods will still reflect the remaining node allocatable capacity.)*
+>
+>*AI disclosure: Root-cause verification and this comment were prepared with AI assistance.*
+>
+>/close
+
+
+Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
+</details>

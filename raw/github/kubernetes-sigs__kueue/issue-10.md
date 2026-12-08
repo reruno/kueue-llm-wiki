@@ -4,7 +4,7 @@
 
 **Sources**: https://github.com/kubernetes-sigs/kueue/issues/10
 
-**Last updated**: 2023-06-02T12:01:45Z
+**Last updated**: 2026-12-08T15:25:52Z
 
 ---
 
@@ -13,11 +13,11 @@
 - **State**: open
 - **Author**: [@denkensk](https://github.com/denkensk)
 - **Created**: 2022-02-18T03:31:44Z
-- **Updated**: 2023-06-02T12:01:45Z
+- **Updated**: 2026-12-08T15:25:52Z
 - **Closed**: —
 - **Labels**: `kind/feature`, `priority/backlog`, `lifecycle/frozen`, `kind/grand-feature`
 - **Assignees**: [@denkensk](https://github.com/denkensk)
-- **Comments**: 17
+- **Comments**: 20
 
 ## Description
 
@@ -155,3 +155,25 @@ I don't currently see the possibility for a phased approach like in kube-schedul
 ### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-02T12:01:45Z
 
 Right, I would see that as a separate extension point. I agree that it could be useful.
+
+### Comment by [@lmilbaum](https://github.com/lmilbaum) — 2026-12-08T15:05:44Z
+
+Would maintainers be open to a KEP for a first extension point, such as pluggable queue sorting or flavor assignment as suggested above? I'd be happy to draft it.
+
+🤖 Claude Code Opus 5.5 responding on behalf of @lmilbaum
+
+### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2026-12-08T15:14:15Z
+
+@mimowo to pull relevant owners.
+
+### Comment by [@mimowo](https://github.com/mimowo) — 2026-12-08T15:24:39Z
+
+> Would maintainers be open to a KEP for a first extension point, such as pluggable queue sorting or flavor assignment as suggested above? I'd be happy to draft it.
+
+Certainly with the increase of AI we observe the need for more injection points where users can easily write their own controller to customize the logic, or to make the algorithm highly configurable.
+
+This is the direction we take with "ConfiugrablePreemptions", "PriorityBoost"  or "DynamicQuotaOrchestration", and I know people already write their controllers to customize the logic.
+
+However, to make the review manageable I think each area  / capability should be considered one-by-one rather than one global configuration set.
+
+I'm wondering what are the most pressing needs for configurability or extension points from the community perspective. It would be great that the owner here presents some ideas on the wg-batch meeting.
