@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of release-process.md against kueue@631bb41e4: 72 claims checked, 9 fixed.
+
+- Fixed (wrong): the `release-utils.yml` `authorize` job filters on the issue title (`Release v` / `📦 Release v`), not on the `area/release` label.
+- Fixed (stale): the description lists v0.19, v0.20 and v0.21 as recent minors.
+- Fixed (stale): the "On main (v0.21 dev)" section is now "v0.21.0: selected action-required changes", because v0.21.0 shipped these changes.
+- Fixed (stale): the v0.20.9 row summarizes its changelog, which is now on main; the changelog does not list pr-19978.
+- Fixed (stale): the v0.19.16 row no longer says that the v0.19.15 changelog is missing.
+- Fixed (stale): the v0.21.0 row no longer guesses the release of later picks; it says the v0.21.0 changelog does not list them.
+- Fixed (stale): the post-2026-10-22 picks (pr-17755, pr-17667 / pr-17669, pr-17603 / pr-17604) shipped in v0.20.4 / v0.19.11, not "pending the next patch".
+- Fixed (wrong): the README says older Kubernetes versions are not tested; only the installation guide says "officially supported and tested".
+- Fixed (release-only): `validateFeatureGateDependency` in `pkg/config/validation.go` applies to release-0.19 only; release-0.20 uses the `defaultFeatureGateDependencies` map.
+
 ### Audit of review-practices.md against kueue@631bb41e4: 24 claims checked, 0 fixed.
 
 - No fixes. The code confirms the `OWNERS` filters and aliases, the `jobframework` `OWNERS` exclusions, the local `OWNERS` files, the `AGENTS.md` canary and Contribution Workflow, the reviewer and PR evidence skills, and the `requiredfields` linter rule.
