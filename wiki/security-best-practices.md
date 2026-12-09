@@ -69,7 +69,7 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-120306
   - id: CVE-2026-120307
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-120307
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # Security — Best Practices Checklist for Kueue
@@ -166,7 +166,7 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
 These are not in the CVE corpus mitigation text but follow from Kueue's design:
 
 1. **Status updates are at-least-once.** A bug that publishes secret-bearing data into status leaks every retry. Audit *before* you write to `.status`.
-2. **The scheduler cache is per-cycle.** A panic in cache construction wedges the entire scheduling loop. The [6-phase cycle](scheduler-internals.md) should fail closed on a single bad object, not abort the whole snapshot. This is also a [gabesaba](reviewer-gabesaba.md) concern in [code-quality](code-quality.md).
+2. **The scheduler cache is per-cycle.** A panic in cache construction wedges the entire scheduling loop. The [6-phase cycle](scheduler-internals.md) should fail closed on a single bad object, not abort the whole snapshot. [code-quality](code-quality.md) lists this concern too.
 3. **Feature gates open new attack surface.** A feature gated to alpha should have its security-relevant assumptions documented. The [feature-gate lifecycle](feature-gates.md) doesn't currently require this; treat it as best practice.
 4. **Integrations import third-party SDKs.** Each adapter in `pkg/controller/jobs/<framework>/` brings the framework's CRD types. Audit when those types contain credential-like fields (`RayCluster` head-node secret refs, `SparkApplication` driver env).
 5. **The `kueue.x-k8s.io/` annotation namespace is reserved.** Anything reading or writing annotations should be specific about which keys it touches. Generic loops over `obj.Annotations` are a footgun.

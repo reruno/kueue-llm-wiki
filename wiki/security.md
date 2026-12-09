@@ -273,7 +273,7 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-85594
   - id: CVE-2026-55225
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-55225
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # Security in Kueue
@@ -469,7 +469,7 @@ No new Kueue-specific rule beyond the 2026-11-24 list above; the Namespace/crede
 - [architecture](architecture.md)
 - [webhooks](webhooks.md)
 - [scheduler-internals](scheduler-internals.md)
-- [reviewers](reviewers.md)
+- [review-practices](review-practices.md)
 
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)

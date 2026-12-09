@@ -52,7 +52,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/OWNERS
   - id: README.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/README.md
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-09T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # Glossary
@@ -1136,7 +1136,7 @@ See: [unadmitted-workloads-observability](unadmitted-workloads-observability.md)
 
 Prow is the Kubernetes CI and automation system.
 It runs the tests, reads slash commands in PR comments, and sets labels.
-See: [reviewers](reviewers.md).
+See: [review-practices](review-practices.md#prow-commands).
 
 ### Tide
 
@@ -1201,14 +1201,14 @@ See: [code-quality](code-quality.md).
 
 An `OWNERS` file lists the reviewers and approvers for a directory or for file patterns.[^OWNERS]
 `OWNERS_ALIASES` defines groups, such as `kueue-approvers` and `kueue-reviewers`.
-See: [reviewers](reviewers.md).
+See: [review-practices](review-practices.md#owners-files-and-aliases).
 
 ### Reviewer and approver
 
 A reviewer can give `/lgtm`.
 An approver can also give `/approve` for the files that its `OWNERS` entry covers.
 An emeritus approver is a former approver with no active role.
-See: [reviewers](reviewers.md).
+See: [review-practices](review-practices.md#the-approval-process).
 
 ### KEP
 

@@ -180,7 +180,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19829
   - id: issue-19728
     resource: https://github.com/kubernetes-sigs/kueue/issues/19728
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: pr-20632
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20632
+  - id: pr-20635
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20635
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Dynamic Resource Allocation (DRA)
@@ -492,6 +496,10 @@ Five follow-ups to the per-node check[^pr-19695][^pr-19702][^pr-19703][^pr-19710
 - **Device counts are cached per snapshot (pr-19710).** Workloads with the same claims used to recount the same nodes in one cycle. Each count is kept for the snapshot and a node is recounted only when the devices of its pools change. Benchmark (`BenchmarkSchedulerTAS/nodes=1000/nodeGroups=8/pods=200/res=2/devices=8`, allocs per cycle): gate off 135k, gate on before 4.69M, gate on after 863k. The same PR sets the KEP-2941 Beta allocation target to 20%.
 - **Extended resources are decided per resource on each node (pr-19729, fixes issue-19728; backport pr-19815 to release-0.20).** kube-scheduler decides each DRA-backed extended resource separately for every node: a resource the node publishes in allocatable (device plugin) is served from there, and only the others go into the synthesized claim (`isBackedByDRA && allocatable == 0` in its dynamicresources plugin). Kueue used to decide for all resources at once: the check dropped the synthesized claim only when the node published **every** resource it covers, and TAS counted delegated resources against a leaf only when the leaf published all of them. A Pod asking for a DRA GPU plus a device-plugin NIC was therefore rejected as `DRANoFit` on a node kube-scheduler would accept. Now `forNode` (`pkg/cache/scheduler/dra/claims.go`) keeps only the requests for resources the node does not publish, and `requestsForLeaf` (`pkg/cache/scheduler/tas_dra.go`) counts each published resource against the leaf's capacity (`leafDomain.advertisesAll` became the per-resource `leafDomain.advertises`). A node that publishes only some of the resources gets its own device-count cache key, next to the keys for the full set and for the set without the synthesized claim. Needs `KueueDRAIntegrationExtendedResource` too.
 
+## Recreating a ResourceClaimTemplate requeues pending Workloads (pr-20443 picks pr-20632 / pr-20635)
+
+Some jobs, for example a Job, create their Pods after admission. For a pending Workload of such a job, Kueue computes the DRA quota charge from the referenced `ResourceClaimTemplate`. Before, if a user deleted the template and created it again with the same name, Kueue did not compute the charge again. Thus, Kueue could admit the Workload with less quota than its Pods use. Or the Workload could wait for more quota than the new template needs. Now Kueue requeues the pending Workloads when their template is created again. The fix is backported to release-0.21 and release-0.20[^pr-20632][^pr-20635].
+
 ## Related pages
 
 - [resource-flavor](resource-flavor.md)
@@ -557,3 +565,5 @@ Five follow-ups to the per-node check[^pr-19695][^pr-19702][^pr-19703][^pr-19710
 [^pr-19729]: [PR #19729](https://github.com/kubernetes-sigs/kueue/pull/19729)
 [^pr-19829]: [PR #19829](https://github.com/kubernetes-sigs/kueue/pull/19829)
 [^issue-19728]: [issue #19728](https://github.com/kubernetes-sigs/kueue/issues/19728)
+[^pr-20632]: [PR #20632](https://github.com/kubernetes-sigs/kueue/pull/20632)
+[^pr-20635]: [PR #20635](https://github.com/kubernetes-sigs/kueue/pull/20635)

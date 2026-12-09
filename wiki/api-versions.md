@@ -54,7 +54,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/configuration_types.go
   - id: pr-18411
     resource: https://github.com/kubernetes-sigs/kueue/pull/18411
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # API versions: v1beta1 → v1beta2
@@ -146,7 +146,7 @@ Two small fixes that matter when you read webhook/CEL errors (backported to 0.20
 
 ## Versioning policy that governs this
 
-The project's rule is that **deprecation and removal happen on version-promotion boundaries, not in place**: a field added in `v1beta2` stays in `v1beta2` until the API graduates, and only then can it be dropped. See [reviewer-pbundyra](reviewer-pbundyra.md) and [code-quality](code-quality.md).
+The project's rule is that **deprecation and removal happen on version-promotion boundaries, not in place**: a field added in `v1beta2` stays in `v1beta2` until the API graduates, and only then can it be dropped. See [review-practices](review-practices.md#api-design) and [code-quality](code-quality.md).
 
 ## Known cross-version gotcha
 
@@ -158,7 +158,7 @@ CEL validation rules are attached per version, and a rule written for `v1beta1` 
 - [webhooks](webhooks.md) — conversion and CEL validation.
 - [workload](workload.md), [cluster-queue](cluster-queue.md), [local-queue](local-queue.md) — the objects being converted.
 - [code-quality](code-quality.md) — the API-versioning bar reviewers enforce.
-- [reviewer-pbundyra](reviewer-pbundyra.md) — the reviewer who owns API-versioning rules.
+- [review-practices](review-practices.md) — the review rules for API design and deprecation.
 - [visibility-api](visibility-api.md) — now served only at `v1beta2`.
 - [admission-fair-sharing](admission-fair-sharing.md) — the AFS config fields whose validation messages were fixed.
 

@@ -175,7 +175,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19846
   - id: pr-19842
     resource: https://github.com/kubernetes-sigs/kueue/pull/19842
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: pr-20576
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20576
+  - id: issue-20575
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20575
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Metrics
@@ -445,6 +449,10 @@ With `CustomMetricLabels` on, changing a custom label on a **terminating** Clust
 **Cohort subtree gauges are written under the cache read lock (pr-18771; cherry-picked to release-0.21 as pr-20015 and release-0.20 as pr-20016, merged 2026-11-30).** Release note: "Observability: Fixed a bug where `kueue_cohort_subtree_quota` and `kueue_cohort_subtree_resource_reservations` could keep a stale value when ClusterQueues in the same Cohort tree were reconciled concurrently." The gauges are now written while the cache read lock is held, consistent with the invariant above (publish gauge values inside the critical section that reads the cache state). The original pr-18771 was not in the data set; the mechanism is inferred from the release note and should be verified against the code[^pr-20015][^pr-20016].
 
 
+## Admission-check wait-time histograms on the TAS delayed second pass (pr-20576, fixes issue-20575)
+
+Usually the workload controller observes `kueue_admission_checks_wait_time_seconds` and `kueue_local_queue_admission_checks_wait_time_seconds` ("time from quota reservation until admission"). A TAS Workload behind a ProvisioningRequest reserves quota on the first pass, and the topology assignment is delayed. On the second pass, after the check is `Ready`, the **scheduler** sets `Admitted`. The workload controller skips Workloads that are already Admitted. `recordWorkloadAdmissionEvents` in `pkg/scheduler/scheduler.go` observed a hardcoded `0` in both histograms. Thus, the metrics recorded the longest waits as 0s. Now the scheduler observes the time since the quota reservation, the same value that the Admitted event uses. A unit test with a reservation that is 10 minutes old observes 601s. On a first-pass admission the reservation is new, so the value stays near 0. The count of observations does not change, only the values. Thus, integration tests that count observations see no change[^pr-20576][^issue-20575].
+
 ## Related pages
 
 - [cluster-queue](cluster-queue.md) — where per-CQ labels come from.
@@ -516,3 +524,5 @@ With `CustomMetricLabels` on, changing a custom label on a **terminating** Clust
 [^pr-19842]: [PR #19842](https://github.com/kubernetes-sigs/kueue/pull/19842)
 [^pr-20015]: [PR #20015](https://github.com/kubernetes-sigs/kueue/pull/20015)
 [^pr-20016]: [PR #20016](https://github.com/kubernetes-sigs/kueue/pull/20016)
+[^pr-20576]: [PR #20576](https://github.com/kubernetes-sigs/kueue/pull/20576)
+[^issue-20575]: [issue #20575](https://github.com/kubernetes-sigs/kueue/issues/20575)

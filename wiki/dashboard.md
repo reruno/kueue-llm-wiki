@@ -159,7 +159,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20468
   - id: pr-20469
     resource: https://github.com/kubernetes-sigs/kueue/pull/20469
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pr-20585
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20585
+  - id: pr-20599
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20599
+  - id: pr-20601
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20601
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # Dashboard (KueueViz)
@@ -325,7 +331,7 @@ Still open (issues with open PRs): pages show the previous object's data after s
 
 ## Ownership
 
-`cmd/kueueviz/OWNERS` and `test/e2e/kueueviz/OWNERS` list scoped **reviewers** `akram` (since #5248) and `danylott` (added by pr-17791, 2026-10-27). Approval still comes from the root aliases. danylott's nomination cites 18 KueueViz PRs as assigned reviewer, including the authorization fixes above (pr-17088, pr-17143, pr-17207, pr-17246, pr-17249)[^pr-17791][^cmd-kueueviz-OWNERS]. See [reviewers](reviewers.md).
+`cmd/kueueviz/OWNERS` and `test/e2e/kueueviz/OWNERS` list scoped **reviewers** `akram` (since #5248) and `danylott` (added by pr-17791, 2026-10-27). Approval still comes from the root aliases. danylott's nomination cites 18 KueueViz PRs as assigned reviewer, including the authorization fixes above (pr-17088, pr-17143, pr-17207, pr-17246, pr-17249)[^pr-17791][^cmd-kueueviz-OWNERS]. See [review-practices](review-practices.md#owners-files-and-aliases).
 
 ## ClusterQueue detail: LocalQueues without reservation data (pr-19063)
 
@@ -334,6 +340,16 @@ The ClusterQueue detail page rendered each LocalQueue link inside its reservatio
 ## Implicit Cohorts (pr-17778)
 
 Cohorts referenced by a ClusterQueue or another Cohort without a `Cohort` object were missing from the Cohorts page and failed to open; they are now listed and open. Picks: pr-20469 (0.21), pr-20468 (0.20)[^pr-20468][^pr-20469].
+
+## Auth bypass through a client-supplied `Upgrade: websocket` header (pr-20585; picks pr-20599 / pr-20601)
+
+`AbortWithWebSocketAwareStatus` deferred an authentication or authorization rejection when the request had the `Upgrade: websocket` header. It stored the rejection in `ContextKeyWSError` and `ContextKeyWSStatus`. The client controls that header. Handlers that are not WebSocket handlers, for example `GET /api/:resourceType/:name`, never read those keys. Thus, in `TokenReview` mode, a client could skip authentication and authorization when it added the header. The fix makes these changes:
+
+- Deferred WebSocket error handling (`isWebSocketUpgrade`) applies only to routes under the `/ws/` prefix **with** `Upgrade: websocket`. All other routes stop at once with HTTP 401, 403 or 503.
+- If `ContextKeyWSError` is already set, `gvksWithAuthorizedSecondaryWatches` skips the SubjectAccessReview checks for secondary watches. A rejected WebSocket no longer sends SARs with an empty identity. Its close code `WSCloseUnauthorized` (4001) no longer changes to `WSCloseServiceUnavailable` (4002).
+- `AuthModeDisabled` does not change. The regression tests are `TestAuthMiddlewareFlow`, `TestGetResourceDeniesUnauthorizedCaller` and `TestWebSocketRoutesRejectUnauthenticatedRequests`.
+
+The fix is picked to release-0.21 and release-0.20. These are the two release lines that have per-user authorization[^pr-20585][^pr-20599][^pr-20601].
 
 ## Related pages
 
@@ -385,3 +401,6 @@ Cohorts referenced by a ClusterQueue or another Cohort without a `Cohort` object
 [^pr-19063]: [PR #19063](https://github.com/kubernetes-sigs/kueue/pull/19063)
 [^pr-20468]: [PR #20468](https://github.com/kubernetes-sigs/kueue/pull/20468)
 [^pr-20469]: [PR #20469](https://github.com/kubernetes-sigs/kueue/pull/20469)
+[^pr-20585]: [PR #20585](https://github.com/kubernetes-sigs/kueue/pull/20585)
+[^pr-20599]: [PR #20599](https://github.com/kubernetes-sigs/kueue/pull/20599)
+[^pr-20601]: [PR #20601](https://github.com/kubernetes-sigs/kueue/pull/20601)

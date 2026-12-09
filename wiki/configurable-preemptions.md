@@ -90,7 +90,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/snapshot.go
   - id: pkg-scheduler-preemption-fair_strategy.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fair_strategy.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: pr-20608
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20608
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Configurable preemptions (PreemptionConfig)
@@ -251,6 +253,10 @@ The runtime pieces merged on 2026-11-25..27 (KEP #16925; source: pr-19756.md, pr
 - **Scheduler (pr-19762).** The limits are snapshotted once per scheduling cycle. When a limit blocked candidate selection and the Workload cannot fit, `BlockingPreemptionLimit.Message()` is appended to the inadmissible message while `retryAt` still drives the delayed requeue. If earlier preemptions in the same cycle exhaust a limit, `updateAssignmentIfNeeded` recomputes the entry's assignment: it can fall back to another flavor, and defers via `DeferredFit` when the recomputed fit still relies on in-flight preemptions. `processEntry` has a dedicated `waitingForOverlappingPreemptions` branch so the `default` branch keeps a caller-set `inadmissibleMsg`.
 - Metrics for limit recomputations are only requested (issue-19855, open).
 
+## The blocking `PreemptionLimit` is deterministic (pr-20336 pick pr-20608)
+
+If several limits are exhausted at the same time, the Workload condition message names one of them (`BlockingPreemptionLimit.Message()`). Before, the named limit could change between cycles. Now the selection is deterministic. The fix is picked to release-0.21. The gate stays Alpha[^pr-20608].
+
 ## Related pages
 
 - [preemption](preemption.md) — classical triggers this feature extends.
@@ -288,3 +294,4 @@ The runtime pieces merged on 2026-11-25..27 (KEP #16925; source: pr-19756.md, pr
 [^pr-19011]: [PR #19011](https://github.com/kubernetes-sigs/kueue/pull/19011)
 [^pr-19673]: [PR #19673](https://github.com/kubernetes-sigs/kueue/pull/19673)
 [^pr-19686]: [PR #19686](https://github.com/kubernetes-sigs/kueue/pull/19686)
+[^pr-20608]: [PR #20608](https://github.com/kubernetes-sigs/kueue/pull/20608)

@@ -87,7 +87,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/15963
   - id: pr-19848
     resource: https://github.com/kubernetes-sigs/kueue/pull/19848
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-02T00:00:00Z" }
+  - id: pr-20624
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20624
+  - id: issue-20623
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20623
+  - id: pr-20629
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20629
+  - id: issue-20625
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20625
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # kueuectl
@@ -238,6 +246,11 @@ The coveredResources ordering fix and `delete workload` background propagation s
 
 The confirmation prompt listed Workloads in map-iteration order and inserted blank lines (trailing `\n` plus `strings.Join(..., "\n")`). Owner resources are now held in an ordered slice: the prompt and the deletions follow the order given on the command line, or list order with `--all`. It does **not** sort by namespace or name. Workloads without associated resources are skipped in the prompt; UID preconditions, dry-run and NotFound handling are unchanged[^pr-19848].
 
+## `list workload` and `create resourceflavor` fixes (pr-20624, pr-20629; 2026-12)
+
+- `WorkloadOptions.filterList` (`cmd/kueuectl/app/list/list_workload.go`) made `filteredItems` with the capacity `len(o.LocalQueueFilter)`. Now it uses `len(list.Items)`. If the `--for` object is not `*unstructured.Unstructured`, `WorkloadOptions.Complete` now returns `unexpected type %T`, as `list_pods.go` does. Before, it printed a nil value and exited with 0. The early return in `filterList` that [issue #20623](https://github.com/kubernetes-sigs/kueue/issues/20623) asked for is not implemented[^pr-20624][^issue-20623].
+- `parseToleration` (`cmd/kueuectl/app/create/create_resourceflavor.go`) now rejects a `--tolerations` spec with an empty key when the spec contains `=` or has no effect (`=`, `=:NoSchedule`, `:`). The error is `invalid toleration spec`. `:NoSchedule` stays valid[^pr-20629][^issue-20625].
+
 ## Related pages
 
 - [kueue-overview](kueue-overview.md) — what Kueue is and where the CLI fits.
@@ -277,3 +290,7 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^pr-15963]: [PR #15963](https://github.com/kubernetes-sigs/kueue/pull/15963)
 [^pr-16609]: [PR #16609](https://github.com/kubernetes-sigs/kueue/pull/16609)
 [^pr-19848]: [PR #19848](https://github.com/kubernetes-sigs/kueue/pull/19848)
+[^pr-20624]: [PR #20624](https://github.com/kubernetes-sigs/kueue/pull/20624)
+[^issue-20623]: [issue #20623](https://github.com/kubernetes-sigs/kueue/issues/20623)
+[^pr-20629]: [PR #20629](https://github.com/kubernetes-sigs/kueue/pull/20629)
+[^issue-20625]: [issue #20625](https://github.com/kubernetes-sigs/kueue/issues/20625)

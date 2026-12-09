@@ -145,7 +145,7 @@ A fact from a source has a footnote.[^pr-16167]
 
 Rules:
 
-1. `type` is necessary. Use one of: `API Object`, `Feature`, `Integration`, `Concept`, `Guide`, `Reference`, `Reviewer Profile`, `Glossary`.
+1. `type` is necessary. Use one of: `API Object`, `Feature`, `Integration`, `Concept`, `Guide`, `Reference`, `Glossary`.
 2. `description` is one sentence. `index.md` uses it.
 3. Use standard Markdown links: `[text](page.md)` to other pages, and full URLs to GitHub. Do not use `[[wikilinks]]`. OKF does not count them as links.
 4. Cite each fact with a footnote `[^id]`. Each id must have an entry in `sources`. In the footnote text, give a Markdown link, so that a reader on GitHub can click it.

@@ -63,7 +63,7 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-86464
   - id: CVE-2026-123059
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-123059
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # Security — Supply Chain
@@ -72,8 +72,8 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
 
 Two pipelines define Kueue's supply chain:
 
-1. **Build & release** — `kubernetes-sigs/kueue` → container image at `registry.k8s.io/kueue/kueue:vX.Y.Z`. The release process is described in [release-process](release-process.md); [tenzen-y](reviewer-tenzen-y.md) is the de-facto release manager.
-2. **Dependencies** — `go.mod` / `go.sum` — every Kubernetes client-go, controller-runtime, and integration SDK update flows through here. [mbobrovskyi](reviewer-mbobrovskyi.md) is the project's dependency-bump approver.
+1. **Build & release** — `kubernetes-sigs/kueue` → container image at `registry.k8s.io/kueue/kueue:vX.Y.Z`. The release process is described in [release-process](release-process.md).
+2. **Dependencies** — `go.mod` / `go.sum` — every Kubernetes client-go, controller-runtime, and integration SDK update flows through here. The `dependency-approvers` alias approves these files (see [review-practices](review-practices.md#owners-files-and-aliases)).
 
 A compromise in either pipeline runs Kueue's controller pod with attacker-chosen code, inheriting the manager-role ClusterRole on every cluster running Kueue.
 
@@ -175,8 +175,7 @@ None of the 20 new entries is in a Kueue dependency ([security: 2026-10-21 wave:
 - [security](security.md)
 - [security-code-patterns](security-code-patterns.md)
 - [release-process](release-process.md)
-- [reviewer-mbobrovskyi](reviewer-mbobrovskyi.md)
-- [reviewer-tenzen-y](reviewer-tenzen-y.md)
+- [review-practices](review-practices.md)
 
 [^CVE-2026-50166]: [CVE-2026-50166](https://nvd.nist.gov/vuln/detail/CVE-2026-50166)
 [^CVE-2026-52724]: [CVE-2026-52724](https://nvd.nist.gov/vuln/detail/CVE-2026-52724)

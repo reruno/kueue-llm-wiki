@@ -63,7 +63,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20550
   - id: pr-20552
     resource: https://github.com/kubernetes-sigs/kueue/pull/20552
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pr-20685
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20685
+  - id: pr-20742
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20742
+  - id: pr-20743
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20743
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # ProvisioningRequest
@@ -175,6 +181,22 @@ Under `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets merg
 
 **Still open**: the Job's ProvisioningRequest PodTemplate itself carries no RuntimeClass overhead (issue-20407, pr-20425).
 
+## CapacityBuffer shares the PodTemplate sanitising (pr-20256 pick pr-20685)
+
+The CapacityBuffer admission check makes its PodTemplate with the same fixes as the ProvisioningRequest controller[^pr-20685]. Before, Kueue could not create the template in these cases, so it did not admit the Workload:
+
+- A PodSet had a `volumeMount` with no matching volume.
+- A PodSet had an ephemeral container.
+- A PodSet had a container without an image.
+- A PodSet had a `volumeDevice` that a PersistentVolumeClaim or an Ephemeral volume did not back.
+
+## Parameter sync with what a new request would get (pr-14416; picks pr-20743 / release-0.21, pr-20742 / release-0.20, merged 2026-12-08)
+
+Kueue compares the `spec.parameters` of an existing ProvisioningRequest with the parameters that a new request would get. If they are different, Kueue replaces the request. The fix corrects two bugs[^pr-20742][^pr-20743]:
+
+- **Annotation overrides caused a delete and recreate loop.** A Job annotation with the `provreq.kueue.x-k8s.io/` prefix overrides a parameter of the `ProvisioningRequestConfig` of the [AdmissionCheck](admission-check.md). The comparison ignored the override. Thus, it found a difference on each reconcile, and it deleted and created the request again and again. The check stayed `Pending`. Now the comparison uses the same merged parameters (config plus annotation overrides) that Kueue uses to make a new request.
+- **Kueue finds parameters removed from the config.** The existing request can still have a parameter that was removed from `ProvisioningRequestConfig`. If the check is **Pending**, Kueue replaces the request. If the check is already **Ready**, Kueue **deletes the request and does not replace it**. Thus, an admitted Workload keeps its admission, and Kueue does not ask for new capacity.
+
 ## Related pages
 
 - [admission-check](admission-check.md) — the general admission-check framework this check plugs into.
@@ -209,3 +231,6 @@ Under `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets merg
 [^pr-20490]: [PR #20490](https://github.com/kubernetes-sigs/kueue/pull/20490)
 [^pr-20550]: [PR #20550](https://github.com/kubernetes-sigs/kueue/pull/20550)
 [^pr-20552]: [PR #20552](https://github.com/kubernetes-sigs/kueue/pull/20552)
+[^pr-20685]: [PR #20685](https://github.com/kubernetes-sigs/kueue/pull/20685)
+[^pr-20742]: [PR #20742](https://github.com/kubernetes-sigs/kueue/pull/20742)
+[^pr-20743]: [PR #20743](https://github.com/kubernetes-sigs/kueue/pull/20743)

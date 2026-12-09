@@ -25,7 +25,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19699
   - id: pr-20293
     resource: https://github.com/kubernetes-sigs/kueue/pull/20293
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pr-20614
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20614
+  - id: pr-20639
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20639
+  - id: pr-20640
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20640
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Importer
@@ -90,6 +96,10 @@ All of these shipped in v0.20.0[^CHANGELOG-CHANGELOG-0.20.md]:
 
 The `End pods list` log line used to appear only after all namespaces had been listed, and in reverse order, so it could not be used to follow progress. The importer now logs it as each namespace's Pod listing finishes[^pr-20293].
 
+## A replaced Pod has its own conflict error (pr-20614; picks pr-20639 / pr-20640)
+
+A Pod can be deleted and created again with the same name between the listing and the labelling. In that case, the UID check in `addLabels` returns a conflict wrapped as `errPodReplaced`. The message contains "pod was replaced during import". The error is still an API conflict, so callers of `apierrors.IsConflict` see no change. Use `errors.Is(err, errPodReplaced)` to tell it apart from an ordinary update conflict. The earlier test checked only `IsConflict`. It passed also when the importer did not retry conflicts[^pr-20614][^pr-20639][^pr-20640].
+
 ## Related pages
 
 - [workload](workload.md) — what gets created.
@@ -105,3 +115,6 @@ The `End pods list` log line used to appear only after all namespaces had been l
 [^pr-19711]: [PR #19711](https://github.com/kubernetes-sigs/kueue/pull/19711)
 [^pr-19699]: [PR #19699](https://github.com/kubernetes-sigs/kueue/pull/19699)
 [^pr-20293]: [PR #20293](https://github.com/kubernetes-sigs/kueue/pull/20293)
+[^pr-20614]: [PR #20614](https://github.com/kubernetes-sigs/kueue/pull/20614)
+[^pr-20639]: [PR #20639](https://github.com/kubernetes-sigs/kueue/pull/20639)
+[^pr-20640]: [PR #20640](https://github.com/kubernetes-sigs/kueue/pull/20640)

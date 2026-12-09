@@ -95,7 +95,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19801
   - id: pr-19802
     resource: https://github.com/kubernetes-sigs/kueue/pull/19802
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-20793
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20793
+  - id: pr-20796
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20796
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Preemption
@@ -210,6 +214,10 @@ An AdmissionCheck flipping to `Rejected` while an eviction is in flight used to 
 
 `IssuePreemptions` evicts each target in turn. If a target is deleted while Kueue is evicting it, `Evict` returns NotFound (`workloads.kueue.x-k8s.io "mid" not found`). That used to be reported as `Failed doing preemption` and cancelled the evictions of the **other** targets. A new `targetDeleted` helper in the NotFound branch after `Evict` now counts the deleted target as preempted and continues. Backported to release-0.20 and release-0.19 (pr-19801, pr-19802); the 0.20 pick is a distilled change because release-0.20 has no partial preemption[^pr-19801][^pr-19802].
 
+## Candidate merge uses a heap (pr-18505; picks pr-20793 / release-0.21, pr-20796 / release-0.20, merged 2026-12-09)
+
+With the candidate-order cache enabled (`pkg/scheduler/preemption/classical/cache_candidate_generator.go`), Kueue makes the classical candidate list from a merge of the cached candidate lists of each ClusterQueue. The merge now uses a heap. Before, it scanned the head of each ClusterQueue again and again. The heap makes the target search faster when a Cohort has many ClusterQueues. The change is for performance only. The candidate order does not change[^pr-20793][^pr-20796]. The release note is the only description in the raw files. The raw files do not have the diff.
+
 ## Related pages
 
 - [admission](admission.md) — preemption happens during the scheduling cycle.
@@ -248,3 +256,5 @@ An AdmissionCheck flipping to `Rejected` while an eviction is in flight used to 
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
 [^pr-19801]: [PR #19801](https://github.com/kubernetes-sigs/kueue/pull/19801)
 [^pr-19802]: [PR #19802](https://github.com/kubernetes-sigs/kueue/pull/19802)
+[^pr-20793]: [PR #20793](https://github.com/kubernetes-sigs/kueue/pull/20793)
+[^pr-20796]: [PR #20796](https://github.com/kubernetes-sigs/kueue/pull/20796)

@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Review practices replace the reviewer profiles
+
+The wiki is for the community, so it does not profile named people.
+
+- `review-practices.md`: new Guide page. It collects the review process (OWNERS, Prow, approval) and the recurring review rules as project rules, with no person names.
+- `reviewers.md`: deleted. The process content moved to `review-practices.md`.
+- `reviewer-gabesaba.md`, `reviewer-mbobrovskyi.md`, `reviewer-mimowo.md`, `reviewer-pbundyra.md`, `reviewer-tenzen-y.md`: deleted. The general rules moved to `review-practices.md`.
+- `code-quality.md`: removed the person attributions and the links to the profiles. Corrected the `omitempty` rule for required fields, from PR #10244 and `.golangci-kal.yaml`. Linked to `review-practices.md`.
+- `api-versions.md`: the link to the profile page now points to `review-practices.md#api-design`.
+- `security-supply-chain.md`, `security-best-practices.md`, `security-information-disclosure.md`: removed the references to named people.
+- `dashboard.md`, `testing.md`, `security.md`, `glossary.md`: the links to `reviewers.md` now point to `review-practices.md`.
+
 ### Migration to OKF v0.3
 
 - The wiki now uses the Open Knowledge Format (OKF) v0.3.
@@ -12,6 +24,101 @@ Entries are grouped by date, with the newest date first.
 - Each old `(source: ...)` citation is now a footnote. The footnote label is the `id` of a `sources` entry.
 - This log groups entries by date, with the newest date first.
 - `scripts/okf_migrate.py` does the conversion, and `scripts/lint_wiki.py` checks the result.
+
+### Ingest of data-collection 84f99b16b9631097d2103063527b3c61ba245c1b: no wiki pages changed
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 84f99b16b9631097d2103063527b3c61ba245c1b
+- **Method**: descriptions, release notes, labels and merge state read for every file; diffs are not in the raw files.
+- **Source files analysed**: raw/cve/CVE-2026-127317, CVE-2026-133354, CVE-2026-136558; raw/github/kubernetes-sigs__kueue/issue-20856; pr-20848, 20849, 20850, 20851, 20852, 20853, 20854, 20855, 20857, 20858.
+
+**Pages created or updated**: none. `index.md` is unchanged.
+
+**Excluded**
+- **Open or unmerged, not recorded as shipped**: pr-20857 (release-0.21 cherry-pick of #20451, MultiKueue: keep the manager Job `startTime` when the local Job is unsuspended; fixes a batch/Job staying active on the manager and holding quota after the worker preempted and quickly re-admitted it). It is open and not approved. Record it once merged, together with #20451 on main. pr-20849 (open draft; test-only cherry-pick).
+- **Unrelated CVEs**: CVE-2026-127317 (Portworx Spec Generator input validation), CVE-2026-133354 (OpenShift OLMv0 aggregated ClusterRole privilege escalation), CVE-2026-136558 (Azure Kubernetes Service incorrect authorization). None affects Kueue code, and none adds a Kueue-specific pattern beyond what `security*.md` already covers.
+- **Test, cleanup and rename only (`release-note-none`)**: pr-20848 / 20850 / 20851 (table-driven `TestDynamicQuotaOrchestratorReconcile`), pr-20852 (DRA `firstAvailable` claim-charge test cleanup and integration suite rename, #20428), pr-20853 (`TASFlavorSnapshot.FindTopologyAssignmentsForFlavor` split into smaller helpers, #20519; refactor, no behaviour change), pr-20854 / 20855 (TrainJob `runtimepatch` library renames, #20847), pr-20858 / issue-20856 (`cmp.Diff` in `TestCustomLogProcessor`).
+
+### Ingest of data-collection 587866130dddea1e13198a7ae5b1e08c5fb50ac6: 3 pages updated
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 587866130dddea1e13198a7ae5b1e08c5fb50ac6
+- **Method**: descriptions, release notes, labels and merge state read for every file; diffs are not in the raw files.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-15337, 15364, 20736, 20746, 20750, 20751, 20754, 20771, 20776, 20778, 20780, 20791, 20800, 20801, 20802, 20807, 20808, 20817, 20822, 20826, 20827; pr-20734, 20735, 20737-20745, 20747-20749, 20752, 20753, 20755-20770, 20772-20775, 20777, 20779, 20781-20790, 20792-20799, 20803-20806, 20809-20821, 20823-20825, 20828-20847 (every file in the batch list).
+
+**Pages updated (no new pages created)**
+- `resource-flavor.md`: webhook rejects a toleration `value` that kube-apiserver rejects for Pods, on create and on toleration change (pr-18874; picks pr-20734, pr-20735).
+- `provisioning-request.md`: parameter sync with what a new request would get; fixes the annotation-override delete/recreate loop; removed config parameters replace a Pending request and delete a Ready one (pr-14416; picks pr-20742, pr-20743).
+- `preemption.md`: candidate merge with the candidate-order cache uses a heap (pr-18505; picks pr-20793, pr-20796).
+- `index.md`: one-line descriptions refreshed for the three pages.
+
+**Already in the wiki (backports only, no change)**: pr-20745 / 20747 (kueuectl empty-key tolerations, `kueuectl.md`), pr-20760 / 20761 (TAS admission-check wait time, `metrics.md`), pr-20804 / 20810 (TAS Pod index, `topology-aware-scheduling.md`), pr-20809 (Deployment priority-class label, `webhooks.md`, `integrations.md`), pr-20842 (MultiKueue ClusterProfile `Active`, `multikueue.md`), pr-20839 (KueueViz LocalQueue namespace, `dashboard.md`), pr-20748 / 20749 (kueuectl `list workload`, `kueuectl.md`).
+
+**Excluded**
+- **Open or unmerged, not recorded as shipped**: issue-15337 (TAS double booking with `unhealthyNodes` and preemption), issue-15364 / `TASGroupedPodSetSlicing` not enforced for directly created Workloads, issue-20746 / pr-20755 (kueuectl JOB TYPE API group), issue-20750 / pr-20753 (kueuectl `--output` completion), issue-20754 (protect hero workloads from reclaim), issue-20801 (LWS / DisaggregatedSet `afterDeactivatedByKueue` owner kept), issue-20802 / pr-20803 (ProvisioningRequest created or deleted for admitted Workloads), pr-20737 (requeue on `PreemptionConfig` reference change), pr-20739 (LWS unowned Workload), pr-20740, pr-20756 (TAS Pods created while TAS was disabled), pr-20763 / 20765 / 20768 / 20770 (CapacityBuffer with gate disabled, missing config, scale to zero), pr-20769 (WAS zero-count PodSets), pr-20798 (scheduler panic, KubeSchedulerDeepIntegration TAS Pod outside topology), pr-20824 (legacy PodSet template metadata updates), pr-20829 (DRA logical resources in `managedResources`), pr-20762 (KEP).
+- **Merged but no release note and no behaviour description**: pr-20792 / 20795 (nil-pointer panic in `SetNodeCondition` when the condition is missing; the raw files give only the title), pr-20790 (LWS dependency bump to v1.1.0), pr-20744 (staging image build service account).
+- Test, CI, lint, dependency and cleanup: issue-20736, 20751, 20771, 20776, 20778, 20780, 20791, 20800, 20807, 20808, 20817, 20822, 20826, 20827; pr-20706-20713, 20715, 20716 (already recorded), 20720-20721, 20732, 20741, 20764, 20766, 20767, 20772-20775, 20777, 20779, 20781-20789, 20794-20799, 20805-20806, 20811-20823, 20825, 20828, 20830-20838, 20840-20847 (TrainJob reconciler data race pr-20823 / 20831 / 20832 is test-only: Kubeflow Trainer globals raced in the MultiKueue integration suite).
+- Ownership and website: pr-20729, 20757-20759, 20819, 20820, 20733, 20738.
+
+### Ingest of data-collection 816e4e50d117e115dbf7f9e581c47afbc7eac2a3: 2 pages updated
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 816e4e50d117e115dbf7f9e581c47afbc7eac2a3
+- **Method**: descriptions, release notes and metadata read for every file; diffs are not in the raw files.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20353, 20702, 20703, 20705, 20718, 20719, 20722, 20725, 20726, 20730; pr-20496, 20701, 20704, 20706, 20707, 20708, 20709, 20710, 20711, 20712, 20713, 20714, 20715, 20716, 20717, 20720, 20721, 20723, 20724, 20727, 20728, 20729, 20731, 20732, 20733.
+
+**Pages updated (no new pages created)**
+- `admission-fair-sharing.md`: new section on the removed sampling-interval bypass for a LocalQueue with a pending entry penalty (pr-20723, pr-20724 pick #19911); corrected the earlier "branches lack #19911" sentence.
+- `topology-aware-scheduling.md`: reservation-index backports to 0.21 / 0.20 (pr-20708, pr-20717; pr-20707 closed unmerged); new section on indexing bound TAS Pods directly by Workload with benchmarks and the remaining open scan cost (pr-20716, issue-20705).
+- `index.md`: one-line descriptions refreshed for the two pages.
+
+**Excluded**
+- Open or unmerged, not recorded as shipped: issue-20353 (SchedulingEquivalenceHashing ignores relative `timeConstraints`), issue-20703 / pr-20704 (Ray/Spark webhooks ignore `managedJobsNamespaceSelector`), issue-20719 (`managedResources` vs DRA logical resources), issue-20722, issue-20725, issue-20726 / pr-20728 (WAS observability), issue-20730 (no requeue on `preemption-config-name` change), pr-20727 (ConcurrentAdmission PodsReady timeout), pr-20701 (KEP), pr-20496 (closed unmerged cleanup).
+- Test, CI, website and flake fixes: issue-20702, issue-20718, pr-20706, 20709, 20710, 20711, 20712, 20713, 20715, 20720, 20721, 20732, 20733.
+- Ownership changes: pr-20714, pr-20729, pr-20731.
+
+### Ingest of data-collection b8342ff8c04f76491c4322066b28f9a2b30d7d1c: 13 pages updated
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: b8342ff8c04f76491c4322066b28f9a2b30d7d1c
+- **Method**: descriptions, release notes and metadata read for every file; diffs are not in the raw files. Many items are release-branch cherry-picks, so each fix is recorded once, citing the picks.
+- **Source files analysed**: raw/cve/CVE-2026-102644, 138810, 72635, 82297; raw/github/kubernetes-sigs__kueue/issue-15333, 20363, 20383, 20559, 20569, 20573, 20575, 20581, 20623, 20625, 20626, 20636, 20641, 20655, 20661, 20662, 20663, 20664, 20667; pr-20371 and pr-20560 through pr-20700 (all files in the batch list).
+
+**Pages updated (no new pages created)**
+- `workload-priority.md`: `JobsWatchWorkloadPriorityClasses` (Beta, on) reconciles jobs when the WorkloadPriorityClass they name is created (pr-20561, pr-20564).
+- `metrics.md`: TAS delayed second pass now observes the real wait in the two admission-check wait-time histograms (pr-20576, issue-20575).
+- `topology-aware-scheduling.md`: bound Pods on recovered nodes stay charged (pr-20580, pr-20589); `tasReservations` index kept across snapshots with benchmark (pr-20699); stuck elastic replacement Pods fix (pr-20591, pr-20592).
+- `dashboard.md`: KueueViz `Upgrade: websocket` authn/authz bypass fix, restricted to `/ws/` routes (pr-20585, pr-20599, pr-20601).
+- `preemption-cost.md`: `kueue-priority-booster` rejects a negative `timeSharing.negativeBoost` (ACTION REQUIRED; pr-20582, pr-20651, pr-20653).
+- `integration-trainjob.md`: runtime lookup errors keep their cause; webhook returns that status (pr-20586, pr-20588).
+- `kueuectl.md`: `list workload` slice capacity and `--for` type error; empty-key tolerations rejected (pr-20624, pr-20629).
+- `importer.md`: `errPodReplaced` for the replaced-Pod conflict (pr-20614, pr-20639, pr-20640).
+- `dra.md`: recreated ResourceClaimTemplate requeues pending Workloads (pr-20632, pr-20635).
+- `cohort.md`: child-Cohort deletion requeues the former parent (pr-20686, pr-20687).
+- `configurable-preemptions.md`: deterministic blocking `PreemptionLimit` selection (pr-20608).
+- `provisioning-request.md`: CapacityBuffer shares the PodTemplate sanitising fixes (pr-20685).
+- `admission-fair-sharing.md`: AFS sampling continues while a LocalQueue is `Hold` / `HoldAndDrain` (pr-20659, pr-20660).
+- `index.md`: one-line descriptions refreshed for the pages above.
+
+**Excluded**
+- CVEs: CVE-2026-102644 (Portainer), CVE-2026-138810, 72635, 82297 (Elastic Cloud on Kubernetes). Not Kueue code or dependencies.
+- Test, CI, lint and cleanup: issue-15333, 20363, 20559, 20569, 20661, 20662, 20581, 20641, 20655, 20664, 20636 (tracking or flake); pr-20560, 20562, 20563, 20565-20568, 20570-20572, 20574, 20577-20579, 20583, 20584, 20587, 20590, 20593-20598, 20600, 20603, 20606, 20610-20613, 20617-20620, 20637, 20638, 20642-20650, 20652, 20654, 20656-20658, 20672, 20674, 20684, 20688-20691, 20693-20696, 20698. Release note NONE or administrative.
+- Ownership self-nominations and docs: pr-20602, 20604, 20605, 20607, 20609, 20615, 20616, 20621, 20622, 20630, 20631, 20633, 20676-20683 (`[website]` MultiKueue worker-side preemption docs, pr-20618, 20630/20631/20633, add no behaviour).
+- **Open or unmerged, not recorded as shipped**: issue-20626 / pr-20627 (held default LocalQueue treated as missing), issue-20663 / pr-20670 (MultiKueue v0.21.0 upgrade deletes running remote workloads because `spec.waitForPodsReady` differs; a gotcha until merged), issue-20667 / pr-20668 (flavor assignment stops at a PodSet whose requests are all skipped), pr-20371, pr-20628, pr-20634, pr-20666, pr-20669, pr-20673, pr-20675, pr-20692, pr-20700 (open); pr-20665 (MultiKueue watcher leak, closed unmerged), pr-20671 and pr-20697 (closed unmerged).
+
+### Ingest of data-collection 4fd1d263df09c63c919f4a0e63f083e329b688d2: 6 PRs, no wiki changes
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 4fd1d263df09c63c919f4a0e63f083e329b688d2
+- **Method**: metadata and descriptions read for every file; diffs not read.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/pr-20553.md, pr-20554.md, pr-20555.md, pr-20556.md, pr-20557.md, pr-20558.md
+
+**Pages created or updated**: none. No page needed changes.
+
+**Excluded**
+- Dependency and image bumps, all merged 2026-12-07, administrative only: pr-20554 (kueueviz frontend node image), pr-20555 (golang build image), pr-20556 (agnhost e2e image 2.67.0 to 2.68.0), pr-20557 (cypress base image).
+- Closed unmerged: pr-20558 (shellcheck-alpine v0.12.0 bump).
+- **Open, test-only, not recorded**: pr-20553 (use the `simulatortesting.WrapForTest` SchedulerSimulator contract harness in WAS and DRA tests, release note NONE). The wrapper itself came from pr-17330; no shipped behaviour changes.
 
 ## 2026-12-07
 
@@ -1172,7 +1279,7 @@ A small batch dominated by cherry-picks and CI-flake retries. Only four merged c
 
 **What changed**:
 
-- `wiki/index.md` — added "Reviewer profiles" section at the bottom; linked [reviewer-mimowo](reviewer-mimowo.md).
+- `wiki/index.md` — added "Reviewer profiles" section at the bottom; linked `reviewer-mimowo.md` (deleted on 2026-12-09).
 
 **Scope and method**:
 

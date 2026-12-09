@@ -95,7 +95,7 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2025-71426
   - id: CVE-2025-71424
     resource: https://nvd.nist.gov/vuln/detail/CVE-2025-71424
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # Security — Information Disclosure
@@ -155,7 +155,7 @@ Less directly applicable (Kueue writes few files), but relevant for:
 
 > Never log full Kubernetes objects that may contain secret data. Use structured logging with explicit field selection. Scope RBAC roles to the minimum namespaces and resource types. Store secrets in an external vault rather than Kubernetes Secrets when possible.
 
-The first sentence is the load-bearing rule for Kueue — `klog.InfoS("admitted", "workload", klog.KObj(wl))` rather than `klog.Infof("admitted %+v", wl)`. See [code-quality](code-quality.md) for [mimowo](reviewer-mimowo.md)'s adjacent rule on log levels.
+The first sentence is the load-bearing rule for Kueue — `klog.InfoS("admitted", "workload", klog.KObj(wl))` rather than `klog.Infof("admitted %+v", wl)`. See [code-quality](code-quality.md#7-logging-policy-and-verbosity) for the related rule on log levels.
 
 ## Specific checks during PR review
 

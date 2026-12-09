@@ -34,7 +34,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/15567
   - id: pr-15568
     resource: https://github.com/kubernetes-sigs/kueue/pull/15568
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-20586
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20586
+  - id: pr-20588
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20588
+  - id: issue-20383
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20383
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Integration: TrainJob
@@ -110,6 +116,10 @@ Kueue lacked `delete` on JAXJob and TrainJob, so jobs deactivated by Kueue were 
 
 The Kueue runtime patch manager name and the helper that finds the Kueue runtime patch in a TrainJob now live once in `pkg/util/trainjob` (previously duplicated in the integration and in the test wrappers). The controller, webhook, MultiKueue adapter, test wrappers and tests use it; it cannot sit in the integration package because that package's unit tests import the wrappers (import cycle). Refactor only, no behaviour change[^pr-18730].
 
+## Runtime lookup errors keep their cause (pr-20515 picks pr-20586 / pr-20588)
+
+If the lookup of the TrainingRuntime or ClusterTrainingRuntime fails, the error now wraps the API error. Before, the error always said "not found". If `TopologyAwareScheduling` is enabled, the TrainJob webhook returns the status of that error. Thus, a real NotFound now gives 404, not 403 Forbidden[^pr-20586][^pr-20588][^issue-20383].
+
 ## Related pages
 
 - [integrations](integrations.md)
@@ -132,3 +142,6 @@ The Kueue runtime patch manager name and the helper that finds the Kueue runtime
 [^pr-15567]: [PR #15567](https://github.com/kubernetes-sigs/kueue/pull/15567)
 [^pr-15568]: [PR #15568](https://github.com/kubernetes-sigs/kueue/pull/15568)
 [^pr-18730]: [PR #18730](https://github.com/kubernetes-sigs/kueue/pull/18730)
+[^pr-20586]: [PR #20586](https://github.com/kubernetes-sigs/kueue/pull/20586)
+[^pr-20588]: [PR #20588](https://github.com/kubernetes-sigs/kueue/pull/20588)
+[^issue-20383]: [issue #20383](https://github.com/kubernetes-sigs/kueue/issues/20383)

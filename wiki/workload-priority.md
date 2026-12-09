@@ -51,7 +51,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/15851
   - id: pr-15997
     resource: https://github.com/kubernetes-sigs/kueue/pull/15997
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-20561
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20561
+  - id: pr-20564
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20564
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Workload priority
@@ -169,6 +173,10 @@ Changes to `kueue.x-k8s.io/priority-boost` re-evaluate pending Workloads for cla
 
 The Deployment webhook no longer rejects adding `kueue.x-k8s.io/priority-class` to a Deployment with ready replicas (it used to say "WorkloadPriorityClass cannot be added to a non-suspended workload"); only removing the label is rejected. Every Pod has its own Workload from the template labels, so the label change causes a normal rolling update: new Pods are admitted with the priority, running Pods keep theirs. Shared validation for Jobs, StatefulSets and LeaderWorkerSets is unchanged[^pr-18287].
 
+## Jobs are reconciled when their WorkloadPriorityClass is created (`JobsWatchWorkloadPriorityClasses`, Beta, on; pr-20215 picks pr-20561 / pr-20564)
+
+A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`) before that class exists. Then the construction of the Workload fails, and Kueue retries it with backoff. Thus, the job waited up to about 17 minutes after the class appeared. The `JobsWatchWorkloadPriorityClasses` gate is Beta and enabled by default. On main, the gate is listed under version 0.22. With the gate, the job controllers watch WorkloadPriorityClass objects. When a class is **created**, they reconcile again the jobs that name it. The change covers the integrations that use the job framework, including LeaderWorkerSet and StatefulSet. The picks add integration tests for them. The change to the DisaggregatedSet reconciler is on main only. DisaggregatedSet is not in release-0.20, so pr-20564 dropped that part and its test[^pr-20561][^pr-20564].
+
 ## Related pages
 
 - [workload](workload.md) — where priority is stored.
@@ -198,3 +206,5 @@ The Deployment webhook no longer rejects adding `kueue.x-k8s.io/priority-class` 
 [^pr-17991]: [PR #17991](https://github.com/kubernetes-sigs/kueue/pull/17991)
 [^pr-18127]: [PR #18127](https://github.com/kubernetes-sigs/kueue/pull/18127)
 [^pr-18287]: [PR #18287](https://github.com/kubernetes-sigs/kueue/pull/18287)
+[^pr-20561]: [PR #20561](https://github.com/kubernetes-sigs/kueue/pull/20561)
+[^pr-20564]: [PR #20564](https://github.com/kubernetes-sigs/kueue/pull/20564)

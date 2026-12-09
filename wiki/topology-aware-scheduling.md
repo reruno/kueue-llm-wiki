@@ -423,7 +423,25 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20541
   - id: pr-20405
     resource: https://github.com/kubernetes-sigs/kueue/pull/20405
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pr-20580
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20580
+  - id: pr-20589
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20589
+  - id: pr-20699
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20699
+  - id: pr-20708
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20708
+  - id: pr-20717
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20717
+  - id: pr-20716
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20716
+  - id: issue-20705
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20705
+  - id: pr-20591
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20591
+  - id: pr-20592
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20592
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Topology-Aware Scheduling (TAS)
@@ -925,6 +943,30 @@ Replacing a non-TAS Pod with one that omits a previously requested resource coul
 
 `buildPodRequirements` (`pkg/cache/scheduler/tas_flavor_snapshot.go`) deep-copied `podSet.Template` on every topology search although only a few top-level fields are read; it now makes a shallow value copy and then sets tolerations, node selector and namespace on the copy. Nested slices (containers) stay shared with the original, so **callers must not mutate them**. A heap profile of a v0.19.13 controller under TAS preemption load showed this deep copy as about 9% of allocated bytes. Picks: pr-20437 (0.21), pr-20438 (0.20)[^pr-20405].
 
+## Bound Pods on recovered nodes stay charged (`TASResidualPodAccounting`; pr-19834 picks pr-20580 / pr-20589)
+
+Failed-node replacement can move the reservation of a Workload to another node. Then the original node can recover while its old Pods are still bound. TAS continues to charge that node for the bound Pods until they terminate or are deleted. This is true also when the reservation of the Workload names another node. On the release-0.21 branch, the gate is Beta and enabled by default (pr-20580). The `feature-gates.md` document records only the earlier Alpha (off) stage for release-0.20 and release-0.19. Thus, the two sources differ by branch[^pr-20580][^pr-20589].
+
+## The residual-Pod reservation index stays across snapshots (pr-20699)
+
+With `TASResidualPodAccounting` on, each `Cache.Snapshot` scanned each `TASFlavorCache.wlUsage` again. It built `activeReservations` again (owner maps, hostnames for each PodSet, aliases) for all admitted TAS Workloads. It used that index only to check the coverage of bound Pods, and then dropped it. Now the precomputed `tasReservations` index is in `tasCache` (`t.reservations`). `tasCache.updateWorkloadUsage` and `tasCache.deleteFlavorCache` update the index together with `wlUsage` under `tasCache.Lock()`. `Cache.Snapshot` no longer builds the index again, and the fix removes `reservedTASWorkloads`. `BenchmarkSchedulerTASWithBoundPods` for each cycle:
+
+- Gate off: 1.09 ms.
+- Gate on, before: 48.39 ms, 5.87 MB, 36,290 allocs.
+- Gate on, after: 37.58 ms, 1.05 MB, 14,235 allocs.
+
+The gain is in the snapshot step. A new writer of `wlUsage` must keep the index in step[^pr-20699]. The fix is backported to release-0.21 (pr-20708) and release-0.20 (pr-20717). The first release-0.20 pick, [PR #20707](https://github.com/kubernetes-sigs/kueue/pull/20707), was closed without a merge[^pr-20708][^pr-20717].
+
+## Bound TAS Pods are indexed directly by Workload (pr-20716, main; part of issue-20705)
+
+After pr-20699, the snapshot still compared each bound TAS Pod with the active reservations (`tasPodsForWorkload`, then `covers`). Thus, the cycle time grew with the number of bound Pods. [Issue #20705](https://github.com/kubernetes-sigs/kueue/issues/20705) measured about 96% of the cycle in `unreservedTASUsageAndPods`. Now `nonTasUsageCache` no longer keeps its own `podtracker.Tracker` (`tasPods`), which needed a full `DeepCopy` of each `*corev1.Pod`. It keeps `*tasPodUsageValue` pointers directly in `tasPodsByWorkload`, plus an index for Workload slices. Kueue indexes Pods without a Workload annotation under the empty reference, and never looks up a reservation under that key. `SimulateResidualTASPodRelease` goes through the residual Pods with the index. The `covers` and assignment checks of `tasReservation` and `tasReservations` take pointers. The benchmark for each cycle with the gate on gives 42.14 ms, 1.06 MB and 14,248 allocs before, and 23.74 ms, 555 kB and 4,204 allocs after[^pr-20716].
+
+The scan over all bound Pods stays. Issue #20705 is still open. It proposes to keep the covered or residual state of each Pod up to date on Pod, reservation and quota-release events. It notes that Pod events take only the `nonTasUsageCache` lock, but reservations are under the `tasCache` lock. Thus, one lock (or a fixed lock order) must guard both[^issue-20705].
+
+## Elastic replacement Pods no longer stay gated when two ungaters disagree (pr-18981 picks pr-20591 / pr-20592)
+
+With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an elastic Workload could stay gated forever. This occurred when `ElasticJobUngater` and `TopologyUngater` selected different Pods to ungate. The fix is on release-0.21 and release-0.20[^pr-20591][^pr-20592]. For how the elastic ungater selects Pods, see the `pod-index-offset` paragraph in [Rank-based ungating](#rank-based-ungating-topology-ungater).
+
 ## Related pages
 
 - [dra](dra.md) — per-node device feasibility runs inside TAS.
@@ -1054,3 +1096,12 @@ Replacing a non-TAS Pod with one that omits a previously requested resource coul
 [^pr-20539]: [PR #20539](https://github.com/kubernetes-sigs/kueue/pull/20539)
 [^pr-20541]: [PR #20541](https://github.com/kubernetes-sigs/kueue/pull/20541)
 [^pr-20405]: [PR #20405](https://github.com/kubernetes-sigs/kueue/pull/20405)
+[^pr-20580]: [PR #20580](https://github.com/kubernetes-sigs/kueue/pull/20580)
+[^pr-20589]: [PR #20589](https://github.com/kubernetes-sigs/kueue/pull/20589)
+[^pr-20699]: [PR #20699](https://github.com/kubernetes-sigs/kueue/pull/20699)
+[^pr-20708]: [PR #20708](https://github.com/kubernetes-sigs/kueue/pull/20708)
+[^pr-20717]: [PR #20717](https://github.com/kubernetes-sigs/kueue/pull/20717)
+[^pr-20716]: [PR #20716](https://github.com/kubernetes-sigs/kueue/pull/20716)
+[^issue-20705]: [issue #20705](https://github.com/kubernetes-sigs/kueue/issues/20705)
+[^pr-20591]: [PR #20591](https://github.com/kubernetes-sigs/kueue/pull/20591)
+[^pr-20592]: [PR #20592](https://github.com/kubernetes-sigs/kueue/pull/20592)

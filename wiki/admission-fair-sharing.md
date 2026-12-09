@@ -54,7 +54,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19697
   - id: pr-19698
     resource: https://github.com/kubernetes-sigs/kueue/pull/19698
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: pr-20659
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20659
+  - id: pr-20660
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20660
+  - id: pr-20723
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20723
+  - id: pr-20724
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20724
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Admission Fair Sharing
@@ -187,6 +195,14 @@ A LocalQueue whose ClusterQueue was inactive (for example `stopPolicy: Hold`) st
 **Docs fix (pr-19991).** The ClusterQueue example on the concept page used `resources:`; the field is `spec.resourceGroups`[^pr-19991].
 
 
+## Sampling continues while a LocalQueue is stopped (pr-19267 picks pr-20659 / pr-20660)
+
+The earlier fix covered an inactive ClusterQueue. A LocalQueue with `stopPolicy` `Hold` or `HoldAndDrain` also stopped the sampling of its consumed usage. Thus, after the LocalQueue resumed, Kueue undercounted a Workload that finished or was evicted during the stop. Now the sampling continues. While the LocalQueue is stopped, Kueue ranks its running Workloads as preemption victims by the usage sampled so far, not by the value at the stop. On release-0.21 and release-0.20, `reconcileAfsUsage` takes a flag: a stopped LocalQueue always waits for the sampling interval, because it writes status on each sample. On those branches, an active LocalQueue with a pending entry penalty skipped the interval until the pick of [PR #19911](https://github.com/kubernetes-sigs/kueue/pull/19911) (see the next section). The ledger field on those branches is `UsageLedgerEntry.Resources`[^pr-20659][^pr-20660].
+
+## A pending entry penalty no longer skips the sampling interval (pr-19911 picks pr-20723 / pr-20724)
+
+Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInterval`. Each status write on the LocalQueue then started another immediate reconcile. Thus, Kueue wrote the status again and again in a tight loop while the penalty stayed pending, for example while the ClusterQueue was inactive. The fix removes the bypass and the `penaltySkipsInterval` parameter of `reconcileAfsUsage(ctx, lq, penaltySkipsInterval)`. Now each LocalQueue samples one time in each interval. As a result, the AFS status of the LocalQueue can be up to one interval late while a penalty is pending. The fix is on main, release-0.21 (pr-20723, a manual pick after a conflict) and release-0.20 (pr-20724). The loop also caused part of the DRA AFS ordering flake ([issue #20702](https://github.com/kubernetes-sigs/kueue/issues/20702), [issue #20718](https://github.com/kubernetes-sigs/kueue/issues/20718); test-only fix [PR #20713](https://github.com/kubernetes-sigs/kueue/pull/20713)). On the release branches, the tests use the ledger names `Resources`, `initialConsumedResources` and `wantConsumedResources`, not `Usage`, `initialLedgerEntry` and `wantLedgerEntry`[^pr-20723][^pr-20724].
+
 ## Related pages
 
 - [fair-sharing](fair-sharing.md)
@@ -216,3 +232,7 @@ A LocalQueue whose ClusterQueue was inactive (for example `stopPolicy: Hold`) st
 [^pr-19697]: [PR #19697](https://github.com/kubernetes-sigs/kueue/pull/19697)
 [^pr-19698]: [PR #19698](https://github.com/kubernetes-sigs/kueue/pull/19698)
 [^pr-19991]: [PR #19991](https://github.com/kubernetes-sigs/kueue/pull/19991)
+[^pr-20659]: [PR #20659](https://github.com/kubernetes-sigs/kueue/pull/20659)
+[^pr-20660]: [PR #20660](https://github.com/kubernetes-sigs/kueue/pull/20660)
+[^pr-20723]: [PR #20723](https://github.com/kubernetes-sigs/kueue/pull/20723)
+[^pr-20724]: [PR #20724](https://github.com/kubernetes-sigs/kueue/pull/20724)

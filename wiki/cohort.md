@@ -65,7 +65,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19824
   - id: pr-19826
     resource: https://github.com/kubernetes-sigs/kueue/pull/19826
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-20686
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20686
+  - id: pr-20687
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20687
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # Cohort
@@ -137,6 +141,10 @@ Opt-in expiration: `spec.capacityDistribution.effectiveQuotasTTLSeconds` on the 
 
 When a ClusterQueue, or a child Cohort, that had **borrowed** quota from a Cohort left it or moved to another Cohort, pending Workloads in the old Cohort were not retried, so they stayed pending after the quota was freed. The Cohort the member leaves is now requeued. Backported to release-0.20 and release-0.19[^pr-19824][^pr-19826].
 
+## Requeue after a child Cohort is deleted (pr-20501 picks pr-20686 / pr-20687)
+
+When a user deletes a child Cohort, Kueue frees the quota that the child borrowed from its parent Cohort. Before, Workloads pending in the former parent could wait for an unrelated scheduling event. Now Kueue requeues the parent when the child is deleted, as in the member-leaves case above. The fix is backported to release-0.21 and release-0.20[^pr-20686][^pr-20687].
+
 ## Related pages
 
 - [cluster-queue](cluster-queue.md) — member of a cohort.
@@ -164,3 +172,5 @@ When a ClusterQueue, or a child Cohort, that had **borrowed** quota from a Cohor
 [^pr-18314]: [PR #18314](https://github.com/kubernetes-sigs/kueue/pull/18314)
 [^pr-19824]: [PR #19824](https://github.com/kubernetes-sigs/kueue/pull/19824)
 [^pr-19826]: [PR #19826](https://github.com/kubernetes-sigs/kueue/pull/19826)
+[^pr-20686]: [PR #20686](https://github.com/kubernetes-sigs/kueue/pull/20686)
+[^pr-20687]: [PR #20687](https://github.com/kubernetes-sigs/kueue/pull/20687)

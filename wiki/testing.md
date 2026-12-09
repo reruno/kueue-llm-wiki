@@ -127,7 +127,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18308
   - id: pr-16626
     resource: https://github.com/kubernetes-sigs/kueue/pull/16626
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 ---
 
 # Testing
@@ -422,7 +422,7 @@ Related maintainer hygiene seen in this window: many tests were converted to the
 
 ## Test review ownership
 
-A `test-reviewers` alias (ivnovakov, mykysha, reruno, vladikkuzn) is requested as reviewer for `test/`, `hack/testing/`, `pkg/util/testing/`, `pkg/util/testingjobs/`, `*_test.go`, test/verification makefiles and linter configs; approval still comes from `test-approvers` (pr-18308). See [reviewers](reviewers.md).
+A `test-reviewers` alias (ivnovakov, mykysha, reruno, vladikkuzn) is requested as reviewer for `test/`, `hack/testing/`, `pkg/util/testing/`, `pkg/util/testingjobs/`, `*_test.go`, test/verification makefiles and linter configs; approval still comes from `test-approvers` (pr-18308). See [review-practices](review-practices.md#owners-files-and-aliases).
 
 ## Debugging flakes
 

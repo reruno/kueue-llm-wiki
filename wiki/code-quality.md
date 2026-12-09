@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Code Quality in Kueue
-description: The shared technical quality bar that Kueue reviewers enforce, synthesized across mimowo, tenzen-y, gabesaba, mbobrovskyi, and PBundyra. Use this page to predict what will block a PR and what will earn quick approval.
+description: The shared technical quality bar that Kueue reviewers enforce, collected from many public PR reviews. Use this page to predict what will block a PR and what will earn quick approval.
 tags: [reviewers-and-code-quality]
 sources:
   - id: kueue-github
@@ -47,7 +47,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16793
   - id: CHANGELOG-CHANGELOG-0.20.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:51:17Z" }
 ---
 
 # Code Quality in Kueue
@@ -63,7 +63,7 @@ Across hundreds of review comments, six concerns dominate:
 5. **One concern per PR** — cleanup + bugfix gets split; squashed commits before merge
 6. **Release notes that describe the user-visible scenario** — for any production-relevant fix
 
-These are blockers, not preferences. The remaining sections expand each one with quoted reviewer guidance.
+These are blockers, not preferences. The remaining sections expand each one with quoted reviewer guidance. The review process and more review rules are on [Review Practices in Kueue](review-practices.md).
 
 ---
 
@@ -71,7 +71,7 @@ These are blockers, not preferences. The remaining sections expand each one with
 
 **Rule**: code that any pre-existing cluster object depends on must stay for two release cycles.
 
-From [mimowo](reviewer-mimowo.md) on pr-8530:
+From the review of pr-8530:
 
 > "we cannot remove this code in the PR, because upgrading Kueue will not work — nothing will remove the finalizers from pre-existing workloads. So we need to keep this code for 2 releases."
 
@@ -93,7 +93,7 @@ REST mapper discovery is definitive; hard-coded Kubernetes version checks are fr
 
 ### Integration tests are a hard requirement for new paths
 
-From mimowo on pr-8186:
+From the review of pr-8186:
 
 > "Please add a test, I think the same testing approach should work as in #7913."
 
@@ -103,13 +103,13 @@ And when the scenario is conditional, the reviewer will name the exact case to c
 
 ### Feature-gate off-state must be tested
 
-From mimowo on pr-8151:
+From the review of pr-8151:
 
 > "Oh, I think I also need to check with MultiKueueBatchJobWithManagedBy disabled."
 
 ### Flakiness must be proven absent
 
-For timing-sensitive tests, mimowo asks for a local loop run before merge. From pr-9619:
+For timing-sensitive tests, reviewers ask for a local loop run before merge. From pr-9619:
 
 > "could you run it in a loop locally to make sure it does not flake? I think 50 repeats should be enough."
 
@@ -127,7 +127,7 @@ See also [testing](testing.md), [testing-integration](testing-integration.md), [
 
 ### Feature gate names must match what they actually gate
 
-From mimowo on pr-8530: a feature gate named `SkipFinalizersForServingWorkloads` was renamed to `SkipFinalizersForPodsSuspendedByParent` once it was discovered the check inside didn't match the original name. The PR title was updated too.
+In pr-8530, a feature gate named `SkipFinalizersForServingWorkloads` was renamed to `SkipFinalizersForPodsSuspendedByParent` once it was discovered the check inside didn't match the original name. The PR title was updated too.
 
 ### API field symmetry
 
@@ -143,13 +143,7 @@ A set called `noMoreBorrowingCohorts` that might actually contain cohorts curren
 
 ### Required vs optional in API markers
 
-From [PBundyra](reviewer-pbundyra.md) on pr-10244:
-
-```suggestion
-Mode AdmissionMode `json:"mode"`
-```
-
-A `+required` field must drop `omitempty`. Linter-clean is non-negotiable on CRDs.
+Linter-clean field markers are non-negotiable on CRDs. Do not use a fixed rule such as "`+required` means no `omitempty`". The `requiredfields` rule of the Kubernetes API linter decides about `omitempty` and pointers from whether the zero value of the field is valid. In pr-10244, a review suggestion removed `omitempty` from a required enum field, and the linter then asked for `omitempty` again. See [Review Practices: API design](review-practices.md#api-design).
 
 ---
 
@@ -157,7 +151,7 @@ A `+required` field must drop `omitempty`. Linter-clean is non-negotiable on CRD
 
 ### API field removal requires version promotion
 
-From PBundyra on pr-10244:
+From the review of pr-10244:
 
 > "We should never remove API fields without a new API promotion. This goes against Kubernetes API practices for beta fields."
 
@@ -165,7 +159,7 @@ The lifecycle is: deprecate (mark in comments + add replacement field) → wait 
 
 ### Configuration API has no CEL
 
-From mimowo on pr-8082:
+From the review of pr-8082:
 
 > "Configuration API (non-CRD) does not generate CEL validation rules, so developers cannot rely on generated validation."
 
@@ -173,7 +167,7 @@ For Configuration API, write the validation in Go in the webhook.
 
 ### Feature-gated API fields need guard validation
 
-From mimowo on pr-8082:
+From the review of pr-8082:
 
 > "I think we should still make the validation, and allow for `EnableInTreeAutoscaling` only if `ElasticJobsViaWorkloadSlices` are enabled."
 
@@ -181,7 +175,7 @@ A field that only makes sense under a feature gate must be rejected at validatio
 
 ### Comments must match behavior
 
-From mimowo on pr-10013:
+From the review of pr-10013:
 
 > "Do we actually check they are unsuspended? I don't see that in code, maybe better to say 'The number of admitted Workloads that are active (i.e., not finished)'."
 
@@ -193,21 +187,21 @@ Aspirational comments are blocked. Update either the comment or the code.
 
 ### One concern per PR
 
-From mimowo on pr-6297:
+From the review of pr-6297:
 
 > "I could try to decouple the bugfix first, wdyt?"
 
-Why it matters: clean single-concern PRs are cherry-pickable. From mimowo on pr-10013:
+Why it matters: clean single-concern PRs are cherry-pickable. From the review of pr-10013:
 
 > "We could yes, but in a dedicated PR so that we can cherrypick easily, I would not mix the changes to pre-existing metrics in this PR."
 
-[mbobrovskyi](reviewer-mbobrovskyi.md) applies the same rule on pr-10595:
+The review of pr-10595 applies the same rule:
 
 > "Can we move these changes into a separate PR to avoid mixing concerns?"
 
 ### Squash before final approval
 
-From mimowo on pr-8341:
+From the review of pr-8341:
 
 > "This PR has many commits already, it will be much better to squash it indeed. It does not need to be a new PR, you can force push on this branch too."
 
@@ -215,7 +209,7 @@ Single clean commit → simpler cherry-picks.
 
 ### AI-assisted contributions
 
-Kueue follows the [Kubernetes AI Tool Usage Policy](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance), linked from `CONTRIBUTING.md` and the contribution-guidelines index since pr-10727.md (merged 2026-04-23). Maintainers chose to link the upstream policy rather than copy it, expecting it to change. The points mimowo highlighted in that PR: large AI-generated PRs and AI-generated commit messages are not allowed; verify AI-generated changes yourself (code review, tests) before asking for review, and be able to explain every change; answer review comments yourself, not through an AI tool. `AGENTS.md` adds Kueue-specific rules[^AGENTS.md]:
+Kueue follows the [Kubernetes AI Tool Usage Policy](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance), linked from `CONTRIBUTING.md` and the contribution-guidelines index since pr-10727.md (merged 2026-04-23). Maintainers chose to link the upstream policy rather than copy it, expecting it to change. The points highlighted in that PR: large AI-generated PRs and AI-generated commit messages are not allowed; verify AI-generated changes yourself (code review, tests) before asking for review, and be able to explain every change; answer review comments yourself, not through an AI tool. `AGENTS.md` adds Kueue-specific rules[^AGENTS.md]:
 
 - Disclose AI use in the PR description, and when commenting or filing issues. In practice authors add a line such as "AI assisted, but mostly human driven"[^pr-16725][^pr-16723][^pr-16793].
 - No AI authorship markers: no AI co-author, `assisted-by` or `co-developed` commit trailers.
@@ -225,11 +219,11 @@ A standard `ai-assisted` label or Prow prompt was discussed but left as a follow
 
 ### Agent review skills
 
-The reviewer skills in `cmd/experimental/skills/reviewer/` encode recurring review feedback. The `multikueue` skill (pr-17162) says: minimise reads from remote worker clusters. Do not list on a worker when the manager-cluster Workload has the data (for example when requeueing), and keep only the remote reads needed for correctness. It came from repeated comments on MultiKueue PRs[^pr-17162]. See [reviewers: Agent instructions and review skills](reviewers.md#agent-instructions-and-review-skills).
+The reviewer skills in `cmd/experimental/skills/reviewer/` encode recurring review feedback. The `multikueue` skill (pr-17162) says: minimise reads from remote worker clusters. Do not list on a worker when the manager-cluster Workload has the data (for example when requeueing), and keep only the remote reads needed for correctness. It came from repeated comments on MultiKueue PRs[^pr-17162]. See [Review Practices: Agent instructions and review skills](review-practices.md#agent-instructions-and-review-skills).
 
 ### Respond to every review comment
 
-When updating a PR, reply to each review thread instead of only pushing. Otherwise the reviewer has to reverse-engineer what changed (mimowo on pr-17055.md).
+When updating a PR, reply to each review thread instead of only pushing. Otherwise the reviewer has to reverse-engineer what changed (pr-17055.md).
 
 ---
 
@@ -237,7 +231,7 @@ When updating a PR, reply to each review thread instead of only pushing. Otherwi
 
 ### Map changes to invariants
 
-From [gabesaba](reviewer-gabesaba.md) on pr-10082:
+From the review of pr-10082:
 
 > "I'm concerned that this will invalidate the original sticky workload fix, as it was an inadmissible, high-priority workload at the front of the queue..."
 
@@ -245,7 +239,7 @@ For any change in `pkg/scheduler/` or `pkg/cache/`, list the invariants the syst
 
 ### Event-volume scaling
 
-For event handlers, the question is: does this scale to clusters with thousands of pods reconciling per second? From gabesaba on pr-8709:
+For event handlers, the question is: does this scale to clusters with thousands of pods reconciling per second? From the review of pr-8709:
 
 > "probably only requeue for ClusterQueues which are affected by the change."
 
@@ -253,7 +247,7 @@ Workqueue patterns with time-based batching (1 minute prod, 5 seconds tests) bea
 
 ### MultiKueue disconnect scenarios
 
-For admission-check changes that span clusters, the manager-worker disconnect path must be reasoned through explicitly. From gabesaba's pr-9359 release note:
+For admission-check changes that span clusters, the manager-worker disconnect path must be reasoned through explicitly. From the pr-9359 release note:
 
 > "When this happened on a manager that had temporarily lost connection to a worker, the remote workload would keep running on the reconnected worker — invisible to the manager — risking double resource reservation."
 
@@ -286,7 +280,7 @@ Guidelines:
 
 The companion `logging_reference.md` records dependency behaviour at controller-runtime v0.25.1 / client-go v0.37.1. controller-runtime logs errors returned from `Reconcile` at `Error`; manager Events at `V(1)`; API-server warning headers as plain `Info`; and `Reconcile` start/finish, webhook metadata and 10-second priority-queue snapshots at `V(5)`. client-go logs reflector diagnostics at `V(1–4)`, throttling at `V(3)` (rate-limited `V(2)`/`V(0)` for long waits) and Retry-After at `V(4)`. Kueue's `CustomLogProcessor` (`pkg/util/logging/logging.go`) matches concurrent-modification errors by message text, relabels them from `Error` to `V(3)` and drops the stack trace. The level check runs **before** relabeling, so these records appear whenever `Error` is enabled. The integration framework fails a suite if any Error-level record is a write conflict (see [testing-integration](testing-integration.md)).
 
-**Correction (2026-10-21)**: this section used to say per-reconcile logs belong at `V(4)` and coarse lifecycle at `V(2)`, based on mimowo's review on pr-8082 ("This might be very verbose if V(2), I would say this is V(4)"). The written policy (pr-16725.md) moves the main per-object reconcile diagnostics to **`V(3)`** and reserves `V(2)` for component-level summaries, not per-object transitions. Per-iteration detail inside a reconcile stays at `V(4)`/`V(5)`. Follow the policy for new code.
+**Correction (2026-10-21)**: this section used to say per-reconcile logs belong at `V(4)` and coarse lifecycle at `V(2)`, based on the review of pr-8082 ("This might be very verbose if V(2), I would say this is V(4)"). The written policy (pr-16725.md) moves the main per-object reconcile diagnostics to **`V(3)`** and reserves `V(2)` for component-level summaries, not per-object transitions. Per-iteration detail inside a reconcile stays at `V(4)`/`V(5)`. Follow the policy for new code.
 
 `golangci.yaml` runs `loggercheck` to enforce structured-logging key/value pairs. The v0.20.0 logger-name alignment (`<kind>-reconciler`, `<subcomponent>-<kind>-reconciler`) is recorded in CHANGELOG-0.20.md.
 
@@ -294,11 +288,11 @@ The companion `logging_reference.md` records dependency behaviour at controller-
 
 ## 8. Helper extraction across integrations
 
-When the same logic appears in multiple [Job adapter implementations](integrations.md) (batch/v1 Job, RayJob, JobSet, Kubeflow, AppWrapper, …), a shared helper is required. From mimowo on pr-8151:
+When the same logic appears in multiple [Job adapter implementations](integrations.md) (batch/v1 Job, RayJob, JobSet, Kubeflow, AppWrapper, …), a shared helper is required. From the review of pr-8151:
 
 > "it looks identical for all Job CRDs, so I would propose to introduce a helper like 'ShouldSyncStatus'."
 
-[mbobrovskyi](reviewer-mbobrovskyi.md) applies the same pattern within a single file. From pr-10323:
+The same pattern applies within a single file. From pr-10323:
 
 > "I think this function does too much. It would be helpful to add a `workload.WorkloadClusterQueue(oldWl)` helper and use it outside this function."
 
@@ -310,11 +304,11 @@ See [job-framework-interface](job-framework-interface.md).
 
 Production bugs require a release note that describes the **scenario, risk, and fix** — not just the fix.
 
-From mimowo on pr-8805:
+From the review of pr-8805:
 
 > "IIUC this is a production issue as mentioned in the comment, so please add a release note. I think we will need to cherrypick this one to 0.16.x."
 
-From [tenzen-y](reviewer-tenzen-y.md) on pr-10282, rewriting a vague note:
+From the review of pr-10282, rewriting a vague note:
 
 > "TAS: fix a bug that Pods which only contain the `kueue.x-k8s.io/podset-slice-required-topology` or `kueue.x-k8s.io/podset-slice-required-topology-constraints` are not ungated."
 
@@ -395,7 +389,7 @@ A condensed pre-flight version of everything above:
 - [ ] Integration test for the new path. Both feature-gate states if applicable.
 - [ ] Manual e2e on a live cluster for any ownership-level change.
 - [ ] Names match semantics (feature gates, API fields, variables).
-- [ ] API markers are linter-clean (`+required` ⇒ no `omitempty`).
+- [ ] API markers pass the Kubernetes API linter (`make ci-lint`).
 - [ ] No in-place removal of beta API fields. Deprecate now, remove on promotion.
 - [ ] Code kept for upgrade compatibility has a TODO with the target version and a tracking issue.
 - [ ] Log levels follow the logging policy: main per-object reconcile diagnostics at V(3), decision details at V(4), traces at V(5); errors logged once at the control layer; `Enabled()` guard before costly log-only work.
@@ -409,12 +403,7 @@ A condensed pre-flight version of everything above:
 
 ## Related pages
 
-- [reviewers](reviewers.md)
-- [reviewer-mimowo](reviewer-mimowo.md)
-- [reviewer-tenzen-y](reviewer-tenzen-y.md)
-- [reviewer-gabesaba](reviewer-gabesaba.md)
-- [reviewer-mbobrovskyi](reviewer-mbobrovskyi.md)
-- [reviewer-pbundyra](reviewer-pbundyra.md)
+- [review-practices](review-practices.md)
 - [testing](testing.md)
 - [testing-integration](testing-integration.md)
 - [testing-e2e](testing-e2e.md)

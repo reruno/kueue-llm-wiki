@@ -29,7 +29,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18442
   - id: pr-18500
     resource: https://github.com/kubernetes-sigs/kueue/pull/18500
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-20734
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20734
+  - id: pr-20735
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20735
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ---
 
 # ResourceFlavor
@@ -86,6 +90,10 @@ The downstream symptom is nasty: on the next Pod/Job update, if a mutating webho
 
 Flavor assignment concatenates flavor tolerations with `slices.Concat` so it never writes into the Workload's slice[^pr-17962].
 
+## Toleration values are validated against Pod rules (pr-18874; picks pr-20735 / release-0.21, pr-20734 / release-0.20, merged 2026-12-08)
+
+The validating webhook of ResourceFlavor now rejects a `spec.tolerations` entry with a `value` that kube-apiserver would reject on a Pod. Before, the webhook accepted such a flavor. A Job admitted with that flavor got the toleration at un-suspend, and Kueue could not create the Pods. Thus, the Job never started. The webhook validates on ResourceFlavor create and on each change to `tolerations`[^pr-20734][^pr-20735]. The flavor is the only place that can catch the error. Kueue merges the toleration into the Pod template only after admission (see [job-framework-interface](job-framework-interface.md)). Without the check, a bad value shows as a Job without Pods, not as a Kueue error. For the matching client-side check on `--tolerations`, see [kueuectl](kueuectl.md#list-workload-and-create-resourceflavor-fixes-pr-20624-pr-20629-2026-12).
+
 ## Related pages
 
 - [cluster-queue](cluster-queue.md) — where flavors are assigned quota.
@@ -99,3 +107,5 @@ Flavor assignment concatenates flavor tolerations with `slices.Concat` so it nev
 [^pr-18423]: [PR #18423](https://github.com/kubernetes-sigs/kueue/pull/18423)
 [^pr-18442]: [PR #18442](https://github.com/kubernetes-sigs/kueue/pull/18442)
 [^pr-17962]: [PR #17962](https://github.com/kubernetes-sigs/kueue/pull/17962)
+[^pr-20734]: [PR #20734](https://github.com/kubernetes-sigs/kueue/pull/20734)
+[^pr-20735]: [PR #20735](https://github.com/kubernetes-sigs/kueue/pull/20735)

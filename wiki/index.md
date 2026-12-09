@@ -19,8 +19,8 @@ license: Apache-2.0
 
 * [ClusterQueue](cluster-queue.md) - Cluster-scoped quota pool; flavors, resource groups, cohort membership, preemption policy.
 * [LocalQueue](local-queue.md) - Namespace-scoped handle that binds Workloads to a ClusterQueue.
-* [Cohort](cohort.md) - Group of ClusterQueues that can borrow/lend unused quota; supports hierarchy; pending Workloads are requeued when a borrowing member leaves.
-* [ResourceFlavor](resource-flavor.md) - Label/toleration descriptor that differentiates otherwise-equivalent resources (GPU models, spot vs on-demand).
+* [Cohort](cohort.md) - Group of ClusterQueues that can borrow/lend unused quota; supports hierarchy; pending Workloads are requeued when a borrowing member leaves; child-Cohort deletion requeues the former parent.
+* [ResourceFlavor](resource-flavor.md) - Label/toleration descriptor that differentiates otherwise-equivalent resources (GPU models, spot vs on-demand); webhook rejects toleration values the apiserver rejects for Pods.
 * [Workload](workload.md) - Kueue's internal representation of a gated job; the unit that gets admitted, preempted, and counted against quota.
 * [Workload effective resources (LimitRange, RuntimeClass, pod-level requests)](workload-resource-adjustment.md) - How a Workload's effective (quota-counted) requests are recomputed from LimitRange defaults, and the raw-vs-adjusted gotchas.
 
@@ -28,16 +28,16 @@ license: Apache-2.0
 
 * [Admission](admission.md) - The admission flow: QuotaReservation, AdmissionChecks, and `.spec.suspend` toggling.
 * [AdmissionCheck](admission-check.md) - Pluggable gates after quota reservation (ProvisioningRequest, MultiKueue dispatch, custom checks); `DeactivationTarget` message truncation; rune-aware (valid UTF-8) condition/event truncation.
-* [ProvisioningRequest](provisioning-request.md) - Canonical capacity-gating check; `IdenticalWorkloadSchedulingRequirements` merge now compares limits-derived requests; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned; PodTemplate default-aware comparison and cache-safe ownership transfer. Merge policy also compares RuntimeClass overhead and sidecars; unbacked `volumeDevices` dropped.
+* [ProvisioningRequest](provisioning-request.md) - Canonical capacity-gating check; `IdenticalWorkloadSchedulingRequirements` merge now compares limits-derived requests; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned; PodTemplate default-aware comparison and cache-safe ownership transfer; existing request is replaced (Pending) or deleted (Ready) when its parameters diverge from config plus `provreq.kueue.x-k8s.io/` annotation overrides. Merge policy also compares RuntimeClass overhead and sidecars; unbacked `volumeDevices` dropped; CapacityBuffer shares PodTemplate sanitising.
 * [Queueing strategy](queueing-strategy.md) - StrictFIFO vs BestEffortFIFO and priority-within-queue behavior.
-* [Preemption](preemption.md) - Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing; a target deleted mid-eviction counts as preempted.
+* [Preemption](preemption.md) - Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing; a target deleted mid-eviction counts as preempted; cached candidates merged with a heap.
 * [Fair sharing](fair-sharing.md) - DRF-style sharing of unused quota across a cohort; preemption strategies, final-target verification, partial-borrowing loop fix, weighted-share edge cases, equal-share Cohort tie-break.
-* [Admission Fair Sharing](admission-fair-sharing.md) - **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix; usage sampling continues while the ClusterQueue is inactive.
+* [Admission Fair Sharing](admission-fair-sharing.md) - **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix; usage sampling continues while the ClusterQueue is inactive; sampling continues while a LocalQueue is held; a pending entry penalty no longer bypasses the sampling interval.
 * [Borrowing and lending](borrowing-and-lending.md) - Borrowing limits, lending limits, and how cohorts redistribute idle capacity.
-* [Workload priority](workload-priority.md) - PriorityClass vs WorkloadPriorityClass, priority-sorting within cohort.
-* [Preemption Cost (Priority Boost)](preemption-cost.md) - **[Alpha]** External controllers dynamically boost a workload's effective priority via annotation.
+* [Workload priority](workload-priority.md) - PriorityClass vs WorkloadPriorityClass, priority-sorting within cohort; `JobsWatchWorkloadPriorityClasses` reconciles jobs when their class is created.
+* [Preemption Cost (Priority Boost)](preemption-cost.md) - **[Alpha]** External controllers dynamically boost a workload's effective priority via annotation; `kueue-priority-booster` rejects negative `negativeBoost`.
 * [WaitForPodsReady: timeouts, per-workload overrides, unscheduled timeout, max not-ready](wait-for-pods-ready.md) - WaitForPodsReady config, defaults, per-workload override, unscheduled timeout, succeeded pods counted as ready; `DisableWaitForPodsReady` deprecation (removal in 0.23); adding a queue-name re-validates the annotation against `maxTimeoutOnWorkload`.
-* [Configurable preemptions (PreemptionConfig)](configurable-preemptions.md) - PreemptionConfig API, evaluator, candidate filters including `priorityClassSelector` and `timeConstraints`, eviction reasons, RBAC, `PreemptionLimit` controller/scheduler wiring and its fail-closed behaviour (Alpha, 0.20).
+* [Configurable preemptions (PreemptionConfig)](configurable-preemptions.md) - PreemptionConfig API, evaluator, candidate filters including `priorityClassSelector` and `timeConstraints`, eviction reasons, RBAC, `PreemptionLimit` controller/scheduler wiring and its fail-closed behaviour (Alpha, 0.20); deterministic blocking-limit message.
 * [Dynamic Quota Orchestration (DQO, CapacityProvider)](dynamic-quota-orchestration.md) - DQO / CapacityProvider: externally orchestrated flavor quota, per-flavor resource limit, `ObservedGeneration` contract, requeue on external quota release (Alpha).
 * [Unadmitted workloads observability (tiered QuotaReserved reasons)](unadmitted-workloads-observability.md) - Tiered QuotaReserved reasons and pending-workload gauges.
 * [Gang scheduling](gang-scheduling.md) - All-or-nothing admission via WaitForPodsReady and scheduler ordering.
@@ -47,10 +47,10 @@ license: Apache-2.0
 
 ## Advanced scheduling
 
-* [Topology-Aware Scheduling (TAS)](topology-aware-scheduling.md) - Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash. Elastic from-zero leader panic fixed; non-TAS Pod resource drop requeues; shallow PodSet template copy.
+* [Topology-Aware Scheduling (TAS)](topology-aware-scheduling.md) - Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash. Elastic from-zero leader panic fixed; non-TAS Pod resource drop requeues; shallow PodSet template copy; bound Pods on recovered nodes, snapshot-stable reservation index (backported to 0.21/0.20), bound Pods indexed directly by Workload, elastic ungater fix.
 * [MultiKueue](multikueue.md) - Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue, no nomination while evicting, `managedBy` defaulted for jobs created in a held LocalQueue, open churn/shared-Job gaps. Terminal RayJob status through replaced slices; deferred cleanup when a shared-worker cluster entry disconnects. `Active` condition updates when a ClusterProfile is deleted.
 * [MultiKueue Orchestrated Preemption](multikueue-orchestrated-preemption.md) - **[Beta]** Serialize preemption across MultiKueue worker clusters to avoid unnecessary disruptions; a missing gate state means closed.
-* [Dynamic Resource Allocation (DRA)](dra.md) - **[Beta]** Quota management for DRA-based devices (docs corrections: constraints/config/adminAccess accepted, path separation) (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21; device-feasibility preemption release, per-resource extended-resource decisions.
+* [Dynamic Resource Allocation (DRA)](dra.md) - **[Beta]** Quota management for DRA-based devices (docs corrections: constraints/config/adminAccess accepted, path separation) (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21; device-feasibility preemption release, per-resource extended-resource decisions; recreated ResourceClaimTemplate requeues pending Workloads.
 * [Resource Transformer](resource-transformer.md) - **[Stable]** Rewrite workload resource requests into quota units (MIG GPU slicing, budget credits).
 
 ## Integrations
@@ -60,7 +60,7 @@ license: Apache-2.0
 * [Integration: batch/v1 Job](integration-batchjob.md) - `batch/v1` Job.
 * [Integration: JobSet](integration-jobset.md) - JobSet (the recommended multi-template gang-scheduled primitive).
 * [Integration: Kubeflow training jobs](integration-kubeflow.md) - PyTorchJob, TFJob, MPIJob, PaddleJob, JAXJob, XGBoostJob (Training Operator v1).
-* [Integration: TrainJob](integration-trainjob.md) - **[Alpha]** TrainJob (Kubernetes Training Operator v2).
+* [Integration: TrainJob](integration-trainjob.md) - **[Alpha]** TrainJob (Kubernetes Training Operator v2); runtime lookup keeps error cause.
 * [Integration: RayJob and RayCluster](integration-rayjob.md) - RayJob, RayCluster and RayService; `RayClusterHeadPodReady` head-based PodsReady.
 * [Integration: LeaderWorkerSet (LWS)](integration-leaderworkerset.md) - LeaderWorkerSet (LWS), including the MultiKueue adapter and shared remote LWS cleanup. FailedCreateWorkload events.
 * [Integration: AppWrapper](integration-appwrapper.md) - AppWrapper (Project CodeFlare).
@@ -71,12 +71,12 @@ license: Apache-2.0
 
 ## Operator tooling
 
-* [kueuectl](kueuectl.md) - The `kubectl-kueue` CLI, including pass-through commands and their aliases (`cohort`, `topology`); `delete workload` confirmation order; `--for TYPE/NAME` format validation; mixed label/annotation Pod-group listing fix.
+* [kueuectl](kueuectl.md) - The `kubectl-kueue` CLI, including pass-through commands and their aliases (`cohort`, `topology`); `delete workload` confirmation order; `--for TYPE/NAME` format validation; mixed label/annotation Pod-group listing fix; `list workload` slice/`--for` fixes, empty-key tolerations rejected.
 * [Visibility API](visibility-api.md) - Pending-workload visibility per ClusterQueue and LocalQueue.
-* [Metrics](metrics.md) - Prometheus metrics surface; Cohort subtree gauges written under the cache read lock; custom metric labels, execution-time histograms, gauge-staleness fixes (relabeled terminating ClusterQueues), **[Alpha]** `MetricsAccessControl` for loopback scraping.
-* [Dashboard (KueueViz)](dashboard.md) - KueueViz web UI; per-user SubjectAccessReview authz on WebSockets, auth-mode validation, shutdown behaviour. Implicit Cohorts shown.
+* [Metrics](metrics.md) - Prometheus metrics surface; Cohort subtree gauges written under the cache read lock; custom metric labels, execution-time histograms, gauge-staleness fixes (relabeled terminating ClusterQueues), **[Alpha]** `MetricsAccessControl` for loopback scraping; TAS second-pass admission-check wait time.
+* [Dashboard (KueueViz)](dashboard.md) - KueueViz web UI; per-user SubjectAccessReview authz on WebSockets, auth-mode validation, shutdown behaviour. Implicit Cohorts shown; `Upgrade: websocket` auth-bypass fix.
 * [Webhooks](webhooks.md) - Validating and mutating admission webhooks.
-* [Importer](importer.md) - The `kueue-importer` tool for onboarding existing workloads; in-cluster `pods/finalizers` RBAC and conflict revalidation; per-namespace `End pods list` logging.
+* [Importer](importer.md) - The `kueue-importer` tool for onboarding existing workloads; in-cluster `pods/finalizers` RBAC and conflict revalidation; per-namespace `End pods list` logging; `errPodReplaced`.
 * [LocalQueue Defaulting](local-queue-defaulting.md) - **[Stable]** Auto-assign a default LocalQueue to jobs that lack a queue-name label.
 * [Managing Jobs Selectively](manage-jobs-selectively.md) - **[Stable]** `manageJobsWithoutQueueName` + `managedJobsNamespaceSelector` for per-namespace control.
 * [Workload Garbage Collection](workload-garbage-collection.md) - **[Stable]** Auto-delete finished or deactivated Workload objects after a retention period.
@@ -100,13 +100,8 @@ license: Apache-2.0
 
 ## Reviewers and code quality
 
-* [Reviewers and the Kueue Review Process](reviewers.md) - OWNERS structure, Prow approval workflow, and how the active reviewers divide responsibility.
+* [Review Practices in Kueue](review-practices.md) - The review process of the Kueue project and the review rules that come back again and again in its public PR reviews, grouped by topic.
 * [Code Quality in Kueue](code-quality.md) - Shared technical quality bar enforced across all reviewers: upgrade safety, tests, naming, API versioning, scope, performance, logging, release notes.
-* [Reviewer: mimowo](reviewer-mimowo.md) - @mimowo: naming, tests, upgrade-safety, log levels; the project's hard blocker on correctness.
-* [Reviewer: tenzen-y](reviewer-tenzen-y.md) - @tenzen-y: release management, cherry-picks, TAS annotation semantics, release-note accuracy.
-* [Reviewer: gabesaba](reviewer-gabesaba.md) - @gabesaba: scheduler invariants, preemption correctness, performance, MultiKueue edge cases.
-* [Reviewer: mbobrovskyi](reviewer-mbobrovskyi.md) - @mbobrovskyi: test infrastructure, dependency bumps, code consolidation, SSA migration.
-* [Reviewer: pbundyra](reviewer-pbundyra.md) - @PBundyra: API design, Kubernetes versioning rules, Concurrent Admission KEP, fair sharing.
 
 ## Code security
 
