@@ -44,6 +44,14 @@ Tools that read OKF can use the wiki directly. Any Markdown viewer can show it, 
 - Open this repository in your agent. [`AGENTS.md`](AGENTS.md) tells the agent how to use and update the wiki. `CLAUDE.md` imports it.
 - The [`kueue-wiki`](.agents/skills/kueue-wiki/SKILL.md) skill answers Kueue questions from the wiki.
 - You can also point an agent at `wiki/` from another repository, for example from a clone of Kueue.
+- To make your agent use the wiki in your Kueue clone, add a rule like this one to the `AGENTS.md` of that clone (change the path):
+
+  ```markdown
+  Before you review, fix, design or explain Kueue code, read the page for that
+  area in `<path>/kueue-llm-wiki/wiki/` (start at `index.md`). Do not only grep
+  the wiki. Use the page for the "why", the history and the code map, then check
+  the facts that matter in the code.
+  ```
 
 ## Update the wiki yourself
 

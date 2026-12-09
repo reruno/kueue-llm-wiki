@@ -173,12 +173,16 @@ Run `python3 scripts/lint_wiki.py` after each change. It must pass.
 
 One source can change 10 to 15 pages. That is normal.
 
-### Answer a question
+### Answer a question or support Kueue code work
+
+Use this workflow also when you review, fix, design or explain Kueue code, and when the person does not name the wiki.
 
 1. Read `wiki/index.md` to find the pages. Read `wiki/glossary.md` for unclear terms.
-2. Read the pages, and answer with citations to the pages.
-3. If the wiki has no answer, say so, and examine `raw/`.
-4. If the answer is useful knowledge, offer to add it to the wiki.
+2. Read the pages for the area. Do not only grep the wiki: a list of file names does not give the context.
+3. Use the pages for the "why", the history (PRs and issues) and the code map. Check the facts that matter in the code, because a page can be stale.
+4. Answer with citations to the pages. If a page is wrong or stale, say so.
+5. If the wiki has no answer, say so, and examine `raw/`.
+6. If the answer is useful knowledge, offer to add it to the wiki.
 
 ### Lint
 
