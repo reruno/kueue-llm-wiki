@@ -10,6 +10,10 @@
 # `x-code-commit` to the commit of raw/kueue. The script commits each page as
 # "[wiki-audit] <page> at kueue@<commit>".
 #
+# The audit uses Claude Opus by default (`--model` changes it). A test on
+# 2026-12-09 showed that Sonnet found only about 30% of the errors that Opus
+# found on the same pages.
+#
 # With --check-only, the agent changes nothing. It writes a report for each
 # page into a directory. Use it to measure the error rate of the wiki.
 #
@@ -42,7 +46,7 @@ Options:
   --pages <n>          Audit the pages with open errata, plus n more pages (default: 3)
   --check-only <dir>   Change nothing. Write one report for each page into <dir>
   --agent <name>       claude (default), codex, opencode or custom
-  --model <model>      Model for the agent (default: the agent's default; claude: sonnet)
+  --model <model>      Model for the agent (default: the agent's default; claude: opus)
   --max-budget <usd>   claude only: maximum USD for each page
   --effort <level>     claude only: low, medium, high or max
   --dry-run            Show the prompts and do not call the agent
@@ -75,6 +79,7 @@ else
     ALLOWED_TOOLS="${READ_TOOLS},Edit(wiki/**),Write(wiki/**),Edit(errata/**),Bash(python3 scripts/lint_wiki.py*)"
 fi
 source scripts/agent.sh
+[[ "$AGENT" == claude && -z "$MODEL" ]] && MODEL=opus
 
 if [[ ${#PAGES[@]} -eq 0 ]]; then
     mapfile -t PAGES < <(python3 scripts/lint_wiki.py --queue "$COUNT")

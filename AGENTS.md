@@ -185,14 +185,14 @@ Expect errors in the wiki. AI agents wrote most pages, and the code changes ever
 
 1. **Sources.** Each fact has a footnote. Each code link uses a fixed commit.
 2. **Fact checks.** `scripts/lint_wiki.py` compares the pages with the code at the HEAD of `raw/kueue`: code links and the symbols that they name, file paths, labels and annotations, metrics, feature gates and the stage table, and PR and issue states. Each finding has a proof: a code link at HEAD, the commit that removed the code, or the state in `raw/github`, and a command that shows it. It also counts, for each page, the Kueue commits that changed the code of the page after `x-code-commit`. A script cannot find all errors.
-3. **Audit.** `audit_wiki.sh` gives the pages that need it most to an agent. The agent checks each claim against the code and fixes the wrong ones.
+3. **Audit.** `audit_wiki.sh` gives the pages that need it most to an agent (Claude Opus by default). The agent checks each claim against the code and fixes the wrong ones.
 4. **Errata.** If you find a wrong fact and you do not fix it at once, write an errata report (see "Errata"). The audit fixes these pages first.
 
-The maintainer runs a daily task in the morning:
+The maintainer runs two daily tasks. The evening task only collects the data. The morning task does the full cycle:
 
 1. `collect_data.sh` collects the new data.
 2. `audit_wiki.sh` takes all pages with open errata reports, plus 3 more pages from `lint_wiki.py --queue`. The queue puts pages with fact findings first, then pages whose code changed. The agent gets the fact findings and the reports of the page. It fixes the page and sets `status: fixed` or `status: rejected` in each report.
-3. `gen_wiki.sh` adds the new data to the wiki.
+3. `gen_wiki.sh` adds the new data of the evening and the morning to the wiki.
 4. `lint_wiki.py --report errata/status/<date>.md` writes a local status report for the maintainer. Nobody commits it.
 5. The task pushes the wiki.
 
