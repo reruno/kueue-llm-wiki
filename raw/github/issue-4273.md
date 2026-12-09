@@ -1,23 +1,29 @@
-# Issue #4273: [Flaky test] Scheduler when Scheduling workloads on clusterQueues when Hold LocalQueue at startup Should admit workloads according to their priorities
-
-**Summary**: [Flaky test] Scheduler when Scheduling workloads on clusterQueues when Hold LocalQueue at startup Should admit workloads according to their priorities
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4273
-
-**Last updated**: 2026-01-19T07:37:06Z
-
+---
+kind: issue
+number: 4273
+title: "[Flaky test] Scheduler when Scheduling workloads on clusterQueues when Hold LocalQueue at startup Should admit workloads according to their priorities"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4273"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-02-17T07:04:42Z
+updated: 2026-01-19T07:37:06Z
+closed: 2026-01-19T07:37:05Z
+labels: ["kind/bug", "lifecycle/stale", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["KPostOffice", "mimowo", "nasedil", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-02-17T07:04:42Z
-- **Updated**: 2026-01-19T07:37:06Z
-- **Closed**: 2026-01-19T07:37:05Z
-- **Labels**: `kind/bug`, `lifecycle/stale`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #4273: [Flaky test] Scheduler when Scheduling workloads on clusterQueues when Hold LocalQueue at startup Should admit workloads according to their priorities
 
 ## Description
 
@@ -62,13 +68,17 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-17T07:04:54Z
+- 2025-02-17T07:04:42Z · @mimowo labels: added `kind/bug`
+
+### 2025-02-17T07:04:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-2662228964)
 
 /kind flake
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2025-02-17T22:57:13Z
+- 2025-02-17T07:04:57Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-02-17T22:57:13Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-2664195531)
 
 ```bash
 export GINKGO_ARGS='--focus "Scheduler when Scheduling workloads on clusterQueues when Hold LocalQueue at startup Should admit workloads according to their priorities"'
@@ -84,7 +94,7 @@ done
 
 ran this trying to reproduce flake ~100 times and have not been able to  reproduce locally
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-18T07:31:32Z
+### 2025-02-18T07:31:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-2664820597)
 
 > ran this trying to reproduce flake ~100 times and have not been able to reproduce locally
 
@@ -104,7 +114,7 @@ go test ./pkg/controller/job -race -c
 stress ./job.test -test.run TestJobApiBackoffReset
 ```
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-10T00:29:31Z
+### 2025-03-10T00:29:31Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-2709166326)
 
 There is an error in logs just before the start of the 10s timeout:
 ```
@@ -125,118 +135,40 @@ There is an error in logs just before the start of the 10s timeout:
   	/home/prow/go/src/kubernetes-sigs/kueue/pkg/util/wait/backoff.go:34
 ```
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-11T10:44:50Z
+- 2025-03-10T07:19:49Z · @mimowo referenced in issue [#4432](https://github.com/kubernetes-sigs/kueue/issues/4432)
+
+### 2025-03-11T10:44:50Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-2713638003)
 
 I've tried to reproduce locally with --race arg for Ginkgo and also running `/usr/bin/stress --cpu 90`, no failed tests after 100 attempts
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-09T10:50:14Z
+- 2025-05-26T14:26:45Z · @tenzen-y referenced in PR [#5345](https://github.com/kubernetes-sigs/kueue/pull/5345)
+- 2025-06-09T10:50:14Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-2955431340)
+- 2025-06-09T10:50:17Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-07-09T11:31:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3052290957)
+- 2025-07-09T11:31:48Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-09T11:31:46Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-09T11:56:02Z
+### 2025-07-09T11:56:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3052369160)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-07T12:49:24Z
+- 2025-07-09T11:56:04Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2025-10-07T12:49:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3376748587)
+- 2025-10-07T12:49:27Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-07T13:03:40Z
+### 2025-10-07T13:03:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3376803320)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-05T13:24:12Z
+- 2025-10-07T13:03:42Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-01-05T13:24:12Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3710414623)
+- 2026-01-05T13:24:16Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T07:37:00Z
+### 2026-01-19T07:37:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3766888991)
 
 /close
 1. we no longer have logs to investigate
 2. it has not repeated itself for long
 3. it is likely fixed by https://github.com/kubernetes-sigs/kueue/pull/7281
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-19T07:37:06Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3766888991):
-
->/close
->1. we no longer have logs to investigate
->2. it has not repeated itself for long
->3. it is likely fixed by https://github.com/kubernetes-sigs/kueue/pull/7281
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-19T07:37:05Z · @k8s-ci-robot closed this (completed)
+- 2026-01-19T07:37:06Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4273#issuecomment-3766889550)

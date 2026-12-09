@@ -1,27 +1,31 @@
-# Issue #9439: MultiKueue: support RayService integration
-
-**Summary**: MultiKueue: support RayService integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9439
-
-**Last updated**: 2026-03-19T21:36:32Z
-
+---
+kind: issue
+number: 9439
+title: "MultiKueue: support RayService integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9439"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-24T08:23:02Z
+updated: 2026-03-19T21:36:32Z
+closed: 2026-03-19T21:36:32Z
+labels: ["kind/feature", "area/multikueue"]
+milestone: null
+assignees: ["NarayanaSabari"]
+participants: ["hiboyang", "mimowo", "NarayanaSabari", "olekzabl"]
+mentioned: ["hiboyang", "mimowo", "narayanasabari"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [10025]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-24T08:23:02Z
-- **Updated**: 2026-03-19T21:36:32Z
-- **Closed**: 2026-03-19T21:36:32Z
-- **Labels**: `kind/feature`, `area/multikueue`
-- **Assignees**: [@NarayanaSabari](https://github.com/NarayanaSabari)
-- **Comments**: 9
+# Issue #9439: MultiKueue: support RayService integration
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -35,13 +39,15 @@ However, we probably start prototyping early using the main image, or release ca
 
 To allow scheduling RayService objects via MultiKueue.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-24T08:23:13Z
+- 2026-02-24T08:23:04Z · @mimowo labels: added `kind/feature`
+
+### 2026-02-24T08:23:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3949989419)
 
 cc @hiboyang
 
-### Comment by [@NarayanaSabari](https://github.com/NarayanaSabari) — 2026-02-24T10:48:44Z
+### 2026-02-24T10:48:44Z · @NarayanaSabari commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3950804397)
 
 Hi, I'd like to work on this. Here's my understanding of the current state and proposed approach:
 
@@ -63,17 +69,19 @@ One thing to note: RayService is long-running (`Finished()` always returns `fals
 
 I plan to raise a PR for this. Let me know if there are any concerns or if I'm missing anything.
 
-### Comment by [@NarayanaSabari](https://github.com/NarayanaSabari) — 2026-02-24T10:49:31Z
+### 2026-02-24T10:49:31Z · @NarayanaSabari commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3950808936)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-24T11:15:59Z
+- 2026-02-24T10:49:33Z · @k8s-ci-robot assigned @NarayanaSabari
+
+### 2026-02-24T11:15:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3950989306)
 
 Thank you @NarayanaSabari ! This all sounds reasonable. 
 
 To kick off the work early we need to figure out how to build Kueue using the main KubeRay as a depedency (or a release candidate there).
 
-### Comment by [@NarayanaSabari](https://github.com/NarayanaSabari) — 2026-02-24T11:47:34Z
+### 2026-02-24T11:47:34Z · @NarayanaSabari commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3951168756)
 
 Thanks @mimowo! Good point on the dependency.
 
@@ -87,11 +95,11 @@ I think option 1 is the most practical path forward - I can open a draft PR with
 
 I already have the implementation ready locally (adapter, controller changes, unit tests all passing). Happy to push the draft PR whenever you'd like. Let me know which approach you prefer!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-24T11:51:42Z
+### 2026-02-24T11:51:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3951193410)
 
 Yeah, (1.) is quite good, it will work for getting the new code for sure, I'm not sure if they publish images for every commit build (TBD).
 
-### Comment by [@NarayanaSabari](https://github.com/NarayanaSabari) — 2026-02-24T11:54:34Z
+### 2026-02-24T11:54:34Z · @NarayanaSabari commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3951209468)
 
 Good question. I checked the KubeRay CI - their `release-image-build` workflow only triggers on tags, so there are no per-commit images published to `quay.io/kuberay/operator`.
 
@@ -103,10 +111,20 @@ Since the unit tests cover the MultiKueue adapter logic thoroughly, I'll open a 
 
 I'll get the draft PR up shortly!
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-02-24T17:20:51Z
+- 2026-02-24T11:57:27Z · @NarayanaSabari referenced in PR [#9449](https://github.com/kubernetes-sigs/kueue/pull/9449)
+
+### 2026-02-24T17:20:51Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-3953591019)
 
 Thanks @NarayanaSabari for working on this!
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-03-05T09:26:25Z
+### 2026-03-05T09:26:25Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9439#issuecomment-4003621048)
 
 /area multikueue
+
+- 2026-03-05T09:26:27Z · @k8s-ci-robot labels: added `area/multikueue`
+- 2026-03-16T08:56:17Z · @NarayanaSabari referenced in PR [#9882](https://github.com/kubernetes-sigs/kueue/pull/9882)
+- 2026-03-16T09:47:06Z · @NarayanaSabari referenced in PR [#9885](https://github.com/kubernetes-sigs/kueue/pull/9885)
+- 2026-03-16T09:47:16Z · @NarayanaSabari referenced in PR [#9886](https://github.com/kubernetes-sigs/kueue/pull/9886)
+- 2026-03-19T16:17:19Z · @hiboyang referenced in PR [#10025](https://github.com/kubernetes-sigs/kueue/pull/10025)
+- 2026-03-19T21:36:32Z · @k8s-ci-robot closed this (completed)
+- 2026-03-19T22:05:27Z · @hiboyang referenced in kubernetes/org issue [#6228](https://github.com/kubernetes/org/issues/6228)

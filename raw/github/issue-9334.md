@@ -1,23 +1,29 @@
-# Issue #9334: `readOnlyRootFilesystem:true` or `runAsUser!=0` causes silent misconfiguration in kueueviz frontend
-
-**Summary**: `readOnlyRootFilesystem:true` or `runAsUser!=0` causes silent misconfiguration in kueueviz frontend
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9334
-
-**Last updated**: 2026-03-19T18:06:35Z
-
+---
+kind: issue
+number: 9334
+title: "`readOnlyRootFilesystem:true` or `runAsUser!=0` causes silent misconfiguration in kueueviz frontend"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9334"
+state: closed
+state_reason: completed
+author: ziadmoubayed
+author_association: CONTRIBUTOR
+created: 2026-02-18T09:06:34Z
+updated: 2026-03-19T18:06:35Z
+closed: 2026-03-19T18:06:35Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "ziadmoubayed"]
+mentioned: ["ziadmoubayed"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9397]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ziadmoubayed](https://github.com/ziadmoubayed)
-- **Created**: 2026-02-18T09:06:34Z
-- **Updated**: 2026-03-19T18:06:35Z
-- **Closed**: 2026-03-19T18:06:35Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #9334: `readOnlyRootFilesystem:true` or `runAsUser!=0` causes silent misconfiguration in kueueviz frontend
 
 ## Description
 
@@ -43,24 +49,26 @@ kueue values.yaml chart defaults to `readOnlyRootFilesystem: true` so i am afrai
 - Kubernetes version (use `kubectl version`): `v1.32.11`
 - Kueue version (use `git describe --tags --dirty --always`): `v1.16.0`
 
-## Discussion
+## Timeline
 
-### Comment by [@ziadmoubayed](https://github.com/ziadmoubayed) — 2026-02-18T09:08:58Z
+- 2026-02-18T09:06:35Z · @ziadmoubayed labels: added `kind/bug`
+
+### 2026-02-18T09:08:58Z · @ziadmoubayed commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9334#issuecomment-3919571090)
 
 Happy to pick this up. I feel a clean solution would be to mount env.js via config map. Unfortunately this would introduce a small _breaking change_ (currently frontend backend config is defined with env).
 Curious what you think
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-18T10:46:44Z
+### 2026-02-18T10:46:44Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9334#issuecomment-3920081527)
 
 Thank you for the reporting!
 
 @ziadmoubayed so you are saying this PR https://github.com/kubernetes-sigs/kueue/pull/9311 is a regression? Should we change the defaults then in this PR?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-18T10:52:20Z
+### 2026-02-18T10:52:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9334#issuecomment-3920106911)
 
 I see, so we could move forward "mounting env.js via configMap", I think I'm ok with that, but we should mention in the release notes the upgrade steps.
 
-### Comment by [@ziadmoubayed](https://github.com/ziadmoubayed) — 2026-02-18T11:52:04Z
+### 2026-02-18T11:52:04Z · @ziadmoubayed commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9334#issuecomment-3920390420)
 
 > Thank you for the reporting!
 > 
@@ -68,12 +76,15 @@ I see, so we could move forward "mounting env.js via configMap", I think I'm ok 
 
 Unfortunately my previous PR introduces a regression. Updating the default values here: https://github.com/kubernetes-sigs/kueue/pull/9339
 
-### Comment by [@ziadmoubayed](https://github.com/ziadmoubayed) — 2026-02-18T11:52:25Z
+### 2026-02-18T11:52:25Z · @ziadmoubayed commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9334#issuecomment-3920391913)
 
 > I see, so we could move forward "mounting env.js via configMap", I think I'm ok with that, but we should mention in the release notes the upgrade steps.
 
 Thanks, will pick this up
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-18T12:04:52Z
+### 2026-02-18T12:04:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9334#issuecomment-3920445595)
 
 ok and then we will change the default values and fix it properly in 0.17+
+
+- 2026-02-20T13:54:23Z · @ziadmoubayed referenced in PR [#9397](https://github.com/kubernetes-sigs/kueue/pull/9397)
+- 2026-03-19T18:06:35Z · @k8s-ci-robot closed this (completed)

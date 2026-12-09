@@ -1,27 +1,31 @@
-# Issue #3352: Add Kueue support for Kubeflow Notebook
-
-**Summary**: Add Kueue support for Kubeflow Notebook
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3352
-
-**Last updated**: 2026-05-21T14:18:11Z
-
+---
+kind: issue
+number: 3352
+title: "Add Kueue support for Kubeflow Notebook"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3352"
+state: closed
+state_reason: completed
+author: "varshaprasad96"
+author_association: MEMBER
+created: 2024-10-28T22:59:07Z
+updated: 2026-05-21T14:18:11Z
+closed: 2024-12-18T06:18:54Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["akram", "andreyvelich", "kannon92", "mbobrovskyi", "mimowo", "tenzen-y", "thesuperzapper", "varshaprasad96", "xiongzubiao"]
+mentioned: ["akram", "akshaychitneni", "alculquicondor", "bigsur0", "kannon92", "lresende", "mbobrovskyi", "mimowo", "mwielgus", "shravan-achar", "tenzen-y", "thesuperzapper", "varshaprasad96", "vikas-saxena02", "xiongzubiao", "zsailer"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 60
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@varshaprasad96](https://github.com/varshaprasad96)
-- **Created**: 2024-10-28T22:59:07Z
-- **Updated**: 2026-05-21T14:18:11Z
-- **Closed**: 2024-12-18T06:18:54Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 60
+# Issue #3352: Add Kueue support for Kubeflow Notebook
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Enable Kueue to manage Kubeflow Notebook CRs (https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/). 
@@ -41,17 +45,19 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-10-28T23:00:28Z
+- 2024-10-28T22:59:07Z · @varshaprasad96 labels: added `kind/feature`
+
+### 2024-10-28T23:00:28Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2442830692)
 
 cc: @alculquicondor @tenzen-y
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-10-28T23:07:29Z
+### 2024-10-28T23:07:29Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2442839115)
 
 Looking into the [issues](https://github.com/kubeflow/kubeflow/issues/4857) - seems like a `stop` feature does exist in v1beta1 API (hub version) of Notebooks where an annotation could be set to scale down the replica count to 0 (https://github.com/kubeflow/kubeflow/blob/ec82fbf58b79cff529d948b96e44ffd06bdfe679/components/notebook-controller/controllers/notebook_controller.go#L363).
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-10-29T13:34:34Z
+### 2024-10-29T13:34:34Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2444251964)
 
 Can you get this working with the pod integration?
 
@@ -59,33 +65,33 @@ I think suspend and first class support for the workload would be the best long 
 
 My main reasoning for going with first class support would be in case the underlying objects change (pod to Job etc).
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-10-29T13:50:09Z
+### 2024-10-29T13:50:09Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2444308452)
 
 > I think suspend and first class support for the workload would be the best long term option but for POC and first integration I wonder if seeing if this can work with pod integration would be helpful.
 
 Hey @kannon92, the idea is to avoid enabling pod integration directly as that previously caused drastic effects on platform, with managing non-notebook pods in the same namespace, and could not retry brining up the failed ones. Which is why the idea is to enable first-class support to the NB API directly and not expose pod integration on Kueue (at least intentionally for customers).
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-10-29T14:07:13Z
+### 2024-10-29T14:07:13Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2444377210)
 
 So if you don’t want pod integration then I think adding suspend field to notebook controller would be the option.
 
 Have you brought this up with KubeFlow community about Kueue integration?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-29T16:38:38Z
+### 2024-10-29T16:38:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2444802480)
 
 @varshaprasad96 Thank you for raising this issue. Since v0.9.0, we will start the StatefulSet support. Could you verify if the Kueue StatefulSet integration could resolve your issue?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-29T16:40:28Z
+### 2024-10-29T16:40:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2444807041)
 
 We have already include the StatefulSet integration in the RC version: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.9.0-rc.1
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-10-29T22:40:53Z
+### 2024-10-29T22:40:53Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2445456733)
 
 @tenzen-y I am confused on your statfulset request. From what I can tell and what @varshaprasad96 mentions, it seems that the notebook controller is submitting pods. Is there a statefulset integration with KubeFlow notebooks?
 
 Edit: Nvm I see https://github.com/kubeflow/kubeflow/blob/ec82fbf58b79cff529d948b96e44ffd06bdfe679/components/notebook-controller/controllers/notebook_controller.go#L138 that it seems that statefulsets are created from the pod spec template.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-31T08:43:23Z
+### 2024-10-31T08:43:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2449330787)
 
 > @tenzen-y I am confused on your statfulset request. From what I can tell and what @varshaprasad96 mentions, it seems that the notebook controller is submitting pods. Is there a statefulset integration with KubeFlow notebooks?
 > 
@@ -93,13 +99,13 @@ Edit: Nvm I see https://github.com/kubeflow/kubeflow/blob/ec82fbf58b79cff529d948
 
 Yeah, AFAIK, the notebook instance seems to be created via StatefulSet. So, I'm wondering if we can use the Kueue StatefulSet integration.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-31T08:51:02Z
+### 2024-10-31T08:51:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2449344317)
 
 This might be a good idea to make it work of free. The only caveat I see is that StatefulSet integration does not support resizes yet (not sure if this is needed for notebook though).
 
 So actually it might all just work if you ensure the StatefulSet instance has the queue-name label.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-31T08:54:22Z
+### 2024-10-31T08:54:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2449350181)
 
 > This might be a good idea to make it work of free. The only caveat I see is that StatefulSet integration does not support resizes yet (not sure if this is needed for notebook though).
 > 
@@ -107,7 +113,7 @@ So actually it might all just work if you ensure the StatefulSet instance has th
 
 In general, the Notebook Server is a Stateful application, and it is hard to make it HA. So, I guess that resizing is not needed.
 
-### Comment by [@thesuperzapper](https://github.com/thesuperzapper) — 2024-10-31T16:47:16Z
+### 2024-10-31T16:47:16Z · @thesuperzapper commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2450351390)
 
 Hey all, I am one of the maintainers of Kubeflow Notebooks.
 
@@ -123,11 +129,11 @@ The key difference is that the `Workspace` CRD is now templated based on the sel
 
 - https://github.com/kubeflow/notebooks/issues/85
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-31T16:51:33Z
+### 2024-10-31T16:51:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2450360961)
 
 @thesuperzapper this is great news. PTAL [here](https://github.com/kubernetes-sigs/kueue/blob/main/site/content/en/docs/tasks/run/statefulset.md) - the doc documents how to schedule StatefulSets with Kueue (requires main version of Kueue, which can be isntalled like here: https://kueue.sigs.k8s.io/docs/installation/#install-the-latest-development-version)
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-10-31T21:47:23Z
+### 2024-10-31T21:47:23Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2450867456)
 
 Thanks @thesuperzapper @mimowo @tenzen-y for your reply. Replying to the questions below:
 
@@ -149,7 +155,7 @@ Thanks for pointing this out, I'll look into the v2 API. The major concern here 
 
 The question comes to be on how we intend the lifecycle of a Notebook resource to be considering the fact that it's going to be a non-batch workload (regardless of the underlying implementation). I'm not sure what a reasonable solution for being able to "suspend" Notebooks by Kueue would be without having to completely kill the underlying Pod.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-04T08:07:52Z
+### 2024-11-04T08:07:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2454048017)
 
 @varshaprasad96 thanks for the summary!
 
@@ -157,20 +163,20 @@ The question comes to be on how we intend the lifecycle of a Notebook resource t
 
 Interesting, maybe a small fix somewhere is possible? Validating Webhook of which project is blocking that?
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-11-05T13:39:26Z
+### 2024-11-05T13:39:26Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2457210238)
 
 > Interesting, maybe a small fix somewhere is possible? Validating Webhook of which project is blocking that?
 
 Yes, its in Kueue - within the statefulset webhook
 https://github.com/kubernetes-sigs/kueue/blob/b3c53d530490f9c108bdc396da841a01a6027056/pkg/controller/jobs/statefulset/statefulset_webhook.go#L127-L131
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T13:49:18Z
+### 2024-11-05T13:49:18Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2457232144)
 
 hm, but then I'm not sure I understand " which means a stopped NB cannot be restarted". We base the StatefulSet integration on the PodGroup support, which means that when Kueue evicts a StatefulSet, then the PodGroup gets evicted and the newly created pods are gated (until the workload is unsuspended). So we use gating pods rather than "suspend" field for StatefulSet, Deployment and soon LWS integration.
 
 So, I imagine the workflow does not require modifying the StatefulSet spec, unless I'm missing something (and I didn't test any of that).
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-11-05T23:55:36Z
+### 2024-11-05T23:55:36Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2458431617)
 
 > So, I imagine the workflow does not require modifying the StatefulSet spec, unless I'm missing something (and I didn't test any of that).
 
@@ -191,19 +197,18 @@ This means that stop/pause feature by adding annotations would not be available 
 
 The above was tested using v1 APIs of NB. I'm not sure yet, if it's the same with v2 APIs.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T06:02:01Z
+### 2024-11-06T06:02:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2458787746)
 
 I see, thanks for sharing the info. So, in this scenario we always scale down to 0, then scale up from 0 to full size? 
 
-
 If this is the case I think we could support this special case relatively easy in the integration by removing the entire pod group, and recreating.
 
-### Comment by [@akram](https://github.com/akram) — 2024-11-06T07:52:32Z
+### 2024-11-06T07:52:32Z · @akram commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2458925642)
 
 Hi @mimowo ,
 I will start working with @varshaprasad96 on this topic and we were discussing the scale down to 0 impacts yesterday indeed and we wanted to test it. If I am not wrong that was to see if it could work around the issue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T08:01:04Z
+### 2024-11-06T08:01:04Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2458938994)
 
 sounds great, feel free to investigate and if possible send a PR.
 
@@ -213,27 +218,27 @@ cc @mwielgus
 
 Edit: If we can support it without API changes then I would be leaning to include it in 0.9.1, but let's see.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T08:36:07Z
+### 2024-11-06T08:36:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2459002718)
 
 > Edit: If we can support it without API changes then I would be leaning to include it in 0.9.1, but let's see.
 
 In that case, I would like to add it to v0.10 since the v0.10 will be released in easily Dec, right?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T08:50:39Z
+### 2024-11-06T08:50:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2459031533)
 
 Yes, early release of 0.10 is another possibility, we can keep both options open for now and see how things go.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T08:53:31Z
+### 2024-11-06T08:53:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2459040049)
 
 > Yes, early release of 0.10 is another possibility, we can keep both options open for now and see how things go.
 
 As far as I know, the patch version includes only bug fixes. But this request looks like an enhancement (scale support).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T08:56:25Z
+### 2024-11-06T08:56:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2459046107)
 
 We did cherry-pick small features in the past if they didn't impact API (which is potentially the case here), examples in release-notes [0.7.1](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.7.1) or [0.8.1](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.8.1), but I agree the early release of 0.10 is the cleanest path.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T09:02:23Z
+### 2024-11-06T09:02:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2459058468)
 
 > We did cherry-pick small features in the past if they didn't impact API (which is potentially the case here), examples in release-notes [0.7.1](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.7.1) or [0.8.1](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.8.1), but I agree the early release of 0.10 is the cleanest path.
 
@@ -241,7 +246,7 @@ It would be better not to include the new enhancement in the patch release to av
 
 https://github.com/kubernetes/community/blob/master/contributors/devel/sig-release/cherry-picks.md#what-kind-of-prs-are-good-for-cherry-picks
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-07T09:09:42Z
+### 2024-11-07T09:09:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2461691423)
 
 @akram @varshaprasad96 I know that also @mbobrovskyi is going to work on the solution to scaling under: https://github.com/kubernetes-sigs/kueue/issues/3279.
 
@@ -249,7 +254,7 @@ The idea we discussed with @mbobrovskyi is that for StatefulSet we will have an 
 
 It would be great if you could help reviewing and testing the approach.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-11-07T18:33:54Z
+### 2024-11-07T18:33:54Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2462955138)
 
 Thanks @mimowo and @mbobrovskyi. We will keep an eye and verify if it matches our needs. 
 
@@ -263,7 +268,7 @@ Alternatively, is it reasonable to assume that, when Kueue is managing NBs based
 
 @thesuperzapper could you please provide your thoughts on this. Is the v2 design considering backups along with the culling feature?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-08T11:15:48Z
+### 2024-11-08T11:15:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2464441704)
 
 > We insist that the underlying NB pods use persistent volumes to store data. In case that a Notebook is preempted, should the notebook-controller be modified to add a finalizer to perform backups?
 
@@ -275,29 +280,31 @@ You may want to test this PR: https://github.com/kubernetes-sigs/kueue/pull/3487
 
 FYI @tenzen-y since the support requires changes to RBAC I think 0.9.1 is out of question anyway. We will aim to release the feature in 0.10.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-11-09T19:11:21Z
+### 2024-11-09T19:11:21Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2466415214)
 
 @mimowo Fair, this is an issue with the `notebook-controller` as back up and restore can not only be caused by Kueue but it can be through Kube-scheduler's preemption too. Will open an issue in the Kubeflow repo to get more insights from the community.
 
-### Comment by [@andreyvelich](https://github.com/andreyvelich) — 2024-11-14T17:22:41Z
+- 2024-11-13T17:52:13Z · @varshaprasad96 referenced in kubeflow/notebooks issue [#126](https://github.com/kubeflow/notebooks/issues/126)
+
+### 2024-11-14T17:22:41Z · @andreyvelich commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2477004285)
 
 cc @shravan-achar @akshaychitneni @bigsur0
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-14T19:57:22Z
+### 2024-11-14T19:57:22Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2477294383)
 
 I actually have a working solution for it for some time... The solution is to add an integration controller/webhook just like other job CRDs supported by Kueue, and change Notebook's annotation `kubeflow-resource-stopped` for suspend/resume. Kubeflow's Notebook controller will scale the backed StatefulSet accordingly. Does it make sense that I submit a PR?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-14T20:40:10Z
+### 2024-11-14T20:40:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2477368355)
 
 @xiongzubiao thanks for letting us know, maybe before you invest time in preparing the PR check the one we already have in-flight PR https://github.com/kubernetes-sigs/kueue/pull/3487. 
 
 This PR supports Notebook at the StatefulSet level, and was initially tested: https://github.com/kubernetes-sigs/kueue/pull/3487#pullrequestreview-2425535895. We would prefer the support at the StatefulSet level as more generic that could be reused in other contexts.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-14T20:56:59Z
+### 2024-11-14T20:56:59Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2477394776)
 
 @mimowo Thanks for the explanation. Yes, #3487 sounds a more general solution. I will give it a try!
 
-### Comment by [@andreyvelich](https://github.com/andreyvelich) — 2024-11-15T11:58:13Z
+### 2024-11-15T11:58:13Z · @andreyvelich commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2478659407)
 
 Hi Folks, just drop a few ideas here on how Kueue can be integrated with Jupyter Notebooks.
 
@@ -313,7 +320,7 @@ I understand that today Kubeflow Notebooks don't support remote Kernel, but it i
 
 We talked a little bit about our remote Kernel orchestration in this Scheduling Talk: https://youtu.be/DdW5WUAvNuY?list=PLj6h78yzYM2OOkGhEJgb3Lx6YWoA3xQl4
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-16T01:37:33Z
+### 2024-11-16T01:37:33Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2480272892)
 
 > @mimowo Thanks for the explanation. Yes, #3487 sounds a more general solution. I will give it a try!
 
@@ -321,7 +328,7 @@ I confirm that it works when adding a queue label to the Notebook object. The No
 
 The only problem is, the Workload object corresponds to the pod. Its `active` field can't be used to suspend/resume the admission anymore, like other job-type workloads supports.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T07:27:04Z
+### 2024-11-18T07:27:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2482147172)
 
 > I confirm that it works when adding a queue label to the Notebook object. The Notebook can be suspended/resumed by > changing the special annotation that the notebook-controller watches.
 
@@ -332,7 +339,7 @@ Awesome!
 
 Actually, for statefulSet, the workload object corresponds to PodGroup, and so the action field should suspend/resume the entire group. If this does not work I believe this is a "fixable" bug rather than a limitation of the mechanism. @mbobrovskyi can you check that?
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-18T18:19:14Z
+### 2024-11-18T18:19:14Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2483794083)
 
 > Actually, for statefulSet, the workload object corresponds to PodGroup, and so the action field should suspend/resume the entire group.
 
@@ -340,13 +347,13 @@ It doesn't work exactly same as a plain StatefulSet. I (as a user) adds the queu
 
 I am not sure if it should be fixed in `notebook-controller` side or `kueue` side though.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-18T18:39:04Z
+### 2024-11-18T18:39:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2483832074)
 
 > It doesn't work exactly same as a plain StatefulSet. I (as a user) adds the queue label in Notebook object's metadata.labels. But when the notebook-controller creates the backed StatefulSet, it adds the queue label in StatefulSet's spec.template.metadata.labels, not in metadata.labels. I think that is why no PodGroup is added.
 
 This is correct behaviour. It should add `kueue.x-k8s.io/queue-name` and `kueue.x-k8s.io/pod-group-name` labels and `kueue.x-k8s.io/pod-group-total-count` annotation on each pod.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T18:42:13Z
+### 2024-11-18T18:42:13Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2483838098)
 
 > But when the notebook-controller creates the backed StatefulSet, it adds the queue label in StatefulSet's spec.template.metadata.labels, not in metadata.labels. I think that is why no PodGroup is added.
 
@@ -358,14 +365,14 @@ If the label is set at the PodTemplate level, then you have a workload per pod. 
 
 IIUC inside the `notebook-controller` to set it on the `metadata.labels` of STS, but feel free to share with us the relevant code pointers to help us better understand it.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-18T18:47:07Z
+### 2024-11-18T18:47:07Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2483847203)
 
 > IIUC inside the notebook-controller to set it on the metadata.labels of STS, but feel free to share with us the relevant code pointers to help us better understand it.
 
 I think here is how the notebook-controller adds queue label to `spec.template.metadata.labels` of STS (by copying from `metadata.labels` of Notebook):
 https://github.com/kubeflow/kubeflow/blob/master/components/notebook-controller/controllers/notebook_controller.go#L392
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T19:03:16Z
+### 2024-11-18T19:03:16Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2483877750)
 
 So the approaches I see:
 1. hard-code the special rule to copy the Kueue queue-name label onto `matadata.labels` instead
@@ -376,7 +383,7 @@ It would be great if one could prototype one of them to double-check but it seem
 
 EDIT: maybe there are more alternatives - like a dedicated webhook for StatefulSet managed by Notebook.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-19T19:11:25Z
+### 2024-11-19T19:11:25Z · @xiongzubiao commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2486537694)
 
 I am testing with adding queue-name label to `metadata.labels` of STS. Here are my current observations:
 1. The `queue-name` and `pod-group-name` labels, and `pod-group-total-count` annotation are added to the pod. The Workload object has a `is-group-workload` annotation being true. I believe these are expected.
@@ -384,7 +391,7 @@ I am testing with adding queue-name label to `metadata.labels` of STS. Here are 
 3. On the other hand, if I change the `active` field of the Workload object from true to false (when STS's replica is 1), the Workload object's admittance status changes from true to false accordingly. But the pod is stuck at terminating state, likely due to the finalizer `kueue.x-k8s.io/managed`. Is this a bug?
 4. After manually deleting the finalizer on the pod from step 3, the pod disappears correctly. But the Workload object is automatically admitted again, which creates a new pod automatically. That means I can't really stop the STS by setting the Workload's `active` field.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-20T05:55:45Z
+### 2024-11-20T05:55:45Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2487541762)
 
 > 1. The `queue-name` and `pod-group-name` labels, and `pod-group-total-count` annotation are added to the pod. The Workload object has a `is-group-workload` annotation being true. I believe these are expected.
 
@@ -404,7 +411,7 @@ This is how the pod group works. After you remove the finalizers, all Pods shoul
 
 Yes, we need to handle this case to remove the finalizers when active=true is set.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-20T17:33:51Z
+### 2024-11-20T17:33:51Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2489186148)
 
 Thank you @mbobrovskyi .
 
@@ -412,19 +419,19 @@ Thank you @mbobrovskyi .
 
 This makes a lot of sense to me now. I think the finalizer should be removed also when the workload is re-admitted back from the preempted state.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-20T17:42:05Z
+### 2024-11-20T17:42:05Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2489200858)
 
 However, it does feel confusing (at least a bit strange...) to make the pod stuck at terminating state when the workload is inactive or preempted, rather than actually scaling down the STS.
 
 I understand that it is a technical limitation of the pod group method, but why not implementing a direct integration for STS (meaning a workload object corresponding to the STS directly)? STS is K8s native, it doesn't sound too much to have a direct integration for it. It will be more straightforward and much easier to understand IMHO.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-21T08:18:23Z
+### 2024-11-21T08:18:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2490348725)
 
 Yes, scaling down the STS to 0 is another option, but it would require modifying the `spec.replicas` field by Kueue, and the `spec` field might be managed by another third-party autoscaler or a human. 
 
 Maybe we should have 2 modes for the STS suspend support (via scaling down to 0, or pod group gating), the method could be selected by annotation. Still, it remains unclear to me if this is a needed complication, so would like to make sure first there are some use-cases blocked by the pod group approach.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-11-21T18:41:52Z
+### 2024-11-21T18:41:52Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2491999444)
 
 Fair enough. Should I create a new issue for the finalizer bug of the pod group method?
 
@@ -433,7 +440,7 @@ The finalizer causes the pod stuck at terminating state in the following cases:
 - When the workload is re-admitted after preemption.
 - When the STS is deleted.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T11:20:16Z
+### 2024-12-17T11:20:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2548192020)
 
 Sorry, for returning here late, it was quite a busy period before releasing 0.10.
 
@@ -445,86 +452,52 @@ Thank you for opening https://github.com/kubernetes-sigs/kueue/issues/3851, to m
 
 @varshaprasad96, @xiongzubiao do you think we can close this issue, or more is needed here? The support for the workload "spec.active" field is already ticketed and actively worked on.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-12-17T12:51:53Z
+### 2024-12-17T12:51:53Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2548381495)
 
 @mimowo No worries! Yes, I agree that #3851 is the last issue and I am okay with closing this one.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T12:59:32Z
+### 2024-12-17T12:59:32Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2548398688)
 
 /close
 Thank you all for the engagement and fruitful discussions!
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-17T12:59:37Z
+- 2024-12-17T12:59:37Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2548398860)
+- 2024-12-17T12:59:37Z · @k8s-ci-robot closed this (completed)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2548398688):
-
->/close
->Thank you all for the engagements and fruitful discussions!
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T14:08:04Z
+### 2024-12-17T14:08:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2548558018)
 
 Actually, It would be great to add a docs page "under https://kueue.sigs.k8s.io/docs/tasks/run/ (or even https://kueue.sigs.k8s.io/docs/tasks/run/kubeflow/), to demonstrate how to use Kueue to running Notebook.
 @xiongzubiao @varshaprasad96 are you up to?
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-12-17T16:51:48Z
+### 2024-12-17T16:51:48Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2549016320)
 
 +1, agree with @xiongzubiao, the integration PoC internally works well for our internal use case. I can help contribute to the docs!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T17:21:03Z
+### 2024-12-17T17:21:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2549096100)
 
 /reopen
 Awesome, looking forward to a contributor to update the docs
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-17T17:21:08Z
+- 2024-12-17T17:21:08Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2549096296)
+- 2024-12-17T17:21:08Z · @k8s-ci-robot reopened this
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2549096100):
-
->/reopen
->Awesome, looking forward to a contributor to update the docs
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2024-12-17T19:10:24Z
+### 2024-12-17T19:10:24Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2549386937)
 
 Yes, I am happy to contribute too :-)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-18T06:18:49Z
+- 2024-12-18T06:17:44Z · @mimowo referenced in issue [#3878](https://github.com/kubernetes-sigs/kueue/issues/3878)
+
+### 2024-12-18T06:18:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2550450314)
 
 Cool, actually, let me track the remaining work in the follow up issues, so that the scope is clear: https://github.com/kubernetes-sigs/kueue/issues/3878
 Feel free to assign.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-18T06:18:54Z
+- 2024-12-18T06:18:54Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2550450400)
+- 2024-12-18T06:18:54Z · @k8s-ci-robot closed this (completed)
+- 2025-07-01T11:36:06Z · @jiridanek referenced in opendatahub-io/kubeflow PR [#646](https://github.com/opendatahub-io/kubeflow/pull/646)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-2550450314):
-
->Cool, actually, let me track the remaining work in the follow up issues, so that the scope is clear: https://github.com/kubernetes-sigs/kueue/issues/3878
->Feel free to assign.
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-05-21T14:18:11Z
+### 2026-05-21T14:18:11Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3352#issuecomment-4509158714)
 
 So this integration has an interesting backstory.
 

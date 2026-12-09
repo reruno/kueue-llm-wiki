@@ -1,23 +1,29 @@
-# Issue #935: Document how to use partial admission
-
-**Summary**: Document how to use partial admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/935
-
-**Last updated**: 2023-07-10T12:13:21Z
-
+---
+kind: issue
+number: 935
+title: "Document how to use partial admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/935"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-06-30T12:05:13Z
+updated: 2023-07-10T12:13:21Z
+closed: 2023-07-10T07:13:33Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-06-30T12:05:13Z
-- **Updated**: 2023-07-10T12:13:21Z
-- **Closed**: 2023-07-10T07:13:33Z
-- **Labels**: `kind/documentation`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 5
+# Issue #935: Document how to use partial admission
 
 ## Description
 
@@ -29,36 +35,30 @@ Also add notes to integration that don't support the feature like JobSet.
 
 /kind documentation
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-30T12:05:26Z
+- 2023-06-30T12:05:13Z · @alculquicondor labels: added `kind/cleanup`
+- 2023-06-30T12:05:15Z · @k8s-ci-robot labels: added `kind/documentation`; removed `kind/cleanup`
+
+### 2023-06-30T12:05:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/935#issuecomment-1614557751)
 
 /remove-kind cleanup
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-30T12:05:36Z
+### 2023-06-30T12:05:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/935#issuecomment-1614557920)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-07-10T07:13:28Z
+- 2023-06-30T12:05:37Z · @k8s-ci-robot assigned @trasc
+- 2023-07-06T14:15:40Z · @trasc referenced in PR [#954](https://github.com/kubernetes-sigs/kueue/pull/954)
+
+### 2023-07-10T07:13:28Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/935#issuecomment-1628373347)
 
 /close 
 done in $954
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-07-10T07:13:33Z
+- 2023-07-10T07:13:33Z · @k8s-ci-robot (bot): @trasc: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/935#issuecomment-1628373446)
+- 2023-07-10T07:13:33Z · @k8s-ci-robot closed this (completed)
 
-@trasc: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/935#issuecomment-1628373347):
-
->/close 
->done in $954
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-07-10T12:13:21Z
+### 2023-07-10T12:13:21Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/935#issuecomment-1628839489)
 
 #954

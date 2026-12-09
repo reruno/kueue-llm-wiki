@@ -1,27 +1,31 @@
-# Issue #4233: Support PodLevelResources
-
-**Summary**: Support PodLevelResources
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4233
-
-**Last updated**: 2026-06-15T15:53:21Z
-
+---
+kind: issue
+number: 4233
+title: "Support PodLevelResources"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4233"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-02-11T20:58:40Z
+updated: 2026-07-02T18:26:19Z
+closed: 2026-07-02T18:26:19Z
+labels: ["kind/feature", "good first issue", "help wanted"]
+milestone: null
+assignees: ["anuragdalvi"]
+participants: ["anuragdalvi", "kannon92", "mimowo", "tenzen-y", "YamasouA"]
+mentioned: ["anuragdalvi", "kannon92", "mimowo", "tenzen-y", "yamasoua"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [12334]
+reactions: 1
+comments: 25
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-02-11T20:58:40Z
-- **Updated**: 2026-06-15T15:53:21Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `good first issue`, `help wanted`
-- **Assignees**: [@anuragdalvi](https://github.com/anuragdalvi)
-- **Comments**: 25
+# Issue #4233: Support PodLevelResources
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 It would be great if we can support [the PodLevelResources feature](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2837-pod-level-resource-spec/kep.yaml). Indeed, this feature is still alpha stage, but the APIs has already been added to k/k corev1 API.
@@ -52,216 +56,81 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-13T18:22:24Z
+- 2025-02-11T20:58:40Z · @tenzen-y labels: added `kind/feature`
+- 2025-02-11T20:59:33Z · @tenzen-y referenced in PR [#4177](https://github.com/kubernetes-sigs/kueue/pull/4177)
+- 2025-05-13T18:22:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-2877538429)
+- 2025-05-13T18:22:27Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-06-12T21:15:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-2968175291)
+- 2025-06-12T21:15:21Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-12T21:15:19Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-13T03:17:08Z
+### 2025-06-13T03:17:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-2968882224)
 
 /remove-lifecycle rotten
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T06:09:59Z
+- 2025-06-13T03:17:09Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2025-06-20T06:09:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-2989905818)
 
 The PodLevelResource will be promoted to Beta (enabled by default) in the next k8s 1.34: https://github.com/kubernetes/enhancements/blob/ef7e11d088086afd84d26c9249a4ca480df2d05a/keps/sig-node/2837-pod-level-resource-spec/kep.yaml#L38
 
-### Comment by [@YamasouA](https://github.com/YamasouA) — 2025-08-11T10:37:15Z
+### 2025-08-11T10:37:15Z · @YamasouA commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3174161353)
 
 /assign
 
-### Comment by [@YamasouA](https://github.com/YamasouA) — 2025-08-11T10:38:26Z
+- 2025-08-11T10:37:17Z · @k8s-ci-robot assigned @YamasouA
+
+### 2025-08-11T10:38:26Z · @YamasouA commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3174167027)
 
 @tenzen-y 
 I want to try this, Are there any problem?
 
-### Comment by [@YamasouA](https://github.com/YamasouA) — 2025-08-17T14:41:21Z
+### 2025-08-17T14:41:21Z · @YamasouA commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3194430798)
 
 @tenzen-y 
 What should I write Design Doc?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-19T19:09:13Z
+### 2025-08-19T19:09:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3201911628)
 
 @YamasouA Thank you for bringing up this issue. Yes, starting from KEP would be better.
 Especially, it would be better to clarify which Kubernetes features (e.g., DRA) and Kueue features are not compatible with PodLevelRersources. Additionally, I would mention that the resource evaluation (count) function algorithm in Kueue.
 
 You might be able to refer the kube-scheduler evaluation algorithm.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-17T19:35:15Z
+- 2025-11-17T19:35:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3543544017)
+- 2025-11-17T19:35:17Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-12-17T19:45:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3666885736)
+- 2025-12-17T19:45:07Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-01-16T20:18:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3761655287)
+- 2026-01-16T20:18:22Z · @k8s-ci-robot closed this (not_planned)
+- 2026-01-16T20:18:23Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3761655605)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-17T19:45:05Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-16T20:18:17Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-16T20:18:23Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3761655287):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-16T20:22:44Z
+### 2026-01-16T20:22:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3761674906)
 
 /reopen
 /remove-lifecycle rotten
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-16T20:22:49Z
+- 2026-01-16T20:22:48Z · @k8s-ci-robot reopened this
+- 2026-01-16T20:22:49Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3761675720)
+- 2026-01-16T20:22:50Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-04-16T20:52:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4263339326)
+- 2026-04-16T20:52:53Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-3761674906):
-
->/reopen
->/remove-lifecycle rotten
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-16T20:52:50Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-17T06:04:21Z
+### 2026-04-17T06:04:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4265809269)
 
 /remove-lifecycle stale
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-06-11T17:10:45Z
+- 2026-04-17T06:04:23Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-06-11T17:10:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4683067340)
 
 /unassign @YamasouA
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-06-11T17:14:10Z
+- 2026-06-11T17:10:48Z · @k8s-ci-robot unassigned @YamasouA
+- 2026-06-11T17:13:59Z · @kannon92 referenced in kubernetes/enhancements PR [#6169](https://github.com/kubernetes/enhancements/pull/6169)
+
+### 2026-06-11T17:14:10Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4683095392)
 
 cc @mimowo @tenzen-y 
 
@@ -269,29 +138,29 @@ PodLevelResources is going GA and there are features building on this.
 
 https://github.com/kubernetes/enhancements/pull/6169/changes#r3375866833
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-11T17:30:28Z
+### 2026-06-11T17:30:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4683220163)
 
 Yeah, it would be great to support it well, I thought we already do, but this requires checking at least. 
 
 I think if we don't support it well, then I would probably handle as a bugfix at this point rather than a feature, but TBD.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-06-14T19:48:42Z
+### 2026-06-14T19:48:42Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4702859537)
 
 /help wanted
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-06-14T21:02:29Z
+### 2026-06-14T21:02:29Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4703041822)
 
-## Pod-Level Resources Support in Kueue v0.18.1 — Code Audit Summary
+#### Pod-Level Resources Support in Kueue v0.18.1 — Code Audit Summary
 
 > **Disclosure:** This analysis was assisted by AI tooling per the [Kubernetes AI Tool Usage Policy](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance).
 
-### Background
+#### Background
 
 Kubernetes 1.32+ introduced pod-level resources (`pod.spec.resources`) via [KEP-2837](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2837-pod-level-resources), allowing CPU and memory to be specified at the pod level rather than (or in addition to) per-container. This comment summarizes how Kueue v0.18.1 handles pod-level resources based on a code audit and live cluster testing.
 
 ---
 
-### What works ✅
+#### What works ✅
 
 **Quota accounting is correct.** Kueue's core resource calculation in `totalRequestsFromPodSets()` ([`pkg/workload/workload.go:631`](https://github.com/kubernetes-sigs/kueue/blob/v0.18.1/pkg/workload/workload.go#L631)) delegates to the upstream `k8s.io/component-helpers` `PodRequests()` function with default options (`SkipPodLevelResources: false`). This means:
 
@@ -302,7 +171,7 @@ This was verified on a live Kind cluster (Kubernetes v1.35, Kueue v0.18.1) — w
 
 ---
 
-### Gaps found ⚠️
+#### Gaps found ⚠️
 
 While quota *accounting* works, several of Kueue's own code paths **do not account for `pod.spec.resources`**:
 
@@ -326,7 +195,7 @@ As a secondary note, `ContainersShape()` only tracks `resources.requests` (not `
 
 ---
 
-### Summary matrix
+#### Summary matrix
 
 | Area | Quota Accounting | Validation | Immutability | LimitRange |
 |------|:---:|:---:|:---:|:---:|
@@ -339,7 +208,7 @@ As a secondary note, `ContainersShape()` only tracks `resources.requests` (not `
 
 ---
 
-### Suggested follow-up
+#### Suggested follow-up
 
 The following functions need to be updated to handle `pod.spec.resources`:
 
@@ -349,49 +218,25 @@ The following functions need to be updated to handle `pod.spec.resources`:
 4. **`SpecShape()`** — add `"resources": podSpec.Resources` to the immutability shape
 5. **`ContainersShape()`** — consider also tracking `resources.limits` for container-level immutability
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-06-14T21:04:03Z
+### 2026-06-14T21:04:03Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4703046312)
 
 /help
 /good-first-issue
 
 In addition to the code above, we should add documentation verifying that we support this feature.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-06-14T21:04:05Z
+- 2026-06-14T21:04:05Z · @k8s-ci-robot (bot): @kannon92: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any… · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4703046434)
+- 2026-06-14T21:04:06Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@kannon92: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://www.kubernetes.dev/docs/guide/help-wanted/#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4233):
-
->/help
->/good-first-issue
->
->In addition to the code above, we should add documentation verifying that we support this feature.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@anuragdalvi](https://github.com/anuragdalvi) — 2026-06-15T15:33:00Z
+### 2026-06-15T15:33:00Z · @anuragdalvi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4709570524)
 
 @kannon92 @tenzen-y 
 I would like to implement this. Can you assign this issue to me ?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-06-15T15:53:18Z
+### 2026-06-15T15:53:18Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4233#issuecomment-4709747960)
 
 /assign @anuragdalvi
+
+- 2026-06-15T15:53:21Z · @k8s-ci-robot assigned @anuragdalvi
+- 2026-06-18T13:35:02Z · @anuragdalvi referenced in PR [#12334](https://github.com/kubernetes-sigs/kueue/pull/12334)
+- 2026-07-02T18:26:19Z · @kubernetes-prow closed this (completed)

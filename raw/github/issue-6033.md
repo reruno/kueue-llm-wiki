@@ -1,27 +1,31 @@
-# Issue #6033: Multikueue E2E_RUN_ONLY_ENV=true e2e test setup doesn't populate kubeconfig with context
-
-**Summary**: Multikueue E2E_RUN_ONLY_ENV=true e2e test setup doesn't populate kubeconfig with context
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6033
-
-**Last updated**: 2026-03-19T09:52:02Z
-
+---
+kind: issue
+number: 6033
+title: "Multikueue E2E_RUN_ONLY_ENV=true e2e test setup doesn't populate kubeconfig with context"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6033"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-07-18T22:04:51Z
+updated: 2026-03-19T09:52:02Z
+closed: 2026-03-19T09:52:01Z
+labels: ["lifecycle/stale", "kind/cleanup", "priority/important-longterm", "area/multikueue"]
+milestone: null
+assignees: ["amy"]
+participants: ["amy", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-07-18T22:04:51Z
-- **Updated**: 2026-03-19T09:52:02Z
-- **Closed**: 2026-03-19T09:52:01Z
-- **Labels**: `lifecycle/stale`, `kind/cleanup`, `priority/important-longterm`, `area/multikueue`
-- **Assignees**: [@amy](https://github.com/amy)
-- **Comments**: 9
+# Issue #6033: Multikueue E2E_RUN_ONLY_ENV=true e2e test setup doesn't populate kubeconfig with context
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 When I run: 
@@ -45,101 +49,46 @@ I need to be able to run `make kind-image-build test-multikueue-e2e E2E_RUN_ONLY
 
 For regular e2e tests, when I have the `E2E_RUN_ONLY_ENV=true` flag it automatically sets my kind context for me.
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-18T22:05:04Z
+- 2025-07-18T22:04:52Z · @amy labels: added `kind/cleanup`
+
+### 2025-07-18T22:05:04Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-3090825397)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-16T23:22:03Z
+- 2025-07-18T22:05:05Z · @k8s-ci-robot assigned @amy
+- 2025-07-18T22:06:28Z · @amy changed the title from "Multikueue E2E_RUN_ONLY_ENV=true setup doesn't populate kubeconfig with context"
+- 2025-07-24T02:44:28Z · @amy referenced in kubernetes/org issue [#5727](https://github.com/kubernetes/org/issues/5727)
+- 2025-10-16T23:22:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-3413211012)
+- 2025-10-16T23:22:05Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-11-16T00:21:11Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-3537163775)
+- 2025-11-16T00:21:13Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-16T00:21:11Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T08:46:35Z
+### 2025-12-10T08:46:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-3635998494)
 
 /remove-lifecycle rotten
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T08:47:17Z
+- 2025-12-10T08:46:38Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2025-12-10T08:46:56Z · @mimowo referenced in issue [#8093](https://github.com/kubernetes-sigs/kueue/issues/8093)
+
+### 2025-12-10T08:47:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-3636000876)
 
 I proposed some generic solution which would help here: https://github.com/kubernetes-sigs/kueue/issues/8093
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:26:16Z
+### 2025-12-19T08:26:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-3674076415)
 
 /area multikueue
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T09:45:19Z
+- 2025-12-19T08:26:18Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-longterm`
+- 2026-03-19T09:45:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-4088945262)
+- 2026-03-19T09:45:23Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-19T09:51:55Z
+### 2026-03-19T09:51:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-4088977579)
 
 /close
 I think this is already done by https://github.com/kubernetes-sigs/kueue/issues/9063
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-19T09:52:02Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-4088977579):
-
->/close
->I think this is already done by https://github.com/kubernetes-sigs/kueue/issues/9063
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-03-19T09:52:01Z · @k8s-ci-robot closed this (completed)
+- 2026-03-19T09:52:02Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6033#issuecomment-4088978097)

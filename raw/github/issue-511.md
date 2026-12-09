@@ -1,31 +1,31 @@
-# Issue #511: Flaky integration test for  in webhook/v1alpha2/localqueue_test.go
-
-**Summary**: Flaky integration test for  in webhook/v1alpha2/localqueue_test.go
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/511
-
-**Last updated**: 2023-03-22T13:50:38Z
-
+---
+kind: issue
+number: 511
+title: "Flaky integration test for  in webhook/v1alpha2/localqueue_test.go"
+url: "https://github.com/kubernetes-sigs/kueue/issues/511"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2023-01-11T14:57:25Z
+updated: 2023-03-22T13:50:38Z
+closed: 2023-03-22T13:50:38Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["alculquicondor", "mimowo", "nayihz", "tenzen-y"]
+mentioned: ["alculquicondor", "cmssczy", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [657]
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2023-01-11T14:57:25Z
-- **Updated**: 2023-03-22T13:50:38Z
-- **Closed**: 2023-03-22T13:50:38Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 12
+# Issue #511: Flaky integration test for  in webhook/v1alpha2/localqueue_test.go
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -62,35 +62,40 @@ This fails roughly 1 out of 3 on by machine.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-01-11T14:59:26Z
+- 2023-01-11T14:57:25Z · @mimowo labels: added `kind/bug`
+- 2023-01-11T14:58:47Z · @mimowo referenced in PR [#498](https://github.com/kubernetes-sigs/kueue/pull/498)
+
+### 2023-01-11T14:59:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1378888444)
 
 @cmssczy do you have bandwith to take a look?
 
-### Comment by [@nayihz](https://github.com/nayihz) — 2023-01-12T02:27:11Z
+### 2023-01-12T02:27:11Z · @nayihz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1379732148)
 
 I cannot reproduce this issue after clone your pr in my local test environment. 
 And `test/integration/webhook/v1alpha2/localqueue_test.go` seems not to be affected in the previous pr about integration test cleanup.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-01-12T11:18:20Z
+### 2023-01-12T11:18:20Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1380178786)
 
 > I cannot reproduce this issue after clone your pr in my local test environment.
 > And `test/integration/webhook/v1alpha2/localqueue_test.go` seems not to be affected in the previous pr about integration test cleanup.
 
 Yes, I think it has nothing to do with the PR it was observed on, it can be reproduced on main branch, just under load. Updated the description with details.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-01-25T17:54:23Z
+### 2023-01-25T17:54:23Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1404010175)
 
 It failed again https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/521/pull-kueue-test-integration-main/1618300999850528768
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-17T15:51:01Z
+- 2023-01-25T17:54:40Z · @alculquicondor referenced in PR [#521](https://github.com/kubernetes-sigs/kueue/pull/521)
+
+### 2023-03-17T15:51:01Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1474045056)
 
 ~~Same here:~~ 
 ~~- https://github.com/kubernetes-sigs/kueue/pull/623~~
 ~~- https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/623/pull-kueue-test-integration-main/1636752086102183936~~
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-17T15:53:41Z
+### 2023-03-17T15:53:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1474048818)
 
 Error message for this test:
 
@@ -106,21 +111,25 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/webhook/v1alpha
 }
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-20T13:15:24Z
+- 2023-03-20T11:08:58Z · @tenzen-y referenced in PR [#651](https://github.com/kubernetes-sigs/kueue/pull/651)
+
+### 2023-03-20T13:15:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1476215632)
 
 @tenzen-y do you have some time to investigate this one?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-20T17:22:31Z
+### 2023-03-20T17:22:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1476643804)
 
 > @tenzen-y do you have some time to investigate this one?
 
 Sure. However, much time may be required since it seems that the root causes are complex.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-21T18:53:32Z
+### 2023-03-21T18:53:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1478425158)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-21T19:15:58Z
+- 2023-03-21T18:53:34Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2023-03-21T19:15:58Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1478452419)
 
 It seems that this is caused by updating localQueueStatus.pendingWorkloads with an incorrect value in the following steps:
 
@@ -134,7 +143,7 @@ So IMO, we should create Workloads, not directly update localQueueStatus in http
 
 @alculquicondor What do you think?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-21T20:20:59Z
+### 2023-03-21T20:20:59Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1478530581)
 
 Oh I see.
 I think we can just remove the test.
@@ -142,10 +151,13 @@ I think we can just remove the test.
 Other tests already make sure that pendingWorkloads is kept up-to-date based on the queue manager.
 This test by itself is not very useful.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-21T20:45:58Z
+### 2023-03-21T20:45:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/511#issuecomment-1478557183)
 
 > Oh I see. I think we can just remove the test.
 > 
 > Other tests already make sure that pendingWorkloads is kept up-to-date based on the queue manager. This test by itself is not very useful.
 
 That makes sense. I will create a PR to remove the test tomorrow :)
+
+- 2023-03-22T06:23:45Z · @tenzen-y referenced in PR [#657](https://github.com/kubernetes-sigs/kueue/pull/657)
+- 2023-03-22T13:50:38Z · @k8s-ci-robot closed this (completed)

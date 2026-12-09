@@ -1,23 +1,29 @@
-# Issue #5235: Kueue controller is trying to access third party GVKs which doesn't have access to
-
-**Summary**: Kueue controller is trying to access third party GVKs which doesn't have access to
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5235
-
-**Last updated**: 2025-05-15T17:37:15Z
-
+---
+kind: issue
+number: 5235
+title: "Kueue controller is trying to access third party GVKs which doesn't have access to"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5235"
+state: closed
+state_reason: completed
+author: "pierDipi"
+author_association: NONE
+created: 2025-05-12T16:50:19Z
+updated: 2025-05-15T17:37:15Z
+closed: 2025-05-15T17:37:15Z
+labels: ["kind/bug", "kind/regression"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["dgrove-oss", "kannon92", "mimowo", "pierDipi", "qti-haeyoon", "tenzen-y"]
+mentioned: ["dgrove-oss", "gabesaba", "mbobrovskyi", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5252]
+reactions: 4
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@pierDipi](https://github.com/pierDipi)
-- **Created**: 2025-05-12T16:50:19Z
-- **Updated**: 2025-05-15T17:37:15Z
-- **Closed**: 2025-05-15T17:37:15Z
-- **Labels**: `kind/bug`, `kind/regression`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 15
+# Issue #5235: Kueue controller is trying to access third party GVKs which doesn't have access to
 
 ## Description
 
@@ -56,9 +62,11 @@ No error logs.
 - OS (e.g: `cat /etc/os-release`): Linux (Fedora)
 - Kernel (e.g. `uname -a`): N/A
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-12T18:00:32Z
+- 2025-05-12T16:50:20Z · @pierDipi labels: added `kind/bug`
+
+### 2025-05-12T18:00:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2873487010)
 
 This is probably related to the recent updates in [FindAncestorJobManagedByKueue](https://github.com/kubernetes-sigs/kueue/blob/0db959e83edda267222125cbca98ab1f41c796ac/pkg/controller/jobframework/reconciler.go#L691). 
 
@@ -68,25 +76,25 @@ I'm wondering if we could patch this just by checking in advance if Kueue has th
 
 cc @dgrove-oss  @tenzen-y @mbobrovskyi
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-05-12T18:49:02Z
+### 2025-05-12T18:49:02Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2873659015)
 
 We probably should patch it by catching the error, realizing we don't have read access, logging it at the debug level, and not returning an error to the controller runtime.
 
 It's not directly relevant, but I did notice that in the [provided reproducer yaml,](https://github.com/pierDipi/kueue-access-unknown-gvks/blob/9626645572a7990b12f771d00f61955ea1422027/500-isvc.yaml#L6-#L20) the `InferenceService` has a queue-name label.  If Kueue isn't allowed to read InferenceService, that label is not going to be useful.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-12T18:55:48Z
+### 2025-05-12T18:55:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2873674207)
 
 > We probably should patch it by catching the error, realizing we don't have read access, logging it at the debug level, and not returning an error to the controller runtime.
 
 right this would work but realizing we don't have read access may require parsing the error which isn't clean, it might be a necessity. Im wondering if there is some API/function which would allow to check us if we have the read access prior to the attempt of reading.
 
-### Comment by [@pierDipi](https://github.com/pierDipi) — 2025-05-13T07:08:57Z
+### 2025-05-13T07:08:57Z · @pierDipi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2875307724)
 
 > It's not directly relevant, but I did notice that in the [provided reproducer yaml,](https://github.com/pierDipi/kueue-access-unknown-gvks/blob/9626645572a7990b12f771d00f61955ea1422027/500-isvc.yaml#L6-#L20) the `InferenceService` has a queue-name label. If Kueue isn't allowed to read InferenceService, that label is not going to be useful.
 
 As a note, the label is at the InferenceService level because we leverage Kserve labels propagation to propagete the Queue label to the Deployment/Pods.
 
-### Comment by [@pierDipi](https://github.com/pierDipi) — 2025-05-13T07:12:10Z
+### 2025-05-13T07:12:10Z · @pierDipi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2875317467)
 
 > Im wondering if there is some API/function which would allow to check us if we have the read access prior to the attempt of reading
 
@@ -94,33 +102,39 @@ We can use `SelfSubjectAccessReview` API with get, list, watch verbs?
 - https://kubernetes.io/docs/reference/access-authn-authz/authorization/#checking-api-access
 - https://kubernetes.io/docs/reference/kubernetes-api/authorization-resources/self-subject-access-review-v1/
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-13T07:30:17Z
+### 2025-05-13T07:30:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2875366872)
 
 Looks promising, we would need to check how this can be used by a go-client in Kueue code.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-13T23:42:34Z
+- 2025-05-13T23:38:54Z · @kannon92 referenced in issue [#4141](https://github.com/kubernetes-sigs/kueue/issues/4141)
+
+### 2025-05-13T23:42:34Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2878194369)
 
 I think this is another example of this error manifesting itself:
 
 https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2877537125
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-14T12:42:29Z
+### 2025-05-14T12:42:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2880076113)
 
 /assign 
 Tentatively, as this is an important regression. 
 
 However, I'm loaded with other release-related tasks, so if there is someone who is willing to look into this, then be my guest :)
 
-### Comment by [@qti-haeyoon](https://github.com/qti-haeyoon) — 2025-05-15T04:16:52Z
+- 2025-05-14T12:42:31Z · @k8s-ci-robot assigned @mimowo
+
+### 2025-05-15T04:16:52Z · @qti-haeyoon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2882189862)
 
 Regardless of the planned patch (which is to check access before attempting to read), should users update the Kueue controller's [ClusterRole](https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/templates/rbac/role.yaml) manifest if we use third party GVK?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T06:50:49Z
+### 2025-05-15T06:50:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2882755369)
 
 /kind regression
 Since this was not an issue prior to 0.11.4.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T07:00:26Z
+- 2025-05-15T06:50:53Z · @k8s-ci-robot labels: added `kind/regression`
+
+### 2025-05-15T07:00:26Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2882775955)
 
 > Regardless of the planned patch (which is to check access before attempting to read), should users update the Kueue controller's [ClusterRole](https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/templates/rbac/role.yaml) manifest if we use third party GVK?
 
@@ -136,7 +150,9 @@ If this approach gets support it will not require changes to the permissions.
 
 cc @tenzen-y @dgrove-oss @PBundyra @gabesaba let me know if you have some opinions.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-15T08:41:05Z
+- 2025-05-15T07:20:03Z · @mimowo referenced in PR [#5252](https://github.com/kubernetes-sigs/kueue/pull/5252)
+
+### 2025-05-15T08:41:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2883037740)
 
 > And to be fair, it is probably ok to only walk over enabled + externalFrameworks. Then users of AppWrapper who want to use it for disabled built-in integrations could add the integration into the list of externalFrameworks.
 
@@ -151,7 +167,7 @@ integration:
   - "jobset.x-k8s.io/jobset"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T09:03:38Z
+### 2025-05-15T09:03:38Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2883098977)
 
 Yes, but I'm hesitant between two options, you posted like in (1.):
 
@@ -169,14 +185,18 @@ So, I'm now leaning to (2). wdyt?
 
 EDIT: in other words, externalFrameworks would only be needed for CustomJobs wrapped by AppWrapper. Not for JobSet as Kueue knows it provides RBAC for JobSet.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-05-15T13:01:16Z
+### 2025-05-15T13:01:16Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2883734410)
 
 My recollection of the situation we were trying to fix by doing this is that we have to walk through disabled integrations (eg, suppose Job integration is disabled, but JobSet is enabled).  But option 2 should work.... we look through any kind that Kueue is capable of managing (enabled or disabled), but stop when we find something we don't know about.  And it is simpler since we don't have to do a potentially complex subject access review.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-15T15:30:16Z
+### 2025-05-15T15:30:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5235#issuecomment-2884250552)
 
 > I think actually (2.) might be less work, and less breaking to admins. It should be ok, because for the disabled integrations we provide RBAC permissions with Kueue, so we can walk up. This would be minimal fix to only exclude walking up the tree for unknown frameworks completely.
 > 
 > So, I'm now leaning to (2). wdyt?
 
 I'm fine with (2). Today, we have StatefulSet and Deployment supports. The popular OSS projects often depend on those core resources, like Knative. I think (2) would work well.
+
+- 2025-05-15T17:37:15Z · @k8s-ci-robot closed this (completed)
+- 2025-05-19T17:56:38Z · @kannon92 referenced in issue [#5288](https://github.com/kubernetes-sigs/kueue/issues/5288)
+- 2025-06-27T06:16:41Z · @mimowo referenced in issue [#5783](https://github.com/kubernetes-sigs/kueue/issues/5783)

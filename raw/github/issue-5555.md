@@ -1,31 +1,31 @@
-# Issue #5555: [release-0-12] Flaky E2E TopologyAwareScheduling for Pod group when Creating a Pod group Should place pods based on the ranks-ordering
-
-**Summary**: [release-0-12] Flaky E2E TopologyAwareScheduling for Pod group when Creating a Pod group Should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5555
-
-**Last updated**: 2025-06-10T07:46:11Z
-
+---
+kind: issue
+number: 5555
+title: "[release-0-12] Flaky E2E TopologyAwareScheduling for Pod group when Creating a Pod group Should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5555"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-06-07T07:23:20Z
+updated: 2025-06-10T07:46:11Z
+closed: 2025-06-10T07:46:10Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-06-07T07:23:20Z
-- **Updated**: 2025-06-10T07:46:11Z
-- **Closed**: 2025-06-10T07:46:10Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #5555: [release-0-12] Flaky E2E TopologyAwareScheduling for Pod group when Creating a Pod group Should place pods based on the ranks-ordering
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -73,13 +73,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-07T07:23:26Z
+- 2025-06-07T07:23:22Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2025-06-07T07:23:26Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5555#issuecomment-2952031521)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T06:27:14Z
+- 2025-06-07T07:23:29Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-06-07T07:23:46Z · @mbobrovskyi referenced in PR [#5553](https://github.com/kubernetes-sigs/kueue/pull/5553)
+
+### 2025-06-09T06:27:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5555#issuecomment-2954781126)
 
 I looked at this:
 1. the failed test creates pods in `e2e-tas-pod-group-f2fgw` namespace
@@ -137,22 +142,13 @@ So, we need to make sure Kueue sees the node. To do so, I would recommend the te
 
 cc @PBundyra @pajakd @mbobrovskyi ptal
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T07:46:05Z
+- 2025-06-09T06:53:18Z · @tenzen-y referenced in PR [#5557](https://github.com/kubernetes-sigs/kueue/pull/5557)
+- 2025-06-09T13:16:38Z · @mimowo referenced in issue [#5558](https://github.com/kubernetes-sigs/kueue/issues/5558)
+
+### 2025-06-10T07:46:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5555#issuecomment-2958020450)
 
 /close
 as https://github.com/kubernetes-sigs/kueue/pull/5593 is merging
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-10T07:46:11Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5555#issuecomment-2958020450):
-
->/close
->as https://github.com/kubernetes-sigs/kueue/pull/5593 is merging
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-10T07:46:10Z · @k8s-ci-robot closed this (completed)
+- 2025-06-10T07:46:11Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5555#issuecomment-2958020753)

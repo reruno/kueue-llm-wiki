@@ -1,23 +1,29 @@
-# Issue #4122: TAS: topology request validation doesn't work for JobSet
-
-**Summary**: TAS: topology request validation doesn't work for JobSet
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4122
-
-**Last updated**: 2025-02-03T12:18:59Z
-
+---
+kind: issue
+number: 4122
+title: "TAS: topology request validation doesn't work for JobSet"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4122"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-02-03T08:20:44Z
+updated: 2025-02-03T12:18:59Z
+closed: 2025-02-03T12:18:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4130]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-02-03T08:20:44Z
-- **Updated**: 2025-02-03T12:18:59Z
-- **Closed**: 2025-02-03T12:18:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #4122: TAS: topology request validation doesn't work for JobSet
 
 ## Description
 
@@ -77,12 +83,18 @@ spec:
                   cpu: 1
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-03T08:20:51Z
+- 2025-02-03T08:20:44Z · @mimowo labels: added `kind/bug`
+
+### 2025-02-03T08:20:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4122#issuecomment-2630256912)
 
 cc @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-02-03T10:07:46Z
+### 2025-02-03T10:07:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4122#issuecomment-2630496036)
 
 /assign
+
+- 2025-02-03T10:07:49Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-02-03T10:59:38Z · @mbobrovskyi referenced in PR [#4130](https://github.com/kubernetes-sigs/kueue/pull/4130)
+- 2025-02-03T12:18:59Z · @k8s-ci-robot closed this (completed)

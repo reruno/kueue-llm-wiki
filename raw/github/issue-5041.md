@@ -1,31 +1,31 @@
-# Issue #5041: Flaky E2E Test: StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0
-
-**Summary**: Flaky E2E Test: StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5041
-
-**Last updated**: 2025-07-25T05:06:29Z
-
+---
+kind: issue
+number: 5041
+title: "Flaky E2E Test: StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5041"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-04-18T07:42:11Z
+updated: 2025-07-25T05:06:29Z
+closed: 2025-07-25T05:06:29Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar"]
+mentioned: ["mimowo", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6164]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-04-18T07:42:11Z
-- **Updated**: 2025-07-25T05:06:29Z
-- **Closed**: 2025-07-25T05:06:29Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #5041: Flaky E2E Test: StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -65,29 +65,37 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-18T07:42:17Z
+- 2025-04-18T07:42:11Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2025-04-18T07:42:17Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-2814841613)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-22T09:10:24Z
+- 2025-04-18T07:42:19Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-04-18T07:42:32Z · @mbobrovskyi referenced in PR [#5030](https://github.com/kubernetes-sigs/kueue/pull/5030)
+- 2025-04-18T08:00:55Z · @mimowo referenced in PR [#4932](https://github.com/kubernetes-sigs/kueue/pull/4932)
+
+### 2025-05-22T09:10:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-2900472103)
 
 happend again recently https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-main-1-31/1925093654561558528
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-07-16T14:51:02Z
+### 2025-07-16T14:51:02Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-3078980870)
 
 Have we considered using `util.VeryLongTimeout` in this case? AFAIK, changing the queue name triggers a rolling update in the StatefulSet, as the webhook updates pod labels to ensure correct scheduling. This causes each pod to terminate and restart sequentially, which can take significantly longer than the current (`util.Longtimeout`) timeout allows.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-16T14:58:05Z
+### 2025-07-16T14:58:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-3079025977)
 
 @sohankunkerkar I'm sure open to extending the timeout. Do you have some evidence, looking into the logs which could support the hypothesis that extending timeout would help? If so, I'm happy to accept the PR.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-07-16T15:10:30Z
+### 2025-07-16T15:10:30Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-3079076185)
 
 Yeah, this issue surfaced during [this change](https://github.com/openshift/kueue-operator/pull/441#discussion_r2207285597) to the Kueue Operator, where we run upstream Kueue e2e tests in CI. After modifying the leader election configuration to use longer lease durations, the test started [failing](https://gcsweb-ci.apps.ci.l2s4.p1.openshiftapps.com/gcs/test-platform-results/pr-logs/pull/openshift_kueue-operator/441/pull-ci-openshift-kueue-operator-release-1.0-test-e2e-4-19/1945360009701363712/artifacts/test-e2e-4-19/e2e-kueue-upstream/build-log.txt) because it incorrectly assumed the controller would be immediately functional once the deployment was marked as available. However, in reality, the leader election was still in progress, and the controller hadn’t become active yet.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-17T20:00:58Z
+- 2025-07-17T15:41:35Z · @MaysaMacedo referenced in openshift/kubernetes-sigs-kueue PR [#198](https://github.com/openshift/kubernetes-sigs-kueue/pull/198)
+
+### 2025-07-17T20:00:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-3085308945)
 
 TBH, it does not feel related, we already wait for Kueue manager to be Available before running e2e tests.
 
@@ -132,10 +140,15 @@ So, one outstanding thing is many "ignored an error for now" errors. I'm not yet
 
 This is actually already ticketed here: https://github.com/kubernetes-sigs/kueue/issues/5310, but for now the easiest fix for the flakes is to just ensure the CQ is active by calling `ExpectClusterQueuesToBeActive`, and maybe also ExpectLocalQueuesToBeActive. We use this tactic in many other tests.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-17T20:01:45Z
+### 2025-07-17T20:01:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-3085311471)
 
 Let me know if this makes sense and maybe you would also like to submit a PR fixing the flake along the lines.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-07-17T20:23:44Z
+### 2025-07-17T20:23:44Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5041#issuecomment-3085363294)
 
 @mimowo Thanks for the apt reply. I think this is a much more targeted and accurate diagnosis than my initial leader election hypothesis.
+
+- 2025-07-24T15:46:41Z · @kannon92 referenced in PR [#6164](https://github.com/kubernetes-sigs/kueue/pull/6164)
+- 2025-07-24T15:59:22Z · @sohankunkerkar referenced in openshift/kubernetes-sigs-kueue PR [#205](https://github.com/openshift/kubernetes-sigs-kueue/pull/205)
+- 2025-07-25T05:06:29Z · @k8s-ci-robot closed this (completed)
+- 2025-09-23T17:49:37Z · @sohankunkerkar referenced in issue [#6883](https://github.com/kubernetes-sigs/kueue/issues/6883)

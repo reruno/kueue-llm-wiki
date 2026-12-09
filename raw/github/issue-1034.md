@@ -1,31 +1,31 @@
-# Issue #1034: Missing create verb for job webhook
-
-**Summary**: Missing create verb for job webhook
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1034
-
-**Last updated**: 2023-08-08T18:37:52Z
-
+---
+kind: issue
+number: 1034
+title: "Missing create verb for job webhook"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1034"
+state: closed
+state_reason: completed
+author: stuton
+author_association: CONTRIBUTOR
+created: 2023-08-02T13:59:52Z
+updated: 2023-08-08T18:37:52Z
+closed: 2023-08-08T18:37:52Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["stuton"]
+participants: ["stuton"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1035]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@stuton](https://github.com/stuton)
-- **Created**: 2023-08-02T13:59:52Z
-- **Updated**: 2023-08-08T18:37:52Z
-- **Closed**: 2023-08-08T18:37:52Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@stuton](https://github.com/stuton)
-- **Comments**: 1
+# Issue #1034: Missing create verb for job webhook
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -46,8 +46,15 @@ We should add missing create verb for webhook
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-08-02T14:00:18Z
+- 2023-08-02T13:59:52Z · @stuton labels: added `kind/bug`
+
+### 2023-08-02T14:00:18Z · @stuton commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1034#issuecomment-1662267491)
 
 /assign
+
+- 2023-08-02T14:00:20Z · @k8s-ci-robot assigned @stuton
+- 2023-08-02T14:00:31Z · @stuton referenced in PR [#1035](https://github.com/kubernetes-sigs/kueue/pull/1035)
+- 2023-08-08T18:37:53Z · @k8s-ci-robot closed this (completed)
+- 2023-10-25T14:41:29Z · @stuton referenced in kubernetes/org issue [#4543](https://github.com/kubernetes/org/issues/4543)

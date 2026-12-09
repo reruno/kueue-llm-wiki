@@ -1,23 +1,29 @@
-# Issue #1769: Kueue 0.6.0 blocks deletion of namespaces
-
-**Summary**: Kueue 0.6.0 blocks deletion of namespaces
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1769
-
-**Last updated**: 2024-02-28T19:21:02Z
-
+---
+kind: issue
+number: 1769
+title: "Kueue 0.6.0 blocks deletion of namespaces"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1769"
+state: closed
+state_reason: completed
+author: "dgrove-oss"
+author_association: MEMBER
+created: 2024-02-26T15:50:08Z
+updated: 2024-02-28T19:21:02Z
+closed: 2024-02-28T19:21:00Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["astefanutti", "dgrove-oss", "tenzen-y"]
+mentioned: ["dgrove-oss"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@dgrove-oss](https://github.com/dgrove-oss)
-- **Created**: 2024-02-26T15:50:08Z
-- **Updated**: 2024-02-28T19:21:02Z
-- **Closed**: 2024-02-28T19:21:00Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #1769: Kueue 0.6.0 blocks deletion of namespaces
 
 ## Description
 
@@ -184,15 +190,17 @@ status:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-02-27T08:09:14Z
+- 2024-02-26T15:50:08Z · @dgrove-oss labels: added `kind/bug`
+
+### 2024-02-27T08:09:14Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1769#issuecomment-1965993747)
 
 I think it's been fixed already in main with #1746, and should be fixed in v0.6.1 with #1764. 
 
 Adding the `--feature-gates=VisibilityOnDemand=true` option to the Kueue deployment main container command should work around the issue in the meantime.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-27T18:39:11Z
+### 2024-02-27T18:39:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1769#issuecomment-1967369828)
 
 > I think it's been fixed already in main with #1746, and should be fixed in v0.6.1 with #1764.
 > 
@@ -201,11 +209,11 @@ Adding the `--feature-gates=VisibilityOnDemand=true` option to the Kueue deploym
 Yeah, I believe so, too. 
 @dgrove-oss Could you try to use manifests in the release-0.6 branch if we can avoid this issue?
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2024-02-28T18:20:39Z
+### 2024-02-28T18:20:39Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1769#issuecomment-1969577463)
 
 I tested building from source on the release-0.6 branch (80adb72b) and confirmed that the issue is resolved.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-28T19:20:56Z
+### 2024-02-28T19:20:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1769#issuecomment-1969685594)
 
 > I tested building from source on the release-0.6 branch ([80adb72](https://github.com/kubernetes-sigs/kueue/commit/80adb72ba5553e21fc9b43269fd231a256cd4c7a)) and confirmed that the issue is resolved.
 
@@ -215,23 +223,6 @@ https://github.com/kubernetes-sigs/kueue/blob/80adb72ba5553e21fc9b43269fd231a256
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-02-28T19:21:00Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1769#issuecomment-1969685594):
-
->> I tested building from source on the release-0.6 branch ([80adb72](https://github.com/kubernetes-sigs/kueue/commit/80adb72ba5553e21fc9b43269fd231a256cd4c7a)) and confirmed that the issue is resolved.
->
->Thanks for your confirmation! This is just a tip: you could also use the latest release-0.6 image using the following tags without building:
->
->https://github.com/kubernetes-sigs/kueue/blob/80adb72ba5553e21fc9b43269fd231a256cd4c7a/config/components/manager/kustomization.yaml#L19-L20
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-02-28T19:21:00Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1769#issuecomment-1969685692)
+- 2024-02-28T19:21:00Z · @k8s-ci-robot closed this (completed)
+- 2024-12-30T22:44:59Z · @dgrove-oss referenced in project-codeflare/appwrapper PR [#296](https://github.com/project-codeflare/appwrapper/pull/296)

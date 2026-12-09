@@ -1,23 +1,29 @@
-# Issue #2447: Flatten FlavorResourceQuantities
-
-**Summary**: Flatten FlavorResourceQuantities
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2447
-
-**Last updated**: 2024-07-30T10:46:54Z
-
+---
+kind: issue
+number: 2447
+title: "Flatten FlavorResourceQuantities"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2447"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2024-06-19T13:48:45Z
+updated: 2024-07-30T10:46:54Z
+closed: 2024-07-30T09:50:37Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["gabesaba"]
+participants: ["gabesaba"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2721]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2024-06-19T13:48:45Z
-- **Updated**: 2024-07-30T10:46:54Z
-- **Closed**: 2024-07-30T09:50:37Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba)
-- **Comments**: 0
+# Issue #2447: Flatten FlavorResourceQuantities
 
 ## Description
 
@@ -46,3 +52,16 @@ this was reduced to a single for-loop, with only 1 more level of branching (the 
 https://github.com/kubernetes-sigs/kueue/blob/53a03416bef223eeab9c52113d88bf46c85196cd/pkg/cache/clusterqueue.go#L534-L555
 
 /assign
+
+## Timeline
+
+- 2024-06-19T13:48:45Z · @gabesaba labels: added `kind/cleanup`
+- 2024-06-19T13:48:48Z · @k8s-ci-robot assigned @gabesaba
+- 2024-06-19T13:53:46Z · @gabesaba referenced in PR [#2448](https://github.com/kubernetes-sigs/kueue/pull/2448)
+- 2024-07-08T13:50:45Z · @gabesaba referenced in PR [#2550](https://github.com/kubernetes-sigs/kueue/pull/2550)
+- 2024-07-08T15:01:50Z · @gabesaba referenced in PR [#2551](https://github.com/kubernetes-sigs/kueue/pull/2551)
+- 2024-07-16T09:59:47Z · @gabesaba referenced in PR [#2622](https://github.com/kubernetes-sigs/kueue/pull/2622)
+- 2024-07-18T09:20:39Z · @gabesaba referenced in PR [#2633](https://github.com/kubernetes-sigs/kueue/pull/2633)
+- 2024-07-25T13:10:00Z · @gabesaba referenced in PR [#2696](https://github.com/kubernetes-sigs/kueue/pull/2696)
+- 2024-07-30T09:23:37Z · @gabesaba referenced in PR [#2721](https://github.com/kubernetes-sigs/kueue/pull/2721)
+- 2024-07-30T09:50:37Z · @k8s-ci-robot closed this (completed)

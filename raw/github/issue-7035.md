@@ -1,27 +1,30 @@
-# Issue #7035: Graduate WorkloadRequestUseMergePatch to Beta
-
-**Summary**: Graduate WorkloadRequestUseMergePatch to Beta
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7035
-
-**Last updated**: 2026-09-29T12:35:54Z
-
+---
+kind: issue
+number: 7035
+title: "Graduate WorkloadRequestUseMergePatch to Beta"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7035"
+state: open
+author: mimowo
+author_association: MEMBER
+created: 2025-09-29T07:47:47Z
+updated: 2026-09-29T12:35:54Z
+closed: null
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "mszadkow", "mwysokin", "tenzen-y"]
+mentioned: ["gabesaba", "mbobrovskyi", "mimowo", "mszadkow", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-29T07:47:47Z
-- **Updated**: 2026-09-29T12:35:54Z
-- **Closed**: —
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 15
+# Issue #7035: Graduate WorkloadRequestUseMergePatch to Beta
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -39,23 +42,27 @@ One idea is to use "strict=true" mode, but for that we need to:
 
 Overriding conditions set on workload by other controllers is very tricky.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T07:49:05Z
+- 2025-09-29T07:47:48Z · @mimowo labels: added `kind/feature`
+
+### 2025-09-29T07:49:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3345506822)
 
 cc @tenzen-y @mszadkow @mbobrovskyi @mwysokin I think we need to think more how to solve this issue before going to Beta. The implementation in Alpha can "remove" any conditions added to the Workload concurrently by other controllers.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T17:19:24Z
+### 2025-09-29T17:19:24Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3348139306)
 
 Ok I synced with @mwysokin . I think the first step should be to test actually the current behavior with `WorkloadRequestUseMergePatch` enabled, and document the risks. Otherwise it remains unclear if we can recommend it already for the users to use or not. 
 
 cc @mszadkow would it be possible to list the remaining user-observable issues when WorkloadRequestUseMergePatch is enabled?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-09-30T08:38:02Z
+### 2025-09-30T08:38:02Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3350704724)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T07:11:59Z
+- 2025-09-30T08:38:04Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-10-02T07:11:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3359513770)
 
 Actually, I have an idea that we could introduce another feature gate and graduate Patch as the default mechanism for Eviction already. This will fix the second point here: https://github.com/kubernetes-sigs/kueue/issues/6158 already, and using  Patch from controllers is easy and safe. This is worth doing IMO even if SSA is fixed upstream.
 
@@ -63,7 +70,10 @@ The only currently known complication about Patch is in Scheduler, so we would h
 
 wdyt @mszadkow @mbobrovskyi @tenzen-y @mwysokin ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-09T07:19:59Z
+- 2025-10-06T08:21:51Z · @mimowo referenced in PR [#7171](https://github.com/kubernetes-sigs/kueue/pull/7171)
+- 2025-10-09T07:07:46Z · @mimowo referenced in issue [#3540](https://github.com/kubernetes-sigs/kueue/issues/3540)
+
+### 2025-10-09T07:19:59Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3384483797)
 
 Ok, I spent some more time playing with the status quo of WorkloadRequestUseMergePatch, and I could confirm that enabling the feature risks dropping some conditions set on the Workload by a controller, or user. 
 
@@ -82,35 +92,39 @@ Let's go with (2.) as we don't have any experimental evidence the performance of
 
 Please let me know @mwysokin @tenzen-y @gabesaba if you are ok with this plan
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-10-09T08:10:43Z
+### 2025-10-09T08:10:43Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3384667295)
 
 @mimowo I'd go with 2 and consider 3 as graduation criteria to GA if we hear feedback that there are issues with 2.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-11T12:38:20Z
+- 2025-10-13T12:32:08Z · @mimowo changed the title from "Unblock graduation of WorkloadRequestUseMergePatch to Beta"
+- 2025-10-13T12:34:52Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+- 2025-10-13T12:51:34Z · @mszadkow referenced in PR [#7246](https://github.com/kubernetes-sigs/kueue/pull/7246)
+- 2025-10-14T08:02:50Z · @mszadkow referenced in PR [#7256](https://github.com/kubernetes-sigs/kueue/pull/7256)
+- 2025-10-15T10:40:23Z · @mszadkow referenced in PR [#7274](https://github.com/kubernetes-sigs/kueue/pull/7274)
+- 2025-12-01T12:19:24Z · @mimowo referenced in issue [#8019](https://github.com/kubernetes-sigs/kueue/issues/8019)
+- 2025-12-02T06:57:44Z · @mbobrovskyi referenced in PR [#8029](https://github.com/kubernetes-sigs/kueue/pull/8029)
+- 2025-12-02T08:13:06Z · @mbobrovskyi referenced in PR [#8031](https://github.com/kubernetes-sigs/kueue/pull/8031)
+- 2025-12-03T09:27:20Z · @mbobrovskyi referenced in PR [#8056](https://github.com/kubernetes-sigs/kueue/pull/8056)
+- 2025-12-03T16:17:06Z · @mbobrovskyi referenced in PR [#8059](https://github.com/kubernetes-sigs/kueue/pull/8059)
+- 2025-12-03T16:45:51Z · @mbobrovskyi referenced in PR [#8060](https://github.com/kubernetes-sigs/kueue/pull/8060)
+- 2025-12-04T06:24:46Z · @mbobrovskyi referenced in PR [#8063](https://github.com/kubernetes-sigs/kueue/pull/8063)
+- 2025-12-08T09:21:23Z · @mbobrovskyi referenced in PR [#8122](https://github.com/kubernetes-sigs/kueue/pull/8122)
+- 2025-12-08T09:59:36Z · @mbobrovskyi referenced in PR [#8125](https://github.com/kubernetes-sigs/kueue/pull/8125)
+- 2025-12-08T10:44:13Z · @mbobrovskyi referenced in PR [#8126](https://github.com/kubernetes-sigs/kueue/pull/8126)
+- 2025-12-08T11:44:50Z · @mbobrovskyi referenced in PR [#8128](https://github.com/kubernetes-sigs/kueue/pull/8128)
+- 2025-12-08T11:58:57Z · @mbobrovskyi referenced in PR [#8129](https://github.com/kubernetes-sigs/kueue/pull/8129)
+- 2025-12-08T12:04:21Z · @mbobrovskyi referenced in PR [#8130](https://github.com/kubernetes-sigs/kueue/pull/8130)
+- 2026-01-11T12:38:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3734499287)
+- 2026-01-11T12:38:23Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-15T10:55:50Z
+### 2026-01-15T10:55:50Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3754164849)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T11:20:36Z
+- 2026-01-15T10:55:53Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-01-15T11:18:36Z · @mimowo referenced in issue [#3476](https://github.com/kubernetes-sigs/kueue/issues/3476)
+
+### 2026-01-15T11:20:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3754250002)
 
 We have this feature planned for 0.16, but I'm considering to postpone that.
 
@@ -126,7 +140,9 @@ Also, I'm hesitant because once this feature is enabled on a cluster it is trick
 
 So for the time being I suggest to (a) stay on SSA by default, (b) consider API for Dispatcher API (current status.nominatedClusterNames) which does not suffer the problem, (c) maintain both mechanisms for the time being.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T11:28:34Z
+- 2026-01-15T11:23:59Z · @mimowo referenced in issue [#8607](https://github.com/kubernetes-sigs/kueue/issues/8607)
+
+### 2026-01-15T11:28:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-3754274888)
 
 > Also, I'm hesitant because once this feature is enabled on a cluster it is tricky to disable, because SSA may have trouble clearing some fields (eg. status.admission) if this was set by the PATCH.
 
@@ -136,55 +152,28 @@ AFAIK, yes. The PATCH doesn't add a field manager. client-side apply (PATCH) man
 
 I agree with this.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-15T11:36:52Z
+- 2026-01-23T16:39:20Z · @mszadkow referenced in issue [#8767](https://github.com/kubernetes-sigs/kueue/issues/8767)
+- 2026-04-15T11:36:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-4251648073)
+- 2026-04-15T11:36:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-15T11:40:42Z
+### 2026-04-15T11:40:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-4251671655)
 
 /remove-lifecycle stale
 let's keep the idea open for a while longer. I haven't thought about this recently
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-07-14T12:24:38Z
+- 2026-04-15T11:40:44Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-07-14T12:24:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-4969109809)
+- 2026-07-14T12:24:41Z · @kubernetes-prow labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-07-14T12:37:12Z
+### 2026-07-14T12:37:12Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-4969214888)
 
 /remove-lifecycle stale
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-09-29T12:35:52Z
+- 2026-07-14T12:37:15Z · @kubernetes-prow labels: removed `lifecycle/stale`
+
+### 2026-09-29T12:35:52Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-5890429040)
 
 /unassign
+
+- 2026-09-29T12:35:54Z · @kubernetes-prow unassigned @mszadkow
+- 2026-11-05T08:14:49Z · @thc1006 referenced in PR [#18338](https://github.com/kubernetes-sigs/kueue/pull/18338)

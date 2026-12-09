@@ -1,31 +1,31 @@
-# Issue #6868: TAS does not respect node taints
-
-**Summary**: TAS does not respect node taints
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6868
-
-**Last updated**: 2025-09-18T16:14:14Z
-
+---
+kind: issue
+number: 6868
+title: "TAS does not respect node taints"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6868"
+state: closed
+state_reason: completed
+author: jessicaxiejw
+author_association: CONTRIBUTOR
+created: 2025-09-16T20:56:18Z
+updated: 2025-09-18T16:14:14Z
+closed: 2025-09-18T16:14:14Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["jessicaxiejw", "mimowo"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6912]
+reactions: 2
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@jessicaxiejw](https://github.com/jessicaxiejw)
-- **Created**: 2025-09-16T20:56:18Z
-- **Updated**: 2025-09-18T16:14:14Z
-- **Closed**: 2025-09-18T16:14:14Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #6868: TAS does not respect node taints
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -145,9 +145,11 @@ I changed the log level to `--zap-log-level=3` and didn't see `excluding node wi
 - Install tools: N/A
 - Others: N/A
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-17T08:03:18Z
+- 2025-09-16T20:56:20Z · @jessicaxiejw labels: added `kind/bug`
+
+### 2025-09-17T08:03:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6868#issuecomment-3301802394)
 
 Oh, Kueue respects taints, but only provided the lowest topology level is kubernetes.io/hostname, see this test case: https://github.com/kubernetes-sigs/kueue/blob/main/test/integration/singlecluster/tas/tas_test.go#L1876-L1929
 
@@ -155,7 +157,7 @@ For sure we should mention that in the limitations of TAS on our webpage: https:
 
 Let me know if this would work for you, and if you would like to update the website.
 
-### Comment by [@jessicaxiejw](https://github.com/jessicaxiejw) — 2025-09-17T13:46:25Z
+### 2025-09-17T13:46:25Z · @jessicaxiejw commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6868#issuecomment-3303089807)
 
 @mimowo I couldn't get the lowest topology level `kubernetes.io/hostname` to work. It finally dawned on me this morning that I have to add the tolerance to the ResourceFlavor. We have a webhook that injects the toleration to the pod based on the nodeSelector. Since the injection happens on the pod level but the actual object the workload corresponds to is a jobset, the workload doesn't have the right toleration on the podset level.
 
@@ -187,11 +189,11 @@ spec:
 
 After this change, the toleration is respected.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-17T14:00:27Z
+### 2025-09-17T14:00:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6868#issuecomment-3303145973)
 
 Awesome, happy to hear. I would be very happy to welcome a PR with documentation update with such an example. It could be a subsection like "Example for using GPUs", or something like this.
 
-### Comment by [@jessicaxiejw](https://github.com/jessicaxiejw) — 2025-09-17T14:19:50Z
+### 2025-09-17T14:19:50Z · @jessicaxiejw commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6868#issuecomment-3303244800)
 
 @mimowo Before we document this as a limitation, how come kueue only respects node tolerations when the lowest level is `kubernetes.io/hostname`? It looks like it was introduced in https://github.com/kubernetes-sigs/kueue/pull/3678 and I cannot find the reason.
 
@@ -210,14 +212,18 @@ to
 
 Is it a hack to get around the issue of finding the bottom-most leaf nodes? I am not familiar with kueue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-17T14:36:54Z
+### 2025-09-17T14:36:54Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6868#issuecomment-3303317568)
 
 The thing is that if you don't specify the hostname as the lowest level, the the lowest level domain (like a rack) may contain multiple nodes. The nodes may contain a mixed set of taints, so Kueue wouldn't know if the scheduling decisions are correct or not. Say if it assumed that every node in the domain does not have a taint, but one Node contains a taint, then the Pod scheduled on the Node would remain Pending.
 
 Maybe it is solvable with a "virtual" layer inside Kueue for the "hostname", that would only be constructed in-memory, but it is a complication to main.
 
-### Comment by [@jessicaxiejw](https://github.com/jessicaxiejw) — 2025-09-18T13:34:17Z
+- 2025-09-18T13:33:45Z · @jessicaxiejw referenced in PR [#6912](https://github.com/kubernetes-sigs/kueue/pull/6912)
+
+### 2025-09-18T13:34:17Z · @jessicaxiejw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6868#issuecomment-3307493166)
 
 @mimowo Let me know what you think: https://github.com/kubernetes-sigs/kueue/pull/6912/files
 
 I also fixed some grammar issues.
+
+- 2025-09-18T16:14:14Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #9649: FailureRecovery: Pod deletion gets stuck even if FailureRecovery is used
-
-**Summary**: FailureRecovery: Pod deletion gets stuck even if FailureRecovery is used
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9649
-
-**Last updated**: 2026-03-04T12:00:22Z
-
+---
+kind: issue
+number: 9649
+title: "FailureRecovery: Pod deletion gets stuck even if FailureRecovery is used"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9649"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-03T10:57:24Z
+updated: 2026-03-04T12:00:22Z
+closed: 2026-03-04T12:00:22Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kshalot"]
+participants: ["kshalot", "mimowo"]
+mentioned: ["kshalot"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9651]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-03T10:57:24Z
-- **Updated**: 2026-03-04T12:00:22Z
-- **Closed**: 2026-03-04T12:00:22Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kshalot](https://github.com/kshalot)
-- **Comments**: 1
+# Issue #9649: FailureRecovery: Pod deletion gets stuck even if FailureRecovery is used
 
 ## Description
 
@@ -89,9 +95,16 @@ spec:
 5. delete the Job with `kubectl delete job/<job-name> --cascade=foreground` 
 Issue: the job deletion is blocked on the Pod's deletion.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-03T10:58:02Z
+- 2026-03-03T10:57:24Z · @mimowo labels: added `kind/bug`
+- 2026-03-03T10:57:33Z · @mimowo changed the title from "Pod deletion gets stuck even if FailureRecovery is used"
+
+### 2026-03-03T10:58:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9649#issuecomment-3990240067)
 
 /assign @kshalot 
 Who is already working on the fix
+
+- 2026-03-03T10:58:04Z · @k8s-ci-robot assigned @kshalot
+- 2026-03-03T11:27:29Z · @kshalot referenced in PR [#9651](https://github.com/kubernetes-sigs/kueue/pull/9651)
+- 2026-03-04T12:00:23Z · @k8s-ci-robot closed this (completed)

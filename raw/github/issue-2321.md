@@ -1,29 +1,34 @@
-# Issue #2321: How to enable fairsharing in version v0.7.0-rc.1
-
-**Summary**: How to enable fairsharing in version v0.7.0-rc.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2321
-
-**Last updated**: 2024-06-25T20:31:42Z
-
+---
+kind: issue
+number: 2321
+title: "How to enable fairsharing in version v0.7.0-rc.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2321"
+state: closed
+state_reason: completed
+author: "ssc317"
+author_association: NONE
+created: 2024-05-29T17:55:27Z
+updated: 2024-06-25T20:31:42Z
+closed: 2024-06-25T20:31:40Z
+labels: ["kind/support"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["alculquicondor", "bobsongplus", "mszadkow", "ssc317"]
+mentioned: ["ssc317"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ssc317](https://github.com/ssc317)
-- **Created**: 2024-05-29T17:55:27Z
-- **Updated**: 2024-06-25T20:31:42Z
-- **Closed**: 2024-06-25T20:31:40Z
-- **Labels**: `kind/support`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 5
+# Issue #2321: How to enable fairsharing in version v0.7.0-rc.1
 
 ## Description
 
 I am downloading the kueue manifest file for the version `v0.7.0-rc.1` from url:
 https://github.com/kubernetes-sigs/kueue/releases/download/v0.7.0-rc.1/manifests.yaml 
-
 
 And I'd like to use the fairsharing feature in it. But I got problem on how to enable it.
 I found there are two places mentioned it:
@@ -55,38 +60,29 @@ HTTP response body: {\"kind\":\"Status\",\"apiVersion\":\"v1\",\"metadata\":{},\
 
 Please instruct me on how to enable fair sharing in this version
 
-## Discussion
+## Timeline
 
-### Comment by [@bobsongplus](https://github.com/bobsongplus) — 2024-05-30T08:18:30Z
+- 2024-05-29T17:55:27Z · @ssc317 labels: added `kind/support`
+
+### 2024-05-30T08:18:30Z · @bobsongplus commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2321#issuecomment-2138973035)
 
 ` no endpoints available for service \\"kueue-webhook-service\\"\"` the error message indicates the kueue pod that isn't running. @ssc317
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-06-14T13:12:21Z
+### 2024-06-14T13:12:21Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2321#issuecomment-2168015835)
 
 @ssc317 can you please share the output of the command: `kubectl get po -n kueue-system` ?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-06-17T09:26:52Z
+### 2024-06-17T09:26:52Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2321#issuecomment-2172856727)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T20:31:36Z
+- 2024-06-17T09:26:54Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-06-25T20:31:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2321#issuecomment-2189915766)
 
 I fixed the indentation in the documentation and also left an example in https://kueue.sigs.k8s.io/docs/concepts/preemption/#fair-sharing
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T20:31:41Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2321#issuecomment-2189915766):
-
->I fixed the indentation in the documentation and also left an example in https://kueue.sigs.k8s.io/docs/concepts/preemption/#fair-sharing
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-25T20:31:40Z · @k8s-ci-robot closed this (completed)
+- 2024-06-25T20:31:41Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2321#issuecomment-2189915892)

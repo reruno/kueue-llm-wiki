@@ -1,30 +1,31 @@
-# Issue #8983: [Flaky MultiKueue E2E] ERROR: unknown cluster
-
-**Summary**: [Flaky MultiKueue E2E] ERROR: unknown cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8983
-
-**Last updated**: 2026-03-04T07:00:22Z
-
+---
+kind: issue
+number: 8983
+title: "[Flaky MultiKueue E2E] ERROR: unknown cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8983"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-04T14:11:57Z
+updated: 2026-03-04T07:00:22Z
+closed: 2026-03-04T07:00:22Z
+labels: ["kind/bug", "kind/flake", "area/multikueue"]
+milestone: null
+assignees: ["TapanManu"]
+participants: ["mbobrovskyi", "olekzabl", "TapanManu"]
+mentioned: ["mbobrovskyi", "tapanmanu"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9604]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-04T14:11:57Z
-- **Updated**: 2026-03-04T07:00:22Z
-- **Closed**: 2026-03-04T07:00:22Z
-- **Labels**: `kind/bug`, `kind/flake`, `area/multikueue`
-- **Assignees**: [@TapanManu](https://github.com/TapanManu)
-- **Comments**: 5
+# Issue #8983: [Flaky MultiKueue E2E] ERROR: unknown cluster
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -82,13 +83,17 @@ E0204 13:45:48.732669   29766 memcache.go:265] "Unhandled Error" err="couldn't g
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:48:59Z
+- 2026-02-04T14:11:58Z · @mbobrovskyi labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-16T10:48:59Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8983#issuecomment-3907763245)
 
 /area multikueue
 
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-02-21T08:34:38Z
+- 2026-02-16T10:49:00Z · @k8s-ci-robot labels: added `area/multikueue`
+
+### 2026-02-21T08:34:38Z · @TapanManu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8983#issuecomment-3938455436)
 
 @mbobrovskyi 
 
@@ -111,7 +116,7 @@ Potential fixes to consider:
 
 Happy to help test any script updates for this if needed!
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-21T11:02:11Z
+### 2026-02-21T11:02:11Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8983#issuecomment-3938610475)
 
 @TapanManu Thank you so much for looking into this and for the deep-dive investigation!
 
@@ -119,10 +124,15 @@ Happy to help test any script updates for this if needed!
 
 Sure – feel free to create PRs for this.
 
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-03-01T06:02:35Z
+### 2026-03-01T06:02:35Z · @TapanManu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8983#issuecomment-3979218945)
 
 /assign
 
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-03-01T07:28:51Z
+- 2026-03-01T06:02:37Z · @k8s-ci-robot assigned @TapanManu
+- 2026-03-01T07:27:01Z · @TapanManu referenced in PR [#9604](https://github.com/kubernetes-sigs/kueue/pull/9604)
+
+### 2026-03-01T07:28:51Z · @TapanManu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8983#issuecomment-3979406078)
 
 @mbobrovskyi have created a PR for fixing the script, could you review and see if its ok to proceed ?
+
+- 2026-03-04T07:00:22Z · @k8s-ci-robot closed this (completed)

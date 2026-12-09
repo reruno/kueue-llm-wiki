@@ -1,27 +1,31 @@
-# Issue #7482: Trainer v2: Remove temporary `runtimeInfo` wrapper
-
-**Summary**: Trainer v2: Remove temporary `runtimeInfo` wrapper
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7482
-
-**Last updated**: 2025-11-12T10:32:59Z
-
+---
+kind: issue
+number: 7482
+title: "Trainer v2: Remove temporary `runtimeInfo` wrapper"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7482"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-10-31T12:03:35Z
+updated: 2025-11-12T10:32:59Z
+closed: 2025-11-12T10:32:59Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["kaisoz", "mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7607]
+reactions: 2
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-10-31T12:03:35Z
-- **Updated**: 2025-11-12T10:32:59Z
-- **Closed**: 2025-11-12T10:32:59Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 3
+# Issue #7482: Trainer v2: Remove temporary `runtimeInfo` wrapper
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 I would like to remove the temporary `runtimeInfo` wrapper defined in https://github.com/kubernetes-sigs/kueue/blob/efda8192893ade0cda832c5e88e34f4585a63b9d/pkg/controller/jobs/trainjob/trainjob_controller.go#L189-L194 once we upgrade the Trainer dependency version to v2.1.
@@ -32,16 +36,22 @@ We introduced the function in https://github.com/kubernetes-sigs/kueue/pull/7132
 
 However, we resolved the problem in https://github.com/kubeflow/trainer/pull/2877, then it will be shipped as part of the next Trainer v2.1
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-31T12:04:16Z
+- 2025-10-31T12:03:36Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-10-31T12:04:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7482#issuecomment-3472784029)
 
 cc @mszadkow @mimowo @kaisoz
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-31T12:12:11Z
+### 2025-10-31T12:12:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7482#issuecomment-3472812800)
 
 Awesome!
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-10T13:23:09Z
+### 2025-11-10T13:23:09Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7482#issuecomment-3511628151)
 
 /assign
+
+- 2025-11-10T13:23:11Z · @k8s-ci-robot assigned @mszadkow
+- 2025-11-12T09:28:28Z · @mszadkow referenced in PR [#7607](https://github.com/kubernetes-sigs/kueue/pull/7607)
+- 2025-11-12T10:32:59Z · @k8s-ci-robot closed this (completed)

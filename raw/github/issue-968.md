@@ -1,27 +1,31 @@
-# Issue #968: Use shortcodes for adding files instead of adding code to markdown directly
-
-**Summary**: Use shortcodes for adding files instead of adding code to markdown directly
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/968
-
-**Last updated**: 2023-07-12T18:03:16Z
-
+---
+kind: issue
+number: 968
+title: "Use shortcodes for adding files instead of adding code to markdown directly"
+url: "https://github.com/kubernetes-sigs/kueue/issues/968"
+state: closed
+state_reason: completed
+author: moficodes
+author_association: MEMBER
+created: 2023-07-10T20:31:40Z
+updated: 2023-07-12T18:03:16Z
+closed: 2023-07-12T18:03:16Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["moficodes"]
+participants: ["moficodes"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [969]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@moficodes](https://github.com/moficodes)
-- **Created**: 2023-07-10T20:31:40Z
-- **Updated**: 2023-07-12T18:03:16Z
-- **Closed**: 2023-07-12T18:03:16Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@moficodes](https://github.com/moficodes)
-- **Comments**: 1
+# Issue #968: Use shortcodes for adding files instead of adding code to markdown directly
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,8 +47,14 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@moficodes](https://github.com/moficodes) — 2023-07-10T20:31:50Z
+- 2023-07-10T20:31:41Z · @moficodes labels: added `kind/feature`
+
+### 2023-07-10T20:31:50Z · @moficodes commented · [link](https://github.com/kubernetes-sigs/kueue/issues/968#issuecomment-1629689065)
 
 /assign
+
+- 2023-07-10T20:31:51Z · @k8s-ci-robot assigned @moficodes
+- 2023-07-10T20:32:57Z · @moficodes referenced in PR [#969](https://github.com/kubernetes-sigs/kueue/pull/969)
+- 2023-07-12T18:03:16Z · @k8s-ci-robot closed this (completed)

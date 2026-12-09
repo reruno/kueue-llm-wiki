@@ -1,31 +1,31 @@
-# Issue #5067: v0.10.1 image disappeared
-
-**Summary**: v0.10.1 image disappeared
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5067
-
-**Last updated**: 2025-04-22T20:21:51Z
-
+---
+kind: issue
+number: 5067
+title: "v0.10.1 image disappeared"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5067"
+state: closed
+state_reason: completed
+author: rptaylor
+author_association: CONTRIBUTOR
+created: 2025-04-22T17:11:43Z
+updated: 2025-04-22T20:21:51Z
+closed: 2025-04-22T20:21:49Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92", "rptaylor"]
+mentioned: ["kannon92", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@rptaylor](https://github.com/rptaylor)
-- **Created**: 2025-04-22T17:11:43Z
-- **Updated**: 2025-04-22T20:21:51Z
-- **Closed**: 2025-04-22T20:21:49Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #5067: v0.10.1 image disappeared
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The controller manager was unavailable due to image pull failure:
@@ -54,9 +54,11 @@ The image should always remain available, so Kueue would keep running and users 
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@rptaylor](https://github.com/rptaylor) — 2025-04-22T17:13:08Z
+- 2025-04-22T17:11:43Z · @rptaylor labels: added `kind/bug`
+
+### 2025-04-22T17:13:08Z · @rptaylor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2821974561)
 
 On the same node I was able to pull 0.10.2 successfully, so it isn't a network issue:
 
@@ -64,12 +66,12 @@ On the same node I was able to pull 0.10.2 successfully, so it isn't a network i
 Image is up to date for sha256:78b186c64058b315e464f87aea1b1694db0a2e7f4777326a53b73eee3f4aa2f5
 ```
 
-### Comment by [@rptaylor](https://github.com/rptaylor) — 2025-04-22T17:30:48Z
+### 2025-04-22T17:30:48Z · @rptaylor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822013790)
 
 Might be a good idea to set IfNotPresent by default: 
 https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/values.yaml#L18
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-22T18:01:38Z
+### 2025-04-22T18:01:38Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822082231)
 
 The main problem is that this is our staging repo and not what we expect users to pull from.
 
@@ -77,24 +79,24 @@ We publish these staging repos on tagged releases to registry.k8s.io.
 
 So you should use registry.k8s.io/kueue/kueue:v0.10.1 instead of staging repo.
 
-### Comment by [@rptaylor](https://github.com/rptaylor) — 2025-04-22T19:00:33Z
+### 2025-04-22T19:00:33Z · @rptaylor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822216130)
 
 @kannon92 we're just using v0.10.1 of the Helm chart.
 Is there a GA release version of the Helm chart that uses images that won't get deleted?
 
 https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/values.yaml#L17
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-22T19:32:28Z
+### 2025-04-22T19:32:28Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822290618)
 
 Yes, https://github.com/kubernetes-sigs/kueue/tree/main/charts/kueue#install-chart-using-helm-v30.
 
 For later versions of 0.10, we are publishing the charts to registry.k8s.io.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-22T19:32:36Z
+### 2025-04-22T19:32:36Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822290926)
 
 cc @mimowo @tenzen-y
 
-### Comment by [@rptaylor](https://github.com/rptaylor) — 2025-04-22T20:14:35Z
+### 2025-04-22T20:14:35Z · @rptaylor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822375873)
 
 Ah hmm okay, it looks like charts started being published to oci://registry.k8s.io/kueue/charts/kueue  with version 0.10.3.
 
@@ -107,7 +109,7 @@ The values.yaml file in there uses the new registry:
 but something overwrote what is in git (!!) which is a bit confusing.
 Anyway we'll upgrade to the new version and registry. Thanks!
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-22T20:21:45Z
+### 2025-04-22T20:21:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822389479)
 
 Great!
 
@@ -115,20 +117,6 @@ I think we can close this.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-22T20:21:50Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822389479):
-
->Great!
->
->I think we can close this.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-22T20:21:49Z · @k8s-ci-robot closed this (completed)
+- 2025-04-22T20:21:50Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5067#issuecomment-2822389667)
+- 2025-05-28T00:58:11Z · @tomtseng referenced in AlignmentResearch/kueue PR [#5](https://github.com/AlignmentResearch/kueue/pull/5)

@@ -1,23 +1,29 @@
-# Issue #1217: Document Dynamic reclaiming
-
-**Summary**: Document Dynamic reclaiming
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1217
-
-**Last updated**: 2023-10-24T13:22:44Z
-
+---
+kind: issue
+number: 1217
+title: "Document Dynamic reclaiming"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1217"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-17T13:26:47Z
+updated: 2023-10-24T13:22:44Z
+closed: 2023-10-24T13:22:44Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "tenzen-y", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1245]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-17T13:26:47Z
-- **Updated**: 2023-10-24T13:22:44Z
-- **Closed**: 2023-10-24T13:22:44Z
-- **Labels**: `kind/documentation`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #1217: Document Dynamic reclaiming
 
 ## Description
 
@@ -30,13 +36,21 @@ Explain semantics around preemption.
 
 Improve documentation and clarify expectations, as seen in https://github.com/kubernetes-sigs/kueue/issues/1215
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-17T13:30:50Z
+- 2023-10-17T13:26:47Z · @alculquicondor labels: added `kind/cleanup`
+
+### 2023-10-17T13:30:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1217#issuecomment-1766425528)
 
 /remove-kind cleanup
 /kind documentation
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-23T12:31:26Z
+- 2023-10-17T13:30:52Z · @k8s-ci-robot labels: added `kind/documentation`; removed `kind/cleanup`
+
+### 2023-10-23T12:31:26Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1217#issuecomment-1775089502)
 
 /assign
+
+- 2023-10-23T12:31:28Z · @k8s-ci-robot assigned @trasc
+- 2023-10-23T13:11:13Z · @trasc referenced in PR [#1245](https://github.com/kubernetes-sigs/kueue/pull/1245)
+- 2023-10-24T13:22:45Z · @k8s-ci-robot closed this (completed)

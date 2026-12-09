@@ -1,31 +1,31 @@
-# Issue #6327: [Flaky] E2E MultiKueue tests fails: when MultiKueue with Incremental mode Should run a job on worker if admitted
-
-**Summary**: [Flaky] E2E MultiKueue tests fails: when MultiKueue with Incremental mode Should run a job on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6327
-
-**Last updated**: 2025-07-31T14:12:51Z
-
+---
+kind: issue
+number: 6327
+title: "[Flaky] E2E MultiKueue tests fails: when MultiKueue with Incremental mode Should run a job on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6327"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-07-31T13:31:57Z
+updated: 2025-07-31T14:12:51Z
+closed: 2025-07-31T14:12:50Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-07-31T13:31:57Z
-- **Updated**: 2025-07-31T14:12:51Z
-- **Closed**: 2025-07-31T14:12:50Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #6327: [Flaky] E2E MultiKueue tests fails: when MultiKueue with Incremental mode Should run a job on worker if admitted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 E2E MultiKueue test failed
@@ -47,28 +47,20 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-07-31T13:32:03Z
+- 2025-07-31T13:31:58Z · @PBundyra labels: added `kind/bug`
+
+### 2025-07-31T13:32:03Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6327#issuecomment-3139995085)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-31T14:12:45Z
+- 2025-07-31T13:32:05Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-07-31T14:12:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6327#issuecomment-3140141955)
 
 /close 
 duplicate of https://github.com/kubernetes-sigs/kueue/issues/6233
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-31T14:12:51Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6327#issuecomment-3140141955):
-
->/close 
->duplicate of https://github.com/kubernetes-sigs/kueue/issues/6233
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-31T14:12:50Z · @k8s-ci-robot closed this (completed)
+- 2025-07-31T14:12:51Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6327#issuecomment-3140142257)

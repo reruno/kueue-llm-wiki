@@ -1,31 +1,31 @@
-# Issue #546: Family of job, workload, localQueue can be in different namespaces
-
-**Summary**: Family of job, workload, localQueue can be in different namespaces
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/546
-
-**Last updated**: 2023-02-08T14:35:22Z
-
+---
+kind: issue
+number: 546
+title: "Family of job, workload, localQueue can be in different namespaces"
+url: "https://github.com/kubernetes-sigs/kueue/issues/546"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-02-03T10:21:04Z
+updated: 2023-02-08T14:35:22Z
+closed: 2023-02-08T14:35:22Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["alculquicondor", "kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [549]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-02-03T10:21:04Z
-- **Updated**: 2023-02-08T14:35:22Z
-- **Closed**: 2023-02-08T14:35:22Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 5
+# Issue #546: Family of job, workload, localQueue can be in different namespaces
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -36,19 +36,23 @@ If I create a localQueue lqA in ns1, then I create a job in another namespace ns
 - localQueue should only accept jobs in the same namespace
 - same to workload
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-03T10:27:52Z
+- 2023-02-03T10:21:04Z · @kerthcet labels: added `kind/bug`
+
+### 2023-02-03T10:27:52Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/546#issuecomment-1415642287)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-03T13:27:57Z
+- 2023-02-03T10:27:54Z · @k8s-ci-robot assigned @kerthcet
+
+### 2023-02-03T13:27:57Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/546#issuecomment-1415870974)
 
 That shouldn't happen, because we match the queues using namespace/name https://github.com/kubernetes-sigs/kueue/blob/b6bdec3bfd7427bf69af74398ddcbae4acf35d76/pkg/queue/manager.go#L274
 
 But it would be good to have an integration/unit test for it.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-04T07:50:20Z
+### 2023-02-04T07:50:20Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/546#issuecomment-1416689752)
 
 Before https://github.com/kubernetes-sigs/kueue/pull/547, when we apply the samples in namespace, it could be like this:
 ```
@@ -65,11 +69,15 @@ default     main   cluster-total   0                   0
 ```
 ~The job and the workload located in `kueue-system` namespace, but the localQueue is in the `default` namespace.~
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-04T07:56:24Z
+### 2023-02-04T07:56:24Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/546#issuecomment-1416690708)
 
 Oh, I think I misunderstood it, different namespaces can have different localQueues with the same queueName, so it doesn't matter. Still working good. Sorry for the disturbing, let me see whether this worths a integration test.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-04T07:56:54Z
+### 2023-02-04T07:56:54Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/546#issuecomment-1416690784)
 
 /remove-kind bug
 /kind cleanup
+
+- 2023-02-04T07:56:55Z · @k8s-ci-robot labels: added `kind/cleanup`; removed `kind/bug`
+- 2023-02-04T17:19:21Z · @kerthcet referenced in PR [#549](https://github.com/kubernetes-sigs/kueue/pull/549)
+- 2023-02-08T14:35:22Z · @k8s-ci-robot closed this (completed)

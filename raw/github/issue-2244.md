@@ -1,23 +1,29 @@
-# Issue #2244: Flaky integration test: Should preempt Workloads with lower priority when there is not enough quota
-
-**Summary**: Flaky integration test: Should preempt Workloads with lower priority when there is not enough quota
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2244
-
-**Last updated**: 2024-05-23T08:31:47Z
-
+---
+kind: issue
+number: 2244
+title: "Flaky integration test: Should preempt Workloads with lower priority when there is not enough quota"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2244"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-05-21T07:39:32Z
+updated: 2024-05-23T08:31:47Z
+closed: 2024-05-22T15:51:08Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "trasc"]
+mentioned: ["alculquicondor", "lowang-bh", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2254]
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-05-21T07:39:32Z
-- **Updated**: 2024-05-23T08:31:47Z
-- **Closed**: 2024-05-22T15:51:08Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 12
+# Issue #2244: Flaky integration test: Should preempt Workloads with lower priority when there is not enough quota
 
 ## Description
 
@@ -53,13 +59,18 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/scheduler/p
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-21T07:39:45Z
+- 2024-05-21T07:39:32Z · @mimowo labels: added `kind/bug`
+- 2024-05-21T07:39:35Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-05-21T07:39:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2121962367)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-22T09:24:19Z
+- 2024-05-21T07:39:46Z · @k8s-ci-robot assigned @trasc
+
+### 2024-05-22T09:24:19Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124298320)
 
 This looks to the result of a race condition between the processing of an evicted workload update event and a new scheduling cycle:
 
@@ -87,13 +98,15 @@ One alternative could be to increment the Eviction metric only from the workload
 
 /cc @alculquicondor @lowang-bh
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-22T11:59:26Z
+- 2024-05-22T09:39:21Z · @trasc referenced in PR [#2254](https://github.com/kubernetes-sigs/kueue/pull/2254)
+
+### 2024-05-22T11:59:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124617404)
 
 > One alternative could be to increment the Eviction metric only from the workload controller's update handler when a eviction transition is detected.
 
 This sounds like a reliable solution which could be used for other eviction reasons, allowing for less code.  Any drawbacks of the approach?
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-22T12:08:39Z
+### 2024-05-22T12:08:39Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124634439)
 
 > > One alternative could be to increment the Eviction metric only from the workload controller's update handler when a eviction transition is detected.
 > 
@@ -103,33 +116,33 @@ Just on timing maybe, the update event is visible some milliseconds later, but w
 
 There also cold be other reasons @lowang-bh  choose this approach.  @lowang-bh?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-22T12:25:20Z
+### 2024-05-22T12:25:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124665999)
 
 > Just on timing maybe, the update event is visible some milliseconds later, but when it comes to observability this should not be an issue.
 
 yeah, I don't think this is any issue. I would suggest refactoring the code to use this approach.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-22T12:33:03Z
+### 2024-05-22T12:33:03Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124680158)
 
 Thinking about it , in case of multiple kueue-manager running, the non-leaders can "see" the same change multiple times, this could be a problem. 
 
 I think going with #2254 is the easiest path for now.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-22T12:37:17Z
+### 2024-05-22T12:37:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124688188)
 
 > Thinking about it , in case of multiple kueue-manager running, the non-leaders can "see" the same change multiple times, this could be a problem.
 
 Ah, good point
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-22T13:03:25Z
+### 2024-05-22T13:03:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124748108)
 
 OTOH, I'm not sure if incrementing non-leading replicas is an issue. When such a replica becomes leading it will not start from 0, but it should be fine since counter metrics are usually observed via `rate`, rather than absolute values.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-22T13:24:12Z
+### 2024-05-22T13:24:12Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124792073)
 
 I'd expect the Prometheus to scrape all the replicas , leader or not at any point in time.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-22T14:28:29Z
+### 2024-05-22T14:28:29Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2124946083)
 
 > I'd expect the Prometheus to scrape all the replicas , leader or not at any point in time.
 
@@ -140,7 +153,9 @@ I actually checked it using the [ai on gke](https://github.com/GoogleCloudPlatfo
 Also, inside kueue we are not very consistent, for example `kueue_admitted_active_workloads` is bumped also for all replicas (via cache) (in this case I have only one workload admitted):
 ![image](https://github.com/kubernetes-sigs/kueue/assets/10359181/a615ed82-167d-45af-814c-74c778989975)
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-22T18:57:00Z
+- 2024-05-22T15:51:08Z · @k8s-ci-robot closed this (completed)
+
+### 2024-05-22T18:57:00Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2125539018)
 
 > > I'd expect the Prometheus to scrape all the replicas , leader or not at any point in time.
 > 
@@ -152,6 +167,6 @@ Also, inside kueue we are not very consistent, for example `kueue_admitted_activ
 
 In a real life dashboard is very likely that the end user doesn't want to take into account which of the replicas is the leader at some point in time, so some kind of aggregation capability is expected. Maybe we should think about this for all the metrics we are producing.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-23T08:31:46Z
+### 2024-05-23T08:31:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2244#issuecomment-2126535772)
 
 I guess we can park this for now. We have another good (or even better) solution to the issue.

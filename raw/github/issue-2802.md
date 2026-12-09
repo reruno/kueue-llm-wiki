@@ -1,23 +1,29 @@
-# Issue #2802: kueue-dws integration, preventing pod eviction/node shutdown from low util
-
-**Summary**: kueue-dws integration, preventing pod eviction/node shutdown from low util
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2802
-
-**Last updated**: 2025-06-17T00:28:39Z
-
+---
+kind: issue
+number: 2802
+title: "kueue-dws integration, preventing pod eviction/node shutdown from low util"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2802"
+state: closed
+state_reason: completed
+author: asaiacai
+author_association: NONE
+created: 2024-08-08T17:44:30Z
+updated: 2025-06-17T00:28:39Z
+closed: 2024-08-09T10:02:07Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["asaiacai", "mimowo"]
+mentioned: ["asaiacai", "mimowo", "mwielgus", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@asaiacai](https://github.com/asaiacai)
-- **Created**: 2024-08-08T17:44:30Z
-- **Updated**: 2025-06-17T00:28:39Z
-- **Closed**: 2024-08-09T10:02:07Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #2802: kueue-dws integration, preventing pod eviction/node shutdown from low util
 
 ## Description
 
@@ -377,20 +383,11 @@ spec:
         path: /dev/aperture_devices
 ```
 
-<!--
-STOP -- PLEASE READ!
+## Timeline
 
-GitHub is not the right place for support requests.
+- 2024-08-08T17:44:30Z · @asaiacai labels: added `kind/support`
 
-If you're looking for help, check the [troubleshooting guide](https://kubernetes.io/docs/tasks/debug-application-cluster/troubleshooting/)
-or our [Mailing list](https://groups.google.com/forum/#!forum/kubernetes-sig-scheduling)
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/.
--->
-
-## Discussion
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-09T07:27:47Z
+### 2024-08-09T07:27:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2802#issuecomment-2277325074)
 
 I believe this behavior (tearing down a node after 10min) is driven by CA rather than Kueue.
 
@@ -398,16 +395,19 @@ I believe this behavior (tearing down a node after 10min) is driven by CA rather
 
 Maybe @yaroslava-serdiuk or @mwielgus  would have some suggestions.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-09T08:37:07Z
+### 2024-08-09T08:37:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2802#issuecomment-2277447963)
 
 @asaiacai another thing you might be hitting is maxRunDuration, you can try to update similarly as in this [example](https://github.com/kubernetes-sigs/kueue/blob/7c9ad4c08a5894e654340e03ad338034bbc19279/site/static/examples/provisioning/sample-job.yaml#L9).
 
 Let the community know if this helps. If it doesn't, I would recommend to close the issue here, and open a support ticket for GKE/DWS.
 
-### Comment by [@asaiacai](https://github.com/asaiacai) — 2024-08-09T08:44:29Z
+### 2024-08-09T08:44:29Z · @asaiacai commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2802#issuecomment-2277460298)
 
 i'm on `1.30.3-gke.1225000` will try changing the run duration.
 
-### Comment by [@asaiacai](https://github.com/asaiacai) — 2024-08-09T10:02:07Z
+### 2024-08-09T10:02:07Z · @asaiacai commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2802#issuecomment-2277597815)
 
 just updating that bumping the `maxRunDuration` extends the node lifetime. It'd be nice if there was a log or event emitted in the future explaining the pod/node scale down. Closing this issue. Thanks @mimowo !
+
+- 2024-08-09T10:02:07Z · @asaiacai closed this (completed)
+- 2024-09-11T16:20:34Z · @mimowo referenced in issue [#2858](https://github.com/kubernetes-sigs/kueue/issues/2858)

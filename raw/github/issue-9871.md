@@ -1,23 +1,29 @@
-# Issue #9871: JobUID label is missing on Workloads for StatefulSets
-
-**Summary**: JobUID label is missing on Workloads for StatefulSets
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9871
-
-**Last updated**: 2026-03-16T15:25:43Z
-
+---
+kind: issue
+number: 9871
+title: "JobUID label is missing on Workloads for StatefulSets"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9871"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-13T14:59:55Z
+updated: 2026-03-16T15:25:43Z
+closed: 2026-03-16T15:25:42Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y", "yaroslava-serdiuk"]
+mentioned: ["mbobrovskyi", "tenzen-y", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9897, 9898]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-13T14:59:55Z
-- **Updated**: 2026-03-16T15:25:43Z
-- **Closed**: 2026-03-16T15:25:42Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 7
+# Issue #9871: JobUID label is missing on Workloads for StatefulSets
 
 ## Description
 
@@ -37,25 +43,29 @@ The Job-uid label is present on Workloads regardless of the Job type.
 
 Create STS in 0.16.3 (latest)
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-13T15:00:11Z
+- 2026-03-13T14:59:56Z · @mimowo labels: added `kind/bug`
+
+### 2026-03-13T15:00:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9871#issuecomment-4055804438)
 
 cc @tenzen-y who actually encountered the issue.
 
 cc @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-13T15:00:50Z
+### 2026-03-13T15:00:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9871#issuecomment-4055809273)
 
 /assign @yaroslava-serdiuk 
 tenatively, who is looking for a warm up issue
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-13T15:06:49Z
+- 2026-03-13T15:00:54Z · @k8s-ci-robot assigned @yaroslava-serdiuk
+
+### 2026-03-13T15:06:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9871#issuecomment-4055855421)
 
 Thank you for opening this up!
 Let me leave the actual Workload information for each Kueue version
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-13T15:07:44Z
+### 2026-03-13T15:07:44Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9871#issuecomment-4055862348)
 
 As shown the below, all recent released versions don't add such labels: 
  
@@ -123,15 +133,22 @@ metadata:
     uid: 5b9e925d-d134-4119-a706-79515425576f
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-16T10:21:10Z
+### 2026-03-16T10:21:10Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9871#issuecomment-4066615652)
 
 Hmm. It looks like we have the same in LWS. Previously we used pod-groups and didn’t add it, but now I think we can add it.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-16T12:53:32Z
+### 2026-03-16T12:53:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9871#issuecomment-4067453389)
 
 /unassign @yaroslava-serdiuk
 I think she hasnt made much progress yet as i see she is ooo today.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-16T13:00:38Z
+- 2026-03-16T12:53:34Z · @k8s-ci-robot unassigned @yaroslava-serdiuk
+
+### 2026-03-16T13:00:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9871#issuecomment-4067498357)
 
 /assign
+
+- 2026-03-16T13:00:41Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2026-03-16T13:59:19Z · @mbobrovskyi referenced in PR [#9897](https://github.com/kubernetes-sigs/kueue/pull/9897)
+- 2026-03-16T14:18:34Z · @mbobrovskyi referenced in PR [#9898](https://github.com/kubernetes-sigs/kueue/pull/9898)
+- 2026-03-16T15:25:43Z · @k8s-ci-robot closed this (completed)

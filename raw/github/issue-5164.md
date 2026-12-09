@@ -1,31 +1,31 @@
-# Issue #5164: The CustomConfig e2e test is cleaning up logs in AfterSuite.
-
-**Summary**: The CustomConfig e2e test is cleaning up logs in AfterSuite.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5164
-
-**Last updated**: 2025-05-06T06:15:16Z
-
+---
+kind: issue
+number: 5164
+title: "The CustomConfig e2e test is cleaning up logs in AfterSuite."
+url: "https://github.com/kubernetes-sigs/kueue/issues/5164"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-05-05T13:18:47Z
+updated: 2025-05-06T06:15:16Z
+closed: 2025-05-06T06:15:16Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5165]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-05-05T13:18:47Z
-- **Updated**: 2025-05-06T06:15:16Z
-- **Closed**: 2025-05-06T06:15:16Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #5164: The CustomConfig e2e test is cleaning up logs in AfterSuite.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The CustomConfig e2e test restarting Kueue and cleans up logs in AfterSuite
@@ -56,8 +56,15 @@ Logs should be preserved in the artifacts.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-05T14:50:40Z
+- 2025-05-05T13:18:48Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-05-05T14:48:01Z · @mbobrovskyi referenced in PR [#5165](https://github.com/kubernetes-sigs/kueue/pull/5165)
+
+### 2025-05-05T14:50:40Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5164#issuecomment-2851261163)
 
 /assign
+
+- 2025-05-05T14:50:42Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-05-06T06:15:16Z · @k8s-ci-robot closed this (completed)
+- 2025-06-19T14:16:47Z · @mbobrovskyi referenced in issue [#5106](https://github.com/kubernetes-sigs/kueue/issues/5106)

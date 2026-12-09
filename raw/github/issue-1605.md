@@ -1,23 +1,29 @@
-# Issue #1605: Flaky: Provisioning when A workload is using a provision admission check Should let a running workload to continue after the provisioning request deleted
-
-**Summary**: Flaky: Provisioning when A workload is using a provision admission check Should let a running workload to continue after the provisioning request deleted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1605
-
-**Last updated**: 2024-01-19T15:26:14Z
-
+---
+kind: issue
+number: 1605
+title: "Flaky: Provisioning when A workload is using a provision admission check Should let a running workload to continue after the provisioning request deleted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1605"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-17T19:32:11Z
+updated: 2024-01-19T15:26:14Z
+closed: 2024-01-19T15:26:14Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["alculquicondor", "mimowo"]
+mentioned: ["alculquicondor", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1617]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-17T19:32:11Z
-- **Updated**: 2024-01-19T15:26:14Z
-- **Closed**: 2024-01-19T15:26:14Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 7
+# Issue #1605: Flaky: Provisioning when A workload is using a provision admission check Should let a running workload to continue after the provisioning request deleted
 
 ## Description
 
@@ -58,17 +64,24 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-17T19:32:19Z
+- 2024-01-17T19:32:11Z · @alculquicondor labels: added `kind/bug`
+- 2024-01-17T19:32:14Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-01-17T19:32:19Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1605#issuecomment-1896516587)
 
 /assign @mimowo
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-17T19:34:22Z
+- 2024-01-17T19:32:21Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-01-17T19:34:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1605#issuecomment-1896522471)
 
 Or could it be that the retry logic is creating a new ProvReq with the same name?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-18T10:46:03Z
+- 2024-01-17T19:36:10Z · @alculquicondor referenced in PR [#1604](https://github.com/kubernetes-sigs/kueue/pull/1604)
+
+### 2024-01-18T10:46:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1605#issuecomment-1898235549)
 
 ack
 
@@ -76,7 +89,7 @@ ack
 
 yes, it gets recreated, but not sure why, because logic of recreation should be gourded by the `IsAdmitted` [check](https://github.com/kubernetes-sigs/kueue/blob/d4d3f3be091eea414ae8d7018108ff9a391dc14d/pkg/controller/admissionchecks/provisioning/controller.go#L138), and the code test checks that it is Admitted. Unless, there is some reconciliation started before it was admitted. Not sure ATM how to protect against it.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-18T13:51:38Z
+### 2024-01-18T13:51:38Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1605#issuecomment-1898520193)
 
 I have reproduced this locally with extra logs, and what happens:
 1. the test code awaits for the workload to have the Admitted condition
@@ -89,16 +102,19 @@ Now, I\m not sure what is the best way to resolve this. One idea is to inject 1s
 
 Sounds fishy, but no better idea so far. Any better ideas @alculquicondor ?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-18T16:54:39Z
+### 2024-01-18T16:54:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1605#issuecomment-1898859946)
 
 What about changing the controller to not create a new ProvReq if the Workload object already has the AdmissionCheck as Ready?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-18T17:27:46Z
+### 2024-01-18T17:27:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1605#issuecomment-1898914155)
 
 > What about changing the controller to not create a new ProvReq if the Workload object already has the AdmissionCheck as Ready?
 
 I think this should work, I will try. Maybe the only drawback is that this would be repeating logic of the workload_controller, but we can probably commonize is sufficiently, I will see.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-18T17:58:17Z
+### 2024-01-18T17:58:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1605#issuecomment-1898959455)
 
 I don't mean all admission checks, just the check that corresponds to the ProvReq.
+
+- 2024-01-19T09:11:56Z · @mimowo referenced in PR [#1617](https://github.com/kubernetes-sigs/kueue/pull/1617)
+- 2024-01-19T15:26:14Z · @k8s-ci-robot closed this (completed)

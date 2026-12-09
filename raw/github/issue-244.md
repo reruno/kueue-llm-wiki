@@ -1,31 +1,31 @@
-# Issue #244: maybe data inconsistent when `UpdateWorkload`
-
-**Summary**: maybe data inconsistent when `UpdateWorkload`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/244
-
-**Last updated**: 2022-05-03T08:00:02Z
-
+---
+kind: issue
+number: 244
+title: "maybe data inconsistent when `UpdateWorkload`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/244"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2022-05-03T05:06:30Z
+updated: 2022-05-03T08:00:02Z
+closed: 2022-05-03T08:00:02Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2022-05-03T05:06:30Z
-- **Updated**: 2022-05-03T08:00:02Z
-- **Closed**: 2022-05-03T08:00:02Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #244: maybe data inconsistent when `UpdateWorkload`
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Some confusing here: https://github.com/kubernetes-sigs/kueue/blob/4ec686fa7dde59579db3eb6ba699831e3bed18ac/pkg/cache/cache.go#L314-L334
@@ -51,3 +51,8 @@ IIRC, we should handle like this:
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2022-05-03T05:06:30Z · @kerthcet labels: added `kind/bug`
+- 2022-05-03T08:00:03Z · @kerthcet closed this (completed)

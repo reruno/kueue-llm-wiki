@@ -1,26 +1,31 @@
-# Issue #7947: [flaky test] TopologyAwareScheduling for PyTorchJob when Creating a PyTorchJob Should place pods based on the ranks-ordering
-
-**Summary**: [flaky test] TopologyAwareScheduling for PyTorchJob when Creating a PyTorchJob Should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7947
-
-**Last updated**: 2025-11-27T13:14:31Z
-
+---
+kind: issue
+number: 7947
+title: "[flaky test] TopologyAwareScheduling for PyTorchJob when Creating a PyTorchJob Should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7947"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-27T10:54:52Z
+updated: 2025-11-27T13:14:31Z
+closed: 2025-11-27T13:14:31Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7951]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-27T10:54:52Z
-- **Updated**: 2025-11-27T13:14:31Z
-- **Closed**: 2025-11-27T13:14:31Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 4
+# Issue #7947: [flaky test] TopologyAwareScheduling for PyTorchJob when Creating a PyTorchJob Should place pods based on the ranks-ordering
 
 ## Description
-
 
 **What happened**:
 
@@ -162,13 +167,18 @@ In [AfterEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/tas/pytorch_test
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T10:54:59Z
+- 2025-11-27T10:54:53Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-27T10:54:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7947#issuecomment-3585233796)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T11:27:17Z
+- 2025-11-27T10:55:01Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-11-27T10:55:17Z · @mimowo referenced in PR [#7936](https://github.com/kubernetes-sigs/kueue/pull/7936)
+
+### 2025-11-27T11:27:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7947#issuecomment-3585353971)
 
 It seems like the Pod wasn't deleted on time, the pod name is `ranks-pytorch-worker-1` based on the error message.
 From [kube-scheduler logs](https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7936/pull-kueue-test-e2e-tas-release-0-13/1993989254161633280/artifacts/run-test-tas-e2e-1.33.1/kind-control-plane/pods/kube-system_kube-scheduler-kind-control-plane_e0c33017b3e59b3dd8b3535f44536fc7/kube-scheduler/0.log) we see it was scheduled on `kind-worker2`, and it can be seen in the [kubelet logs](https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7936/pull-kueue-test-e2e-tas-release-0-13/1993989254161633280/artifacts/run-test-tas-e2e-1.33.1/kind-worker2/kubelet.log)
@@ -177,7 +187,7 @@ It was eventually deleted at `10:39:01.495928     230 status_manager.go:954] "Po
 
 Just 1s later, let me see what we can do about it
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T11:51:07Z
+### 2025-11-27T11:51:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7947#issuecomment-3585448184)
 
 I think we can make it stable by setting low pod .spec.terminationGracePeriod, because it was terminating for 30s gracefully according to the kubelet logs (gracePeriod=30):
 ```
@@ -186,6 +196,10 @@ Nov 27 10:38:18 kind-worker2 kubelet[230]: I1127 10:38:18.352043     230 kuberun
 ```
 We already do it for some other Jobs, because we don't really care about the containers to terminate cleanly.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T11:54:12Z
+### 2025-11-27T11:54:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7947#issuecomment-3585461695)
 
 /assign
+
+- 2025-11-27T11:54:15Z · @k8s-ci-robot assigned @mimowo
+- 2025-11-27T11:54:43Z · @mimowo referenced in PR [#7951](https://github.com/kubernetes-sigs/kueue/pull/7951)
+- 2025-11-27T13:14:31Z · @k8s-ci-robot closed this (completed)

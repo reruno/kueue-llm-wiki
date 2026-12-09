@@ -1,23 +1,29 @@
-# Issue #2422: [FairSharing] ClusterQueue status does not report stats
-
-**Summary**: [FairSharing] ClusterQueue status does not report stats
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2422
-
-**Last updated**: 2024-06-18T13:00:23Z
-
+---
+kind: issue
+number: 2422
+title: "[FairSharing] ClusterQueue status does not report stats"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2422"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-06-17T10:31:11Z
+updated: 2024-06-18T13:00:23Z
+closed: 2024-06-18T05:11:38Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi", "mimowo"]
+mentioned: ["alculquicondor", "mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2424]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-06-17T10:31:11Z
-- **Updated**: 2024-06-18T13:00:23Z
-- **Closed**: 2024-06-18T05:11:38Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 8
+# Issue #2422: [FairSharing] ClusterQueue status does not report stats
 
 ## Description
 
@@ -172,38 +178,44 @@ status:
 ```
 Issue: `status.fairSharing.weightedShare` is empty.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-17T10:31:18Z
+- 2024-06-17T10:31:11Z · @mimowo labels: added `kind/bug`
+
+### 2024-06-17T10:31:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2173002960)
 
 /cc @alculquicondor
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-17T10:35:59Z
+### 2024-06-17T10:35:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2173011150)
 
 It seems the culprit is that we don't initialize the fairSharing option when building options for cache: https://github.com/kubernetes-sigs/kueue/blob/e8e0810115f3bef7518b4c07eb4c2e2579660060/cmd/kueue/main.go#L157-L163
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-17T11:42:23Z
+### 2024-06-17T11:42:23Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2173164545)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-18T12:23:20Z
+- 2024-06-17T11:42:25Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-06-17T12:01:58Z · @mbobrovskyi referenced in PR [#2424](https://github.com/kubernetes-sigs/kueue/pull/2424)
+- 2024-06-18T05:11:38Z · @k8s-ci-robot closed this (completed)
+
+### 2024-06-18T12:23:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2175972606)
 
 /cherry-pick release-0.7
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-18T12:56:01Z
+### 2024-06-18T12:56:01Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2176036966)
 
 /cherry-pick release-0.7
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-18T12:56:37Z
+### 2024-06-18T12:56:37Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2176038159)
 
 Something seems to be going on with the bot.
 
 @mbobrovskyi can you open a manual cherry-pick?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-18T12:57:04Z
+### 2024-06-18T12:57:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2176039069)
 
 oh, this is the issue, not the PR 🤦
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-18T12:59:18Z
+### 2024-06-18T12:59:18Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2422#issuecomment-2176043637)
 
 Yes, this is issue. Don't worry, @mimowo already created cherry-pick and merged it. #2432

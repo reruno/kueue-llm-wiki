@@ -1,31 +1,31 @@
-# Issue #3147: [flaky]  End To End Suite: kindest/node:v1.29.4: [It] Pod groups when Single CQ Failed Pod can be replaced in group expand_less
-
-**Summary**: [flaky]  End To End Suite: kindest/node:v1.29.4: [It] Pod groups when Single CQ Failed Pod can be replaced in group expand_less
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3147
-
-**Last updated**: 2024-09-30T12:42:11Z
-
+---
+kind: issue
+number: 3147
+title: "[flaky]  End To End Suite: kindest/node:v1.29.4: [It] Pod groups when Single CQ Failed Pod can be replaced in group expand_less"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3147"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2024-09-26T13:32:47Z
+updated: 2024-09-30T12:42:11Z
+closed: 2024-09-30T12:42:11Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3148]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2024-09-26T13:32:47Z
-- **Updated**: 2024-09-30T12:42:11Z
-- **Closed**: 2024-09-30T12:42:11Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #3147: [flaky]  End To End Suite: kindest/node:v1.29.4: [It] Pod groups when Single CQ Failed Pod can be replaced in group expand_less
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/3145/pull-kueue-test-e2e-main-1-29/1839287537244311552
@@ -57,12 +57,21 @@ Run successfully.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-26T14:03:47Z
+- 2024-09-26T13:32:47Z · @trasc labels: added `kind/bug`
+- 2024-09-26T13:33:26Z · @trasc referenced in PR [#3145](https://github.com/kubernetes-sigs/kueue/pull/3145)
+
+### 2024-09-26T14:03:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3147#issuecomment-2377071697)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-26T14:46:26Z
+- 2024-09-26T14:03:50Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-09-26T14:46:26Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3147#issuecomment-2377185625)
 
 /assign
+
+- 2024-09-26T14:46:28Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-09-26T15:27:57Z · @mbobrovskyi referenced in PR [#3148](https://github.com/kubernetes-sigs/kueue/pull/3148)
+- 2024-09-30T12:42:11Z · @k8s-ci-robot closed this (completed)

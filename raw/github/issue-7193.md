@@ -1,23 +1,29 @@
-# Issue #7193: [pull-kueue-test-unit-main] flakes
-
-**Summary**: [pull-kueue-test-unit-main] flakes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7193
-
-**Last updated**: 2026-05-11T07:24:32Z
-
+---
+kind: issue
+number: 7193
+title: "[pull-kueue-test-unit-main] flakes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7193"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-07T13:21:14Z
+updated: 2026-05-11T07:24:32Z
+closed: 2026-05-11T07:24:31Z
+labels: ["kind/bug", "kind/flake", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-07T13:21:14Z
-- **Updated**: 2026-05-11T07:24:32Z
-- **Closed**: 2026-05-11T07:24:31Z
-- **Labels**: `kind/bug`, `kind/flake`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #7193: [pull-kueue-test-unit-main] flakes
 
 ## Description
 
@@ -33,7 +39,6 @@ no failure
 ci
 **Anything else we need to know?**:
 
-
 ```
 ✓  pkg/visibility/api/v1beta1 (4.917s) (coverage: 1.7% of statements in ./...)
 ✓  pkg/workload (5.104s) (coverage: 3.4% of statements in ./...)
@@ -45,68 +50,26 @@ DONE 9666 tests, 1 error in 270.700s
 make: *** [Makefile-test.mk:68: test] Error 1
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:47:06Z
+- 2025-10-07T13:21:15Z · @mimowo labels: added `kind/bug`
+- 2025-10-07T13:21:17Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-10-07T13:21:33Z · @mimowo referenced in PR [#7192](https://github.com/kubernetes-sigs/kueue/pull/7192)
+
+### 2025-12-19T10:47:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7193#issuecomment-3674574590)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T12:48:20Z
+- 2025-12-19T10:47:09Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T12:48:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7193#issuecomment-4089901419)
+- 2026-03-19T12:48:23Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T13:17:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7193#issuecomment-4273737982)
+- 2026-04-18T13:17:55Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T13:17:52Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-11T07:24:26Z
+### 2026-05-11T07:24:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7193#issuecomment-4418403828)
 
 /close
 I haven't seen this re-occur since the time of creation. Let's open if this re-occurs.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-11T07:24:32Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7193#issuecomment-4418403828):
-
->/close
->I haven't seen this re-occur since the time of creation. Let's open if this re-occurs. 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-11T07:24:31Z · @k8s-ci-robot closed this (completed)
+- 2026-05-11T07:24:32Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7193#issuecomment-4418404463)

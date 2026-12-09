@@ -1,31 +1,31 @@
-# Issue #593: workload page link to run a job leads to 404
-
-**Summary**: workload page link to run a job leads to 404
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/593
-
-**Last updated**: 2023-02-26T15:50:20Z
-
+---
+kind: issue
+number: 593
+title: "workload page link to run a job leads to 404"
+url: "https://github.com/kubernetes-sigs/kueue/issues/593"
+state: closed
+state_reason: completed
+author: moficodes
+author_association: MEMBER
+created: 2023-02-24T22:37:08Z
+updated: 2023-02-26T15:50:20Z
+closed: 2023-02-26T15:50:20Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["moficodes"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [594]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@moficodes](https://github.com/moficodes)
-- **Created**: 2023-02-24T22:37:08Z
-- **Updated**: 2023-02-26T15:50:20Z
-- **Closed**: 2023-02-26T15:50:20Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #593: workload page link to run a job leads to 404
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -43,3 +43,9 @@ Click `Run Jobs`
 
 **Environment**:
 - Kueue docsite
+
+## Timeline
+
+- 2023-02-24T22:37:08Z · @moficodes labels: added `kind/bug`
+- 2023-02-24T22:37:37Z · @moficodes referenced in PR [#594](https://github.com/kubernetes-sigs/kueue/pull/594)
+- 2023-02-26T15:50:20Z · @k8s-ci-robot closed this (completed)

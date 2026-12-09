@@ -1,31 +1,31 @@
-# Issue #1700: MultiKueue e2e test flaky on startup
-
-**Summary**: MultiKueue e2e test flaky on startup
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1700
-
-**Last updated**: 2024-02-12T13:26:05Z
-
+---
+kind: issue
+number: 1700
+title: "MultiKueue e2e test flaky on startup"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1700"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-02-07T16:18:53Z
+updated: 2024-02-12T13:26:05Z
+closed: 2024-02-09T15:15:04Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "mimowo", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1707, 1710]
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-02-07T16:18:53Z
-- **Updated**: 2024-02-12T13:26:05Z
-- **Closed**: 2024-02-09T15:15:04Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 15
+# Issue #1700: MultiKueue e2e test flaky on startup
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -38,7 +38,6 @@ No failure
 **How to reproduce it (as minimally and precisely as possible)**:
 
  https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1684/pull-kueue-test-e2e-main-1-29/1755244756142657536
-
 
 **Anything else we need to know?**:
 
@@ -128,35 +127,41 @@ Containers:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-07T16:19:57Z
+- 2024-02-07T16:18:53Z · @mimowo labels: added `kind/bug`
+
+### 2024-02-07T16:19:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1932402834)
 
 /kind flake
 /cc @alculquicondor @trasc @tenzen-y 
 This seems a slightly different scenario as before, because one of the managers was killed, not sure how common this is for now.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-07T16:36:41Z
+- 2024-02-07T16:19:59Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-02-07T16:36:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1932436478)
 
 IIRC, we decided that we should increase resource requests: https://github.com/kubernetes-sigs/kueue/issues/1658#issuecomment-1917980173
 
 Maybe we still don't increase resource requests.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-07T16:42:33Z
+### 2024-02-07T16:42:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1932447685)
 
 > Maybe we still don't increase resource requests.
 
 I didn't update the requests indeed, not sure this would help, but we can try.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-07T17:14:46Z
+### 2024-02-07T17:14:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1932514268)
 
 Did you check the kueue-manager logs? Maybe this is a crash. The logs should be in the artifacts.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-07T17:15:21Z
+### 2024-02-07T17:15:21Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1932515288)
 
 /assign @trasc
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-08T07:56:57Z
+- 2024-02-07T17:15:23Z · @k8s-ci-robot assigned @trasc
+
+### 2024-02-08T07:56:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1933535001)
 
 > Did you check the kueue-manager logs? Maybe this is a crash. 
 
@@ -191,59 +196,53 @@ It is not clear to me if it crashed, but it looks more like some timeout. Here a
 2024-02-07T15:10:36.335301482Z stderr F 	/usr/local/go/src/runtime/proc.go:267
 ```
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-09T07:14:18Z
+- 2024-02-08T15:15:56Z · @trasc referenced in PR [#1707](https://github.com/kubernetes-sigs/kueue/pull/1707)
+- 2024-02-09T05:43:20Z · @k8s-ci-robot closed this (completed)
+
+### 2024-02-09T07:14:18Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1935437657)
 
 /reopen 
 
 For time-out and potentially resource changes
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-02-09T07:14:22Z
+- 2024-02-09T07:14:21Z · @k8s-ci-robot reopened this
+- 2024-02-09T07:14:22Z · @k8s-ci-robot (bot): @trasc: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1935437715)
 
-@trasc: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1935437657):
-
->/reopen 
->
->For time-out and potentially resource changes
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-09T07:22:35Z
+### 2024-02-09T07:22:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1935444348)
 
 Indeed, the failures may still happen currently, like this one: https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1707/pull-kueue-test-e2e-main-1-27/1755619946483683328
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-09T10:28:31Z
+- 2024-02-09T10:24:00Z · @trasc referenced in PR [#1710](https://github.com/kubernetes-sigs/kueue/pull/1710)
+
+### 2024-02-09T10:28:31Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1935676962)
 
 #1710 opened , now we log the time it takes to wait for the clusters to be ready, we can use this info to adapt the timeout in the future. (on my local setup it kake 58 - 105 sec).
 
 @tenzen-y  Regarding the resources , we are currently requesting 10CPU and 10G  , do we need more?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-09T15:19:45Z
+- 2024-02-09T15:15:04Z · @k8s-ci-robot closed this (completed)
+
+### 2024-02-09T15:19:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1936116142)
 
 @alculquicondor I think we should cherry-pick https://github.com/kubernetes-sigs/kueue/pull/1707 and https://github.com/kubernetes-sigs/kueue/pull/1710. Especially 1707, because it may affect users.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-09T15:29:07Z
+### 2024-02-09T15:29:07Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1936133054)
 
 The impact is minimal, users will be able to retry.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-09T15:33:54Z
+### 2024-02-09T15:33:54Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1936140640)
 
 > The impact is minimal, users will be able to retry.
 
 Potentially, but it might be an annoyance. Also, if we run the e2e tests for Kueue historical release they may be flaking, and each failure may cause people to look / investigate, even briefly, just to confirm "this is known issue".
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-09T15:39:06Z
+### 2024-02-09T15:39:06Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1936149033)
 
 #1713 done for #1707 (sice the bot was able to do it)
 
 #1710 will need manual work, and since the two major players involved in triggering this HA + MultiKueue are not 0.5 we can skip #1710
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-12T13:26:04Z
+### 2024-02-12T13:26:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1700#issuecomment-1938677523)
 
 > #1710 opened , now we log the time it takes to wait for the clusters to be ready, we can use this info to adapt the timeout in the future. (on my local setup it kake 58 - 105 sec).
 > 

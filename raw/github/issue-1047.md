@@ -1,27 +1,31 @@
-# Issue #1047: Revisit `pkg/util/maps` and `pkg/util/slices` after switching to go 1.21
-
-**Summary**: Revisit `pkg/util/maps` and `pkg/util/slices` after switching to go 1.21
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1047
-
-**Last updated**: 2023-09-27T12:22:24Z
-
+---
+kind: issue
+number: 1047
+title: "Revisit `pkg/util/maps` and `pkg/util/slices` after switching to go 1.21"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1047"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2023-08-09T06:20:33Z
+updated: 2023-09-27T12:22:24Z
+closed: 2023-09-27T12:22:24Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["alculquicondor", "PBundyra", "tenzen-y", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1166]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2023-08-09T06:20:33Z
-- **Updated**: 2023-09-27T12:22:24Z
-- **Closed**: 2023-09-27T12:22:24Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 8
+# Issue #1047: Revisit `pkg/util/maps` and `pkg/util/slices` after switching to go 1.21
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 [Go 1.21](https://tip.golang.org/doc/go1.21) some cages that could simplify our `slices` and `maps` like:
@@ -36,48 +40,43 @@ The new [maps](https://tip.golang.org/pkg/maps/) package provides several common
 
 **Why is this needed**:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-09T13:32:41Z
+- 2023-08-09T06:20:33Z · @trasc labels: added `kind/cleanup`
+- 2023-08-09T06:42:33Z · @trasc referenced in PR [#1039](https://github.com/kubernetes-sigs/kueue/pull/1039)
+
+### 2023-08-09T13:32:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1671335761)
 
 Sounds exciting!
 
 Although I would prefer to wait for 1.21.1 to be released before we upgrade. Ideally k/k also moves.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2023-09-18T13:56:34Z
+### 2023-09-18T13:56:34Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1723476823)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-18T18:18:01Z
+- 2023-09-18T13:56:35Z · @k8s-ci-robot assigned @PBundyra
+
+### 2023-09-18T18:18:01Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1724140069)
 
 I asked some sig-architecture folks, and there doesn't seem to be a date for upgrading k/k to golang 1.21
 
 Since 1.21.1 was already released, I'm ok upgrading kueue now.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-27T07:47:00Z
+- 2023-09-20T09:56:28Z · @PBundyra referenced in PR [#1141](https://github.com/kubernetes-sigs/kueue/pull/1141)
+- 2023-09-26T16:12:28Z · @PBundyra referenced in PR [#1166](https://github.com/kubernetes-sigs/kueue/pull/1166)
+- 2023-09-27T07:45:31Z · @k8s-ci-robot closed this (completed)
+
+### 2023-09-27T07:47:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1736878672)
 
 /reopen
 
 I think `slices` still remain.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-09-27T07:47:05Z
+- 2023-09-27T07:47:04Z · @k8s-ci-robot reopened this
+- 2023-09-27T07:47:05Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1736878759)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1736878672):
-
->/reopen
->
->I think `slices` still remain.
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2023-09-27T08:55:57Z
+### 2023-09-27T08:55:57Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1736987909)
 
 > /reopen
 > 
@@ -85,7 +84,7 @@ Instructions for interacting with me using PR comments are available [here](http
 
 I've gone through ```slices``` and didn't find anything that can be useful for our current use cases
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-27T12:22:20Z
+### 2023-09-27T12:22:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1737284877)
 
 > > /reopen
 > > I think `slices` still remain.
@@ -95,23 +94,5 @@ I've gone through ```slices``` and didn't find anything that can be useful for o
 I see. Thank you!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-09-27T12:22:24Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1737284877):
-
->> > /reopen
->> > I think `slices` still remain.
->> 
->> I've gone through `slices` and didn't find anything that can be useful for our current use cases
->
->I see. Thank you!
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-09-27T12:22:24Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1047#issuecomment-1737284967)
+- 2023-09-27T12:22:24Z · @k8s-ci-robot closed this (completed)

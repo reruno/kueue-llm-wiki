@@ -1,23 +1,29 @@
-# Issue #7033: [flaky test] MultiKueue Should run an ElasticJob on worker if admitted
-
-**Summary**: [flaky test] MultiKueue Should run an ElasticJob on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7033
-
-**Last updated**: 2025-09-30T09:02:20Z
-
+---
+kind: issue
+number: 7033
+title: "[flaky test] MultiKueue Should run an ElasticJob on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7033"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-29T07:07:53Z
+updated: 2025-09-30T09:02:20Z
+closed: 2025-09-30T09:02:20Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mbobrovskyi", "mimowo", "mszadkow"]
+mentioned: ["ichekrygin", "mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7068]
+reactions: 1
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-29T07:07:53Z
-- **Updated**: 2025-09-30T09:02:20Z
-- **Closed**: 2025-09-30T09:02:20Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #7033: [flaky test] MultiKueue Should run an ElasticJob on worker if admitted
 
 ## Description
 
@@ -66,25 +72,32 @@ ci
   Timeline >>
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T07:08:01Z
+- 2025-09-29T07:07:55Z · @mimowo labels: added `kind/bug`
+- 2025-09-29T07:07:56Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-09-29T07:08:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3345343740)
 
 cc @ichekrygin ptal
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T11:05:37Z
+- 2025-09-29T07:10:01Z · @mimowo referenced in PR [#6445](https://github.com/kubernetes-sigs/kueue/pull/6445)
+
+### 2025-09-29T11:05:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3346338999)
 
 cc @mszadkow @mbobrovskyi ptal too
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T12:06:59Z
+### 2025-09-29T12:06:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3346578410)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7048/pull-kueue-test-integration-multikueue-main/1972632311891496960
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-29T12:19:18Z
+- 2025-09-29T12:07:21Z · @IrvingMg referenced in PR [#7048](https://github.com/kubernetes-sigs/kueue/pull/7048)
+
+### 2025-09-29T12:19:18Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3346632947)
 
 cc @ichekrygin
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-09-29T12:20:23Z
+### 2025-09-29T12:20:23Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3346637040)
 
 What I found interesting is that during the test the Job was stopped:
 ```
@@ -106,7 +119,7 @@ What I found interesting is that during the test the Job was stopped:
 
 I am not sure this should happen with ElasticJob
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-09-29T12:23:22Z
+### 2025-09-29T12:23:22Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3346647241)
 
 I was able to reproduce the flakiness locally quite easily, couple of repeats and it happens.
 It matches above observation bc, this is not "job not found" rather one line further:
@@ -123,14 +136,14 @@ Summarizing 1 Failure:
   /Users/michal_szadkowski/workspace/kueue/test/integration/multikueue/jobs_test.go:1795
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T12:31:28Z
+### 2025-09-29T12:31:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3346674365)
 
 Ok, it would be good to understand if this:
 1. represents just a test flake
 2. represents a prod code issue which can be fixed within the current design
 3. represents a prod code issue which requires a design change
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-29T15:02:43Z
+### 2025-09-29T15:02:43Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3347506215)
 
 I am having hard time to reproduce this issue.
 
@@ -140,7 +153,7 @@ I ran multiple times (in IDE) back-to-back (individual test-case "It", as well a
 
 Is there a specific test command that triggers this?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T15:20:16Z
+### 2025-09-29T15:20:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3347616877)
 
 I repro locally just by wrapping with the for loop:
 
@@ -154,7 +167,7 @@ INTEGRATION_TARGET=./test/integration/multikueue make test-integration | tee out
 ```
 plus I disable the ContinueOnFailure
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T15:22:55Z
+### 2025-09-29T15:22:55Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3347627317)
 
 I have a hypothesis that in this part:
 
@@ -164,14 +177,14 @@ the call `g.Expect(workloadslicing.Finish(manager.ctx, manager.client, oldWorklo
 
 may cascade to the worker1 cluster, before the replacement workload on the worker1 cluster is admitted.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-09-29T15:27:34Z
+### 2025-09-29T15:27:34Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3347645995)
 
 For me it works like this:
 export `KUBEBUILDER_ASSETS`
 go to `test/integration/multikueue`
 run: `ginkgo --race -r --procs=4 --focus "Should run an ElasticJob on worker if admitted" --repeat=10`
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-29T15:34:20Z
+### 2025-09-29T15:34:20Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3347690518)
 
 > I have a hypothesis that in this part:
 
@@ -194,8 +207,15 @@ I think I got those 2 steps out of order. In "production" code scheduler:
 Since we are not using (enabled) scheduler in this test case - those steps are "emulated".
 Still digging into this.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T15:34:21Z
+### 2025-09-29T15:34:21Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7033#issuecomment-3347690575)
 
 If the fix is involving I would like to consider temporarily disabling the test so that it does not interfere with the release process tomorrow, and re-enable along with the fix.
 
 EDIT: to disable temporarily we could either use `ginkgo.XIt` of `ginkgo.Skip`
+
+- 2025-09-29T16:53:28Z · @mimowo referenced in PR [#7017](https://github.com/kubernetes-sigs/kueue/pull/7017)
+- 2025-09-29T16:54:17Z · @mimowo referenced in PR [#6852](https://github.com/kubernetes-sigs/kueue/pull/6852)
+- 2025-09-29T17:20:39Z · @ichekrygin referenced in PR [#7062](https://github.com/kubernetes-sigs/kueue/pull/7062)
+- 2025-09-29T21:39:20Z · @ichekrygin referenced in issue [#7065](https://github.com/kubernetes-sigs/kueue/issues/7065)
+- 2025-09-29T22:32:43Z · @ichekrygin referenced in PR [#7068](https://github.com/kubernetes-sigs/kueue/pull/7068)
+- 2025-09-30T09:02:20Z · @k8s-ci-robot closed this (completed)

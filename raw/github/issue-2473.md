@@ -1,31 +1,31 @@
-# Issue #2473: Panic when FairSharing is enabled without preemption
-
-**Summary**: Panic when FairSharing is enabled without preemption
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2473
-
-**Last updated**: 2024-06-24T14:38:25Z
-
+---
+kind: issue
+number: 2473
+title: "Panic when FairSharing is enabled without preemption"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2473"
+state: closed
+state_reason: completed
+author: xmolitann
+author_association: NONE
+created: 2024-06-24T09:12:19Z
+updated: 2024-06-24T14:38:25Z
+closed: 2024-06-24T14:38:23Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mbobrovskyi", "xmolitann"]
+mentioned: ["xmolitann"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@xmolitann](https://github.com/xmolitann)
-- **Created**: 2024-06-24T09:12:19Z
-- **Updated**: 2024-06-24T14:38:25Z
-- **Closed**: 2024-06-24T14:38:23Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #2473: Panic when FairSharing is enabled without preemption
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When I enable FairSharing without preemption, I'm getting a `Observed a panic: "invalid memory address or nil pointer dereference" (runtime error: invalid memory address or nil pointer dereference)`. This happens even when there are no Workloads that would match the configuration.  See included logs [kueue-controller-manager.json](https://github.com/user-attachments/files/15952629/kueue-controller-manager.json) This also happens on both images: `gcr.io/k8s-staging-kueue/kueue:v20240619-v0.7.0-8-gaa682c90` and `gcr.io/k8s-staging-kueue/kueue:v0.7.0`
@@ -281,40 +281,31 @@ spec:
 - Install tools: ArgoCD
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-24T11:43:26Z
+- 2024-06-24T09:12:19Z · @xmolitann labels: added `kind/bug`
+
+### 2024-06-24T11:43:26Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2473#issuecomment-2186379836)
 
 Looks like this is already fixed by #2439.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-24T12:13:51Z
+### 2024-06-24T12:13:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2473#issuecomment-2186436971)
 
 @xmolitann could you try `gcr.io/k8s-staging-kueue/kueue:v20240621-v0.7.0-13-ge0b028d3`?
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-24T13:15:54Z
+### 2024-06-24T13:15:54Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2473#issuecomment-2186560507)
 
 > @xmolitann could you try `gcr.io/k8s-staging-kueue/kueue:v20240621-v0.7.0-13-ge0b028d3`?
 
 Thanks, that works! Does that tag also include fix for [https://github.com/kubernetes-sigs/kueue/issues/2391](https://github.com/kubernetes-sigs/kueue/issues/2391) ?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-24T14:37:56Z
+### 2024-06-24T14:37:56Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2473#issuecomment-2186738602)
 
 yes, the build is from Friday, so it contains both fixes.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-24T14:38:18Z
+### 2024-06-24T14:38:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2473#issuecomment-2186739375)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-24T14:38:24Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2473#issuecomment-2186739375):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-24T14:38:23Z · @k8s-ci-robot closed this (completed)
+- 2024-06-24T14:38:24Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2473#issuecomment-2186739551)

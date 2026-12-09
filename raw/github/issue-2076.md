@@ -1,23 +1,29 @@
-# Issue #2076: Command line tool for clusterqueue/localqueue/workload listing and management
-
-**Summary**: Command line tool for clusterqueue/localqueue/workload listing and management
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2076
-
-**Last updated**: 2024-06-17T18:38:55Z
-
+---
+kind: issue
+number: 2076
+title: "Command line tool for clusterqueue/localqueue/workload listing and management"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2076"
+state: closed
+state_reason: completed
+author: mwielgus
+author_association: MEMBER
+created: 2024-04-26T08:57:43Z
+updated: 2024-06-17T18:38:55Z
+closed: 2024-06-17T18:38:54Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mbobrovskyi", "mwielgus", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2093]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwielgus](https://github.com/mwielgus)
-- **Created**: 2024-04-26T08:57:43Z
-- **Updated**: 2024-06-17T18:38:55Z
-- **Closed**: 2024-06-17T18:38:54Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #2076: Command line tool for clusterqueue/localqueue/workload listing and management
 
 ## Description
 
@@ -41,27 +47,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-01T18:41:42Z
+- 2024-04-26T08:57:43Z · @mwielgus labels: added `kind/feature`
+- 2024-04-29T09:48:55Z · @mwielgus referenced in PR [#2093](https://github.com/kubernetes-sigs/kueue/pull/2093)
+- 2024-05-01T18:40:56Z · @k8s-ci-robot closed this (completed)
+
+### 2024-05-01T18:41:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2076#issuecomment-2088905722)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-05-01T18:41:46Z
+- 2024-05-01T18:41:46Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2076#issuecomment-2088905794)
+- 2024-05-01T18:41:46Z · @k8s-ci-robot reopened this
+- 2024-05-02T06:44:14Z · @tenzen-y referenced in issue [#2115](https://github.com/kubernetes-sigs/kueue/issues/2115)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2076#issuecomment-2088905722):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-02T08:48:50Z
+### 2024-05-02T08:48:50Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2076#issuecomment-2089926993)
 
 - [x] #2112
 - [x] #2113
@@ -80,24 +80,11 @@ Instructions for interacting with me using PR comments are available [here](http
 - [x] #2314
 - [x] #2346
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-17T18:38:50Z
+### 2024-06-17T18:38:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2076#issuecomment-2174170032)
 
 /close
 
 All tasks are completed
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-17T18:38:54Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2076#issuecomment-2174170032):
-
->/close
->
->All tasks are completed
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-17T18:38:54Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2076#issuecomment-2174170530)
+- 2024-06-17T18:38:54Z · @k8s-ci-robot closed this (completed)

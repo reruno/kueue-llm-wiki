@@ -1,23 +1,29 @@
-# Issue #162: Do workload.NewInfo once when inserting updating
-
-**Summary**: Do workload.NewInfo once when inserting updating
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/162
-
-**Last updated**: 2022-08-08T03:47:04Z
-
+---
+kind: issue
+number: 162
+title: "Do workload.NewInfo once when inserting updating"
+url: "https://github.com/kubernetes-sigs/kueue/issues/162"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-03-29T18:37:55Z
+updated: 2022-08-08T03:47:04Z
+closed: 2022-08-08T03:46:18Z
+labels: ["good first issue", "help wanted", "lifecycle/stale", "kind/cleanup"]
+milestone: null
+assignees: ["nayihz"]
+participants: ["ahg-g", "alculquicondor", "denkensk", "kerthcet", "nayihz"]
+mentioned: ["denkensk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-03-29T18:37:55Z
-- **Updated**: 2022-08-08T03:47:04Z
-- **Closed**: 2022-08-08T03:46:18Z
-- **Labels**: `good first issue`, `help wanted`, `lifecycle/stale`, `kind/cleanup`
-- **Assignees**: [@nayihz](https://github.com/nayihz)
-- **Comments**: 9
+# Issue #162: Do workload.NewInfo once when inserting updating
 
 ## Description
 
@@ -34,99 +40,49 @@ Then we need a better solution
 
 The peformance of the event handlers is key to keep the cache up to date.
 
-## Discussion
+## Timeline
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2022-03-30T07:08:14Z
+- 2022-03-29T18:37:56Z · @alculquicondor labels: added `kind/cleanup`
 
- I also found that we repeatedly call `NewInfo` in `ClusterQueue` and `Queue` when `addOrUpdateWorkload`.  :)
+### 2022-03-30T07:08:14Z · @denkensk commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1082708176)
+
+I also found that we repeatedly call `NewInfo` in `ClusterQueue` and `Queue` when `addOrUpdateWorkload`.  :)
 
 > Unless we want to store other information, such as last scheduling attempt
 
 Yes. will add last scheduling attempt timestamp. Can you provide a function to sync some old info to the new workload info if we want to call `NewInfo` in manager ？like check if exist and partly deep copy?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-30T13:56:36Z
+### 2022-03-30T13:56:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1083173120)
 
 We could add some "recalculate" method in Info that doesn't touch queueing data
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-05-04T04:59:46Z
+### 2022-05-04T04:59:46Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1116930073)
 
 /good-first-issue
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-05-04T04:59:47Z
+- 2022-05-04T04:59:47Z · @k8s-ci-robot (bot): @ahg-g: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any co… · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1116930086)
+- 2022-05-04T04:59:48Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
+- 2022-05-04T14:05:57Z · @alculquicondor referenced in issue [#231](https://github.com/kubernetes-sigs/kueue/issues/231)
+- 2022-05-05T18:14:14Z · @alculquicondor referenced in PR [#245](https://github.com/kubernetes-sigs/kueue/pull/245)
 
-@ahg-g: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/162):
-
->/good-first-issue
->/help
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@nayihz](https://github.com/nayihz) — 2022-05-10T03:31:59Z
+### 2022-05-10T03:31:59Z · @nayihz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1121847947)
 
 I would like to work on it.
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2022-08-08T03:41:09Z
+- 2022-05-10T03:32:00Z · @k8s-ci-robot assigned @nayihz
+- 2022-05-10T14:03:41Z · @nayihz referenced in PR [#257](https://github.com/kubernetes-sigs/kueue/pull/257)
+- 2022-08-08T03:41:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs. This bot triages issues and PRs according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d o… · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1207627457)
+- 2022-08-08T03:41:10Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.
-
-This bot triages issues and PRs according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue or PR as fresh with `/remove-lifecycle stale`
-- Mark this issue or PR as rotten with `/lifecycle rotten`
-- Close this issue or PR with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-08T03:46:09Z
+### 2022-08-08T03:46:09Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1207629356)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-08-08T03:46:19Z
+- 2022-08-08T03:46:18Z · @k8s-ci-robot closed this (completed)
+- 2022-08-08T03:46:19Z · @k8s-ci-robot (bot): @kerthcet: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1207629432)
 
-@kerthcet: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1207629356):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-08T03:47:03Z
+### 2022-08-08T03:47:03Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/162#issuecomment-1207629692)
 
 As we merged https://github.com/kubernetes-sigs/kueue/pull/257.

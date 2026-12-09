@@ -1,30 +1,32 @@
-# Issue #2446: Flaky e2e test for MultiKueue
-
-**Summary**: Flaky e2e test for MultiKueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2446
-
-**Last updated**: 2024-06-20T18:31:26Z
-
+---
+kind: issue
+number: 2446
+title: "Flaky e2e test for MultiKueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2446"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-06-19T12:01:55Z
+updated: 2024-06-20T18:31:26Z
+closed: 2024-06-20T18:31:24Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-06-19T12:01:55Z
-- **Updated**: 2024-06-20T18:31:26Z
-- **Closed**: 2024-06-20T18:31:24Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #2446: Flaky e2e test for MultiKueue
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 /kind flake
 
 **What happened**:
@@ -47,21 +49,26 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-19T12:15:17Z
+- 2024-06-19T12:01:55Z · @PBundyra labels: added `kind/bug`
+- 2024-06-19T12:01:57Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-06-19T12:15:17Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2446#issuecomment-2178550710)
 
 I'm not sure that it's kueue error.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-19T19:52:21Z
+### 2024-06-19T19:52:21Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2446#issuecomment-2179380202)
 
 Looks like it's limitation to running max count of parallel jobs.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-20T09:15:31Z
+### 2024-06-20T09:15:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2446#issuecomment-2180205575)
 
 I'm not very familiar with this part of [test-infra](https://github.com/kubernetes/test-infra), but maybe we can use the occurrences like this as potential motivation to increase the number of nodes in the cluster? cc @alculquicondor
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-20T18:31:20Z
+- 2024-06-20T12:20:57Z · @mbobrovskyi referenced in PR [#2456](https://github.com/kubernetes-sigs/kueue/pull/2456)
+
+### 2024-06-20T18:31:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2446#issuecomment-2181296004)
 
 Uhm.... this is about the number of nodes in the test-infra cluster, not our tests' kind clusters.
 
@@ -69,20 +76,5 @@ There isn't much we can do from our side.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-20T18:31:25Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2446#issuecomment-2181296004):
-
->Uhm.... this is about the number of nodes in the test-infra cluster, not our tests' kind clusters.
->
->There isn't much we can do from our side.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-20T18:31:25Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2446#issuecomment-2181296142)
+- 2024-06-20T18:31:25Z · @k8s-ci-robot closed this (completed)

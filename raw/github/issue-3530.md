@@ -1,23 +1,29 @@
-# Issue #3530: Rename the reason for Evicted condition for deactivated workloads: WorkloadInactive -> Deactivated
-
-**Summary**: Rename the reason for Evicted condition for deactivated workloads: WorkloadInactive -> Deactivated
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3530
-
-**Last updated**: 2024-11-21T12:04:56Z
-
+---
+kind: issue
+number: 3530
+title: "Rename the reason for Evicted condition for deactivated workloads: WorkloadInactive -> Deactivated"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3530"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-14T08:42:57Z
+updated: 2024-11-21T12:04:56Z
+closed: 2024-11-21T12:04:56Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: ["mbobrovskyi", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3593]
+reactions: 2
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-14T08:42:57Z
-- **Updated**: 2024-11-21T12:04:56Z
-- **Closed**: 2024-11-21T12:04:56Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #3530: Rename the reason for Evicted condition for deactivated workloads: WorkloadInactive -> Deactivated
 
 ## Description
 
@@ -35,16 +41,22 @@ Deprecate but continue supporting the old one for backwards- compatibility. We n
 - this is a reason for Evicted=True, so Deactivated reads better
 - by analogy to Reactivated
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-14T08:43:08Z
+- 2024-11-14T08:42:57Z · @mimowo labels: added `kind/feature`
+
+### 2024-11-14T08:43:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3530#issuecomment-2475736876)
 
 cc @PBundyra @mbobrovskyi @tenzen-y
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-11-14T09:01:32Z
+### 2024-11-14T09:01:32Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3530#issuecomment-2475775010)
 
 SGTM
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-19T13:57:54Z
+### 2024-11-19T13:57:54Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3530#issuecomment-2485795151)
 
 /assign
+
+- 2024-11-19T13:57:56Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-11-19T15:49:57Z · @mbobrovskyi referenced in PR [#3593](https://github.com/kubernetes-sigs/kueue/pull/3593)
+- 2024-11-21T12:04:56Z · @k8s-ci-robot closed this (completed)

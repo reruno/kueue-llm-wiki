@@ -1,31 +1,31 @@
-# Issue #4445: Helm cannot automatically detect the latest version of the chart in registry.k8s.io
-
-**Summary**: Helm cannot automatically detect the latest version of the chart in registry.k8s.io
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4445
-
-**Last updated**: 2025-03-18T04:02:24Z
-
+---
+kind: issue
+number: 4445
+title: "Helm cannot automatically detect the latest version of the chart in registry.k8s.io"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4445"
+state: closed
+state_reason: completed
+author: nojnhuh
+author_association: MEMBER
+created: 2025-03-01T00:32:23Z
+updated: 2025-03-18T04:02:24Z
+closed: 2025-03-14T10:13:49Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "nojnhuh", "tenzen-y"]
+mentioned: ["kannon92", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7877]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nojnhuh](https://github.com/nojnhuh)
-- **Created**: 2025-03-01T00:32:23Z
-- **Updated**: 2025-03-18T04:02:24Z
-- **Closed**: 2025-03-14T10:13:49Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #4445: Helm cannot automatically detect the latest version of the chart in registry.k8s.io
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -71,9 +71,14 @@ I'm reasonably certain the issue is the leading "v" in the tag names on the Helm
     version.BuildInfo{Version:"v3.17.1", GitCommit:"980d8ac1939e39138101364400756af2bdee1da5", GitTreeState:"", GoVersion:"go1.24.0"}
     ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-13T21:54:47Z
+- 2025-03-01T00:32:23Z · @nojnhuh labels: added `kind/bug`
+- 2025-03-01T01:05:03Z · @nojnhuh referenced in kubernetes-sigs/dra-example-driver PR [#81](https://github.com/kubernetes-sigs/dra-example-driver/pull/81)
+- 2025-03-09T17:20:12Z · @nojnhuh referenced in kubernetes-sigs/dra-example-driver PR [#83](https://github.com/kubernetes-sigs/dra-example-driver/pull/83)
+- 2025-03-13T20:53:55Z · @nojnhuh referenced in kubernetes/k8s.io PR [#7871](https://github.com/kubernetes/k8s.io/pull/7871)
+
+### 2025-03-13T21:54:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4445#issuecomment-2722773688)
 
 Thank you for reporting this!
 @mimowo What about promoting additional tags to align Helm specification in https://github.com/kubernetes/k8s.io/blob/6e5ebe6c15d81e5674416bc93dc0968d5a613a15/registry.k8s.io/images/charts/images.yaml#L4-L9 like
@@ -89,21 +94,24 @@ Thank you for reporting this!
 
 And we promote only tag without `v` prefix for the next release like `"sha256:xyz": ["0.11.0"]`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T07:16:24Z
+### 2025-03-14T07:16:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4445#issuecomment-2723837806)
 
 +1, good idea, and moving forward would we only publish without "v" or both?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-14T07:20:31Z
+### 2025-03-14T07:20:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4445#issuecomment-2723843172)
 
 > +1, good idea, and moving forward would we only publish without "v" or both?
 
 Since the v0.11.0, only without `v` is enough, IMO
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T07:32:49Z
+### 2025-03-14T07:32:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4445#issuecomment-2723865548)
 
 sgtm
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-14T10:16:38Z
+- 2025-03-14T10:09:14Z · @tenzen-y referenced in kubernetes/k8s.io PR [#7877](https://github.com/kubernetes/k8s.io/pull/7877)
+- 2025-03-14T10:13:49Z · @k8s-ci-robot closed this (completed)
+
+### 2025-03-14T10:16:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4445#issuecomment-2724244556)
 
 I verified this works fine :)
 
@@ -132,7 +140,12 @@ type: application
 version: v0.10.2
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-18T04:02:23Z
+### 2025-03-18T04:02:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4445#issuecomment-2731555587)
 
 I know JobSet uses the same mechanism for Helm Chart.
 So, @kannon92 is probably interested in this.
+
+- 2025-04-15T07:56:52Z · @yankay referenced in kubernetes/k8s.io PR [#7985](https://github.com/kubernetes/k8s.io/pull/7985)
+- 2025-04-15T10:05:30Z · @yankay referenced in kubernetes/k8s.io PR [#7986](https://github.com/kubernetes/k8s.io/pull/7986)
+- 2025-08-29T14:43:25Z · @tenzen-y referenced in kubernetes/k8s.io PR [#8453](https://github.com/kubernetes/k8s.io/pull/8453)
+- 2026-01-28T00:25:20Z · @andreyvelich referenced in kubernetes-sigs/lws issue [#738](https://github.com/kubernetes-sigs/lws/issues/738)

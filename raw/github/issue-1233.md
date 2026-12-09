@@ -1,27 +1,31 @@
-# Issue #1233: Inject tolerations from ResourceFlavors
-
-**Summary**: Inject tolerations from ResourceFlavors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1233
-
-**Last updated**: 2023-12-12T15:01:04Z
-
+---
+kind: issue
+number: 1233
+title: "Inject tolerations from ResourceFlavors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1233"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-20T16:34:27Z
+updated: 2023-12-12T15:01:04Z
+closed: 2023-12-12T15:01:04Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "tenzen-y", "trasc"]
+mentioned: ["mwielgus", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1248, 1443]
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-20T16:34:27Z
-- **Updated**: 2023-12-12T15:01:04Z
-- **Closed**: 2023-12-12T15:01:04Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 12
+# Issue #1233: Inject tolerations from ResourceFlavors
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,32 +51,34 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-20T16:35:28Z
+- 2023-10-20T16:34:27Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-10-20T16:35:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1773052154)
 
 @trasc I think the ResourceFlavor API is the best place to put these tolerations, as it goes beyond ProvisioningRequest.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-20T16:36:06Z
+### 2023-10-20T16:36:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1773052932)
 
 cc @mwielgus
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-20T20:13:29Z
+### 2023-10-20T20:13:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1773338482)
 
 How does the kueue pass tolerations's `operator` from resourceFravor to jobs?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-20T20:16:44Z
+### 2023-10-20T20:16:44Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1773341861)
 
 this would be a new field `tolerations`, in addition to the existing `nodeTaints`.
 The `tolerations` would include an `operator`.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-20T20:19:23Z
+### 2023-10-20T20:19:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1773344585)
 
 > this would be a new field `tolerations`, in addition to the existing `nodeTaints`. The `tolerations` would include an `operator`.
 
 Ah, this feature aims to extend the ResourceFlavor API by adding a `tolerations` field. Thanks.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-23T08:23:39Z
+### 2023-10-23T08:23:39Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1774672853)
 
 > @trasc I think the ResourceFlavor API is the best place to put these toleration, as it goes beyond ProvisioningRequest.
 
@@ -80,7 +86,7 @@ On the other hand, talking strictly about provisioning ACC, when changing the co
 
 But I don't have any strong feelings on any of the approaches.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-23T14:35:28Z
+### 2023-10-23T14:35:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1775348133)
 
 > the provisioning admission check controller might need to check the flavors assigned (have a whitelist or something)
 
@@ -94,7 +100,7 @@ Maybe we can do it as part of this effort.
 
 I agree that it looks simpler, but in ResourceFlavor seems more universally useful.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-23T14:50:35Z
+### 2023-10-23T14:50:35Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1775380756)
 
 > Don't we already do that for injecting node selectors into the template?
 
@@ -104,35 +110,27 @@ It's done in order to add the node selectors in the pod templates, but there is 
 
 This could be helpful, but maybe in another issue.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-23T15:35:31Z
+### 2023-10-23T15:35:31Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1775475846)
 
 > It's done in order to add the node selectors in the pod templates, but there is no decision in terms of I "like" this flavor or not.
 
 The tolerations would behave the same way. There is not decision at this point, just injection. The decision is already done by the kueue scheduler.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-24T06:46:07Z
+### 2023-10-24T06:46:07Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1776622152)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-08T17:35:07Z
+- 2023-10-24T06:46:09Z · @k8s-ci-robot assigned @trasc
+- 2023-10-24T11:49:55Z · @trasc referenced in PR [#1248](https://github.com/kubernetes-sigs/kueue/pull/1248)
+- 2023-10-25T14:46:00Z · @k8s-ci-robot closed this (completed)
+
+### 2023-12-08T17:35:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1847571722)
 
 /reopen 
 
 We need to add documentation about this feature.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-12-08T17:35:12Z
-
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1847571722):
-
->/reopen 
->
->We need to add documentation about this feature.
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-12-08T17:35:11Z · @k8s-ci-robot reopened this
+- 2023-12-08T17:35:12Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1233#issuecomment-1847571808)
+- 2023-12-12T14:20:37Z · @trasc referenced in PR [#1443](https://github.com/kubernetes-sigs/kueue/pull/1443)
+- 2023-12-12T15:01:04Z · @k8s-ci-robot closed this (completed)

@@ -1,30 +1,31 @@
-# Issue #1726: Job gets admitted, but is never un-suspended.
-
-**Summary**: Job gets admitted, but is never un-suspended.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1726
-
-**Last updated**: 2024-02-23T15:14:03Z
-
+---
+kind: issue
+number: 1726
+title: "Job gets admitted, but is never un-suspended."
+url: "https://github.com/kubernetes-sigs/kueue/issues/1726"
+state: closed
+state_reason: completed
+author: xmolitann
+author_association: NONE
+created: 2024-02-13T13:26:29Z
+updated: 2024-02-23T15:14:03Z
+closed: 2024-02-23T15:14:03Z
+labels: ["kind/bug", "triage/needs-information"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mimowo", "tenzen-y", "trasc", "xmolitann"]
+mentioned: ["mimowo", "trasc", "xmolitann"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1732]
+reactions: 0
+comments: 40
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@xmolitann](https://github.com/xmolitann)
-- **Created**: 2024-02-13T13:26:29Z
-- **Updated**: 2024-02-23T15:14:03Z
-- **Closed**: 2024-02-23T15:14:03Z
-- **Labels**: `kind/bug`, `triage/needs-information`
-- **Assignees**: _none_
-- **Comments**: 40
+# Issue #1726: Job gets admitted, but is never un-suspended.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -529,14 +530,16 @@ I guess that's all, let me know if you need some more information and I will hap
 - Kernel (e.g. `uname -a`): 5.15.0-79-generic
 - Install tools: Helm v3.11.2, Kustomize v5.0.4-0.20230601165947-6ce0bf390ce3
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-13T14:07:04Z
+- 2024-02-13T13:26:29Z · @xmolitann labels: added `kind/bug`
+
+### 2024-02-13T14:07:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941597774)
 
 cc @mimowo @trasc 
 for ideas
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-13T14:10:48Z
+### 2024-02-13T14:10:48Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941604817)
 
 Can you tell me how many characters did the job name have?
 I wonder if it's something related to that.
@@ -545,29 +548,29 @@ EDIT:
 I suppose it's `ml-job-annotator-gt-webface-gpu`, which is 31 characters.
 This is pretty low, compared to the size limit of 63 for CRD names.
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-02-13T14:13:36Z
+### 2024-02-13T14:13:36Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941610313)
 
 `ml-job-annotator-gt-webface-gpu` which is 31
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-13T14:14:00Z
+### 2024-02-13T14:14:00Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941610999)
 
 Also, it might be helpful if you could show as the output for 
 `kubectl describe workloads/<workload_name>` and  `kubectl describe jobs/<job_name>`
 EDIT; as this commands will also give us events
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-13T14:14:49Z
+### 2024-02-13T14:14:49Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941612507)
 
 > Also, it might be helpful if you could show as the output for `kubectl describe workloads/<workload_name>` and `kubectl describe jobs/<job_name>`
 
 Maybe the full yaml of the workload is better
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-13T14:15:43Z
+### 2024-02-13T14:15:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941614046)
 
 > Maybe the full yaml of the workload is better
 
 this can be handy as well `kubectl get workloads/<workload_name> -oyaml`
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-02-13T14:17:43Z
+### 2024-02-13T14:17:43Z · @xmolitann commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941617815)
 
 Heres the workload, but unfortunately, I no longer have the job and our cluster is fully booked atm. :(
 
@@ -817,27 +820,27 @@ metadata:
   resourceVersion: ""
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-13T14:27:01Z
+### 2024-02-13T14:27:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941636119)
 
 The pod template in the workload differs from the pod template for the job, for example in this line `facekit face_annotator multiface ${WORKLOAD_ARGS} --processes` (20 vs 30).
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-13T14:30:16Z
+### 2024-02-13T14:30:16Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941641976)
 
 But Kueue should be deleting those unmatching Workloads and create a new one. There is no deletion timestamp in the shared yaml (assuming it's the latest state).
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-13T14:33:51Z
+### 2024-02-13T14:33:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941648515)
 
 The Workload does not have a finalizer, meaning that Kueue removed it, but it somehow didn't call Delete? Or it did and it failed?
 
 Do you see any log lines like: `deleting not matching workload` or `Deleted not matching workload`?
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-02-13T14:36:36Z
+### 2024-02-13T14:36:36Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941653456)
 
 > The pod template in the workload differs from the pod template for the job, for example in this line `facekit face_annotator multiface ${WORKLOAD_ARGS} --processes` (20 vs 30).
 
 Sorry, there were some edits afterwards from the developer, but nothing major shouldn't have changed
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-02-13T14:38:46Z
+### 2024-02-13T14:38:46Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941657455)
 
 > The Workload does not have a finalizer, meaning that Kueue removed it, but it somehow didn't call Delete? Or it did and it failed?
 > 
@@ -845,15 +848,15 @@ Sorry, there were some edits afterwards from the developer, but nothing major sh
 
 No logs containing `not matching`
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-13T14:41:57Z
+### 2024-02-13T14:41:57Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941664791)
 
 Indeed the workload is not matching the job and it should be deleted  but is not since it has no owner ref pointing to the job... , maybe the workload is left over from an older job with the same name potentially deleted wit `--cascade=orphan`.
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-02-13T14:43:35Z
+### 2024-02-13T14:43:35Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941670469)
 
 I will reply with fresh job+workload definitions, so they are 100% matching. Sorry if I caused any confusion so far.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-13T15:06:54Z
+### 2024-02-13T15:06:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941724788)
 
 Unfortunately, if you don't specify a cascade option for Job, `orphan` is the default :(
 Which could lead to this situation.
@@ -864,51 +867,55 @@ But let's leave this investigation for now.
 
 /triage needs-information
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-13T15:13:04Z
+- 2024-02-13T15:06:57Z · @k8s-ci-robot labels: added `triage/needs-information`
+
+### 2024-02-13T15:13:04Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941750690)
 
 > Unfortunately, if you don't specify a cascade option for Job, `orphan` is the default :(
 
 I think it should be background.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-13T15:29:33Z
+### 2024-02-13T15:29:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941785074)
 
 Job is the only k8s API that uses orphan as default, instead of background... I know, pretty bad, but we can't change it, because of backwards compatibility.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-13T16:23:30Z
+### 2024-02-13T16:23:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941941881)
 
 `kubectl delete` uses `background` by default. How did you (or your user) delete the old Job?
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-02-13T16:26:05Z
+### 2024-02-13T16:26:05Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1941946922)
 
 via `k9s` `ctrl+d` which defaults to `Background`. I will post the new job+workload tomorrow, sorry for the delay.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T08:01:51Z
+- 2024-02-14T07:58:28Z · @mimowo referenced in PR [#1732](https://github.com/kubernetes-sigs/kueue/pull/1732)
+
+### 2024-02-14T08:01:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1943249962)
 
 > I will reply with fresh job+workload definitions, so they are 100% matching. Sorry if I caused any confusion so far.
 
 Thanks, this will be great. IIUC the current hypothesis is that the job got deleted, the workload stayed, and the job was recreated by the user with a slightly different pod spec, causing the issue. It would be good to confirm the scenario.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T11:00:49Z
+### 2024-02-14T11:00:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1943533324)
 
 I got slack confirmation from @trasc that deleting a job with `--cascade=orphan` and recreating (I assume with slightly different spec) leads to the observed behavior. In that case I'm wondering if as a fix we could detect this situation (the target workload has a non-existing job owner) and recreate the workload.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-14T14:10:08Z
+### 2024-02-14T14:10:08Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1943843158)
 
 @xmolitann Could you confirm if that happened? And if so, what was the motivation to use `--cascade=orphan`? We are not sure what the correct behavior should be. Options are:
 1. Create a new workload with a new name, to avoid the collision
 2. Inherit the existing workload. this would have the effect that the job would preserve its place in the queue, or be directly unsuspended, if the workload is admitted.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T14:27:35Z
+### 2024-02-14T14:27:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1943893515)
 
 How about not inheriting but recreating the workload, so that there is still maintain equivalence between the job and the workload
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-02-14T16:08:16Z
+### 2024-02-14T16:08:16Z · @xmolitann commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944142846)
 
 > I got slack confirmation from @trasc that deleting a job with `--cascade=orphan` and recreating (I assume with slightly different spec) leads to the observed behavior. In that case I'm wondering if as a fix we could detect this situation (the target workload has a non-existing job owner) and recreate the workload.
 
 I can confirm this, because when I delete the job with `background`, the workloads gets deleted as well, I can then re-submit the jobs and pod gets admitted. When I delete it with `orphan`, what you are mentioning happens. So this is rather user error than bug, sorry for confusion. What to do with this behavior I will leave up to you. I guess more verbose error message would be fine.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T16:42:39Z
+### 2024-02-14T16:42:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944206289)
 
 In case I wasn't clear I think the issue is rather narrow scope, as this is the following scenario:
 1. job is created and the workload is created by Kueue
@@ -918,44 +925,44 @@ In case I wasn't clear I think the issue is rather narrow scope, as this is the 
 
 My proposal is to fix it in a least intrusive manner: when we get "Already exists error" (step 4.), then fetch the workload, and verify if the workload is orphaned. If the workload is orphaned, then delete it, which will allow the new workload to be recreated in its place. This does not entail inheriting an existing workload necessarily. As a performance optimization we **could** inherit such an orphan workload, but I think only if we detect the job template is still equivalent with the workload.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-14T16:53:26Z
+### 2024-02-14T16:53:26Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944226012)
 
 In my opinion a workload should be dedicated to a job (k8s object). 
 By deleting and creating a new job with the same name you get another object.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-14T16:56:10Z
+### 2024-02-14T16:56:10Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944230846)
 
 I kind of like the idea of just using the UID. However @trasc can you verify what happens when you upgrade kueue? Do we make assumptions about the workload name?
 
 The other point is that if the orphan Workload is not deleted and is not finished, it's consuming quota on the kueue. So maybe that's an argument for garbage collecting it. Or at least marking it Finished.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T16:56:45Z
+### 2024-02-14T16:56:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944231865)
 
 > By deleting and creating a new job with the same name you get another object.
 
 The proposal https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944206289 is compatible with this. We don't reuse the workload, but recreate.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-14T16:57:20Z
+### 2024-02-14T16:57:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944232891)
 
 I agree that it's compatible, but it's more steps.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T16:58:51Z
+### 2024-02-14T16:58:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944235500)
 
 I'm also hesitant about using UIDs because it makes the workload names virtually random. Having predictable workload names is a nice feature which can be useful for some users, even for us when documenting features.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T16:59:14Z
+### 2024-02-14T16:59:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944236231)
 
 > I agree that it's compatible, but it's more steps.
 
 Yes, but it is more steps only in this situation, which should be rare anyway.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-14T17:06:13Z
+### 2024-02-14T17:06:13Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944249307)
 
 > The other point is that if the orphan Workload is not deleted and is not finished, it's consuming quota on the kueue. So maybe that's an argument for garbage collecting it. Or at least marking it Finished.
 
 Yes, I like the idea of marking orphan workloads as finished (or even deleting), by some form of garbage collection, The fix for leftiever orphan workloads is needed regardless if we go with UIDs or workload recreation solutions.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-14T17:51:49Z
+### 2024-02-14T17:51:49Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944319301)
 
 In my opinion the fist step is 
 
@@ -963,19 +970,19 @@ In my opinion the fist step is
 
 then add a garbage collection scheme.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-14T18:55:11Z
+### 2024-02-14T18:55:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944413252)
 
 > I'm also hesitant about using UIDs because it makes the workload names virtually random
 
 We already add a hash at the end of the name, so it's not immediately obvious how to get from the job name to the workload name.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-15T07:29:29Z
+### 2024-02-15T07:29:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1945503793)
 
 > We already add a hash at the end of the name, so it's not immediately obvious how to get from the job name to the workload name.
 
 Right, but if you repeat some script multiple times it is enough to check once the workload name. For example in Kueue periodic tests we can find the same workload names when comparing different runs.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-15T07:40:08Z
+### 2024-02-15T07:40:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1945514791)
 
 I think the following concerns are still valid:
 1. ~this will cause all running jobs to stop as the workloads will not match during upgrade, all pending jobs are requeued~
@@ -986,7 +993,7 @@ Thus I think it is reasonable to rethink if there are alternatives. I admit in t
 
 How about just deleting a workload from `workload_controller` in reaction to removed `metadata.ownerReference` (by kube garbage-collector) which removes it in the "orphan" mode? I think this would also solve the issue. One downside I see is that we would still delete even though "--cascade=orphan" is used.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-15T08:11:47Z
+### 2024-02-15T08:11:47Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1945551806)
 
 > this will cause all running jobs to stop as the workloads will not match during upgrade, all pending jobs are requeued
 
@@ -994,13 +1001,13 @@ Actually, I'm not sure about this (didn't test). Now I think there actually may 
 
 EDIT: I now tested by changing the workload name scheme, and upgraded in-place. The old job continues to run. Once again sorry for confusing. Given that (2.) and (3.) and not big concerns, I ok with https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1944319301.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-15T08:26:39Z
+### 2024-02-15T08:26:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1945583242)
 
 > However @trasc can you verify what happens when you upgrade kueue? Do we make assumptions about the workload name?
 
 @trasc This is my main concern against generating a hash with UID. If the workload is recreated and the readmission or termination against existing Jobs happens, including uid in has would be barriers for updating the kueue version.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-15T11:39:09Z
+### 2024-02-15T11:39:09Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1945924283)
 
 > > However @trasc can you verify what happens when you upgrade kueue? Do we make assumptions about the workload name?
 > 
@@ -1008,7 +1015,7 @@ EDIT: I now tested by changing the workload name scheme, and upgraded in-place. 
 
 The name is only used when creating the workload, after that we only use the owner references to "connect" the wl to its job. In case of kueue upgrade, the old wl will be paired with the jobs based on owner refs (regardless of names), newer workloads are created using the new naming method.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-15T13:30:59Z
+### 2024-02-15T13:30:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1726#issuecomment-1946102234)
 
 > > > However @trasc can you verify what happens when you upgrade kueue? Do we make assumptions about the workload name?
 > > 
@@ -1018,3 +1025,6 @@ The name is only used when creating the workload, after that we only use the own
 > The name is only used when creating the workload, after that we only use the owner references to "connect" the wl to its job. In case of kueue upgrade, the old wl will be paired with the jobs based on owner refs (regardless of names), newer workloads are created using the new naming method.
 
 That makes sense. I'm fine with including a UID in the hash.
+
+- 2024-02-23T15:14:03Z · @k8s-ci-robot closed this (completed)
+- 2024-03-04T10:49:38Z · @mimowo referenced in issue [#1789](https://github.com/kubernetes-sigs/kueue/issues/1789)

@@ -1,23 +1,29 @@
-# Issue #4908: Flaky e2e test: TopologyAwareScheduling for LeaderWorkerSet [AfterEach] when creating a LeaderWorkerSet should place pods based on the ranks-ordering
-
-**Summary**: Flaky e2e test: TopologyAwareScheduling for LeaderWorkerSet [AfterEach] when creating a LeaderWorkerSet should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4908
-
-**Last updated**: 2025-04-15T13:23:08Z
-
+---
+kind: issue
+number: 4908
+title: "Flaky e2e test: TopologyAwareScheduling for LeaderWorkerSet [AfterEach] when creating a LeaderWorkerSet should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4908"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-04-08T07:48:03Z
+updated: 2025-04-15T13:23:08Z
+closed: 2025-04-15T13:23:08Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4918]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-04-08T07:48:03Z
-- **Updated**: 2025-04-15T13:23:08Z
-- **Closed**: 2025-04-15T13:23:08Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #4908: Flaky e2e test: TopologyAwareScheduling for LeaderWorkerSet [AfterEach] when creating a LeaderWorkerSet should place pods based on the ranks-ordering
 
 ## Description
 
@@ -115,16 +121,23 @@ push_pin
   or adjust the parameters in Gomega's 'format' package.
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-08T07:48:10Z
+- 2025-04-08T07:48:03Z · @mimowo labels: added `kind/bug`
+
+### 2025-04-08T07:48:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4908#issuecomment-2785547322)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-08T07:48:19Z
+- 2025-04-08T07:48:13Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-04-08T07:48:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4908#issuecomment-2785547672)
 
 cc @mbobrovskyi @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-08T07:48:51Z
+### 2025-04-08T07:48:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4908#issuecomment-2785548883)
 
 Maybe we need to wait a bit longer, or something went wrong?
+
+- 2025-04-09T17:26:12Z · @mbobrovskyi referenced in PR [#4918](https://github.com/kubernetes-sigs/kueue/pull/4918)
+- 2025-04-15T13:23:08Z · @k8s-ci-robot closed this (completed)

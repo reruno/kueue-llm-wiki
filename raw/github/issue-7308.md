@@ -1,30 +1,34 @@
-# Issue #7308: Release v0.13.7
-
-**Summary**: Release v0.13.7
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7308
-
-**Last updated**: 2025-10-23T12:21:06Z
-
+---
+kind: issue
+number: 7308
+title: "Release v0.13.7"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7308"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-17T08:38:20Z
+updated: 2025-10-23T12:21:06Z
+closed: 2025-10-23T12:21:06Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-17T08:38:20Z
-- **Updated**: 2025-10-23T12:21:06Z
-- **Closed**: 2025-10-23T12:21:06Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 2
+# Issue #7308: Release v0.13.7
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -38,7 +42,7 @@ Please do not remove items from the checklist
 - [x] Update the release branch:
   - [x] Update `RELEASE_BRANCH` and `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Update the `CHANGELOG`
-  - [x] Submit a pull request with the changes: #7357 <!-- example #211 #214 -->
+  - [x] Submit a pull request with the changes: #7357 
 - [x] An OWNER creates a signed tag running
      `git tag -s $VERSION`
       and inserts the changelog into the tag description.
@@ -57,7 +61,7 @@ Please do not remove items from the checklist
       via UI or `gh release --repo kubernetes-sigs/kueue upload $VERSION artifacts/*`.
 - [x] Submit a PR against [k8s.io](https://github.com/kubernetes/k8s.io) to
       [promote the container images and Helm Chart](https://github.com/kubernetes/k8s.io/tree/main/registry.k8s.io#image-promoter)
-      to production: <!-- example kubernetes/k8s.io#7899 -->
+      to production: 
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/7360
   - [ ] Cherry-pick the pull request onto the `website` branch
 - [ ] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [ ] For a major or minor release, prepare the repo for the next version:
   - [ ] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
-  - [ ] Create the presubmits and the periodic jobs for the next patch release: <!-- CI_PULL -->
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
-  - [ ] Drop CI Jobs for testing the out-of-support branch: <!-- CI_PULL -->
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
+  - [ ] Create the presubmits and the periodic jobs for the next patch release: 
+        
+  - [ ] Drop CI Jobs for testing the out-of-support branch: 
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.13.6`:
@@ -119,13 +122,20 @@ Changes since `v0.13.6`:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-23T10:32:42Z
+- 2025-10-17T08:38:20Z · @mimowo assigned @mimowo
+- 2025-10-17T08:38:20Z · @mimowo assigned @tenzen-y
+
+### 2025-10-23T10:32:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7308#issuecomment-3436217366)
 
 +1
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-23T11:53:29Z
+- 2025-10-23T10:47:13Z · @mimowo referenced in PR [#7357](https://github.com/kubernetes-sigs/kueue/pull/7357)
+- 2025-10-23T10:58:23Z · @mimowo referenced in PR [#7360](https://github.com/kubernetes-sigs/kueue/pull/7360)
+- 2025-10-23T11:33:40Z · @mimowo referenced in kubernetes/k8s.io PR [#8688](https://github.com/kubernetes/k8s.io/pull/8688)
+
+### 2025-10-23T11:53:29Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7308#issuecomment-3436531180)
 
 sanity testing:
 
@@ -161,3 +171,5 @@ v0.13.7: Pulling from kueue/kueueviz-frontend
 Digest: sha256:c13a0993ca2eb87c2545711d8bafacc55efd3e635c9699c3cf4d0f2c4fd903f3
 Status: Image is up to date for registry.k8s.io/kueue/kueueviz-frontend:v0.13.7
 ```
+
+- 2025-10-23T12:21:06Z · @mimowo closed this (completed)

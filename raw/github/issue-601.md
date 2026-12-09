@@ -1,23 +1,29 @@
-# Issue #601: New controller-runtime broke support for FieldOwner in status updates
-
-**Summary**: New controller-runtime broke support for FieldOwner in status updates
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/601
-
-**Last updated**: 2023-03-03T16:46:59Z
-
+---
+kind: issue
+number: 601
+title: "New controller-runtime broke support for FieldOwner in status updates"
+url: "https://github.com/kubernetes-sigs/kueue/issues/601"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-03-02T22:25:22Z
+updated: 2023-03-03T16:46:59Z
+closed: 2023-03-03T16:46:59Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor"]
+mentioned: ["kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [602]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-03-02T22:25:22Z
-- **Updated**: 2023-03-03T16:46:59Z
-- **Closed**: 2023-03-03T16:46:59Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #601: New controller-runtime broke support for FieldOwner in status updates
 
 ## Description
 
@@ -26,8 +32,6 @@
 https://github.com/kubernetes-sigs/controller-runtime/issues/2204
 
 **What you expected to happen**:
-
-
 
 **How to reproduce it (as minimally and precisely as possible)**:
 
@@ -46,8 +50,13 @@ Maybe a patch to controller-runtime isn't that big.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-02T22:26:09Z
+- 2023-03-02T22:25:22Z · @alculquicondor labels: added `kind/bug`
+
+### 2023-03-02T22:26:09Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/601#issuecomment-1452641269)
 
 cc @kerthcet
+
+- 2023-03-03T16:35:06Z · @alculquicondor referenced in PR [#602](https://github.com/kubernetes-sigs/kueue/pull/602)
+- 2023-03-03T16:47:00Z · @k8s-ci-robot closed this (completed)

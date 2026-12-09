@@ -1,31 +1,31 @@
-# Issue #3710: Workload gets in infinite loop with PendingFlavors even when best fit flavor is not last
-
-**Summary**: Workload gets in infinite loop with PendingFlavors even when best fit flavor is not last
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3710
-
-**Last updated**: 2025-05-11T16:26:27Z
-
+---
+kind: issue
+number: 3710
+title: "Workload gets in infinite loop with PendingFlavors even when best fit flavor is not last"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3710"
+state: closed
+state_reason: not_planned
+author: "CecileRobertMichon"
+author_association: MEMBER
+created: 2024-12-02T16:48:34Z
+updated: 2025-05-11T16:26:27Z
+closed: 2025-05-11T16:26:25Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["CecileRobertMichon", "mimowo", "PBundyra"]
+mentioned: ["cecilerobertmichon", "gabesaba", "mimowo", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@CecileRobertMichon](https://github.com/CecileRobertMichon)
-- **Created**: 2024-12-02T16:48:34Z
-- **Updated**: 2025-05-11T16:26:27Z
-- **Closed**: 2025-05-11T16:26:25Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 14
+# Issue #3710: Workload gets in infinite loop with PendingFlavors even when best fit flavor is not last
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -108,29 +108,31 @@ Notice that when the queue is full, only the first pending workload is getting r
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-03T09:39:35Z
+- 2024-12-02T16:48:34Z · @CecileRobertMichon labels: added `kind/bug`
+
+### 2024-12-03T09:39:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2514009672)
 
 cc @gabesaba PTAL
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-05T13:18:36Z
+### 2024-12-05T13:18:36Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2520306253)
 
 @CecileRobertMichon can you maybe check if this is a recent regression, or the same behavior is present on 0.7, 0.8 or 0.9? I'm curious also about 0.7 because 0.8 and 0.9 contain some significant changes to the Kueue scheduler logic. 
 
 EDIT: Ah I see you test it on 0.8.1, in that case you may still check one before and also check the issue still exists in 0.9.
 
-### Comment by [@CecileRobertMichon](https://github.com/CecileRobertMichon) — 2024-12-06T16:23:31Z
+### 2024-12-06T16:23:31Z · @CecileRobertMichon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2523671018)
 
 @mimowo the issue still exists in main branch. The problem code is here: https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/flavorassigner/flavorassigner.go#L516
 
 The issue is that we don't update `assignment.TriedFlavorIdx` when `bestAssignment` is empty, which is the case when the best assignment was already found and [returned](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/flavorassigner/flavorassigner.go#L510) on an earlier attempt, and then we look again because there are flavors remaining (because `TriedFlavorIdx` was not `-1` if the best fit wasn't the last Flavor and there's another podSet that doesn't fit), and we are looking at a flavor where there's no fit possible with the last flavor (because of a taint or label mismatch).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-10T07:21:16Z
+### 2024-12-10T07:21:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2530637866)
 
 Thank you for the detailed summary, this is very useful. Do you have some idea(s) / proposals how this could be fixed? Also, would you like to send a PR for that? I will try to get deeper into this problem in the coming days.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-11T13:59:05Z
+### 2024-12-11T13:59:05Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2536065140)
 
 Hi @CecileRobertMichon, thanks for bringing this problem up, and for the detailed explanation!
 
@@ -140,17 +142,17 @@ Hi @CecileRobertMichon, thanks for bringing this problem up, and for the detaile
 
 Have you disabled the FlavorFungibility feature gate? [The first line you linked](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/flavorassigner/flavorassigner.go#L516) can only happen if the feature is enabled, however [the second line you linked](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/flavorassigner/flavorassigner.go#L510) can only happen if the opposite is true
 
-### Comment by [@CecileRobertMichon](https://github.com/CecileRobertMichon) — 2024-12-11T14:28:43Z
+### 2024-12-11T14:28:43Z · @CecileRobertMichon commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2536157210)
 
 @PBundyra I did not disable `FlavorFungibility`, I linked the wrong return line, it should be [this one](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/flavorassigner/flavorassigner.go#L525) instead 
 
 @mimowo I would love to open a PR if there is agreement that this is indeed a bug and not just me doing something wrong
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-11T14:41:39Z
+### 2024-12-11T14:41:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2536189187)
 
 The described behaviour certainly is a bug as it violates the BestEffortFIFO semantics. However, I'm not yet understanding the problem deeply enough to know what is the best approach for fixing it. We need to be careful about some scenarios which can be affected as a side effect by the fix. Feel free to propose something.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-12T09:04:42Z
+### 2024-12-12T09:04:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2538271013)
 
 I think it would be great if the next step is an integration test which reproduces the issue. I believe your description is detailed enough to reproduce it at that level. I synced with @PBundyra who will start with writing the test. 
 /assign @PBundyra 
@@ -159,13 +161,15 @@ I think it would be great if the next step is an integration test which reproduc
 
 sure, your PR would be welcome, or review of Patryk's PR if this turns out a simple addition to the test.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-12T14:18:32Z
+- 2024-12-12T09:04:43Z · @k8s-ci-robot assigned @PBundyra
+
+### 2024-12-12T14:18:32Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2539085484)
 
 Hi @CecileRobertMichon 
 
 I'm working on reproducing the issue but seems like there are some gaps in my configuration. Could you provide specific yamls you used when facing this?
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-12T14:22:39Z
+### 2024-12-12T14:22:39Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2539096174)
 
 Those are my yamls, can you spot any differences from yours?
 
@@ -356,92 +360,10 @@ jobset-jobset-big-jzm79-db47b     user-queue                                    
 jobset-jobset-small-nvzpw-a6ee0   user-queue   cluster-queue   True                  10s
 ```
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-12T14:50:02Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-11T15:42:33Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-11T16:26:21Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-11T16:26:26Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2869967037):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-12T14:50:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2718155942)
+- 2025-03-12T14:50:04Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-04-11T15:42:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2797291474)
+- 2025-04-11T15:42:36Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-05-11T16:26:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2869967037)
+- 2025-05-11T16:26:25Z · @k8s-ci-robot closed this (not_planned)
+- 2025-05-11T16:26:26Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3710#issuecomment-2869967068)

@@ -1,27 +1,31 @@
-# Issue #6243: AFS: rename functions on ClusterQueues to avoid leaking implementation details about heaps
-
-**Summary**: AFS: rename functions on ClusterQueues to avoid leaking implementation details about heaps
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6243
-
-**Last updated**: 2025-07-30T15:36:31Z
-
+---
+kind: issue
+number: 6243
+title: "AFS: rename functions on ClusterQueues to avoid leaking implementation details about heaps"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6243"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-29T13:00:23Z
+updated: 2025-07-30T15:36:31Z
+closed: 2025-07-30T15:36:31Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo"]
+mentioned: ["irvingmg", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6287]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-29T13:00:23Z
-- **Updated**: 2025-07-30T15:36:31Z
-- **Closed**: 2025-07-30T15:36:31Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 2
+# Issue #6243: AFS: rename functions on ClusterQueues to avoid leaking implementation details about heaps
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,12 +37,18 @@ Currently the function is named Heapify... leaks the implementation detail of th
 
 It is anti-pattern to leak implementation details in the public API of a struct. Using heaps by ClusterQueues is an implementation detail. We have considered a couple of times in the past to change the underlying structure to BFS trees, or nested heaps.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T13:00:39Z
+- 2025-07-29T13:00:25Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-07-29T13:00:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6243#issuecomment-3132435009)
 
 cc @PBundyra @IrvingMg
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-07-29T13:30:38Z
+### 2025-07-29T13:30:38Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6243#issuecomment-3132557757)
 
 /assign
+
+- 2025-07-29T13:30:40Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-07-30T13:39:34Z · @IrvingMg referenced in PR [#6287](https://github.com/kubernetes-sigs/kueue/pull/6287)
+- 2025-07-30T15:36:31Z · @k8s-ci-robot closed this (completed)

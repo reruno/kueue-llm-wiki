@@ -1,30 +1,31 @@
-# Issue #8338: [Flaky E2E] StatefulSet integration when Workload deactivated, shouldn't delete deactivated Workload
-
-**Summary**: [Flaky E2E] StatefulSet integration when Workload deactivated, shouldn't delete deactivated Workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8338
-
-**Last updated**: 2026-01-13T17:55:24Z
-
+---
+kind: issue
+number: 8338
+title: "[Flaky E2E] StatefulSet integration when Workload deactivated, shouldn't delete deactivated Workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8338"
+state: closed
+state_reason: completed
+author: mykysha
+author_association: MEMBER
+created: 2025-12-18T16:38:50Z
+updated: 2026-01-13T17:55:24Z
+closed: 2026-01-13T17:55:23Z
+labels: ["kind/bug", "priority/important-soon", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "mykysha", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mykysha](https://github.com/mykysha)
-- **Created**: 2025-12-18T16:38:50Z
-- **Updated**: 2026-01-13T17:55:24Z
-- **Closed**: 2026-01-13T17:55:23Z
-- **Labels**: `kind/bug`, `priority/important-soon`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 9
+# Issue #8338: [Flaky E2E] StatefulSet integration when Workload deactivated, shouldn't delete deactivated Workload
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -56,17 +57,25 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:29:57Z
+- 2025-12-18T16:38:51Z · @mykysha labels: added `kind/bug`
+- 2025-12-18T16:38:52Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-12-18T16:39:41Z · @mykysha referenced in PR [#8335](https://github.com/kubernetes-sigs/kueue/pull/8335)
+
+### 2025-12-19T08:29:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3674089213)
 
 /priority important-soon
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-12-23T12:06:21Z
+- 2025-12-19T08:29:59Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2025-12-23T12:06:21Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3686411937)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-12-31T12:01:01Z
+- 2025-12-23T12:06:23Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-12-31T12:01:01Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3702072425)
 
 So far not possible to reproduce locally - after 100 repeated attempts.
 Logs analysis shows no visible source of the issue between the relevant timestamp: 16:16:34 - 16:17:33.
@@ -131,7 +140,7 @@ then they are silent for the timeout of 45 seconds and then test fails:
 2025-12-18T16:17:33.695802709Z stderr F 2025-12-18T16:17:33.695581066Z	LEVEL(-2)	workload-reconciler	core/workload_controller.go:183	Reconcile Workload	{"replica-role": "leader", "namespace": "sts-e2e-slbpz", "name": "statefulset-sts-18b6e", "reconcileID": "fc580596-9b74-42c1-b9ac-50a86e121f16"}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T08:25:18Z
+### 2026-01-08T08:25:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3722758805)
 
 Looking at the Kube-scheduler logs there were no Pods scheduled after re-admission (at `16:16:48.389`) in the namespace `sts-e2e-slbpz`: https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8335/pull-kueue-test-e2e-main-1-34/2001681192595755008/artifacts/run-test-e2e-singlecluster-1.34.0/kind-control-plane/pods/kube-system_kube-scheduler-kind-control-plane_14095e8558fd689c940f507d032d4780/kube-scheduler/0.log
 
@@ -147,39 +156,31 @@ It would be great to investigate if (2.) is possible, maybe this is not too hard
 
 cc @mbobrovskyi @sohankunkerkar who may have some ideas how to fix it properly. Otherwise I'm ok with (1.) and opening a follow up issue for (2.).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T14:22:49Z
+### 2026-01-08T14:22:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3724105467)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-release-0-15-1-32/2009256512270110720
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-08T22:08:54Z
+### 2026-01-08T22:08:54Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3726040021)
 
 >I think this is likely because we re-admitted while the old Pods were not deleted fully (just not Ready, but still terminating). This likely triggered a race condition bug in our StatefulSet integration).
 
 I suspect the bug is in the `StatefulSet` controller's pod event handler. Looking at pkg/controller/jobs/statefulset/statefulset_reconciler.go, the `podHandler.Update` method was empty. This means when pods transition from `Running → Succeeded/Failed (terminating)`, no reconciliation is triggered. so finalizers (`kueue.x-k8s.io/managed`) are never removed until some other event triggers reconciliation. I feel adding the logic in `Update` make sense bc it's event-driven and reacts immediately when pods terminate, triggering only on valid transitions.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-09T16:55:43Z
+- 2026-01-09T14:37:22Z · @mimowo referenced in PR [#8268](https://github.com/kubernetes-sigs/kueue/pull/8268)
+
+### 2026-01-09T16:55:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3729794138)
 
 Thank you for reporting, I propose:
 1. very short term: merge https://github.com/kubernetes-sigs/kueue/pull/8268 as it already addresses most of the race window
 2. short term address the follow up proposed here to add handling in Update for Pods
 3. long/mid term address https://github.com/kubernetes-sigs/kueue/issues/8497
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-13T17:55:18Z
+- 2026-01-12T13:44:54Z · @sohankunkerkar referenced in PR [#8530](https://github.com/kubernetes-sigs/kueue/pull/8530)
+
+### 2026-01-13T17:55:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3745649154)
 
 /close 
 As https://github.com/kubernetes-sigs/kueue/pull/8530 is merged and we are cherrypicking
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-13T17:55:24Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3745649154):
-
->/close 
->As https://github.com/kubernetes-sigs/kueue/pull/8530 is merged and we are cherrypicking
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-13T17:55:23Z · @k8s-ci-robot closed this (completed)
+- 2026-01-13T17:55:24Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8338#issuecomment-3745649460)

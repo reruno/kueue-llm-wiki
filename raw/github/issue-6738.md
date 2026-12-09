@@ -1,31 +1,31 @@
-# Issue #6738: Workload re-evaluation
-
-**Summary**: Workload re-evaluation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6738
-
-**Last updated**: 2025-10-23T06:54:40Z
-
+---
+kind: issue
+number: 6738
+title: "Workload re-evaluation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6738"
+state: closed
+state_reason: completed
+author: ravisantoshgudimetla
+author_association: MEMBER
+created: 2025-09-07T03:38:06Z
+updated: 2025-10-23T06:54:40Z
+closed: 2025-10-23T06:54:40Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["ravisantoshgudimetla"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6732]
+reactions: 1
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ravisantoshgudimetla](https://github.com/ravisantoshgudimetla)
-- **Created**: 2025-09-07T03:38:06Z
-- **Updated**: 2025-10-23T06:54:40Z
-- **Closed**: 2025-10-23T06:54:40Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #6738: Workload re-evaluation
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Existing workloads are not re-evaluated
@@ -47,3 +47,9 @@ https://github.com/kubernetes-sigs/kueue/pull/6732
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2025-09-07T03:38:07Z · @ravisantoshgudimetla labels: added `kind/bug`
+- 2025-09-07T03:38:46Z · @ravisantoshgudimetla referenced in PR [#6732](https://github.com/kubernetes-sigs/kueue/pull/6732)
+- 2025-10-23T06:54:40Z · @k8s-ci-robot closed this (completed)

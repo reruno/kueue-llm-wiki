@@ -1,27 +1,31 @@
-# Issue #716: Support flux-operator
-
-**Summary**: Support flux-operator
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/716
-
-**Last updated**: 2023-05-11T05:41:13Z
-
+---
+kind: issue
+number: 716
+title: "Support flux-operator"
+url: "https://github.com/kubernetes-sigs/kueue/issues/716"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-04-24T14:10:31Z
+updated: 2023-05-11T05:41:13Z
+closed: 2023-05-10T13:05:00Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "ArangoGutierrez", "trasc", "vsoch"]
+mentioned: ["alculquicondor", "arangogutierrez", "trasc", "vsoch"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [731]
+reactions: 2
+comments: 26
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-04-24T14:10:31Z
-- **Updated**: 2023-05-11T05:41:13Z
-- **Closed**: 2023-05-10T13:05:00Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 26
+# Issue #716: Support flux-operator
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -46,42 +50,46 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-24T14:11:29Z
+- 2023-04-24T14:10:31Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-04-24T14:11:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1520236565)
 
 cc @vsoch
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-04-24T14:46:42Z
+### 2023-04-24T14:46:42Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1520316291)
 
 /assign
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-24T16:22:33Z
+- 2023-04-24T14:46:43Z · @k8s-ci-robot assigned @trasc
+
+### 2023-04-24T16:22:33Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1520477113)
 
 Will take a look at this! I haven't used kueue before, looking forward to trying it!
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-24T16:26:07Z
+### 2023-04-24T16:26:07Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1520481704)
 
 @trasc can I help with this, or in assigning yourself are you saying you will do it? I'd love to try it and learn about kueue, etc.
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2023-04-24T16:30:51Z
+### 2023-04-24T16:30:51Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1520487798)
 
 ++
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-24T16:52:09Z
+### 2023-04-24T16:52:09Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1520514388)
 
 @trasc, for context, @vsoch is one of the maintainers of flux-operator.
 We discussed offline and she agreed to help with any questions you might have.
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-24T17:06:18Z
+### 2023-04-24T17:06:18Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1520534855)
 
 @trasc happy to help with questions and test out what you do. Please ping me anytime you want to chat!
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-04-25T09:46:26Z
+### 2023-04-25T09:46:26Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1521495154)
 
 Sure @vsoch ,  Thanks.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-04-25T15:29:28Z
+### 2023-04-25T15:29:28Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522002509)
 
 The big picture looks good, in the sense  that to have a minicluster work scheduled by Kueue you just need to specify the localQueue name in the jobLabels spec.
 
@@ -115,7 +123,7 @@ The resource requests can also be easily specified in minicluster spec.
 
 cc: @alculquicondor @vsoch
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-25T16:18:25Z
+### 2023-04-25T16:18:25Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522073254)
 
 Questions mostly for @vsoch 
 
@@ -131,11 +139,11 @@ If not, we have two options:
 
 Either a bug or WAI? Does flux-operator add a sidecar container?
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-25T17:17:35Z
+### 2023-04-25T17:17:35Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522146664)
 
 I’m interviewing someone will be able to comment on the next hour!
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-25T18:42:35Z
+### 2023-04-25T18:42:35Z · @vsoch commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522249408)
 
 Answers!
 
@@ -173,17 +181,17 @@ Another idea - basically whenever the broker (index 0) pod is completed, the oth
 
 So TLDR: with this current constraint and choice of design, this is expected behavior. I'd love to improve it if you want to chat about ideas - not sure if the TBA JobSet would be able to help?
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-25T18:57:02Z
+### 2023-04-25T18:57:02Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522267530)
 
 @trasc if the use case of kueue is to submit many jobs (more high-throughput) you might be better off with one persistent minicluster and then using batch: https://flux-framework.org/flux-operator/getting_started/custom-resource-definition.html?h=batch#batch. That will give all the jobs to the flux scheduler within the same minicluster to the broker, and let Flux handle the scheduling across the pods (and no need to stress the kubernetes API with it).
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-25T19:01:08Z
+### 2023-04-25T19:01:08Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522273040)
 
 The use case of kueue is multi-tenancy: give order to multiple users sending jobs at the same time, more than what the cluster can accomodate. In the case of flux-operator, it would be multiple users creating mini-clusters at the same time.
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-25T19:10:06Z
+### 2023-04-25T19:10:06Z · @vsoch commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522283348)
 
- > The use case of kueue is multi-tenancy: give order to multiple users sending jobs at the same time, more than what the cluster can accomodate. In the case of flux-operator, it would be multiple users creating mini-clusters at the same time.
+> The use case of kueue is multi-tenancy: give order to multiple users sending jobs at the same time, more than what the cluster can accomodate. In the case of flux-operator, it would be multiple users creating mini-clusters at the same time.
 
 Gotcha, so I think these are our options (given the current design, which is fairly flexible). All options will require figuring out a solution for the curve cert generation and having the workers complete, so I'll set those aside for now.
 
@@ -193,7 +201,7 @@ Gotcha, so I think these are our options (given the current design, which is fai
 
 We have different models for multi-tenancy (e.g., the RESTFul API server has an OAuth setup) but I think for this case, the minicluster ownership is the right level of permissions we should go for.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-25T19:37:40Z
+### 2023-04-25T19:37:40Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522318880)
 
 That was a big message :) Let me try to respond to some questions. But otherwise, it might be useful for you to present in wg-batch the full architecture of the operator to gather some feedback. It might be too early for you, so maybe we can consider bringing back 2 different time slots for the meeting (we removed one because there was not enough demand for it).
 
@@ -220,7 +228,7 @@ It won't, but as part of that effort we might enhance Job to support such semant
 
 I think all modes of operating miniclusters are useful (one job per minicluster, batch of jobs and interactive). We should probably support all of them in kueue. However, from kueue's perspective, they are all the same: the Job should terminate.
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-25T20:01:17Z
+### 2023-04-25T20:01:17Z · @vsoch commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522344128)
 
 > That was a big message :) 
 
@@ -248,13 +256,13 @@ Excellent, thank you. This indeed would be perfect for our use case!
 
 TLDR I'll explore the idea of a CSI driver that can handle the certificate generation (and possibly other flux assets too, that would make the startup more efficient!) and check out how the MPI operator handles suspect. And I'd love to come to a (later in the day) batch meeting - there are a few other design elements I'd love to get discussion / feedback around!
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-25T20:05:36Z
+### 2023-04-25T20:05:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522349452)
 
 > And just to clarify, the Indexedjob is the minicluster, it doesn't create another nested Kubernetes Job, a "job" running under the MiniCluster is a job that is submit to the flux scheduler, akin to a job submit in a high performance computing center. 
 
 Right, that's what I understood. When I say "child" Job, I mean that the Job is a child of the MiniCluster resource.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-25T20:09:59Z
+### 2023-04-25T20:09:59Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522354070)
 
 >  I'll take a look at the MPI operator code and see if I can understand how it is using suspend (and if we could do similar with the Flux operator).
 
@@ -262,11 +270,11 @@ Here is the integration code for MPIJob in Kueue.
 
 However, it is our long term vision that we shouldn't need these integration layers for operators that just use one Job.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-04-26T11:34:38Z
+### 2023-04-26T11:34:38Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1523268179)
 
 In my opinion, since the cert-generator should use a lot less resources than the actual job we could ignore it's existence for now from the kueue's point of view.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-26T17:13:55Z
+### 2023-04-26T17:13:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1523780451)
 
 > Here is the integration code for MPIJob in Kueue.
 
@@ -281,7 +289,7 @@ Back to the problem of job completion, it's also not kueue's concern whether the
 Maybe it's useful to add to the documentation that Kueue has limited support of flux-operator and document how to queue a MiniCluster https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1522002509
 @vsoch, do you agree? We could add a note in both websites: kueue and flux-operator
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-26T17:52:37Z
+### 2023-04-26T17:52:37Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1523826396)
 
 > @vsoch, do you agree? We could add a note in both websites: kueue and flux-operator
 
@@ -293,7 +301,7 @@ For a quick update, I was able to get certificate generation working yesterday i
 
 I can probably help with that / give feedback when I try out the operator with kueue - I don't think I've used it before! But hmm I might have a long time ago with a Pi example from @ArangoGutierrez, I can't remember the details.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-26T18:02:34Z
+### 2023-04-26T18:02:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1523838502)
 
 @trasc can you take the documentation of the kueue side? 
 
@@ -301,7 +309,10 @@ Probably a new file in https://github.com/kubernetes-sigs/kueue/tree/main/site/c
 
 It might be useful to document the "known-limitations". @vsoch if you have issues in the flux-operator repo, we can link to them so users can follow the updates.
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-04-26T18:08:57Z
+- 2023-04-26T18:06:54Z · @vsoch referenced in flux-framework/flux-operator issue [#150](https://github.com/flux-framework/flux-operator/issues/150)
+- 2023-04-26T18:08:35Z · @vsoch referenced in flux-framework/flux-operator issue [#151](https://github.com/flux-framework/flux-operator/issues/151)
+
+### 2023-04-26T18:08:57Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1523846386)
 
 They are referenced above, but for more clarify:
   
@@ -310,11 +321,16 @@ They are referenced above, but for more clarify:
 
 should have time to work more on the first bullet today!
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-10T15:38:54Z
+- 2023-04-27T07:21:47Z · @trasc referenced in PR [#731](https://github.com/kubernetes-sigs/kueue/pull/731)
+- 2023-05-10T13:05:01Z · @k8s-ci-robot closed this (completed)
+
+### 2023-05-10T15:38:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1542423017)
 
 @trasc can you mention Minicluster under `Batch user` tasks? https://kueue.sigs.k8s.io/docs/tasks/
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-05-11T05:41:13Z
+- 2023-05-11T05:34:35Z · @trasc referenced in PR [#760](https://github.com/kubernetes-sigs/kueue/pull/760)
+
+### 2023-05-11T05:41:13Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/716#issuecomment-1543368644)
 
 > @trasc can you mention Minicluster under `Batch user` tasks? https://kueue.sigs.k8s.io/docs/tasks/
 

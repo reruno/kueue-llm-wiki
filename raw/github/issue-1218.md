@@ -1,27 +1,31 @@
-# Issue #1218: Add AdmissionCheck webhook.
-
-**Summary**: Add AdmissionCheck webhook.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1218
-
-**Last updated**: 2023-10-21T07:13:49Z
-
+---
+kind: issue
+number: 1218
+title: "Add AdmissionCheck webhook."
+url: "https://github.com/kubernetes-sigs/kueue/issues/1218"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2023-10-17T14:38:49Z
+updated: 2023-10-21T07:13:49Z
+closed: 2023-10-21T07:13:49Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1232]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2023-10-17T14:38:49Z
-- **Updated**: 2023-10-21T07:13:49Z
-- **Closed**: 2023-10-21T07:13:49Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #1218: Add AdmissionCheck webhook.
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 A webhook for AdmissionChecks
@@ -40,12 +44,20 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-17T15:35:57Z
+- 2023-10-17T14:38:49Z · @trasc labels: added `kind/feature`
+- 2023-10-17T15:16:08Z · @trasc referenced in PR [#1154](https://github.com/kubernetes-sigs/kueue/pull/1154)
+
+### 2023-10-17T15:35:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1218#issuecomment-1766672190)
 
 And ControllerName
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-20T09:40:38Z
+- 2023-10-20T08:56:58Z · @trasc referenced in PR [#1232](https://github.com/kubernetes-sigs/kueue/pull/1232)
+
+### 2023-10-20T09:40:38Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1218#issuecomment-1772409556)
 
 /assign
+
+- 2023-10-20T09:40:40Z · @k8s-ci-robot assigned @trasc
+- 2023-10-21T07:13:49Z · @k8s-ci-robot closed this (completed)

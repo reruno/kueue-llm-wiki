@@ -1,23 +1,29 @@
-# Issue #5150: VisibilityOnDemand: APIService FailedDiscoveryCheck
-
-**Summary**: VisibilityOnDemand: APIService FailedDiscoveryCheck
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5150
-
-**Last updated**: 2026-01-15T10:09:03Z
-
+---
+kind: issue
+number: 5150
+title: "VisibilityOnDemand: APIService FailedDiscoveryCheck"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5150"
+state: closed
+state_reason: not_planned
+author: milosbw
+author_association: NONE
+created: 2025-05-02T20:19:36Z
+updated: 2026-01-15T10:09:03Z
+closed: 2025-12-07T07:32:35Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mbobrovskyi", "milosbw", "mimowo", "ollie-bell", "tenzen-y"]
+mentioned: ["mbobrovskyi", "milosbw", "mimowo", "olekzabl", "ollie-bell", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 27
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@milosbw](https://github.com/milosbw)
-- **Created**: 2025-05-02T20:19:36Z
-- **Updated**: 2026-01-15T10:09:03Z
-- **Closed**: 2025-12-07T07:32:35Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 27
+# Issue #5150: VisibilityOnDemand: APIService FailedDiscoveryCheck
 
 ## Description
 
@@ -91,17 +97,21 @@ There are no errors in kueue-controller-manager pod's log.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-02T21:06:55Z
+- 2025-05-02T20:19:38Z · @milosbw labels: added `kind/bug`
+
+### 2025-05-02T21:06:55Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2848121823)
 
 /retitle Helm: ApiService-FailedDiscoveryCheck
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-02T21:07:41Z
+- 2025-05-02T21:06:57Z · @k8s-ci-robot changed the title from "ApiService-FailedDiscoveryCheck"
+
+### 2025-05-02T21:07:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2848122833)
 
 I guess that this is a Helm manifests generation problem. We need to check if Helm generate intended manifests.
 
-### Comment by [@milosbw](https://github.com/milosbw) — 2025-05-03T13:26:47Z
+### 2025-05-03T13:26:47Z · @milosbw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2848628416)
 
 @tenzen-y 
 I am facing the same behavior with the 'kubectl apply':
@@ -150,17 +160,19 @@ spec:
   versionPriority: 100
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-06T06:29:22Z
+### 2025-05-06T06:29:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2853419834)
 
 @milosbw Thank you for letting me know. Do you see the same errors as the Helm installation?
 
 cc: @PBundyra
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-06T06:30:41Z
+### 2025-05-06T06:30:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2853421975)
 
 /retitle VisibilityOnDemand: APIService FailedDiscoveryCheck
 
-### Comment by [@milosbw](https://github.com/milosbw) — 2025-05-06T06:53:51Z
+- 2025-05-06T06:30:43Z · @k8s-ci-robot changed the title from "Helm: ApiService-FailedDiscoveryCheck"
+
+### 2025-05-06T06:53:51Z · @milosbw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2853464465)
 
 > [@milosbw](https://github.com/milosbw) Thank you for letting me know. Do you see the same errors as the Helm installation?
 > 
@@ -168,7 +180,7 @@ cc: @PBundyra
 
 Yes. The very same error.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T11:57:41Z
+### 2025-05-06T11:57:41Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2854304674)
 
 Interesting. I tried running it both on Kind and on a real GKE cluster – it seems to be working fine. Unfortunately, I don’t have an AWS account to test it on EKS.
 
@@ -197,7 +209,7 @@ status:
     type: Available
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T11:58:53Z
+### 2025-05-06T11:58:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2854307744)
 
 Ah, I also catch this error with Kind.
 
@@ -225,30 +237,30 @@ status:
     type: Available
 ```
 
-### Comment by [@milosbw](https://github.com/milosbw) — 2025-05-06T14:32:26Z
+### 2025-05-06T14:32:26Z · @milosbw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2854802151)
 
 @mbobrovskyi  what do you suggest? How should I debug this further?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T14:34:58Z
+### 2025-05-06T14:34:58Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2854810980)
 
 Could you please check if the error still occurs when the `kueue-controller-manager` is fully running?
 
-### Comment by [@milosbw](https://github.com/milosbw) — 2025-05-06T15:22:17Z
+### 2025-05-06T15:22:17Z · @milosbw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2855007688)
 
 > Could you please check if the error still occurs when the `kueue-controller-manager` is fully running?
 
 It is fully running
 nothing in logs (only info logs, no error)
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T15:27:31Z
+### 2025-05-06T15:27:31Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2855024219)
 
 Do you have an error in conditions?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-14T12:38:31Z
+### 2025-05-14T12:38:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2880064379)
 
 @milosbw if the issue is only temporary during the startup of Kueue, then I think it is WAI. Can we close the issue, or you think there is something that goes beyond it?
 
-### Comment by [@milosbw](https://github.com/milosbw) — 2025-05-14T13:54:25Z
+### 2025-05-14T13:54:25Z · @milosbw commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2880343192)
 
 > [@milosbw](https://github.com/milosbw) if the issue is only temporary during the startup of Kueue, then I think it is WAI. Can we close the issue, or you think there is something that goes beyond it?
 
@@ -256,11 +268,11 @@ I think it is not a temporary issue...my Kueue has been up for 11 days, still th
 
 Lets keep it open a bit longer! Thanks! @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-14T13:57:39Z
+### 2025-05-14T13:57:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2880356961)
 
 sgtm, thanks for the input!
 
-### Comment by [@milosbw](https://github.com/milosbw) — 2025-05-25T11:13:32Z
+### 2025-05-25T11:13:32Z · @milosbw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-2907762528)
 
 I deployed a new EKS cluster. Still the same issue there:
 
@@ -487,102 +499,20 @@ I0525 10:34:08.788932       1 apf_controller.go:382] Running API Priority and Fa
 I0525 10:34:08.788986       1 apf_controller.go:385] Running API Priority and Fairness periodic rebalancing process
 ```
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-23T12:12:00Z
+- 2025-08-23T12:12:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3216820699)
+- 2025-08-23T12:12:02Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-09-22T12:51:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3318818713)
+- 2025-09-22T12:51:54Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-10-22T13:19:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3432337012)
+- 2025-10-22T13:20:02Z · @k8s-ci-robot closed this (not_planned)
+- 2025-10-22T13:20:03Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3432337536)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-22T12:51:52Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-22T13:19:57Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-22T13:20:03Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3432337012):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-11-07T01:21:06Z
+### 2025-11-07T01:21:06Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3500059987)
 
 @kubernetes-sigs/kueue-maintainers - is this resolved? 
 If not, can we reopen this issue?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-07T06:38:55Z
+### 2025-11-07T06:38:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3500973444)
 
 > @kubernetes-sigs/kueue-maintainers - is this resolved?
 
@@ -592,82 +522,17 @@ Let me reopen so that maybe some EKS can re-check. @milosbw any update on that?
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-07T06:39:00Z
+- 2025-11-07T06:38:59Z · @k8s-ci-robot reopened this
+- 2025-11-07T06:39:00Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3500973687)
+- 2025-12-07T07:32:30Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3621782931)
+- 2025-12-07T07:32:35Z · @k8s-ci-robot closed this (not_planned)
+- 2025-12-07T07:32:36Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3621782999)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3500973444):
-
->> @kubernetes-sigs/kueue-maintainers - is this resolved?
->
->I have no idea, I don't observe the issue on GKE or Kind where I have easy access to.
->
->Let me reopen so that maybe some EKS can re-check. @milosbw any update on that?
->
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-07T07:32:30Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-07T07:32:36Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3621782931):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@ollie-bell](https://github.com/ollie-bell) — 2026-01-15T10:02:58Z
+### 2026-01-15T10:02:58Z · @ollie-bell commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3753895838)
 
 In my case the issue was solved by ensuring a security group rule is set up to allow for ingress on 8082/TCP from the k8s API server / control plane to the worker nodes
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T10:08:51Z
+### 2026-01-15T10:08:51Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5150#issuecomment-3753954530)
 
 Thank you @ollie-bell  for sharing the information
 

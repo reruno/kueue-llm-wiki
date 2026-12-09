@@ -1,31 +1,31 @@
-# Issue #2581: Flaky e2e: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job
-
-**Summary**: Flaky e2e: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2581
-
-**Last updated**: 2024-07-15T11:59:10Z
-
+---
+kind: issue
+number: 2581
+title: "Flaky e2e: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2581"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-07-11T11:39:16Z
+updated: 2024-07-15T11:59:10Z
+closed: 2024-07-15T11:59:10Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi", "tenzen-y"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2608]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-07-11T11:39:16Z
-- **Updated**: 2024-07-15T11:59:10Z
-- **Closed**: 2024-07-15T11:59:10Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #2581: Flaky e2e: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 ```
@@ -64,16 +64,30 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-11T13:53:27Z
+- 2024-07-11T11:39:16Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-07-11T11:42:36Z · @mbobrovskyi changed the title from "Flaky e2e: ueue visibility server when There are pending workloads due to capacity maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue"
+- 2024-07-11T11:43:13Z · @mbobrovskyi referenced in PR [#2553](https://github.com/kubernetes-sigs/kueue/pull/2553)
+- 2024-07-11T11:50:22Z · @mbobrovskyi referenced in PR [#2579](https://github.com/kubernetes-sigs/kueue/pull/2579)
+- 2024-07-11T13:48:48Z · @mbobrovskyi referenced in PR [#2578](https://github.com/kubernetes-sigs/kueue/pull/2578)
+
+### 2024-07-11T13:53:27Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2581#issuecomment-2223002176)
 
 cc @PBundyra
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-11T16:53:32Z
+### 2024-07-11T16:53:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2581#issuecomment-2223427263)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-15T06:05:57Z
+- 2024-07-11T16:53:34Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-07-12T21:00:25Z · @mbobrovskyi referenced in PR [#2600](https://github.com/kubernetes-sigs/kueue/pull/2600)
+- 2024-07-15T05:16:56Z · @mbobrovskyi referenced in PR [#2606](https://github.com/kubernetes-sigs/kueue/pull/2606)
+
+### 2024-07-15T06:05:57Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2581#issuecomment-2227757267)
 
 /assign
+
+- 2024-07-15T06:05:59Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-15T06:06:11Z · @mbobrovskyi referenced in PR [#2608](https://github.com/kubernetes-sigs/kueue/pull/2608)
+- 2024-07-15T11:59:11Z · @k8s-ci-robot closed this (completed)

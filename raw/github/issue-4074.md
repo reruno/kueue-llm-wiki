@@ -1,44 +1,43 @@
-# Issue #4074: Failed to restart microshift cluster after install kueue
-
-**Summary**: Failed to restart microshift cluster after install kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4074
-
-**Last updated**: 2025-01-29T14:45:53Z
-
+---
+kind: issue
+number: 4074
+title: "Failed to restart microshift cluster after install kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4074"
+state: closed
+state_reason: completed
+author: yasaidev
+author_association: NONE
+created: 2025-01-28T09:09:19Z
+updated: 2025-01-29T14:45:53Z
+closed: 2025-01-29T14:45:51Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["dgrove-oss", "kannon92", "mimowo", "yasaidev"]
+mentioned: ["dgrove-oss", "kannon92", "mimowo", "yasaidev"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@yasaidev](https://github.com/yasaidev)
-- **Created**: 2025-01-28T09:09:19Z
-- **Updated**: 2025-01-29T14:45:53Z
-- **Closed**: 2025-01-29T14:45:51Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 10
+# Issue #4074: Failed to restart microshift cluster after install kueue
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
-
-## **What happened**:
+#### **What happened**:
 
 After installing Kueue on MicroShift following the official guide, I restarted the cluster using `systemctl restart microshift`. However, the cluster failed to start due to an error.
 
 When I remove Kueue, the cluster starts without issues.
 
-
-## **What you expected to happen**:
+#### **What you expected to happen**:
 
 The cluster should successfully restart even after Kueue is installed.
 
-## **How to reproduce it (as minimally and precisely as possible)**:
+#### **How to reproduce it (as minimally and precisely as possible)**:
 
 1. Set up the MicroShift cluster as described in [the official documentation](https://docs.redhat.com/ja/documentation/red_hat_build_of_microshift/4.12/html-single/installing/index#microshift-install-rpm-preparing_microshift-install-rpm)  
 
@@ -56,14 +55,14 @@ The cluster should successfully restart even after Kueue is installed.
    See "systemctl status microshift.service" and "journalctl -xeu microshift.service" for details.
    ```
 
-## **Anything else we need to know?**:
+#### **Anything else we need to know?**:
 I attached [jornalctl_microshift_n_5000.log](https://github.com/user-attachments/files/18570808/jornalctl_microshift.log)  to this issue.
 
 From log, it seems that the key error is `Internal error occurred: failed calling webhook \"mdeployment.kb.io\": failed to call webhook: Post \"https://kueue-webhook-service.kueue-system.svc:443/mutate-apps-v1-deployment?timeout=10s\": no endpoints available for service \"kueue-webhook-service\"" service="infrastructure-services-manager" since-start="86.252342ms"`.
 
 But, I think I have deployed `kueue-webhook-servise` via manifests.yaml.
 
-### `journalctl -xeu microshift | grep -i "kueue"`  
+#### `journalctl -xeu microshift | grep -i "kueue"`  
 ```
  1月 28 17:55:32 jetson07 microshift[779521]: kube-apiserver I0128 17:55:32.345389  779521 patch_genericapiserver.go:201] Loopback request to "/api/v1/namespaces/kueue-system" (user agent "kubectl/4.16.0 (linux/arm64) kubernetes/cf533b5") before server is ready. This client probably does not watch /readyz and might get inconsistent answers.
  1月 28 17:55:32 jetson07 microshift[779521]: kube-apiserver I0128 17:55:32.426036  779521 controller.go:222] Updating CRD OpenAPI spec because admissionchecks.kueue.x-k8s.io changed
@@ -191,8 +190,7 @@ But, I think I have deployed `kueue-webhook-servise` via manifests.yaml.
 
 ```
 
-
-## **Environment**:
+#### **Environment**:
 Kubernetes version (use kubectl version):
 ```
 [root@jetson07 repos]# oc version
@@ -234,9 +232,11 @@ Kernel (e.g. uname -a):
 Linux jetson07 5.14.0-427.22.1.el9_4.aarch64 #1 SMP PREEMPT_DYNAMIC Mon Jun 10 15:57:50 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-28T09:30:50Z
+- 2025-01-28T09:09:20Z · @yasaidev labels: added `kind/bug`
+
+### 2025-01-28T09:30:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2618418638)
 
 @yasaidev does it help if you wait a little with the restart until Kueue is available with:
 ```
@@ -244,7 +244,7 @@ kubectl wait deploy/kueue-controller-manager -nkueue-system --for=condition=avai
 ```
 as in the Kueue docs: https://kueue.sigs.k8s.io/docs/installation/#install-a-released-version
 
-### Comment by [@yasaidev](https://github.com/yasaidev) — 2025-01-28T11:17:29Z
+### 2025-01-28T11:17:29Z · @yasaidev commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2618707439)
 
 @mimowo
 Thank you for your reply.
@@ -281,17 +281,17 @@ Below is the relevant output from journalctl:
 
 I would be very grateful if you could let me know of any other suggestions or ideas I could try.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-28T11:59:44Z
+### 2025-01-28T11:59:44Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2618805061)
 
 I'm not familiar with microshift, and the issue seems specific. Maybe @kannon92 or @dgrove-oss would have some ideas.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-28T12:40:43Z
+### 2025-01-28T12:40:43Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2618894007)
 
 I see logs related to service-ca which is internal Openshift for managing certificates. I’m noticing that Openshift really does not like how Kueue handles certs.
 
 I would maybe look at installing cert manager and configuring Kueue with CertManager.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-28T14:37:15Z
+### 2025-01-28T14:37:15Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2619184187)
 
 >  1月 28 17:55:39 jetson07 microshift[779521]: infrastructure-services-manager W0128 17:55:39.896032  779521 recorder_logging.go:53] &Event{ObjectMeta:{dummy.181ecf653abfee97  dummy    0 0001-01-01 00:00:00 +0000 UTC <nil> <nil> map[] map[] [] [] []},InvolvedObject:ObjectReference{Kind:Pod,Namespace:dummy,Name:dummy,UID:,APIVersion:v1,ResourceVersion:,FieldPath:,},Reason:DeploymentUpdateFailed,Message:Failed to update Deployment.apps/service-ca -n openshift-service-ca: Internal error occurred: failed calling webhook "mdeployment.kb.io": failed to call webhook: Post "https://kueue-webhook-service.kueue-system.svc:443/mutate-apps-v1-deployment?timeout=10s": no endpoints available for service "kueue-webhook-service",Source:EventSource{Component:,Host:,},FirstTimestamp:2025-01-28 17:55:39.895893655 +0900 JST m=+81.618815254,LastTimestamp:2025-01-28 17:55:39.895893655 +0900 JST m=+81.618815254,Count:1,Type:Warning,EventTime:0001-01-01 00:00:00 +0000 UTC,Series:nil,Action:,Related:nil,ReportingController:,ReportingInstance:,}
  1月 28 17:55:39 jetson07 microshift[779521]: infrastructure-services-manager W0128 17:55:39.896066  779521 apps.go:101] Failed to apply apps api components/service-ca/deployment.yaml: Internal error occurred: failed calling webhook "mdeployment.kb.io": failed to call webhook: Post "https://kueue-webhook-service.kueue-system.svc:443/mutate-apps-v1-deployment?timeout=10s": no endpoints available for service "kueue-webhook-service"
@@ -299,18 +299,17 @@ I would maybe look at installing cert manager and configuring Kueue with CertMan
  1月 28 17:55:39 jetson07 microshift[779521]: infrastructure-services-manager W0128 17:55:39.896104  779521 components.go:13] Failed to start service-ca controller: Internal error occurred: failed calling webhook "mdeployment.kb.io": failed to call webhook: Post "https://kueue-webhook-service.kueue-system.svc:443/mutate-apps-v1-deployment?timeout=10s": no endpoints available for service "kueue-webhook-service"
  1月 28 17:55:39 jetson07 microshift[779521]: infrastructure-services-manager E0128 17:55:39.896141  779521 manager.go:132] "SERVICE FAILED - stopping MicroShift" err="Internal error occurred: failed calling webhook \"mdeployment.kb.io\": failed to call webhook: Post \"https://kueue-webhook-service.kueue-system.svc:443/mutate-apps-v1-deployment?timeout=10s\": no endpoints available for service \"kueue-webhook-service\"" service="infrastructure-services-manager" since-start="86.252342ms"
 
-
 So reading this I think that the kueue webhook is interfering with core openshift services. It seems that the service-ca controller is getting patched by kueue webhook for deployment and that fails.
 
 I don't know very much about microshift but you may need to add these services to the exclude namespace in the mutating/validating webhooks.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-01-28T16:18:32Z
+### 2025-01-28T16:18:32Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2619466542)
 
 If you have enabled `manageJobsWithoutQueueName` then at least part of the problem is that the defaulting logic for `managedJobsNamespaceSelector` uses values appropriate for Kubernetes.  See here: https://github.com/kubernetes-sigs/kueue/blob/f955feb55a0686085c23b71b0d288c849876ae69/apis/config/v1beta1/defaults.go#L182-L194
 
 You'd have to change this in your custom config to exempt OpenShift system namespaces.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-01-28T16:23:55Z
+### 2025-01-28T16:23:55Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2619479957)
 
 You'll also need to use kustomize to do a similar change to the webhooks.  There are quite a few stanzas like this in the manifests.yaml that need to be fixed for OpenShift.
 
@@ -333,7 +332,7 @@ You'll also need to use kustomize to do a similar change to the webhooks.  There
       - kueue-system
 ```
 
-### Comment by [@yasaidev](https://github.com/yasaidev) — 2025-01-29T13:07:17Z
+### 2025-01-29T13:07:17Z · @yasaidev commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2621591001)
 
 @dgrove-oss @kannon92 
 
@@ -391,12 +390,15 @@ patches:
 On a side note, @kannon92 do you have any information about the forked [Kueue](https://github.com/openshift/kubernetes-sigs-kueue) in the openshift organization?
 I figured you might be aware if you’re from Red Hat. I’m thinking of using it if it’s optimized for OpenShift, but I haven’t been able to find any documentation, which has left me somewhat puzzled.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-29T14:02:12Z
+### 2025-01-29T14:02:12Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2621740147)
 
 Yes, I am aware of this fork. For now I recommend going with the approach that you are doing.
 
 We are working on a way to streamline this for openshift users (openshift fork + kueue operator) but it is not ready yet.
 
-### Comment by [@yasaidev](https://github.com/yasaidev) — 2025-01-29T14:45:51Z
+### 2025-01-29T14:45:51Z · @yasaidev commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4074#issuecomment-2621856289)
 
 Thank you for the information. That makes sense.
+
+- 2025-01-29T14:45:51Z · @yasaidev closed this (completed)
+- 2025-01-31T22:13:12Z · @kannon92 referenced in issue [#4120](https://github.com/kubernetes-sigs/kueue/issues/4120)

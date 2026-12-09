@@ -1,27 +1,31 @@
-# Issue #8014: Fix typos in release notes FlavorFungability -> FlavorFungibility
-
-**Summary**: Fix typos in release notes FlavorFungability -> FlavorFungibility
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8014
-
-**Last updated**: 2025-12-03T07:27:01Z
-
+---
+kind: issue
+number: 8014
+title: "Fix typos in release notes FlavorFungability -> FlavorFungibility"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8014"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-01T09:40:48Z
+updated: 2025-12-03T07:27:01Z
+closed: 2025-12-03T06:46:19Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "vladikkuzn"]
+mentioned: ["mbobrovskyi", "mimowo", "tenzen-y", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8046]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-01T09:40:48Z
-- **Updated**: 2025-12-03T07:27:01Z
-- **Closed**: 2025-12-03T06:46:19Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 8
+# Issue #8014: Fix typos in release notes FlavorFungability -> FlavorFungibility
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,38 +37,48 @@ Fix the release notes  here: https://github.com/kubernetes-sigs/kueue/releases/t
 
 To make them correct.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-01T09:41:17Z
+- 2025-12-01T09:40:49Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-12-01T09:41:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3595540084)
 
 cc @tenzen-y @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-01T09:41:24Z
+### 2025-12-01T09:41:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3595540605)
 
 cc @vladikkuzn
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-01T09:41:50Z
+### 2025-12-01T09:41:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3595542300)
 
 We need a PR in the CHANGELOG directory.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-01T11:04:35Z
+### 2025-12-01T11:04:35Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3595926739)
 
 /assign @vladikkuzn
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-03T06:24:16Z
+- 2025-12-01T11:04:37Z · @k8s-ci-robot assigned @vladikkuzn
+
+### 2025-12-03T06:24:16Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3605287493)
 
 /assign
 
 /unassign @vladikkuzn
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-03T06:31:52Z
+- 2025-12-03T06:24:18Z · @k8s-ci-robot unassigned @vladikkuzn
+- 2025-12-03T06:24:19Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-12-03T06:26:46Z · @mbobrovskyi referenced in PR [#8046](https://github.com/kubernetes-sigs/kueue/pull/8046)
+
+### 2025-12-03T06:31:52Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3605305582)
 
 @mimowo could you please update release notes and tag description? I don't have access.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-03T06:40:28Z
+### 2025-12-03T06:40:28Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3605325867)
 
 Yes I will update the published notes
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-03T07:27:01Z
+- 2025-12-03T06:46:19Z · @k8s-ci-robot closed this (completed)
+
+### 2025-12-03T07:27:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8014#issuecomment-3605453115)
 
 Done, thank you for the PR 👍

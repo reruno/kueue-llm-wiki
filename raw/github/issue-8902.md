@@ -1,27 +1,30 @@
-# Issue #8902: Flavor-Aware Fair Sharing for Heterogeneous Resources (Weighted flavours)
-
-**Summary**: Flavor-Aware Fair Sharing for Heterogeneous Resources (Weighted flavours)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8902
-
-**Last updated**: 2026-10-05T17:12:36Z
-
+---
+kind: issue
+number: 8902
+title: "Flavor-Aware Fair Sharing for Heterogeneous Resources (Weighted flavours)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8902"
+state: open
+author: "monabil08"
+author_association: CONTRIBUTOR
+created: 2026-01-30T10:32:43Z
+updated: 2026-10-05T17:12:36Z
+closed: null
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["gabesaba", "jackfrancis", "kannon92", "monabil08", "mukund-wayve", "sanjay7178", "sohankunkerkar"]
+mentioned: ["gabesaba", "jackfrancis", "kannon92", "mimowo", "mwielgus", "sanjay7178", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 12
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@monabil08](https://github.com/monabil08)
-- **Created**: 2026-01-30T10:32:43Z
-- **Updated**: 2026-10-05T17:12:36Z
-- **Closed**: —
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #8902: Flavor-Aware Fair Sharing for Heterogeneous Resources (Weighted flavours)
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -63,13 +66,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@monabil08](https://github.com/monabil08) — 2026-01-30T10:33:10Z
+- 2026-01-30T10:32:45Z · @monabil08 labels: added `kind/feature`
+
+### 2026-01-30T10:33:10Z · @monabil08 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-3823013980)
 
 This is based on my understanding of how things are working today, which might be wrong 🙏
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-01T21:01:14Z
+### 2026-02-01T21:01:14Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-3832032571)
 
 WDYT of this?
 
@@ -77,60 +82,55 @@ seems like a useful feature.
 
 cc @gabesaba @mimowo @tenzen-y @mwielgus
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-02-02T09:17:01Z
+### 2026-02-02T09:17:01Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-3833913713)
 
 Yes, I could see this being useful. Is this the same proposal as https://github.com/kubernetes-sigs/kueue/issues/4857? If yes, we can deduplicate and keep just one of the issues open.
 
-### Comment by [@monabil08](https://github.com/monabil08) — 2026-02-02T11:47:54Z
+### 2026-02-02T11:47:54Z · @monabil08 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-3834651000)
 
 @gabesaba I think https://github.com/kubernetes-sigs/kueue/issues/4857 is more about different resource groups as in CPU v GPU giving them a better weight instead of depending on the max aggregation. What I am proposing is more on the flavour side of things in the same resource type. For GPU for example T4 is much cheaper than A100 so it would have less impact on the weight value.
 
-### Comment by [@monabil08](https://github.com/monabil08) — 2026-02-05T11:39:24Z
+### 2026-02-05T11:39:24Z · @monabil08 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-3853074044)
 
 @kannon92 what would be the next steps if I wanted to contribute and have this feature in, should I get some approval from the community somehow maybe through a KEP, or some other form?
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-02-16T17:51:57Z
+- 2026-02-15T10:41:43Z · @mukund-murali referenced in PR [#9250](https://github.com/kubernetes-sigs/kueue/pull/9250)
+- 2026-02-15T12:05:40Z · @mukund-wayve referenced in PR [#9251](https://github.com/kubernetes-sigs/kueue/pull/9251)
+
+### 2026-02-16T17:51:57Z · @mukund-wayve commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-3909789074)
 
 @gabesaba I've raised [a KEP](https://github.com/kubernetes-sigs/kueue/pull/9251). Can you review when you can please?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-17T18:27:50Z
+- 2026-02-21T10:01:56Z · @mukund-wayve referenced in issue [#9406](https://github.com/kubernetes-sigs/kueue/issues/9406)
+- 2026-04-01T11:18:37Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
+- 2026-05-17T18:27:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-4472099453)
+- 2026-05-17T18:27:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-29T16:03:17Z · @mimowo referenced in issue [#11833](https://github.com/kubernetes-sigs/kueue/issues/11833)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-06-03T04:05:15Z
+### 2026-06-03T04:05:15Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-4608970678)
 
 /remove-lifecycle stale
 
-### Comment by [@sanjay7178](https://github.com/sanjay7178) — 2026-09-09T20:06:29Z
+- 2026-06-03T04:05:18Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-07-09T18:15:40Z · @khoover referenced in issue [#12910](https://github.com/kubernetes-sigs/kueue/issues/12910)
+- 2026-07-20T08:55:10Z · @mimowo referenced in issue [#13209](https://github.com/kubernetes-sigs/kueue/issues/13209)
 
- I'd like to take this forward , I'll use https://github.com/kubernetes-sigs/kueue/pull/9251 as the base KEP and open an updated KEP PR that addresses the remaining review comments .
+### 2026-09-09T20:06:29Z · @sanjay7178 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-5608000719)
 
-### Comment by [@jackfrancis](https://github.com/jackfrancis) — 2026-10-05T16:46:38Z
+I'd like to take this forward , I'll use https://github.com/kubernetes-sigs/kueue/pull/9251 as the base KEP and open an updated KEP PR that addresses the remaining review comments .
+
+### 2026-10-05T16:46:38Z · @jackfrancis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-5998949488)
 
 @sanjay7178 Are you still eager to move this forward? We can help coordinate w/ @kannon92 and the kueue community to prioritize if you have priority cycles in the near term.
 
 Thanks!
 
-### Comment by [@sanjay7178](https://github.com/sanjay7178) — 2026-10-05T17:07:39Z
+### 2026-10-05T17:07:39Z · @sanjay7178 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-5999286242)
 
 Hi @jackfrancis , I would like to continue writing this proposal , Sorry for the delay I didn’t get a chance to open the PR in the meantime .
 
-### Comment by [@jackfrancis](https://github.com/jackfrancis) — 2026-10-05T17:12:35Z
+### 2026-10-05T17:12:35Z · @jackfrancis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8902#issuecomment-5999364634)
 
 @sanjay7178 sgtm, let me know if you'd like some help coordinating, I'll stand by :)
+
+- 2026-10-08T11:34:35Z · @sanjay7178 referenced in PR [#16922](https://github.com/kubernetes-sigs/kueue/pull/16922)

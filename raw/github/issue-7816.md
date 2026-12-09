@@ -1,34 +1,37 @@
-# Issue #7816: Upgrade testing from latest release to current main
-
-**Summary**: Upgrade testing from latest release to current main
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7816
-
-**Last updated**: 2026-03-19T10:52:39Z
-
+---
+kind: issue
+number: 7816
+title: "Upgrade testing from latest release to current main"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7816"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-11-21T15:18:51Z
+updated: 2026-03-19T10:52:39Z
+closed: 2026-03-19T10:52:38Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo"]
+mentioned: ["amy", "kannon92", "mimowo", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-11-21T15:18:51Z
-- **Updated**: 2026-03-19T10:52:39Z
-- **Closed**: 2026-03-19T10:52:38Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #7816: Upgrade testing from latest release to current main
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
 It would be great if there was a test lane that verifies that kueue can upgrade from latest release to current main.
 
 I don't think this is a trivial undertaken so it may be worth drafting a KEP or a design doc on how we can add upgrade testing.
-
 
 **Why is this needed**:
 
@@ -46,13 +49,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-21T15:19:09Z
+- 2025-11-21T15:18:52Z · @kannon92 labels: added `kind/feature`
+
+### 2025-11-21T15:19:09Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3563467398)
 
 cc @mimowo @tenzen-y @sohankunkerkar
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-21T16:58:27Z
+### 2025-11-21T16:58:27Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3563882705)
 
 An area that we would like to target for upgrade testing is that user workloads will not be impacted by a Kueue upgrade.
 
@@ -60,65 +65,40 @@ ie if a user has a workload that has been admitted and running, kueue upgrades w
 
 It would also be ideal to verify that kueue resources (cluster queues, local queues, etc) created in previous release are still able to be modified to a newer release.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-21T22:10:43Z
+### 2025-11-21T22:10:43Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3564782703)
 
 cc @amy 
 
 Curious on your thoughts on what you expect to happen for workloads during kueue upgrades?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T18:47:49Z
+### 2025-11-24T18:47:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3572231688)
 
 /close
 we already have the upgrade tests after this is merged: https://github.com/kubernetes/test-infra/pull/35955
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-24T18:47:55Z
+- 2025-11-24T18:47:54Z · @k8s-ci-robot closed this (completed)
+- 2025-11-24T18:47:55Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3572231940)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3572231688):
-
->/close
->we already have the upgrade tests after this is merged: https://github.com/kubernetes/test-infra/pull/35955
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-24T20:02:42Z
+### 2025-11-24T20:02:42Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3572505751)
 
 /reopen
 
 I'd like to keep this open to maybe consider more usecases on upgrade testing.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-24T20:02:48Z
+- 2025-11-24T20:02:47Z · @k8s-ci-robot reopened this
+- 2025-11-24T20:02:48Z · @k8s-ci-robot (bot): @kannon92: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3572506055)
 
-@kannon92: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3572505751):
-
->/reopen
->
->I'd like to keep this open to maybe consider more usecases on upgrade testing.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T14:44:02Z
+### 2025-11-27T14:44:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3586247887)
 
 > I'd like to keep this open to maybe consider more usecases on upgrade testing.
 
 Can you define the use-cases? If not defined then this issue is non-actionable I think.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-27T14:51:47Z
+### 2025-11-27T14:51:47Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3586288546)
 
 Yes I wanted to get some usecases from community on expectations of upgrades for Kueue. I have my own but I wanted to call out to the community for this.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:02:22Z
+### 2025-12-19T10:02:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-3674388410)
 
 > Yes I wanted to get some usecases from community on expectations of upgrades for Kueue. I have my own but I wanted to call out to the community for this.
 
@@ -126,42 +106,14 @@ Yes I wanted to get some usecases from community on expectations of upgrades for
 
 Otherwise since we haven't heard for 3 weeks I think we can close to avoid distractions and just re-open when we have a use case, wdyt?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T10:46:23Z
+- 2026-03-19T10:46:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-4089250212)
+- 2026-03-19T10:46:25Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-19T10:52:32Z
+### 2026-03-19T10:52:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-4089290085)
 
 /close
 I think the issue is currently non-actionable without a list of specific scenarios to cover. The suite with a baseline scenario is already there. Feel free to re-open or open another issue when you have the testing scenarios. For now closing to avoid distractions.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-19T10:52:39Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-4089290085):
-
->/close
->I think the issue is currently non-actionable without a list of specific scenarios to cover. The suite with a baseline scenario is already there. Feel free to re-open or open another issue when you have the testing scenarios. For now closing to avoid distractions.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-03-19T10:52:38Z · @k8s-ci-robot closed this (completed)
+- 2026-03-19T10:52:39Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7816#issuecomment-4089290710)
+- 2026-07-14T15:48:41Z · @yankay referenced in kubernetes-sigs/lws issue [#926](https://github.com/kubernetes-sigs/lws/issues/926)

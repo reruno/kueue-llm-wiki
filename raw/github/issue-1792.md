@@ -1,27 +1,31 @@
-# Issue #1792: A mechanism to pass parameters to ProvisioningRequest.
-
-**Summary**: A mechanism to pass parameters to ProvisioningRequest.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1792
-
-**Last updated**: 2024-03-04T13:37:04Z
-
+---
+kind: issue
+number: 1792
+title: "A mechanism to pass parameters to ProvisioningRequest."
+url: "https://github.com/kubernetes-sigs/kueue/issues/1792"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-03-04T13:36:22Z
+updated: 2024-03-04T13:37:04Z
+closed: 2024-03-04T13:37:04Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-03-04T13:36:22Z
-- **Updated**: 2024-03-04T13:37:04Z
-- **Closed**: 2024-03-04T13:37:04Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #1792: A mechanism to pass parameters to ProvisioningRequest.
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 A mechanism to pass parameters to ProvisioningRequest.
@@ -38,3 +42,8 @@ This enhancement requires the following artifacts:
 - [ ] Docs update
 
 The artifacts should be linked in subsequent comments.
+
+## Timeline
+
+- 2024-03-04T13:36:22Z · @PBundyra labels: added `kind/feature`
+- 2024-03-04T13:37:04Z · @PBundyra closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #3405: Workload above nominal of CQ prioritized over workload within nominal quota of other CQ
-
-**Summary**: Workload above nominal of CQ prioritized over workload within nominal quota of other CQ
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3405
-
-**Last updated**: 2024-11-15T16:22:54Z
-
+---
+kind: issue
+number: 3405
+title: "Workload above nominal of CQ prioritized over workload within nominal quota of other CQ"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3405"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2024-10-31T18:47:24Z
+updated: 2024-11-15T16:22:54Z
+closed: 2024-11-15T16:22:54Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["gabesaba", "PBundyra"]
+participants: ["gabesaba", "mimowo", "PBundyra"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3547]
+reactions: 2
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2024-10-31T18:47:24Z
-- **Updated**: 2024-11-15T16:22:54Z
-- **Closed**: 2024-11-15T16:22:54Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba), [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 3
+# Issue #3405: Workload above nominal of CQ prioritized over workload within nominal quota of other CQ
 
 ## Description
 
@@ -43,14 +49,18 @@ FairSharing should solve this problem, as CL1+WL1 will have a higher DominantRes
 **Environment**:
 - Kueue version: 0.8.1
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T10:30:54Z
+- 2024-10-31T18:47:24Z · @gabesaba labels: added `kind/bug`
+
+### 2024-11-06T10:30:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3405#issuecomment-2459305104)
 
 /assign @PBundyra 
 tentatively
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-08T11:03:21Z
+- 2024-11-06T10:30:57Z · @k8s-ci-robot assigned @PBundyra
+
+### 2024-11-08T11:03:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3405#issuecomment-2464418140)
 
 We have investigated the issue with @PBundyra and in our opinion the root cause is in this [line](https://github.com/kubernetes-sigs/kueue/blob/d9ade1b2c879601d7d626a425278243f9ff73cc6/pkg/scheduler/flavorassigner/flavorassigner.go#L620), which will return `borrow=false` (meaning  "does not need borrowing") in the issue description.
 
@@ -66,6 +76,11 @@ I'm leaning towards (2.) as more performant (avoid re-doing the snapshot manipul
 
 Given that the [PR](https://github.com/kubernetes-sigs/kueue/pull/2811) has put the ground work I think this fix is not going to be too complex, but for safety we may consider a feature-gate (TBD).
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-11-14T14:22:53Z
+### 2024-11-14T14:22:53Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3405#issuecomment-2476482858)
 
 /assign
+
+- 2024-11-14T14:22:57Z · @k8s-ci-robot assigned @gabesaba
+- 2024-11-14T14:37:41Z · @gabesaba referenced in PR [#3536](https://github.com/kubernetes-sigs/kueue/pull/3536)
+- 2024-11-15T14:13:20Z · @gabesaba referenced in PR [#3547](https://github.com/kubernetes-sigs/kueue/pull/3547)
+- 2024-11-15T16:22:54Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #5250: Default Kueue deployment should be HA
-
-**Summary**: Default Kueue deployment should be HA
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5250
-
-**Last updated**: 2025-09-28T17:58:14Z
-
+---
+kind: issue
+number: 5250
+title: "Default Kueue deployment should be HA"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5250"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-05-14T17:35:57Z
+updated: 2025-09-28T17:58:14Z
+closed: 2025-09-28T17:58:13Z
+labels: ["lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "mwysokin", "tenzen-y"]
+mentioned: ["mwielgus", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-05-14T17:35:57Z
-- **Updated**: 2025-09-28T17:58:14Z
-- **Closed**: 2025-09-28T17:58:13Z
-- **Labels**: `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #5250: Default Kueue deployment should be HA
 
 ## Description
 
@@ -27,9 +33,11 @@ It seems that the recommendation is to deploy Kueue in HA but our defaults do no
 
 Can we change the default for Kueue to be HA?
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T15:56:08Z
+- 2025-05-15T15:46:26Z · @tenzen-y referenced in issue [#5244](https://github.com/kubernetes-sigs/kueue/issues/5244)
+
+### 2025-05-15T15:56:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-2884331967)
 
 I would rather first try to increase user awareness by documentation. Maybe 2 replicas is good for prod usage, but if a user wants to just toy with Kueue then it might be easier to have one pod. 
 
@@ -37,20 +45,20 @@ EDIT: but I'm open to the possibility if there is enough of the interest.
 
 cc @mwielgus @mwysokin
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-15T16:00:24Z
+### 2025-05-15T16:00:24Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-2884343506)
 
 > I would rather first try to increase user awareness by documentation. Maybe 2 replicas is good for prod usage, but if a user wants to just toy with Kueue then it might be easier to have one pod.
 
 I have the same opinion. Practically, productionization is an optional thing. However, I don't have a strong opinion.
 Although, kueue-contrller-manager is a memory eater.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-05-15T16:11:17Z
+### 2025-05-15T16:11:17Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-2884372978)
 
 I like elastic's approach where there's basically a log line printed during startup saying that development mode is on and ES runs with a single replica and the recommendation for the prod mode is to enable multiple replicas to reach HA. Maybe we could do something similar?
 
 ES has an explicit Dev mode which needs to be disabled to enable some of the feature. We probably don't need to go as far but still maybe a log line and a doc entry should be enough?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-15T16:38:49Z
+### 2025-05-15T16:38:49Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-2884445553)
 
 > I would rather first try to increase user awareness by documentation. Maybe 2 replicas is good for prod usage, but if a user wants to just toy with Kueue then it might be easier to have one pod.
 
@@ -60,64 +68,16 @@ In fact, GKE installs from the repo so I would think this is the recommended app
 
 https://cloud.google.com/kubernetes-engine/docs/tutorials/kueue-intro
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-13T17:24:49Z
+- 2025-08-13T17:24:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-3184810669)
+- 2025-08-13T17:24:51Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-09-12T17:25:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-3286256806)
+- 2025-09-12T17:25:38Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-12T17:25:36Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-28T17:58:08Z
+### 2025-09-28T17:58:08Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-3344008741)
 
 /close
 
 I don't think this is really necessary.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-28T17:58:14Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-3344008741):
-
->/close
->
->I don't think this is really necessary.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-28T17:58:13Z · @k8s-ci-robot closed this (completed)
+- 2025-09-28T17:58:14Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5250#issuecomment-3344008824)

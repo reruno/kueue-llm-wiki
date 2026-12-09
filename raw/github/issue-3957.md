@@ -1,31 +1,31 @@
-# Issue #3957: ProvisioningRequest is created before its PodTemplates, what may cause Cluster Autoscaler to mark it as failed
-
-**Summary**: ProvisioningRequest is created before its PodTemplates, what may cause Cluster Autoscaler to mark it as failed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3957
-
-**Last updated**: 2025-02-03T16:16:58Z
-
+---
+kind: issue
+number: 3957
+title: "ProvisioningRequest is created before its PodTemplates, what may cause Cluster Autoscaler to mark it as failed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3957"
+state: closed
+state_reason: completed
+author: macsko
+author_association: MEMBER
+created: 2025-01-10T14:47:58Z
+updated: 2025-02-03T16:16:58Z
+closed: 2025-02-03T16:16:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["macsko", "mbobrovskyi", "PBundyra"]
+mentioned: ["mbobrovskyi", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4086]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@macsko](https://github.com/macsko)
-- **Created**: 2025-01-10T14:47:58Z
-- **Updated**: 2025-02-03T16:16:58Z
-- **Closed**: 2025-02-03T16:16:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #3957: ProvisioningRequest is created before its PodTemplates, what may cause Cluster Autoscaler to mark it as failed
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -50,12 +50,18 @@ Have OSS Cluster Autoscaler enabled in the cluster and create many provreq workl
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@macsko](https://github.com/macsko) — 2025-01-10T14:48:06Z
+- 2025-01-10T14:47:58Z · @macsko labels: added `kind/bug`
+
+### 2025-01-10T14:48:06Z · @macsko commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3957#issuecomment-2582879274)
 
 cc @PBundyra
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-01-13T09:41:19Z
+### 2025-01-13T09:41:19Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3957#issuecomment-2586622413)
 
 /assign @mbobrovskyi
+
+- 2025-01-13T09:41:22Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-01-29T11:34:14Z · @mbobrovskyi referenced in PR [#4086](https://github.com/kubernetes-sigs/kueue/pull/4086)
+- 2025-02-03T16:16:58Z · @k8s-ci-robot closed this (completed)

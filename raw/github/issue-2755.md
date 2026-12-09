@@ -1,31 +1,31 @@
-# Issue #2755: Flaky Test: TestScalability/CommandStats
-
-**Summary**: Flaky Test: TestScalability/CommandStats
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2755
-
-**Last updated**: 2024-08-02T07:28:51Z
-
+---
+kind: issue
+number: 2755
+title: "Flaky Test: TestScalability/CommandStats"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2755"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-08-02T06:22:05Z
+updated: 2024-08-02T07:28:51Z
+closed: 2024-08-02T07:28:51Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2758]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-08-02T06:22:05Z
-- **Updated**: 2024-08-02T07:28:51Z
-- **Closed**: 2024-08-02T07:28:51Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 2
+# Issue #2755: Flaky Test: TestScalability/CommandStats
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -59,13 +59,21 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-scheduli
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-02T06:22:17Z
+- 2024-08-02T06:22:05Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-08-02T06:22:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2755#issuecomment-2264648670)
 
 /assign
 /kinf flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-02T06:22:23Z
+- 2024-08-02T06:22:19Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2024-08-02T06:22:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2755#issuecomment-2264648763)
 
 /kind flake
+
+- 2024-08-02T06:22:25Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-08-02T06:26:05Z · @tenzen-y referenced in PR [#2758](https://github.com/kubernetes-sigs/kueue/pull/2758)
+- 2024-08-02T07:28:51Z · @k8s-ci-robot closed this (completed)

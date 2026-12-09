@@ -1,31 +1,31 @@
-# Issue #2277: enabling manageJobsWithoutQueueName breaks OpenShift clusters
-
-**Summary**: enabling manageJobsWithoutQueueName breaks OpenShift clusters
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2277
-
-**Last updated**: 2024-06-25T20:32:37Z
-
+---
+kind: issue
+number: 2277
+title: "enabling manageJobsWithoutQueueName breaks OpenShift clusters"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2277"
+state: closed
+state_reason: completed
+author: "dgrove-oss"
+author_association: MEMBER
+created: 2024-05-24T18:54:29Z
+updated: 2024-06-25T20:32:37Z
+closed: 2024-06-25T20:32:35Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "dgrove-oss"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@dgrove-oss](https://github.com/dgrove-oss)
-- **Created**: 2024-05-24T18:54:29Z
-- **Updated**: 2024-06-25T20:32:37Z
-- **Closed**: 2024-06-25T20:32:35Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #2277: enabling manageJobsWithoutQueueName breaks OpenShift clusters
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Deploying Kueue with `manageJobsWithoutQueueName` set to true on an OpenShift cluster broke core system functionality. 
@@ -47,28 +47,20 @@ Deploy Kueue with `manageJobsWithoutQueueName` true and the `batch/jobs` integra
 **Environment**:
 An OpenShift 2.14 cluster with Kueue configured to enable `manageJobsWithoutQueueName`.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-24T19:57:06Z
+- 2024-05-24T18:54:29Z · @dgrove-oss labels: added `kind/bug`
+
+### 2024-05-24T19:57:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2277#issuecomment-2130268066)
 
 Feel free to send a documentation PR warning about the use of the setting. But I'm still on the fence about adding more policy-like features in the Kueue.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T20:32:31Z
+- 2024-05-24T20:17:59Z · @dgrove-oss referenced in PR [#2279](https://github.com/kubernetes-sigs/kueue/pull/2279)
+
+### 2024-06-25T20:32:31Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2277#issuecomment-2189917006)
 
 /close
 with #2279
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T20:32:36Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2277#issuecomment-2189917006):
-
->/close
->with #2279
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-25T20:32:35Z · @k8s-ci-robot closed this (completed)
+- 2024-06-25T20:32:36Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2277#issuecomment-2189917119)

@@ -1,23 +1,29 @@
-# Issue #2291: [WaitForPodsReady] Wrong transitions of the Requeued condition when using WaitForPodsReady
-
-**Summary**: [WaitForPodsReady] Wrong transitions of the Requeued condition when using WaitForPodsReady
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2291
-
-**Last updated**: 2024-06-06T11:42:41Z
-
+---
+kind: issue
+number: 2291
+title: "[WaitForPodsReady] Wrong transitions of the Requeued condition when using WaitForPodsReady"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2291"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-05-28T11:16:59Z
+updated: 2024-06-06T11:42:41Z
+closed: 2024-06-06T11:42:41Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2362]
+reactions: 0
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-05-28T11:16:59Z
-- **Updated**: 2024-06-06T11:42:41Z
-- **Closed**: 2024-06-06T11:42:41Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 14
+# Issue #2291: [WaitForPodsReady] Wrong transitions of the Requeued condition when using WaitForPodsReady
 
 ## Description
 
@@ -61,36 +67,43 @@ Note that 2., and 3. already happen.
 
 We also discussed, that in a longer run, for  0.8 we may additionally introduce `DeactivatedTarget` condition to store the message.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-28T11:17:13Z
+- 2024-05-28T11:16:59Z · @mimowo labels: added `kind/bug`
+
+### 2024-05-28T11:17:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2134964552)
 
 /cc @tenzen-y @alculquicondor
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-28T13:12:15Z
+- 2024-05-28T11:18:54Z · @mimowo referenced in PR [#2288](https://github.com/kubernetes-sigs/kueue/pull/2288)
+
+### 2024-05-28T13:12:15Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2135185436)
 
 @mimowo Thank you for creating this issue.
 This also has the advantage that we can have the same WaitForPodsReady specifications between v0.6 and v0.7 regardless of the `Requeued` condition.
 
 In the current v0.7 implementation, we deeply depend on the `Requeued` condition. So it is challenging to keep consistency specification between v0.6 and v0.7.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-28T15:16:23Z
+- 2024-05-28T13:23:04Z · @mimowo referenced in PR [#2196](https://github.com/kubernetes-sigs/kueue/pull/2196)
+- 2024-05-28T14:09:03Z · @mimowo changed the title from "[WaitForPodsReady] Unnecessary delay of deactivation "
+
+### 2024-05-28T15:16:23Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2135491897)
 
 > We also discussed, that in a longer run, for 0.8 we may additionally introduce DeactivatedTarget condition to store the message.
 
 This has a problem when the user tries to set `active=true` after the fact. We don't know whether the user did it or the controllers didn't have a chance to set it.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-29T07:56:17Z
+### 2024-05-29T07:56:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2136778761)
 
 We transition `active: true` to `false` whenever there is `DeactivationTraget: true`. Once we transition `active: true -> false` we add `Evicted` condition with "WorkloadInactive" reason. Along with setting the `Evicted` condition we would flip `DeactivationTarget` back to `false`.
 
 So when a user sets `active: true` we generally should have `DeactivationTarget: false`, and respect the user re-activation. There is a small window between setting `active: false` and `DeactivationTarget: false` by the system, in which case the manual flip is reverted indeed. However, I believe this would not be a regression from what we have now.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-29T12:57:17Z
+### 2024-05-29T12:57:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2137352860)
 
 Ok, that can work. My only concern is the big amount of conditions we have, which now will be harder to document.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-29T13:09:19Z
+### 2024-05-29T13:09:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2137377853)
 
 Right, but the alternatives we have on the table:
 1. reverse engineering deactivation message, or
@@ -100,36 +113,38 @@ also have their drawbacks.
 
 I think if we document well the condition it should be fine. We may also add to the documentation the graph of possible transitions.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-29T13:12:55Z
+### 2024-05-29T13:12:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2137385303)
 
 Last time I tried to draw the graph, I almost ran out of space :)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-29T13:27:25Z
+### 2024-05-29T13:27:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2137416022)
 
 The new one will be on the margin :)
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-30T09:56:56Z
+### 2024-05-30T09:56:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2139199187)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-31T15:07:22Z
+- 2024-05-30T09:56:58Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-05-31T15:07:22Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2142468211)
 
 We have not delay between requeue and deactivation. After requeue workload will admitted and if it'll happens timeout again it will deactivated without waiting for requeue. Look [here](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/core/workload_controller.go#L457-L466).
 
 @mimowo @tenzen-y Or I missed something?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-03T10:55:44Z
+### 2024-06-03T10:55:44Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2144895882)
 
 Interesting, can you please double-check / confirm that there is no delay on a running Kueue? 
 
 I think during my testing I observed the delay, I think it might be coming from [this place](https://github.com/kubernetes-sigs/kueue/blob/078109938e9fda81ef02030d68304c2726d4a364/pkg/controller/core/workload_controller.go#L156-L181) which is before the function you mentioned.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-03T15:23:34Z
+### 2024-06-03T15:23:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2145501783)
 
 @mbobrovskyi thank you for investigating this issue.
 I guess that you can observe, obviously, once you increase the backoffMaxSecond and backoffBaseSecond, maybe.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-04T07:18:07Z
+### 2024-06-04T07:18:07Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2146786097)
 
 In order to clarify the confusion I present the example output for the following config:
 
@@ -167,9 +182,15 @@ There are two issues actually (probably closely related):
 
 EDIT: it is not shown in the output, but when deactivating the workload we still have `status.requeueState.count: 1`. Incrementing the counter to `2` after the second timeout violation can help to make the [code for setting the message](https://github.com/kubernetes-sigs/kueue/blob/a14bc68990c2ff1e5ae6a93474b3f9c4dc84fd25/pkg/controller/core/workload_controller.go#L187-L197) easier, and maybe also can have with the timing issues.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-05T11:45:03Z
+- 2024-06-05T11:16:39Z · @mbobrovskyi referenced in PR [#2362](https://github.com/kubernetes-sigs/kueue/pull/2362)
+- 2024-06-05T11:42:06Z · @mimowo changed the title from "[WaitForPodsReady] Unnecessary delay for deactivation "
+
+### 2024-06-05T11:45:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2291#issuecomment-2149627908)
 
 I have renamed the issue, it seems I was mislead by the transitions of the Requeued condition. 
 The delay for setting active=false comes from PodsReady timeout which is expected. 
 
 As investigated by @mbobrovskyi the culprit is that the workload goes to the heap (queue) while Requeued=false.
+
+- 2024-06-06T11:42:41Z · @k8s-ci-robot closed this (completed)
+- 2024-06-10T11:26:44Z · @PBundyra referenced in issue [#2388](https://github.com/kubernetes-sigs/kueue/issues/2388)

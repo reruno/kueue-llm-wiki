@@ -1,27 +1,31 @@
-# Issue #7255: MultiKueue: eliminate the dispatcherName from the workload webhook
-
-**Summary**: MultiKueue: eliminate the dispatcherName from the workload webhook
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7255
-
-**Last updated**: 2025-10-20T16:06:42Z
-
+---
+kind: issue
+number: 7255
+title: "MultiKueue: eliminate the dispatcherName from the workload webhook"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7255"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-14T07:07:39Z
+updated: 2025-10-20T16:06:42Z
+closed: 2025-10-20T16:06:42Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7278]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-14T07:07:39Z
-- **Updated**: 2025-10-20T16:06:42Z
-- **Closed**: 2025-10-20T16:06:42Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #7255: MultiKueue: eliminate the dispatcherName from the workload webhook
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,12 +37,18 @@ It was added in the interim step of the development when the "AllAtOnce" dispatc
 
 To cleanup the code from unnecessary complexity.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-14T07:07:46Z
+- 2025-10-14T07:07:40Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-10-14T07:07:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7255#issuecomment-3400406900)
 
 cc @mszadkow
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-15T12:06:23Z
+### 2025-10-15T12:06:23Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7255#issuecomment-3406075425)
 
 /assign
+
+- 2025-10-15T12:06:25Z · @k8s-ci-robot assigned @mszadkow
+- 2025-10-15T13:27:56Z · @mszadkow referenced in PR [#7278](https://github.com/kubernetes-sigs/kueue/pull/7278)
+- 2025-10-20T16:06:42Z · @k8s-ci-robot closed this (completed)

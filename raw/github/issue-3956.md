@@ -1,23 +1,29 @@
-# Issue #3956: kueue-controller-manager not starting up
-
-**Summary**: kueue-controller-manager not starting up
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3956
-
-**Last updated**: 2025-06-09T15:25:20Z
-
+---
+kind: issue
+number: 3956
+title: "kueue-controller-manager not starting up"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3956"
+state: closed
+state_reason: not_planned
+author: "kalki7"
+author_association: NONE
+created: 2025-01-10T13:23:24Z
+updated: 2025-06-09T15:25:20Z
+closed: 2025-06-09T15:25:18Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kalki7", "kannon92"]
+mentioned: ["mimowo", "mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@kalki7](https://github.com/kalki7)
-- **Created**: 2025-01-10T13:23:24Z
-- **Updated**: 2025-06-09T15:25:20Z
-- **Closed**: 2025-06-09T15:25:18Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #3956: kueue-controller-manager not starting up
 
 ## Description
 
@@ -76,110 +82,30 @@ Followed by kube-rbac-proxy logging `received interrupt, shutting down`
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-10T13:28:23Z
+- 2025-01-10T13:23:24Z · @kalki7 labels: added `kind/bug`
+
+### 2025-01-10T13:28:23Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2582714522)
 
 Can you try and see if you get this problem on kind? 
 
 I don't know what "dev manager" is so I worry this may be a GKE problem.
 
-### Comment by [@kalki7](https://github.com/kalki7) — 2025-01-10T13:53:39Z
+### 2025-01-10T13:53:39Z · @kalki7 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2582762057)
 
 dev manager is the name of the GKE resource. However, I just disabled `enableClusterQueueResources` and it back to the previous working state. So I think it might have something to do with the `enableClusterQueueResources: true`. Where once its enabled, the manager container in the kueue-controller-manager deployment doesn't come up.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-10T13:59:02Z
+### 2025-01-10T13:59:02Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2582772363)
 
 cc @mimowo @mwielgus 
 
 Anyone you can loop into this from the GKE side?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-10T14:45:32Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-10T14:49:21Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-09T15:25:14Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-09T15:25:19Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2956128148):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-10T14:45:32Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2793966753)
+- 2025-04-10T14:45:34Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-05-10T14:49:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2868941641)
+- 2025-05-10T14:49:23Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-06-09T15:25:14Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2956128148)
+- 2025-06-09T15:25:18Z · @k8s-ci-robot closed this (not_planned)
+- 2025-06-09T15:25:19Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3956#issuecomment-2956128356)

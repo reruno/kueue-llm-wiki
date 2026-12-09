@@ -1,27 +1,31 @@
-# Issue #577: Support for MPIJob scheduling
-
-**Summary**: Support for MPIJob scheduling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/577
-
-**Last updated**: 2023-02-16T09:18:43Z
-
+---
+kind: issue
+number: 577
+title: "Support for MPIJob scheduling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/577"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2023-02-16T08:45:02Z
+updated: 2023-02-16T09:18:43Z
+closed: 2023-02-16T09:18:43Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2023-02-16T08:45:02Z
-- **Updated**: 2023-02-16T09:18:43Z
-- **Closed**: 2023-02-16T09:18:43Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 3
+# Issue #577: Support for MPIJob scheduling
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,16 +47,24 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-02-16T08:45:17Z
+- 2023-02-16T08:45:02Z · @mimowo labels: added `kind/feature`
+
+### 2023-02-16T08:45:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/577#issuecomment-1432718848)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-02-16T09:14:10Z
+- 2023-02-16T08:45:18Z · @k8s-ci-robot assigned @mimowo
+
+### 2023-02-16T09:14:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/577#issuecomment-1432760724)
 
 @mimowo Should we use #65?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-02-16T09:18:43Z
+- 2023-02-16T09:16:02Z · @mimowo referenced in PR [#578](https://github.com/kubernetes-sigs/kueue/pull/578)
+
+### 2023-02-16T09:18:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/577#issuecomment-1432766467)
 
 Deduplicating as there is already https://github.com/kubernetes-sigs/kueue/issues/65, @tenzen-y thanks for pointing this out.
+
+- 2023-02-16T09:18:43Z · @mimowo closed this (completed)

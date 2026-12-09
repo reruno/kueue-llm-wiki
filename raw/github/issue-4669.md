@@ -1,23 +1,29 @@
-# Issue #4669: [Flaky test] Pod groups when Single CQ Failed Pod can be replaced in group
-
-**Summary**: [Flaky test] Pod groups when Single CQ Failed Pod can be replaced in group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4669
-
-**Last updated**: 2025-03-19T08:10:47Z
-
+---
+kind: issue
+number: 4669
+title: "[Flaky test] Pod groups when Single CQ Failed Pod can be replaced in group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4669"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-18T10:44:50Z
+updated: 2025-03-19T08:10:47Z
+closed: 2025-03-19T08:10:45Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-18T10:44:50Z
-- **Updated**: 2025-03-19T08:10:47Z
-- **Closed**: 2025-03-19T08:10:45Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 15
+# Issue #4669: [Flaky test] Pod groups when Single CQ Failed Pod can be replaced in group
 
 ## Description
 
@@ -55,13 +61,15 @@ There were additional failures detected after the initial failure. These are vis
 ```
 based on line numbers it happened already after https://github.com/kubernetes-sigs/kueue/pull/4660 which was believed to fix it.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T10:45:59Z
+- 2025-03-18T10:44:51Z · @mimowo labels: added `kind/bug`
+
+### 2025-03-18T10:45:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732646798)
 
 cc @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T10:51:29Z
+### 2025-03-18T10:51:29Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732672208)
 
 Based on timestamps this is the namespace `pod-e2e-dx5dg`
 
@@ -73,7 +81,7 @@ All pods were scheduled to kind-worker (in particular the group-0 pod in questio
 2025-03-18T10:21:19.154478761Z stderr F I0318 10:21:19.154260       1 schedule_one.go:314] "Successfully bound pod to node" pod="pod-e2e-dx5dg/group-1" node="kind-worker" evaluatedNodes=3 feasibleNodes=1
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T10:58:31Z
+### 2025-03-18T10:58:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732701610)
 
 ```
 Mar 18 10:21:19 kind-worker kubelet[246]: I0318 10:21:19.149698     246 kubelet.go:2407] "SyncLoop ADD" source="api" pods=["pod-e2e-dx5dg/group-0"]
@@ -137,7 +145,7 @@ Mar 18 10:22:16 kind-worker kubelet[246]: I0318 10:22:16.943774     246 kubelet.
 Mar 18 10:22:16 kind-worker kubelet[246]: I0318 10:22:16.943833     246 kubelet.go:2262] "Pod has been deleted and must be killed" pod="pod-e2e-dx5dg/group-0" podUID="8bb7de3e-72f0-4102-adbd-53897040775e"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T11:03:23Z
+### 2025-03-18T11:03:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732730922)
 
 So, DELETE happened at `Mar 18 10:21:21 ` and we see rightfully 
 ```
@@ -153,19 +161,21 @@ Mar 18 10:22:16 kind-worker kubelet[246]: I0318 10:22:16.781294     246 status_m
 ```
 I'm not sure what is going on, but terminating pods with sigkill is kubelet task, so it seems that it is kubelet that is actually overloaded.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T11:04:11Z
+### 2025-03-18T11:04:11Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732737070)
 
 cc @tenzen-y @mszadkow @mbobrovskyi any more ideas, or we maybe introduce a new timeout, something like `DoubleLongTimeout=1min30s`, to avoid bumping `LongTimeout`?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T11:09:04Z
+### 2025-03-18T11:09:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732764882)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T11:12:47Z
+- 2025-03-18T11:09:06Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-03-18T11:12:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732784625)
 
 Or alternatively, maybe we should bump the resources in test-infra? I guess it could be justified given adding some more operators to the testing recently.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T11:16:55Z
+### 2025-03-18T11:16:55Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732805002)
 
 I also looked into containerd logs for some hints:
 ```
@@ -208,14 +218,14 @@ Mar 18 10:22:51 kind-worker containerd[110]: time="2025-03-18T10:22:51.417281145
 ```
 maybe logs like **failed to handle container TaskExit event container_id** indicate containerd had some issues stopping the container indeed, but I'm not sure how to read / interpret these logs. In any case, the Pod terminated, it just took longer that we expected.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-18T11:30:27Z
+### 2025-03-18T11:30:27Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732864332)
 
 > Or alternatively, maybe we should bump the resources in test-infra? I guess it could be justified given adding some more operators to the testing recently.
 
 We didn't change tests behaviour neither it's related to anything Kueue controls...
 I am leaning into this option, just like you have said, more operators, more tests, etc.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T11:35:44Z
+### 2025-03-18T11:35:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732884374)
 
 I agree, I think we have exhausted options which are under Kueue control. At this point I see only two approaches:
 1. increase timeouts to 1min30s
@@ -223,7 +233,7 @@ I agree, I think we have exhausted options which are under Kueue control. At thi
 
 I'm leaning to 2. as well. We are spending too much time investigating the flakes. Since kubelet takes >1min to kill a pod it is a sign the system is under too much load imo.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T11:54:51Z
+### 2025-03-18T11:54:51Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732949156)
 
 Using the monitoring in https://monitoring-eks.prow.k8s.io/d/96Q8oOOZk/builds?orgId=1&from=now-7d&to=now&var-org=kubernetes-sigs&var-repo=kueue&var-job=pull-kueue-test-e2e-main-1-31&var-build=All&refresh=30s we checked with @tenzen-y the resource usage during the build. 
 
@@ -237,15 +247,20 @@ I think the timestamps are just shifted by 1h, as the Job started `"creationTime
 
 So, we got confirmation that the tests spike at 8 cpus, I think it is justified to bump to 10cpu in test-infra.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-18T11:57:17Z
+### 2025-03-18T11:57:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2732957533)
 
 Thank you for summarizing it, as we synced offline, we agree with increasing resources.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-18T12:17:53Z
+- 2025-03-18T12:15:10Z · @mszadkow referenced in kubernetes/test-infra PR [#34529](https://github.com/kubernetes/test-infra/pull/34529)
+
+### 2025-03-18T12:17:53Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2733013893)
 
 https://github.com/kubernetes/test-infra/pull/34529
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T08:10:40Z
+- 2025-03-18T12:39:42Z · @mimowo referenced in PR [#4664](https://github.com/kubernetes-sigs/kueue/pull/4664)
+- 2025-03-18T17:03:54Z · @mimowo referenced in issue [#4674](https://github.com/kubernetes-sigs/kueue/issues/4674)
+
+### 2025-03-19T08:10:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2735669693)
 
 /close
 Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
@@ -258,25 +273,19 @@ If the failure re-occurs feel free to re-open or open a new one.
 
 Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-19T08:10:45Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2735669693):
-
->/close
->Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
->
->The reason is that we recently bumped up the job resources, and it is expected to help for most of the flakes were attributed to long termination of a job. So, this way we can avoid people looking into an already solved problem.
->
->For more details check the PR [kubernetes/test-infra#34529](https://github.com/kubernetes/test-infra/pull/34529) as discussed here: [#4669](https://github.com/kubernetes-sigs/kueue/issues/4669).
->
->If the failure re-occurs feel free to re-open or open a new one.
->
->Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-19T08:10:45Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4669#issuecomment-2735669841)
+- 2025-03-19T08:10:45Z · @k8s-ci-robot closed this (completed)
+- 2025-03-19T08:11:01Z · @mimowo referenced in issue [#4651](https://github.com/kubernetes-sigs/kueue/issues/4651)
+- 2025-03-19T08:11:17Z · @mimowo referenced in issue [#4629](https://github.com/kubernetes-sigs/kueue/issues/4629)
+- 2025-03-19T08:12:18Z · @mimowo referenced in issue [#4599](https://github.com/kubernetes-sigs/kueue/issues/4599)
+- 2025-03-19T08:12:32Z · @mimowo referenced in issue [#4569](https://github.com/kubernetes-sigs/kueue/issues/4569)
+- 2025-03-19T08:12:44Z · @mimowo referenced in issue [#4551](https://github.com/kubernetes-sigs/kueue/issues/4551)
+- 2025-03-19T08:13:04Z · @mimowo referenced in issue [#4525](https://github.com/kubernetes-sigs/kueue/issues/4525)
+- 2025-03-19T08:13:14Z · @mimowo referenced in issue [#4520](https://github.com/kubernetes-sigs/kueue/issues/4520)
+- 2025-03-19T08:13:31Z · @mimowo referenced in issue [#4516](https://github.com/kubernetes-sigs/kueue/issues/4516)
+- 2025-03-19T08:13:43Z · @mimowo referenced in issue [#4505](https://github.com/kubernetes-sigs/kueue/issues/4505)
+- 2025-03-19T08:13:56Z · @mimowo referenced in issue [#4480](https://github.com/kubernetes-sigs/kueue/issues/4480)
+- 2025-03-19T08:15:30Z · @mimowo referenced in issue [#4378](https://github.com/kubernetes-sigs/kueue/issues/4378)
+- 2025-03-19T08:15:47Z · @mimowo referenced in issue [#4376](https://github.com/kubernetes-sigs/kueue/issues/4376)
+- 2025-03-19T08:47:50Z · @mszadkow referenced in kubernetes/test-infra PR [#34545](https://github.com/kubernetes/test-infra/pull/34545)
+- 2026-03-09T06:15:31Z · @sohankunkerkar referenced in issue [#9713](https://github.com/kubernetes-sigs/kueue/issues/9713)

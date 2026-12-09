@@ -1,23 +1,29 @@
-# Issue #9465: Flaky test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should not suspend the pods created by a StatefulSet in the kube-system namespace
-
-**Summary**: Flaky test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should not suspend the pods created by a StatefulSet in the kube-system namespace
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9465
-
-**Last updated**: 2026-02-27T06:07:57Z
-
+---
+kind: issue
+number: 9465
+title: "Flaky test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should not suspend the pods created by a StatefulSet in the kube-system namespace"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9465"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-25T07:48:15Z
+updated: 2026-02-27T06:07:57Z
+closed: 2026-02-27T06:07:57Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["kaisoz"]
+participants: ["kaisoz", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9542]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-25T07:48:15Z
-- **Updated**: 2026-02-27T06:07:57Z
-- **Closed**: 2026-02-27T06:07:57Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@kaisoz](https://github.com/kaisoz)
-- **Comments**: 2
+# Issue #9465: Flaky test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should not suspend the pods created by a StatefulSet in the kube-system namespace
 
 ## Description
 
@@ -1343,9 +1349,11 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/customconfigs/manag
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T07:59:53Z
+- 2026-02-25T07:48:16Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-25T07:59:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9465#issuecomment-3957486953)
 
 The Pods are in Running phase: `Phase: "Running"` while with deletionTimestamp, so Kubelet is working on their termination.
 
@@ -1356,8 +1364,12 @@ I think we should do two things here:
 
 FYI the agnhost code: https://github.com/kubernetes/kubernetes/blob/master/test/images/agnhost/netexec/netexec.go
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2026-02-25T08:16:16Z
+### 2026-02-25T08:16:16Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9465#issuecomment-3957559934)
 
 /assign
 
 I can have a look at this one 🙂
+
+- 2026-02-25T08:16:18Z · @k8s-ci-robot assigned @kaisoz
+- 2026-02-26T22:23:32Z · @kaisoz referenced in PR [#9542](https://github.com/kubernetes-sigs/kueue/pull/9542)
+- 2026-02-27T06:07:57Z · @k8s-ci-robot closed this (completed)

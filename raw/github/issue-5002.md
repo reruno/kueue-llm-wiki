@@ -1,36 +1,42 @@
-# Issue #5002: ☂️ Release v0.12.0 requirements
-
-**Summary**: ☂️ Release v0.12.0 requirements
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5002
-
-**Last updated**: 2025-11-09T08:06:10Z
-
+---
+kind: issue
+number: 5002
+title: "☂️ Release v0.12.0 requirements"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5002"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-04-16T11:55:07Z
+updated: 2025-11-09T08:06:10Z
+closed: 2025-05-16T16:35:02Z
+labels: []
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["akram", "dgrove-oss", "gabesaba", "kannon92", "mbobrovskyi", "mwielgus", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-04-16T11:55:07Z
-- **Updated**: 2025-11-09T08:06:10Z
-- **Closed**: 2025-05-16T16:35:02Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #5002: ☂️ Release v0.12.0 requirements
 
 ## Description
 
 We are targeting the release on 19th May.
 
-### Priorities
+#### Priorities
 
 - [x] https://github.com/kubernetes-sigs/kueue/issues/940
 - [x] https://github.com/kubernetes-sigs/kueue/issues/4959
 - [x] https://github.com/kubernetes-sigs/kueue/issues/4136
 - [x] https://github.com/kubernetes-sigs/kueue/issues/4471
 
-### Nice-to-haves
+#### Nice-to-haves
 
 - [x] https://github.com/kubernetes-sigs/kueue/issues/5230
 - [x] https://github.com/kubernetes-sigs/kueue/issues/4942
@@ -41,9 +47,9 @@ We are targeting the release on 19th May.
 - [x] https://github.com/kubernetes-sigs/kueue/issues/4949
 - [x] https://github.com/kubernetes-sigs/kueue/issues/4531
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-16T11:57:27Z
+### 2025-04-16T11:57:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5002#issuecomment-2809352400)
 
 @tenzen-y @mwysokin @mwielgus @dgrove-oss @kannon92 @akram @gabesaba @PBundyra @mbobrovskyi
 
@@ -51,22 +57,12 @@ Folks, it is ~1month to the release so time to prioritize new features.
 
 This is an initial list feel free to let me know what is missing so that we can prioritize reviews and avoid delays.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-16T16:34:57Z
+- 2025-04-16T12:20:26Z · @mimowo changed the title from "☂️ Release v0.12.0 features"
+
+### 2025-05-16T16:34:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5002#issuecomment-2887197108)
 
 Closing, we can track the actual release here already https://github.com/kubernetes-sigs/kueue/issues/5265
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-16T16:35:02Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5002#issuecomment-2887197108):
-
->Closing, we can track the actual release here already https://github.com/kubernetes-sigs/kueue/issues/5265
->/close 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-16T16:35:02Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5002#issuecomment-2887197277)
+- 2025-05-16T16:35:02Z · @k8s-ci-robot closed this (completed)

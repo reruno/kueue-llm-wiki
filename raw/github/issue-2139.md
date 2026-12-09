@@ -1,27 +1,31 @@
-# Issue #2139: [kueuectl] Add stop LocalQueue command
-
-**Summary**: [kueuectl] Add stop LocalQueue command
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2139
-
-**Last updated**: 2024-06-17T18:30:55Z
-
+---
+kind: issue
+number: 2139
+title: "[kueuectl] Add stop LocalQueue command"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2139"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-05-06T07:24:29Z
+updated: 2024-06-17T18:30:55Z
+closed: 2024-06-17T18:30:54Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["rainfd"]
+participants: ["mbobrovskyi", "rainfd"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-05-06T07:24:29Z
-- **Updated**: 2024-06-17T18:30:55Z
-- **Closed**: 2024-06-17T18:30:54Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@rainfd](https://github.com/rainfd)
-- **Comments**: 6
+# Issue #2139: [kueuectl] Add stop LocalQueue command
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Add stop LocalQueue command.
@@ -41,44 +45,38 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@rainfd](https://github.com/rainfd) — 2024-06-03T03:51:13Z
+- 2024-05-06T07:24:29Z · @mbobrovskyi labels: added `kind/feature`
+- 2024-05-06T07:31:43Z · @mbobrovskyi referenced in issue [#2076](https://github.com/kubernetes-sigs/kueue/issues/2076)
+
+### 2024-06-03T03:51:13Z · @rainfd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2139#issuecomment-2144224948)
 
 /assign
 
-### Comment by [@rainfd](https://github.com/rainfd) — 2024-06-03T20:08:36Z
+- 2024-06-03T03:51:15Z · @k8s-ci-robot assigned @rainfd
+
+### 2024-06-03T20:08:36Z · @rainfd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2139#issuecomment-2146027667)
 
 I'm a new contributor to Kueue.  
 Add StopPolicy for LocalQueue(#2109) is in processing. Should I wait for the completion before continuing? Or is this issue also in your implementation?
 @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-03T20:12:42Z
+### 2024-06-03T20:12:42Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2139#issuecomment-2146036778)
 
 Yes, this issue blocked with #2173.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-10T15:51:14Z
+### 2024-06-10T15:51:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2139#issuecomment-2158727976)
 
 Just to do not miss, #2173 merged.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-17T18:30:51Z
+- 2024-06-16T02:05:04Z · @rainfd referenced in PR [#2415](https://github.com/kubernetes-sigs/kueue/pull/2415)
+
+### 2024-06-17T18:30:51Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2139#issuecomment-2174119951)
 
 Done #2415
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-17T18:30:55Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2139#issuecomment-2174119951):
-
->Done #2415
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-17T18:30:54Z · @k8s-ci-robot closed this (completed)
+- 2024-06-17T18:30:55Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2139#issuecomment-2174120304)

@@ -1,23 +1,29 @@
-# Issue #8176: Document InTreeAutoscaling for RayJob with ElasticWorkloads
-
-**Summary**: Document InTreeAutoscaling for RayJob with ElasticWorkloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8176
-
-**Last updated**: 2026-01-09T12:39:42Z
-
+---
+kind: issue
+number: 8176
+title: "Document InTreeAutoscaling for RayJob with ElasticWorkloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8176"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-11T07:36:35Z
+updated: 2026-01-09T12:39:42Z
+closed: 2026-01-09T12:39:41Z
+labels: ["priority/important-soon", "kind/documentation"]
+milestone: null
+assignees: []
+participants: ["hiboyang", "mimowo"]
+mentioned: ["hiboyang", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8376]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-11T07:36:35Z
-- **Updated**: 2026-01-09T12:39:42Z
-- **Closed**: 2026-01-09T12:39:41Z
-- **Labels**: `priority/important-soon`, `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #8176: Document InTreeAutoscaling for RayJob with ElasticWorkloads
 
 ## Description
 
@@ -25,43 +31,35 @@ Document the feature developed in https://github.com/kubernetes-sigs/kueue/issue
 
 I think we can either add information both for running RayJob page, and ElasticWorkloads page, and x-reference them
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T07:37:03Z
+### 2025-12-11T07:37:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8176#issuecomment-3640634606)
 
 /assign hiboyang
 tentatively as the main owner of https://github.com/kubernetes-sigs/kueue/issues/7605
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-11T07:37:06Z
+- 2025-12-11T07:37:06Z · @k8s-ci-robot (bot): @mimowo: GitHub didn't allow me to assign the following users: hiboyang. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on th… · [link](https://github.com/kubernetes-sigs/kueue/issues/8176#issuecomment-3640634720)
 
-@mimowo: GitHub didn't allow me to assign the following users: hiboyang.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8176#issuecomment-3640634606):
-
->/assign hiboyang
->tentatively as the main owner of https://github.com/kubernetes-sigs/kueue/issues/7605
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T07:46:43Z
+### 2025-12-11T07:46:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8176#issuecomment-3640662438)
 
 /kind documentation
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:37:16Z
+- 2025-12-11T07:46:46Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2025-12-19T09:37:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8176#issuecomment-3674302864)
 
 /priority important-soon
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:37:44Z
+- 2025-12-19T09:37:18Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2025-12-19T09:37:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8176#issuecomment-3674304623)
 
 cc @yaroslava-serdiuk @hiboyang
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2025-12-19T19:16:34Z
+### 2025-12-19T19:16:34Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8176#issuecomment-3676225340)
 
 working on this
+
+- 2025-12-19T21:29:10Z · @hiboyang referenced in PR [#8376](https://github.com/kubernetes-sigs/kueue/pull/8376)
+- 2026-01-09T12:39:42Z · @k8s-ci-robot closed this (completed)
+- 2026-03-19T22:05:27Z · @hiboyang referenced in kubernetes/org issue [#6228](https://github.com/kubernetes/org/issues/6228)

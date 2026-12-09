@@ -1,31 +1,31 @@
-# Issue #5375: Kueue TAS fails to schedule a workload in LeastFreeCapacity mode if there is a domain that cannot fit that workload.
-
-**Summary**: Kueue TAS fails to schedule a workload in LeastFreeCapacity mode if there is a domain that cannot fit that workload.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5375
-
-**Last updated**: 2025-07-28T09:46:51Z
-
+---
+kind: issue
+number: 5375
+title: "Kueue TAS fails to schedule a workload in LeastFreeCapacity mode if there is a domain that cannot fit that workload."
+url: "https://github.com/kubernetes-sigs/kueue/issues/5375"
+state: closed
+state_reason: completed
+author: lchrzaszcz
+author_association: MEMBER
+created: 2025-05-27T12:48:28Z
+updated: 2025-07-28T09:46:51Z
+closed: 2025-07-28T09:46:51Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mwysokin", "PBundyra"]
+participants: ["lchrzaszcz", "mimowo", "mwysokin", "PBundyra"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5803]
+reactions: 2
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@lchrzaszcz](https://github.com/lchrzaszcz)
-- **Created**: 2025-05-27T12:48:28Z
-- **Updated**: 2025-07-28T09:46:51Z
-- **Closed**: 2025-07-28T09:46:51Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mwysokin](https://github.com/mwysokin), [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 4
+# Issue #5375: Kueue TAS fails to schedule a workload in LeastFreeCapacity mode if there is a domain that cannot fit that workload.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Kueue TAS scheduling in LeastFreeCapacity mode is failing to schedule workload if the domain with the lowest capacity does not fit it, even if there are domains that could fit that workload.
@@ -76,32 +76,30 @@ In our example of two domains with capacity of 1 pod and 2 pods and workload wit
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-05-28T20:30:19Z
+- 2025-05-27T12:48:30Z · @lchrzaszcz labels: added `kind/bug`
 
-/assign
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-06-30T09:39:12Z
+### 2025-05-28T20:30:19Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5375#issuecomment-2917535434)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T09:46:46Z
+- 2025-05-28T20:30:21Z · @k8s-ci-robot assigned @mwysokin
+- 2025-06-02T16:35:38Z · @mwysokin referenced in PR [#5450](https://github.com/kubernetes-sigs/kueue/pull/5450)
+- 2025-06-16T11:02:02Z · @lchrzaszcz referenced in PR [#5660](https://github.com/kubernetes-sigs/kueue/pull/5660)
+
+### 2025-06-30T09:39:12Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5375#issuecomment-3018476759)
+
+/assign
+
+- 2025-06-30T09:39:15Z · @k8s-ci-robot assigned @PBundyra
+- 2025-07-11T07:33:56Z · @lchrzaszcz referenced in kubernetes/org issue [#5696](https://github.com/kubernetes/org/issues/5696)
+
+### 2025-07-28T09:46:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5375#issuecomment-3126425449)
 
 /close 
 This is fixed by https://github.com/kubernetes-sigs/kueue/pull/5803
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-28T09:46:51Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5375#issuecomment-3126425449):
-
->/close 
->This is fixed by https://github.com/kubernetes-sigs/kueue/pull/5803
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-28T09:46:51Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5375#issuecomment-3126425769)
+- 2025-07-28T09:46:51Z · @k8s-ci-robot closed this (completed)
+- 2025-07-28T09:46:58Z · @PBundyra referenced in PR [#5803](https://github.com/kubernetes-sigs/kueue/pull/5803)

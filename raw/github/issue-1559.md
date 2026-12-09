@@ -1,23 +1,29 @@
-# Issue #1559: Flaky test for single pod integration
-
-**Summary**: Flaky test for single pod integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1559
-
-**Last updated**: 2024-01-09T00:04:02Z
-
+---
+kind: issue
+number: 1559
+title: "Flaky test for single pod integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1559"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-08T20:05:09Z
+updated: 2024-01-09T00:04:02Z
+closed: 2024-01-08T20:19:50Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["alculquicondor"]
+participants: ["alculquicondor", "tenzen-y"]
+mentioned: ["achernevskii", "alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-08T20:05:09Z
-- **Updated**: 2024-01-09T00:04:02Z
-- **Closed**: 2024-01-08T20:19:50Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor)
-- **Comments**: 6
+# Issue #1559: Flaky test for single pod integration
 
 ## Description
 
@@ -66,43 +72,37 @@ https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-integration-main&widt
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-08T20:06:23Z
+- 2024-01-08T20:05:09Z · @alculquicondor labels: added `kind/bug`
+- 2024-01-08T20:05:47Z · @alculquicondor referenced in PR [#1551](https://github.com/kubernetes-sigs/kueue/pull/1551)
+
+### 2024-01-08T20:06:23Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1559#issuecomment-1881744931)
 
 cc @achernevskii
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-08T20:12:27Z
+- 2024-01-08T20:06:26Z · @k8s-ci-robot assigned @alculquicondor
+
+### 2024-01-08T20:12:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1559#issuecomment-1881752980)
 
 @alculquicondor Isn't this duplicated with #1501?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-08T20:13:59Z
+### 2024-01-08T20:13:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1559#issuecomment-1881754773)
 
 And then, I fixed it in #1547
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-08T20:19:47Z
+### 2024-01-08T20:19:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1559#issuecomment-1881762012)
 
 Oops, sorry, I forgot to check for existing issues
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-08T20:19:51Z
+- 2024-01-08T20:19:51Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1559#issuecomment-1881762124)
+- 2024-01-08T20:19:51Z · @k8s-ci-robot closed this (completed)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1559#issuecomment-1881762012):
-
->Oops, sorry, I forgot to check for existing issues
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-09T00:04:00Z
+### 2024-01-09T00:04:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1559#issuecomment-1882010424)
 
 /kind flake
+
+- 2024-01-09T00:04:01Z · @k8s-ci-robot labels: added `kind/flake`

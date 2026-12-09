@@ -1,31 +1,31 @@
-# Issue #5130: Deleting pods in an unschedulable all-or-nothing pod group hangs forever
-
-**Summary**: Deleting pods in an unschedulable all-or-nothing pod group hangs forever
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5130
-
-**Last updated**: 2025-04-30T15:19:24Z
-
+---
+kind: issue
+number: 5130
+title: "Deleting pods in an unschedulable all-or-nothing pod group hangs forever"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5130"
+state: closed
+state_reason: completed
+author: nojnhuh
+author_association: MEMBER
+created: 2025-04-25T21:21:43Z
+updated: 2025-04-30T15:19:24Z
+closed: 2025-04-30T15:19:23Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mszadkow", "nojnhuh"]
+mentioned: ["nojnhuh"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nojnhuh](https://github.com/nojnhuh)
-- **Created**: 2025-04-25T21:21:43Z
-- **Updated**: 2025-04-30T15:19:24Z
-- **Closed**: 2025-04-30T15:19:23Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 4
+# Issue #5130: Deleting pods in an unschedulable all-or-nothing pod group hangs forever
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -291,13 +291,17 @@ I put some more output that might be helpful for debugging here: https://gist.gi
     ```
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-04-29T06:54:29Z
+- 2025-04-25T21:21:43Z · @nojnhuh labels: added `kind/bug`
+
+### 2025-04-29T06:54:29Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5130#issuecomment-2837683458)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-04-30T09:04:48Z
+- 2025-04-29T06:54:30Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-04-30T09:04:48Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5130#issuecomment-2841304891)
 
 Hey @nojnhuh
 Thanks for extensive description, it is easy to reproduce.
@@ -317,24 +321,11 @@ Kueue will remove the finalizer from Pods when:
 - You delete the Workload object.
 ```
 
-### Comment by [@nojnhuh](https://github.com/nojnhuh) — 2025-04-30T15:19:18Z
+### 2025-04-30T15:19:18Z · @nojnhuh commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5130#issuecomment-2842351180)
 
 Good to know, thanks!
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-30T15:19:24Z
-
-@nojnhuh: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5130#issuecomment-2842351180):
-
->Good to know, thanks!
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-30T15:19:23Z · @k8s-ci-robot closed this (completed)
+- 2025-04-30T15:19:24Z · @k8s-ci-robot (bot): @nojnhuh: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5130#issuecomment-2842351450)

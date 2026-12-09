@@ -1,27 +1,31 @@
-# Issue #7535: Generate feature gate documentation based on `kube_features.go`
-
-**Summary**: Generate feature gate documentation based on `kube_features.go`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7535
-
-**Last updated**: 2025-11-05T08:38:05Z
-
+---
+kind: issue
+number: 7535
+title: "Generate feature gate documentation based on `kube_features.go`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7535"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-11-05T08:23:01Z
+updated: 2025-11-05T08:38:05Z
+closed: 2025-11-05T08:38:04Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-11-05T08:23:01Z
-- **Updated**: 2025-11-05T08:38:05Z
-- **Closed**: 2025-11-05T08:38:04Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #7535: Generate feature gate documentation based on `kube_features.go`
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Generate feature gate documentation based on `kube_features.go`. Maybe with some make command
@@ -39,28 +43,18 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-05T08:34:33Z
+- 2025-11-05T08:23:02Z · @PBundyra labels: added `kind/feature`
+
+### 2025-11-05T08:34:33Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7535#issuecomment-3489934349)
 
 I think this is duplicate of https://github.com/kubernetes-sigs/kueue/issues/5507.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-05T08:38:00Z
+### 2025-11-05T08:38:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7535#issuecomment-3489946159)
 
 /close
 Yes
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-05T08:38:05Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7535#issuecomment-3489946159):
-
->/close
->Yes
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-05T08:38:04Z · @k8s-ci-robot closed this (completed)
+- 2025-11-05T08:38:05Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7535#issuecomment-3489946427)

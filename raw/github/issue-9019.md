@@ -1,27 +1,31 @@
-# Issue #9019: Support topology-domain–scoped admission eligibility in TAS
-
-**Summary**: Support topology-domain–scoped admission eligibility in TAS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9019
-
-**Last updated**: 2026-06-09T17:19:53Z
-
+---
+kind: issue
+number: 9019
+title: "Support topology-domain–scoped admission eligibility in TAS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9019"
+state: closed
+state_reason: not_planned
+author: ichekrygin
+author_association: MEMBER
+created: 2026-02-06T07:57:24Z
+updated: 2026-07-09T17:36:37Z
+closed: 2026-07-09T17:36:35Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2026-02-06T07:57:24Z
-- **Updated**: 2026-06-09T17:19:53Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #9019: Support topology-domain–scoped admission eligibility in TAS
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 Kueue needs a way to exclude entire TAS topology domains from admission-time placement based on domain lifecycle state, in order to support correct scheduling and lifecycle management for topology-sized workloads.
 
@@ -76,13 +80,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-### Relationship to Existing Discussions
+#### Relationship to Existing Discussions
 
 This issue is related to prior discussions around group-level or topology-scoped admission constraints (for example, #5147), but focuses on a **concrete, TAS-based use case** where topology domains already exist and only lifecycle state is missing.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T08:17:11Z
+- 2026-02-06T07:57:25Z · @ichekrygin labels: added `kind/feature`
+
+### 2026-02-06T08:17:11Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-3858733739)
 
 Hm, we support in TAS taints & tolerations as well as `NodeAffinity.requiredDuringSchedulingIgnoredDuringExecution`. 
 
@@ -90,7 +96,7 @@ So, I believe some of the use cases, maybe not most conveniently, but could be s
 
 Before we jump into "solving the problem" I would like to really understand what are the use cases which cannot be achieved with the current tooling.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-08T00:00:51Z
+### 2026-02-08T00:00:51Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-3865786569)
 
 Thanks for calling this out, that’s a fair question.
 
@@ -116,7 +122,7 @@ So I don’t think the current mechanisms are wrong or insufficient in general, 
 
 I’m very open to being proven wrong here, and I’d actually love to sanity-check this together. If there’s a way to encode this particular maintenance-alignment scenario using today’s TAS + taints/affinity **without** risking partial admission into a draining domain, that would be great to explore. My suspicion is that once we require admission-time, domain-atomic guarantees, we’re outside what node-scoped primitives can safely provide, which is what led us to raise this as a potential gap rather than jumping straight to a solution.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-09T11:31:45Z
+### 2026-02-09T11:31:45Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-3871181369)
 
 Oh, now I see what you mean. Indeed there is a gap in Kueue, but if we relax the expectations then this could be achieved in the following flow:
 1. admin adds the NoSchedule taint to all nodes matching a certain label (domain). this can be done for example `kubectl taint nodes -l topology-rack=myrack key=value:NoSchedule` to prepare the domain for maintenance
@@ -130,7 +136,7 @@ Even if some workload gets partially scheduled (very unlikely), then with the ne
 
 So, while I agree we could try to achieve Taints per domain (rather than Node) it looks like a lot of effort / gain, we are going to have the per-node support for tainting. Let me know if I'm missing something.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-09T16:05:58Z
+### 2026-02-09T16:05:58Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-3872640899)
 
 > So, while I agree we could try to achieve Taints per domain (rather than Node) it looks like a lot of effort / gain, we are going to have the per-node support for tainting. Let me know if I'm missing something.
 
@@ -142,42 +148,10 @@ The core of the proposal is therefore not “domain taints vs node taints”, bu
 
 The key benefit is atomicity and clarity: a domain is either eligible or not eligible, rather than transiently and partially eligible depending on the progress of node-level updates. Achieving that level of precision is difficult with node taints and labels alone, especially at larger scales.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-10T16:38:45Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-09T17:19:49Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-05-10T16:38:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-4415794951)
+- 2026-05-10T16:38:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-09T17:19:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-4662220799)
+- 2026-06-09T17:19:51Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-09T17:36:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-4927896150)
+- 2026-07-09T17:36:35Z · @kubernetes-prow closed this (not_planned)
+- 2026-07-09T17:36:36Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9019#issuecomment-4927897017)

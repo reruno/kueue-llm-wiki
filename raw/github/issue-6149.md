@@ -1,30 +1,31 @@
-# Issue #6149: Plain Pods cannot delete before completion
-
-**Summary**: Plain Pods cannot delete before completion
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6149
-
-**Last updated**: 2025-07-24T03:16:27Z
-
+---
+kind: issue
+number: 6149
+title: "Plain Pods cannot delete before completion"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6149"
+state: closed
+state_reason: completed
+author: "Ladicle"
+author_association: CONTRIBUTOR
+created: 2025-07-23T07:07:19Z
+updated: 2025-07-24T03:16:27Z
+closed: 2025-07-23T23:35:32Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "Ladicle", "tenzen-y"]
+mentioned: ["ichekrygin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Ladicle](https://github.com/Ladicle)
-- **Created**: 2025-07-23T07:07:19Z
-- **Updated**: 2025-07-24T03:16:27Z
-- **Closed**: 2025-07-23T23:35:32Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #6149: Plain Pods cannot delete before completion
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -168,14 +169,17 @@ registry.k8s.io/kueue/kueue:v0.12.4
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-23T16:50:50Z
+- 2025-07-23T07:07:20Z · @Ladicle labels: added `kind/bug`
+- 2025-07-23T11:40:38Z · @Ladicle changed the title from "Plain Pods are never removed if they are deleted before being admitted"
+
+### 2025-07-23T16:50:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6149#issuecomment-3109404919)
 
 I think that this is expected behavior: https://kueue.sigs.k8s.io/docs/tasks/run/plain_pods/#termination
 If you want to handle the deletion and failure more granularly, we would recommend using the Workload level API, such as Job, JobSet.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-23T17:17:05Z
+### 2025-07-23T17:17:05Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6149#issuecomment-3109477568)
 
 Thanks for reporting this!
 
@@ -221,15 +225,21 @@ registry.k8s.io/kueue/kueue:v0.12.4
 
 ```
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2025-07-23T23:35:32Z
+### 2025-07-23T23:35:32Z · @Ladicle commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6149#issuecomment-3111326041)
 
 Thank you for your reply. I overlooked `kueue.x-k8s.io/retriable-in-group`. I can confirm that even when evicted simultaneously, a new workload was created and worked without any problems. This resolved most cases.
 As for custom resources that require additional care, I will consider integrating them into the existing framework.
 
 @ichekrygin Thank you for covering the single-pod case! This only occurred when a pod-group label is assigned.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-24T03:16:23Z
+- 2025-07-23T23:35:32Z · @Ladicle closed this (completed)
+
+### 2025-07-24T03:16:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6149#issuecomment-3111811204)
 
 Thank you for checking that.
 /remove-kind bug
 /kind support
+
+- 2025-07-24T03:16:26Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+- 2026-06-10T13:17:02Z · @rjpower referenced in marin-community/marin PR [#6305](https://github.com/marin-community/marin/pull/6305)
+- 2026-10-16T02:25:58Z · @kuantian-zhang referenced in issue [#17297](https://github.com/kubernetes-sigs/kueue/issues/17297)

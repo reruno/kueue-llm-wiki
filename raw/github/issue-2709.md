@@ -1,27 +1,31 @@
-# Issue #2709: Update Kubeflow image tag
-
-**Summary**: Update Kubeflow image tag
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2709
-
-**Last updated**: 2024-09-26T15:48:43Z
-
+---
+kind: issue
+number: 2709
+title: "Update Kubeflow image tag"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2709"
+state: closed
+state_reason: completed
+author: mszadkow
+author_association: MEMBER
+created: 2024-07-29T07:34:44Z
+updated: 2024-09-26T15:48:43Z
+closed: 2024-09-26T15:48:40Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mszadkow"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mszadkow](https://github.com/mszadkow)
-- **Created**: 2024-07-29T07:34:44Z
-- **Updated**: 2024-09-26T15:48:43Z
-- **Closed**: 2024-09-26T15:48:40Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #2709: Update Kubeflow image tag
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -35,31 +39,22 @@ This requires a manual intervention in multiple places if Kubeflow version has c
 
 That could be updated and automated whenever Kubeflow release process starts include the semantic versioning image tags - https://github.com/kubeflow/training-operator/issues/2155
 
-## Discussion
+## Timeline
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-07-29T07:43:31Z
+- 2024-07-29T07:34:44Z · @mszadkow labels: added `kind/cleanup`
+
+### 2024-07-29T07:43:31Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2709#issuecomment-2255232515)
 
 Requested here: https://github.com/kubernetes-sigs/kueue/pull/2626#discussion_r1690920760
 The PR is not merged yet
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-26T15:48:35Z
+- 2024-07-29T07:44:13Z · @mszadkow referenced in PR [#2626](https://github.com/kubernetes-sigs/kueue/pull/2626)
+
+### 2024-09-26T15:48:35Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2709#issuecomment-2377341694)
 
 /close 
 
 Due to we already fixed it on https://github.com/kubernetes-sigs/kueue/pull/2880.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-09-26T15:48:41Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2709#issuecomment-2377341694):
-
->/close 
->
->Due to we already fixed it on https://github.com/kubernetes-sigs/kueue/pull/2880.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-09-26T15:48:40Z · @k8s-ci-robot closed this (completed)
+- 2024-09-26T15:48:41Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2709#issuecomment-2377341882)

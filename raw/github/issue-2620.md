@@ -1,31 +1,31 @@
-# Issue #2620: Flaky Test: Kueue when Creating a Job With Queueing Should readmit preempted job with priorityClass into a separate flavor
-
-**Summary**: Flaky Test: Kueue when Creating a Job With Queueing Should readmit preempted job with priorityClass into a separate flavor
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2620
-
-**Last updated**: 2024-07-16T10:41:04Z
-
+---
+kind: issue
+number: 2620
+title: "Flaky Test: Kueue when Creating a Job With Queueing Should readmit preempted job with priorityClass into a separate flavor"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2620"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-07-16T09:51:07Z
+updated: 2024-07-16T10:41:04Z
+closed: 2024-07-16T10:41:04Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2623]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-07-16T09:51:07Z
-- **Updated**: 2024-07-16T10:41:04Z
-- **Closed**: 2024-07-16T10:41:04Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2620: Flaky Test: Kueue when Creating a Job With Queueing Should readmit preempted job with priorityClass into a separate flavor
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -68,12 +68,21 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-16T09:51:24Z
+- 2024-07-16T09:51:07Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-07-16T09:51:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2620#issuecomment-2230484006)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-16T10:25:19Z
+- 2024-07-16T09:51:27Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-07-16T09:55:17Z · @tenzen-y referenced in PR [#2619](https://github.com/kubernetes-sigs/kueue/pull/2619)
+- 2024-07-16T10:22:02Z · @mbobrovskyi referenced in PR [#2623](https://github.com/kubernetes-sigs/kueue/pull/2623)
+
+### 2024-07-16T10:25:19Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2620#issuecomment-2230549805)
 
 /assign
+
+- 2024-07-16T10:25:21Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-16T10:41:04Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #8022: Make scheduling of the "stuck" pod termination reconciler more explicit
-
-**Summary**: Make scheduling of the "stuck" pod termination reconciler more explicit
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8022
-
-**Last updated**: 2026-04-30T11:32:29Z
-
+---
+kind: issue
+number: 8022
+title: "Make scheduling of the \"stuck\" pod termination reconciler more explicit"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8022"
+state: closed
+state_reason: completed
+author: kshalot
+author_association: MEMBER
+created: 2025-12-01T14:55:19Z
+updated: 2026-04-30T11:32:29Z
+closed: 2026-04-30T11:32:29Z
+labels: ["kind/cleanup", "priority/important-longterm"]
+milestone: null
+assignees: []
+participants: ["kshalot", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kshalot](https://github.com/kshalot)
-- **Created**: 2025-12-01T14:55:19Z
-- **Updated**: 2026-04-30T11:32:29Z
-- **Closed**: 2026-04-30T11:32:29Z
-- **Labels**: `kind/cleanup`, `priority/important-longterm`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #8022: Make scheduling of the "stuck" pod termination reconciler more explicit
 
 ## Description
 
@@ -43,36 +49,26 @@ For all 4 things to happen at the same time, either:
 **Why is this needed**:
 To make the feature more maintainable and make debugging easier in case a user encounters some unexpected behavior.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:43:20Z
+- 2025-12-01T14:55:20Z · @kshalot labels: added `kind/cleanup`
+
+### 2025-12-19T09:43:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8022#issuecomment-3674321795)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T10:46:19Z
+- 2025-12-19T09:43:23Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T10:46:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8022#issuecomment-4089249868)
+- 2026-03-19T10:46:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-19T10:48:38Z
+### 2026-03-19T10:48:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8022#issuecomment-4089263744)
 
 /remove-lifecycle stale
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-04-30T11:32:29Z
+- 2026-03-19T10:48:41Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-04-30T11:32:29Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8022#issuecomment-4352093778)
 
 I think this is not relevant anymore, thanks to [#10463](https://github.com/kubernetes-sigs/kueue/pull/10463) which watches node events. So if the node taints are changing, we trigger reconciles for its pods.
+
+- 2026-04-30T11:32:29Z · @kshalot closed this (completed)

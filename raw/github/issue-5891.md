@@ -1,26 +1,31 @@
-# Issue #5891: MultiKueue the admission check remains Pending and workload is not Admitted for Pod integration
-
-**Summary**: MultiKueue the admission check remains Pending and workload is not Admitted for Pod integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5891
-
-**Last updated**: 2025-12-16T16:14:11Z
-
+---
+kind: issue
+number: 5891
+title: "MultiKueue the admission check remains Pending and workload is not Admitted for Pod integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5891"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-07T11:30:27Z
+updated: 2025-12-16T16:14:11Z
+closed: 2025-12-16T16:14:11Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["amy", "IrvingMg", "mimowo"]
+mentioned: ["bobbins228", "mbobrovskyi", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8189]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-07T11:30:27Z
-- **Updated**: 2025-12-16T16:14:11Z
-- **Closed**: 2025-12-16T16:14:11Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 4
+# Issue #5891: MultiKueue the admission check remains Pending and workload is not Admitted for Pod integration
 
 ## Description
-
 
 **What happened**:
 
@@ -118,20 +123,31 @@ One potential solution should be to just skip deleting the feature gate in the p
 
 Alternatively we could introduce a dedicated scheduling gate, such as "multikueue", but this seems more involving and not necessary.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-07T11:30:50Z
+- 2025-07-07T11:30:29Z · @mimowo labels: added `kind/bug`
+
+### 2025-07-07T11:30:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5891#issuecomment-3044601563)
 
 cc @tenzen-y @mwysokin @mbobrovskyi @Bobbins228
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-16T16:38:08Z
+### 2025-07-16T16:38:08Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5891#issuecomment-3079404945)
 
 /assign
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-12T15:33:54Z
+- 2025-07-16T16:38:09Z · @k8s-ci-robot assigned @amy
+
+### 2025-09-12T15:33:54Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5891#issuecomment-3285747622)
 
 /unassign
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-12-05T09:16:06Z
+- 2025-09-12T15:33:56Z · @k8s-ci-robot unassigned @amy
+
+### 2025-12-05T09:16:06Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5891#issuecomment-3615950736)
 
 /assign
+
+- 2025-12-05T09:16:08Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-12-11T18:14:37Z · @IrvingMg referenced in PR [#8189](https://github.com/kubernetes-sigs/kueue/pull/8189)
+- 2025-12-16T16:14:11Z · @k8s-ci-robot closed this (completed)
+- 2025-12-17T09:47:20Z · @IrvingMg referenced in PR [#8295](https://github.com/kubernetes-sigs/kueue/pull/8295)

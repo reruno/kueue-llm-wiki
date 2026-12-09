@@ -1,23 +1,29 @@
-# Issue #7477: [flaky test] Should run a job on worker if admitted after the upgrade to MultiKueue Dispatcher
-
-**Summary**: [flaky test] Should run a job on worker if admitted after the upgrade to MultiKueue Dispatcher
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7477
-
-**Last updated**: 2025-11-14T17:09:39Z
-
+---
+kind: issue
+number: 7477
+title: "[flaky test] Should run a job on worker if admitted after the upgrade to MultiKueue Dispatcher"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7477"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-31T09:55:11Z
+updated: 2025-11-14T17:09:39Z
+closed: 2025-11-14T17:09:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7672]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-31T09:55:11Z
-- **Updated**: 2025-11-14T17:09:39Z
-- **Closed**: 2025-11-14T17:09:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #7477: [flaky test] Should run a job on worker if admitted after the upgrade to MultiKueue Dispatcher
 
 ## Description
 
@@ -28,7 +34,6 @@ no failure
 **How to reproduce it (as minimally and precisely as possible)**:
 
 ci
-
 
 **Anything else we need to know?**:
 
@@ -58,13 +63,17 @@ Ran 35 of 35 Specs in 176.889 seconds
 FAIL! -- 34 Passed | 1 Failed | 0 Pending | 0 Skipped
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-14T11:48:01Z
+- 2025-10-31T09:55:12Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-14T11:48:01Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7477#issuecomment-3532375123)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-14T15:45:14Z
+- 2025-11-14T11:48:03Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-11-14T15:45:14Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7477#issuecomment-3533370638)
 
 We see errors like:
 ```
@@ -77,3 +86,6 @@ And lack of `Nominate and Synchronize Worker Clusters` call suggest that indeed 
 CQ creation: 2025-10-31T09:50:15.160421276Z    LEVEL(-2)   cluster-queue-reconciler    core/clusterqueue_controller.go:291 ClusterQueue create event   {"clusterQueue": {"name":"q1"}}
 ```
   I have already seen such issue in other tests, making sure CQ and LQ are active before the test was the solution, I will update all the tests in MK like that.
+
+- 2025-11-14T16:04:15Z · @mszadkow referenced in PR [#7672](https://github.com/kubernetes-sigs/kueue/pull/7672)
+- 2025-11-14T17:09:39Z · @k8s-ci-robot closed this (completed)

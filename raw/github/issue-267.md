@@ -1,27 +1,31 @@
-# Issue #267: Add `AssumedWorkloads` to cache.ClusterQueue
-
-**Summary**: Add `AssumedWorkloads` to cache.ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/267
-
-**Last updated**: 2022-06-27T03:30:21Z
-
+---
+kind: issue
+number: 267
+title: "Add `AssumedWorkloads` to cache.ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/267"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2022-05-19T16:07:49Z
+updated: 2022-06-27T03:30:21Z
+closed: 2022-06-15T13:15:18Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["ahg-g", "alculquicondor", "kerthcet"]
+mentioned: ["ahg-g", "alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [268]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2022-05-19T16:07:49Z
-- **Updated**: 2022-06-27T03:30:21Z
-- **Closed**: 2022-06-15T13:15:18Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 8
+# Issue #267: Add `AssumedWorkloads` to cache.ClusterQueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Currently `cache.assumedWorkloads` contains the whole admitted workloads, however, we can't easily tell whether a clusterQueue holds admitted workloads or not from this struct. This is useful in reconciling for clusterQueue holding admitted workloads should not be deleted directly. https://github.com/kubernetes-sigs/kueue/issues/134#issuecomment-1108177974
@@ -58,24 +62,32 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-05-19T16:07:57Z
+- 2022-05-19T16:07:49Z · @kerthcet labels: added `kind/feature`
+
+### 2022-05-19T16:07:57Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1131913043)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-21T15:57:37Z
+- 2022-05-19T16:07:58Z · @k8s-ci-robot assigned @kerthcet
+- 2022-05-20T02:46:02Z · @kerthcet changed the title from "feat: change `assumedWorkloads`'s struct in cache to map[string]sets.String"
+- 2022-05-21T03:48:49Z · @kerthcet referenced in PR [#268](https://github.com/kubernetes-sigs/kueue/pull/268)
+- 2022-05-21T03:49:34Z · @kerthcet changed the title from "Change `assumedWorkloads`'s struct in cache to map[string]sets.String"
+- 2022-06-15T13:15:18Z · @k8s-ci-robot closed this (completed)
+
+### 2022-06-21T15:57:37Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1161950023)
 
 Why did we need to know if a workload was assumed?
 Wasn't it enough to know that the CQ was not empty to hold the deletion?
 
 cc @ahg-g who reviewed the PR
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-21T16:31:24Z
+### 2022-06-21T16:31:24Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1161986278)
 
 We hold the deletion until the admitted workloads finished, for unadmitted workloads, they may  never have change to run e.g. insufficient resources, if so, clusterQueue will stuck in terminating. But the problem left here is these workloads are isolated, but we can collect them again if we create a same name clusterQueue.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-21T16:51:48Z
+### 2022-06-21T16:51:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1162009320)
 
 Not sure my question is answered.
 
@@ -85,11 +97,11 @@ How does the PR for this issue solved that?
 
 I think we can use a generic event for when a workload is forgotten to reconcile the clusterqueue
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-06-21T18:42:23Z
+### 2022-06-21T18:42:23Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1162177371)
 
 I am not following the reasoning as well, but the highlevel semantics we are looking for is described in https://github.com/kubernetes-sigs/kueue/pull/284/files#r902946904
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-22T03:46:51Z
+### 2022-06-22T03:46:51Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1162604417)
 
 > What we need to do is the following: delay the removal of the finalizer until all running workloads are finished, not wait for assumed workloads to be bound. During this time, no new workloads should be admitted, but we should continue to update CQ status (the counters etc.); and so we need to continue to have the CQ in the cache, but in Pending state (may be we need to change the name to suspended).
 
@@ -102,10 +114,12 @@ Let me explain this more clearly:
 4. Different with the idea of changing the clusterQueue's status back to Pending, I added a new status named `suspended`, WDYT?
 5. A new question, when clusterQueue is in terminating, we will not forbid creating new corresponding workloads like we do today, right?  If so, when batch users continuously creating workloads, the clusterQueue will never be deleted.
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-06-24T13:25:16Z
+### 2022-06-24T13:25:16Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1165573441)
 
 lets have this discussion on the issue.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-27T03:30:20Z
+- 2022-06-27T02:47:49Z · @ahg-g referenced in PR [#284](https://github.com/kubernetes-sigs/kueue/pull/284)
+
+### 2022-06-27T03:30:20Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/267#issuecomment-1166796251)
 
 Revert the commit https://github.com/kubernetes-sigs/kueue/pull/286 after talking with ahg-g

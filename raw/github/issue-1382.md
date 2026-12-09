@@ -1,23 +1,29 @@
-# Issue #1382: FIPS compliance for Kueue
-
-**Summary**: FIPS compliance for Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1382
-
-**Last updated**: 2023-12-05T19:56:04Z
-
+---
+kind: issue
+number: 1382
+title: "FIPS compliance for Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1382"
+state: closed
+state_reason: completed
+author: anishasthana
+author_association: CONTRIBUTOR
+created: 2023-11-29T18:10:45Z
+updated: 2023-12-05T19:56:04Z
+closed: 2023-12-04T18:13:01Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "anishasthana", "BenTheElder"]
+mentioned: ["alculquicondor", "anishasthana", "bentheelder"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1391]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@anishasthana](https://github.com/anishasthana)
-- **Created**: 2023-11-29T18:10:45Z
-- **Updated**: 2023-12-05T19:56:04Z
-- **Closed**: 2023-12-04T18:13:01Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #1382: FIPS compliance for Kueue
 
 ## Description
 
@@ -48,9 +54,11 @@ For context...
 
 `CGO_Enabled=1` tells the compiler that it's okay to build code that's written in C using the C compiler, and bits written in C usually call functions provided by libc and possibly other libraries. when it's enabled, the "cgo" build tag is set, and when it's set, the source code for the standard library's crypto package calls out to openssl for some things where, if it weren't set, it would fall back to using logic written in Go. that's not the way most of the standard library works, though, and for the crypto package it's mainly about having a FIPS-validated library do the heavy lifting if it's an available option.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-29T18:23:50Z
+- 2023-11-29T18:10:45Z · @anishasthana labels: added `kind/feature`
+
+### 2023-11-29T18:23:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1832471689)
 
 Thanks for the report!
 
@@ -59,16 +67,16 @@ I don't have any concerns about the recommendations, but some comments for each 
 1. What is a recommended image to use?
 2. We just inherited the CGO_ENABLED setting from kubebuilder and never touched it.
 
-### Comment by [@anishasthana](https://github.com/anishasthana) — 2023-11-29T19:03:34Z
+### 2023-11-29T19:03:34Z · @anishasthana commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1832526303)
 
 1. Most of the projects I'm familiar with use variations of `ubi-minimal`, KubeRay, for an example: https://github.com/ray-project/kuberay/blob/master/ray-operator/Dockerfile#L21. 
 2. I'm happy to raise a PR updating this if you'd be open to it! (Sounds like you are)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-29T19:05:20Z
+### 2023-11-29T19:05:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1832528863)
 
 What is in that image that makes it FIPS compliant? I would prefer we use images from the registry.k8s.io
 
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2023-11-29T19:21:41Z
+### 2023-11-29T19:21:41Z · @BenTheElder commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1832557198)
 
 FIPS compliance is typically something your vendor would certify with their distro.
 
@@ -76,7 +84,7 @@ The main kubernetes project (https://github.com/kubernetes/kubernetes) does not 
 
 Kubernetes projects are typically built with distroless to minimize maintainer time spent patching CVEs and produce small images.
 
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2023-11-29T19:25:53Z
+### 2023-11-29T19:25:53Z · @BenTheElder commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1832563951)
 
 > CGO_Enabled=1 tells the compiler that it's okay to build code that's written in C using the C compiler, and bits written in C usually call functions provided by libc and possibly other libraries. when it's enabled, the "cgo" build tag is set, and when it's set, the source code for the standard library's crypto package calls out to openssl for some things where, if it weren't set, it would fall back to using logic written in Go. that's not the way most of the standard library works, though, and for the crypto package it's mainly about having a FIPS-validated library do the heavy lifting if it's an available option.
 
@@ -86,38 +94,31 @@ boringcrypto mode is non-standard with tradeoffs and again we don't build the st
 
 EDIT: https://github.com/microsoft/go-crypto-openssl exists but requires a custom forked go toolchain.
 
-### Comment by [@anishasthana](https://github.com/anishasthana) — 2023-11-30T10:48:21Z
+### 2023-11-30T10:48:21Z · @anishasthana commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1833517200)
 
 Thanks for the information @BenTheElder! I wasn't familiar with how the standard core projects operator -- your justifications make sense! We can close this issue out -- carrying downstream specific patches for the Makefile/Dockerfile would cover us as well.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-30T13:30:04Z
+- 2023-11-30T10:48:21Z · @anishasthana closed this (completed)
+
+### 2023-11-30T13:30:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1833789483)
 
 @anishasthana I'm ok adding any parameterization in the Makefile that you could need. CGO_ENABLED is the only one missing, IIUC.
 
-### Comment by [@anishasthana](https://github.com/anishasthana) — 2023-12-01T12:03:34Z
+- 2023-12-01T12:03:05Z · @anishasthana referenced in PR [#1391](https://github.com/kubernetes-sigs/kueue/pull/1391)
+
+### 2023-12-01T12:03:34Z · @anishasthana commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1836008502)
 
 @alculquicondor I've opened the PR at #1391
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-01T15:19:36Z
+### 2023-12-01T15:19:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1836294451)
 
 awesome
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-12-01T15:19:41Z
+- 2023-12-01T15:19:40Z · @k8s-ci-robot reopened this
+- 2023-12-01T15:19:41Z · @k8s-ci-robot (bot): @alculquicondor: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1836294548)
+- 2023-12-04T18:13:01Z · @k8s-ci-robot closed this (completed)
 
-@alculquicondor: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1836294451):
-
->awesome
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2023-12-05T19:56:03Z
+### 2023-12-05T19:56:03Z · @BenTheElder commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1382#issuecomment-1841522671)
 
 LGTM :-)

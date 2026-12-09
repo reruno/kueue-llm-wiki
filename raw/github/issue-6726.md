@@ -1,23 +1,29 @@
-# Issue #6726: [Failing tests] Release branches are failing
-
-**Summary**: [Failing tests] Release branches are failing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6726
-
-**Last updated**: 2025-09-05T12:58:56Z
-
+---
+kind: issue
+number: 6726
+title: "[Failing tests] Release branches are failing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6726"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-04T17:34:57Z
+updated: 2025-09-05T12:58:56Z
+closed: 2025-09-05T12:58:55Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-04T17:34:57Z
-- **Updated**: 2025-09-05T12:58:56Z
-- **Closed**: 2025-09-05T12:58:55Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 5
+# Issue #6726: [Failing tests] Release branches are failing
 
 ## Description
 
@@ -51,36 +57,30 @@ make: *** [Makefile-test.mk:249: test-performance-scheduler] Error 2
 
 This seems like addressed by https://github.com/kubernetes-sigs/kueue/pull/6722 on the main branch
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-04T17:35:24Z
+- 2025-09-04T17:34:59Z · @mimowo labels: added `kind/bug`
+
+### 2025-09-04T17:35:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6726#issuecomment-3254782215)
 
 cc @mbobrovskyi who fixed the issue on the main branch in https://github.com/kubernetes-sigs/kueue/pull/6722
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-04T20:15:09Z
+- 2025-09-04T20:11:51Z · @mbobrovskyi referenced in PR [#6727](https://github.com/kubernetes-sigs/kueue/pull/6727)
+
+### 2025-09-04T20:15:09Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6726#issuecomment-3255454926)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-04T20:16:28Z
+- 2025-09-04T20:15:12Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-09-04T20:16:28Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6726#issuecomment-3255460646)
 
 Yeah, this happens because we need to cherry-pick https://github.com/kubernetes-sigs/kueue/pull/6722 to the release branches. Created PR for this https://github.com/kubernetes-sigs/kueue/pull/6727.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-05T12:58:51Z
+### 2025-09-05T12:58:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6726#issuecomment-3258262507)
 
 /close 
 as the PRs are merged
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-05T12:58:56Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6726#issuecomment-3258262507):
-
->/close 
->as the PRs are merged
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-05T12:58:55Z · @k8s-ci-robot closed this (completed)
+- 2025-09-05T12:58:56Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6726#issuecomment-3258262740)

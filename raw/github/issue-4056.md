@@ -1,30 +1,31 @@
-# Issue #4056: Flaky E2E Test: TopologyAwareScheduling for JobSet when Creating a JobSet Should place pods based on the ranks-ordering
-
-**Summary**: Flaky E2E Test: TopologyAwareScheduling for JobSet when Creating a JobSet Should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4056
-
-**Last updated**: 2025-01-30T15:39:19Z
-
+---
+kind: issue
+number: 4056
+title: "Flaky E2E Test: TopologyAwareScheduling for JobSet when Creating a JobSet Should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4056"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-01-24T15:36:12Z
+updated: 2025-01-30T15:39:19Z
+closed: 2025-01-30T15:39:16Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: ["mbobrovskyi", "mszadkow", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4094]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-01-24T15:36:12Z
-- **Updated**: 2025-01-30T15:39:19Z
-- **Closed**: 2025-01-30T15:39:16Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 10
+# Issue #4056: Flaky E2E Test: TopologyAwareScheduling for JobSet when Creating a JobSet Should place pods based on the ranks-ordering
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -214,13 +215,17 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-24T16:33:57Z
+- 2025-01-24T15:36:12Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-01-24T15:36:15Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-01-24T15:36:46Z · @mbobrovskyi referenced in PR [#4031](https://github.com/kubernetes-sigs/kueue/pull/4031)
+
+### 2025-01-24T16:33:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2612937806)
 
 @mbobrovskyi PTAL, could you also attach a link to the issue so that we can check easily the other artifacts?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-27T08:42:01Z
+### 2025-01-27T08:42:01Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2615140109)
 
 I looked at this a little bit on my own too. 
 
@@ -248,7 +253,7 @@ So, I suppose the deleting the Job [here](https://github.com/kubernetes-sigs/kue
 So, I assume waiting a bit longer than 1min would help. I would suggest:
 - trigger deletion of Pods in afterEach along with the Jobs and wait for the deletion of pods longer (either bump the LongTimeout, or introduce VeryLongTimeout=75s).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-29T09:44:36Z
+### 2025-01-29T09:44:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2621145423)
 
 Actually, before we increase the timeout I think it will be useful to increase the logging level for kubelet in the tests to see when actually Kubelet releases the resources. I think this should happen when the Pod transitions to terminal phase, but it is not captured by current logs. 
 
@@ -265,58 +270,41 @@ Since TAS interacts closely with kube-scheduler, and thus kubelet I believe this
 
 Any opinions @mszadkow @mbobrovskyi @PBundyra ?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-01-29T11:54:29Z
+### 2025-01-29T11:54:29Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2621437359)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-29T12:19:40Z
+- 2025-01-29T11:54:31Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-01-29T12:19:02Z · @mimowo referenced in issue [#3901](https://github.com/kubernetes-sigs/kueue/issues/3901)
+
+### 2025-01-29T12:19:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2621490313)
 
 I also looked at the older failure https://github.com/kubernetes-sigs/kueue/issues/3901 and it seems vary similar case, see my comment https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2621488743
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-01-29T13:07:56Z
+### 2025-01-29T13:07:56Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2621599101)
 
 I agree with mimowo and think we should first increase verbosity of logs
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-30T07:04:43Z
+- 2025-01-29T15:02:01Z · @mbobrovskyi referenced in PR [#4094](https://github.com/kubernetes-sigs/kueue/pull/4094)
+- 2025-01-29T15:09:20Z · @mbobrovskyi referenced in PR [#4095](https://github.com/kubernetes-sigs/kueue/pull/4095)
+- 2025-01-30T07:01:30Z · @k8s-ci-robot closed this (completed)
+
+### 2025-01-30T07:04:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2623672439)
 
 /reopen
 for the other PR which increases the verbosity of logs. once this is done @mbobrovskyi let's also close the other related TAS issue.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-01-30T07:04:48Z
+- 2025-01-30T07:04:47Z · @k8s-ci-robot reopened this
+- 2025-01-30T07:04:48Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2623672547)
+- 2025-01-30T15:35:37Z · @mimowo referenced in issue [#4111](https://github.com/kubernetes-sigs/kueue/issues/4111)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2623672439):
-
->/reopen
->for the other PR which increases the verbosity of logs. once this is done @mbobrovskyi let's also close the other related TAS issue.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-30T15:39:12Z
+### 2025-01-30T15:39:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2624842571)
 
 /close 
 Actually, there is a good chance https://github.com/kubernetes-sigs/kueue/pull/4094 fixes the issue already.  Let's re-open when it occurs again. 
 
 In the meanwhile we can track the effort of increasing the log level in a dedicated issue, opened: https://github.com/kubernetes-sigs/kueue/issues/4111
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-01-30T15:39:17Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2624842571):
-
->/close 
->Actually, there is a good chance https://github.com/kubernetes-sigs/kueue/pull/4094 fixes the issue already.  Let's re-open when it occurs again. 
->
->In the meanwhile we can track the effort of increasing the log level in a dedicated issue, opened: https://github.com/kubernetes-sigs/kueue/issues/4111
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-01-30T15:39:17Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2624842813)
+- 2025-01-30T15:39:17Z · @k8s-ci-robot closed this (completed)
+- 2025-05-08T10:35:36Z · @mbobrovskyi referenced in PR [#5200](https://github.com/kubernetes-sigs/kueue/pull/5200)

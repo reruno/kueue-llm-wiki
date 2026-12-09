@@ -1,27 +1,31 @@
-# Issue #7871: KueuePopulator: offload the root makefile by moving the targets to dedicated makefile
-
-**Summary**: KueuePopulator: offload the root makefile by moving the targets to dedicated makefile
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7871
-
-**Last updated**: 2025-12-19T13:24:33Z
-
+---
+kind: issue
+number: 7871
+title: "KueuePopulator: offload the root makefile by moving the targets to dedicated makefile"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7871"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-25T08:00:20Z
+updated: 2025-12-19T13:24:33Z
+closed: 2025-12-19T13:24:33Z
+labels: ["priority/important-soon", "kind/cleanup"]
+milestone: null
+assignees: ["j-skiba"]
+participants: ["j-skiba", "mimowo"]
+mentioned: ["j-skiba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8358]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-25T08:00:20Z
-- **Updated**: 2025-12-19T13:24:33Z
-- **Closed**: 2025-12-19T13:24:33Z
-- **Labels**: `priority/important-soon`, `kind/cleanup`
-- **Assignees**: [@j-skiba](https://github.com/j-skiba)
-- **Comments**: 5
+# Issue #7871: KueuePopulator: offload the root makefile by moving the targets to dedicated makefile
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -31,38 +35,34 @@ I would like to move the kueue-populator targets to an included makefile, as we 
 
 To offload the landing Makefile, as the project is still experimental.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-25T08:00:31Z
+- 2025-11-25T08:00:22Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-11-25T08:00:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7871#issuecomment-3574231528)
 
 /assign @j-skiba
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-25T08:00:34Z
+- 2025-11-25T08:00:34Z · @k8s-ci-robot (bot): @mimowo: GitHub didn't allow me to assign the following users: j-skiba. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on thi… · [link](https://github.com/kubernetes-sigs/kueue/issues/7871#issuecomment-3574231656)
+- 2025-11-25T08:00:54Z · @mimowo referenced in PR [#7869](https://github.com/kubernetes-sigs/kueue/pull/7869)
+- 2025-11-25T08:01:07Z · @mimowo referenced in PR [#7831](https://github.com/kubernetes-sigs/kueue/pull/7831)
 
-@mimowo: GitHub didn't allow me to assign the following users: j-skiba.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7871#issuecomment-3574231528):
-
->/assign @j-skiba 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2025-11-25T08:01:51Z
+### 2025-11-25T08:01:51Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7871#issuecomment-3574235110)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:55:18Z
+- 2025-11-25T08:01:54Z · @k8s-ci-robot assigned @j-skiba
+- 2025-11-26T11:32:05Z · @j-skiba referenced in PR [#7908](https://github.com/kubernetes-sigs/kueue/pull/7908)
+
+### 2025-12-19T09:55:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7871#issuecomment-3674360498)
 
 ah I see this is still valid: https://github.com/kubernetes-sigs/kueue/blob/main/Makefile#L435-L449
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:57:06Z
+### 2025-12-19T09:57:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7871#issuecomment-3674367504)
 
 /priority important-soon
 @j-skiba let me know if you want to continue, otherwise please unassign
+
+- 2025-12-19T09:57:09Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2025-12-19T10:10:28Z · @j-skiba referenced in PR [#8358](https://github.com/kubernetes-sigs/kueue/pull/8358)
+- 2025-12-19T13:24:33Z · @k8s-ci-robot closed this (completed)

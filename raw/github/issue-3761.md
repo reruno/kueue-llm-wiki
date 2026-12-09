@@ -1,23 +1,29 @@
-# Issue #3761: Make Topology-Aware Scheduling compatible with cohorts and preemption
-
-**Summary**: Make Topology-Aware Scheduling compatible with cohorts and preemption
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3761
-
-**Last updated**: 2025-03-11T07:52:08Z
-
+---
+kind: issue
+number: 3761
+title: "Make Topology-Aware Scheduling compatible with cohorts and preemption"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3761"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-12-06T16:06:55Z
+updated: 2025-03-11T07:52:08Z
+closed: 2025-03-10T12:15:49Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mwielgus", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4541]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-06T16:06:55Z
-- **Updated**: 2025-03-11T07:52:08Z
-- **Closed**: 2025-03-10T12:15:49Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3761: Make Topology-Aware Scheduling compatible with cohorts and preemption
 
 ## Description
 
@@ -39,13 +45,20 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-06T16:07:07Z
+- 2024-12-06T16:06:55Z · @mimowo labels: added `kind/feature`
+
+### 2024-12-06T16:07:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3761#issuecomment-2523596202)
 
 cc @mwielgus @mwysokin @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-12T10:05:37Z
+- 2025-01-07T08:08:33Z · @mimowo referenced in PR [#3937](https://github.com/kubernetes-sigs/kueue/pull/3937)
+- 2025-02-07T15:11:39Z · @mimowo referenced in PR [#4171](https://github.com/kubernetes-sigs/kueue/pull/4171)
+- 2025-02-10T12:26:18Z · @mimowo referenced in PR [#4200](https://github.com/kubernetes-sigs/kueue/pull/4200)
+- 2025-02-11T09:42:05Z · @mimowo referenced in PR [#4221](https://github.com/kubernetes-sigs/kueue/pull/4221)
+
+### 2025-02-12T10:05:37Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3761#issuecomment-2653237909)
 
 Listing cleanups to do identified during https://github.com/kubernetes-sigs/kueue/pull/4200:
 - introduce PodSetReference to represent PodSet names for static code analysis
@@ -53,16 +66,22 @@ Listing cleanups to do identified during https://github.com/kubernetes-sigs/kueu
 - add a unit test for `if cq.TASFlavors[*tasFlvr] == nil {` as requested in [comment](https://github.com/kubernetes-sigs/kueue/pull/4200#discussion_r1952616625)
 - attempt to commonize the structures for `PodSetResources` and `TASPodSetRequests` as requested in [comment](https://github.com/kubernetes-sigs/kueue/pull/4200#discussion_r1950788801)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-12T13:13:21Z
+### 2025-02-12T13:13:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3761#issuecomment-2653678076)
 
 Could you add https://github.com/kubernetes-sigs/kueue/pull/4200#discussion_r1952616625 to your list?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-12T13:34:14Z
+### 2025-02-12T13:34:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3761#issuecomment-2653730478)
 
 Sure, updated the list, but I think long-term it is better to manage in the refreshed [spreadsheet](https://docs.google.com/spreadsheets/d/1MXCjKZtAfqBTb61bJo46u7jIUqRIlu1NrYj1L8Xz-UU/edit?resourcekey=0-gr1ML2A1Axi8s6Lxr-Zhlw&gid=0#gid=0).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-12T13:35:34Z
+### 2025-02-12T13:35:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3761#issuecomment-2653733794)
 
 > spreadsheet
 
 Thanks, SGTM
+
+- 2025-02-12T15:05:14Z · @mimowo referenced in issue [#4249](https://github.com/kubernetes-sigs/kueue/issues/4249)
+- 2025-02-26T15:37:41Z · @mimowo referenced in PR [#4418](https://github.com/kubernetes-sigs/kueue/pull/4418)
+- 2025-02-27T09:58:52Z · @mimowo referenced in PR [#4427](https://github.com/kubernetes-sigs/kueue/pull/4427)
+- 2025-03-10T11:08:06Z · @mimowo referenced in PR [#4541](https://github.com/kubernetes-sigs/kueue/pull/4541)
+- 2025-03-10T12:15:49Z · @k8s-ci-robot closed this (completed)

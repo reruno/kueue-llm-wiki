@@ -1,23 +1,29 @@
-# Issue #1591: Flaky E2E test termination
-
-**Summary**: Flaky E2E test termination
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1591
-
-**Last updated**: 2024-01-17T18:48:31Z
-
+---
+kind: issue
+number: 1591
+title: "Flaky E2E test termination"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1591"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-16T20:08:12Z
+updated: 2024-01-17T18:48:31Z
+closed: 2024-01-17T18:48:31Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor"]
+mentioned: ["roycaihw"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1600]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-16T20:08:12Z
-- **Updated**: 2024-01-17T18:48:31Z
-- **Closed**: 2024-01-17T18:48:31Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #1591: Flaky E2E test termination
 
 ## Description
 
@@ -52,12 +58,19 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-16T20:15:47Z
+- 2024-01-16T20:08:12Z · @alculquicondor labels: added `kind/bug`
+- 2024-01-16T20:08:47Z · @alculquicondor referenced in PR [#1589](https://github.com/kubernetes-sigs/kueue/pull/1589)
+- 2024-01-16T20:13:17Z · @alculquicondor referenced in PR [#1592](https://github.com/kubernetes-sigs/kueue/pull/1592)
+
+### 2024-01-16T20:15:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1591#issuecomment-1894447080)
 
 FYI @roycaihw for ideas, or in case this could still be kubernetes/kubernetes#82130
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-16T21:09:51Z
+### 2024-01-16T21:09:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1591#issuecomment-1894517270)
 
 From https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1592/pull-kueue-test-e2e-main-1-28/1747351345389637632, it looks like it's happening where removing finalizers via Update.
+
+- 2024-01-17T17:13:17Z · @alculquicondor referenced in PR [#1600](https://github.com/kubernetes-sigs/kueue/pull/1600)
+- 2024-01-17T18:48:31Z · @k8s-ci-robot closed this (completed)

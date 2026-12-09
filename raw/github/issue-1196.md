@@ -1,23 +1,29 @@
-# Issue #1196: hack/update-codegen.sh uses deprecated scripts
-
-**Summary**: hack/update-codegen.sh uses deprecated scripts
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1196
-
-**Last updated**: 2023-10-12T05:32:24Z
-
+---
+kind: issue
+number: 1196
+title: "hack/update-codegen.sh uses deprecated scripts"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1196"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-11T18:07:04Z
+updated: 2023-10-12T05:32:24Z
+closed: 2023-10-12T05:32:23Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kannon92", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-11T18:07:04Z
-- **Updated**: 2023-10-12T05:32:24Z
-- **Closed**: 2023-10-12T05:32:23Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #1196: hack/update-codegen.sh uses deprecated scripts
 
 ## Description
 
@@ -37,36 +43,24 @@ WARNING: Please use k8s.io/code-generator/kube_codegen.sh instead.
 
 Keep kueue building
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2023-10-12T00:07:02Z
+- 2023-10-11T18:07:05Z · @alculquicondor labels: added `kind/cleanup`
+
+### 2023-10-12T00:07:02Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1196#issuecomment-1758718099)
 
 I think https://github.com/kubernetes-sigs/kueue/pull/1151/files should resolve this
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2023-10-12T00:07:46Z
+### 2023-10-12T00:07:46Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1196#issuecomment-1758718630)
 
 Maybe this ticket is a duplicate of https://github.com/kubernetes-sigs/kueue/issues/1134
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-12T05:32:18Z
+### 2023-10-12T05:32:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1196#issuecomment-1758937711)
 
 > Maybe this ticket is a duplicate of https://github.com/kubernetes-sigs/kueue/issues/1134
 
 Yes, that's right.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-10-12T05:32:24Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1196#issuecomment-1758937711):
-
->> Maybe this ticket is a duplicate of https://github.com/kubernetes-sigs/kueue/issues/1134
->
->Yes, that's right.
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-10-12T05:32:23Z · @k8s-ci-robot closed this (completed)
+- 2023-10-12T05:32:24Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1196#issuecomment-1758937773)

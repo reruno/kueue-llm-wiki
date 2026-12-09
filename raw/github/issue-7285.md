@@ -1,23 +1,29 @@
-# Issue #7285: website: a lot of dead links
-
-**Summary**: website: a lot of dead links
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7285
-
-**Last updated**: 2025-12-10T12:15:37Z
-
+---
+kind: issue
+number: 7285
+title: "website: a lot of dead links"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7285"
+state: closed
+state_reason: completed
+author: alexandear
+author_association: MEMBER
+created: 2025-10-15T21:08:33Z
+updated: 2025-12-10T12:15:37Z
+closed: 2025-12-10T12:15:37Z
+labels: []
+milestone: null
+assignees: []
+participants: ["alexandear", "mimowo"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8163]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alexandear](https://github.com/alexandear)
-- **Created**: 2025-10-15T21:08:33Z
-- **Updated**: 2025-12-10T12:15:37Z
-- **Closed**: 2025-12-10T12:15:37Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #7285: website: a lot of dead links
 
 ## Description
 
@@ -30,8 +36,6 @@ The website https://kueue.sigs.k8s.io has 30 dead links. Some of them:
 | [Topology Aware Scheduling](https://kueue.sigs.k8s.io/docs/concepts/topology_aware_scheduling/) | <img height="218" alt="Image" src="https://github.com/user-attachments/assets/cf53b958-648b-4e09-bd6e-5bba2cd504d9" /> | [PodSet updates in ProvisioningRequestConfig](https://kueue.sigs.k8s.io/docs/concepts/topology_aware_scheduling/site/content/en/docs/admission-check-controllers/provisioning.md) |
 
 For the full list see logs from the [`linkchecker`](https://github.com/linkchecker/linkchecker) below.
-
-
 
 <details><summary>Details</summary>
 <p>
@@ -316,29 +320,17 @@ Stopped checking at 2025-10-15 23:57:27+003 (3 minutes, 5 seconds)
 </p>
 </details>
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T09:00:41Z
+### 2025-12-10T09:00:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636046318)
 
 /close
 I have verified manually all the mentioned links work, maybe it is an issue with the linkchecker?
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-10T09:00:48Z
+- 2025-12-10T09:00:47Z · @k8s-ci-robot closed this (completed)
+- 2025-12-10T09:00:48Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636046793)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636046318):
-
->/close
->I have verified manually all the mentioned links work, maybe it is an issue with the linkchecker?
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alexandear](https://github.com/alexandear) — 2025-12-10T10:16:05Z
+### 2025-12-10T10:16:05Z · @alexandear commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636345933)
 
 @mimowo Did you verify these links? Because they are still broken (404).
 
@@ -351,33 +343,21 @@ It's limited to only 1500 links for free but it's enough to see that the website
 
 <img width="1494" height="983" alt="Image" src="https://github.com/user-attachments/assets/6aa6e7aa-abb5-407c-b4c5-05c78e4446cc" />
 
-### Comment by [@alexandear](https://github.com/alexandear) — 2025-12-10T10:17:28Z
+### 2025-12-10T10:17:28Z · @alexandear commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636351613)
 
 404 Page not found:
 
 https://kueue.sigs.k8s.io/docs/tasks/manage/installation
 <img width="1186" height="511" alt="Image" src="https://github.com/user-attachments/assets/3c6144f2-56c7-400b-b79d-7fb45cb42ab3" />
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T10:24:10Z
+### 2025-12-10T10:24:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636379849)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-10T10:24:15Z
+- 2025-12-10T10:24:14Z · @k8s-ci-robot reopened this
+- 2025-12-10T10:24:15Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636380211)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636379849):
-
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T10:24:43Z
+### 2025-12-10T10:24:43Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636381898)
 
 Weird the links work for me.
 
@@ -389,7 +369,7 @@ For example, I just retested clicking on "Admission" on the kueue website and it
 
 EDIT: maybe it depends on the browser? I'm testing on chrome.
 
-### Comment by [@alexandear](https://github.com/alexandear) — 2025-12-10T10:36:15Z
+### 2025-12-10T10:36:15Z · @alexandear commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636427897)
 
 I'm also using Chrome. It looks like the issue with "Admission" has been fixed.
 
@@ -407,8 +387,13 @@ But these links are still broken.
 
 <img width="997" height="277" alt="Image" src="https://github.com/user-attachments/assets/32976b21-a68c-4b8a-97ee-72e1c32df684" />
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T11:04:43Z
+### 2025-12-10T11:04:43Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7285#issuecomment-3636548203)
 
 Yes I can confirm the new links you mentioned are broken. So the issue remains valid. 
 
 Thank you for double checking 👍
+
+- 2025-12-10T11:26:40Z · @alexandear referenced in PR [#8163](https://github.com/kubernetes-sigs/kueue/pull/8163)
+- 2025-12-10T11:29:56Z · @alexandear referenced in issue [#8164](https://github.com/kubernetes-sigs/kueue/issues/8164)
+- 2025-12-10T12:15:38Z · @k8s-ci-robot closed this (completed)
+- 2026-03-17T12:04:38Z · @alexandear referenced in kubernetes/org issue [#6218](https://github.com/kubernetes/org/issues/6218)

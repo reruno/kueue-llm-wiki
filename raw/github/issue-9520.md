@@ -1,23 +1,29 @@
-# Issue #9520: [flake] tas-scheduling-perf CI hangs
-
-**Summary**: [flake] tas-scheduling-perf CI hangs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9520
-
-**Last updated**: 2026-02-27T06:08:04Z
-
+---
+kind: issue
+number: 9520
+title: "[flake] tas-scheduling-perf CI hangs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9520"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2026-02-26T12:55:14Z
+updated: 2026-02-27T06:08:04Z
+closed: 2026-02-27T06:08:04Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["ASverdlov"]
+participants: ["ASverdlov", "gabesaba"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9543]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2026-02-26T12:55:14Z
-- **Updated**: 2026-02-27T06:08:04Z
-- **Closed**: 2026-02-27T06:08:04Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@ASverdlov](https://github.com/ASverdlov)
-- **Comments**: 2
+# Issue #9520: [flake] tas-scheduling-perf CI hangs
 
 ## Description
 
@@ -34,9 +40,12 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-26T19:34:40Z
+- 2026-02-26T12:55:15Z · @gabesaba labels: added `kind/bug`, `kind/flake`
+- 2026-02-26T19:14:11Z · @mimowo referenced in PR [#9495](https://github.com/kubernetes-sigs/kueue/pull/9495)
+
+### 2026-02-26T19:34:40Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9520#issuecomment-3968762780)
 
 Cross-posting from a discussion under https://github.com/kubernetes-sigs/kueue/pull/9495.
 
@@ -51,6 +60,10 @@ Likely scenario:
 3. But the workload finishing controller predicate ignores Create events: https://github.com/kubernetes-sigs/kueue/blob/main/test/performance/scheduler/runner/controller/controller.go#L84
 4. So those workloads are admitted in time, but will never be finished.
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-27T00:38:15Z
+### 2026-02-27T00:38:15Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9520#issuecomment-3970059893)
 
 /assign
+
+- 2026-02-27T00:38:17Z · @k8s-ci-robot assigned @ASverdlov
+- 2026-02-27T00:42:25Z · @ASverdlov referenced in PR [#9543](https://github.com/kubernetes-sigs/kueue/pull/9543)
+- 2026-02-27T06:08:04Z · @k8s-ci-robot closed this (completed)

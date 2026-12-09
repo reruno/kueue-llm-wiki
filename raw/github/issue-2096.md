@@ -1,23 +1,29 @@
-# Issue #2096: when a jobset type workload created using Kueue is suspended
-
-**Summary**: when a jobset type workload created using Kueue is suspended
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2096
-
-**Last updated**: 2024-04-29T15:54:12Z
-
+---
+kind: issue
+number: 2096
+title: "when a jobset type workload created using Kueue is suspended"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2096"
+state: closed
+state_reason: completed
+author: "googs1025"
+author_association: MEMBER
+created: 2024-04-29T12:39:13Z
+updated: 2024-04-29T15:54:12Z
+closed: 2024-04-29T15:37:29Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["googs1025", "tenzen-y"]
+mentioned: ["danielvegamyhre", "googs1025", "kannon92", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@googs1025](https://github.com/googs1025)
-- **Created**: 2024-04-29T12:39:13Z
-- **Updated**: 2024-04-29T15:54:12Z
-- **Closed**: 2024-04-29T15:37:29Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 16
+# Issue #2096: when a jobset type workload created using Kueue is suspended
 
 ## Description
 
@@ -322,13 +328,13 @@ Events:
   Normal  Admitted       65s   kueue-admission  Admitted by ClusterQueue cluster-queue, wait time since reservation was 0s
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T14:44:32Z
+### 2024-04-29T14:44:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2082937887)
 
 @googs1025 I could not reproduce your issue. Could you share the reproducible steps?
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:00:00Z
+### 2024-04-29T15:00:00Z · @googs1025 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2082974757)
 
 The order in which I run
 ```bash
@@ -353,11 +359,11 @@ sleep-job-rkd5w                          true        5s
 
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T15:03:18Z
+### 2024-04-29T15:03:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2082983130)
 
 What version did you install kueue, JobSet, and Kubernetes?
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:14:22Z
+### 2024-04-29T15:14:22Z · @googs1025 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083010173)
 
 The k8s I use is deployed with kind, and the version is v1.24. I don’t know if it is a version problem.
 `kubectl apply --server-side -f https://github.com/kubernetes-sigs/jobset/releases/download/v0.5.0/manifests.yaml`
@@ -370,7 +376,7 @@ cluster1-worker          Ready    <none>          10h   v1.24.15
 cluster1-worker2         Ready    <none>          10h   v1.24.15
 ```
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:20:12Z
+### 2024-04-29T15:20:12Z · @googs1025 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083022302)
 
 I have the same problem using v1.28.0
 ```bash
@@ -384,11 +390,11 @@ NAME              RESTARTS   COMPLETED   SUSPENDED   AGE
 sleep-job-snpwg                          true        60s
 ```
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:22:09Z
+### 2024-04-29T15:22:09Z · @googs1025 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083026394)
 
 Is it a problem with the flavors settings?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T15:24:20Z
+### 2024-04-29T15:24:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083031614)
 
 I could reproduce this. It seems that the root cause is below:
 
@@ -396,11 +402,11 @@ I could reproduce this. It seems that the root cause is below:
 "msg":"Reconciler error","controller":"jobset","controllerGroup":"jobset.x-k8s.io","controllerKind":"JobSet","JobSet":{"name":"sleep-job-lldhs","namespace":"default"},"namespace":"default","name":"sleep-job-lldhs","reconcileID":"9e764bc9-0c2b-466e-bc04-ec59ca4cc330","error":"admission webhook \"vjobset.kb.io\" denied the request: spec.labels[managedBy]: Invalid value: \"jobset.sigs.k8s.io/jobset-controller\": field is immutable","stacktrace":"sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.17.0/pkg/internal/controller/controller.go:329\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.17.0/pkg/internal/controller/controller.go:266\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.17.0/pkg/internal/controller/controller.go:227"}
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T15:31:17Z
+### 2024-04-29T15:31:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083046599)
 
 Once I installed the JobSet with main branch, the errors above are resolved.
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:31:33Z
+### 2024-04-29T15:31:33Z · @googs1025 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083047100)
 
 This should be caused by a bug inside the jobset controller .
 I checked the jobset controller log.
@@ -433,24 +439,24 @@ sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2
 
 ```
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:32:48Z
+### 2024-04-29T15:32:48Z · @googs1025 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083049812)
 
 > Once I installed the JobSet with main branch, the errors above are resolved.
 
 This is a bit strange
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T15:34:11Z
+### 2024-04-29T15:34:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083052924)
 
 I guess that the bug above was resolved by https://github.com/kubernetes-sigs/jobset/pull/528 or https://github.com/kubernetes-sigs/jobset/pull/527.
 
 Those commits is not released, yet.
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:35:20Z
+### 2024-04-29T15:35:20Z · @googs1025 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083055532)
 
 Maybe I should let @kannon92  @danielvegamyhre know about this too
 /PTAL I found that there seems to be a bug in jobset version v0.5.0
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:36:28Z
+### 2024-04-29T15:36:28Z · @googs1025 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083057947)
 
 > I guess that the bug above was resolved by [kubernetes-sigs/jobset#528](https://github.com/kubernetes-sigs/jobset/pull/528) or [kubernetes-sigs/jobset#527](https://github.com/kubernetes-sigs/jobset/pull/527).
 > 
@@ -458,17 +464,24 @@ Maybe I should let @kannon92  @danielvegamyhre know about this too
 
 I see thanks. @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T15:37:30Z
+- 2024-04-29T15:37:29Z · @googs1025 closed this (completed)
+
+### 2024-04-29T15:37:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083060015)
 
 Anyway, this is not kueue related bug. Please open an issue on the JobSet side.
 I believe that JobSet can release a patch version v0.5.1.
 
 /close
 
-### Comment by [@googs1025](https://github.com/googs1025) — 2024-04-29T15:40:15Z
+### 2024-04-29T15:40:15Z · @googs1025 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083067562)
 
 Thank you for solving the problem for me, thank you very much. @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T15:45:59Z
+- 2024-04-29T15:41:29Z · @googs1025 referenced in kubernetes-sigs/jobset issue [#553](https://github.com/kubernetes-sigs/jobset/issues/553)
+
+### 2024-04-29T15:45:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2096#issuecomment-2083079416)
 
 /kind support
+
+- 2024-04-29T15:46:01Z · @k8s-ci-robot labels: added `kind/support`
+- 2024-05-18T03:31:40Z · @tenzen-y referenced in issue [#2227](https://github.com/kubernetes-sigs/kueue/issues/2227)

@@ -1,31 +1,31 @@
-# Issue #1339: Plain Pod remains in Terminating state after deleting
-
-**Summary**: Plain Pod remains in Terminating state after deleting
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1339
-
-**Last updated**: 2023-11-17T16:15:21Z
-
+---
+kind: issue
+number: 1339
+title: "Plain Pod remains in Terminating state after deleting"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1339"
+state: closed
+state_reason: completed
+author: nstogner
+author_association: CONTRIBUTOR
+created: 2023-11-16T23:59:08Z
+updated: 2023-11-17T16:15:21Z
+closed: 2023-11-17T16:15:21Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["nstogner", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1342]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nstogner](https://github.com/nstogner)
-- **Created**: 2023-11-16T23:59:08Z
-- **Updated**: 2023-11-17T16:15:21Z
-- **Closed**: 2023-11-17T16:15:21Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 2
+# Issue #1339: Plain Pod remains in Terminating state after deleting
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -82,12 +82,21 @@ Server Version: version.Info{Major:"1", Minor:"27", GitVersion:"v1.27.3-gke.100"
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-17T05:40:01Z
+- 2023-11-16T23:59:08Z · @nstogner labels: added `kind/bug`
+- 2023-11-17T00:33:13Z · @nstogner referenced in PR [#1340](https://github.com/kubernetes-sigs/kueue/pull/1340)
+
+### 2023-11-17T05:40:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1339#issuecomment-1815778366)
 
 Uhm, that makes sense. This issue is reproducible.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-17T05:41:19Z
+### 2023-11-17T05:41:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1339#issuecomment-1815779274)
 
 /assign
+
+- 2023-11-17T05:41:21Z · @k8s-ci-robot assigned @tenzen-y
+- 2023-11-17T10:14:08Z · @tenzen-y referenced in PR [#1341](https://github.com/kubernetes-sigs/kueue/pull/1341)
+- 2023-11-17T13:32:15Z · @tenzen-y referenced in PR [#1342](https://github.com/kubernetes-sigs/kueue/pull/1342)
+- 2023-11-17T16:15:21Z · @k8s-ci-robot closed this (completed)
+- 2023-11-20T14:52:27Z · @stuton referenced in issue [#1352](https://github.com/kubernetes-sigs/kueue/issues/1352)

@@ -1,41 +1,47 @@
-# Issue #7928: Dependency Dashboard
-
-**Summary**: Dependency Dashboard
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7928
-
-**Last updated**: 2025-12-19T09:49:00Z
-
+---
+kind: issue
+number: 7928
+title: "Dependency Dashboard"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7928"
+state: closed
+state_reason: completed
+author: "github-actions"
+author_association: NONE
+created: 2025-11-27T02:32:16Z
+updated: 2025-12-19T09:49:00Z
+closed: 2025-12-19T09:48:59Z
+labels: []
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mimowo", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@github-actions[bot]](https://github.com/apps/github-actions)
-- **Created**: 2025-11-27T02:32:16Z
-- **Updated**: 2025-12-19T09:49:00Z
-- **Closed**: 2025-12-19T09:48:59Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #7928: Dependency Dashboard
 
 ## Description
 
 This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.
 
-## Repository problems
+#### Repository problems
 
 Renovate tried to run on this repository, but found these problems.
 
  - WARN: Cannot access vulnerability alerts. Please ensure permissions have been granted.
 
-## Errored
+#### Errored
 
 The following updates encountered an error and will be retried. To force a retry now, click on a checkbox below.
 
- - [ ] <!-- retry-branch=renovate/frontend-minor-and-patch -->chore(deps): update dependency vite to v7.2.6
+ - [ ] chore(deps): update dependency vite to v7.2.6
 
-## Detected dependencies
+#### Detected dependencies
 
 <details><summary>npm</summary>
 <blockquote>
@@ -61,28 +67,18 @@ The following updates encountered an error and will be retried. To force a retry
 </blockquote>
 </details>
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-27T02:38:43Z
+### 2025-11-27T02:38:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7928#issuecomment-3583987230)
 
 cc @vladikkuzn @mbobrovskyi @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:48:55Z
+- 2025-11-27T11:44:22Z · @vladikkuzn referenced in issue [#7904](https://github.com/kubernetes-sigs/kueue/issues/7904)
+
+### 2025-12-19T09:48:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7928#issuecomment-3674338141)
 
 /close
 as we for now withdraw from renovate.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-19T09:49:00Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7928#issuecomment-3674338141):
-
->/close
->as we for now withdraw from renovate. 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-19T09:49:00Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7928#issuecomment-3674338390)
+- 2025-12-19T09:49:00Z · @k8s-ci-robot closed this (completed)

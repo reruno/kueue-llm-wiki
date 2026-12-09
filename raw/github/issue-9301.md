@@ -1,30 +1,31 @@
-# Issue #9301: [Flaky E2E] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and ManagedJobsNamespaceSelectorAlwaysRespected=false should not suspend Jobs from unmanaged JobSe
-
-**Summary**: [Flaky E2E] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and ManagedJobsNamespaceSelectorAlwaysRespected=false should not suspend Jobs from unmanaged JobSe
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9301
-
-**Last updated**: 2026-05-11T07:27:51Z
-
+---
+kind: issue
+number: 9301
+title: "[Flaky E2E] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and ManagedJobsNamespaceSelectorAlwaysRespected=false should not suspend Jobs from unmanaged JobSe"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9301"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-17T03:48:32Z
+updated: 2026-05-11T07:27:51Z
+closed: 2026-05-11T07:27:49Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-17T03:48:32Z
-- **Updated**: 2026-05-11T07:27:51Z
-- **Closed**: 2026-05-11T07:27:49Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #9301: [Flaky E2E] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and ManagedJobsNamespaceSelectorAlwaysRespected=false should not suspend Jobs from unmanaged JobSe
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 End To End Custom Configs handling Suite: kindest/node:v1.35.0: [It] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and ManagedJobsNamespaceSelectorAlwaysRespected=false should not suspend Jobs from unmanaged JobSet 
@@ -77,24 +78,16 @@ In [AfterEach] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/customconfig
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-11T07:27:45Z
+- 2026-02-17T03:48:33Z · @mbobrovskyi labels: added `kind/bug`, `kind/flake`
+- 2026-02-17T12:49:39Z · @mimowo referenced in PR [#9315](https://github.com/kubernetes-sigs/kueue/pull/9315)
+- 2026-02-27T14:49:37Z · @Sebastianhayashi referenced in PR [#9580](https://github.com/kubernetes-sigs/kueue/pull/9580)
+
+### 2026-05-11T07:27:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9301#issuecomment-4418425443)
 
 /close
 Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-11T07:27:50Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9301#issuecomment-4418425443):
-
->/close
->Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-11T07:27:49Z · @k8s-ci-robot closed this (completed)
+- 2026-05-11T07:27:50Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9301#issuecomment-4418426064)

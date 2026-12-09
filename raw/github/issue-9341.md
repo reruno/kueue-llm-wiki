@@ -1,30 +1,31 @@
-# Issue #9341: Job controller with TAS and ElasticJobsViaWorkloadSlices should scale up an elastic job with TAS unconstrained topology
-
-**Summary**: Job controller with TAS and ElasticJobsViaWorkloadSlices should scale up an elastic job with TAS unconstrained topology
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9341
-
-**Last updated**: 2026-02-18T23:38:57Z
-
+---
+kind: issue
+number: 9341
+title: "Job controller with TAS and ElasticJobsViaWorkloadSlices should scale up an elastic job with TAS unconstrained topology"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9341"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-18T12:22:00Z
+updated: 2026-02-18T23:38:57Z
+closed: 2026-02-18T23:38:45Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "sohankunkerkar"]
+mentioned: ["sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-18T12:22:00Z
-- **Updated**: 2026-02-18T23:38:57Z
-- **Closed**: 2026-02-18T23:38:45Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 5
+# Issue #9341: Job controller with TAS and ElasticJobsViaWorkloadSlices should scale up an elastic job with TAS unconstrained topology
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -49,34 +50,29 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/c
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-18T12:23:00Z
+- 2026-02-18T12:22:01Z · @mbobrovskyi labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-18T12:23:00Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9341#issuecomment-3920536117)
 
 /cc @sohankunkerkar
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-18T23:38:33Z
+- 2026-02-18T19:15:38Z · @sohankunkerkar referenced in PR [#9331](https://github.com/kubernetes-sigs/kueue/pull/9331)
+
+### 2026-02-18T23:38:33Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9341#issuecomment-3923809473)
 
 https://github.com/kubernetes-sigs/kueue/pull/9331 should address this issue as well.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-18T23:38:40Z
+### 2026-02-18T23:38:40Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9341#issuecomment-3923810232)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-18T23:38:45Z
+- 2026-02-18T23:38:45Z · @k8s-ci-robot (bot): @sohankunkerkar: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9341#issuecomment-3923810860)
+- 2026-02-18T23:38:45Z · @k8s-ci-robot closed this (completed)
 
-@sohankunkerkar: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9341#issuecomment-3923810232):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-18T23:38:54Z
+### 2026-02-18T23:38:54Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9341#issuecomment-3923812049)
 
 /assign
+
+- 2026-02-18T23:38:57Z · @k8s-ci-robot assigned @sohankunkerkar

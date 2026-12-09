@@ -1,23 +1,29 @@
-# Issue #7459: Promote Admission Fair Sharing to beta
-
-**Summary**: Promote Admission Fair Sharing to beta
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7459
-
-**Last updated**: 2025-12-01T15:09:46Z
-
+---
+kind: issue
+number: 7459
+title: "Promote Admission Fair Sharing to beta"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7459"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-10-30T16:21:07Z
+updated: 2025-12-01T15:09:46Z
+closed: 2025-12-01T15:09:45Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["IrvingMg", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["irvingmg", "mwielgus", "mwysokin", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7463]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-10-30T16:21:07Z
-- **Updated**: 2025-12-01T15:09:46Z
-- **Closed**: 2025-12-01T15:09:45Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 10
+# Issue #7459: Promote Admission Fair Sharing to beta
 
 ## Description
 
@@ -27,18 +33,18 @@ Looking at the graduation criteria in the KEP I don't see anything outstanding f
 
 Is there any reason why we can't turn this feature gate on?
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-30T16:28:53Z
+### 2025-10-30T16:28:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3468916600)
 
 I don't have strong objections.
 The only concern is LocalQueue EntryPenalty, which was introduced in v0.13.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-10-30T16:32:05Z
+### 2025-10-30T16:32:05Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3468936220)
 
 cc @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-30T16:35:32Z
+### 2025-10-30T16:35:32Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3468952026)
 
 I don't have objections too. Especially if you have some interests among your users it will be great to broaden the adoption.
 
@@ -46,21 +52,26 @@ This is a complex KEP so there is some risk, but:
 1. we already have some adoption and the users are not reporting bugs (so far)
 2. we had a number of bugs / flakes, but it seems we have eliminated them all, thanks for @IrvingMg and @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-30T16:36:20Z
+### 2025-10-30T16:36:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3468955112)
 
 cc @mwysokin @mwielgus
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-30T16:40:06Z
+### 2025-10-30T16:40:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3468968853)
 
 /kind feature
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-10-30T17:44:29Z
+- 2025-10-30T16:40:08Z · @k8s-ci-robot labels: added `kind/feature`
+- 2025-10-30T17:43:54Z · @kannon92 referenced in PR [#7463](https://github.com/kubernetes-sigs/kueue/pull/7463)
+
+### 2025-10-30T17:44:29Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3469281346)
 
 Sounds good.
 
 I opened up https://github.com/kubernetes-sigs/kueue/pull/7463.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-17T09:31:20Z
+- 2025-11-03T08:54:06Z · @k8s-ci-robot closed this (completed)
+
+### 2025-11-17T09:31:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3540786649)
 
 Actually, it seems AFS has a bug (or at least confusing behavior) discovered by a flaky test: https://github.com/kubernetes-sigs/kueue/issues/7693
 
@@ -71,45 +82,14 @@ Ideally we just fix it, but I don't know how much work there is. cc the feature 
 /reopen 
 Let me reopen to re-consider the decision for graduation.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-17T09:31:26Z
+- 2025-11-17T09:31:25Z · @k8s-ci-robot reopened this
+- 2025-11-17T09:31:26Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3540787038)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3540786649):
-
->Actually, it seems AFS has a bug (or at least confusing behavior) discovered by a flaky test: https://github.com/kubernetes-sigs/kueue/issues/7693
->
->I'm not sure this should be a blocker or not, because it happens rarely, and also the impact is not catastrophic, but the entry penalties don't seem to always work.
->
->Ideally we just fix it, but I don't know how much work there is. cc the feature owners: @PBundyra @IrvingMg 
->
->/reopen 
->Let me reopen to re-consider the decision for graduation.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-12-01T15:09:40Z
+### 2025-12-01T15:09:40Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3597077797)
 
 /close 
 
 As AFS has been promoted to Beta in [Kueue v0.15](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.15.0) and the issues in #7693 have already been addressed by #7780.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-01T15:09:46Z
-
-@IrvingMg: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3597077797):
-
->/close 
->
->As AFS has been promoted to Beta in [Kueue v0.15](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.15.0) and the issues in #7693 have already been addressed by #7780.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-01T15:09:46Z · @k8s-ci-robot (bot): @IrvingMg: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7459#issuecomment-3597078369)
+- 2025-12-01T15:09:46Z · @k8s-ci-robot closed this (completed)

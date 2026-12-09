@@ -1,23 +1,29 @@
-# Issue #2009: [WaitForPodsReady] The default configuration for `requeuingStrategy` is impractical
-
-**Summary**: [WaitForPodsReady] The default configuration for `requeuingStrategy` is impractical
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2009
-
-**Last updated**: 2024-04-24T15:59:59Z
-
+---
+kind: issue
+number: 2009
+title: "[WaitForPodsReady] The default configuration for `requeuingStrategy` is impractical"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2009"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-18T16:17:50Z
+updated: 2024-04-24T15:59:59Z
+closed: 2024-04-24T15:59:59Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2053]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-18T16:17:50Z
-- **Updated**: 2024-04-24T15:59:59Z
-- **Closed**: 2024-04-24T15:59:59Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 9
+# Issue #2009: [WaitForPodsReady] The default configuration for `requeuingStrategy` is impractical
 
 ## Description
 
@@ -151,13 +157,15 @@ MODIFIED   job-sample-job-08913   user-queue                   7m14s
 
 The algorithm is described [here](https://github.com/kubernetes-sigs/kueue/tree/main/keps/1282-pods-ready-requeue-strategy#exponential-backoff-mechanism).
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-18T16:18:01Z
+- 2024-04-18T16:17:50Z · @mimowo labels: added `kind/bug`
+
+### 2024-04-18T16:18:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2064418334)
 
 /cc @tenzen-y @alculquicondor
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-18T16:21:03Z
+### 2024-04-18T16:21:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2064429251)
 
 > The default base backoff should be larger than 10s to make it noticable to end-users.
 > Make the default and potentially (TBD) configurable.
@@ -167,7 +175,7 @@ The algorithm is described [here](https://github.com/kubernetes-sigs/kueue/tree/
 I agree with this idea. I'm curious about whether we can override the backoff time with 10s when the backoff time is less than 10s.
 WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-18T16:26:25Z
+### 2024-04-18T16:26:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2064448258)
 
 > I agree with this idea. I'm curious about whether we can override the backoff time with 10s when the backoff time is less than 10s.
 > WDYT?
@@ -178,14 +186,14 @@ Also, it would mean still 7-8 requeues with ~10s delay.
 
 I was thinking about changing the default [here](https://github.com/kubernetes-sigs/kueue/blob/472ce6d2c6bbfab2903db065dbb8f117415bc8d5/pkg/controller/core/workload_controller.go#L401-L401), but making it configurable.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-19T13:31:46Z
+### 2024-04-19T13:31:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2066596645)
 
 @tenzen-y any reason the base is `1.41...`? It makes rough manual calculations unnecessarily trickier. 
 
 I'm wondering if we could consider making the defaults as for [pod failure backoff](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-backoff-failure-policy): 10s base and exponent of 2? 
 `the back-off limit is set by default to 6. Failed Pods associated with the Job are recreated by the Job controller with an exponential back-off delay (10s, 20s, 40s ...) capped at six minutes.`
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-19T14:03:15Z
+### 2024-04-19T14:03:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2066657509)
 
 > Do you mean max(10s, computed backoff starting from 1s)? I guess it makes the formula harder to explain to end-users (which is already hard).
 > 
@@ -195,13 +203,13 @@ I'm wondering if we could consider making the defaults as for [pod failure backo
 
 That makes sense. I'm ok with replacing the `Duration` with 10s.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-19T14:04:36Z
+### 2024-04-19T14:04:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2066659863)
 
 > That makes sense. I'm ok with replacing the Duration with 10s.
 
 How about changing the exponent to 2, as per: https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2066596645?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-19T14:05:24Z
+### 2024-04-19T14:05:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2066661529)
 
 > @tenzen-y any reason the base is 1.41...? It makes rough manual calculations unnecessarily trickier.
 > 
@@ -212,7 +220,7 @@ How about changing the exponent to 2, as per: https://github.com/kubernetes-sigs
 
 https://github.com/kubernetes-sigs/kueue/blob/472ce6d2c6bbfab2903db065dbb8f117415bc8d5/pkg/controller/core/workload_controller.go#L392-L399
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-19T14:10:48Z
+### 2024-04-19T14:10:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2066672233)
 
 > @tenzen-y any reason the base is `1.41...`? It makes rough manual calculations unnecessarily trickier.
 > 
@@ -220,6 +228,12 @@ https://github.com/kubernetes-sigs/kueue/blob/472ce6d2c6bbfab2903db065dbb8f11741
 
 It sounds good to me, but no restricting requeuingCount as a default value would be better. (As my understanding, the pod failure policy set `6` as a default.)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-19T14:29:50Z
+### 2024-04-19T14:29:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2009#issuecomment-2066707063)
 
 /assign
+
+- 2024-04-19T14:29:52Z · @k8s-ci-robot assigned @mimowo
+- 2024-04-19T15:52:50Z · @mimowo referenced in PR [#2025](https://github.com/kubernetes-sigs/kueue/pull/2025)
+- 2024-04-23T10:40:07Z · @mimowo referenced in PR [#2040](https://github.com/kubernetes-sigs/kueue/pull/2040)
+- 2024-04-24T10:10:44Z · @mimowo referenced in PR [#2053](https://github.com/kubernetes-sigs/kueue/pull/2053)
+- 2024-04-24T15:59:59Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #3706: TAS: Kueue crashes on admittision when kubernetes.io/hostname is in the lowest level
-
-**Summary**: TAS: Kueue crashes on admittision when kubernetes.io/hostname is in the lowest level
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3706
-
-**Last updated**: 2024-12-03T13:25:02Z
-
+---
+kind: issue
+number: 3706
+title: "TAS: Kueue crashes on admittision when kubernetes.io/hostname is in the lowest level"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3706"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-12-02T15:37:38Z
+updated: 2024-12-03T13:25:02Z
+closed: 2024-12-03T13:25:02Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3708]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-02T15:37:38Z
-- **Updated**: 2024-12-03T13:25:02Z
-- **Closed**: 2024-12-03T13:25:02Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 1
+# Issue #3706: TAS: Kueue crashes on admittision when kubernetes.io/hostname is in the lowest level
 
 ## Description
 
@@ -37,8 +43,14 @@ This commits reproduces the issue: https://github.com/kubernetes-sigs/kueue/comm
 
 This is because the usage copies here is based on only the last value (node name).
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-02T15:37:47Z
+- 2024-12-02T15:37:38Z · @mimowo labels: added `kind/bug`
+
+### 2024-12-02T15:37:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3706#issuecomment-2511873524)
 
 /assign @PBundyra
+
+- 2024-12-02T15:37:50Z · @k8s-ci-robot assigned @PBundyra
+- 2024-12-02T16:06:38Z · @PBundyra referenced in PR [#3708](https://github.com/kubernetes-sigs/kueue/pull/3708)
+- 2024-12-03T13:25:02Z · @k8s-ci-robot closed this (completed)

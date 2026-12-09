@@ -1,23 +1,29 @@
-# Issue #5302: [Flaky test]  WaitForPodsReady Job Controller E2E when WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed
-
-**Summary**: [Flaky test]  WaitForPodsReady Job Controller E2E when WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5302
-
-**Last updated**: 2025-05-23T11:14:36Z
-
+---
+kind: issue
+number: 5302
+title: "[Flaky test]  WaitForPodsReady Job Controller E2E when WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5302"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-20T14:48:20Z
+updated: 2025-05-23T11:14:36Z
+closed: 2025-05-23T11:14:36Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mimowo", "mykysha", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5320]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-20T14:48:20Z
-- **Updated**: 2025-05-23T11:14:36Z
-- **Closed**: 2025-05-23T11:14:36Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 6
+# Issue #5302: [Flaky test]  WaitForPodsReady Job Controller E2E when WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed
 
 ## Description
 
@@ -30,7 +36,6 @@ Failure on unrelated branch https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-lo
 no failure
 
 **How to reproduce it (as minimally and precisely as possible)**:
-
 
 ci
 
@@ -64,32 +69,45 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/waitforpo
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-20T14:48:27Z
+- 2025-05-20T14:48:21Z · @mimowo labels: added `kind/bug`
+
+### 2025-05-20T14:48:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5302#issuecomment-2894712398)
 
 /kind flake
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-05-21T08:31:01Z
+- 2025-05-20T14:48:30Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-05-20T14:48:37Z · @mimowo referenced in PR [#5300](https://github.com/kubernetes-sigs/kueue/pull/5300)
+- 2025-05-20T19:12:25Z · @mimowo referenced in PR [#5276](https://github.com/kubernetes-sigs/kueue/pull/5276)
+
+### 2025-05-21T08:31:01Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5302#issuecomment-2897078767)
 
 /assign
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-05-21T13:02:40Z
+- 2025-05-21T08:31:03Z · @k8s-ci-robot assigned @mykysha
+
+### 2025-05-21T13:02:40Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5302#issuecomment-2897893180)
 
 Seems to appear quite often and is easily reproducible locally, working on finding the reason. Looks like the helper pod for retrieving metrics is failing
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-22T09:11:39Z
+- 2025-05-21T13:05:51Z · @pajakd referenced in PR [#5272](https://github.com/kubernetes-sigs/kueue/pull/5272)
+
+### 2025-05-22T09:11:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5302#issuecomment-2900475540)
 
 it happen again https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-customconfigs-main/1925318387680940032
 
 This seems very common
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-22T09:13:06Z
+### 2025-05-22T09:13:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5302#issuecomment-2900479643)
 
 > Looks like the helper pod for retrieving metrics is failing
 
 This is surprising, could it be that the kueue pod is crashing, and thus it does not serve metrics while restarting? If you have a local repro then please check `kubectl get po -nkueue-system` and check if there are any restarts.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-05-22T11:38:46Z
+### 2025-05-22T11:38:46Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5302#issuecomment-2900901148)
 
 Another one: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/5287/pull-kueue-test-e2e-customconfigs-main/1925512230246289408
+
+- 2025-05-23T10:17:42Z · @mykysha referenced in PR [#5320](https://github.com/kubernetes-sigs/kueue/pull/5320)
+- 2025-05-23T11:14:36Z · @k8s-ci-robot closed this (completed)

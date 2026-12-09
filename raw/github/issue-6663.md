@@ -1,37 +1,37 @@
-# Issue #6663: CrashLoopBackOff when using config/alpha-enabled due to missing AdmissionFairSharing config
-
-**Summary**: CrashLoopBackOff when using config/alpha-enabled due to missing AdmissionFairSharing config
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6663
-
-**Last updated**: 2025-08-26T09:32:13Z
-
+---
+kind: issue
+number: 6663
+title: "CrashLoopBackOff when using config/alpha-enabled due to missing AdmissionFairSharing config"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6663"
+state: closed
+state_reason: completed
+author: "abhijeet-dhumal"
+author_association: CONTRIBUTOR
+created: 2025-08-25T15:07:29Z
+updated: 2025-08-26T09:32:13Z
+closed: 2025-08-26T09:32:13Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["abhijeet-dhumal", "kannon92", "mbobrovskyi"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6670]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@abhijeet-dhumal](https://github.com/abhijeet-dhumal)
-- **Created**: 2025-08-25T15:07:29Z
-- **Updated**: 2025-08-26T09:32:13Z
-- **Closed**: 2025-08-26T09:32:13Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 4
+# Issue #6663: CrashLoopBackOff when using config/alpha-enabled due to missing AdmissionFairSharing config
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
 When deploying Kueue with `config/alpha-enabled` (which uses `--feature-gates=AllAlpha=true`), the controller crashes with a nil pointer dereference resulting in CrashLoopBackOff
 
 Reference thread : https://github.com/kubernetes-sigs/kueue/pull/6597#issuecomment-3220069521
-
 
 The issue occurs because:
 1. `AllAlpha=true` flag enables the AdmissionFairSharing feature
@@ -89,23 +89,31 @@ The controller should start successfully when using `config/alpha-enabled`, eith
 
 This affects TrainJob v2 integration testing as the controller cannot start with alpha features enabled
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-25T16:04:45Z
+- 2025-08-25T15:07:30Z · @abhijeet-dhumal labels: added `kind/bug`
+- 2025-08-25T15:08:01Z · @abhijeet-dhumal changed the title from "Controller crashes with nil pointer dereference when AllAlpha=true enables AdmissionFairSharing without config"
+
+### 2025-08-25T16:04:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6663#issuecomment-3220857479)
 
 Thank you for the report.
 Would you be interested in proposing a patch?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-25T16:05:27Z
+### 2025-08-25T16:05:27Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6663#issuecomment-3220859489)
 
 > This affects TrainJob v2 integration testing as the controller cannot start with alpha features enabled
 
 Looking at that PR, there isn't any reason why you have to enable the alpha features. TrainJob is not under a feature gate.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-25T18:19:57Z
+### 2025-08-25T18:19:57Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6663#issuecomment-3221290852)
 
 cc @PBundyra
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-08-26T08:24:44Z
+- 2025-08-26T08:13:26Z · @mbobrovskyi referenced in PR [#6670](https://github.com/kubernetes-sigs/kueue/pull/6670)
+
+### 2025-08-26T08:24:44Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6663#issuecomment-3223135478)
 
 /assign
+
+- 2025-08-26T08:24:46Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-08-26T09:32:13Z · @k8s-ci-robot closed this (completed)

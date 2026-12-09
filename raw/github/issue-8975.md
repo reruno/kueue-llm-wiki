@@ -1,30 +1,31 @@
-# Issue #8975: [Flaky] Scheduler when Preemption is enabled and CQs have 0 weight should not cause an infinite preemption cycle
-
-**Summary**: [Flaky] Scheduler when Preemption is enabled and CQs have 0 weight should not cause an infinite preemption cycle
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8975
-
-**Last updated**: 2026-02-10T16:02:02Z
-
+---
+kind: issue
+number: 8975
+title: "[Flaky] Scheduler when Preemption is enabled and CQs have 0 weight should not cause an infinite preemption cycle"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8975"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-04T08:17:24Z
+updated: 2026-02-10T16:02:02Z
+closed: 2026-02-10T16:02:02Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["gabesaba", "mbobrovskyi", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9079]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-04T08:17:24Z
-- **Updated**: 2026-02-10T16:02:02Z
-- **Closed**: 2026-02-10T16:02:02Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 2
+# Issue #8975: [Flaky] Scheduler when Preemption is enabled and CQs have 0 weight should not cause an infinite preemption cycle
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -67,12 +68,20 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-09T22:11:35Z
+- 2026-02-04T08:17:25Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-02-04T08:17:27Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2026-02-09T22:11:35Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8975#issuecomment-3874140434)
 
 /assign
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-02-10T14:11:51Z
+- 2026-02-09T22:11:38Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-02-10T06:54:49Z · @sohankunkerkar referenced in PR [#9079](https://github.com/kubernetes-sigs/kueue/pull/9079)
+
+### 2026-02-10T14:11:51Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8975#issuecomment-3877890796)
 
 May be the same flake I noted here: https://github.com/kubernetes-sigs/kueue/pull/8726#issuecomment-3785152932
+
+- 2026-02-10T16:02:03Z · @k8s-ci-robot closed this (completed)

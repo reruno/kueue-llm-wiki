@@ -1,23 +1,28 @@
-# Issue #9988: Support quota automation in MultiKueue manager cluster
-
-**Summary**: Support quota automation in MultiKueue manager cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9988
-
-**Last updated**: 2026-11-22T05:03:03Z
-
+---
+kind: issue
+number: 9988
+title: "Support quota automation in MultiKueue manager cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9988"
+state: open
+author: olekzabl
+author_association: MEMBER
+created: 2026-03-18T18:41:54Z
+updated: 2026-11-22T05:03:03Z
+closed: null
+labels: ["kind/feature", "lifecycle/rotten", "area/multikueue"]
+milestone: null
+assignees: ["olekzabl", "Singularity23x0"]
+participants: ["amy", "michael-pryor", "mimowo", "olekzabl", "Singularity23x0"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11141]
+reactions: 3
+comments: 8
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@olekzabl](https://github.com/olekzabl)
-- **Created**: 2026-03-18T18:41:54Z
-- **Updated**: 2026-11-22T05:03:03Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`, `area/multikueue`
-- **Assignees**: [@olekzabl](https://github.com/olekzabl), [@Singularity23x0](https://github.com/Singularity23x0)
-- **Comments**: 8
+# Issue #9988: Support quota automation in MultiKueue manager cluster
 
 ## Description
 
@@ -44,82 +49,58 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-03-18T18:42:21Z
+- 2026-03-18T18:41:55Z · @olekzabl labels: added `kind/feature`
+
+### 2026-03-18T18:42:21Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-4084832085)
 
 /area multikueue
 /assign
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-03-25T13:11:09Z
+- 2026-03-18T18:42:23Z · @k8s-ci-robot assigned @olekzabl
+- 2026-03-18T18:42:23Z · @k8s-ci-robot labels: added `area/multikueue`
+- 2026-03-25T13:00:22Z · @olekzabl changed the title from "Support aggregated quotas in MultiKueue manager cluster"
+- 2026-03-25T13:08:39Z · @olekzabl referenced in issue [#10105](https://github.com/kubernetes-sigs/kueue/issues/10105)
+
+### 2026-03-25T13:11:09Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-4126499342)
 
 Note: this is related to #10105, though - as I'm diving into details of both - they're going to be quite independent on the API surface, and even the implementations may end up having a relatively small overlap.
 
 Thus, I found it best to split #10105 out from here as a separate issue. I'm considering driving it in a separate KEP (very likely referring to _some_ parts of the KEP for the issue here).
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-27T10:15:48Z
+- 2026-03-26T17:27:28Z · @olekzabl referenced in issue [#10122](https://github.com/kubernetes-sigs/kueue/issues/10122)
+- 2026-03-27T10:38:07Z · @olekzabl referenced in PR [#10145](https://github.com/kubernetes-sigs/kueue/pull/10145)
+- 2026-04-16T14:19:58Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
+- 2026-05-12T13:21:19Z · @olekzabl referenced in PR [#11141](https://github.com/kubernetes-sigs/kueue/pull/11141)
+- 2026-05-20T09:37:59Z · @k8s-ci-robot closed this (completed)
+- 2026-05-27T10:15:44Z · @k8s-ci-robot assigned @Singularity23x0
+- 2026-05-27T10:15:47Z · @k8s-ci-robot reopened this
+- 2026-05-27T10:15:48Z · @k8s-ci-robot (bot): @Singularity23x0: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-4553606912)
+- 2026-05-29T13:59:00Z · @mwielgus referenced in PR [#11807](https://github.com/kubernetes-sigs/kueue/pull/11807)
+- 2026-05-29T14:27:01Z · @Singularity23x0 referenced in issue [#11823](https://github.com/kubernetes-sigs/kueue/issues/11823)
+- 2026-05-29T16:03:17Z · @mimowo referenced in issue [#11833](https://github.com/kubernetes-sigs/kueue/issues/11833)
+- 2026-06-01T08:38:51Z · @Singularity23x0 referenced in issue [#11862](https://github.com/kubernetes-sigs/kueue/issues/11862)
 
-@Singularity23x0: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-4553606194):
-
->/reopen
->/assign
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@michael-pryor](https://github.com/michael-pryor) — 2026-06-04T12:00:30Z
+### 2026-06-04T12:00:30Z · @michael-pryor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-4621926203)
 
 +1 from a production user perspective. We're also tracking KEP-10270 (NodeQuotaPolicy) for the single-cluster side of this — the combination of auto-detecting worker capacity from nodes (#10270) and aggregating it at the manager level (#9988) would fully automate our quota management.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-19T13:41:16Z
+- 2026-06-19T13:38:39Z · @mimowo referenced in issue [#12382](https://github.com/kubernetes-sigs/kueue/issues/12382)
+
+### 2026-06-19T13:41:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-4752071630)
 
 This touches the more generic problem of an API which will work across multiple use cases. I opened the umbrella issue to come up with a consistent API: https://github.com/kubernetes-sigs/kueue/issues/12382
 
-### Comment by [@amy](https://github.com/amy) — 2026-07-19T02:09:12Z
+### 2026-07-19T02:09:12Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-5013777728)
 
 👀 tracking
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-23T04:21:29Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-22T05:03:00Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-07-20T08:55:10Z · @mimowo referenced in issue [#13209](https://github.com/kubernetes-sigs/kueue/issues/13209)
+- 2026-08-10T09:21:26Z · @mimowo referenced in PR [#14104](https://github.com/kubernetes-sigs/kueue/pull/14104)
+- 2026-10-19T10:49:40Z · @JanKaczmarski referenced in issue [#17401](https://github.com/kubernetes-sigs/kueue/issues/17401)
+- 2026-10-21T12:46:42Z · @JanKaczmarski referenced in PR [#17560](https://github.com/kubernetes-sigs/kueue/pull/17560)
+- 2026-10-23T04:21:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-6357305848)
+- 2026-10-23T04:21:31Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-22T05:03:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-7074525066)
+- 2026-11-22T05:03:02Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

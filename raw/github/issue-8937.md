@@ -1,23 +1,29 @@
-# Issue #8937: [Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster (webhooks)
-
-**Summary**: [Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster (webhooks)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8937
-
-**Last updated**: 2026-05-11T07:28:34Z
-
+---
+kind: issue
+number: 8937
+title: "[Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster (webhooks)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8937"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-02T15:15:23Z
+updated: 2026-05-11T07:28:34Z
+closed: 2026-05-11T07:28:33Z
+labels: ["kind/bug", "kind/flake", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["mimowo", "olekzabl", "sohankunkerkar", "tenzen-y"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-02T15:15:23Z
-- **Updated**: 2026-05-11T07:28:34Z
-- **Closed**: 2026-05-11T07:28:33Z
-- **Labels**: `kind/bug`, `kind/flake`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #8937: [Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster (webhooks)
 
 ## Description
 
@@ -73,9 +79,12 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-mult
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-02T15:57:57Z
+- 2026-02-02T15:15:24Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-02-02T15:15:54Z · @mimowo referenced in issue [#8911](https://github.com/kubernetes-sigs/kueue/issues/8911)
+
+### 2026-02-02T15:57:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3836078490)
 
 I think what might have happened here is that we observed spec.Replicas=1; status.AvailableReplicas=1, but the test informer could still see 2 Ready Pods. As a consequence it checked against 2 ready endpoints, and there was still a stale endpoint, allowing for the bad request.
 
@@ -83,33 +92,24 @@ I think this is possible, becuase in the [API server logs](https://storage.googl
 
 I would propose to make sure the set of Ready Pods is of size 1 also, then we can be sure we have only 1 endpoint.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-02T16:11:08Z
+- 2026-02-02T16:10:45Z · @mimowo referenced in PR [#8939](https://github.com/kubernetes-sigs/kueue/pull/8939)
+
+### 2026-02-02T16:11:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3836164413)
 
 ptal: https://github.com/kubernetes-sigs/kueue/pull/8939
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-03T18:10:34Z
+### 2026-02-03T18:10:34Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3842863446)
 
 should be addressed by https://github.com/kubernetes-sigs/kueue/pull/8941
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-03T18:10:41Z
+### 2026-02-03T18:10:41Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3842864129)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-03T18:10:47Z
+- 2026-02-03T18:10:46Z · @k8s-ci-robot closed this (completed)
+- 2026-02-03T18:10:47Z · @k8s-ci-robot (bot): @sohankunkerkar: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3842864673)
 
-@sohankunkerkar: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3842864129):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-14T23:02:26Z
+### 2026-02-14T23:02:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3902750525)
 
 Again this at release-0.15 branch: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-release-0-15/2022668151992356864
 
@@ -157,90 +157,27 @@ In [BeforeEach] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/multikueue/
 }
 ```
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-14T23:02:32Z
+- 2026-02-14T23:02:31Z · @k8s-ci-robot reopened this
+- 2026-02-14T23:02:32Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3902750620)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3902750525):
-
->Again this at release-0.15 branch: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-release-0-15/2022668151992356864
->
->/reopen
->
->```shell
->{Expected success, but got an error:
->    <*errors.StatusError | 0xc000a73220>: 
->    conversion webhook for kueue.x-k8s.io/v1beta2, Kind=MultiKueueCluster failed: Post "https://kueue-webhook-service.kueue-system.svc:443/convert?timeout=30s": EOF
->    {
->        ErrStatus: {
->            TypeMeta: {Kind: "", APIVersion: ""},
->            ListMeta: {
->                SelfLink: "",
->                ResourceVersion: "",
->                Continue: "",
->                RemainingItemCount: nil,
->            },
->            Status: "Failure",
->            Message: "conversion webhook for kueue.x-k8s.io/v1beta2, Kind=MultiKueueCluster failed: Post \"https://kueue-webhook-service.kueue-system.svc:443/convert?timeout=30s\": EOF",
->            Reason: "",
->            Details: nil,
->            Code: 500,
->        },
->    } failed [FAILED] Expected success, but got an error:
->    <*errors.StatusError | 0xc000a73220>: 
->    conversion webhook for kueue.x-k8s.io/v1beta2, Kind=MultiKueueCluster failed: Post "https://kueue-webhook-service.kueue-system.svc:443/convert?timeout=30s": EOF
->    {
->        ErrStatus: {
->            TypeMeta: {Kind: "", APIVersion: ""},
->            ListMeta: {
->                SelfLink: "",
->                ResourceVersion: "",
->                Continue: "",
->                RemainingItemCount: nil,
->            },
->            Status: "Failure",
->            Message: "conversion webhook for kueue.x-k8s.io/v1beta2, Kind=MultiKueueCluster failed: Post \"https://kueue-webhook-service.kueue-system.svc:443/convert?timeout=30s\": EOF",
->            Reason: "",
->            Details: nil,
->            Code: 500,
->        },
->    }
->In [BeforeEach] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/multikueue/e2e_test.go:1514 @ 02/14/26 14:05:51.599
->}
->```
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-16T08:40:42Z
+### 2026-02-16T08:40:42Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3907141649)
 
 This seems the only test now failing which restarts Kueue configuration. What makes it different is that we are changing two things at the same time: Kueue configuration and deployment configuration. I'm wondering if it would be easier to debug, and likely fix the issue if we wait for the Deployment to be fully ready before proceeding with configuration upgrade. 
 
 Wdyt @mbobrovskyi , to introduce the wait for the deployment available before configuration change?
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:49:20Z
+- 2026-02-16T10:47:26Z · @mimowo referenced in PR [#9275](https://github.com/kubernetes-sigs/kueue/pull/9275)
+
+### 2026-02-16T10:49:20Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-3907765153)
 
 /area multikueue
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-11T07:28:27Z
+- 2026-02-16T10:49:22Z · @k8s-ci-robot labels: added `area/multikueue`
+
+### 2026-05-11T07:28:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-4418430132)
 
 /close
 Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-11T07:28:34Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-4418430132):
-
->/close
->Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-11T07:28:33Z · @k8s-ci-robot closed this (completed)
+- 2026-05-11T07:28:34Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8937#issuecomment-4418430847)

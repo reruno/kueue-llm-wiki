@@ -1,27 +1,30 @@
-# Issue #9711: Support TAS defragmentation triggered by JobSet restart
-
-**Summary**: Support TAS defragmentation triggered by JobSet restart
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9711
-
-**Last updated**: 2026-11-29T07:15:09Z
-
+---
+kind: issue
+number: 9711
+title: "Support TAS defragmentation triggered by JobSet restart"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9711"
+state: open
+author: mimowo
+author_association: MEMBER
+created: 2026-03-06T12:10:09Z
+updated: 2026-11-29T07:15:09Z
+closed: null
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mimowo", "sanposhiho"]
+mentioned: ["giuseppett", "mwielgus", "mwysokin", "sanposhiho"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 7
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-06T12:10:09Z
-- **Updated**: 2026-11-29T07:15:09Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #9711: Support TAS defragmentation triggered by JobSet restart
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,7 +44,6 @@ To defragment capacity when full JobSet restart is required anyway.
 
 Maybe there are alternative approaches to communicate the intention, so a small KEP would be userful.
 
-
 This enhancement requires the following artifacts:
 
 - [ ] Design doc
@@ -50,83 +52,35 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-06T12:10:30Z
+- 2026-03-06T12:10:10Z · @mimowo labels: added `kind/feature`
+
+### 2026-03-06T12:10:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-4011384163)
 
 cc @sanposhiho @mwysokin @mwielgus @GiuseppeTT
 
-### Comment by [@sanposhiho](https://github.com/sanposhiho) — 2026-03-07T01:02:21Z
+### 2026-03-07T01:02:21Z · @sanposhiho commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-4015064773)
 
 This is very nice way for "opportunistic" defrag, like keep bin-packing nicely without any actual interruption (preempt running jobs).
 
 The proposed solution looks great as a starting point. But I see the future where such rescheduling has to evolve further. e.g., in some environment, moving jobs from one to another comes with a cost even if that runs at jobset restarts. That cost might be acceptable when moving enhances the bin-packing situation, but otherwise no.
 So, eventually, I would expect this feature to evict->reschedule jobsets based on the situation that the jobset is in. Like, when two mid-sized jobs fully occupy the whole rack, they don't have to be moved to somewhere else at restart as the rack is fully utilized. But, when one of them completes and now the whole rack is only partially utilized just for one mid-sized job, then it has to be moved to somewhere else possibly at restarts.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-07T19:07:46Z
+- 2026-06-07T19:07:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-4643718000)
+- 2026-06-07T19:07:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@sanposhiho](https://github.com/sanposhiho) — 2026-06-08T00:12:50Z
+### 2026-06-08T00:12:50Z · @sanposhiho commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-4644529706)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-19T23:42:16Z
+- 2026-06-08T00:12:52Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-10-19T23:42:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-6279801691)
+- 2026-10-19T23:42:18Z · @kubernetes-prow labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
+### 2026-10-30T06:17:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-6516350182)
 
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
+/remove-lifecycle stale
 
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-10-30T06:17:00Z
-
- /remove-lifecycle stale
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-29T07:15:06Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-11-29T07:15:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-7252356459)
+- 2026-11-29T07:15:08Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

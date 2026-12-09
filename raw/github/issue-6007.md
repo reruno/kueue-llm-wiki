@@ -1,23 +1,29 @@
-# Issue #6007: Relax number of Resources per ResourceGroup and limit the maximal number of Resources in CQ rather
-
-**Summary**: Relax number of Resources per ResourceGroup and limit the maximal number of Resources in CQ rather
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6007
-
-**Last updated**: 2025-10-14T11:03:14Z
-
+---
+kind: issue
+number: 6007
+title: "Relax number of Resources per ResourceGroup and limit the maximal number of Resources in CQ rather"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6007"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-17T07:34:16Z
+updated: 2025-10-14T11:03:14Z
+closed: 2025-10-14T11:03:13Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo"]
+mentioned: ["gbenhaim", "kannon92", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-17T07:34:16Z
-- **Updated**: 2025-10-14T11:03:14Z
-- **Closed**: 2025-10-14T11:03:13Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #6007: Relax number of Resources per ResourceGroup and limit the maximal number of Resources in CQ rather
 
 ## Description
 
@@ -33,32 +39,26 @@ Instead of validating number of resources per group, we could assert the total n
 - limit the total number of resources in all groups to 256 (current max as 16*16 is only allowed)
 - relax the number of Resources per ResourceGroup to 64 or 128 (optional, but still might be useful to have some control)
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-17T07:34:54Z
+- 2025-07-17T07:34:17Z · @mimowo labels: added `kind/feature`
+- 2025-07-17T07:34:36Z · @mimowo referenced in issue [#5877](https://github.com/kubernetes-sigs/kueue/issues/5877)
+
+### 2025-07-17T07:34:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6007#issuecomment-3082949205)
 
 cc @gbenhaim @tenzen-y @kannon92
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-17T11:36:19Z
+### 2025-07-17T11:36:19Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6007#issuecomment-3083721828)
 
 +1 on this. I think if we want to multiple static mig with different configurations on a node this would be essential.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-14T11:03:08Z
+- 2025-09-17T14:41:06Z · @mimowo referenced in issue [#6891](https://github.com/kubernetes-sigs/kueue/issues/6891)
+- 2025-09-18T09:15:15Z · @LarsSven referenced in PR [#6906](https://github.com/kubernetes-sigs/kueue/pull/6906)
+
+### 2025-10-14T11:03:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6007#issuecomment-3401255867)
 
 /close
 This is addressed in https://github.com/kubernetes-sigs/kueue/pull/6906
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-14T11:03:14Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6007#issuecomment-3401255867):
-
->/close
->This is addressed in https://github.com/kubernetes-sigs/kueue/pull/6906
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-14T11:03:13Z · @k8s-ci-robot closed this (completed)
+- 2025-10-14T11:03:14Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6007#issuecomment-3401256218)

@@ -1,27 +1,31 @@
-# Issue #1526: Limited scope user can have a way to get overview of quota
-
-**Summary**: Limited scope user can have a way to get overview of quota
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1526
-
-**Last updated**: 2024-06-08T02:45:38Z
-
+---
+kind: issue
+number: 1526
+title: "Limited scope user can have a way to get overview of quota"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1526"
+state: closed
+state_reason: not_planned
+author: "panpan0000"
+author_association: MEMBER
+created: 2023-12-28T09:53:24Z
+updated: 2024-06-08T02:45:38Z
+closed: 2024-06-08T02:45:36Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kerthcet", "panpan0000"]
+mentioned: ["kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@panpan0000](https://github.com/panpan0000)
-- **Created**: 2023-12-28T09:53:24Z
-- **Updated**: 2024-06-08T02:45:38Z
-- **Closed**: 2024-06-08T02:45:36Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #1526: Limited scope user can have a way to get overview of quota
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -31,8 +35,6 @@ but the total quota only exist  in ClusterQueue CR , but it's cluster-scoped CRD
 ```
 Error from server (Forbidden): clusterqueues.kueue.x-k8s.io is forbidden: User "xxx" cannot list resource "clusterqueues" in API group "kueue.x-k8s.io" at the cluster scope
 ```
-
-
 
 **Why is this needed**:
 
@@ -46,13 +48,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-02T03:01:32Z
+- 2023-12-28T09:53:24Z · @panpan0000 labels: added `kind/feature`
+
+### 2024-01-02T03:01:32Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1526#issuecomment-1873584707)
 
 Since it's namespaced, doesn't this already as you expected, since clusterQueue is cluster-wide. Or a namespaced user will see all the clusterQueues out of his bounds.
 
-### Comment by [@panpan0000](https://github.com/panpan0000) — 2024-01-10T01:04:05Z
+### 2024-01-10T01:04:05Z · @panpan0000 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1526#issuecomment-1884030710)
 
 thanks for reply, @kerthcet  . 
 But please notice that in my scenario, as a limited user, I want to get the queue QUOTA, instead of the whole ClusterQueue CR.
@@ -60,92 +64,10 @@ I think it's very reasonable that for a namespaced limited user to understand ho
 
 my suggestion is to reflect the quota TOTAL in the LocalQueue CR. currently, only flavourUsage available in LocalQueue CR.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-09T02:06:02Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-09T02:06:29Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-08T02:45:33Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-08T02:45:36Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1526#issuecomment-2155774987):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-04-09T02:06:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1526#issuecomment-2044018136)
+- 2024-04-09T02:06:04Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-05-09T02:06:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1526#issuecomment-2101799222)
+- 2024-05-09T02:06:32Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2024-06-08T02:45:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1526#issuecomment-2155774987)
+- 2024-06-08T02:45:36Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1526#issuecomment-2155775017)
+- 2024-06-08T02:45:36Z · @k8s-ci-robot closed this (not_planned)

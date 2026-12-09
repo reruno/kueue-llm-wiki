@@ -1,23 +1,29 @@
-# Issue #1430: Fail to list APF resources when the Visibility API is turned on
-
-**Summary**: Fail to list APF resources when the Visibility API is turned on
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1430
-
-**Last updated**: 2023-12-11T08:26:59Z
-
+---
+kind: issue
+number: 1430
+title: "Fail to list APF resources when the Visibility API is turned on"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1430"
+state: closed
+state_reason: completed
+author: astefanutti
+author_association: MEMBER
+created: 2023-12-08T15:42:35Z
+updated: 2023-12-11T08:26:59Z
+closed: 2023-12-11T08:26:59Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["astefanutti", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1431]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@astefanutti](https://github.com/astefanutti)
-- **Created**: 2023-12-08T15:42:35Z
-- **Updated**: 2023-12-11T08:26:59Z
-- **Closed**: 2023-12-11T08:26:59Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 1
+# Issue #1430: Fail to list APF resources when the Visibility API is turned on
 
 ## Description
 
@@ -44,10 +50,16 @@ APF is enabled by default when creating a generic API server. It could either be
 **Environment**:
 - Kueue version (use `git describe --tags --dirty --always`): `v0.5.0-devel-396-g6d428f3-dirty`
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-08T15:49:41Z
+- 2023-12-08T15:42:35Z · @astefanutti labels: added `kind/bug`
+
+### 2023-12-08T15:49:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1430#issuecomment-1847416624)
 
 Thank you for creating this! I also faced this issue in #1422. Then I was thinking of creating similar to this issue :)
 
 /assign
+
+- 2023-12-08T15:49:42Z · @k8s-ci-robot assigned @tenzen-y
+- 2023-12-08T16:20:44Z · @tenzen-y referenced in PR [#1431](https://github.com/kubernetes-sigs/kueue/pull/1431)
+- 2023-12-11T08:26:59Z · @k8s-ci-robot closed this (completed)

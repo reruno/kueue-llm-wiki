@@ -1,23 +1,29 @@
-# Issue #9616: Terminate forever pending pods for node replacement
-
-**Summary**: Terminate forever pending pods for node replacement
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9616
-
-**Last updated**: 2026-03-18T10:16:38Z
-
+---
+kind: issue
+number: 9616
+title: "Terminate forever pending pods for node replacement"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9616"
+state: closed
+state_reason: completed
+author: "j-skiba"
+author_association: MEMBER
+created: 2026-03-02T07:31:37Z
+updated: 2026-03-18T10:16:38Z
+closed: 2026-03-18T10:16:38Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["j-skiba"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9615, 9710]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@j-skiba](https://github.com/j-skiba)
-- **Created**: 2026-03-02T07:31:37Z
-- **Updated**: 2026-03-18T10:16:38Z
-- **Closed**: 2026-03-18T10:16:38Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #9616: Terminate forever pending pods for node replacement
 
 ## Description
 
@@ -48,3 +54,10 @@ https://github.com/kubernetes-sigs/kueue/pull/9615 - shown here as an e2e test
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2026-03-02T07:31:38Z · @j-skiba labels: added `kind/bug`
+- 2026-03-02T07:31:47Z · @j-skiba referenced in PR [#9615](https://github.com/kubernetes-sigs/kueue/pull/9615)
+- 2026-03-13T11:13:00Z · @olekzabl referenced in PR [#9710](https://github.com/kubernetes-sigs/kueue/pull/9710)
+- 2026-03-18T10:16:38Z · @k8s-ci-robot closed this (completed)

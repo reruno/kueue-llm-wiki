@@ -1,23 +1,29 @@
-# Issue #9280: MultiKueue SA tokens expire after 24 hours in a local development environment
-
-**Summary**: MultiKueue SA tokens expire after 24 hours in a local development environment
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9280
-
-**Last updated**: 2026-03-03T17:41:29Z
-
+---
+kind: issue
+number: 9280
+title: "MultiKueue SA tokens expire after 24 hours in a local development environment"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9280"
+state: closed
+state_reason: completed
+author: kshalot
+author_association: MEMBER
+created: 2026-02-16T10:37:02Z
+updated: 2026-03-03T17:41:29Z
+closed: 2026-03-03T17:41:29Z
+labels: ["kind/cleanup", "area/multikueue"]
+milestone: null
+assignees: ["polinasand"]
+participants: ["kshalot", "mimowo", "olekzabl", "polinasand"]
+mentioned: ["kshalot", "mimowo", "polinasand", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9516, 9540]
+reactions: 2
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kshalot](https://github.com/kshalot)
-- **Created**: 2026-02-16T10:37:02Z
-- **Updated**: 2026-03-03T17:41:29Z
-- **Closed**: 2026-03-03T17:41:29Z
-- **Labels**: `kind/cleanup`, `area/multikueue`
-- **Assignees**: [@polinasand](https://github.com/polinasand)
-- **Comments**: 16
+# Issue #9280: MultiKueue SA tokens expire after 24 hours in a local development environment
 
 ## Description
 
@@ -36,14 +42,16 @@ The token can be easily rotated with a script. It should be explicitly mentioned
 1. To make the development experience simpler.
 2. To make sure users that are testing out the capabilities of MultiKueue don't get discouraged by seemingly random failures.
 
-## Discussion
+## Timeline
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:40:18Z
+- 2026-02-16T10:37:03Z · @kshalot labels: added `kind/cleanup`
+
+### 2026-02-16T10:40:18Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3907725285)
 
 I'd also add a well-spottable ASCII call-out printed at the bottom from the main script.
 Sth like "remember to rotate your tokens with [script-name] every 24h".
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-16T10:50:58Z
+### 2026-02-16T10:50:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3907773303)
 
 Nice finding, since this is just for Kind testing development I see no risk for extending period. 
 
@@ -53,17 +61,19 @@ I would probably set a week - 7*24h, wdyt?
 
 If we need to rotate the token then we should add the script under the ./hack directory and mention which one to use, or what command to use. Otherwise most people will just re-create the cluster.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:52:23Z
+### 2026-02-16T10:52:23Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3907779424)
 
 > I would probably set a week - 7*24h, wdyt?
 
 It's capped to 172800 seconds = 48h by the system (as the error message posted by @kshalot above says)
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:53:18Z
+### 2026-02-16T10:53:18Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3907783204)
 
 /area multikueue
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-16T10:54:49Z
+- 2026-02-16T10:53:21Z · @k8s-ci-robot labels: added `area/multikueue`
+
+### 2026-02-16T10:54:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3907789846)
 
 > It's capped to 172800 seconds = 48h by the system (as the error message posted by @kshalot above says)
 
@@ -71,7 +81,7 @@ In that case I would suggest:
 1. set it 48h by default
 2. print out some info that it is going to expire, and the command to re-generate the tokens
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-24T09:51:03Z
+### 2026-02-24T09:51:03Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3950435391)
 
 Actually, maybe there's a way to create a long-lived token:
 https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#manually-create-a-long-lived-api-token-for-a-serviceaccount
@@ -98,51 +108,15 @@ This way we don't need to rotate it.
 
 /assign polinasand
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-24T09:51:06Z
+- 2026-02-24T09:51:06Z · @k8s-ci-robot (bot): @kshalot: GitHub didn't allow me to assign the following users: polinasand. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on… · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3950435653)
 
-@kshalot: GitHub didn't allow me to assign the following users: polinasand.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3950435391):
-
->Actually, maybe there's a way to create a long-lived token:
->https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#manually-create-a-long-lived-api-token-for-a-serviceaccount
->
->Sth like:
->```sh
->cat <<EOF | kubectl --context "kind-${cluster}" apply -f -
->apiVersion: v1
->kind: Secret
->metadata:
->  name: multikueue-sa-token
->  namespace: kueue-system
->  annotations:
->    kubernetes.io/service-account.name: "multikueue-sa"
->type: kubernetes.io/service-account-token
->EOF
->
->TOKEN=$(kubectl --context "kind-${cluster}" get secret multikueue-sa-token -n kueue-system -o jsonpath='{.data.token}' | base64 --decode)
->```
->
->I think this one won't ever expire. It might require a `sleep N` after the `kubectl apply` to populate the secret properly though.
->
->This way we don't need to rotate it.
->
->/assign polinasand
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@polinasand](https://github.com/polinasand) — 2026-02-24T09:52:32Z
+### 2026-02-24T09:52:32Z · @polinasand commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3950443328)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-24T09:59:45Z
+- 2026-02-24T09:52:34Z · @k8s-ci-robot assigned @polinasand
+
+### 2026-02-24T09:59:45Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3950487002)
 
 Thank you @kshalot and @polinasand for moving this forward.
 
@@ -152,7 +126,7 @@ So, maybe we could figure out setting 1 month- it will give developers more than
 
 Alternatively we could use "never expire", and just add a warning in the file.
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-24T10:08:22Z
+### 2026-02-24T10:08:22Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3950534803)
 
 Valid point @mimowo.
 
@@ -169,11 +143,11 @@ kubeadmConfigPatches:
       service-account-max-token-expiration: "100000h"
 ```
 
-### Comment by [@polinasand](https://github.com/polinasand) — 2026-02-25T11:08:12Z
+### 2026-02-25T11:08:12Z · @polinasand commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3958506163)
 
 I would proceed with using kubeadm patch in `kind` to extend max token expiration to `7d`, and setting duration for `TOKEN` to `7d` as well. Another question is should the docs be updated accordingly: https://kueue.sigs.k8s.io/docs/tasks/dev/setup_multikueue_development_environment/
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-25T11:26:41Z
+### 2026-02-25T11:26:41Z · @kshalot commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3958604277)
 
 Two points about the token expiry/docs:
 
@@ -190,13 +164,13 @@ https://github.com/kubernetes-sigs/kueue/blob/85957d4ab8e4c2bdd1de40b4bfb3d72cfe
 
 So the `E2E_MODE=dev` setup might also stop working after an hour. cc @vladikkuzn @mimowo
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-25T11:32:25Z
+### 2026-02-25T11:32:25Z · @kshalot commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3958637750)
 
 >I would proceed with using kubeadm patch in kind to extend max token expiration to 7d, and setting duration for TOKEN to 7d as well.
 
 @polinasand Regardless of my previous comment, I'd definitely proceed with that for the `setup-kind-multikueue-tas.sh` since it's independent from the `E2E_MODE`. We can decide upon the expiry time later as well, but it would be good to confirm that this approach will work.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T11:35:39Z
+### 2026-02-25T11:35:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3958653899)
 
 > Since this would be scoped to a development setup quite clearly, maybe we could make it even longer than 7 days? I'm not sure how long do people keep their kind clusters around.
 
@@ -210,7 +184,7 @@ I'm ok with a value greater than 7 days, as long as we add a clear comment with 
 
 Good spot 👍 I think we should just update the code to extend ExpirationSeconds to match the secret lifetime, or re-create it here. I think for the dev setup we have full freedom. Seems like extending the ExpirationSeconds is easier.
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-25T12:05:38Z
+### 2026-02-25T12:05:38Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3958816258)
 
 > TBH I would keep them only for 1 day, max two. It is so cheap to provision a new one, when I have issues with the old cluster I just provision a new one :)
 
@@ -242,10 +216,9 @@ I'd propose the following action points:
 3. `E2E_MODE=dev`:
     1. Extend `service-account-max-token-expiration` for the workers and create a token that lives longer. Or migrate to the long-lived secret.
 
-
 @polinasand I think point 1 and 3 could be done as part of this issue, to avoid having to re-create the cluster.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T12:20:35Z
+### 2026-02-25T12:20:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9280#issuecomment-3958893974)
 
 > But right now our [docs](https://kueue.sigs.k8s.io/docs/tasks/manage/setup_multikueue/) propose creating a secret-based token which is long-lived ([k8s docs](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#manually-create-a-long-lived-api-token-for-a-serviceaccount)). So @mimowo we already have the problem you mentioned.
 
@@ -258,3 +231,7 @@ That is ok, we don't need to solve everything in one go. Still, in the long run 
 (1.) and (3.) sound good to me, actionable here.
 
 For (2.) I agree - we might re-visit the documentation. I think it would be good to show how to configure expiring secrets and tokens, and what is our recommendation. the defaults we put are less relevant.
+
+- 2026-02-26T12:26:49Z · @polinasand referenced in PR [#9516](https://github.com/kubernetes-sigs/kueue/pull/9516)
+- 2026-02-26T18:49:03Z · @polinasand referenced in PR [#9540](https://github.com/kubernetes-sigs/kueue/pull/9540)
+- 2026-03-03T17:41:30Z · @k8s-ci-robot closed this (completed)

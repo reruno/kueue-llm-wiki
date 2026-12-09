@@ -1,31 +1,31 @@
-# Issue #3581: [Flaky multikueue e2e] MultiKueue when Creating a multikueue admission check Should run a job on worker if admitted
-
-**Summary**: [Flaky multikueue e2e] MultiKueue when Creating a multikueue admission check Should run a job on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3581
-
-**Last updated**: 2024-12-04T10:19:03Z
-
+---
+kind: issue
+number: 3581
+title: "[Flaky multikueue e2e] MultiKueue when Creating a multikueue admission check Should run a job on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3581"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-11-18T14:29:53Z
+updated: 2024-12-04T10:19:03Z
+closed: 2024-12-04T10:19:03Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mbobrovskyi"]
+mentioned: ["irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3685]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-11-18T14:29:53Z
-- **Updated**: 2024-12-04T10:19:03Z
-- **Closed**: 2024-12-04T10:19:03Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 3
+# Issue #3581: [Flaky multikueue e2e] MultiKueue when Creating a multikueue admission check Should run a job on worker if admitted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -62,16 +62,26 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-03T10:58:49Z
+- 2024-11-18T14:29:53Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-12-03T10:58:26Z · @mbobrovskyi referenced in issue [#3718](https://github.com/kubernetes-sigs/kueue/issues/3718)
+
+### 2024-12-03T10:58:49Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3581#issuecomment-2514220986)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/3708/pull-kueue-test-multikueue-e2e-main/1863892287004610560
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-03T11:05:53Z
+### 2024-12-03T11:05:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3581#issuecomment-2514236464)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-03T11:06:17Z
+- 2024-12-03T11:05:57Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-12-03T11:06:17Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3581#issuecomment-2514237298)
 
 /assign @IrvingMg
+
+- 2024-12-03T11:06:19Z · @k8s-ci-robot assigned @IrvingMg
+- 2024-12-03T11:13:42Z · @mbobrovskyi referenced in issue [#3600](https://github.com/kubernetes-sigs/kueue/issues/3600)
+- 2024-12-03T14:25:02Z · @IrvingMg referenced in PR [#3685](https://github.com/kubernetes-sigs/kueue/pull/3685)
+- 2024-12-04T10:19:03Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #3620: [TAS Flaky test] TopologyAwareScheduling for Job when Creating a Job Should allow to run a Job with parallelism < completions
-
-**Summary**: [TAS Flaky test] TopologyAwareScheduling for Job when Creating a Job Should allow to run a Job with parallelism < completions
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3620
-
-**Last updated**: 2024-11-25T13:12:59Z
-
+---
+kind: issue
+number: 3620
+title: "[TAS Flaky test] TopologyAwareScheduling for Job when Creating a Job Should allow to run a Job with parallelism < completions"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3620"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-25T09:38:13Z
+updated: 2024-11-25T13:12:59Z
+closed: 2024-11-25T13:12:59Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3632]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-25T09:38:13Z
-- **Updated**: 2024-11-25T13:12:59Z
-- **Closed**: 2024-11-25T13:12:59Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 1
+# Issue #3620: [TAS Flaky test] TopologyAwareScheduling for Job when Creating a Job Should allow to run a Job with parallelism < completions
 
 ## Description
 
@@ -69,9 +75,17 @@ TopologyAwareScheduling for Job when Creating a Job [It] Should allow to run a J
     	/home/prow/go/src/sigs.k8s.io/kueue/test/e2e/tas/job_test.go:245 +0x991
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-25T09:38:24Z
+- 2024-11-25T09:38:13Z · @mimowo labels: added `kind/bug`
+
+### 2024-11-25T09:38:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3620#issuecomment-2497425938)
 
 /kind flake
 /assign
+
+- 2024-11-25T09:38:26Z · @k8s-ci-robot assigned @mimowo
+- 2024-11-25T09:38:26Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-11-25T09:38:51Z · @mimowo referenced in PR [#3528](https://github.com/kubernetes-sigs/kueue/pull/3528)
+- 2024-11-25T12:05:53Z · @mimowo referenced in PR [#3632](https://github.com/kubernetes-sigs/kueue/pull/3632)
+- 2024-11-25T13:12:59Z · @k8s-ci-robot closed this (completed)

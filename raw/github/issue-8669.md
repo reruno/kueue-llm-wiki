@@ -1,31 +1,31 @@
-# Issue #8669: Show "failed to read rank information" error logs for Pod integrations when TAS is enabled
-
-**Summary**: Show "failed to read rank information" error logs for Pod integrations when TAS is enabled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8669
-
-**Last updated**: 2026-01-20T15:14:34Z
-
+---
+kind: issue
+number: 8669
+title: "Show \"failed to read rank information\" error logs for Pod integrations when TAS is enabled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8669"
+state: closed
+state_reason: completed
+author: "Ladicle"
+author_association: CONTRIBUTOR
+created: 2026-01-19T15:49:42Z
+updated: 2026-01-20T15:14:34Z
+closed: 2026-01-20T14:58:55Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "Ladicle", "mimowo", "tenzen-y"]
+mentioned: ["irvingmg", "ladicle"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8689]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Ladicle](https://github.com/Ladicle)
-- **Created**: 2026-01-19T15:49:42Z
-- **Updated**: 2026-01-20T15:14:34Z
-- **Closed**: 2026-01-20T14:58:55Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 8
+# Issue #8669: Show "failed to read rank information" error logs for Pod integrations when TAS is enabled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -113,27 +113,31 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T15:53:43Z
+- 2026-01-19T15:49:43Z · @Ladicle labels: added `kind/bug`
+
+### 2026-01-19T15:53:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3769035363)
 
 This is likely related to https://github.com/kubernetes-sigs/kueue/issues/8558
 
 Would it help if we just log it as debug without stracktrace?
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2026-01-19T16:04:16Z
+### 2026-01-19T16:04:16Z · @Ladicle commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3769107970)
 
 Yes, it sounds good!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:13:25Z
+### 2026-01-19T16:13:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3769151559)
 
 Would you like to submit a PR?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:22:52Z
+### 2026-01-19T16:22:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3769191220)
 
 /priority important-soon
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T16:48:26Z
+- 2026-01-19T16:22:55Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-19T16:48:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3769329810)
 
 > This is likely related to [#8558](https://github.com/kubernetes-sigs/kueue/issues/8558)
 > 
@@ -141,7 +145,7 @@ Would you like to submit a PR?
 
 I think moving this log to debug level V(5)+ would be better instead of completely omitting this one.
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2026-01-19T23:17:31Z
+### 2026-01-19T23:17:31Z · @Ladicle commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3770403635)
 
 I agree that having debug logs is helpful. However, currently, the "label missing" log appears even for Pods that don't have podset-required-topology or podset-preferred-topology set.
 
@@ -149,7 +153,11 @@ https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobframework/t
 
 I might be missing something here, but it looks like `podSetTopologyRequestBuilder` relies on nil checks. However, the label is wrapped with `ptr.To` and it always returns a non-nil value. I was wondering if it would be better to omit it if it doesn't exist?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-20T15:14:19Z
+- 2026-01-20T10:58:03Z · @IrvingMg referenced in PR [#8689](https://github.com/kubernetes-sigs/kueue/pull/8689)
+- 2026-01-20T13:10:49Z · @IrvingMg referenced in PR [#8695](https://github.com/kubernetes-sigs/kueue/pull/8695)
+- 2026-01-20T14:58:55Z · @k8s-ci-robot closed this (completed)
+
+### 2026-01-20T15:14:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3773387128)
 
 > I agree that having debug logs is helpful. However, currently, the "label missing" log appears even for Pods that don't have podset-required-topology or podset-preferred-topology set.
 > 
@@ -160,6 +168,8 @@ I might be missing something here, but it looks like `podSetTopologyRequestBuild
 @Ladicle Sorry, this has been fixed as part of another associated problem by @IrvingMg in https://github.com/kubernetes-sigs/kueue/pull/8689.
 The root cause was topology ungater didn't ignore the rank recognition error. Please let us know if the fix will not fix your problem.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-20T15:14:31Z
+### 2026-01-20T15:14:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8669#issuecomment-3773388056)
 
 /assign @IrvingMg
+
+- 2026-01-20T15:14:34Z · @k8s-ci-robot assigned @IrvingMg

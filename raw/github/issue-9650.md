@@ -1,23 +1,29 @@
-# Issue #9650: Visibility Server ignores APIServer flags, breaking out-of-cluster execution and custom port binding
-
-**Summary**: Visibility Server ignores APIServer flags, breaking out-of-cluster execution and custom port binding
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9650
-
-**Last updated**: 2026-03-17T16:23:47Z
-
+---
+kind: issue
+number: 9650
+title: "Visibility Server ignores APIServer flags, breaking out-of-cluster execution and custom port binding"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9650"
+state: closed
+state_reason: completed
+author: "Nilsachy"
+author_association: MEMBER
+created: 2026-03-03T11:14:01Z
+updated: 2026-03-17T16:23:47Z
+closed: 2026-03-17T16:23:47Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["Nilsachy"]
+participants: ["Nilsachy"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9863]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Nilsachy](https://github.com/Nilsachy)
-- **Created**: 2026-03-03T11:14:01Z
-- **Updated**: 2026-03-17T16:23:47Z
-- **Closed**: 2026-03-17T16:23:47Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@Nilsachy](https://github.com/Nilsachy)
-- **Comments**: 1
+# Issue #9650: Visibility Server ignores APIServer flags, breaking out-of-cluster execution and custom port binding
 
 ## Description
 
@@ -57,8 +63,16 @@ Observe the startup crash from the visibility server attempting to load in-clust
 
 Following discussions in [#8761](https://github.com/kubernetes-sigs/kueue/pull/8761#issuecomment-3983891127) reusing `--kubeconfig` by default seems reasonable for simplicity of users, which is done in PR #9619. For other flags, a more systematic approach is necessary, which is what this bug is intended for.
 
-## Discussion
+## Timeline
 
-### Comment by [@Nilsachy](https://github.com/Nilsachy) — 2026-03-03T11:30:51Z
+- 2026-03-03T11:14:03Z · @Nilsachy labels: added `kind/bug`
+- 2026-03-03T11:19:24Z · @Nilsachy referenced in PR [#9652](https://github.com/kubernetes-sigs/kueue/pull/9652)
+
+### 2026-03-03T11:30:51Z · @Nilsachy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9650#issuecomment-3990408148)
 
 /assign
+
+- 2026-03-03T11:30:53Z · @k8s-ci-robot assigned @Nilsachy
+- 2026-03-13T10:38:58Z · @Nilsachy referenced in PR [#9850](https://github.com/kubernetes-sigs/kueue/pull/9850)
+- 2026-03-13T13:16:51Z · @Nilsachy referenced in PR [#9863](https://github.com/kubernetes-sigs/kueue/pull/9863)
+- 2026-03-17T16:23:47Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #1776: A mechanism to list the Workloads that are admitted and not finished
-
-**Summary**: A mechanism to list the Workloads that are admitted and not finished
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1776
-
-**Last updated**: 2024-08-15T07:18:42Z
-
+---
+kind: issue
+number: 1776
+title: "A mechanism to list the Workloads that are admitted and not finished"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1776"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-02-27T18:48:38Z
+updated: 2024-08-15T07:18:42Z
+closed: 2024-08-15T07:18:41Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "astefanutti", "KunWuLuan", "tenzen-y"]
+mentioned: ["kunwuluan"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 21
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-02-27T18:48:38Z
-- **Updated**: 2024-08-15T07:18:42Z
-- **Closed**: 2024-08-15T07:18:41Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 21
+# Issue #1776: A mechanism to list the Workloads that are admitted and not finished
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -46,33 +50,35 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-27T18:52:34Z
+- 2024-02-27T18:48:38Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-02-27T18:52:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1967389665)
 
 Do you expect that we extend the on-demand visibility server or save information on any CustomResource like ClusterQueue?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-27T18:53:55Z
+### 2024-02-27T18:53:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1967391710)
 
 I don't think we should save it. This is more for on-demand queries.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-27T18:55:06Z
+### 2024-02-27T18:55:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1967393659)
 
 > I don't think we should save it. This is more for on-demand queries.
 
 It makes sense.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-02-28T08:27:34Z
+### 2024-02-28T08:27:34Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1968464243)
 
 Tangentially, do you think adding a `running_worloads` metric could be useful too?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-28T08:30:16Z
+### 2024-02-28T08:30:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1968468048)
 
 > Tangentially, do you think adding a `running_worloads` metric could be useful too?
 
 Does it mean Prometheus metric?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-02-28T08:32:09Z
+### 2024-02-28T08:32:09Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1968470879)
 
 > > Tangentially, do you think adding a `running_worloads` metric could be useful too?
 > 
@@ -80,11 +86,11 @@ Does it mean Prometheus metric?
 
 Yes, a Prometheus metric, that would complement the existing `pending_workloads` metric.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-28T14:47:32Z
+### 2024-02-28T14:47:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1969144827)
 
 we already have it https://github.com/kubernetes-sigs/kueue/blob/9afd7e6aadd49e2c44fcafb67b11cf78c5d751ae/pkg/metrics/metrics.go#L120-L126
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-02-28T16:37:04Z
+### 2024-02-28T16:37:04Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1969384723)
 
 > we already have it
 > 
@@ -92,72 +98,60 @@ we already have it https://github.com/kubernetes-sigs/kueue/blob/9afd7e6aadd49e2
 
 Ah right, this is the one, thanks!
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-28T17:18:36Z
+### 2024-02-28T17:18:36Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1969472245)
 
 Would you like to propose something for this area? Maybe along the lines of a new visibility endpoint?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-02-28T17:59:05Z
+### 2024-02-28T17:59:05Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1969542094)
 
 Yes. Do you want it to be initially proposed as a KEP?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-28T18:03:31Z
+### 2024-02-28T18:03:31Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1969549545)
 
 Given that it's an API change, a KEP would be good.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-28T19:25:10Z
+### 2024-02-28T19:25:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-1969691905)
 
 Feel free to assign yourself with `/assign`.
 Since you joined this org, the command should work well :)
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-04-25T07:28:07Z
+### 2024-04-25T07:28:07Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2076546233)
 
 If no one working for this, I can help.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-04-25T07:29:44Z
+### 2024-04-25T07:29:44Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2076548964)
 
 @KunWuLuan I haven't got the chance to work on it. Feel free to assign it to you.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-05-06T03:38:25Z
+- 2024-04-29T18:01:18Z · @alculquicondor referenced in PR [#2093](https://github.com/kubernetes-sigs/kueue/pull/2093)
+
+### 2024-05-06T03:38:25Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2095136974)
 
 Do we still need the new endpoints if we already have the KueueCtl?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-06T12:35:52Z
+### 2024-05-06T12:35:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2095919430)
 
 Maybe less so? One slight advantage would be to filter on the server side.
 
 But maybe it would add unnecessary load to the kueue binary?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-08-04T13:12:55Z
+- 2024-05-07T02:14:29Z · @KunWuLuan referenced in PR [#2145](https://github.com/kubernetes-sigs/kueue/pull/2145)
+- 2024-08-04T13:12:55Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2267538952)
+- 2024-08-04T13:12:57Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-14T16:19:48Z
+### 2024-08-14T16:19:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2289232993)
 
 /remove-lifecycle stale
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-14T17:23:16Z
+- 2024-08-14T16:19:50Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-08-14T17:23:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2289395961)
 
 This is supported using kueuectl https://kueue.sigs.k8s.io/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_workload/
 
 Should we close this?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-15T07:18:37Z
+### 2024-08-15T07:18:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2290801911)
 
 > This is supported using kueuectl https://kueue.sigs.k8s.io/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_workload/
 > 
@@ -166,22 +160,5 @@ Should we close this?
 Oh, you're right. Let me close this.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-08-15T07:18:41Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2290801911):
-
->> This is supported using kueuectl https://kueue.sigs.k8s.io/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_workload/
->> 
->> Should we close this?
->
->Oh, you're right. Let me close this.
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-08-15T07:18:41Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1776#issuecomment-2290801995)
+- 2024-08-15T07:18:41Z · @k8s-ci-robot closed this (completed)

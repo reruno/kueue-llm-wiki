@@ -1,31 +1,31 @@
-# Issue #5061: single inadmissible workload from quota never gets pending condition with best effort fifo
-
-**Summary**: single inadmissible workload from quota never gets pending condition with best effort fifo
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5061
-
-**Last updated**: 2025-08-20T19:13:21Z
-
+---
+kind: issue
+number: 5061
+title: "single inadmissible workload from quota never gets pending condition with best effort fifo"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5061"
+state: closed
+state_reason: completed
+author: alexeldeib
+author_association: MEMBER
+created: 2025-04-22T00:52:20Z
+updated: 2025-08-20T19:13:21Z
+closed: 2025-08-20T19:13:21Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: ["alexeldeib"]
+participants: ["alexeldeib"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alexeldeib](https://github.com/alexeldeib)
-- **Created**: 2025-04-22T00:52:20Z
-- **Updated**: 2025-08-20T19:13:21Z
-- **Closed**: 2025-08-20T19:13:21Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: [@alexeldeib](https://github.com/alexeldeib)
-- **Comments**: 6
+# Issue #5061: single inadmissible workload from quota never gets pending condition with best effort fifo
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -83,57 +83,29 @@ see https://github.com/kubernetes-sigs/kueue/pull/4935 -- remove the changes men
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2025-04-22T00:52:32Z
+- 2025-04-22T00:52:20Z · @alexeldeib labels: added `kind/bug`
+
+### 2025-04-22T00:52:32Z · @alexeldeib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-2819791398)
 
 /assign
 
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2025-04-22T00:54:11Z
+- 2025-04-22T00:52:35Z · @k8s-ci-robot assigned @alexeldeib
+
+### 2025-04-22T00:54:11Z · @alexeldeib commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-2819793466)
 
 tracking this as a separate issue for viz in case anyone else hits it since it's ultimately different and #4935 has drifted quite a bit from the original 1-line fix for #4934, but it seems like a fix for #4934 may require fixing this issue as well to get the correct status update behavior
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-21T16:46:46Z
+- 2025-04-22T15:18:14Z · @alexeldeib referenced in PR [#4935](https://github.com/kubernetes-sigs/kueue/pull/4935)
+- 2025-04-22T15:59:55Z · @alexeldeib changed the title from "single inadmissible workload from quota never gets pending condition"
+- 2025-07-21T16:46:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-3097563108)
+- 2025-07-21T16:46:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-08-20T17:09:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-3207324056)
+- 2025-08-20T17:09:59Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-20T17:10:00Z · @k8s-ci-robot labels: added `lifecycle/rotten`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-20T17:09:56Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2025-08-20T19:13:16Z
+### 2025-08-20T19:13:16Z · @alexeldeib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-3207720985)
 
 I don’t think we’ve managed to reproduce this since upgrading to 0.12
 
@@ -178,58 +150,5 @@ On Wed, Aug 20, 2025 at 1:10 PM Kubernetes Triage Robot <
 > ***@***.***>
 >
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-20T19:13:21Z
-
-@alexeldeib: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-3207720985):
-
->I don’t think we’ve managed to reproduce this since upgrading to 0.12
->
->/close
->
->On Wed, Aug 20, 2025 at 1:10 PM Kubernetes Triage Robot <
->***@***.***> wrote:
->
->> *k8s-triage-robot* left a comment (kubernetes-sigs/kueue#5061)
->> <https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-3207324056>
->>
->> The Kubernetes project currently lacks enough active contributors to
->> adequately respond to all issues.
->>
->> This bot triages un-triaged issues according to the following rules:
->>
->>    - After 90d of inactivity, lifecycle/stale is applied
->>    - After 30d of inactivity since lifecycle/stale was applied,
->>    lifecycle/rotten is applied
->>    - After 30d of inactivity since lifecycle/rotten was applied, the
->>    issue is closed
->>
->> You can:
->>
->>    - Mark this issue as fresh with /remove-lifecycle rotten
->>    - Close this issue with /close
->>    - Offer to help out with Issue Triage
->>    <https://www.kubernetes.dev/docs/guide/issue-triage/>
->>
->> Please send feedback to sig-contributor-experience at kubernetes/community
->> <https://github.com/kubernetes/community>.
->>
->> /lifecycle rotten
->>
->> —
->> Reply to this email directly, view it on GitHub
->> <https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-3207324056>,
->> or unsubscribe
->> <https://github.com/notifications/unsubscribe-auth/ABT4LWKUCIJMOVCUO6UIHBD3OSTXVAVCNFSM6AAAAAB3SL43D2VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTEMBXGMZDIMBVGY>
->> .
->> You are receiving this because you were assigned.Message ID:
->> ***@***.***>
->>
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-20T19:13:21Z · @k8s-ci-robot (bot): @alexeldeib: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5061#issuecomment-3207721231)
+- 2025-08-20T19:13:21Z · @k8s-ci-robot closed this (completed)

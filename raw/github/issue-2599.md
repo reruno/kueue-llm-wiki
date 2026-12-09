@@ -1,31 +1,31 @@
-# Issue #2599: Flaky test: The workload's admission is removed Should restore the original node selectors
-
-**Summary**: Flaky test: The workload's admission is removed Should restore the original node selectors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2599
-
-**Last updated**: 2024-07-15T15:19:11Z
-
+---
+kind: issue
+number: 2599
+title: "Flaky test: The workload's admission is removed Should restore the original node selectors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2599"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-07-12T20:29:00Z
+updated: 2024-07-15T15:19:11Z
+closed: 2024-07-15T15:19:11Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2600]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-07-12T20:29:00Z
-- **Updated**: 2024-07-15T15:19:11Z
-- **Closed**: 2024-07-15T15:19:11Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2599: Flaky test: The workload's admission is removed Should restore the original node selectors
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 PyTorchJob Controller Suite: [It] Job controller interacting with scheduler when The workload's admission is removed Should restore the original node selectors
@@ -103,12 +103,21 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-12T20:30:59Z
+- 2024-07-12T20:29:00Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-07-12T20:29:28Z · @mbobrovskyi referenced in PR [#2598](https://github.com/kubernetes-sigs/kueue/pull/2598)
+
+### 2024-07-12T20:30:59Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2599#issuecomment-2226311054)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-15T04:33:55Z
+- 2024-07-12T20:31:02Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-07-12T20:51:27Z · @mbobrovskyi referenced in PR [#2600](https://github.com/kubernetes-sigs/kueue/pull/2600)
+
+### 2024-07-15T04:33:55Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2599#issuecomment-2227684751)
 
 /assign
+
+- 2024-07-15T04:33:57Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-15T15:19:12Z · @k8s-ci-robot closed this (completed)

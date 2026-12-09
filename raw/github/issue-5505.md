@@ -1,27 +1,31 @@
-# Issue #5505: Promote Cohort API to Beta
-
-**Summary**: Promote Cohort API to Beta
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5505
-
-**Last updated**: 2025-06-20T17:20:53Z
-
+---
+kind: issue
+number: 5505
+title: "Promote Cohort API to Beta"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5505"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-06-04T17:26:37Z
+updated: 2025-06-20T17:20:53Z
+closed: 2025-06-20T17:20:53Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["dgrove-oss", "gabesaba", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "gabesaba", "kannon92", "mimowo", "tenzen-y", "varshaprasad96"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5595]
+reactions: 0
+comments: 29
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-06-04T17:26:37Z
-- **Updated**: 2025-06-20T17:20:53Z
-- **Closed**: 2025-06-20T17:20:53Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 29
+# Issue #5505: Promote Cohort API to Beta
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would like to propose a more stable Cohort API version, beta.
@@ -43,20 +47,24 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-04T17:27:31Z
+- 2025-06-04T17:26:38Z · @tenzen-y labels: added `kind/feature`
+
+### 2025-06-04T17:27:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2940831295)
 
 @mimowo @gabesaba Do you plan to change the Cohort API with breaking changes?
 If not, could we promote the API version to Beta?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-06-05T09:25:07Z
+- 2025-06-04T17:48:09Z · @tenzen-y referenced in PR [#5506](https://github.com/kubernetes-sigs/kueue/pull/5506)
+
+### 2025-06-05T09:25:07Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2943425843)
 
 No plans for breaking changes. The only thing we want to do eventually is unify name of `Parent` field between CQ/Cohort, but that may not even require a change here - see https://github.com/kubernetes-sigs/kueue/issues/768#issuecomment-2706664536
 
 I support promoting it
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-05T09:49:49Z
+### 2025-06-05T09:49:49Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2943504713)
 
 > No plans for breaking changes. The only thing we want to do eventually is unify name of `Parent` field between CQ/Cohort, but that may not even require a change here - see [#768 (comment)](https://github.com/kubernetes-sigs/kueue/issues/768#issuecomment-2706664536)
 > 
@@ -71,7 +79,7 @@ This issue aims to promote only Cohort API from alpha to v1beta1. So, the CQ sti
 
 Additionally, promoting alpha API to beta indicate to remove alpha API. Are you ok with removing alpha API? Or do you want to have a migration period?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-05T10:04:19Z
+### 2025-06-05T10:04:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2943553698)
 
 > `v1alpha1: cohort`
 
@@ -79,7 +87,7 @@ This is "Parent" actually https://github.com/kubernetes-sigs/kueue/blob/main/api
 
 When promoting I'm ok with either "Parent" and "ParentCohort", but my slight preference is just "Parent", for conciseness. I think "cohort" is already implied, so no need to repeat.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-05T10:06:15Z
+### 2025-06-05T10:06:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2943559121)
 
 > > `v1alpha1: cohort`
 > 
@@ -87,7 +95,7 @@ When promoting I'm ok with either "Parent" and "ParentCohort", but my slight pre
 
 Good point, I updated the above list.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-05T10:52:23Z
+### 2025-06-05T10:52:23Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2943709301)
 
 > When promoting I'm ok with either "Parent" and "ParentCohort", but my slight preference is just "Parent", for conciseness. I think "cohort" is already implied, so no need to repeat.
 
@@ -97,7 +105,7 @@ If we do not have any plan to support another parenting mechanism other than Coh
 
 @gabesaba Do you still want to add `cohort` suffix to `parent` field?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-06-06T09:12:47Z
+### 2025-06-06T09:12:47Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2948607839)
 
 > [@gabesaba](https://github.com/gabesaba) Do you still want to add `cohort` suffix to `parent` field?
 
@@ -107,7 +115,7 @@ Let's leave as Parent.
 
 I don't have a strong preference. How have we done this in the past?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-06T09:25:42Z
+### 2025-06-06T09:25:42Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2948641524)
 
 > I don't have a strong preference. How have we done this in the past?
 
@@ -119,7 +127,7 @@ However, we may prefer adding conversion if there is such interest among users.
 
 I'm not aware of such interest at the moment, so for simplicity, I would support just dropping Alpha and replacing with Beta. I think we could follow the example of MultiKueue: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.9.0 with the "Upgrading steps" section.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-06T09:40:36Z
+### 2025-06-06T09:40:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2948676916)
 
 > > [@gabesaba](https://github.com/gabesaba) Do you still want to add cohort suffix to parent field?
 > 
@@ -139,20 +147,21 @@ LGTM
 
 SGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-06T09:41:22Z
+### 2025-06-06T09:41:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2948678893)
 
 I will try to work on this for the next minor version.
 
 /assign
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-06-06T13:50:10Z
+- 2025-06-06T09:41:24Z · @k8s-ci-robot assigned @tenzen-y
 
+### 2025-06-06T13:50:10Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2949335659)
 
 > I'm not aware of such interest at the moment, so for simplicity, I would support just dropping Alpha and replacing with Beta. I think we could follow the example of MultiKueue: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.9.0 with the "Upgrading steps" section.
 
 This did cause some minor downstream pain when OpenShift AI upgraded from Kueue 0.8 to Kueue 0.10 and had to deal with the removal of the alpha multikueue CRDs.  I was only tangentially involved, but maybe @kannon92 has some thoughts based on that experience.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-06T14:03:51Z
+### 2025-06-06T14:03:51Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2949371334)
 
 > > I'm not aware of such interest at the moment, so for simplicity, I would support just dropping Alpha and replacing with Beta. I think we could follow the example of MultiKueue: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.9.0 with the "Upgrading steps" section.
 > 
@@ -162,7 +171,7 @@ Basically, we follow https://kubernetes.io/docs/reference/using-api/deprecation-
 
 https://github.com/kubernetes-sigs/kueue?tab=readme-ov-file#production-readiness-status
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-06T15:22:17Z
+### 2025-06-06T15:22:17Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2949594715)
 
 So using alpha APIs and expecting SLA around that is a recipe for pain.
 
@@ -170,7 +179,7 @@ Due to this, we have started not installing alpha APIs from Kueue and we will on
 
 AFAIK we do not have any users of these API (cc @varshaprasad96) in Openshift land.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-06-06T15:32:49Z
+### 2025-06-06T15:32:49Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2949628987)
 
 > So using alpha APIs and expecting SLA around that is a recipe for pain.
 > 
@@ -180,7 +189,7 @@ AFAIK we do not have any users of these API (cc @varshaprasad96) in Openshift la
 
 Yeah, that's what I thought the outcome was.  So the invariant the downstream needs is that all references to any alpha API are properly guarded by feature gates so that Kueue will still work as expected when they are not installed.   Maybe we should have an e2e test of Kueue that doesn't install the alpha APIs to keep us honest.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-06T15:40:14Z
+### 2025-06-06T15:40:14Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2949658110)
 
 For openshift-kueue-operator, we do have [that](https://github.com/openshift/kueue-operator/blob/release-1.0/test/e2e/e2e_operator_test.go#L142).
 
@@ -189,16 +198,16 @@ And I have added a feature gate to guard Cohorts for these reason.
 > Maybe we should have an e2e test of Kueue that doesn't install the alpha APIs to keep us honest.
 I am not sure if you mean upstream or downstream here but I don't know if we want to not install these CRDs for Alpha as that would block folks from actually testing/using alpha features from upstream.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-06-06T16:00:45Z
+### 2025-06-06T16:00:45Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2949737285)
 
 Opened https://github.com/kubernetes-sigs/kueue/issues/5545 to track the idea of an additional testing configuration.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-09T11:49:13Z
+### 2025-06-09T11:49:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2955561738)
 
 Thank you for the feedback!
 Then, let's promote this one.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-10T11:13:41Z
+### 2025-06-10T11:13:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2958753874)
 
 I revisited the `.spec.parent` field name in Cohort API.
 In conclusion, I would like to replace `.spec.parent` with `.spec.parentRef` to align with API recomendations:
@@ -216,7 +225,7 @@ So, my proposals are as follows:
 
 @mimowo @gabesaba @kannon92 @dgrove-oss Any objections?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T11:24:44Z
+### 2025-06-10T11:24:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2958784791)
 
 tbh, I don't see a need to change it, especially at the cost of extra work. 
 
@@ -224,7 +233,9 @@ I might be wrong. but the convention does not seem followed closely inside core 
 
 For example, is the recently added API for DRA following it? For example I can see [DeviceClassName](https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/resource/types.go#L658C2-L658C17) refering to DeviceClass.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-10T11:46:56Z
+- 2025-06-10T11:37:13Z · @tenzen-y referenced in PR [#5597](https://github.com/kubernetes-sigs/kueue/pull/5597)
+
+### 2025-06-10T11:46:56Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2958872524)
 
 > tbh, I don't see a need to change it, especially at the cost of extra work.
 > 
@@ -241,25 +252,17 @@ Interesting. Thank you for reporting DRA case. I can see the following examples:
   - HTTPRoute [ParentRef](https://github.com/kubernetes-sigs/gateway-api/blob/270d637886ff72a5c24431dba45e0f4b88fdeb17/apisx/v1alpha1/xlistenerset_types.go#L50)
   - HTTPRoute [BackendRef](https://github.com/kubernetes-sigs/gateway-api/blob/270d637886ff72a5c24431dba45e0f4b88fdeb17/apis/v1/httproute_types.go#L1584)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-10T11:55:17Z
+- 2025-06-10T11:54:25Z · @k8s-ci-robot closed this (completed)
+
+### 2025-06-10T11:55:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2958916945)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-10T11:55:23Z
+- 2025-06-10T11:55:22Z · @k8s-ci-robot reopened this
+- 2025-06-10T11:55:23Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2958917254)
+- 2025-06-10T12:01:04Z · @tenzen-y referenced in PR [#5595](https://github.com/kubernetes-sigs/kueue/pull/5595)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2958916945):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-11T10:55:31Z
+### 2025-06-11T10:55:31Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2962216899)
 
 > > tbh, I don't see a need to change it, especially at the cost of extra work.
 > > I might be wrong. but the convention does not seem followed closely inside core k8s API. Could you provide some core examples where this convention was used?
@@ -293,7 +296,7 @@ So, my final proposal is the beflow:
 
 However, we can discuss the CQ field name in the future v1beta2 issue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-11T10:59:21Z
+### 2025-06-11T10:59:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2962228168)
 
 > - CQ
 >   - v1beta1: cohort
@@ -304,7 +307,7 @@ However, we can discuss the CQ field name in the future v1beta2 issue.
 
 @mimowo Do you have other objections to `parentName` in Cohort?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T11:06:02Z
+### 2025-06-11T11:06:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2962253075)
 
 Thank you for the investigation @tenzen-y . This is very insightful. 
 
@@ -316,7 +319,7 @@ However, I would only consider it for v1beta2. For now I would say cohort and pa
 
 Renaming for v1beta2 will also be bringing risks, so I would be careful about it, but open to it as a possibility.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-11T11:12:01Z
+### 2025-06-11T11:12:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2962273712)
 
 > Renaming for v1beta2 will also be bringing risks, so I would be careful about it, but open to it as a possibility.
 
@@ -325,7 +328,7 @@ The alpha API does not support backward compatibility in promotion. This is the 
 
 Do you follow any other guidance?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T11:17:14Z
+### 2025-06-11T11:17:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2962288479)
 
 > Why don't you change the Cohort API field parent to parentName in Beta promotion?
 
@@ -335,7 +338,7 @@ Especially if we are not certain about renaming `cohort` to `cohortName` in v1be
 
 However, this is just a minor concern, I'm ok calling it `parentName` in v1beta1.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-11T11:25:24Z
+### 2025-06-11T11:25:24Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2962310657)
 
 > I'm ok to do so. I just felt it would be better to keep the naming strategy consistent for `Cohort` and `Parent` fields in v1beta1.
 > 
@@ -350,7 +353,7 @@ I believe that this is a big advantage for introducing `parentName` for Cohort A
 
 Anyway, for now, let us focus on Cohort API promotion.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T11:48:06Z
+### 2025-06-11T11:48:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5505#issuecomment-2962374462)
 
 > I believe that we can convert cohort to cohortName in ClusterQueue since we should provide a conversion webhook for Beta API promotion, which means avoiding breaking the user environment.
 
@@ -360,3 +363,6 @@ Right, but I wouldn't do conversion webhooks just for the rename. If we have oth
 > Anyway, for now, let us focus on Cohort API promotion.
 
 ack, no objections here.
+
+- 2025-06-20T17:20:54Z · @k8s-ci-robot closed this (completed)
+- 2025-06-23T09:37:35Z · @mimowo referenced in issue [#5713](https://github.com/kubernetes-sigs/kueue/issues/5713)

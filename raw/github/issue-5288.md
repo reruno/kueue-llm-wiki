@@ -1,31 +1,31 @@
-# Issue #5288: Kueue installation lacks permission to watch CronJobs
-
-**Summary**: Kueue installation lacks permission to watch CronJobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5288
-
-**Last updated**: 2025-06-04T07:45:27Z
-
+---
+kind: issue
+number: 5288
+title: "Kueue installation lacks permission to watch CronJobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5288"
+state: closed
+state_reason: completed
+author: "planetA"
+author_association: NONE
+created: 2025-05-19T17:29:36Z
+updated: 2025-06-04T07:45:27Z
+closed: 2025-06-04T07:45:26Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92", "planetA", "tenzen-y"]
+mentioned: ["mimowo", "planeta", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@planetA](https://github.com/planetA)
-- **Created**: 2025-05-19T17:29:36Z
-- **Updated**: 2025-06-04T07:45:27Z
-- **Closed**: 2025-06-04T07:45:26Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #5288: Kueue installation lacks permission to watch CronJobs
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -36,7 +36,6 @@ When submitting CronJobs, Kueue controller lacks permissions to handle them
 CronJobs must have Pods created
 
 **How to reproduce it (as minimally and precisely as possible)**:
-
 
 When I create a simple kind-base setup, submitted CronJobs do not work.
 
@@ -124,9 +123,11 @@ Server Version: v1.32.2
 - Kueue version (use `git describe --tags --dirty --always`): 0.11.4
 - Cloud provider or hardware configuration: kind cluster
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-19T17:56:09Z
+- 2025-05-19T17:29:37Z · @planetA labels: added `kind/bug`
+
+### 2025-05-19T17:56:09Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2891835159)
 
 There is a bug in the latest release of Kueue.
 
@@ -136,23 +137,23 @@ When v0.11.5 is released, I think this bug will be resolved.
 
 cc @mimowo @tenzen-y
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-19T17:56:37Z
+### 2025-05-19T17:56:37Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2891836156)
 
 https://github.com/kubernetes-sigs/kueue/issues/5235
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-19T17:57:24Z
+### 2025-05-19T17:57:24Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2891837877)
 
 https://github.com/kubernetes-sigs/kueue/issues/5233#issuecomment-2891174850
 
 Potentially tomorrow actually.
 
-### Comment by [@planetA](https://github.com/planetA) — 2025-05-19T17:59:04Z
+### 2025-05-19T17:59:04Z · @planetA commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2891841506)
 
 Thanks for quick response :)
 
 Would this fix make Kueue ignore CronJobs, or would it enable it to handle CronJobs?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-19T19:55:45Z
+### 2025-05-19T19:55:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2892124215)
 
 > Thanks for quick response :)
 > 
@@ -160,17 +161,19 @@ Would this fix make Kueue ignore CronJobs, or would it enable it to handle CronJ
 
 Kueue can manage CronJobs because Kueue already manages Jobs. So I would wait for new patch release and test again. All should be good.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-20T05:08:54Z
+### 2025-05-20T05:08:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2892976588)
 
 Thank you for reporting that. Yes, https://github.com/kubernetes-sigs/kueue/issues/5235 will fix your problem.
 You can check with `kubectl -k https://github.com/kubernetes-sigs/kueue/releases/download/v0.12.0-rc.1/manifests.yaml` if the fixes are your expected one.
 
 Note that RC is a very experimental version. So, you should avoid to install it to your production.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-02T16:09:38Z
+### 2025-06-02T16:09:38Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2931425019)
 
 0.11.5 was released so this should be fixed. @planetA would you be able to confirm this update fixes your usecase?
 
-### Comment by [@planetA](https://github.com/planetA) — 2025-06-04T07:45:26Z
+### 2025-06-04T07:45:26Z · @planetA commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5288#issuecomment-2938973460)
 
 Thank you. It works.
+
+- 2025-06-04T07:45:26Z · @planetA closed this (completed)

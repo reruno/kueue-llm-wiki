@@ -1,27 +1,31 @@
-# Issue #4141: Kueue mutation admission webhook should intercept specific resource instance only
-
-**Summary**: Kueue mutation admission webhook should intercept specific resource instance only
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4141
-
-**Last updated**: 2025-07-13T01:07:44Z
-
+---
+kind: issue
+number: 4141
+title: "Kueue mutation admission webhook should intercept specific resource instance only"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4141"
+state: closed
+state_reason: not_planned
+author: "ambersun1234"
+author_association: NONE
+created: 2025-02-03T17:38:12Z
+updated: 2025-07-13T01:07:44Z
+closed: 2025-07-13T01:07:43Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["ambersun1234", "kannon92", "Smuger"]
+mentioned: ["kannon92", "mimowo", "smuger", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@ambersun1234](https://github.com/ambersun1234)
-- **Created**: 2025-02-03T17:38:12Z
-- **Updated**: 2025-07-13T01:07:44Z
-- **Closed**: 2025-07-13T01:07:43Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #4141: Kueue mutation admission webhook should intercept specific resource instance only
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would like to add a label to determine whether a resource instance should be intercept by Kueue's [MutatingAdmissionWebhook](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#mutatingadmissionwebhook)
@@ -89,9 +93,12 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-02-03T18:03:12Z
+- 2025-02-03T17:38:12Z · @ambersun1234 labels: added `kind/feature`
+- 2025-02-03T17:38:28Z · @ambersun1234 changed the title from "Kueue mutation admission webhook should intercept specific resource instance"
+
+### 2025-02-03T18:03:12Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2631702574)
 
 Interesting! I was actually thinking of starting a discussion about this for Kueue for this but mostly for pod integration.
 
@@ -99,40 +106,26 @@ For pod integration, I am leaning towards a namespace labeling approach so that 
 
 I did not really think that this would be necessary for Jobs but I can see why this may block other operators that may rely on one-time jobs.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-02-03T18:08:48Z
+### 2025-02-03T18:08:48Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2631714444)
 
 So just to be clear, you have `manageJobsWithoutQueueName: false` and you are mainly running this due to the webhooks having issues with starting up.
 
-### Comment by [@ambersun1234](https://github.com/ambersun1234) — 2025-02-03T18:33:57Z
+### 2025-02-03T18:33:57Z · @ambersun1234 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2631765244)
 
 I just have the default setting of Kueue(i.e. `manageJobsWithoutQueueName: false`)\
 also the Minio provisioning job is created by helm subchart, I didn't modify it
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-02-05T16:19:46Z
+- 2025-02-03T19:17:49Z · @varshaprasad96 referenced in issue [#4120](https://github.com/kubernetes-sigs/kueue/issues/4120)
+- 2025-02-05T13:40:25Z · @ambersun1234 referenced in PR [#4152](https://github.com/kubernetes-sigs/kueue/pull/4152)
+
+### 2025-02-05T16:19:46Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2637398933)
 
 So since you don't use `manageJobsWithoutQueueName` could you just look at label for queues in the job?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-06T17:20:16Z
+- 2025-05-06T17:20:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2855362547)
+- 2025-05-06T17:20:18Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-05-13T18:21:56Z
+### 2025-05-13T18:21:56Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2877537125)
 
 @kannon92 
 Not sure if this is the same issue but going from: **v0.10.5** to **v0.11.4** my Kubernetes CronJob that has nothing to do with Kueue is now trying to reach out to Kueue's webhook.
@@ -169,7 +162,7 @@ spec:
           restartPolicy: OnFailure
 ```
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-13T18:39:48Z
+### 2025-05-13T18:39:48Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2877586593)
 
 @Smuger is kueue down on your cluster?
 
@@ -179,7 +172,7 @@ We didn't really address this for jobs.
 
 cc @mimowo @tenzen-y
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-05-13T18:49:47Z
+### 2025-05-13T18:49:47Z · @Smuger commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2877607601)
 
 Hi @kannon92 
 
@@ -265,78 +258,17 @@ E0513 18:49:03.106264       1 reflector.go:166] "Unhandled Error" err="sigs.k8s.
 W0513 18:49:50.057711       1 reflector.go:569] sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:108: failed to list *v1.PartialObjectMetadata: cronjobs.batch is forbidden: User "system:serviceaccount:kueue-system:kueue-controller-manager" cannot list resource "cronjobs" in API group "batch" at the cluster scope
 ```
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-13T23:38:53Z
+### 2025-05-13T23:38:53Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2878188786)
 
 Based on those logs, @Smuger I don't think this issue is related.
 
 In fact, this sounds like https://github.com/kubernetes-sigs/kueue/issues/5235.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-13T00:16:18Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-13T01:07:38Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-13T01:07:44Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-3066312956):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-13T23:42:34Z · @kannon92 referenced in issue [#5235](https://github.com/kubernetes-sigs/kueue/issues/5235)
+- 2025-05-15T16:25:38Z · @kannon92 referenced in issue [#5260](https://github.com/kubernetes-sigs/kueue/issues/5260)
+- 2025-06-13T00:16:18Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-2968550338)
+- 2025-06-13T00:16:20Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-07-13T01:07:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-3066312956)
+- 2025-07-13T01:07:43Z · @k8s-ci-robot closed this (not_planned)
+- 2025-07-13T01:07:44Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-3066313002)
+- 2026-11-27T21:12:24Z · @Anvil-Late referenced in PR [#19898](https://github.com/kubernetes-sigs/kueue/pull/19898)

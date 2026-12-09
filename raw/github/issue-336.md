@@ -1,23 +1,29 @@
-# Issue #336: Add a User Agent
-
-**Summary**: Add a User Agent
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/336
-
-**Last updated**: 2022-08-17T21:08:48Z
-
+---
+kind: issue
+number: 336
+title: "Add a User Agent"
+url: "https://github.com/kubernetes-sigs/kueue/issues/336"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-08-16T20:02:11Z
+updated: 2022-08-17T21:08:48Z
+closed: 2022-08-17T21:08:48Z
+labels: ["kind/feature", "help wanted"]
+milestone: null
+assignees: ["alculquicondor"]
+participants: ["alculquicondor"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [339]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-08-16T20:02:11Z
-- **Updated**: 2022-08-17T21:08:48Z
-- **Closed**: 2022-08-17T21:08:48Z
-- **Labels**: `kind/feature`, `help wanted`
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor)
-- **Comments**: 3
+# Issue #336: Add a User Agent
 
 ## Description
 
@@ -47,42 +53,23 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-16T20:02:17Z
+- 2022-08-16T20:02:11Z · @alculquicondor labels: added `kind/feature`
+
+### 2022-08-16T20:02:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/336#issuecomment-1217102459)
 
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-08-16T20:02:18Z
+- 2022-08-16T20:02:18Z · @k8s-ci-robot (bot): @alculquicondor: This request has been marked as needing help from a contributor. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are t… · [link](https://github.com/kubernetes-sigs/kueue/issues/336#issuecomment-1217102483)
+- 2022-08-16T20:02:18Z · @k8s-ci-robot labels: added `help wanted`
+- 2022-08-17T19:03:52Z · @alculquicondor referenced in PR [#339](https://github.com/kubernetes-sigs/kueue/pull/339)
 
-@alculquicondor: 
-	This request has been marked as needing help from a contributor.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-help` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/336):
-
->/help
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-17T19:04:03Z
+### 2022-08-17T19:04:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/336#issuecomment-1218386885)
 
 /help cancel
 /assign
+
+- 2022-08-17T19:04:04Z · @k8s-ci-robot assigned @alculquicondor
+- 2022-08-17T21:08:48Z · @k8s-ci-robot closed this (completed)
+- 2022-08-18T20:47:08Z · @alculquicondor referenced in PR [#337](https://github.com/kubernetes-sigs/kueue/pull/337)

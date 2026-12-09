@@ -1,31 +1,31 @@
-# Issue #4270: TAS: Incorrect Topology Assignment when topology allocatable Pods count are less than number of requested Pods
-
-**Summary**: TAS: Incorrect Topology Assignment when topology allocatable Pods count are less than number of requested Pods
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4270
-
-**Last updated**: 2025-02-18T07:54:15Z
-
+---
+kind: issue
+number: 4270
+title: "TAS: Incorrect Topology Assignment when topology allocatable Pods count are less than number of requested Pods"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4270"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-02-16T19:23:11Z
+updated: 2025-02-18T07:54:15Z
+closed: 2025-02-18T07:54:15Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4271]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-02-16T19:23:11Z
-- **Updated**: 2025-02-18T07:54:15Z
-- **Closed**: 2025-02-18T07:54:15Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 2
+# Issue #4270: TAS: Incorrect Topology Assignment when topology allocatable Pods count are less than number of requested Pods
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 TAS assigned topologies with nodes without enough allocatable pods count to TAS Workloads.
@@ -52,12 +52,19 @@ So, `TASFlavorSnapshot` consider allocatable Pod counts only from computing reso
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-16T19:23:28Z
+- 2025-02-16T19:23:11Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-02-16T19:23:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4270#issuecomment-2661579373)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-16T19:23:39Z
+- 2025-02-16T19:23:30Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2025-02-16T19:23:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4270#issuecomment-2661579436)
 
 cc: @mimowo
+
+- 2025-02-16T19:26:50Z · @tenzen-y referenced in PR [#4271](https://github.com/kubernetes-sigs/kueue/pull/4271)
+- 2025-02-18T07:54:16Z · @k8s-ci-robot closed this (completed)

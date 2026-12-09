@@ -1,23 +1,29 @@
-# Issue #9411: Elastic JobSet support
-
-**Summary**: Elastic JobSet support
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9411
-
-**Last updated**: 2026-06-24T22:05:19Z
-
+---
+kind: issue
+number: 9411
+title: "Elastic JobSet support"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9411"
+state: closed
+state_reason: not_planned
+author: mimowo
+author_association: MEMBER
+created: 2026-02-23T08:14:37Z
+updated: 2026-07-24T22:23:13Z
+closed: 2026-07-24T22:23:13Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["andreyvelich", "aniket2405", "kannon92", "mimowo"]
+mentioned: ["kaisoz", "kannon92", "mimowo", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 8
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-23T08:14:37Z
-- **Updated**: 2026-06-24T22:05:19Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #9411: Elastic JobSet support
 
 ## Description
 
@@ -37,18 +43,23 @@ For the regular Elastic JobSet the framework we already have should be generic e
 
 However the TAS support may need a bit more work / testing in case of index conflicts. It seems those will be unavoidable so we need some recovery mechanisms.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-23T08:16:16Z
+- 2026-02-23T08:14:39Z · @mimowo labels: added `kind/feature`
+- 2026-02-23T08:16:00Z · @mimowo referenced in kubernetes-sigs/jobset issue [#463](https://github.com/kubernetes-sigs/jobset/issues/463)
+
+### 2026-02-23T08:16:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-3943279985)
 
 cc @kannon92 @sohankunkerkar
 
-### Comment by [@aniket2405](https://github.com/aniket2405) — 2026-02-23T09:56:49Z
+- 2026-02-23T08:21:55Z · @mimowo referenced in kubernetes-sigs/jobset PR [#1147](https://github.com/kubernetes-sigs/jobset/pull/1147)
+
+### 2026-02-23T09:56:49Z · @aniket2405 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-3943743296)
 
 Thanks for raising this, @mimowo 
 I'd be happy to help with this as well along with the open Elastic JobSet support.
 
-### Comment by [@andreyvelich](https://github.com/andreyvelich) — 2026-02-24T20:18:33Z
+### 2026-02-24T20:18:33Z · @andreyvelich commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-3954496696)
 
 Thank you for creating this @mimowo!
 Do we need separate issue/changes in Kueue to support Elastic TrainJobs?
@@ -60,7 +71,7 @@ Given this, would we also need updates in Kueue’s TrainJob controller to prope
 
 cc @kaisoz
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-24T20:32:41Z
+### 2026-02-24T20:32:41Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-3954562908)
 
 I think we would need work for TrainJob also.
 
@@ -68,42 +79,12 @@ https://github.com/kubernetes-sigs/kueue/tree/main/keps/77-dynamically-sized-job
 
 This is the KEP that is starting to allow Kueue to support dynamic jobs.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-25T21:25:43Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-24T22:05:16Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-03-16T11:04:44Z · @tradeqvest referenced in issue [#9891](https://github.com/kubernetes-sigs/kueue/issues/9891)
+- 2026-05-25T21:25:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-4537337264)
+- 2026-05-25T21:25:45Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-10T17:01:07Z · @aniket2405 referenced in kubeflow/trainer issue [#2903](https://github.com/kubeflow/trainer/issues/2903)
+- 2026-06-24T22:05:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-4794055469)
+- 2026-06-24T22:05:18Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-24T22:23:08Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-5075031552)
+- 2026-07-24T22:23:13Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9411#issuecomment-5075032365)
+- 2026-07-24T22:23:13Z · @kubernetes-prow closed this (not_planned)

@@ -1,23 +1,29 @@
-# Issue #564: Failed to watch *v1.RuntimeClass
-
-**Summary**: Failed to watch *v1.RuntimeClass
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/564
-
-**Last updated**: 2023-02-14T20:08:05Z
-
+---
+kind: issue
+number: 564
+title: "Failed to watch *v1.RuntimeClass"
+url: "https://github.com/kubernetes-sigs/kueue/issues/564"
+state: closed
+state_reason: completed
+author: jaym
+author_association: NONE
+created: 2023-02-14T19:37:27Z
+updated: 2023-02-14T20:08:05Z
+closed: 2023-02-14T20:03:54Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "jaym"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [565]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@jaym](https://github.com/jaym)
-- **Created**: 2023-02-14T19:37:27Z
-- **Updated**: 2023-02-14T20:08:05Z
-- **Closed**: 2023-02-14T20:03:54Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #564: Failed to watch *v1.RuntimeClass
 
 ## Description
 
@@ -73,9 +79,11 @@ subjects:
 - Cloud provider or hardware configuration:
   - GKE with Sandboxed node
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-14T19:43:44Z
+- 2023-02-14T19:37:27Z · @jaym labels: added `kind/bug`
+
+### 2023-02-14T19:43:44Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/564#issuecomment-1430285251)
 
 Oh, yes, kueue needs to calculate the overhead of the RuntimeClass https://github.com/kubernetes-sigs/kueue/blob/8d06aa419af0a9e4add6e11f398e55961d0979e4/pkg/controller/core/workload_controller.go#L411
 
@@ -84,12 +92,15 @@ https://github.com/kubernetes-sigs/kueue/blob/8d06aa419af0a9e4add6e11f398e55961d
 
 This is the kind of issues that don't show up in integration tests, but we can't test this in `kind` E2E tests either :(
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-14T20:05:19Z
+- 2023-02-14T19:53:44Z · @alculquicondor referenced in PR [#565](https://github.com/kubernetes-sigs/kueue/pull/565)
+- 2023-02-14T20:03:54Z · @k8s-ci-robot closed this (completed)
+
+### 2023-02-14T20:05:19Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/564#issuecomment-1430308488)
 
 Thanks for the report! It's fixed in the main branch now.
 
 We were not thinking on another 0.2 release for now, as we are focusing on 0.3. But if you find other problems please let us know and we can prioritize another release.
 
-### Comment by [@jaym](https://github.com/jaym) — 2023-02-14T20:08:04Z
+### 2023-02-14T20:08:04Z · @jaym commented · [link](https://github.com/kubernetes-sigs/kueue/issues/564#issuecomment-1430311418)
 
 Thanks for the quick fix. I ended up switching to the main branch for now as it has other bug fixes I wanted

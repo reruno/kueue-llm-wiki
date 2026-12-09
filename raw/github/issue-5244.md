@@ -1,31 +1,31 @@
-# Issue #5244: A down kueue deployment will block all jobs
-
-**Summary**: A down kueue deployment will block all jobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5244
-
-**Last updated**: 2025-05-15T15:46:32Z
-
+---
+kind: issue
+number: 5244
+title: "A down kueue deployment will block all jobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5244"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-05-14T00:14:07Z
+updated: 2025-05-15T15:46:32Z
+closed: 2025-05-15T15:46:30Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-05-14T00:14:07Z
-- **Updated**: 2025-05-15T15:46:32Z
-- **Closed**: 2025-05-15T15:46:30Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #5244: A down kueue deployment will block all jobs
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -82,9 +82,11 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-14T05:17:01Z
+- 2025-05-14T00:14:09Z · @kannon92 labels: added `kind/bug`
+
+### 2025-05-14T05:17:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2878704405)
 
 This is not a bug. The behavior comes from the admission controller specifications. The only mitigation way is leveraging leader election mechanism by `replica: 2`. 
 
@@ -95,53 +97,46 @@ https://github.com/kubernetes-sigs/kueue/blob/4cafd5fbad492983c9e3b8fde2dea28237
 /remove-kind bug
 /kind support
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-14T15:08:13Z
+- 2025-05-14T05:17:03Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+
+### 2025-05-14T15:08:13Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2880603033)
 
 The main concern is that if a job is not managed by Kueue (no queue-label and no ManagedJobWithoutQueueName) a down kueue deployment will still block the submission of non kueue jobs.
 
 That does seem like a bug to me.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-14T15:13:26Z
+### 2025-05-14T15:13:26Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2880620499)
 
 In that case, you can specify the objectSelector (or namespaceSelector) in webhook configurations. However, it will relax the quata management since it provides the way to skip suspending / quota checking restriction.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-14T15:16:53Z
+### 2025-05-14T15:16:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2880631644)
 
 or you could configure in the webhook failurePolicy: Ingore. However, the downside is that jobs using kueue would bypass kueue and start to run.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-14T15:21:00Z
+### 2025-05-14T15:21:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2880646397)
 
 > or you could configure in the webhook failurePolicy: Ingore. However, the downside is that jobs using kueue would bypass kueue and start to run.
 
 Yeah, failurePolicy could be potential solution. However it is very aggressive and dangerous, IMO. When webhook call request will fail based on non deployment down reason, they can bypass our every system checkings.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-14T15:33:01Z
+### 2025-05-14T15:33:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2880687077)
 
 yes, this is why our recommendation to users is to use HA mode as mentioned before. I don't know what else we could do. I would welcome a contribution to add a subpage to [Productization page](https://kueue.sigs.k8s.io/docs/tasks/manage/productization/), such as "Best practices" and mention this aspect of configuring Kueue.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-14T17:34:55Z
+### 2025-05-14T17:34:55Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2881023193)
 
 > yes, this is why our recommendation to users is to use HA mode as mentioned before.
 
 Should that be our default deployment for kustomize/helm?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-15T15:46:26Z
+- 2025-05-14T17:35:59Z · @kannon92 referenced in issue [#5250](https://github.com/kubernetes-sigs/kueue/issues/5250)
+
+### 2025-05-15T15:46:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2884302769)
 
 Let's consider the discussion in a new issue: #5250 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-15T15:46:30Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2884302769):
-
->Let's consider the discussion in a new issue: #5250 
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-15T15:46:30Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5244#issuecomment-2884303036)
+- 2025-05-15T15:46:30Z · @k8s-ci-robot closed this (completed)
+- 2025-05-15T16:25:38Z · @kannon92 referenced in issue [#5260](https://github.com/kubernetes-sigs/kueue/issues/5260)
+- 2026-11-27T21:12:24Z · @Anvil-Late referenced in PR [#19898](https://github.com/kubernetes-sigs/kueue/pull/19898)

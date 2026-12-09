@@ -1,27 +1,31 @@
-# Issue #1636: Add unit tests for pod group when there are errors on pod cleanup
-
-**Summary**: Add unit tests for pod group when there are errors on pod cleanup
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1636
-
-**Last updated**: 2024-02-16T10:26:54Z
-
+---
+kind: issue
+number: 1636
+title: "Add unit tests for pod group when there are errors on pod cleanup"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1636"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-01-24T09:15:47Z
+updated: 2024-02-16T10:26:54Z
+closed: 2024-02-16T10:26:53Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["kaisoz"]
+participants: ["alculquicondor", "kaisoz", "mimowo"]
+mentioned: ["alculquicondor", "kaisoz", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1721]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-01-24T09:15:47Z
-- **Updated**: 2024-02-16T10:26:54Z
-- **Closed**: 2024-02-16T10:26:53Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@kaisoz](https://github.com/kaisoz)
-- **Comments**: 4
+# Issue #1636: Add unit tests for pod group when there are errors on pod cleanup
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -35,24 +39,31 @@ This is a follow up to https://github.com/kubernetes-sigs/kueue/pull/1623, neede
 
 More context here: https://github.com/kubernetes-sigs/kueue/pull/1623/files#r1463629651
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-24T09:15:59Z
+- 2024-01-24T09:15:47Z · @mimowo labels: added `kind/cleanup`
+
+### 2024-01-24T09:15:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1636#issuecomment-1907706642)
 
 /cc @alculquicondor
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2024-01-25T10:03:35Z
+### 2024-01-25T10:03:35Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1636#issuecomment-1909800404)
 
 /assign 
 
 I think I can use this to learn more about the project. @alculquicondor please let me know if you don't find this one suitable for me 😊
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-25T15:35:40Z
+- 2024-01-25T10:03:38Z · @k8s-ci-robot assigned @kaisoz
+
+### 2024-01-25T15:35:40Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1636#issuecomment-1910453169)
 
 If @mimowo is willing to assist, yes
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-25T15:36:53Z
+### 2024-01-25T15:36:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1636#issuecomment-1910455637)
 
 > If @mimowo is willing to assist, yes
 
 sure thing, @kaisoz  let stay in touch on slack if you have some questions or get blocked
+
+- 2024-02-12T15:52:46Z · @kaisoz referenced in PR [#1721](https://github.com/kubernetes-sigs/kueue/pull/1721)
+- 2024-02-16T10:26:54Z · @k8s-ci-robot closed this (completed)

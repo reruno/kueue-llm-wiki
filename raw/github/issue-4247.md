@@ -1,23 +1,29 @@
-# Issue #4247: FairSharing.Weight sensitive to high and low values
-
-**Summary**: FairSharing.Weight sensitive to high and low values
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4247
-
-**Last updated**: 2025-09-25T11:34:26Z
-
+---
+kind: issue
+number: 4247
+title: "FairSharing.Weight sensitive to high and low values"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4247"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-02-12T10:43:15Z
+updated: 2025-09-25T11:34:26Z
+closed: 2025-09-25T11:34:26Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["amy", "gabesaba", "PBundyra", "sanposhiho", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6925, 6986]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-02-12T10:43:15Z
-- **Updated**: 2025-09-25T11:34:26Z
-- **Closed**: 2025-09-25T11:34:26Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #4247: FairSharing.Weight sensitive to high and low values
 
 ## Description
 
@@ -25,56 +31,51 @@ When `FairSharing.Weight` is set to a high number (~100+), _especially_ when the
 
 We should document (and perhaps limit via API validation) recommended range of `FairSharing.Weight`, and consider making it less sensitive to this collapse.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-12T13:14:11Z
+- 2025-02-12T10:43:15Z · @gabesaba labels: added `kind/cleanup`
+
+### 2025-02-12T13:14:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-2653679973)
 
 SGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-12T13:14:50Z
+### 2025-02-12T13:14:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-2653681411)
 
 Maybe, this will improve UX? Let's say this as feature.
 
 /remove-kind cleanup
 /kind feature
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-03-06T15:24:06Z
+- 2025-02-12T13:14:52Z · @k8s-ci-robot labels: added `kind/feature`; removed `kind/cleanup`
+- 2025-02-20T11:48:07Z · @gabesaba referenced in issue [#4333](https://github.com/kubernetes-sigs/kueue/issues/4333)
+
+### 2025-03-06T15:24:06Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-2704166938)
 
 This is affecting a user. See #4333
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-04T16:10:03Z
+- 2025-06-04T16:10:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-2940607810)
+- 2025-06-04T16:10:06Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-04T16:13:46Z
+### 2025-06-04T16:13:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-2940618844)
 
 /remove-lifecycle stale
 
-### Comment by [@sanposhiho](https://github.com/sanposhiho) — 2025-07-10T06:53:35Z
+- 2025-06-04T16:13:48Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-07-10T06:53:35Z · @sanposhiho commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3055889469)
 
 This looks more like a bug (at the API level) from a certain perspective, because you accept `resource.Quantity`, but only a specific range of numbers will work..
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-19T19:00:49Z
+- 2025-08-19T18:29:30Z · @tenzen-y referenced in PR [#6617](https://github.com/kubernetes-sigs/kueue/pull/6617)
+
+### 2025-08-19T19:00:49Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3201886783)
 
 /cc
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-19T13:06:51Z
+- 2025-08-20T10:52:49Z · @gabesaba referenced in issue [#6621](https://github.com/kubernetes-sigs/kueue/issues/6621)
+- 2025-09-19T12:40:03Z · @gabesaba referenced in PR [#6925](https://github.com/kubernetes-sigs/kueue/pull/6925)
+
+### 2025-09-19T13:06:51Z · @gabesaba commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3312129775)
 
 We are losing some precison due to MilliValue https://github.com/kubernetes-sigs/kueue/blob/b3c4426a1428a0ac8fb339631b0e456d08a79e01/pkg/cache/scheduler/fair_sharing.go#L84
 
@@ -125,35 +126,28 @@ Quantity: 0.00000000001
   SlowValue: 1e-09
 ```
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-19T13:10:46Z
+### 2025-09-19T13:10:46Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3312141931)
 
 /retitle FairSharing.Weight sensitive to high and low values
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-24T09:44:05Z
+- 2025-09-19T13:10:49Z · @k8s-ci-robot changed the title from "FairSharing.Weight sensitive to high values"
+- 2025-09-22T12:34:18Z · @k8s-ci-robot closed this (completed)
+
+### 2025-09-24T09:44:05Z · @gabesaba commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3327485372)
 
 /reopen
 
 fixed the high-value sensitivity, but not low-value
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-24T09:44:10Z
+- 2025-09-24T09:44:09Z · @k8s-ci-robot reopened this
+- 2025-09-24T09:44:10Z · @k8s-ci-robot (bot): @gabesaba: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3327485656)
+- 2025-09-24T09:57:14Z · @gabesaba referenced in PR [#6986](https://github.com/kubernetes-sigs/kueue/pull/6986)
 
-@gabesaba: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3327485372):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-24T11:39:09Z
+### 2025-09-24T11:39:09Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3327990371)
 
 Does it also mean we should use [AsApproximateFloat64](https://github.com/kubernetes/apimachinery/blob/v0.34.1/pkg/api/resource/quantity.go#L467) [¶](https://pkg.go.dev/k8s.io/apimachinery/pkg/api/resource#Quantity.AsApproximateFloat64) instead of [AsFloat64Slow](https://github.com/kubernetes/apimachinery/blob/v0.34.1/pkg/api/resource/quantity.go#L488) [¶](https://pkg.go.dev/k8s.io/apimachinery/pkg/api/resource#Quantity.AsFloat64Slow)?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-24T12:26:06Z
+### 2025-09-24T12:26:06Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4247#issuecomment-3328168025)
 
 I don't think so. There are still some small precision issues (you can play around with code below). Especially if we can get #6983 working, so that this call isn't on hot-path
 
@@ -194,3 +188,5 @@ func TestSame(t *testing.T) {
     fair_sharing_test.go:788: 0.000000030 3.0000000000000004e-08 3e-08
     fair_sharing_test.go:788: 0.000000033 3.3000000000000004e-08 3.3e-08
 ```
+
+- 2025-09-25T11:34:26Z · @k8s-ci-robot closed this (completed)

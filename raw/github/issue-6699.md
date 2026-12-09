@@ -1,31 +1,31 @@
-# Issue #6699: Flaky E2E Test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label
-
-**Summary**: Flaky E2E Test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6699
-
-**Last updated**: 2025-10-23T12:21:50Z
-
+---
+kind: issue
+number: 6699
+title: "Flaky E2E Test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6699"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-08-29T19:26:06Z
+updated: 2025-10-23T12:21:50Z
+closed: 2025-10-23T12:19:19Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7028]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-08-29T19:26:06Z
-- **Updated**: 2025-10-23T12:21:50Z
-- **Closed**: 2025-10-23T12:19:19Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 10
+# Issue #6699: Flaky E2E Test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -110,21 +110,32 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-29T19:26:13Z
+- 2025-08-29T19:26:08Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-08-29T19:26:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3238005559)
 
 /kind flake
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-09-24T15:36:27Z
+- 2025-08-29T19:26:16Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-08-29T19:28:23Z · @tenzen-y referenced in PR [#6686](https://github.com/kubernetes-sigs/kueue/pull/6686)
+
+### 2025-09-24T15:36:27Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3329502884)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-25T12:34:21Z
+- 2025-09-24T15:36:29Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2025-09-25T12:34:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3333723962)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6765/pull-kueue-test-e2e-customconfigs-main/1971185466099109888
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-23T11:29:14Z
+- 2025-09-25T12:34:33Z · @mimowo referenced in PR [#6765](https://github.com/kubernetes-sigs/kueue/pull/6765)
+- 2025-09-28T16:00:21Z · @IrvingMg referenced in PR [#7028](https://github.com/kubernetes-sigs/kueue/pull/7028)
+- 2025-09-29T07:58:18Z · @k8s-ci-robot closed this (completed)
+
+### 2025-10-23T11:29:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436447942)
 
 This happened again.
 
@@ -133,26 +144,11 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-23T11:29:20Z
+- 2025-10-23T11:29:19Z · @k8s-ci-robot reopened this
+- 2025-10-23T11:29:20Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436448274)
+- 2025-10-23T11:29:38Z · @tenzen-y referenced in PR [#7356](https://github.com/kubernetes-sigs/kueue/pull/7356)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436447942):
-
->This happened again.
->
->https://github.com/kubernetes-sigs/kueue/pull/7356
->https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7356/pull-kueue-test-e2e-customconfigs-main/1981316427394584576
->
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-23T11:35:59Z
+### 2025-10-23T11:35:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436471050)
 
 It is the same test, but different assert, and I think a different root cause
 ```
@@ -171,7 +167,7 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/managejob
 }
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-23T12:19:09Z
+### 2025-10-23T12:19:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436632302)
 
 > It is the same test, but different assert, and I think a different root cause
 > 
@@ -193,25 +189,13 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/managejob
 
 Good point, let me open another issue, thanks.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-23T12:19:14Z
+### 2025-10-23T12:19:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436632531)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-23T12:19:20Z
+- 2025-10-23T12:19:19Z · @k8s-ci-robot closed this (completed)
+- 2025-10-23T12:19:20Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436632825)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436632531):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-23T12:21:50Z
+### 2025-10-23T12:21:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6699#issuecomment-3436641455)
 
 Opened https://github.com/kubernetes-sigs/kueue/issues/7366

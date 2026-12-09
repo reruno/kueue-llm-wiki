@@ -1,26 +1,31 @@
-# Issue #5640: [flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader onl
-
-**Summary**: [flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader onl
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5640
-
-**Last updated**: 2025-07-03T10:01:28Z
-
+---
+kind: issue
+number: 5640
+title: "[flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader onl"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5640"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-13T07:43:35Z
+updated: 2025-07-03T10:01:28Z
+closed: 2025-07-03T10:01:28Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mbobrovskyi", "mimowo", "mykysha"]
+mentioned: ["mykysha"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5780]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-13T07:43:35Z
-- **Updated**: 2025-07-03T10:01:28Z
-- **Closed**: 2025-07-03T10:01:28Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 2
+# Issue #5640: [flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader onl
 
 ## Description
-
 
 **What happened**:
 
@@ -47,14 +52,22 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluster/leade
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-17T11:29:34Z
+- 2025-06-13T07:43:37Z · @mimowo labels: added `kind/bug`
+
+### 2025-06-17T11:29:34Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5640#issuecomment-2979994379)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-23T10:30:31Z
+- 2025-06-17T11:29:37Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-06-23T10:30:31Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5640#issuecomment-2995872710)
 
 /assign @mykysha 
 
 Who already working on https://github.com/kubernetes-sigs/kueue/issues/5639 and the problem looks like the same.
+
+- 2025-06-23T10:30:33Z · @k8s-ci-robot assigned @mykysha
+- 2025-06-26T11:10:22Z · @mykysha referenced in PR [#5780](https://github.com/kubernetes-sigs/kueue/pull/5780)
+- 2025-07-03T10:01:28Z · @k8s-ci-robot closed this (completed)

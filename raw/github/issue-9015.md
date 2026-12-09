@@ -1,30 +1,31 @@
-# Issue #9015: Elastic Workloads: During scale-up, old WorkloadSlice is finished but new WorkloadSlice is not admitted, leaving Job active and unsuspended
-
-**Summary**: Elastic Workloads: During scale-up, old WorkloadSlice is finished but new WorkloadSlice is not admitted, leaving Job active and unsuspended
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9015
-
-**Last updated**: 2026-05-18T09:39:53Z
-
+---
+kind: issue
+number: 9015
+title: "Elastic Workloads: During scale-up, old WorkloadSlice is finished but new WorkloadSlice is not admitted, leaving Job active and unsuspended"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9015"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2026-02-05T20:47:31Z
+updated: 2026-05-18T09:39:53Z
+closed: 2026-05-18T09:39:53Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["atosatto", "hiboyang", "ichekrygin", "mimowo", "yaroslava-serdiuk"]
+mentioned: ["ichekrygin", "mimowo", "sohankunkerkar", "tenzen-y", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11195]
+reactions: 0
+comments: 23
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2026-02-05T20:47:31Z
-- **Updated**: 2026-05-18T09:39:53Z
-- **Closed**: 2026-05-18T09:39:53Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 23
+# Issue #9015: Elastic Workloads: During scale-up, old WorkloadSlice is finished but new WorkloadSlice is not admitted, leaving Job active and unsuspended
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 During elastic scale-up, the controller may mark the existing WorkloadSlice as finished before the replacement slice is successfully admitted. If the admission of the new slice fails, for example due to transient API or scheduling errors, the Job can remain active and unsuspended while no slice is admitted and capacity accounting is not restored. This results in an inconsistent state where the Job appears to be running despite having no admitted WorkloadSlice, which should instead trigger suspension and quota restoration.
 
@@ -47,13 +48,16 @@ This surfaced in #5897
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-06T00:35:01Z
+- 2026-02-05T20:47:33Z · @ichekrygin labels: added `kind/bug`
+- 2026-02-05T20:49:20Z · @ichekrygin referenced in issue [#5897](https://github.com/kubernetes-sigs/kueue/issues/5897)
+
+### 2026-02-06T00:35:01Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3857140563)
 
 This is the heart of the issue: https://github.com/kubernetes-sigs/kueue/blob/ee03ae4c7a39caba9c6a7822ae9cf8c88f2ab780/pkg/scheduler/scheduler.go#L340-L365
 
-## What this code is really doing
+#### What this code is really doing
 
 Conceptually, slice replacement today is implemented as **two independent steps**:
 
@@ -87,36 +91,38 @@ For elastic slicing, there is an implicit invariant that must hold:
 
 Today, we are missing this suspension state, and that’s the bug 🐛
 
-## What are our options
+#### What are our options
 
 Replacement needs to be treated as **atomic with respect to admission**, even if implementation-wise it is staged.
 
 At a minimum, one of the following must be true:
 
-### Option A, admit first, then finish the old slice
+#### Option A, admit first, then finish the old slice
 
 * New slice admission succeeds
 * Only then mark the old slice `Finished`
 * Preserves the invariant, but may require temporary over-accounting safeguards
 
-### Option B, two-phase replacement (more complex)
+#### Option B, two-phase replacement (more complex)
 
 * Mark the old slice as `Replacing` rather than `Finished`
 * Attempt admission
 * Transition to `Finished` only after admission succeeds
 * Roll back or re-activate the old slice on failure
 
-### Option C, explicit failure recovery (minimal fix)
+#### Option C, explicit failure recovery (minimal fix)
 
 * If admission fails after finishing the old slice:
 
   * Force Job suspension
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-06T01:14:04Z
+### 2026-02-06T01:14:04Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3857269277)
 
 /ichekrygin
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-06T16:24:45Z
+- 2026-02-06T01:21:19Z · @ichekrygin referenced in PR [#9017](https://github.com/kubernetes-sigs/kueue/pull/9017)
+
+### 2026-02-06T16:24:45Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3861313969)
 
 > ### Option A, admit first, then finish the old slice
 > * New slice admission succeeds
@@ -125,7 +131,9 @@ At a minimum, one of the following must be true:
 
 @mimowo IIRC, we discussed this option during the original PR(s). I’d like to revisit it and get your current take. I still think this is likely the best of the three options listed, given that it preserves the core invariant and avoids the broken intermediate state.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T17:21:45Z
+- 2026-02-06T17:09:33Z · @ichekrygin referenced in PR [#8642](https://github.com/kubernetes-sigs/kueue/pull/8642)
+
+### 2026-02-06T17:21:45Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3861678823)
 
 I have already got used to (and it took me time) to the mental model of the "quota gap" rather than "quota bump", so I don't want to change the model without deeper consideration. 
 
@@ -137,7 +145,7 @@ With the "quota bump" we need to always have twice more quota, I'm worried this 
 
 So, I think for now I'm ok pursuing the quick fix which is time-based, similarly as you started in the PR, but longer term I would like to consider the "semi-transaction" by sticky workload. We already have the concept of "sticky workload" for preemptions, and it very much feels it could be re-used here.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-06T17:42:20Z
+### 2026-02-06T17:42:20Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3861776434)
 
 I totally get your point, and I have a similar hesitation.
 
@@ -166,29 +174,29 @@ Here is side-by-side comparison.
 | Long-term extensibility | Can evolve into semi-transactional “sticky workload” model | Mostly a tactical fix |
 | Short-term viability | Acceptable as a quick fix with time-based logic | Attractive for simplicity and user transparency |
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-02-10T09:02:34Z
+### 2026-02-10T09:02:34Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3876286510)
 
 > Intuitively I think "quota gap" is better, and more aligned with the preemption model. In this mental model I consider another way of fixing it - make the "new workload" sticky, and ensure it gets in front of even high priority workloads. If it does not "get in" after 5s or so, then we evict it - it should be very rare.
 
 It's not rare for complex admission check, like ProvisioningRequest. So I'd suggest to go with option B.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-10T09:18:36Z
+### 2026-02-10T09:18:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3876367192)
 
 I wouldn't like to jump to this conclusion so quickly. The AdmissionChecks aren't yet supported, we are designing now how to do it. Let's don't over-simplify the design.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-10T16:31:52Z
+### 2026-02-10T16:31:52Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3879128914)
 
 I am biased toward Option A. At the same time, I agree that there is no critical urgency to change it right now. I suspect we may see manifestations of this problem, in some shape or form, [in this area](https://github.com/kubernetes-sigs/kueue/pull/8861/changes#r2788968355).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-10T16:55:40Z
+### 2026-02-10T16:55:40Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3879349737)
 
 I'm in the quota gap camp, because this is the model how our beloved preemption already works. Introducing another mode is another cognitive load. I'm happy to be convinced otherwise with some good examples, but this is where my intuition is.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-02-17T03:49:39Z
+### 2026-02-17T03:49:39Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3912072962)
 
 Not expert here, still learning... is this idea possible? Instead of finishing the old workload slice (condition type == `Finished`), we add another condition type `Replaced`, indicating the workload slice is replaced by another one. During resource counting, there is special handling for `Replaced` workload to only count the workload difference.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-17T04:46:46Z
+### 2026-02-17T04:46:46Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3912256358)
 
 > Not expert here, still learning... is this idea possible? ...
 
@@ -196,7 +204,7 @@ Yes, it is possible. At its core, this corresponds to the **Option B**, two-phas
 
 Today, the ClusterQueue is completely agnostic to the existence of workload slices, while the scheduler has limited awareness of them, primarily in the context of delta capacity, flavor stickiness, and slice replacement. It would be possible to extend ClusterQueue semantics so it understands that two workload slices are related and accounts for utilization correctly during the transition. Conceptually, this would allow proper handling of replacement without introducing quota gaps or accounting anomalies, and may represent the most robust long-term solution.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-17T05:05:02Z
+### 2026-02-17T05:05:02Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3912298762)
 
 I think I’m not ready to give up on Option A 🙂
 
@@ -206,9 +214,9 @@ In that sense, Option A exposes the underlying replacement behavior explicitly, 
 
 I want to reiterate that the "quota bump" is artificial in nature, since there is no actual increase in the number of Pods or consumed resources. It is purely a side effect of the ClusterQueue not recognizing that the two workload slices represent the same logical workload and are part of a single replacement transition.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-17T05:21:18Z
+### 2026-02-17T05:21:18Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3912338638)
 
-## Quota Gap
+#### Quota Gap
 Within a single scheduling cycle:
 * Finish the old slice
 * Admit the new slice
@@ -222,7 +230,7 @@ Failure mode, admission fails:
 
 This model preserves strict quota accounting at all times, but introduces a disruptive failure mode when replacement admission does not complete successfully.
 
-## Quota Bump
+#### Quota Bump
 Within a single scheduling cycle:
 * Admit the new slice
 * Finish the old slice
@@ -239,7 +247,7 @@ Failure mode, finishing the old slice is delayed or retried:
 
 This model preserves workload continuity and avoids disruptive failure modes, at the cost of temporary accounting inconsistency.
 
-## Quota Bump without Bump (a.k.a. Option B)
+#### Quota Bump without Bump (a.k.a. Option B)
 
 An improved version of Quota Bump, where ClusterQueue is aware of the relationship between workload slices representing the same logical workload. Instead of accounting both slices independently, ClusterQueue treats the transition as a replacement operation and accounts only for the effective capacity of the workload.
 
@@ -247,7 +255,7 @@ This preserves the non-disruptive admission behavior of Quota Bump while elimina
 
 ---
 
-## Why I believe ‘Quota Bump’ is the better option
+#### Why I believe ‘Quota Bump’ is the better option
 
 * Preserves a consistent, non-disruptive user experience during scale-up, the workload remains admitted throughout the transition and avoids suspension or rollback behavior
 * Failure modes are localized to accounting artifacts rather than workload lifecycle disruption, making them easier to detect, reason about, and remediate
@@ -255,13 +263,13 @@ This preserves the non-disruptive admission behavior of Quota Bump while elimina
 * Avoids reliance on timeout-based heuristics or stickiness mechanisms to restore correctness
 * Provides a natural evolutionary path toward "Quota Bump without Bump", where ClusterQueue becomes replacement-aware and eliminates artificial over-accounting while preserving non-disruptive semantics
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-02-17T09:48:15Z
+### 2026-02-17T09:48:15Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3913466584)
 
 Not sure I follow. In Quota Bump you mentioned: `No additional admission cycles are required, since the new slice is already admitted`. What if the admission fails and the new admission cycle is required?
 
 @mimowo, regarding `because this is the model how our beloved preemption already works`. I agree, however, I don't thing the preemption was designed to take ProvisioningRequest into account. However, we want to support it for elastic workloads.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-17T16:18:19Z
+### 2026-02-17T16:18:19Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3915649459)
 
 > Not sure I follow. In Quota Bump you mentioned: `No additional admission cycles are required, since the new slice is already admitted`. What if the admission fails and the new admission cycle is required?
 
@@ -273,7 +281,7 @@ In the "Quota Bump" model, the first step is "Admit New Workload Slice". If this
 
 I hope this helps clarify the distinction. Please let me know if this still seems inconsistent or if additional clarification would be helpful.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-17T16:22:15Z
+### 2026-02-17T16:22:15Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3915682292)
 
 > [@mimowo](https://github.com/mimowo), regarding `because this is the model how our beloved preemption already works`. I agree, however, I don't thing the preemption was designed to take ProvisioningRequest into account. However, we want to support it for elastic workloads.
 
@@ -285,7 +293,7 @@ Workload slice replacement, on the other hand, is an internal transition of a si
 
 Because of this, replacement should preserve workload continuity and quota ownership across the transition. The apparent "quota bump" is therefore an accounting artifact caused by ClusterQueue not recognizing the relationship between slices, rather than an actual increase in resource usage or a violation of quota semantics.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-17T16:32:57Z
+### 2026-02-17T16:32:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3915766406)
 
 @ichekrygin thank you for the extensive summary. Indeed, if we could make `Option B` then it is probably best conceptually, I'm just a little bit afraid of the new complexity added, but I agree having continuity of admission looks best. Re-using "preemption" mechanism "works", but tclearly it wasn't design for the case when two workloads share Pods.
 
@@ -293,26 +301,26 @@ I believe this would also help @sohankunkerkar for the integration in TAS to mor
 
 Let me ask a more engineering question, assuming we choose this option, what does it entail? IIUC: we need change order, first admit the new, then Finish the old - which is also a novelty. Do we need the new "Replacing" state for that, or could we infer the steps based on already existing primitives?
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-02-19T09:14:30Z
+### 2026-02-19T09:14:30Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-3925804250)
 
 @ichekrygin thanks for clarifying! 
 I agree that the preemption case need to be finished before admitting the workload, because otherwise we may not have the capacity to run the workload. For the WorkloadSlice replacement this is a different case, since the new WorkloadSlice is already partially running and we just removing scheduling gate from the new pods. All operations with WorkloadSlice replacement is actually the inner kitchen. And it seems that Quota Bump option is actually better serves the WorloadSlice replacement story.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-04-01T15:45:51Z
+### 2026-04-01T15:45:51Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-4171013102)
 
 @mimowo @tenzen-y 
 
 Should we close this?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-01T17:26:31Z
+### 2026-04-01T17:26:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-4171743312)
 
 let me re evaluate this next week
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-04-06T11:21:23Z
+### 2026-04-06T11:21:23Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-4191927920)
 
 Were any changes made regarding the issue?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-04-06T14:55:21Z
+### 2026-04-06T14:55:21Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-4192926437)
 
 @yaroslava-serdiuk not sure if the question is directed specifically to me or more broadly to the reviewers and maintainers.
 
@@ -320,10 +328,18 @@ From my perspective, there haven’t been any substantial changes addressing the
 
 That said, I may be wrong, so would appreciate clarification if there have been updates or a shift in approach.
 
-### Comment by [@atosatto](https://github.com/atosatto) — 2026-05-01T04:48:04Z
+- 2026-04-06T16:12:38Z · @hiboyang referenced in issue [#8651](https://github.com/kubernetes-sigs/kueue/issues/8651)
+
+### 2026-05-01T04:48:04Z · @atosatto commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9015#issuecomment-4357868301)
 
 Just wanted to mention I am super interested in seeing this feature coming to fruition. Maturing the WorkloadSlices implementation is critical to the support of scenarios where we want the running replicas to continue their execution instead of being terminated due to the Workload re-admission flow such as Spark Dynamic Allocation and Deployments scale up (and down). 
 
 Do we have a set of next steps to push this forward? Happy to help in any way 🙏 
 
 cc @ichekrygin  @mimowo @tenzen-y
+
+- 2026-05-14T14:38:00Z · @sohankunkerkar referenced in PR [#11195](https://github.com/kubernetes-sigs/kueue/pull/11195)
+- 2026-05-18T09:39:53Z · @k8s-ci-robot closed this (completed)
+- 2026-11-01T04:01:16Z · @Pradeep39 referenced in Pradeep39/kueue PR [#56](https://github.com/Pradeep39/kueue/pull/56)
+- 2026-11-05T23:53:55Z · @Pradeep39 referenced in issue [#18396](https://github.com/kubernetes-sigs/kueue/issues/18396)
+- 2026-11-10T00:24:14Z · @HarryMWinters referenced in issue [#18549](https://github.com/kubernetes-sigs/kueue/issues/18549)

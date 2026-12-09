@@ -1,30 +1,31 @@
-# Issue #9621: Kueue when Creating a Job With Queueing Should allow updating the workload's priority through the job
-
-**Summary**: Kueue when Creating a Job With Queueing Should allow updating the workload's priority through the job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9621
-
-**Last updated**: 2026-03-04T18:32:20Z
-
+---
+kind: issue
+number: 9621
+title: "Kueue when Creating a Job With Queueing Should allow updating the workload's priority through the job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9621"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-02T08:58:44Z
+updated: 2026-03-04T18:32:20Z
+closed: 2026-03-04T18:32:20Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9661]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-02T08:58:44Z
-- **Updated**: 2026-03-04T18:32:20Z
-- **Closed**: 2026-03-04T18:32:20Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 1
+# Issue #9621: Kueue when Creating a Job With Queueing Should allow updating the workload's priority through the job
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 Kueue when Creating a Job With Queueing Should allow updating the workload's priority through the job
@@ -48,8 +49,15 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/job_test.
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-03T03:21:33Z
+- 2026-03-02T08:58:46Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-03-02T08:59:17Z · @mimowo referenced in PR [#9617](https://github.com/kubernetes-sigs/kueue/pull/9617)
+
+### 2026-03-03T03:21:33Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9621#issuecomment-3988391452)
 
 /assign
+
+- 2026-03-03T03:21:35Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-03-03T19:04:52Z · @sohankunkerkar referenced in PR [#9661](https://github.com/kubernetes-sigs/kueue/pull/9661)
+- 2026-03-04T18:32:20Z · @k8s-ci-robot closed this (completed)

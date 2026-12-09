@@ -1,27 +1,30 @@
-# Issue #655: Use kueue metrics in load test
-
-**Summary**: Use kueue metrics in load test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/655
-
-**Last updated**: 2023-04-05T14:42:36Z
-
+---
+kind: issue
+number: 655
+title: "Use kueue metrics in load test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/655"
+state: open
+author: alculquicondor
+author_association: MEMBER
+created: 2023-03-20T17:46:21Z
+updated: 2026-07-17T14:39:16Z
+closed: null
+labels: ["kind/feature", "help wanted"]
+milestone: null
+assignees: ["huahuajhu"]
+participants: ["alculquicondor", "huahuajhu", "mikouaj"]
+mentioned: ["alculquicondor", "alizaidis", "moficodes"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-03-20T17:46:21Z
-- **Updated**: 2023-04-05T14:42:36Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `help wanted`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #655: Use kueue metrics in load test
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,46 +44,22 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-20T17:46:37Z
+- 2023-03-20T17:46:21Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-03-20T17:46:37Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/655#issuecomment-1476677268)
 
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-03-20T17:46:39Z
+- 2023-03-20T17:46:39Z · @k8s-ci-robot (bot): @alculquicondor: This request has been marked as needing help from a contributor. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are t… · [link](https://github.com/kubernetes-sigs/kueue/issues/655#issuecomment-1476677296)
+- 2023-03-20T17:46:40Z · @k8s-ci-robot labels: added `help wanted`
 
-@alculquicondor: 
-	This request has been marked as needing help from a contributor.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-help` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/655):
-
->/help
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mikouaj](https://github.com/mikouaj) — 2023-03-27T13:26:48Z
+### 2023-03-27T13:26:48Z · @mikouaj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/655#issuecomment-1485090215)
 
 @alculquicondor I've drafted Grafana dashboard that leverages metrics from Kueue for purpose of HPC on GKE workshops, do you think this might be useful?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-28T12:33:18Z
+### 2023-03-28T12:33:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/655#issuecomment-1486805617)
 
 Yeah, they could be useful in the context of load tests but also in production.
 
@@ -88,11 +67,17 @@ Can grafana dashboards be shared as configuration files? Otherwise you could add
 
 Do you mind opening a separate issue for this?
 
-### Comment by [@mikouaj](https://github.com/mikouaj) — 2023-04-05T13:43:31Z
+### 2023-04-05T13:43:31Z · @mikouaj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/655#issuecomment-1497511775)
 
 FYI [here is the dashboard](https://github.com/mikouaj/gke-kueue-demo/tree/main/assets) that I have created and play with.
 Sure, I can create the separate issue for this.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-05T14:42:35Z
+### 2023-04-05T14:42:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/655#issuecomment-1497610614)
 
 cc @moficodes @alizaidis
+
+### 2026-07-17T14:39:13Z · @huahuajhu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/655#issuecomment-5004394240)
+
+/assign
+
+- 2026-07-17T14:39:16Z · @kubernetes-prow assigned @huahuajhu

@@ -1,31 +1,31 @@
-# Issue #6929: Workload scheduling failure when preemption (reclaimWithinCohort) is required and cluster queue head has not-schedulable workload(s).
-
-**Summary**: Workload scheduling failure when preemption (reclaimWithinCohort) is required and cluster queue head has not-schedulable workload(s).
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6929
-
-**Last updated**: 2025-10-17T15:38:47Z
-
+---
+kind: issue
+number: 6929
+title: "Workload scheduling failure when preemption (reclaimWithinCohort) is required and cluster queue head has not-schedulable workload(s)."
+url: "https://github.com/kubernetes-sigs/kueue/issues/6929"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-09-20T05:47:12Z
+updated: 2025-10-17T15:38:47Z
+closed: 2025-10-08T13:17:02Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["amy", "gabesaba", "hiboyang", "ichekrygin", "mimowo", "mwysokin", "pajakd"]
+mentioned: ["amy", "gabesaba", "ichekrygin", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 23
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-09-20T05:47:12Z
-- **Updated**: 2025-10-17T15:38:47Z
-- **Closed**: 2025-10-08T13:17:02Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 23
+# Issue #6929: Workload scheduling failure when preemption (reclaimWithinCohort) is required and cluster queue head has not-schedulable workload(s).
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When a workload is **not schedulable** in a ClusterQueue(CQ), other pending workloads in the same CQ that should be admitted via preemption are never scheduled.
@@ -35,7 +35,7 @@ Job's workload is admitted.
 
 **How to reproduce it (as minimally and precisely as possible)**:
 
-### Setup
+#### Setup
 
 **Cohort**: `demo`
 
@@ -82,7 +82,7 @@ resourceGroups:
 
 All jobs have the same priority.
 
-### Repro Steps
+#### Repro Steps
 * _UPD: even smaller repro is posted in the [comment](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316112871) below_ 
 
 Submit jobs in this order:
@@ -101,7 +101,7 @@ Deleting `job-3` (the `NoFit` workload) restores expected behavior:
 * `job-1` and `job-2` are preempted
 * `job-4` is admitted
 
-### No Repro Cases
+#### No Repro Cases
 
 **Case 1: Submit `job-3` then `job-4`**
 
@@ -119,7 +119,6 @@ Deleting `job-3` (the `NoFit` workload) restores expected behavior:
 * Preemption should allow `job-4` to be admitted even when a `NoFit` workload (`job-3`) exists in the same cohort.
 * The presence of an unschedulable workload should not block scheduling progress for other valid workloads.
 
-
 **Environment**:
 - Kubernetes version (use `kubectl version`):  v1.31.2
 - Kueue version (use `git describe --tags --dirty --always`): v0.13.4
@@ -129,11 +128,13 @@ Deleting `job-3` (the `NoFit` workload) restores expected behavior:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-20T06:17:53Z
+- 2025-09-20T05:47:14Z · @ichekrygin labels: added `kind/bug`
 
-### Analysis / Root Cause
+### 2025-09-20T06:17:53Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3314626082)
+
+#### Analysis / Root Cause
 
 * In *NoRepro(2)* (no `job-3`), `job-4` consistently reaches the head of the scheduling queue.
 
@@ -160,21 +161,23 @@ That said, detecting changes in resource quota definitions may not be a trivial 
 
 As an alternative, a longer backoff or retry interval for `NoFit` workloads could be introduced to reduce their interference with schedulable workloads.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-21T02:40:38Z
+- 2025-09-20T06:18:38Z · @ichekrygin changed the title from "Workload scheduling failure when preemption (reclaimWithinCohort) is required and cluster queue has NoFit workload"
+
+### 2025-09-21T02:40:38Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3315450757)
 
 /cc
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-21T02:43:34Z
+### 2025-09-21T02:43:34Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3315451797)
 
 I'm assuming job-3 and job-4 are the same priority? If so, can you add that to the description.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2025-09-21T16:13:37Z
+### 2025-09-21T16:13:37Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316093597)
 
 > I'm assuming job-3 and job-4 are the same priority? If so, can you add that to the description.
 
 Yes, it is same priority. I am testing this issue together with @ichekrygin.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-21T16:48:10Z
+### 2025-09-21T16:48:10Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316112871)
 
 Updated the issue description.
 
@@ -228,7 +231,7 @@ repeat of few more cycles with identical message
 ...
 Repeat of the above over and over.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-21T18:21:52Z
+### 2025-09-21T18:21:52Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316170804)
 
 @ichekrygin This seems like another issue within the class of "Blocking at CQ head" problems. Where you want a mechanism to process beyond the CQ head. Or in this case, set aside an inadmissible head.
 
@@ -241,7 +244,7 @@ So you still end up with just 1 head per CQ selected as the scheduling algorithm
 1. detect state changes
 2. have time based backoff which could introduce CQ unfairness between priorities in 1 CQ. (ie, what if you have a p1 workload that backs off, then a p2 workload slips in during that time interval. Would violate fundamental priority ordering in CQ.)
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-21T18:53:10Z
+### 2025-09-21T18:53:10Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316191042)
 
 > This seems like another issue within the class of "Blocking at CQ head" problems. Where you want a mechanism to process beyond the CQ head. Or in this case, set aside an inadmissible head.
 
@@ -249,7 +252,7 @@ Yes, this is similar to the “head-of-the-queue blocker” issue. Although in t
 
 Thinking out loud: one possible direction would be to prevent preempted workloads from re-entering the scheduling cycle **as long as** the _**preemptor**_ workload is still in the queue (i.e., not yet admitted).
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-21T19:09:56Z
+### 2025-09-21T19:09:56Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316201489)
 
 The repro above involves an edge case, submitting a job (`job-3`) with clearly unsatisfiable resource capacity. In practice, guardrails like *“don’t submit jobs that exceed queue capacity”* or *“just delete that job”* could serve as possible workarounds.
 
@@ -270,11 +273,14 @@ All jobs have the same priority.
 
 Removing `job-1` unblocks `job-4`.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2025-09-23T01:35:15Z
+- 2025-09-21T19:11:51Z · @ichekrygin changed the title from "Workload scheduling failure when preemption (reclaimWithinCohort) is required and cluster queue head has NoFit workload."
+- 2025-09-22T16:03:17Z · @ichekrygin referenced in issue [#6947](https://github.com/kubernetes-sigs/kueue/issues/6947)
+
+### 2025-09-23T01:35:15Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3322073859)
 
 +1 for "one possible direction would be to prevent preempted workloads from re-entering the scheduling cycle as long as the preemptor workload is still in the queue (i.e., not yet admitted)".
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-09-23T12:58:39Z
+### 2025-09-23T12:58:39Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3323910742)
 
 I talked to @gabesaba about this issue and seems like in both queueing strategies we're going to have issues. 
 
@@ -284,7 +290,7 @@ Wouldn't the scenario `one possible direction would be to prevent preempted work
 
 @gabesaba proposed a solution where we'd have some backoff mechanism to just inactivate a workload after we realize a couple of times that it's completely unschedulable.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-23T15:01:27Z
+### 2025-09-23T15:01:27Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3324405862)
 
 > Wouldn't the scenario one possible direction would be to prevent preempted workloads from re-entering the scheduling cycle as long as the preemptor workload is still in the queue (i.e., not yet admitted) cause a blockage too? 
 
@@ -296,7 +302,7 @@ I first considered introducing progressive backoff/retry for head workloads as a
 
 What seems needed instead is a more insightful mechanism that can introspect the CQ beyond just the head when selecting workloads for a scheduling cycle. Simply peeking at the head is insufficient. Retry/backoff might help rotate heads within a CQ, but it, most likely, will not provide a guarantee.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-09-23T15:31:55Z
+### 2025-09-23T15:31:55Z · @mwysokin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3324532641)
 
 Got it. Thanks for the explanation @ichekrygin!
 
@@ -304,46 +310,53 @@ It sounds like a lot of work though and this would probably require significant 
 
 CC @amy @mimowo @gabesaba @tenzen-y
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-23T16:31:36Z
+### 2025-09-23T16:31:36Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3324764686)
 
 Can we consider this suggestion (or point out issues with it 🙏): https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316170804 -> though this also doesn't solve the core of head of queue blocking problems.
 
 Its not a large deviation from how Kueue scheduling works today (ie. we will still just nominate 1 head per CQ, "head" becomes more flexible).
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-09-25T16:17:40Z
+- 2025-09-23T18:29:44Z · @amy referenced in issue [#6970](https://github.com/kubernetes-sigs/kueue/issues/6970)
+- 2025-09-25T02:31:07Z · @amy referenced in issue [#6814](https://github.com/kubernetes-sigs/kueue/issues/6814)
+
+### 2025-09-25T16:17:40Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3334937976)
 
 I tend to agree with https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316170804 -- I don't see any major issues (except perhaps implementation difficulties). But let me think a bit more on this.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T07:27:45Z
+- 2025-10-01T13:41:05Z · @gabesaba referenced in issue [#7101](https://github.com/kubernetes-sigs/kueue/issues/7101)
+
+### 2025-10-02T07:27:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3359577919)
 
 I think https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316170804 is tricky actually. Because "nomination" only happens for heads, so it seems like a lot of work. Also, the drilling of the CQ may not only be driven by "priority", but also DRS, etc. This makes it error prone.
 
 So, I would like to consider an alternative to introduce a new enum value like "NeverFit" (stronger than "NoFit") which would be used for the `job-3` from the issue description as it can never get admitted even if the other workloads complete. 
 The "NeverFit" jobs could be moved to "inadmissibleWorkloads" (or even deactivated). Then, the `job-4` will be moved to head. Seems like also easier to reason about when debugging.  Let me know if this is not enough.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-10-02T12:27:34Z
+### 2025-10-02T12:27:34Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3360978483)
 
 I have a proposal which should solve this issue and #7101:
 
 When `BestEffortFIFO` is enabled, we make the head of the queue sticky. That is, we keep trying to schedule it until the workload is admitted or the scheduling cycle returns a signal that it is inadmissible.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T12:38:23Z
+### 2025-10-02T12:38:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3361032628)
 
 Sounds good in principle, and I can see it fixing the issue 👍 
 
 One possible consideration is dynamic setup, when a new high priority (or low DRS) workload comes in the meanwhile, that has not been considered yet. IIUC ideally we would give up the stickiness and let it in. OTOH the system should reach eventual consistency after admitting the sticky head, and evicting by the new workload, which is the important property.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-10-02T17:16:39Z
+### 2025-10-02T17:16:39Z · @mwysokin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3362242411)
 
 @gabesaba @mimowo  What about situations where a workload is inadmissible right now, but it might be admissible later e.g. the quota was raised?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-10-03T10:25:10Z
+### 2025-10-03T10:25:10Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3365176137)
 
 > [@gabesaba](https://github.com/gabesaba) [@mimowo](https://github.com/mimowo) What about situations where a workload is inadmissible right now, but it might be admissible later e.g. the quota was raised?
 
 This workload will be processed once the head either proves inadmissible or successfully schedules. With my proposed solution, we will not boot the head out of place for this workload (after, for example, quota is raised), even if it is higher priority.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-10-03T16:48:12Z
+- 2025-10-03T12:37:59Z · @gabesaba referenced in PR [#7157](https://github.com/kubernetes-sigs/kueue/pull/7157)
+
+### 2025-10-03T16:48:12Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3366424379)
 
 > With BestEffortFIFO enabled, the scheduler makes the head of the queue sticky. In other words, it keeps trying to schedule the head workload until it is admitted, or the cycle determines it is inadmissible.
 
@@ -365,7 +378,7 @@ Submission order and outcomes:
 
 **Is this interpretation correct?**
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-10-08T13:17:00Z
+### 2025-10-08T13:17:00Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3381505751)
 
 > Is this interpretation correct?
 
@@ -373,12 +386,20 @@ Yes, that is correct. There are some new test case which cover your scenario in 
 
 We released this as part of 0.13.6, and 0.14.1.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-10-15T19:31:49Z
+- 2025-10-08T13:17:03Z · @gabesaba closed this (completed)
+
+### 2025-10-15T19:31:49Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3407965722)
 
 > Proposed behavior under sticky head: once the scheduler selects job-4 and initiates eviction of job-1, job-4 remains pinned at the head of the queue until the preemption of job-1 completes and capacity frees for job-4. In other words, job-3 does not re-enter the queue head while job-4 is in flight.
 
 @gabesaba, In that case, wouldn’t the “sticky” job-4 effectively block other eligible jobs in the same queue while it’s waiting for the preemption to complete?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-17T15:38:47Z
+- 2025-10-17T04:51:32Z · @ichekrygin referenced in issue [#7301](https://github.com/kubernetes-sigs/kueue/issues/7301)
+
+### 2025-10-17T15:38:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3416090427)
 
 Gabe is ooo until 27th Oct. Yes, I think this is what will happen.
+
+- 2026-03-24T10:39:55Z · @j-skiba referenced in PR [#10082](https://github.com/kubernetes-sigs/kueue/pull/10082)
+- 2026-07-28T00:20:51Z · @amy referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)
+- 2026-12-01T10:56:31Z · @david-gang referenced in kai-scheduler/KAI-Scheduler issue [#2274](https://github.com/kai-scheduler/KAI-Scheduler/issues/2274)

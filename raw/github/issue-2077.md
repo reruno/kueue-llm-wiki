@@ -1,23 +1,29 @@
-# Issue #2077: [scalability] a script to automate threshold estimations
-
-**Summary**: [scalability] a script to automate threshold estimations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2077
-
-**Last updated**: 2024-08-02T07:40:53Z
-
+---
+kind: issue
+number: 2077
+title: "[scalability] a script to automate threshold estimations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2077"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-26T10:06:51Z
+updated: 2024-08-02T07:40:53Z
+closed: 2024-07-25T14:43:20Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mimowo"]
+mentioned: ["alculquicondor", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-26T10:06:51Z
-- **Updated**: 2024-08-02T07:40:53Z
-- **Closed**: 2024-07-25T14:43:20Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #2077: [scalability] a script to automate threshold estimations
 
 ## Description
 
@@ -38,18 +44,22 @@ Having an easy way to collect the data per build will also enable us to see visu
 Also, we could use it to confirm our wins when we optimize the performance, by visualizing easily that there
 is better performance based on historical main builds.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-26T10:07:42Z
+- 2024-04-26T10:06:52Z · @mimowo labels: added `kind/feature`
+
+### 2024-04-26T10:07:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2079062930)
 
 /cc @alculquicondor @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-26T13:58:00Z
+- 2024-04-26T10:11:23Z · @mimowo referenced in PR [#2067](https://github.com/kubernetes-sigs/kueue/pull/2067)
+
+### 2024-04-26T13:58:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2079451615)
 
 I don't think we should be changing the values that often.
 I prefer we don't have to maintain yet another script.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-26T14:34:04Z
+### 2024-04-26T14:34:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2079517526)
 
 Right, there would be some maintenance cost, which makes me hesitant as well.
 
@@ -57,46 +67,21 @@ The idea is that currently is there is a failure it is not clear it would be not
 
 All In all, I'm ok to park it for now and see how it plays out, and invest only if bumping becomes to much chore.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-07-25T14:40:33Z
+- 2024-05-21T09:49:20Z · @mimowo referenced in PR [#2248](https://github.com/kubernetes-sigs/kueue/pull/2248)
+- 2024-07-25T14:40:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2250503952)
+- 2024-07-25T14:40:36Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-25T14:43:16Z
+### 2024-07-25T14:43:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2250512458)
 
 /close 
 Parking the idea. It does not seem like a priority now as the tests are rather stable after a couple of bumps.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-25T14:43:21Z
+- 2024-07-25T14:43:20Z · @k8s-ci-robot closed this (completed)
+- 2024-07-25T14:43:21Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2250512720)
+- 2024-08-02T07:37:01Z · @mimowo referenced in PR [#2758](https://github.com/kubernetes-sigs/kueue/pull/2758)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2250512458):
-
->/close 
->Parking the idea. It does not seem like a priority now as the tests are rather stable after a couple of bumps.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-02T07:40:51Z
+### 2024-08-02T07:40:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2077#issuecomment-2264770596)
 
 cross-referencing the discussion which may support re-considering adding the script: https://github.com/kubernetes-sigs/kueue/pull/2758
+
+- 2024-08-05T16:58:04Z · @tenzen-y referenced in issue [#2775](https://github.com/kubernetes-sigs/kueue/issues/2775)

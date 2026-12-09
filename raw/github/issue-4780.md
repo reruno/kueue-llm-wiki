@@ -1,23 +1,29 @@
-# Issue #4780: Flaky e2e test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend a jo
-
-**Summary**: Flaky e2e test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend a jo
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4780
-
-**Last updated**: 2025-03-25T10:32:35Z
-
+---
+kind: issue
+number: 4780
+title: "Flaky e2e test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend a jo"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4780"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-24T17:17:25Z
+updated: 2025-03-25T10:32:35Z
+closed: 2025-03-25T10:32:34Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4785]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-24T17:17:25Z
-- **Updated**: 2025-03-25T10:32:35Z
-- **Closed**: 2025-03-25T10:32:34Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 4
+# Issue #4780: Flaky e2e test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend a jo
 
 ## Description
 
@@ -52,17 +58,22 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/skipjobsw
 ```
 Since this is e2e test, I think LongTimeout maybe could help
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-24T17:17:34Z
+- 2025-03-24T17:17:25Z · @mimowo labels: added `kind/bug`
+- 2025-03-24T17:17:28Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-03-24T17:17:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4780#issuecomment-2748863499)
 
 cc @mbobrovskyi @mszadkow
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-25T08:02:42Z
+### 2025-03-25T08:02:42Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4780#issuecomment-2750404246)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-25T09:27:22Z
+- 2025-03-25T08:02:43Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-03-25T09:27:22Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4780#issuecomment-2750627272)
 
 Well, yes LongTimeout could help.
 However usually it's just Timeout and this is enough.
@@ -94,6 +105,9 @@ PASS:
 2025-03-25T08:02:42.049277268Z stderr F I0325 08:02:42.047805       1 event.go:389] "Event occurred" logger="job-controller" object="e2e-rsqd6/test-job" fieldPath="" kind="Job" apiVersion="batch/v1" type="Normal" reason="SuccessfulCreate" message="Created pod: test-job-kqtw7"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-25T09:37:19Z
+### 2025-03-25T09:37:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4780#issuecomment-2750653978)
 
 I guess we mostly care about eventual consistency. In a distributed system some patches might fail and be retried, or some events may take long to propagate leading to retries. So, I would not worry in e2e tests as long as it works eventually.
+
+- 2025-03-25T10:08:58Z · @mszadkow referenced in PR [#4785](https://github.com/kubernetes-sigs/kueue/pull/4785)
+- 2025-03-25T10:32:35Z · @k8s-ci-robot closed this (completed)

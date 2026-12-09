@@ -1,30 +1,31 @@
-# Issue #9178: [Flaky e2e]  MultiKueue when Creating a multikueue admission check Should sync a LeaderWorkerSet and run replicas on worker cluster
-
-**Summary**: [Flaky e2e]  MultiKueue when Creating a multikueue admission check Should sync a LeaderWorkerSet and run replicas on worker cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9178
-
-**Last updated**: 2026-02-17T09:27:13Z
-
+---
+kind: issue
+number: 9178
+title: "[Flaky e2e]  MultiKueue when Creating a multikueue admission check Should sync a LeaderWorkerSet and run replicas on worker cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9178"
+state: closed
+state_reason: completed
+author: sohankunkerkar
+author_association: MEMBER
+created: 2026-02-12T16:08:07Z
+updated: 2026-02-17T09:27:13Z
+closed: 2026-02-17T09:27:13Z
+labels: ["kind/bug", "kind/flake", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["olekzabl", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9201]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Created**: 2026-02-12T16:08:07Z
-- **Updated**: 2026-02-17T09:27:13Z
-- **Closed**: 2026-02-17T09:27:13Z
-- **Labels**: `kind/bug`, `kind/flake`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #9178: [Flaky e2e]  MultiKueue when Creating a multikueue admission check Should sync a LeaderWorkerSet and run replicas on worker cluster
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 End To End MultiKueue Suite: kindest/node:v1.35.0: [It] MultiKueue when Creating a multikueue admission check Should sync a LeaderWorkerSet and run replicas on worker cluster
@@ -47,8 +48,15 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/multikueue/e2e_test.go:
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:48:29Z
+- 2026-02-12T16:08:08Z · @sohankunkerkar labels: added `kind/bug`, `kind/flake`
+- 2026-02-12T16:08:58Z · @sohankunkerkar referenced in PR [#9172](https://github.com/kubernetes-sigs/kueue/pull/9172)
+- 2026-02-13T06:29:57Z · @sohankunkerkar referenced in PR [#9201](https://github.com/kubernetes-sigs/kueue/pull/9201)
+
+### 2026-02-16T10:48:29Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9178#issuecomment-3907761012)
 
 /area multikueue
+
+- 2026-02-16T10:48:31Z · @k8s-ci-robot labels: added `area/multikueue`
+- 2026-02-17T09:27:13Z · @k8s-ci-robot closed this (completed)

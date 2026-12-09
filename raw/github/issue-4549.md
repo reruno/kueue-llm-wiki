@@ -1,27 +1,31 @@
-# Issue #4549: TAS: add test cases for multiple podsets to TestFindTopologyAssignment
-
-**Summary**: TAS: add test cases for multiple podsets to TestFindTopologyAssignment
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4549
-
-**Last updated**: 2025-08-13T13:27:12Z
-
+---
+kind: issue
+number: 4549
+title: "TAS: add test cases for multiple podsets to TestFindTopologyAssignment"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4549"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-11T07:41:24Z
+updated: 2025-08-13T13:27:12Z
+closed: 2025-08-13T13:27:12Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["Horiodino"]
+participants: ["Horiodino", "mimowo", "PBundyra"]
+mentioned: ["pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4710]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-11T07:41:24Z
-- **Updated**: 2025-08-13T13:27:12Z
-- **Closed**: 2025-08-13T13:27:12Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@Horiodino](https://github.com/Horiodino)
-- **Comments**: 4
+# Issue #4549: TAS: add test cases for multiple podsets to TestFindTopologyAssignment
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,36 +37,26 @@ To cover full logic of the exposed function `FindTopologyAssignment` at this lev
 
 This was discussed in the thread: https://github.com/kubernetes-sigs/kueue/pull/4200#discussion_r1950941580
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-11T07:42:05Z
+- 2025-03-11T07:41:24Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-03-11T07:42:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4549#issuecomment-2713006729)
 
 cc @tenzen-y @PBundyra
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-03-17T12:33:20Z
+### 2025-03-17T12:33:20Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4549#issuecomment-2729326438)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-15T12:39:20Z
+- 2025-03-17T12:33:23Z · @k8s-ci-robot assigned @Horiodino
+- 2025-03-20T11:36:33Z · @Horiodino referenced in PR [#4710](https://github.com/kubernetes-sigs/kueue/pull/4710)
+- 2025-06-15T12:39:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4549#issuecomment-2973777840)
+- 2025-06-15T12:39:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-06-16T13:35:57Z
+### 2025-06-16T13:35:57Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4549#issuecomment-2976691763)
 
 /remove-lifecycle stale
+
+- 2025-06-16T13:35:59Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-13T13:27:12Z · @k8s-ci-robot closed this (completed)

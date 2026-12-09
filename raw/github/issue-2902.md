@@ -1,31 +1,31 @@
-# Issue #2902: Flaky Job controller interacting with scheduler Should schedule updated job and update the workload
-
-**Summary**: Flaky Job controller interacting with scheduler Should schedule updated job and update the workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2902
-
-**Last updated**: 2024-09-02T15:09:16Z
-
+---
+kind: issue
+number: 2902
+title: "Flaky Job controller interacting with scheduler Should schedule updated job and update the workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2902"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-08-26T12:18:12Z
+updated: 2024-09-02T15:09:16Z
+closed: 2024-09-02T15:09:16Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["alculquicondor", "mbobrovskyi", "mszadkow", "tenzen-y"]
+mentioned: ["mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2938]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-08-26T12:18:12Z
-- **Updated**: 2024-09-02T15:09:16Z
-- **Closed**: 2024-09-02T15:09:16Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #2902: Flaky Job controller interacting with scheduler Should schedule updated job and update the workload
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -88,12 +88,20 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/directory/pull-kueue-test
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-26T12:44:30Z
+- 2024-08-26T12:18:12Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-08-26T12:44:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2902#issuecomment-2310125212)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-08-26T14:16:09Z
+- 2024-08-26T12:44:32Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-08-26T14:16:09Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2902#issuecomment-2310327997)
 
 /assign @mszadkow
+
+- 2024-08-26T14:16:11Z · @k8s-ci-robot assigned @mszadkow
+- 2024-08-30T11:52:15Z · @mszadkow referenced in PR [#2938](https://github.com/kubernetes-sigs/kueue/pull/2938)
+- 2024-09-02T15:09:17Z · @k8s-ci-robot closed this (completed)

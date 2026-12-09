@@ -1,26 +1,31 @@
-# Issue #2393: Flaky test: Kueuectl List when List ClusterQueue when List Workloads Should print workloads list with paging
-
-**Summary**: Flaky test: Kueuectl List when List ClusterQueue when List Workloads Should print workloads list with paging
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2393
-
-**Last updated**: 2024-06-10T15:36:28Z
-
+---
+kind: issue
+number: 2393
+title: "Flaky test: Kueuectl List when List ClusterQueue when List Workloads Should print workloads list with paging"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2393"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-06-10T15:32:34Z
+updated: 2024-06-10T15:36:28Z
+closed: 2024-06-10T15:36:26Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-06-10T15:32:34Z
-- **Updated**: 2024-06-10T15:36:28Z
-- **Closed**: 2024-06-10T15:36:26Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #2393: Flaky test: Kueuectl List when List ClusterQueue when List Workloads Should print workloads list with paging
 
 ## Description
-
 
 **What happened**:
 
@@ -61,32 +66,26 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/kueuectl/list_t
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-10T15:32:48Z
+- 2024-06-10T15:32:34Z · @mimowo labels: added `kind/bug`
+
+### 2024-06-10T15:32:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2393#issuecomment-2158671499)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-10T15:32:56Z
+- 2024-06-10T15:32:50Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-06-10T15:32:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2393#issuecomment-2158671783)
 
 cc @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-10T15:36:23Z
+- 2024-06-10T15:33:17Z · @mimowo referenced in PR [#2392](https://github.com/kubernetes-sigs/kueue/pull/2392)
+
+### 2024-06-10T15:36:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2393#issuecomment-2158679663)
 
 /close
 as duplicate of https://github.com/kubernetes-sigs/kueue/issues/2353
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-10T15:36:27Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2393#issuecomment-2158679663):
-
->/close
->as duplicate of https://github.com/kubernetes-sigs/kueue/issues/2353
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-10T15:36:26Z · @k8s-ci-robot closed this (completed)
+- 2024-06-10T15:36:27Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2393#issuecomment-2158679912)

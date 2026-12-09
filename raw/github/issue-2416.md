@@ -1,23 +1,29 @@
-# Issue #2416: JobSet fails to create when MultiKueue enabled and ClusterQueue does not exist
-
-**Summary**: JobSet fails to create when MultiKueue enabled and ClusterQueue does not exist
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2416
-
-**Last updated**: 2024-06-17T16:10:35Z
-
+---
+kind: issue
+number: 2416
+title: "JobSet fails to create when MultiKueue enabled and ClusterQueue does not exist"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2416"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-06-17T08:33:12Z
+updated: 2024-06-17T16:10:35Z
+closed: 2024-06-17T16:10:35Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "vladikkuzn"]
+mentioned: ["vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2425]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-06-17T08:33:12Z
-- **Updated**: 2024-06-17T16:10:35Z
-- **Closed**: 2024-06-17T16:10:35Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 1
+# Issue #2416: JobSet fails to create when MultiKueue enabled and ClusterQueue does not exist
 
 ## Description
 
@@ -46,8 +52,16 @@ Here is the [code](https://github.com/kubernetes-sigs/kueue/blob/8b217c67c6cfb2a
 
 Tested on Kueue 0.7.0. It has been noticed when working on https://github.com/kubernetes-sigs/kueue/pull/2401
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-17T08:33:32Z
+- 2024-06-17T08:33:12Z · @mimowo labels: added `kind/bug`
+
+### 2024-06-17T08:33:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2416#issuecomment-2172682632)
 
 /assign @vladikkuzn
+
+- 2024-06-17T08:33:34Z · @k8s-ci-robot assigned @vladikkuzn
+- 2024-06-17T08:57:59Z · @vladikkuzn referenced in PR [#2401](https://github.com/kubernetes-sigs/kueue/pull/2401)
+- 2024-06-17T13:37:07Z · @vladikkuzn referenced in PR [#2425](https://github.com/kubernetes-sigs/kueue/pull/2425)
+- 2024-06-17T16:10:35Z · @k8s-ci-robot closed this (completed)
+- 2024-06-18T07:13:53Z · @trasc referenced in PR [#2433](https://github.com/kubernetes-sigs/kueue/pull/2433)

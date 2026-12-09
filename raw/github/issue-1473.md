@@ -1,27 +1,31 @@
-# Issue #1473: Add in-scope/out-scope subsections to SECURITY-INSIGHTS.yml
-
-**Summary**: Add in-scope/out-scope subsections to SECURITY-INSIGHTS.yml
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1473
-
-**Last updated**: 2024-09-18T15:46:12Z
-
+---
+kind: issue
+number: 1473
+title: "Add in-scope/out-scope subsections to SECURITY-INSIGHTS.yml"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1473"
+state: closed
+state_reason: completed
+author: psschwei
+author_association: MEMBER
+created: 2023-12-15T21:35:58Z
+updated: 2026-07-20T06:54:12Z
+closed: 2026-07-20T06:54:12Z
+labels: ["help wanted", "kind/cleanup", "sig/release"]
+milestone: null
+assignees: []
+participants: ["iacker", "psschwei", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [13069]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@psschwei](https://github.com/psschwei)
-- **Created**: 2023-12-15T21:35:58Z
-- **Updated**: 2024-09-18T15:46:12Z
-- **Closed**: —
-- **Labels**: `help wanted`, `kind/cleanup`, `sig/release`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #1473: Add in-scope/out-scope subsections to SECURITY-INSIGHTS.yml
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 `#SecuritySlam`
 
@@ -35,108 +39,41 @@ Adding this section will improve the project's score on the CLOMonitor site.
 
 /sig release
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-14T22:07:52Z
+- 2023-12-15T21:35:58Z · @psschwei labels: added `kind/cleanup`
+- 2023-12-15T21:36:01Z · @k8s-ci-robot labels: added `sig/release`
+- 2024-03-14T22:07:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-1998561899)
+- 2024-03-14T22:07:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T22:55:12Z
+### 2024-03-14T22:55:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-1998612156)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-12T23:13:53Z
+- 2024-03-14T22:55:14Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-06-12T23:13:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-2164043812)
+- 2024-06-12T23:13:56Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-13T17:00:47Z
+### 2024-06-13T17:00:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-2166282737)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-09-11T17:40:32Z
+- 2024-06-13T17:00:49Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-09-11T17:40:32Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-2344302193)
+- 2024-09-11T17:40:35Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-18T15:46:08Z
+### 2024-09-18T15:46:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-2358829365)
 
 /remove-lifecycle stale
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-09-18T15:46:10Z
+- 2024-09-18T15:46:10Z · @k8s-ci-robot (bot): @tenzen-y: This request has been marked as needing help from a contributor. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there a… · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-2358829438)
+- 2024-09-18T15:46:10Z · @k8s-ci-robot labels: added `help wanted`; removed `lifecycle/stale`
+- 2026-06-30T23:19:23Z · @iacker referenced in PR [#12669](https://github.com/kubernetes-sigs/kueue/pull/12669)
 
-@tenzen-y: 
-	This request has been marked as needing help from a contributor.
+### 2026-06-30T23:31:39Z · @iacker commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1473#issuecomment-4848770580)
 
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
+I've opened #12669 to add the `in-scope` and `out-of-scope` subsections to the `vulnerability-reporting` section, scoped to Kueue's controller-manager and webhooks, multi-tenant isolation across ClusterQueues/LocalQueues/Cohorts, the shipped RBAC/Helm defaults, and the optional KueueViz dashboard, with Kubernetes-core issues delegated to the upstream security process. Feedback on the exact reporting scope from a maintainer would be very welcome.
 
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-help` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1473):
-
->/remove-lifecycle stale
->/help
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-07-15T10:49:00Z · @iacker referenced in PR [#13069](https://github.com/kubernetes-sigs/kueue/pull/13069)
+- 2026-07-20T06:54:12Z · @kubernetes-prow closed this (completed)

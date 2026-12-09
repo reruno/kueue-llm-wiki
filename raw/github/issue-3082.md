@@ -1,31 +1,31 @@
-# Issue #3082: After the Jobs are stopped, Job PodTemplate Labels are not restored only during unit testing
-
-**Summary**: After the Jobs are stopped, Job PodTemplate Labels are not restored only during unit testing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3082
-
-**Last updated**: 2024-10-02T15:19:51Z
-
+---
+kind: issue
+number: 3082
+title: "After the Jobs are stopped, Job PodTemplate Labels are not restored only during unit testing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3082"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-09-17T19:03:29Z
+updated: 2024-10-02T15:19:51Z
+closed: 2024-10-02T15:19:32Z
+labels: ["kind/support"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mszadkow", "tenzen-y"]
+mentioned: ["mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-09-17T19:03:29Z
-- **Updated**: 2024-10-02T15:19:51Z
-- **Closed**: 2024-10-02T15:19:32Z
-- **Labels**: `kind/support`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 5
+# Issue #3082: After the Jobs are stopped, Job PodTemplate Labels are not restored only during unit testing
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Only during unit testing, the Job PodTemplate Labels (`.spec.template.labels`) are not restored. 
@@ -52,17 +52,21 @@ We verify if those labels (.spec.template.labels) are restored only during the i
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-09-18T09:04:26Z
+- 2024-09-17T19:03:29Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-09-18T09:04:26Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3082#issuecomment-2357906106)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-09-19T10:46:23Z
+- 2024-09-18T09:04:28Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-09-19T10:46:23Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3082#issuecomment-2360646389)
 
 @tenzen-y please have a look at my explanation here: https://github.com/kubernetes-sigs/kueue/pull/3081/files#r1766613892
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-02T15:19:27Z
+### 2024-10-02T15:19:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3082#issuecomment-2388954127)
 
 > @tenzen-y please have a look at my explanation here: https://github.com/kubernetes-sigs/kueue/pull/3081/files#r1766613892
 
@@ -70,26 +74,12 @@ As I commented the above PR, this is my misunderstanding.
 @mszadkow Thank you for the investigation, again!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-02T15:19:33Z
+- 2024-10-02T15:19:32Z · @k8s-ci-robot closed this (completed)
+- 2024-10-02T15:19:33Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3082#issuecomment-2388954309)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3082#issuecomment-2388954127):
-
->> @tenzen-y please have a look at my explanation here: https://github.com/kubernetes-sigs/kueue/pull/3081/files#r1766613892
->
->As I commented the above PR, this is my misunderstanding. 
->@mszadkow Thank you for the investigation, again!
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-02T15:19:46Z
+### 2024-10-02T15:19:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3082#issuecomment-2388954895)
 
 /remove-kind bug
 /kind support
+
+- 2024-10-02T15:19:50Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`

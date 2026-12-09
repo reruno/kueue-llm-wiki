@@ -1,26 +1,31 @@
-# Issue #6554: TAS: support balanced placement
-
-**Summary**: TAS: support balanced placement
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6554
-
-**Last updated**: 2025-11-13T07:17:39Z
-
+---
+kind: issue
+number: 6554
+title: "TAS: support balanced placement"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6554"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-08-12T08:20:34Z
+updated: 2025-11-13T07:17:39Z
+closed: 2025-11-13T07:17:39Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["mimowo", "mwysokin", "pajakd", "tenzen-y", "YamasouA"]
+mentioned: ["klueska", "mimowo", "mwysokin", "pajakd", "pbundyra", "tenzen-y", "yamasoua"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6851]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-08-12T08:20:34Z
-- **Updated**: 2025-11-13T07:17:39Z
-- **Closed**: 2025-11-13T07:17:39Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 11
+# Issue #6554: TAS: support balanced placement
 
 ## Description
-
 
 **What would you like to be added**:
 
@@ -45,18 +50,20 @@ We can introduce the new policy behind an Alpha feature gate to collect feedback
 
 To optimize performance by balancing the counts of Pods when possible.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-12T08:20:49Z
+- 2025-08-12T08:20:35Z · @mimowo labels: added `kind/feature`
+
+### 2025-08-12T08:20:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3178247394)
 
 cc @mwysokin @tenzen-y @PBundyra
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-12T08:30:17Z
+### 2025-08-12T08:30:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3178293102)
 
 Basically, LGTM. Actually, I requested a similar profile, previously, for Inference workloads.
 What is the key difference from the previous TASProfileLeastFreeCapacity profile?
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-08-12T15:26:52Z
+### 2025-08-12T15:26:52Z · @mwysokin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3179837495)
 
 @tenzen-y The main motivation is to provide great default experience for GB200. According to our internal research the difference in performance is really significant based on whether compact placement (BestFit) or some kind of Balanced/Symmetrical placement is used. Some NCCL primitives seem to be really sensitive to how many host network interfaces are available in multi-NVL72 setups and cross-rack traffic. This of course comes at a price of cluster fragmentation that's why we should probably start with the feature hidden behind a feature flag and if we see some positive feedback we could maybe allow to configure placement policies at the topology level to support heterogenous clusters. I can imagine that future hardware architectures are going to be more and more convoluted. WDYT?
 
@@ -76,10 +83,9 @@ Some examples of what we currently think this should behave like:
   [[0, 15, 10]]
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-13T15:27:06Z
+### 2025-08-13T15:27:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3184390389)
 
 > [@tenzen-y](https://github.com/tenzen-y) The main motivation is to provide great default experience for GB200. According to our internal research the difference in performance is really significant based on whether compact placement (BestFit) or some kind of Balanced/Symmetrical placement is used. Some NCCL primitives are really sensitive to how many host network interfaces are available and . This of course come at a price of cluster fragmentation that's why we should probably start with the feature hidden behind a feature flag and if we see some positive feedback we could maybe allow to configure placement policies at the topology level to support heterogenous clusters. I can imagine that future hardware architectures are going to be more and more convoluted. WDYT?
-
 
 @mwysokin Thank you for sharing an interesting performance problem for GB200. I didn't know that the GB200 interconnect architecture does not have full bisection bandwidth. Does that mean GB200 has oversubsdcibed bandwidth, right?
 Anyway, I'm fine with introducing new TAS profile and FG to enable / disable the profile across cluster-wise, first.
@@ -88,7 +94,7 @@ Anyway, I'm fine with introducing new TAS profile and FG to enable / disable the
 
 That makes sense. Let's consider that as another feature request. I think we could consider that as a finegrained Topology Assignment Algorithm per Workload as opposed to the current cluster-wide one.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-08-13T16:16:00Z
+### 2025-08-13T16:16:00Z · @mwysokin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3184566384)
 
 > [@mwysokin](https://github.com/mwysokin) Thank you for sharing an interesting performance problem for GB200. I didn't know that the GB200 interconnect architecture does not have full bisection bandwidth. Does that mean GB200 has oversubsdcibed bandwidth, right? Anyway, I'm fine with introducing new TAS profile and FG to enable / disable the profile across cluster-wise, first.
 
@@ -102,7 +108,7 @@ Maybe @klueska could shed some light on it. I think he's involved in GB200 and D
 
 SGTM 🖖
 
-### Comment by [@YamasouA](https://github.com/YamasouA) — 2025-08-24T12:06:28Z
+### 2025-08-24T12:06:28Z · @YamasouA commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3218055904)
 
 Hello, I'd like to work on this feature.
 
@@ -112,7 +118,9 @@ I have no experience of KEP, so, I may not be the right person for this, if we n
 
 /assign
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-08-25T20:20:53Z
+- 2025-08-24T12:06:30Z · @k8s-ci-robot assigned @YamasouA
+
+### 2025-08-25T20:20:53Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3221623776)
 
 So in order not to duplicate the effort AFAIK @pajakd is already working on it. I'm not sure why he's not assigned to the task. Maybe both of you could figure out how to divide the scope of this task and work on it together?
 
@@ -120,7 +128,7 @@ There're also multiple follow-ups to this particular task ready to be grabbed li
 
 Or we could compare both solutions  and potentially take best parts from both but I'm not sure if you'd be interested in that.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T09:32:46Z
+### 2025-08-26T09:32:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3223381234)
 
 > Hello, I'd like to work on this feature.
 > 
@@ -130,7 +138,7 @@ Or we could compare both solutions  and potentially take best parts from both bu
 
 @YamasouA Thank you for your interest in this issue. This issue requires much deeper Kueue knowledge based on code. So, this might not match for the first-time contributor. I would like to offer to start with a non-difficult issue.
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-08-26T12:38:49Z
+### 2025-08-26T12:38:49Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3224009877)
 
 Hi as @mwysokin wrote. I already started some work on this (sorry for not assigning myself to it). I hope it is fine @YamasouA 
 
@@ -138,7 +146,9 @@ I'm happy to share the task but I would like to provide the first implementation
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T12:43:47Z
+- 2025-08-26T12:38:52Z · @k8s-ci-robot assigned @pajakd
+
+### 2025-08-26T12:43:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3224027764)
 
 > Hi as [@mwysokin](https://github.com/mwysokin) wrote. I already started some work on this (sorry for not assigning myself to it). I hope it is fine [@YamasouA](https://github.com/YamasouA)
 > 
@@ -148,8 +158,14 @@ I'm happy to share the task but I would like to provide the first implementation
 
 @pajakd Could you update KEP as well?
 
-### Comment by [@YamasouA](https://github.com/YamasouA) — 2025-08-26T14:45:41Z
+### 2025-08-26T14:45:41Z · @YamasouA commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3224482396)
 
 Please let me know if there is anything I can help with.
 
 /unassign
+
+- 2025-08-26T14:45:42Z · @k8s-ci-robot unassigned @YamasouA
+- 2025-09-16T10:51:36Z · @pajakd referenced in PR [#6851](https://github.com/kubernetes-sigs/kueue/pull/6851)
+- 2025-09-26T12:55:26Z · @mimowo referenced in issue [#4570](https://github.com/kubernetes-sigs/kueue/issues/4570)
+- 2025-11-13T07:17:39Z · @k8s-ci-robot closed this (completed)
+- 2026-02-07T08:41:55Z · @Huang-Wei referenced in issue [#9046](https://github.com/kubernetes-sigs/kueue/issues/9046)

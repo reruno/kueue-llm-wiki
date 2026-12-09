@@ -1,30 +1,34 @@
-# Issue #659: Release v0.3.0
-
-**Summary**: Release v0.3.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/659
-
-**Last updated**: 2023-04-06T21:35:05Z
-
+---
+kind: issue
+number: 659
+title: "Release v0.3.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/659"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-03-23T19:37:02Z
+updated: 2023-04-06T21:35:05Z
+closed: 2023-04-06T21:35:04Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk"]
+mentioned: ["arangogutierrez", "kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 10
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-03-23T19:37:02Z
-- **Updated**: 2023-04-06T21:35:05Z
-- **Closed**: 2023-04-06T21:35:04Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 8
+# Issue #659: Release v0.3.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] All [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal
 - [x] Verify that the changelog in this issue is up-to-date
 - [x] For major or minor releases (v$MAJ.$MIN.0), create a new release branch.
@@ -66,57 +70,54 @@ Please do not remove items from the checklist
       This ensures that the devel builds on the `main` branch will have a meaningful version number.
 - [x] Close this issue
 
-
-## Changelog
+#### Changelog
 
 https://github.com/kubernetes-sigs/kueue/blob/main/CHANGELOG/CHANGELOG-0.3.md#v030
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-23T19:37:32Z
+- 2023-03-23T19:37:03Z · @alculquicondor assigned @alculquicondor
+- 2023-03-23T19:37:03Z · @alculquicondor assigned @denkensk
+- 2023-03-23T19:37:03Z · @alculquicondor assigned @ArangoGutierrez
+- 2023-03-23T19:37:04Z · @alculquicondor assigned @ahg-g
+
+### 2023-03-23T19:37:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1481786366)
 
 only awaiting on #654
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2023-04-06T13:54:57Z
+- 2023-03-30T12:22:28Z · @alculquicondor referenced in GoogleCloudPlatform/kubernetes-engine-samples PR [#536](https://github.com/GoogleCloudPlatform/kubernetes-engine-samples/pull/536)
+- 2023-04-03T20:13:26Z · @rbarberop referenced in GoogleCloudPlatform/kubernetes-engine-samples PR [#534](https://github.com/GoogleCloudPlatform/kubernetes-engine-samples/pull/534)
+- 2023-04-05T15:35:30Z · @ArangoGutierrez referenced in PR [#675](https://github.com/kubernetes-sigs/kueue/pull/675)
+
+### 2023-04-06T13:54:57Z · @denkensk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499102930)
 
 LGTM
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-06T18:18:55Z
+### 2023-04-06T18:18:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499448087)
 
 Now awaiting for #681, but otherwise ready to roll!
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2023-04-06T18:22:25Z
+### 2023-04-06T18:22:25Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499452951)
 
 Wonderful! A very exciting milestone :)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-06T18:30:52Z
+### 2023-04-06T18:30:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499461281)
 
 cc @kerthcet @ArangoGutierrez
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-06T20:20:25Z
+- 2023-04-06T19:50:51Z · @alculquicondor referenced in PR [#683](https://github.com/kubernetes-sigs/kueue/pull/683)
+
+### 2023-04-06T20:20:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499574128)
 
 Image is building in the bot
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-06T21:35:00Z
+- 2023-04-06T21:18:37Z · @alculquicondor referenced in PR [#685](https://github.com/kubernetes-sigs/kueue/pull/685)
+
+### 2023-04-06T21:35:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499655803)
 
 https://github.com/kubernetes-sigs/kueue/releases/tag/v0.3.0 :partying_face: 
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-04-06T21:35:05Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499655803):
-
->https://github.com/kubernetes-sigs/kueue/releases/tag/v0.3.0 :partying_face: 
->
->/close
->
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-04-06T21:35:04Z · @k8s-ci-robot closed this (completed)
+- 2023-04-06T21:35:05Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/659#issuecomment-1499655880)

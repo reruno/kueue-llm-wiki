@@ -1,27 +1,31 @@
-# Issue #6496: Metric measuring how long a workload is pending at head of CQ
-
-**Summary**: Metric measuring how long a workload is pending at head of CQ
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6496
-
-**Last updated**: 2025-09-18T19:29:47Z
-
+---
+kind: issue
+number: 6496
+title: "Metric measuring how long a workload is pending at head of CQ"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6496"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-08-07T13:03:21Z
+updated: 2025-09-18T19:29:47Z
+closed: 2025-09-18T19:29:46Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["amy"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-08-07T13:03:21Z
-- **Updated**: 2025-09-18T19:29:47Z
-- **Closed**: 2025-09-18T19:29:46Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #6496: Metric measuring how long a workload is pending at head of CQ
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Related to: https://github.com/kubernetes-sigs/kueue/issues/6143
@@ -42,26 +46,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-18T19:29:41Z
+- 2025-08-07T13:03:23Z · @amy labels: added `kind/feature`
+- 2025-08-07T13:04:11Z · @amy referenced in issue [#6143](https://github.com/kubernetes-sigs/kueue/issues/6143)
+
+### 2025-09-18T19:29:41Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6496#issuecomment-3309308685)
 
 /close 
 
 Thought about it some more and its not a particularly useful stat
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-18T19:29:47Z
-
-@amy: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6496#issuecomment-3309308685):
-
->/close 
->
->Thought about it some more and its not a particularly useful stat
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-18T19:29:46Z · @k8s-ci-robot closed this (completed)
+- 2025-09-18T19:29:47Z · @k8s-ci-robot (bot): @amy: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6496#issuecomment-3309309042)
+- 2026-07-28T00:20:51Z · @amy referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)

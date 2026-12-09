@@ -1,27 +1,31 @@
-# Issue #5814: Helm: Support for specifying nodeSelector and tolerations for all Kueue components
-
-**Summary**: Helm: Support for specifying nodeSelector and tolerations for all Kueue components
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5814
-
-**Last updated**: 2025-07-03T07:37:26Z
-
+---
+kind: issue
+number: 5814
+title: "Helm: Support for specifying nodeSelector and tolerations for all Kueue components"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5814"
+state: closed
+state_reason: completed
+author: zmalik
+author_association: MEMBER
+created: 2025-06-30T12:59:01Z
+updated: 2025-07-03T07:37:26Z
+closed: 2025-07-03T07:37:26Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y", "zmalik"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5820]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@zmalik](https://github.com/zmalik)
-- **Created**: 2025-06-30T12:59:01Z
-- **Updated**: 2025-07-03T07:37:26Z
-- **Closed**: 2025-07-03T07:37:26Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #5814: Helm: Support for specifying nodeSelector and tolerations for all Kueue components
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Support for specifying nodeSelector and tolerations for all Kueue components
@@ -33,7 +37,6 @@ Support for specifying nodeSelector and tolerations for all Kueue components
 
 **Resource partitioning**: In shared clusters, it’s critical to isolate Kueue’s scheduling engine from user workloads; nodeSelector/tolerations let you pin Kueue to a specific node pool.
 
-
 This enhancement requires the following artifacts:
 
 - [ ] Design doc
@@ -42,19 +45,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-30T13:07:09Z
+- 2025-06-30T12:59:03Z · @zmalik labels: added `kind/feature`
+
+### 2025-06-30T13:07:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5814#issuecomment-3019085736)
 
 Do you assume Kueue Helm chart?
 
-### Comment by [@zmalik](https://github.com/zmalik) — 2025-06-30T13:09:52Z
+### 2025-06-30T13:09:52Z · @zmalik commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5814#issuecomment-3019094169)
 
 > Do you assume Kueue Helm chart?
 
 Yes, that enhancement should be scoped to the official Kueue Helm chart. I was looking at the deployment templates under charts/kueue/templates (for example, manager/manager.yaml at https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/templates/manager/manager.yaml),
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-30T13:13:31Z
+### 2025-06-30T13:13:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5814#issuecomment-3019109377)
 
 > > Do you assume Kueue Helm chart?
 > 
@@ -63,16 +68,21 @@ Yes, that enhancement should be scoped to the official Kueue Helm chart. I was l
 That sounds good to me.
 /retitle Helm: Support for specifying nodeSelector and tolerations for all Kueue components
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-30T13:16:28Z
+- 2025-06-30T13:13:34Z · @k8s-ci-robot changed the title from "support for specifying nodeSelector and tolerations for all Kueue components"
+
+### 2025-06-30T13:16:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5814#issuecomment-3019119774)
 
 +1, and thank you folks for clarifying this is about helm
 
-### Comment by [@zmalik](https://github.com/zmalik) — 2025-06-30T13:41:28Z
+### 2025-06-30T13:41:28Z · @zmalik commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5814#issuecomment-3019212675)
 
 I’d be happy to draft a PR with a possible fix. Would that be helpful?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-30T13:48:11Z
+### 2025-06-30T13:48:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5814#issuecomment-3019236843)
 
 > I’d be happy to draft a PR with a possible fix. Would that be helpful?
 
 Feel free to submit PR. We're happy to review it!
+
+- 2025-06-30T15:29:48Z · @zmalik referenced in PR [#5820](https://github.com/kubernetes-sigs/kueue/pull/5820)
+- 2025-07-03T07:37:26Z · @k8s-ci-robot closed this (completed)

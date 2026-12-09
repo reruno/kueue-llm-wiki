@@ -1,27 +1,31 @@
-# Issue #1737: Optimize integration test suite
-
-**Summary**: Optimize integration test suite
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1737
-
-**Last updated**: 2024-03-05T13:24:45Z
-
+---
+kind: issue
+number: 1737
+title: "Optimize integration test suite"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1737"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-02-14T17:28:36Z
+updated: 2024-03-05T13:24:45Z
+closed: 2024-03-05T13:24:43Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["gabesaba"]
+participants: ["alculquicondor", "gabesaba", "mimowo"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-02-14T17:28:36Z
-- **Updated**: 2024-03-05T13:24:45Z
-- **Closed**: 2024-03-05T13:24:43Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba)
-- **Comments**: 11
+# Issue #1737: Optimize integration test suite
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -44,9 +48,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-16T12:37:31Z
+- 2024-02-14T17:28:36Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-02-16T12:37:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1948315444)
 
 Maybe we could start by optimizing the longest suites
 ```
@@ -90,15 +96,20 @@ This is 17min total currently.
 
 The winner is `Scheduler with WaitForPodsReady Suite`. Probably due to the use of sleeps to exceed the timeouts. Maybe the sleep time can be optimized, or we can move some of the scenarios to unit tests as suggested, maybe both strategies.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-16T14:31:45Z
+### 2024-02-16T14:31:45Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1948487514)
 
 /assign @mimowo
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-02-20T09:55:51Z
+- 2024-02-16T14:31:46Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-02-20T09:55:51Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1953851807)
 
 /assign
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-02-21T12:07:03Z
+- 2024-02-20T09:55:52Z · @k8s-ci-robot assigned @gabesaba
+- 2024-02-20T10:33:03Z · @mimowo unassigned @mimowo
+
+### 2024-02-21T12:07:03Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1956509955)
 
 I tested running specs within suites in parallel by adding the flag [-procs=N](https://onsi.github.io/ginkgo/#spec-parallelization) at commit fa96518c293473480b0d1f45f642af23e433302e, running on a n2d-standard-48. Times below are in seconds.
 Suite / Parallelism | N=1 | N=2 | N=4 | N=8 | N=16
@@ -129,29 +140,32 @@ Given that the the speedup with more parallelism is marginal, and that the [test
 
 At higher parallelism (N=32), I encountered the suite failing due to file descriptors being exhausted while running the Multikueue Suite; there is the risk that this will be an issue at lower parallelism in the integration test environment.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-21T12:45:38Z
+### 2024-02-21T12:45:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1956576493)
 
 Nice results! I'm yet wondering if we are safe to run them in parallel, because some resources like CQ are global. I suppose in that case we are running multiple API servers, and etcds at different ports, can you confirm? Running multiple api servers and etcds could probably explain why we run out of file descriptors at high N. If we are safe, and the environments are disjoint, then N=4 sounds as a reasonable choice.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-02-21T15:19:16Z
+### 2024-02-21T15:19:16Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1956917373)
 
 I confirmed: we are running multiple API servers and etcds on different ports.
 
 Regarding the fds running out, I looked deeper and found that Ginkgo will run BeforeSuite for each process, even if there are more processes than specs. In the [Multikueue suite's BeforeSuite](https://github.com/kubernetes-sigs/kueue/blob/fa96518c293473480b0d1f45f642af23e433302e/test/integration/multikueue/suite_test.go#L110-L114), we create 3 api servers/etcds for each process, so it's easy to imagine how we ran out of fds when N=32.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-21T15:53:01Z
+### 2024-02-21T15:53:01Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1957047297)
 
 Can you upload a PR to see how it behaves in the bot?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-21T15:53:15Z
+### 2024-02-21T15:53:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1957048501)
 
 Right, in that case making the suites run in parallel is no-brainer :) Getting down to 6min will be a win. I would just suggest to make it parameterized and feel free to submit a PR. Also, we may check if it is possible to have a separate log artifact per suite / or process.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-03-05T08:57:38Z
+- 2024-02-21T15:55:03Z · @gabesaba referenced in PR [#1761](https://github.com/kubernetes-sigs/kueue/pull/1761)
+- 2024-03-04T16:08:45Z · @gabesaba referenced in kubernetes/test-infra PR [#32150](https://github.com/kubernetes/test-infra/pull/32150)
+
+### 2024-03-05T08:57:38Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1978255495)
 
 Looked at recent successful runs. Down from 10m11s (n=13) to 8m51s (n=12) after increasing requests/limits in https://github.com/kubernetes/test-infra/pull/32150
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-05T13:24:39Z
+### 2024-03-05T13:24:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1978771704)
 
 It sounds like that's as far as we'll get with increased limits.
 
@@ -159,20 +173,7 @@ Let's leave this here. Thanks!
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-05T13:24:44Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1978771704):
-
->It sounds like that's as far as we'll get with increased limits.
->
->Let's leave this here. Thanks!
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-03-05T13:24:43Z · @k8s-ci-robot closed this (completed)
+- 2024-03-05T13:24:44Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1737#issuecomment-1978771856)
+- 2024-03-06T12:17:44Z · @gabesaba referenced in kubernetes/test-infra PR [#32174](https://github.com/kubernetes/test-infra/pull/32174)
+- 2024-09-09T07:13:53Z · @mimowo referenced in issue [#2993](https://github.com/kubernetes-sigs/kueue/issues/2993)

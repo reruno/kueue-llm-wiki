@@ -1,30 +1,34 @@
-# Issue #9951: Release v0.17.0
-
-**Summary**: Release v0.17.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9951
-
-**Last updated**: 2026-04-01T09:24:56Z
-
+---
+kind: issue
+number: 9951
+title: "Release v0.17.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9951"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-17T16:24:39Z
+updated: 2026-04-01T09:24:56Z
+closed: 2026-04-01T09:20:43Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-17T16:24:39Z
-- **Updated**: 2026-04-01T09:24:56Z
-- **Closed**: 2026-04-01T09:20:43Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 6
+# Issue #9951: Release v0.17.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -37,7 +41,7 @@ Please do not remove items from the checklist
 - [x] Update the release branch:
   - [x] Ensure there are no unstaged changes in your directory (the script adds everything)
   - [x] Run `./hack/releasing/prepare_pull.sh --target release $VERSION`
-  - [x] Wait for this PR to merge #10235 <!-- example #211 #214 -->
+  - [x] Wait for this PR to merge #10235 
 - [x] An OWNER creates a signed tag
   - [x] pull the release branch after PR from previous step merged
   - [x] run
@@ -59,7 +63,7 @@ Please do not remove items from the checklist
 - [x] Promote images and Helm Charts to production:
   - [x] Run `./hack/releasing/wait_for_images.sh $VERSION` to await for the staging images.
   - [x] Run `./hack/releasing/promote_pull.sh $VERSION` to submit the promotion PR
-  - [x] Wait for the PR to be merged kubernetes/k8s.io#9284 <!-- example kubernetes/k8s.io#7899 -->
+  - [x] Wait for the PR to be merged kubernetes/k8s.io#9284 
   - [x] Run: `./hack/releasing/wait_for_images.sh --prod $VERSION` to verify that the promoted images are available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
       Link: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.17.0
@@ -67,13 +71,13 @@ Please do not remove items from the checklist
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] Update the `main` branch :
   - [ ] for each release:
-    - [ ] update the changelog <!-- example #9578 -->
+    - [ ] update the changelog 
   - [x] for only the latest release:
     - [x] Run `./hack/releasing/prepare_pull.sh --target main $VERSION`
     - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/10238
     - [x] Cherry-pick the pull request onto the `website` branch
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] For a major or minor release, prepare the repo for the next version:
   - [x] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -83,12 +87,11 @@ Please do not remove items from the checklist
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
         https://github.com/kubernetes/test-infra/pull/36746
   - [x] Create the presubmits and the periodic jobs for the next patch release: kubernetes/test-infra#36745
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [x] Drop CI Jobs for testing the out-of-support branch: kubernetes/test-infra#36745
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.16.0`:
@@ -297,25 +300,35 @@ Changes since `v0.16.0`:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-17T16:25:24Z
+- 2026-03-17T16:24:40Z · @mimowo assigned @mimowo
+- 2026-03-17T16:24:40Z · @mimowo assigned @tenzen-y
+
+### 2026-03-17T16:25:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9951#issuecomment-4076276973)
 
 The original tentative plan: https://github.com/kubernetes-sigs/kueue/issues/8829
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-17T16:26:16Z
+- 2026-03-17T16:26:01Z · @mimowo referenced in issue [#8829](https://github.com/kubernetes-sigs/kueue/issues/8829)
+
+### 2026-03-17T16:26:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9951#issuecomment-4076283106)
 
 The release is planned for 30th March
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-31T07:51:46Z
+### 2026-03-31T07:51:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9951#issuecomment-4160633067)
 
 LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-31T10:10:23Z
+### 2026-03-31T10:10:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9951#issuecomment-4161477187)
 
 LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-31T11:40:25Z
+- 2026-03-31T10:15:22Z · @tenzen-y referenced in PR [#10235](https://github.com/kubernetes-sigs/kueue/pull/10235)
+- 2026-03-31T10:15:41Z · @tenzen-y referenced in PR [#10236](https://github.com/kubernetes-sigs/kueue/pull/10236)
+- 2026-03-31T11:18:19Z · @tenzen-y referenced in kubernetes/k8s.io PR [#9281](https://github.com/kubernetes/k8s.io/pull/9281)
+- 2026-03-31T11:22:49Z · @tenzen-y referenced in kubernetes/k8s.io PR [#9284](https://github.com/kubernetes/k8s.io/pull/9284)
+
+### 2026-03-31T11:40:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9951#issuecomment-4162016020)
 
 ```shell
 Images:
@@ -347,7 +360,11 @@ Charts:
     sha256:cdfa1b38a5e54f179295d73e2f17ca19c87bac0470f17b62a272ef5d7b81f1bb
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-31T14:17:29Z
+- 2026-03-31T11:42:47Z · @tenzen-y referenced in PR [#10238](https://github.com/kubernetes-sigs/kueue/pull/10238)
+- 2026-03-31T14:11:23Z · @tenzen-y referenced in kubernetes/test-infra PR [#36745](https://github.com/kubernetes/test-infra/pull/36745)
+- 2026-03-31T14:15:29Z · @tenzen-y referenced in kubernetes/test-infra PR [#36746](https://github.com/kubernetes/test-infra/pull/36746)
+
+### 2026-03-31T14:17:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9951#issuecomment-4162994633)
 
 We will change milestones in the following PRs:
 
@@ -355,3 +372,5 @@ We will change milestones in the following PRs:
 - https://github.com/kubernetes-sigs/kueue/pull/10239
 - https://github.com/kubernetes-sigs/kueue/pull/10238
 - https://github.com/kubernetes-sigs/kueue/pull/10240
+
+- 2026-04-01T09:20:43Z · @mimowo closed this (completed)

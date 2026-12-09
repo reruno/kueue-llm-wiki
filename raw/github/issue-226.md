@@ -1,23 +1,29 @@
-# Issue #226: Rename image to registry.k8s.io/kueue/kueue
-
-**Summary**: Rename image to registry.k8s.io/kueue/kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/226
-
-**Last updated**: 2022-05-09T19:44:34Z
-
+---
+kind: issue
+number: 226
+title: "Rename image to registry.k8s.io/kueue/kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/226"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-04-20T15:01:27Z
+updated: 2022-05-09T19:44:34Z
+closed: 2022-05-09T19:44:34Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["ArangoGutierrez"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez"]
+mentioned: ["arangogutierrez"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [255]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-04-20T15:01:27Z
-- **Updated**: 2022-05-09T19:44:34Z
-- **Closed**: 2022-05-09T19:44:34Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@ArangoGutierrez](https://github.com/ArangoGutierrez)
-- **Comments**: 3
+# Issue #226: Rename image to registry.k8s.io/kueue/kueue
 
 ## Description
 
@@ -29,19 +35,24 @@ Rename images from `k8s.gcr.io/kueue/kueue` to `registry.k8s.io/kueue/kueue` for
 
 https://groups.google.com/a/kubernetes.io/g/dev/c/DYZYNQ_A6_c/m/oD9_Q8Q9AAAJ?utm_medium=email&utm_source=footer
 
-## Discussion
+## Timeline
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-05-07T17:23:29Z
+- 2022-04-20T15:01:27Z · @alculquicondor labels: added `kind/cleanup`
+- 2022-04-20T15:02:05Z · @alculquicondor referenced in issue [#222](https://github.com/kubernetes-sigs/kueue/issues/222)
+
+### 2022-05-07T17:23:29Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/226#issuecomment-1120245047)
 
 /assign @ArangoGutierrez 
 
 Eduardo, do you want to take this one?
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-05-09T13:58:03Z
+- 2022-05-07T17:23:30Z · @k8s-ci-robot assigned @ArangoGutierrez
+
+### 2022-05-09T13:58:03Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/226#issuecomment-1121137610)
 
 Hey sure, an easy one to return after a long PTO
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-05-09T14:41:55Z
+### 2022-05-09T14:41:55Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/226#issuecomment-1121194943)
 
 Step 1, verify:
 
@@ -65,3 +76,6 @@ Step 1, verify:
     ]
 }
 ```
+
+- 2022-05-09T14:55:15Z · @ArangoGutierrez referenced in PR [#255](https://github.com/kubernetes-sigs/kueue/pull/255)
+- 2022-05-09T19:44:34Z · @k8s-ci-robot closed this (completed)

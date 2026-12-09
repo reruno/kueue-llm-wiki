@@ -1,23 +1,29 @@
-# Issue #9414: Add an option to E2E_MODE=dev to skip rebuild (and re-install) of Kueue
-
-**Summary**: Add an option to E2E_MODE=dev to skip rebuild (and re-install) of Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9414
-
-**Last updated**: 2026-03-10T06:57:10Z
-
+---
+kind: issue
+number: 9414
+title: "Add an option to E2E_MODE=dev to skip rebuild (and re-install) of Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9414"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-23T09:43:20Z
+updated: 2026-03-10T06:57:10Z
+closed: 2026-03-10T06:57:10Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["reruno"]
+participants: ["mbobrovskyi", "mimowo", "reruno"]
+mentioned: ["irvingmg", "reruno"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9753]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-23T09:43:20Z
-- **Updated**: 2026-03-10T06:57:10Z
-- **Closed**: 2026-03-10T06:57:10Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@reruno](https://github.com/reruno)
-- **Comments**: 4
+# Issue #9414: Add an option to E2E_MODE=dev to skip rebuild (and re-install) of Kueue
 
 ## Description
 
@@ -33,33 +39,27 @@ This will be useful when we are done with code and need to repeat multiple times
 
 This will save time in that case.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-23T09:43:33Z
+- 2026-02-23T09:43:21Z · @mimowo labels: added `kind/cleanup`
+
+### 2026-02-23T09:43:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9414#issuecomment-3943674629)
 
 cc @IrvingMg
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-05T09:38:42Z
+- 2026-02-23T09:46:29Z · @mimowo changed the title from "Add SKIP_REBUILD=true option to E2E_MODE=dev to skip rebuild of Kueue"
+
+### 2026-03-05T09:38:42Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9414#issuecomment-4003728945)
 
 /assign @reruno
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-05T09:38:45Z
+- 2026-03-05T09:38:45Z · @k8s-ci-robot (bot): @mbobrovskyi: GitHub didn't allow me to assign the following users: reruno. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on… · [link](https://github.com/kubernetes-sigs/kueue/issues/9414#issuecomment-4003729327)
 
-@mbobrovskyi: GitHub didn't allow me to assign the following users: reruno.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9414#issuecomment-4003728945):
-
->/assign @reruno
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@reruno](https://github.com/reruno) — 2026-03-05T09:41:19Z
+### 2026-03-05T09:41:19Z · @reruno commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9414#issuecomment-4003745401)
 
 /assign @reruno
+
+- 2026-03-05T09:41:21Z · @k8s-ci-robot assigned @reruno
+- 2026-03-09T10:47:21Z · @reruno referenced in PR [#9753](https://github.com/kubernetes-sigs/kueue/pull/9753)
+- 2026-03-10T06:57:10Z · @k8s-ci-robot closed this (completed)
+- 2026-04-17T10:37:20Z · @reruno referenced in kubernetes/org issue [#6300](https://github.com/kubernetes/org/issues/6300)

@@ -1,27 +1,31 @@
-# Issue #3809: Add validation to `config.waitForPodsReady`
-
-**Summary**: Add validation to `config.waitForPodsReady`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3809
-
-**Last updated**: 2025-09-08T16:59:30Z
-
+---
+kind: issue
+number: 3809
+title: "Add validation to `config.waitForPodsReady`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3809"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-12-11T10:31:55Z
+updated: 2025-09-08T16:59:30Z
+closed: 2025-09-08T16:59:30Z
+labels: ["kind/feature", "good first issue", "help wanted"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6755]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-12-11T10:31:55Z
-- **Updated**: 2025-09-08T16:59:30Z
-- **Closed**: 2025-09-08T16:59:30Z
-- **Labels**: `kind/feature`, `good first issue`, `help wanted`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #3809: Add validation to `config.waitForPodsReady`
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Add validation for WaitForPodsReady that asserts `timeout`, `blockAdmission` and `requeuingStrategy` are defined only if `enable` is set to True
@@ -38,108 +42,55 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-11T10:40:29Z
+- 2024-12-11T10:31:55Z · @PBundyra labels: added `kind/feature`
+
+### 2024-12-11T10:40:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2535486772)
 
 Hm, not sure about that. What about the use case that an admin has the feature configured and just wants to disable it temporarily and reenable quickly with the same config.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-11T13:07:41Z
+### 2024-12-11T13:07:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2535943996)
 
 We already checked the waitForPodsReady only when the waitForPodsReady is enabled here: https://github.com/kubernetes-sigs/kueue/blob/d85a79b81c906d1d17197f8d560ba11d018223ac/pkg/config/validation.go#L118-L120
 
 So, I was not sure this validation motivation.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-11T14:06:00Z
+### 2024-12-11T14:06:00Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2536081870)
 
 Do we give any feedback to a user in case they configured the rest of the fields, but forgot to switch the `enable` field?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-11T14:20:11Z
+### 2024-12-11T14:20:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2536134127)
 
 I don't think we do, maybe we could leave some useful log or use a warning.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-11T14:23:14Z
+### 2024-12-11T14:23:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2536141754)
 
 > maybe we could leave some useful log or use a warning.
 
 +1
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-11T14:40:01Z
+- 2025-03-11T14:40:01Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2714579457)
+- 2025-03-11T14:40:04Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-12T14:44:37Z
+### 2025-03-12T14:44:37Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2718138252)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-10T15:01:17Z
+- 2025-03-12T14:44:40Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-06-10T15:01:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2959605068)
+- 2025-06-10T15:01:19Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-06-12T08:20:59Z
+### 2025-06-12T08:20:59Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2965611923)
 
 /remove-lifecycle stale
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-06-12T08:21:55Z
+- 2025-06-12T08:21:01Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`; removed `lifecycle/stale`
+
+### 2025-06-12T08:21:55Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2965614607)
 
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-12T08:21:58Z
-
-@PBundyra: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://www.kubernetes.dev/docs/guide/help-wanted/#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3809):
-
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-12T08:21:58Z · @k8s-ci-robot (bot): @PBundyra: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any… · [link](https://github.com/kubernetes-sigs/kueue/issues/3809#issuecomment-2965614701)
+- 2025-09-08T13:23:50Z · @Saumya40-codes referenced in PR [#6755](https://github.com/kubernetes-sigs/kueue/pull/6755)
+- 2025-09-08T16:59:30Z · @k8s-ci-robot closed this (completed)

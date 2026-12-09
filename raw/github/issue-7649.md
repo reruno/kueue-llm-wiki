@@ -1,23 +1,29 @@
-# Issue #7649: Kueue is suspending JobSet that isn't supposed to manage
-
-**Summary**: Kueue is suspending JobSet that isn't supposed to manage
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7649
-
-**Last updated**: 2025-11-19T13:14:01Z
-
+---
+kind: issue
+number: 7649
+title: "Kueue is suspending JobSet that isn't supposed to manage"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7649"
+state: closed
+state_reason: completed
+author: "MaysaMacedo"
+author_association: MEMBER
+created: 2025-11-13T17:44:13Z
+updated: 2025-11-19T13:14:01Z
+closed: 2025-11-19T13:14:01Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["MaysaMacedo"]
+participants: ["kannon92", "MaysaMacedo", "mimowo"]
+mentioned: ["kannon92", "mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7703]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@MaysaMacedo](https://github.com/MaysaMacedo)
-- **Created**: 2025-11-13T17:44:13Z
-- **Updated**: 2025-11-19T13:14:01Z
-- **Closed**: 2025-11-19T13:14:01Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@MaysaMacedo](https://github.com/MaysaMacedo)
-- **Comments**: 13
+# Issue #7649: Kueue is suspending JobSet that isn't supposed to manage
 
 ## Description
 
@@ -195,23 +201,27 @@ When `manageJobsWithoutQueueName: true` is not specified, the jobs are not suspe
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-11-13T17:44:29Z
+- 2025-11-13T17:44:14Z · @MaysaMacedo labels: added `kind/bug`
+
+### 2025-11-13T17:44:29Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3528981456)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-13T18:00:42Z
+- 2025-11-13T17:44:31Z · @k8s-ci-robot assigned @MaysaMacedo
+
+### 2025-11-13T18:00:42Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529042069)
 
 Could you display the jobs that get created also?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-13T18:01:50Z
+### 2025-11-13T18:01:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529047079)
 
 cc @mimowo @tenzen-y @mbobrovskyi 
 
 Curious if you all have any ideas on what could be going wrong?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T19:04:17Z
+### 2025-11-13T19:04:17Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529278780)
 
 It seems this code suspends the Job https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobframework/reconciler.go#L365-L384
 
@@ -221,12 +231,12 @@ However, I would expect the Reconcile for Job to be skipped earlier, right here:
 
 However, this code is under ManagedJobsNamespaceSelectorAlwaysRespected, can you check the feature gate is enabled in your env?
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-11-13T19:20:01Z
+### 2025-11-13T19:20:01Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529344725)
 
 @mimowo the featuregate is not enabled as I was trying with 0.14.4.
 I'm not sure I follow why we should have it enabled for a scenario where we have `manageJobsWithoutQueueName` enabled + namespace skipped on `managedJobsNamespaceSelector`.
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-11-13T19:25:57Z
+### 2025-11-13T19:25:57Z · @MaysaMacedo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529374348)
 
 I was checking the KEP about `ManagedJobsNamespaceSelectorAlwaysRespected` and it mentions:
 
@@ -239,7 +249,7 @@ This doesn't reflect what I noticed.
 
 [github.com/kubernetes-sigs/kueue/blob/main/keps/3589-manage-jobs-selectively/README.md?plain=1#L104-L106](https://github.com/kubernetes-sigs/kueue/blob/main/keps/3589-manage-jobs-selectively/README.md?plain=1#L104-L106)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T19:38:13Z
+### 2025-11-13T19:38:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529417723)
 
 > @mimowo the featuregate is not enabled as I was trying with 0.14.4.
 
@@ -250,7 +260,7 @@ Please try enabling and see if this helps.
 Enabling the feature gate is required to step into https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobframework/reconciler.go#L325-L328
 When the feature gate is disabled the code below executes, resulting in the event you observe "Kueue managed child job suspended" (in the issue description)
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-13T19:39:36Z
+### 2025-11-13T19:39:36Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529422237)
 
 Yea I think we are probably hitting a unrelated bug.
 
@@ -306,7 +316,7 @@ We do not want to fall into in this case.
 	}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T19:41:00Z
+### 2025-11-13T19:41:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529426286)
 
 > This doesn't reflect what I noticed.
 > [github.com/kubernetes-sigs/kueue/blob/main/keps/3589-manage-jobs-selectively/README.md?plain=1#L104-L106](https://github.com/kubernetes-sigs/kueue/blob/main/keps/3589-manage-jobs-selectively/README.md?plain=1#L104-L106)
@@ -315,15 +325,14 @@ Yeah, the KEP focused on the simple scenarios I think, but we missed the hierarc
 
 If this is confirmed, we could consider backporting the enablement of the feature gate as a bugfix.
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-11-13T21:05:54Z
+### 2025-11-13T21:05:54Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529712801)
 
 @mimowo with `ManagedJobsNamespaceSelectorAlwaysRespected: true` on 0.14.4 we don't hit the issue.
 We also don't hit the issue with @kannon92's suggestion.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-13T21:24:21Z
+### 2025-11-13T21:24:21Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3529769020)
 
 > If this is confirmed, we could consider backporting the enablement of the feature gate as a bugfix.
-
 
 TBH I don't like the idea of backporting enabling alpha feature gates. 
 
@@ -331,10 +340,13 @@ For Openshift Kueue we would prefer this feature gate to be enabled in 0.14 but 
 
 My proposal would be to add a e2e test that verifies this works. Apply my suggestion (move check before toplevel Job) and carry that PR to 0.14 and 0.13.
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-11-13T23:45:53Z
+### 2025-11-13T23:45:53Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3530208401)
 
 @kannon92 That makes sense to me. Let's see what @mimowo thinks.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-14T07:35:17Z
+### 2025-11-14T07:35:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7649#issuecomment-3531330001)
 
 the proposal from @kannon92 to scope the code changes to bugfix sounds even better to me, plus e2e test
+
+- 2025-11-18T14:32:30Z · @MaysaMacedo referenced in PR [#7703](https://github.com/kubernetes-sigs/kueue/pull/7703)
+- 2025-11-19T13:14:02Z · @k8s-ci-robot closed this (completed)

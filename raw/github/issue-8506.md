@@ -1,30 +1,31 @@
-# Issue #8506: LWS RBACs are missing
-
-**Summary**: LWS RBACs are missing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8506
-
-**Last updated**: 2026-01-10T03:49:39Z
-
+---
+kind: issue
+number: 8506
+title: "LWS RBACs are missing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8506"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-01-09T17:17:03Z
+updated: 2026-01-10T03:49:39Z
+closed: 2026-01-10T03:49:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kannon92"]
+participants: ["kannon92", "mimowo", "tenzen-y"]
+mentioned: ["huang-wei"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8513]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-01-09T17:17:03Z
-- **Updated**: 2026-01-10T03:49:39Z
-- **Closed**: 2026-01-10T03:49:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kannon92](https://github.com/kannon92)
-- **Comments**: 3
+# Issue #8506: LWS RBACs are missing
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -50,18 +51,25 @@ The same as other integrations, LWS RBAC manifests are published.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-09T17:17:25Z
+- 2026-01-09T17:17:05Z · @tenzen-y labels: added `kind/bug`
+
+### 2026-01-09T17:17:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8506#issuecomment-3729865031)
 
 Thank you for reporting this problem @Huang-Wei 👍
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-09T17:39:37Z
+### 2026-01-09T17:39:37Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8506#issuecomment-3729933253)
 
 Thank you for reporting! It would be great to fix for the next patch releases
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-09T20:52:45Z
+- 2026-01-09T20:52:28Z · @kannon92 referenced in PR [#8513](https://github.com/kubernetes-sigs/kueue/pull/8513)
+
+### 2026-01-09T20:52:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8506#issuecomment-3730534083)
 
 /assign
 
 Opened up #8513
+
+- 2026-01-09T20:52:48Z · @k8s-ci-robot assigned @kannon92
+- 2026-01-10T03:49:40Z · @k8s-ci-robot closed this (completed)

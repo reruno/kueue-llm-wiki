@@ -1,27 +1,31 @@
-# Issue #4151: Replace pkg/util/maps and pkg/util/slices with standard maps and slices libs
-
-**Summary**: Replace pkg/util/maps and pkg/util/slices with standard maps and slices libs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4151
-
-**Last updated**: 2025-02-11T10:34:03Z
-
+---
+kind: issue
+number: 4151
+title: "Replace pkg/util/maps and pkg/util/slices with standard maps and slices libs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4151"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-02-05T13:04:43Z
+updated: 2025-02-11T10:34:03Z
+closed: 2025-02-11T10:34:03Z
+labels: ["good first issue", "help wanted", "kind/cleanup"]
+milestone: null
+assignees: ["adarshagrawal38"]
+participants: ["adarshagrawal38", "kannon92", "tenzen-y"]
+mentioned: ["kannon92", "mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4170]
+reactions: 2
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-02-05T13:04:43Z
-- **Updated**: 2025-02-11T10:34:03Z
-- **Closed**: 2025-02-11T10:34:03Z
-- **Labels**: `good first issue`, `help wanted`, `kind/cleanup`
-- **Assignees**: [@adarshagrawal38](https://github.com/adarshagrawal38)
-- **Comments**: 5
+# Issue #4151: Replace pkg/util/maps and pkg/util/slices with standard maps and slices libs
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 We would like to replace Kueue [`utilmaps`](https://github.com/kubernetes-sigs/kueue/tree/9faabed5096f8b754373971bfffa343e3ba14d9f/pkg/util/maps) and [`utilslices`](https://github.com/kubernetes-sigs/kueue/tree/9faabed5096f8b754373971bfffa343e3ba14d9f/pkg/util/slices) with Go standard maps and slices libraries as much as possible.
@@ -33,48 +37,25 @@ So, when we introduce some standard libs, we need to adapt our related codes to 
 
 Standard libraries allow us to reduce the maintenance costs.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-02-06T01:31:54Z
+- 2025-02-05T13:04:43Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-02-06T01:31:54Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4151#issuecomment-2638405868)
 
 /help
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-02-06T01:31:57Z
+- 2025-02-06T01:31:57Z · @k8s-ci-robot (bot): @kannon92: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any… · [link](https://github.com/kubernetes-sigs/kueue/issues/4151#issuecomment-2638406127)
+- 2025-02-06T01:31:57Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@kannon92: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4151):
-
->/help
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@adarshagrawal38](https://github.com/adarshagrawal38) — 2025-02-06T07:03:00Z
+### 2025-02-06T07:03:00Z · @adarshagrawal38 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4151#issuecomment-2638996645)
 
 /assign
 
-### Comment by [@adarshagrawal38](https://github.com/adarshagrawal38) — 2025-02-07T05:24:02Z
+- 2025-02-06T07:03:03Z · @k8s-ci-robot assigned @adarshagrawal38
+
+### 2025-02-07T05:24:02Z · @adarshagrawal38 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4151#issuecomment-2641974750)
 
 Hi @tenzen-y @kannon92 @mbobrovskyi 
 
@@ -85,7 +66,7 @@ at this location: https://github.com/kubernetes-sigs/kueue/blob/9faabed5096f8b75
 
 Am I heading in the right direction?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-07T11:32:14Z
+### 2025-02-07T11:32:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4151#issuecomment-2642675562)
 
 > Hi [@tenzen-y](https://github.com/tenzen-y) [@kannon92](https://github.com/kannon92) [@mbobrovskyi](https://github.com/mbobrovskyi)
 > 
@@ -104,3 +85,6 @@ I meant that wondering if we can directly convert our function to standard lib.
 For example, we have [`Keys`](https://github.com/kubernetes-sigs/kueue/blob/9faabed5096f8b754373971bfffa343e3ba14d9f/pkg/util/maps/maps.go#L73), but standard lib provides [`Keys`](https://pkg.go.dev/maps#Keys) as well.
 
 So, I never want to mention replacing `utilmaps.NewSyncMap` with Go map.
+
+- 2025-02-07T11:56:17Z · @adarshagrawal38 referenced in PR [#4170](https://github.com/kubernetes-sigs/kueue/pull/4170)
+- 2025-02-11T10:34:03Z · @k8s-ci-robot closed this (completed)

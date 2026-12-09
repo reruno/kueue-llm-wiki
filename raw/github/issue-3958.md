@@ -1,23 +1,29 @@
-# Issue #3958: Kueue (v0.10.0) does not run in a restricted security namespace even though it could
-
-**Summary**: Kueue (v0.10.0) does not run in a restricted security namespace even though it could
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3958
-
-**Last updated**: 2025-01-13T20:19:14Z
-
+---
+kind: issue
+number: 3958
+title: "Kueue (v0.10.0) does not run in a restricted security namespace even though it could"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3958"
+state: closed
+state_reason: completed
+author: "rhaps0dy"
+author_association: CONTRIBUTOR
+created: 2025-01-10T22:32:40Z
+updated: 2025-01-13T20:19:14Z
+closed: 2025-01-13T20:19:14Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kannon92", "mimowo", "rhaps0dy"]
+mentioned: ["alculquicondor", "mimowo", "rhaps0dy", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@rhaps0dy](https://github.com/rhaps0dy)
-- **Created**: 2025-01-10T22:32:40Z
-- **Updated**: 2025-01-13T20:19:14Z
-- **Closed**: 2025-01-13T20:19:14Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3958: Kueue (v0.10.0) does not run in a restricted security namespace even though it could
 
 ## Description
 
@@ -50,26 +56,30 @@ Deploy kueue v0.10.0 using the Helm chart in a restricted security namespace. Ma
         drop: ["ALL"]
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-11T01:19:34Z
+- 2025-01-10T22:32:40Z · @rhaps0dy labels: added `kind/bug`
+
+### 2025-01-11T01:19:34Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3958#issuecomment-2584980324)
 
 https://github.com/kubernetes-sigs/kueue/pull/3925
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-11T02:01:45Z
+### 2025-01-11T02:01:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3958#issuecomment-2585000712)
 
 Potential duplicate: https://github.com/kubernetes-sigs/kueue/issues/3850
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2025-01-13T15:00:03Z
+### 2025-01-13T15:00:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3958#issuecomment-2587339163)
 
 cc @mimowo @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-13T15:34:09Z
+### 2025-01-13T15:34:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3958#issuecomment-2587447860)
 
 Actually, in 0.11 we drop `kube-rbac-proxy` completely. 
 
 As for restricting capabilities this looks indeed like a duplicate as mentioned above. @rhaps0dy is the PR https://github.com/kubernetes-sigs/kueue/pull/3925 covering the issue?
 
-### Comment by [@rhaps0dy](https://github.com/rhaps0dy) — 2025-01-13T20:19:14Z
+### 2025-01-13T20:19:14Z · @rhaps0dy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3958#issuecomment-2588112793)
 
 Yep, PR #3925 covers it. I left a comment there that maybe should be addressed, but otherwise I'm happy.
+
+- 2025-01-13T20:19:14Z · @rhaps0dy closed this (completed)

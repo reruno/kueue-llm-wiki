@@ -1,27 +1,31 @@
-# Issue #3880: Add configuration parameters to kueue-viz backend (listen-port, logs, verbosity, etc...)
-
-**Summary**: Add configuration parameters to kueue-viz backend (listen-port, logs, verbosity, etc...)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3880
-
-**Last updated**: 2026-10-23T12:23:52Z
-
+---
+kind: issue
+number: 3880
+title: "Add configuration parameters to kueue-viz backend (listen-port, logs, verbosity, etc...)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3880"
+state: closed
+state_reason: completed
+author: akram
+author_association: MEMBER
+created: 2024-12-18T12:26:30Z
+updated: 2026-10-23T12:23:52Z
+closed: 2026-10-23T12:23:52Z
+labels: ["kind/feature", "good first issue", "help wanted", "area/dashboard"]
+milestone: null
+assignees: ["manidharanupoju24"]
+participants: ["akram", "lekaf974", "manidharanupoju24", "mimowo", "schnell3526", "SD-13", "Smuger", "vihaan-that"]
+mentioned: ["akram", "lekaf974", "sd-13", "smuger"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4178, 16522]
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@akram](https://github.com/akram)
-- **Created**: 2024-12-18T12:26:30Z
-- **Updated**: 2026-10-23T12:23:52Z
-- **Closed**: 2026-10-23T12:23:52Z
-- **Labels**: `kind/feature`, `good first issue`, `help wanted`, `area/dashboard`
-- **Assignees**: [@manidharanupoju24](https://github.com/manidharanupoju24)
-- **Comments**: 15
+# Issue #3880: Add configuration parameters to kueue-viz backend (listen-port, logs, verbosity, etc...)
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Add configuration parameters to kueue-viz backend (listen-port, logs, verbosity, etc...)
@@ -41,44 +45,19 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@akram](https://github.com/akram) — 2024-12-18T12:28:06Z
+- 2024-12-18T12:26:30Z · @akram labels: added `kind/feature`
+
+### 2024-12-18T12:28:06Z · @akram commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2551195773)
 
 /help
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-18T12:28:09Z
+- 2024-12-18T12:28:09Z · @k8s-ci-robot (bot): @akram: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any co… · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2551195856)
+- 2024-12-18T12:28:09Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@akram: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3880):
-
->/help
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@SD-13](https://github.com/SD-13) — 2024-12-18T16:32:11Z
+### 2024-12-18T16:32:11Z · @SD-13 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2551778129)
 
 Hey @akram, I am new to this project and want to work on this issue.
 
@@ -89,13 +68,13 @@ where else we need to update to use parameter values?
 - the backend dockerfile
 - docs
 
-### Comment by [@vihaan-that](https://github.com/vihaan-that) — 2024-12-18T17:48:17Z
+### 2024-12-18T17:48:17Z · @vihaan-that commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2551932493)
 
 Dear @akram I would like to know if the issue is still up, as I want to take my chance at solving it.
 
 Thank you
 
-### Comment by [@akram](https://github.com/akram) — 2024-12-18T20:33:41Z
+### 2024-12-18T20:33:41Z · @akram commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2552218326)
 
 > Hey @akram, I am new to this project and want to work on this issue.
 > 
@@ -109,41 +88,35 @@ hi @SD-13 ,
 
 initially the default port was `8080` . You can keep this value as default or use `8181` . The thing is that, in the future we may have `kueue-viz-frontend` and  `kueue-viz-backend` live in the same pod, so they must use different ports. `frontend` already uses `8080` as a default port. So, use `8181` by default for  `backend` would allow to have no configuration.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-24T11:34:30Z
+- 2025-01-04T18:29:50Z · @SD-13 referenced in PR [#3926](https://github.com/kubernetes-sigs/kueue/pull/3926)
+
+### 2025-01-24T11:34:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2612309285)
 
 /kind dashboard
 
-### Comment by [@lekaf974](https://github.com/lekaf974) — 2025-02-09T04:26:55Z
+- 2025-01-24T11:34:32Z · @k8s-ci-robot labels: added `area/dashboard`
+- 2025-02-09T04:25:03Z · @lekaf974 referenced in PR [#4178](https://github.com/kubernetes-sigs/kueue/pull/4178)
+
+### 2025-02-09T04:26:55Z · @lekaf974 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2646062800)
 
 @akram I proposed a configuration based approach with my PR can you take a look and give feedback
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-03T12:47:11Z
+- 2025-03-03T12:45:18Z · @k8s-ci-robot closed this (completed)
+
+### 2025-03-03T12:47:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2694287795)
 
 /reopen
 As the issue seems to suggest more things should be configurable that just the port.
 I will let @akram to close the issue when it can be considered done.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-03T12:47:16Z
+- 2025-03-03T12:47:16Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2694288164)
+- 2025-03-03T12:47:16Z · @k8s-ci-robot reopened this
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2694287795):
-
->/reopen
->As the issue seems to suggest more things should be configurable that just the port.
->I will let @akram to close the issue when it can be considered done.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@lekaf974](https://github.com/lekaf974) — 2025-03-05T23:53:26Z
+### 2025-03-05T23:53:26Z · @lekaf974 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-2702341412)
 
 @akram I can enhance the starting point, what would be the list of variables to handle ?
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-09-06T10:56:29Z
+### 2025-09-06T10:56:29Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-3261847401)
 
 @akram @lekaf974 
 
@@ -151,11 +124,11 @@ My PR is removing some hardcoded dashboard configuration. Should I just add your
 
 https://github.com/kubernetes-sigs/kueue/pull/6682
 
-### Comment by [@lekaf974](https://github.com/lekaf974) — 2025-09-06T13:07:24Z
+### 2025-09-06T13:07:24Z · @lekaf974 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-3262120361)
 
 @Smuger Not sure because the request which impacting more the code itself and your PR is more k8s, hlem related. But I am not deeply involve in this project to give a vlear answer
 
-### Comment by [@schnell3526](https://github.com/schnell3526) — 2026-02-04T15:35:09Z
+### 2026-02-04T15:35:09Z · @schnell3526 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-3848157647)
 
 Hi @akram @lekaf974,
 
@@ -168,13 +141,18 @@ I'm thinking of using cobra/pflag alongside the existing viper setup to support 
 
 Let me know if this approach sounds good, or if there's anything else that should be included.
 
-### Comment by [@manidharanupoju24](https://github.com/manidharanupoju24) — 2026-04-06T02:36:59Z
+### 2026-04-06T02:36:59Z · @manidharanupoju24 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-4190056885)
 
 /assign
 
-### Comment by [@manidharanupoju24](https://github.com/manidharanupoju24) — 2026-04-06T02:41:08Z
+- 2026-04-06T02:37:02Z · @k8s-ci-robot assigned @manidharanupoju24
+
+### 2026-04-06T02:41:08Z · @manidharanupoju24 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3880#issuecomment-4190069449)
 
 Hi @akram! I'm assigned to this issue. 
 The linked PR #4178 seems to have addressed the listen-port requirement.
 
 Are there remaining items still needed that I should work on? Happy to continue if so!
+
+- 2026-10-01T23:49:17Z · @asivanadi0 referenced in PR [#16522](https://github.com/kubernetes-sigs/kueue/pull/16522)
+- 2026-10-23T12:23:52Z · @kubernetes-prow closed this (completed)

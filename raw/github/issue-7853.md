@@ -1,23 +1,29 @@
-# Issue #7853: REQUEST: New membership for tukwila
-
-**Summary**: REQUEST: New membership for tukwila
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7853
-
-**Last updated**: 2025-11-24T17:36:52Z
-
+---
+kind: issue
+number: 7853
+title: "REQUEST: New membership for tukwila"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7853"
+state: closed
+state_reason: completed
+author: tukwila
+author_association: CONTRIBUTOR
+created: 2025-11-24T14:23:17Z
+updated: 2025-11-24T17:36:52Z
+closed: 2025-11-24T17:36:51Z
+labels: []
+milestone: null
+assignees: []
+participants: ["kannon92", "tukwila"]
+mentioned: ["mimowo", "tukwila", "wzshiming"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tukwila](https://github.com/tukwila)
-- **Created**: 2025-11-24T14:23:17Z
-- **Updated**: 2025-11-24T17:36:52Z
-- **Closed**: 2025-11-24T17:36:51Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #7853: REQUEST: New membership for tukwila
 
 ## Description
 
@@ -63,28 +69,17 @@ List of contributions to the Kubernetes project
 
 - https://github.com/kubernetes-sigs/kueue/pull/7751
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-24T17:36:41Z
+### 2025-11-24T17:36:41Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7853#issuecomment-3571969533)
 
 Hey, this is the not the right repo for this.
 
 You can open up an issue in https://github.com/kubernetes/org/issues for this request.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-24T17:36:46Z
+### 2025-11-24T17:36:46Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7853#issuecomment-3571969817)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-24T17:36:52Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7853#issuecomment-3571969817):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-24T17:36:51Z · @k8s-ci-robot closed this (completed)
+- 2025-11-24T17:36:52Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7853#issuecomment-3571970176)

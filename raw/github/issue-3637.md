@@ -1,27 +1,31 @@
-# Issue #3637: Provide the validation enhancements for all Jobs without queue-name as alternative of manageJobsWithoutQueueName
-
-**Summary**: Provide the validation enhancements for all Jobs without queue-name as alternative of manageJobsWithoutQueueName
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3637
-
-**Last updated**: 2025-06-26T16:21:46Z
-
+---
+kind: issue
+number: 3637
+title: "Provide the validation enhancements for all Jobs without queue-name as alternative of manageJobsWithoutQueueName"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3637"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-11-25T15:41:36Z
+updated: 2025-06-26T16:21:46Z
+closed: 2025-06-26T16:21:45Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["dgrove-oss", "tenzen-y"]
+mentioned: ["dgrove-oss"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-11-25T15:41:36Z
-- **Updated**: 2025-06-26T16:21:46Z
-- **Closed**: 2025-06-26T16:21:45Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #3637: Provide the validation enhancements for all Jobs without queue-name as alternative of manageJobsWithoutQueueName
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would like to provide the validation feature for all Jobs without queue-name (`requiredJobsWithQueueName`), which rejects the Jobs without queue-name. 
@@ -45,81 +49,34 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-25T15:41:51Z
+- 2024-11-25T15:41:36Z · @tenzen-y labels: added `kind/feature`
+
+### 2024-11-25T15:41:51Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-2498367147)
 
 This is under discussion. So, anyone can not take this one.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-02-23T16:32:13Z
+- 2024-11-25T16:27:33Z · @tenzen-y referenced in PR [#3595](https://github.com/kubernetes-sigs/kueue/pull/3595)
+- 2025-02-23T16:32:13Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-2676974668)
+- 2025-02-23T16:32:16Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-23T16:36:04Z
+### 2025-02-23T16:36:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-2676976755)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-24T16:51:54Z
+- 2025-02-23T16:36:06Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-05-24T16:51:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-2906927473)
+- 2025-05-24T16:51:56Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-05-27T14:52:50Z
+### 2025-05-27T14:52:50Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-2912827056)
 
 I think LocalQueueDefaulting provides an alternate approach to solving the UX issue.  And properly dealing with child/ancestor jobs is more complex than we realized and probably beyond the scope of a VAP.  Therefore I'd suggest closing this issue as a path we are no longer planning to pursue.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-26T15:23:49Z
+- 2025-06-26T15:23:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-3008879177)
+- 2025-06-26T15:23:53Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-26T16:21:40Z
+### 2025-06-26T16:21:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-3009048382)
 
 > I think LocalQueueDefaulting provides an alternate approach to solving the UX issue. And properly dealing with child/ancestor jobs is more complex than we realized and probably beyond the scope of a VAP. Therefore I'd suggest closing this issue as a path we are no longer planning to pursue.
 
@@ -129,23 +86,5 @@ However, as you mentioned, today's Kueue manages the nested ancestors across Job
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-26T16:21:46Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-3009048382):
-
->> I think LocalQueueDefaulting provides an alternate approach to solving the UX issue. And properly dealing with child/ancestor jobs is more complex than we realized and probably beyond the scope of a VAP. Therefore I'd suggest closing this issue as a path we are no longer planning to pursue.
->
->@dgrove-oss Good point. I wanted to remove validation and enforcing mechanisms from Kueue code base to avoid violating the Kueue principle (Kueue does not implement the overwrapping features with Kube core features and famous defact OSS tools like OPA/Gatekeeper, cluster-autoscaler).
->
->However, as you mentioned, today's Kueue manages the nested ancestors across Jobs. So, I guess that VAP can not resolve this problem. Hence, I'm closing this one for now.
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-26T16:21:45Z · @k8s-ci-robot closed this (completed)
+- 2025-06-26T16:21:46Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3637#issuecomment-3009048630)

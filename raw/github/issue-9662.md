@@ -1,27 +1,31 @@
-# Issue #9662: Migrate from Provisioning Request to Buffer API
-
-**Summary**: Migrate from Provisioning Request to Buffer API
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9662
-
-**Last updated**: 2026-10-28T16:41:04Z
-
+---
+kind: issue
+number: 9662
+title: "Migrate from Provisioning Request to Buffer API"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9662"
+state: closed
+state_reason: completed
+author: "DerekFrank"
+author_association: MEMBER
+created: 2026-03-03T22:04:32Z
+updated: 2026-10-28T16:41:04Z
+closed: 2026-10-23T17:30:08Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["44past4", "DerekFrank", "fg91", "jbtk", "kannon92", "mimowo", "nojnhuh"]
+mentioned: ["44past4", "aaronlichen", "derekfrank", "kannon92", "mwielgus", "mwysokin", "nojnhuh", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 7
+comments: 17
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@DerekFrank](https://github.com/DerekFrank)
-- **Created**: 2026-03-03T22:04:32Z
-- **Updated**: 2026-10-28T16:41:04Z
-- **Closed**: 2026-10-23T17:30:08Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 17
+# Issue #9662: Migrate from Provisioning Request to Buffer API
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -50,9 +54,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-03T22:12:38Z
+- 2026-03-03T22:04:33Z · @DerekFrank labels: added `kind/feature`
+
+### 2026-03-03T22:12:38Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-3993892296)
 
 @DerekFrank and I were discussing this.
 
@@ -68,7 +74,7 @@ We also have https://docs.google.com/document/d/1ergKWH28EpGyYVISZbqPqIBS1wN7VNh
 
 I am curious if we want to continue maintaining https://github.com/kubernetes-sigs/kueue/blob/main/apis/kueue/v1beta2/provisioningrequestconfig_types.go if autoscaling decides to go with newer APIs.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-09T15:45:58Z
+### 2026-03-09T15:45:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-4024747517)
 
 @DerekFrank thank you for the issue 👍 I'm happy to make Kueue support autoscaling with Karpenter well.
 
@@ -78,35 +84,37 @@ Let me ask some clarifying questions:
 
 cc @44past4 @mwielgus @yaroslava-serdiuk @mwysokin
 
-### Comment by [@44past4](https://github.com/44past4) — 2026-03-16T11:05:15Z
+### 2026-03-16T11:05:15Z · @44past4 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-4066867018)
 
 From what I know Capacity Buffers API can be used in a very similar way like Provisioning Request API with a buffer referencing a pod template and specifying the number of replicas. So from this perspective I believe that adding support for Capacity Buffers API in Kueue should not be that complicated and overall makes sense taking into account that both Cluster Autoscaler and Karpenter wants to support this API.
 
 What I am concerned about is the part where this issue suggests that the existing support for Provisioning Request API should be removed from Kueue while adding support for Capacity Buffers API. Assuming that Capacity Buffers API will gain in popularity and will offer implementations matching the functionality of current Provisioning Request implementations we may consider a slow depreciation of Provisioning Request API support. However in the meantime I strongly believe that Kueue should support both APIs.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-16T11:09:34Z
+### 2026-03-16T11:09:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-4066889474)
 
 Indeed, I'm happy to accept the integration for CapacityBuffers API, analogously as for ProvisioningRequests. However, dropping ProvisioningRequests integration is very long way off, if ever.
 
-### Comment by [@jbtk](https://github.com/jbtk) — 2026-05-29T14:07:16Z
+### 2026-05-29T14:07:16Z · @jbtk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-4576089532)
 
 Capacity buffers do not offer capacity check nor atomic scale up. At the moment they do not even support being ”filled in"so as soon as workload takes their place they will trigger another scale up (though there are discussions to support that)
 
-### Comment by [@nojnhuh](https://github.com/nojnhuh) — 2026-07-01T18:31:50Z
+### 2026-07-01T18:31:50Z · @nojnhuh commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-4858943411)
 
 I can start putting together an implementation.
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-01T18:36:02Z
+- 2026-07-01T18:31:53Z · @kubernetes-prow assigned @nojnhuh
+
+### 2026-07-01T18:36:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-4858974936)
 
 Awesome, we may start with a prototype to see what is feasible but I would like to have a KEP to discuss the design before merging the impl
 
-### Comment by [@DerekFrank](https://github.com/DerekFrank) — 2026-07-23T23:50:27Z
+### 2026-07-23T23:50:27Z · @DerekFrank commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-5064662366)
 
 We were thinking about having someone from the Karpenter space contribute the PR for this. @nojnhuh if you beat us to it be my guest. Pending Scheduler Driven Autoscaling providing kueue with a proper dry-run provisioning\binding API, Buffers is the right place to start, and capped buffers are a good iterative improvement
 
-### Comment by [@fg91](https://github.com/fg91) — 2026-07-24T10:48:43Z
+### 2026-07-24T10:48:43Z · @fg91 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-5069006761)
 
 The issue says "Migrate from ...". 
 
@@ -114,7 +122,7 @@ I think it would be nice if the provisioning request admission check wouldn't be
 
 https://docs.cloud.google.com/kubernetes-engine/docs/how-to/provisioningrequest
 
-### Comment by [@nojnhuh](https://github.com/nojnhuh) — 2026-07-24T18:20:23Z
+### 2026-07-24T18:20:23Z · @nojnhuh commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-5073096400)
 
 > We were thinking about having someone from the Karpenter space contribute the PR for this. @nojnhuh if you beat us to it be my guest.
 
@@ -122,55 +130,26 @@ https://docs.cloud.google.com/kubernetes-engine/docs/how-to/provisioningrequest
 
 /unassign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-23T17:27:26Z
+- 2026-07-24T18:20:25Z · @kubernetes-prow unassigned @nojnhuh
+- 2026-10-23T17:27:26Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6370778956)
+- 2026-10-23T17:27:29Z · @kubernetes-prow labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-10-23T17:30:01Z
+### 2026-10-23T17:30:01Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6370826175)
 
 /close
 
 I think its too soon to migrate ProvRequest to Buffer API. And ProvRequest is v1 so we should invest resources in getting a capacity buffer support stable.
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-10-23T17:30:09Z
+- 2026-10-23T17:30:08Z · @kubernetes-prow closed this (completed)
+- 2026-10-23T17:30:09Z · @kubernetes-prow (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6370828817)
 
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6370826175):
-
->/close
->
->I think its too soon to migrate ProvRequest to Buffer API. And ProvRequest is v1 so we should invest resources in getting a capacity buffer support stable.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-10-23T18:20:17Z
+### 2026-10-23T18:20:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6371784614)
 
 > I think its too soon to migrate ProvRequest to Buffer API. And ProvRequest is v1 so we should invest resources in getting a capacity buffer support stable.
 
 @kannon92 sure, but I think we need to have some issue to track the CapacityBuffer integration. Should we re-open this and re-title, or you prefer to open another one?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-10-23T18:58:48Z
+### 2026-10-23T18:58:48Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6372502061)
 
 > @kannon92 sure, but I think we need to have some issue to track the CapacityBuffer integration. Should we re-open this and re-title, or you prefer to open another one?
 
@@ -178,10 +157,10 @@ Capacity buffer integration seems to be a requirement for Karpenter so I think i
 
 I am not sure if/when CAS would support Capacity buffers.
 
-### Comment by [@DerekFrank](https://github.com/DerekFrank) — 2026-10-28T16:15:20Z
+### 2026-10-28T16:15:20Z · @DerekFrank commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6474315739)
 
 CAS already supports buffers
 
-### Comment by [@jbtk](https://github.com/jbtk) — 2026-10-28T16:41:04Z
+### 2026-10-28T16:41:04Z · @jbtk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9662#issuecomment-6474908298)
 
 CAS supports buffers, but the GKE CAS provisioning requests still have some features that are not supported by the buffers (and not sure whether they will be supported in the near future).

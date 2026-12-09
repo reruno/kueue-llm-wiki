@@ -1,23 +1,29 @@
-# Issue #1612: The cloudbuild doesn't include the git version and commit
-
-**Summary**: The cloudbuild doesn't include the git version and commit
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1612
-
-**Last updated**: 2024-02-07T21:21:54Z
-
+---
+kind: issue
+number: 1612
+title: "The cloudbuild doesn't include the git version and commit"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1612"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-18T20:42:34Z
+updated: 2024-02-07T21:21:54Z
+closed: 2024-02-07T20:32:19Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-18T20:42:34Z
-- **Updated**: 2024-02-07T21:21:54Z
-- **Closed**: 2024-02-07T20:32:19Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #1612: The cloudbuild doesn't include the git version and commit
 
 ## Description
 
@@ -58,9 +64,11 @@ https://storage.googleapis.com/kubernetes-jenkins/logs/post-kueue-push-images/17
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-07T09:35:11Z
+- 2024-01-18T20:42:34Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-02-07T09:35:11Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1612#issuecomment-1931640389)
 
 I see two ways to try and fix this:
 
@@ -69,13 +77,15 @@ I see two ways to try and fix this:
 
 1 is the easiest, the only downsize being that the content of the source tar will be aprox. 2x larger. If you are OK with this unhold kubernetes/test-infra#31870
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-07T16:45:34Z
+- 2024-02-07T11:52:53Z · @trasc referenced in kubernetes/test-infra PR [#31870](https://github.com/kubernetes/test-infra/pull/31870)
+
+### 2024-02-07T16:45:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1612#issuecomment-1932457409)
 
 > 1 is the easiest, the only downsize being that the content of the source tar will be aprox. 2x larger.
 
 That should be fine... The tar is not part of the final image.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-07T20:32:14Z
+### 2024-02-07T20:32:14Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1612#issuecomment-1932818324)
 
 /close
 Solved by https://github.com/kubernetes/test-infra/pull/31870
@@ -94,36 +104,10 @@ Step #0: #17 ...
 Step #0: 
 ```
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-02-07T20:32:20Z
+- 2024-02-07T20:32:19Z · @k8s-ci-robot closed this (completed)
+- 2024-02-07T20:32:20Z · @k8s-ci-robot (bot): @trasc: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1612#issuecomment-1932818441)
 
-@trasc: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1612#issuecomment-1932818324):
-
->/close
->Solved by https://github.com/kubernetes/test-infra/pull/31870
->
->https://storage.googleapis.com/kubernetes-jenkins/logs/post-kueue-push-images/1755324624721154048/artifacts/build.log
->
->```
->Step #0: 
->Step #0: #16 [linux/amd64->arm64 builder 7/7] RUN make build GO_BUILD_ENV='CGO_ENABLED=${CGO_ENABLED} GOOS=linux GOARCH=${TARGETARCH}'
->Step #0: #16 0.251 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-X 'sigs.k8s.io/kueue/pkg/version.GitVersion=v0.6.0-rc.1-38-g90fa327' -X 'sigs.k8s.io/kueue/pkg/version.GitCommit=90fa327609f86cd8e1b875e6307db28c51a22dd5'" -o bin/manager cmd/kueue/main.go
->Step #0: #16 ...
->Step #0: 
->Step #0: #17 [linux/amd64 builder 7/7] RUN make build GO_BUILD_ENV='CGO_ENABLED=${CGO_ENABLED} GOOS=linux GOARCH=${TARGETARCH}'
->Step #0: #0 0.253 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-X 'sigs.k8s.io/kueue/pkg/version.GitVersion=v0.6.0-rc.1-38-g90fa327' -X 'sigs.k8s.io/kueue/pkg/version.GitCommit=90fa327609f86cd8e1b875e6307db28c51a22dd5'" -o bin/manager cmd/kueue/main.go
->Step #0: #17 ...
->Step #0: 
->```
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-07T21:21:53Z
+### 2024-02-07T21:21:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1612#issuecomment-1932955197)
 
 ```sh
 $ docker run --rm gcr.io/k8s-staging-kueue/kueue:v0.6.0-rc.2                                                     

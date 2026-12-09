@@ -1,27 +1,31 @@
-# Issue #1337: Support preemption while borrowing
-
-**Summary**: Support preemption while borrowing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1337
-
-**Last updated**: 2024-01-18T14:57:21Z
-
+---
+kind: issue
+number: 1337
+title: "Support preemption while borrowing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1337"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2023-11-16T13:58:11Z
+updated: 2024-01-18T14:57:21Z
+closed: 2024-01-18T14:57:21Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["alculquicondor", "mimowo", "yaroslava-serdiuk"]
+mentioned: ["alculquicondor", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1599]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2023-11-16T13:58:11Z
-- **Updated**: 2024-01-18T14:57:21Z
-- **Closed**: 2024-01-18T14:57:21Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 4
+# Issue #1337: Support preemption while borrowing
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,14 +47,18 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-11-16T13:58:27Z
+- 2023-11-16T13:58:11Z · @mimowo labels: added `kind/feature`
+
+### 2023-11-16T13:58:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1337#issuecomment-1814485774)
 
 cc @alculquicondor 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-16T16:10:32Z
+- 2023-11-16T13:58:29Z · @k8s-ci-robot assigned @mimowo
+
+### 2023-11-16T16:10:32Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1337#issuecomment-1814766613)
 
 I think a possible API could look like this:
 
@@ -61,12 +69,22 @@ preemption:
     priorityThreshold: 100
 ```
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2023-11-28T14:40:40Z
+### 2023-11-28T14:40:40Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1337#issuecomment-1829981653)
 
 @mimowo I would like to review this, if you don't mind
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-16T11:41:19Z
+- 2023-12-04T09:49:05Z · @mimowo referenced in PR [#1397](https://github.com/kubernetes-sigs/kueue/pull/1397)
+- 2023-12-05T13:03:40Z · @mimowo referenced in PR [#1405](https://github.com/kubernetes-sigs/kueue/pull/1405)
+- 2023-12-07T12:41:49Z · @mimowo changed the title from "Support preemption when borrowing"
+- 2023-12-20T09:52:54Z · @mimowo referenced in PR [#1498](https://github.com/kubernetes-sigs/kueue/pull/1498)
+- 2024-01-16T11:38:22Z · @mimowo referenced in issue [#1587](https://github.com/kubernetes-sigs/kueue/issues/1587)
+
+### 2024-01-16T11:41:19Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1337#issuecomment-1893576057)
 
 Remaining is the docs, but it seems we don't have a good place now. Opend the Issue as prerequisite : https://github.com/kubernetes-sigs/kueue/issues/1587
 
 EDIT: as pointed out we already have a basic docs page for preemption https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/#preemption, which can be extended for the purpose of this Issue.
+
+- 2024-01-17T15:22:17Z · @mimowo referenced in PR [#1599](https://github.com/kubernetes-sigs/kueue/pull/1599)
+- 2024-01-18T14:57:22Z · @k8s-ci-robot closed this (completed)
+- 2024-02-28T16:03:30Z · @alculquicondor referenced in PR [#1773](https://github.com/kubernetes-sigs/kueue/pull/1773)

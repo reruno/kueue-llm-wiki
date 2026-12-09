@@ -1,27 +1,31 @@
-# Issue #6473: Replace t.Context() with utiltesting.ContextWithLog(t)
-
-**Summary**: Replace t.Context() with utiltesting.ContextWithLog(t)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6473
-
-**Last updated**: 2025-08-25T14:13:11Z
-
+---
+kind: issue
+number: 6473
+title: "Replace t.Context() with utiltesting.ContextWithLog(t)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6473"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-08-05T14:27:06Z
+updated: 2025-08-25T14:13:11Z
+closed: 2025-08-25T14:13:11Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["Horiodino"]
+participants: ["Horiodino", "tenzen-y"]
+mentioned: ["gabesaba", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6657]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-08-05T14:27:06Z
-- **Updated**: 2025-08-25T14:13:11Z
-- **Closed**: 2025-08-25T14:13:11Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@Horiodino](https://github.com/Horiodino)
-- **Comments**: 2
+# Issue #6473: Replace t.Context() with utiltesting.ContextWithLog(t)
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,12 +37,20 @@ https://github.com/kubernetes-sigs/kueue/blob/083c7ff7e88cc41fef25756932cf7c239e
 
 The usage of `utiltesting.ContextWithLog(t)` allows us logging when we specify `TEST_LOG_LEVEL=8` environment variable.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-05T14:27:16Z
+- 2025-08-05T14:27:07Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-08-05T14:27:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6473#issuecomment-3155463263)
 
 cc @mimowo @gabesaba
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-08-22T15:39:18Z
+- 2025-08-05T14:30:26Z · @tenzen-y changed the title from "Replace t.Context() with utiltesting."
+
+### 2025-08-22T15:39:18Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6473#issuecomment-3214807568)
 
 /assign
+
+- 2025-08-22T15:39:20Z · @k8s-ci-robot assigned @Horiodino
+- 2025-08-23T06:58:12Z · @Horiodino referenced in PR [#6657](https://github.com/kubernetes-sigs/kueue/pull/6657)
+- 2025-08-25T14:13:11Z · @k8s-ci-robot closed this (completed)

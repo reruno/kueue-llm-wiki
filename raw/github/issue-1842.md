@@ -1,30 +1,34 @@
-# Issue #1842: Release v0.6.1
-
-**Summary**: Release v0.6.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1842
-
-**Last updated**: 2024-03-15T12:17:12Z
-
+---
+kind: issue
+number: 1842
+title: "Release v0.6.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1842"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-03-14T16:25:21Z
+updated: 2024-03-15T12:17:12Z
+closed: 2024-03-15T12:17:10Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "tenzen-y"]
+mentioned: ["alculquicondor", "astefanutti", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-03-14T16:25:21Z
-- **Updated**: 2024-03-15T12:17:12Z
-- **Closed**: 2024-03-15T12:17:10Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 11
+# Issue #1842: Release v0.6.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -78,10 +82,9 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes Since `v0.6.0`:
@@ -105,25 +108,29 @@ Changes Since `v0.6.0`:
 - Skip requeueing of Workloads when there is a status update for a ClusterQueue, saving on API calls for Workloads that were already attempted for admission. (#1832, @alculquicondor)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T16:32:16Z
+- 2024-03-14T16:25:21Z · @tenzen-y assigned @alculquicondor
+- 2024-03-14T16:25:21Z · @tenzen-y assigned @ahg-g
+- 2024-03-14T16:25:21Z · @tenzen-y assigned @tenzen-y
+
+### 2024-03-14T16:32:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1997861541)
 
 @mimowo @alculquicondor Please let me know if there is any possible issues we should include in this release.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-14T17:48:17Z
+### 2024-03-14T17:48:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998009991)
 
 Just https://github.com/kubernetes-sigs/kueue/pull/1845
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T17:57:38Z
+### 2024-03-14T17:57:38Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998025516)
 
 ~~#1846 should be included in this.~~
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-14T18:00:55Z
+### 2024-03-14T18:00:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998033113)
 
 #1846 does not affect 0.6, right?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T18:02:00Z
+### 2024-03-14T18:02:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998034957)
 
 > #1846 does not affect 0.6, right?
 
@@ -131,41 +138,33 @@ Yes, that's right. I found it by @astefanutti's comment.
 
 https://github.com/kubernetes-sigs/kueue/pull/1846#issuecomment-1998026703
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-14T19:04:26Z
+### 2024-03-14T19:04:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998163816)
 
 PTAL at release notes.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T19:10:16Z
+### 2024-03-14T19:10:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998191074)
 
 > PTAL at release notes.
 
 I removed unnecessary spaces from release notes.
 Could you perform a command to get the release note again?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-14T19:16:48Z
+### 2024-03-14T19:16:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998220288)
 
 It looks like there was only one. Updated. And #1847 as well.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T19:17:16Z
+### 2024-03-14T19:17:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1998222351)
 
 > It looks like there was only one. Updated. And #1847 as well.
 
 LGTM!
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-15T12:17:06Z
+- 2024-03-14T20:10:16Z · @alculquicondor referenced in kubernetes/k8s.io PR [#6578](https://github.com/kubernetes/k8s.io/pull/6578)
+- 2024-03-14T20:11:03Z · @alculquicondor referenced in PR [#1848](https://github.com/kubernetes-sigs/kueue/pull/1848)
+
+### 2024-03-15T12:17:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1999545050)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-15T12:17:11Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1999545050):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-03-15T12:17:10Z · @k8s-ci-robot closed this (completed)
+- 2024-03-15T12:17:11Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1842#issuecomment-1999545151)

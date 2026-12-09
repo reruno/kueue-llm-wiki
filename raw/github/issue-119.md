@@ -1,27 +1,31 @@
-# Issue #119: Handle Pod overhead added during pod admission
-
-**Summary**: Handle Pod overhead added during pod admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/119
-
-**Last updated**: 2022-04-27T18:10:12Z
-
+---
+kind: issue
+number: 119
+title: "Handle Pod overhead added during pod admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/119"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-03-15T13:20:20Z
+updated: 2022-04-27T18:10:12Z
+closed: 2022-04-27T18:10:12Z
+labels: ["kind/feature", "kind/productionization"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["ahg-g", "alculquicondor", "kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [191]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-03-15T13:20:20Z
-- **Updated**: 2022-04-27T18:10:12Z
-- **Closed**: 2022-04-27T18:10:12Z
-- **Labels**: `kind/feature`, `kind/productionization`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 1
+# Issue #119: Handle Pod overhead added during pod admission
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -33,8 +37,16 @@ However, the Pod overhead is usually added during Pod creation based on the Runt
 
 The calculations might not be accurate, depending on the Runtime class.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-03-17T10:26:33Z
+- 2022-03-15T13:20:20Z · @alculquicondor labels: added `kind/feature`
+
+### 2022-03-17T10:26:33Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/119#issuecomment-1070762077)
 
 /assign
+
+- 2022-03-17T10:26:34Z · @k8s-ci-robot assigned @kerthcet
+- 2022-04-08T15:59:45Z · @kerthcet referenced in PR [#191](https://github.com/kubernetes-sigs/kueue/pull/191)
+- 2022-04-13T02:15:11Z · @ahg-g labels: added `kind/productionization`
+- 2022-04-15T14:38:25Z · @ahg-g referenced in issue [#222](https://github.com/kubernetes-sigs/kueue/issues/222)
+- 2022-04-27T18:10:12Z · @k8s-ci-robot closed this (completed)

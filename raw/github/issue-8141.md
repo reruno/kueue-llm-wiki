@@ -1,23 +1,29 @@
-# Issue #8141: [flaky integration test] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads
-
-**Summary**: [flaky integration test] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8141
-
-**Last updated**: 2025-12-12T14:27:46Z
-
+---
+kind: issue
+number: 8141
+title: "[flaky integration test] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8141"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-09T07:32:28Z
+updated: 2025-12-12T14:27:46Z
+closed: 2025-12-12T14:27:46Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo", "sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8203]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-09T07:32:28Z
-- **Updated**: 2025-12-12T14:27:46Z
-- **Closed**: 2025-12-12T14:27:46Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 9
+# Issue #8141: [flaky integration test] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads
 
 ## Description
 
@@ -47,21 +53,29 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-09T07:32:56Z
+- 2025-12-09T07:32:29Z · @mimowo labels: added `kind/bug`
+
+### 2025-12-09T07:32:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3630782034)
 
 cc @sohankunkerkar @mbobrovskyi
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-09T13:55:54Z
+### 2025-12-09T13:55:54Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3632399735)
 
 /assign @sohankunkerkar
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T15:57:04Z
+- 2025-12-09T13:55:55Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-12-09T18:04:06Z · @sohankunkerkar referenced in PR [#8153](https://github.com/kubernetes-sigs/kueue/pull/8153)
+
+### 2025-12-10T15:57:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3637779119)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T11:57:22Z
+- 2025-12-10T15:57:07Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-12-10T16:10:51Z · @mimowo referenced in PR [#8170](https://github.com/kubernetes-sigs/kueue/pull/8170)
+
+### 2025-12-11T11:57:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3641580881)
 
 I have analyzed the logs and I think I know what is going on. When "use-all" transitions from "admitted" to "pending" (due to eviction) then it is Deleted from "cache" and added to 'queues". These operations take the "manager" lock here: https://github.com/kubernetes-sigs/kueue/blob/9ba604919ec4733cbc0f3055c98d8e93154bdcc6/pkg/controller/core/workload_controller.go#L940-L964
 
@@ -82,7 +96,7 @@ a) extending the locking in scheduler may be risky from performance perspective,
 b) I have no users reporting about it
 c) the consequences are quite limited, the "pending" workload just got admitted inverting priorities, but it can always get preempted again by "use-all" (given that "preemptor" completes)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T12:02:00Z
+### 2025-12-11T12:02:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3641597116)
 
 I'm not sure if catching the issue like this was the intention of the test. I found the PR which introduced the test https://github.com/kubernetes-sigs/kueue/pull/1866 and it seems the intention of the test was to make sure the preemption happens, not necessarily which workload gets admitted after it completes ("preemptor" only or "preemptor" and "pending").
 
@@ -92,18 +106,25 @@ Thus I'm leaning to making just test pass consistently (2.).
 
 If we get ever user bug reported then we can consider the more  advanced fix for (1.) , but I doubt given how unlikely it is, and how limited consequences are.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T12:02:11Z
+### 2025-12-11T12:02:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3641597695)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T13:36:22Z
+- 2025-12-11T12:02:12Z · @k8s-ci-robot assigned @mimowo
+
+### 2025-12-11T13:36:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3641972749)
 
 Oh, I didn't notice https://github.com/kubernetes-sigs/kueue/pull/8153 and https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3632399735
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-11T13:53:31Z
+### 2025-12-11T13:53:31Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3642041216)
 
 You're right that only extending the manager lock (Option 1) would fully fix the race. My [fix](https://github.com/kubernetes-sigs/kueue/pull/8153) narrows the window but doesn't eliminate it. Given no user reports and limited impact, adjusting the test makes sense. Thanks for the thorough analysis!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-12T10:38:22Z
+- 2025-12-12T10:37:43Z · @mimowo referenced in PR [#8203](https://github.com/kubernetes-sigs/kueue/pull/8203)
+
+### 2025-12-12T10:38:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8141#issuecomment-3645925357)
 
 I submitted the quick fix for the flake ptal: https://github.com/kubernetes-sigs/kueue/pull/8203
+
+- 2025-12-12T14:27:47Z · @k8s-ci-robot closed this (completed)
+- 2026-02-11T22:36:16Z · @sohankunkerkar referenced in PR [#9101](https://github.com/kubernetes-sigs/kueue/pull/9101)

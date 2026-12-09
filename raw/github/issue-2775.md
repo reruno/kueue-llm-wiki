@@ -1,27 +1,31 @@
-# Issue #2775: Making perftest threshhold to be more plausible
-
-**Summary**: Making perftest threshhold to be more plausible
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2775
-
-**Last updated**: 2024-10-08T06:36:03Z
-
+---
+kind: issue
+number: 2775
+title: "Making perftest threshhold to be more plausible"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2775"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-08-05T16:58:03Z
+updated: 2024-10-08T06:36:03Z
+closed: 2024-10-08T06:36:02Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "mimowo", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-08-05T16:58:03Z
-- **Updated**: 2024-10-08T06:36:03Z
-- **Closed**: 2024-10-08T06:36:02Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #2775: Making perftest threshhold to be more plausible
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 I would like to improve the perftest threshold to be more plausible.
@@ -38,13 +42,16 @@ xref: https://github.com/kubernetes-sigs/kueue/pull/2758#issuecomment-2264755030
 The current perftest is slightly unstable, and we often relax the threshold for the perftest. 
 But, we may miss the regressions by repeatedly relaxing the threshold.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-05T16:59:07Z
+- 2024-08-05T16:58:04Z · @tenzen-y labels: added `kind/cleanup`
+- 2024-08-05T16:58:45Z · @tenzen-y referenced in PR [#2758](https://github.com/kubernetes-sigs/kueue/pull/2758)
+
+### 2024-08-05T16:59:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2269514105)
 
 cc: @mimowo @trasc @alculquicondor
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-05T17:34:26Z
+### 2024-08-05T17:34:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2269571809)
 
 > Automatically update the threshold by sampling the mid/average values against every PR proposed in https://github.com/kubernetes-sigs/kueue/issues/2077.
 
@@ -57,7 +64,7 @@ For (2.) the idea is that after a couple of days since the first failure we woul
 
 This strategy could be combined with "Keep relaxing the threshold based on the flaky test alert.".
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-08-06T15:16:13Z
+### 2024-08-06T15:16:13Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2271544591)
 
 In my o pinion the biggest issue for us in that the test-infra is not very consistent, one approach we can experiment with can be to run our scenario multiple times and do some kind of aggregated check (verify the average values, have at least n runs pass or something similar). 
 
@@ -66,11 +73,13 @@ Other things that we should take into account:
 - a "real" (that is not based on interpolation) P99.999 can be computed only if we have more then 100000 items in the dataset
 - if we continue to just increase the thresholds without identifying a reason for the regression it's not an indication that a regression did not happen.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-08-09T11:40:25Z
+- 2024-08-09T11:36:16Z · @trasc referenced in PR [#2810](https://github.com/kubernetes-sigs/kueue/pull/2810)
+
+### 2024-08-09T11:40:25Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2277756660)
 
 #2810 Adds a script that can be used to run ' run-performance-scheduler' multiple times on two distinct git revisions in a environment more stable then CI infra (maybe local PC) to check if a regression on CI is related to the code or to the the CI infra.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-08-12T08:46:59Z
+### 2024-08-12T08:46:59Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2283415653)
 
 https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-scheduling-perf-main/1822456340883181568 failed over thw weekend, but is the 1 in 5 runs using the same code, the major difference is that in that casa the we see some evictions taking place (30 for medium and 87 for small).
 
@@ -80,7 +89,7 @@ We can think of changing the generation setup either:
 
 In my opinion 2 is better since eviction is a normal behavior for kueue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-08T06:35:58Z
+### 2024-10-08T06:35:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2398970000)
 
 I believe we can close it for now as:
 1. we have the retry mechanism: https://github.com/kubernetes-sigs/kueue/pull/3020
@@ -88,20 +97,5 @@ I believe we can close it for now as:
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-08T06:36:02Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2398970000):
-
->I believe we can close it for now as:
->1. we have the retry mechanism: https://github.com/kubernetes-sigs/kueue/pull/3020
->2. the board is clean for 2 weeks: https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-scheduling-perf-main, but there hasn't been a failure since the retry probably
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-10-08T06:36:02Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2775#issuecomment-2398970100)
+- 2024-10-08T06:36:02Z · @k8s-ci-robot closed this (completed)

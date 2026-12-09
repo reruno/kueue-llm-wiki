@@ -1,31 +1,31 @@
-# Issue #3322: Workload is stuck after one of the AdmissionCheck is in `Retry` state
-
-**Summary**: Workload is stuck after one of the AdmissionCheck is in `Retry` state
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3322
-
-**Last updated**: 2024-10-28T14:32:56Z
-
+---
+kind: issue
+number: 3322
+title: "Workload is stuck after one of the AdmissionCheck is in `Retry` state"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3322"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-10-25T16:51:03Z
+updated: 2024-10-28T14:32:56Z
+closed: 2024-10-28T14:32:56Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3323]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-10-25T16:51:03Z
-- **Updated**: 2024-10-28T14:32:56Z
-- **Closed**: 2024-10-28T14:32:56Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #3322: Workload is stuck after one of the AdmissionCheck is in `Retry` state
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 After one of the AdmissionCheck was set to `Retry` state, Workload get evicted and never requeued again.
@@ -45,3 +45,9 @@ Requeue immediately or after some backoff time - depending on the `.status.reque
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2024-10-25T16:51:03Z · @PBundyra labels: added `kind/bug`
+- 2024-10-25T16:51:23Z · @PBundyra referenced in PR [#3323](https://github.com/kubernetes-sigs/kueue/pull/3323)
+- 2024-10-28T14:32:56Z · @k8s-ci-robot closed this (completed)

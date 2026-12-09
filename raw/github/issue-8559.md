@@ -1,23 +1,29 @@
-# Issue #8559: Use info/warning log level for concurrent object modification errors
-
-**Summary**: Use info/warning log level for concurrent object modification errors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8559
-
-**Last updated**: 2026-02-04T19:30:32Z
-
+---
+kind: issue
+number: 8559
+title: "Use info/warning log level for concurrent object modification errors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8559"
+state: closed
+state_reason: completed
+author: mwielgus
+author_association: MEMBER
+created: 2026-01-13T11:02:26Z
+updated: 2026-02-04T19:30:32Z
+closed: 2026-02-04T19:30:32Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["dkaluza"]
+participants: ["dkaluza", "mimowo", "mwielgus"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8708]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwielgus](https://github.com/mwielgus)
-- **Created**: 2026-01-13T11:02:26Z
-- **Updated**: 2026-02-04T19:30:32Z
-- **Closed**: 2026-02-04T19:30:32Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@dkaluza](https://github.com/dkaluza)
-- **Comments**: 3
+# Issue #8559: Use info/warning log level for concurrent object modification errors
 
 ## Description
 
@@ -39,16 +45,24 @@ happen all the time, and are relatively normal thing, leading to unnecessary noi
 
 The information is logged at a lower level.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-13T12:00:03Z
+- 2026-01-13T11:02:27Z · @mwielgus labels: added `kind/bug`
+
+### 2026-01-13T12:00:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8559#issuecomment-3743940112)
 
 The challenge is this is logged by controller-runtime, but we could probably now capture this using a custom implementation of the `logr.LogSink` (passed to LogContructor)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T13:31:23Z
+### 2026-01-14T13:31:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8559#issuecomment-3749581469)
 
 /priority important-soon
 
-### Comment by [@dkaluza](https://github.com/dkaluza) — 2026-01-14T13:59:38Z
+- 2026-01-14T13:31:26Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-14T13:59:38Z · @dkaluza commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8559#issuecomment-3749692903)
 
 /assign
+
+- 2026-01-14T13:59:40Z · @k8s-ci-robot assigned @dkaluza
+- 2026-01-20T17:34:39Z · @dkaluza referenced in PR [#8708](https://github.com/kubernetes-sigs/kueue/pull/8708)
+- 2026-02-04T19:30:32Z · @k8s-ci-robot closed this (completed)

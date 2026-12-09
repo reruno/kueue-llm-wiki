@@ -1,27 +1,31 @@
-# Issue #9360: Report entire objects in ginkgo reports when asserts fail
-
-**Summary**: Report entire objects in ginkgo reports when asserts fail
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9360
-
-**Last updated**: 2026-03-11T16:03:37Z
-
+---
+kind: issue
+number: 9360
+title: "Report entire objects in ginkgo reports when asserts fail"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9360"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-19T08:51:27Z
+updated: 2026-03-11T16:03:37Z
+closed: 2026-03-11T16:03:37Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["laxmi-333"]
+participants: ["laxmi-333", "mimowo"]
+mentioned: ["gabesaba", "mbobrovskyi", "mimowo", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9736]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-19T08:51:27Z
-- **Updated**: 2026-03-11T16:03:37Z
-- **Closed**: 2026-03-11T16:03:37Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@laxmi-333](https://github.com/laxmi-333)
-- **Comments**: 6
+# Issue #9360: Report entire objects in ginkgo reports when asserts fail
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,32 +47,42 @@ This will be very useful for debugging. Some historical cases which could be eas
 - when finalizers keep workload deletion we just see that there is no NotFoundError, but seeing finalizers would make it easier
 - some race conditions caused Workload state internally invalid, eg for admissionChecks and evictions. Seeing entire workload rather than just the field would help to resolve just issues much faster
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-19T08:51:58Z
+- 2026-02-19T08:51:28Z · @mimowo labels: added `kind/feature`
+
+### 2026-02-19T08:51:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9360#issuecomment-3925698167)
 
 /remove-kind feature
 /kind cleanup
 cc @tenzen-y @gabesaba @mbobrovskyi @PBundyra wdyt?
 
-### Comment by [@laxmi-333](https://github.com/laxmi-333) — 2026-03-04T04:06:22Z
+- 2026-02-19T08:52:00Z · @k8s-ci-robot labels: added `kind/cleanup`; removed `kind/feature`
+- 2026-02-19T09:38:05Z · @mimowo changed the title from "Report entire objects when ginkgo reports fail"
+
+### 2026-03-04T04:06:22Z · @laxmi-333 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9360#issuecomment-3995128330)
 
 @mimowo I would like to work on this.
 
-### Comment by [@laxmi-333](https://github.com/laxmi-333) — 2026-03-04T04:06:30Z
+### 2026-03-04T04:06:30Z · @laxmi-333 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9360#issuecomment-3995128698)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-04T06:07:58Z
+- 2026-03-04T04:06:33Z · @k8s-ci-robot assigned @laxmi-333
+
+### 2026-03-04T06:07:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9360#issuecomment-3995528360)
 
 Awesome, you may start with a couple of helpers to align on the approach first, and then we use the pattern more.
 
-### Comment by [@laxmi-333](https://github.com/laxmi-333) — 2026-03-05T06:44:17Z
+### 2026-03-05T06:44:17Z · @laxmi-333 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9360#issuecomment-4002658590)
 
 @mimowo Could you please provide some context about the issue to begin with?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-05T07:03:54Z
+### 2026-03-05T07:03:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9360#issuecomment-4002749044)
 
 I think the delete helpers. Here is would be very helpful to see if the finalizers was still present.
 
 Next I would add it to helpers for workloads wrt asserts for admission checks.
+
+- 2026-03-07T10:06:24Z · @laxmi-333 referenced in PR [#9736](https://github.com/kubernetes-sigs/kueue/pull/9736)
+- 2026-03-11T16:03:37Z · @k8s-ci-robot closed this (completed)

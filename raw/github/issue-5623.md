@@ -1,23 +1,29 @@
-# Issue #5623: Workloads deactivated by Kueue are not deleted after Kueue restart (ObjectRetentionPolicies)
-
-**Summary**: Workloads deactivated by Kueue are not deleted after Kueue restart (ObjectRetentionPolicies)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5623
-
-**Last updated**: 2025-06-12T07:44:57Z
-
+---
+kind: issue
+number: 5623
+title: "Workloads deactivated by Kueue are not deleted after Kueue restart (ObjectRetentionPolicies)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5623"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-11T12:52:43Z
+updated: 2025-06-12T07:44:57Z
+closed: 2025-06-12T07:44:57Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mwysokin", "mykysha"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5625]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-11T12:52:43Z
-- **Updated**: 2025-06-12T07:44:57Z
-- **Closed**: 2025-06-12T07:44:57Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #5623: Workloads deactivated by Kueue are not deleted after Kueue restart (ObjectRetentionPolicies)
 
 ## Description
 
@@ -38,12 +44,18 @@ Kueue deletes deactivated workloads even if they were deactivated before upgrade
 3. Enable ObjectRetentionPolicies by setting true, and restart kueue
 *Issue*: the workload is not deleted
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T12:53:03Z
+- 2025-06-11T12:52:44Z · @mimowo labels: added `kind/bug`
+
+### 2025-06-11T12:53:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5623#issuecomment-2962583422)
 
 cc @mbobrovskyi @mykysha @mwysokin ptal
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-11T13:41:02Z
+### 2025-06-11T13:41:02Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5623#issuecomment-2962781725)
 
 /assign
+
+- 2025-06-11T13:41:05Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-06-11T14:04:40Z · @mbobrovskyi referenced in PR [#5625](https://github.com/kubernetes-sigs/kueue/pull/5625)
+- 2025-06-12T07:44:57Z · @k8s-ci-robot closed this (completed)

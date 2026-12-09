@@ -1,26 +1,31 @@
-# Issue #9952: flaky test: Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit
-
-**Summary**: flaky test: Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9952
-
-**Last updated**: 2026-06-09T11:23:50Z
-
+---
+kind: issue
+number: 9952
+title: "flaky test: Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9952"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-17T16:27:29Z
+updated: 2026-06-09T11:23:50Z
+closed: 2026-06-09T11:23:50Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["andrewseif", "mimowo", "nerdeveloper", "TapanManu"]
+mentioned: ["mimowo", "nerdeveloper", "tapanmanu"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11861]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-17T16:27:29Z
-- **Updated**: 2026-06-09T11:23:50Z
-- **Closed**: 2026-06-09T11:23:50Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #9952: flaky test: Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit
 
 ## Description
-
 
 **Which test is flaking?**:
 Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit
@@ -47,23 +52,25 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/s
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@nerdeveloper](https://github.com/nerdeveloper) — 2026-03-23T19:34:25Z
+- 2026-03-17T16:27:30Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-03-17T16:27:53Z · @mimowo referenced in PR [#9947](https://github.com/kubernetes-sigs/kueue/pull/9947)
+
+### 2026-03-23T19:34:25Z · @nerdeveloper commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9952#issuecomment-4113199361)
 
 @mimowo is this something we need to look into
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-23T19:36:00Z
+### 2026-03-23T19:36:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9952#issuecomment-4113208573)
 
 for sure, help with this flake is very welcome
 
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-03-28T08:52:07Z
+### 2026-03-28T08:52:07Z · @TapanManu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9952#issuecomment-4147647330)
 
 @mimowo i did a check on this flaky test, tried to reproduce the issue in my local, but it seemed to be consistent and working, later i checked the CI logs 
 
 The integration test sticky workload deleted, next workload can admit is experiencing a timing-related flake in Prow environments. The failure occurs because the 10-second Eventually timeout is reached before the sequence of 
 **Delete Sticky -> Sync Cache -> Finish Eviction -> Reclaim Resources -> Admit Next** can complete under CI load.
-
 
 **Evidence from Prow Logs**
 A timestamp autopsy of the failed run (03/17/26 16:11:50) confirms that the Kueue controllers were functioning correctly, but were throttled by API event latency:
@@ -91,18 +98,24 @@ Action: Add a synchronization step to wait until the stickyWorkload is confirmed
 
 Can we try and move forward with this approach ? cc @nerdeveloper please correct me if my analysis does not match with your inference ?
 
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-04-03T04:44:03Z
+### 2026-04-03T04:44:03Z · @TapanManu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9952#issuecomment-4181853436)
 
 Hi @mimowo @nerdeveloper just checking if you had a chance to look onto the above analysis ?
 
-### Comment by [@andrewseif](https://github.com/andrewseif) — 2026-05-27T06:36:18Z
+### 2026-05-27T06:36:18Z · @andrewseif commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9952#issuecomment-4552012420)
 
 @TapanManu maybe open a PR with the purposed fix?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-27T06:39:38Z
+### 2026-05-27T06:39:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9952#issuecomment-4552039710)
 
 Let's try to go with suggestion 1, and then we can see if this issue returns.
 
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-06-01T05:29:33Z
+- 2026-05-27T07:58:57Z · @mimowo referenced in issue [#11671](https://github.com/kubernetes-sigs/kueue/issues/11671)
+
+### 2026-06-01T05:29:33Z · @TapanManu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9952#issuecomment-4589810791)
 
 sure, will open the PR for this, sorry for my late reply
+
+- 2026-06-01T06:37:21Z · @TapanSedai referenced in PR [#11860](https://github.com/kubernetes-sigs/kueue/pull/11860)
+- 2026-06-01T06:42:56Z · @TapanManu referenced in PR [#11861](https://github.com/kubernetes-sigs/kueue/pull/11861)
+- 2026-06-09T11:23:50Z · @k8s-ci-robot closed this (completed)

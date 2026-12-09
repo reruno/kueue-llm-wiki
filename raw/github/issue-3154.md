@@ -1,23 +1,29 @@
-# Issue #3154: [Flaky test]  RayCluster controller Should reconcile RayClusters
-
-**Summary**: [Flaky test]  RayCluster controller Should reconcile RayClusters
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3154
-
-**Last updated**: 2024-09-27T17:17:17Z
-
+---
+kind: issue
+number: 3154
+title: "[Flaky test]  RayCluster controller Should reconcile RayClusters"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3154"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-27T17:16:23Z
+updated: 2024-09-27T17:17:17Z
+closed: 2024-09-27T17:17:15Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["mbobrovskyi", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-27T17:16:23Z
-- **Updated**: 2024-09-27T17:17:17Z
-- **Closed**: 2024-09-27T17:17:15Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #3154: [Flaky test]  RayCluster controller Should reconcile RayClusters
 
 ## Description
 
@@ -35,7 +41,6 @@ repeat the build on CI
 
 **Anything else we need to know?**:
 
-
 ```
 {Timed out after 5.001s.
 Expected
@@ -48,29 +53,21 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/controller/jobs
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-27T17:16:36Z
+- 2024-09-27T17:16:23Z · @mimowo labels: added `kind/bug`
+
+### 2024-09-27T17:16:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3154#issuecomment-2379731369)
 
 /kind flake
 /cc @mbobrovskyi @trasc
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-27T17:17:11Z
+- 2024-09-27T17:16:38Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-09-27T17:17:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3154#issuecomment-2379732242)
 
 Oh, duplicate of https://github.com/kubernetes-sigs/kueue/issues/3144
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-09-27T17:17:16Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3154#issuecomment-2379732242):
-
->Oh, duplicate of https://github.com/kubernetes-sigs/kueue/issues/3144
->/close 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-09-27T17:17:15Z · @k8s-ci-robot closed this (completed)
+- 2024-09-27T17:17:16Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3154#issuecomment-2379732395)

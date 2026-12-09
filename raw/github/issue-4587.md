@@ -1,23 +1,29 @@
-# Issue #4587: TAS: implicit defaulting does not work for Pod integration
-
-**Summary**: TAS: implicit defaulting does not work for Pod integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4587
-
-**Last updated**: 2025-03-17T09:09:50Z
-
+---
+kind: issue
+number: 4587
+title: "TAS: implicit defaulting does not work for Pod integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4587"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-13T09:49:07Z
+updated: 2025-03-17T09:09:50Z
+closed: 2025-03-17T09:09:50Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["mwielgus", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4591]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-13T09:49:07Z
-- **Updated**: 2025-03-17T09:09:50Z
-- **Closed**: 2025-03-17T09:09:50Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #4587: TAS: implicit defaulting does not work for Pod integration
 
 ## Description
 
@@ -38,9 +44,14 @@ TBD, some ideas are:
 
 I would be leaning to (1.) or (2.), because there is a growing relevance of Pod integration as we use it for Deployments, STS, and LWS, so IIUC dropping support for Pod would automatically mean no support for those.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T09:51:15Z
+- 2025-03-13T09:49:07Z · @mimowo labels: added `kind/bug`
+
+### 2025-03-13T09:51:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4587#issuecomment-2720635751)
 
 cc @PBundyra @tenzen-y @mwielgus @mwysokin 
 We didn't foresee this complication of "implicit defaulting" when solving https://github.com/kubernetes-sigs/kueue/issues/3754, but we probably need to return to the drawing board.
+
+- 2025-03-13T11:54:28Z · @mimowo referenced in PR [#4591](https://github.com/kubernetes-sigs/kueue/pull/4591)
+- 2025-03-17T09:09:50Z · @k8s-ci-robot closed this (completed)

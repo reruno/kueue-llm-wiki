@@ -1,23 +1,29 @@
-# Issue #6514: Provide configuration for the Node Hot Swap feature
-
-**Summary**: Provide configuration for the Node Hot Swap feature
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6514
-
-**Last updated**: 2025-12-16T14:32:55Z
-
+---
+kind: issue
+number: 6514
+title: "Provide configuration for the Node Hot Swap feature"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6514"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-08-11T07:24:30Z
+updated: 2025-12-16T14:32:55Z
+closed: 2025-12-16T14:32:53Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["gabesaba", "mimowo", "PBundyra", "tenzen-y"]
+mentioned: ["gabesaba", "pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-08-11T07:24:30Z
-- **Updated**: 2025-12-16T14:32:55Z
-- **Closed**: 2025-12-16T14:32:53Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #6514: Provide configuration for the Node Hot Swap feature
 
 ## Description
 
@@ -36,23 +42,25 @@ I'm leaning towards (1.) as simplest. I think (2.) might be tricky for users to 
 
 To unblock graduation of TASReplaceNodeOnPodTermination
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-11T07:24:41Z
+- 2025-08-11T07:24:31Z · @mimowo labels: added `kind/feature`
+
+### 2025-08-11T07:24:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3173554120)
 
 cc @pajakd @PBundyra
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-08-11T09:54:15Z
+### 2025-08-11T09:54:15Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3174010529)
 
 cc @gabesaba
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-01T12:43:10Z
+### 2025-09-01T12:43:10Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3242220003)
 
 Can there be cases where we have a _transient_ node failure (NotReady), which results in the pods crashing/failing? If these exist, then I'm hesitant about combining the heuristics (option 1), as we may do some false positive evictions, when some users may want the more conservative option (simply waiting a certain amount of time).
 
 OTOH, if this failure controller is always going to be guarded by either configuration or a flag, I am more open to more aggressive evictions/false-positives.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-01T14:04:26Z
+### 2025-09-01T14:04:26Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3242507077)
 
 >  if this failure controller is always going to be guarded by either configuration or a flag
 
@@ -66,7 +74,7 @@ Certainly (2.) is an option, eg. we could have a configuration map enum like `ta
 
 EDIT: if we foresee some users may want to use just `Timeout` or just `TerminatingPods` , then I'm ok with the new configuration enum. It will not add too much complexity I think as this will translate to just simple "if" enabling some checks.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-01T17:25:28Z
+### 2025-09-01T17:25:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3242974510)
 
 > > if this failure controller is always going to be guarded by either configuration or a flag
 > 
@@ -90,48 +98,21 @@ The annotation declares enabling TASFailedNodeReplacement, the global config dec
 > 
 > EDIT: if we foresee some users may want to use just Timeout or just TerminatingPods , then I'm ok with the new configuration enum. It will not add too much complexity I think as this will translate to just simple "if" enabling some checks.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-17T14:24:50Z
+### 2025-09-17T14:24:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3303267316)
 
 Let me rename to use this issue the more generic goal of defining the configuration for the Node Hot Swap
 
 /retitle Provide configuration for the Node Hot Swap feature
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-16T14:29:05Z
+- 2025-09-17T14:24:53Z · @k8s-ci-robot changed the title from "Unblock graduation of TASReplaceNodeOnPodTermination"
+- 2025-09-17T14:26:01Z · @mimowo referenced in issue [#3450](https://github.com/kubernetes-sigs/kueue/issues/3450)
+- 2025-12-16T14:29:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3660843237)
+- 2025-12-16T14:29:07Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-16T14:32:48Z
+### 2025-12-16T14:32:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3660861699)
 
 /close
 does not seem needed currently, let's close to avoid distractions. We can reopen it when some users need it
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-16T14:32:55Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3660861699):
-
->/close
->does not seem needed currently, let's close to avoid distractions. We can reopen it when some users need it
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-16T14:32:53Z · @k8s-ci-robot closed this (completed)
+- 2025-12-16T14:32:55Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6514#issuecomment-3660862184)

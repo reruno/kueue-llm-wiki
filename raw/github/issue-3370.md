@@ -1,31 +1,31 @@
-# Issue #3370: Flaky Test: Workload controller when the workload has a maximum execution time set should deactivate the workload when the time expires
-
-**Summary**: Flaky Test: Workload controller when the workload has a maximum execution time set should deactivate the workload when the time expires
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3370
-
-**Last updated**: 2024-10-30T19:55:16Z
-
+---
+kind: issue
+number: 3370
+title: "Flaky Test: Workload controller when the workload has a maximum execution time set should deactivate the workload when the time expires"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3370"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-10-30T07:09:37Z
+updated: 2024-10-30T19:55:16Z
+closed: 2024-10-30T09:15:29Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3374]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-10-30T07:09:37Z
-- **Updated**: 2024-10-30T19:55:16Z
-- **Closed**: 2024-10-30T09:15:29Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #3370: Flaky Test: Workload controller when the workload has a maximum execution time set should deactivate the workload when the time expires
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Core Controllers Suite: [It] Workload controller when the workload has a maximum execution time set should deactivate the workload when the time expires
@@ -161,8 +161,15 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-30T19:55:14Z
+- 2024-10-30T07:09:37Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-10-30T07:17:15Z · @mbobrovskyi referenced in PR [#3367](https://github.com/kubernetes-sigs/kueue/pull/3367)
+- 2024-10-30T09:01:04Z · @mbobrovskyi referenced in PR [#3374](https://github.com/kubernetes-sigs/kueue/pull/3374)
+- 2024-10-30T09:15:29Z · @k8s-ci-robot closed this (completed)
+
+### 2024-10-30T19:55:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3370#issuecomment-2448242846)
 
 /kind flake
+
+- 2024-10-30T19:55:16Z · @k8s-ci-robot labels: added `kind/flake`

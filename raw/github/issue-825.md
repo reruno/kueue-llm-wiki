@@ -1,23 +1,29 @@
-# Issue #825: Missing rbac role for RayJob
-
-**Summary**: Missing rbac role for RayJob
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/825
-
-**Last updated**: 2023-06-06T18:56:34Z
-
+---
+kind: issue
+number: 825
+title: "Missing rbac role for RayJob"
+url: "https://github.com/kubernetes-sigs/kueue/issues/825"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-05-31T20:15:41Z
+updated: 2023-06-06T18:56:34Z
+closed: 2023-06-06T15:28:13Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["alculquicondor", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [832]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-05-31T20:15:41Z
-- **Updated**: 2023-06-06T18:56:34Z
-- **Closed**: 2023-06-06T15:28:13Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 5
+# Issue #825: Missing rbac role for RayJob
 
 ## Description
 
@@ -46,13 +52,17 @@ Please double check.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-31T20:15:48Z
+- 2023-05-31T20:15:41Z · @alculquicondor labels: added `kind/bug`
+
+### 2023-05-31T20:15:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/825#issuecomment-1570885315)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-06-06T08:34:38Z
+- 2023-05-31T20:15:49Z · @k8s-ci-robot assigned @trasc
+
+### 2023-06-06T08:34:38Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/825#issuecomment-1578188649)
 
 @alculquicondor , they look to be created manually. I, personally,  don't find the added value of having them to be significant. The important part, in my opinion, is to have the manager able to work with the job types which is done by kubebuilder. 
 
@@ -60,11 +70,15 @@ If we insist to have them, I could do it for rayJobs as well.
 
 (also a more clean approach wold be to have `mpijob_editor_role.yaml` defined as an aggregate on `rbac.authorization.kubeflow.org/aggregate-to-kubeflow-mpijobs-admin: "true"`)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-06T15:25:49Z
+- 2023-06-06T14:47:38Z · @trasc referenced in PR [#832](https://github.com/kubernetes-sigs/kueue/pull/832)
+
+### 2023-06-06T15:25:49Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/825#issuecomment-1578981356)
 
 we do aggregate user roles using labels https://github.com/kubernetes-sigs/kueue/blob/6e3852c9c5eec15d3454f6b37c54d952e989248f/config/components/rbac/job_editor_role.yaml#L6-L8
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-06-06T17:48:46Z
+- 2023-06-06T15:28:14Z · @k8s-ci-robot closed this (completed)
+
+### 2023-06-06T17:48:46Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/825#issuecomment-1579206582)
 
 > we do aggregate user roles using labels
 > 
@@ -72,7 +86,7 @@ we do aggregate user roles using labels https://github.com/kubernetes-sigs/kueue
 
 What I meant to say was that in something like `mpijob_editor_role.yaml` intead of writing Kinds and verbes, write an aggregator rule that selects the "official" (defined in kubeflow) mpijob-editor role.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-06T18:56:34Z
+### 2023-06-06T18:56:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/825#issuecomment-1579291571)
 
 Ah, I see what you mean.
 

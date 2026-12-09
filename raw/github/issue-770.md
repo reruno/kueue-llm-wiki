@@ -1,27 +1,31 @@
-# Issue #770: Add the job ranking information in the queue
-
-**Summary**: Add the job ranking information in the queue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/770
-
-**Last updated**: 2023-05-16T03:07:30Z
-
+---
+kind: issue
+number: 770
+title: "Add the job ranking information in the queue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/770"
+state: closed
+state_reason: completed
+author: "chenyangxueHDU"
+author_association: NONE
+created: 2023-05-15T06:42:55Z
+updated: 2023-05-16T03:07:30Z
+closed: 2023-05-15T15:47:22Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "chenyangxueHDU", "tenzen-y"]
+mentioned: ["chenyangxuehdu"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@chenyangxueHDU](https://github.com/chenyangxueHDU)
-- **Created**: 2023-05-15T06:42:55Z
-- **Updated**: 2023-05-16T03:07:30Z
-- **Closed**: 2023-05-15T15:47:22Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #770: Add the job ranking information in the queue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Job ranking information.
@@ -39,40 +43,29 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-15T06:49:29Z
+- 2023-05-15T06:42:56Z · @chenyangxueHDU labels: added `kind/feature`
+
+### 2023-05-15T06:49:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/770#issuecomment-1547281550)
 
 @chenyangxueHDU Thank you for creating this issue.
 
 Does that mean similar to #168?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-15T15:47:19Z
+### 2023-05-15T15:47:19Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/770#issuecomment-1548112326)
 
 It sounds like the same. I'll close this one as the other thread has more detail.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-15T15:47:23Z
+- 2023-05-15T15:47:22Z · @k8s-ci-robot closed this (completed)
+- 2023-05-15T15:47:23Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/770#issuecomment-1548112433)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/770#issuecomment-1548112326):
-
->It sounds like the same. I'll close this one as the other thread has more detail.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-15T15:47:59Z
+### 2023-05-15T15:47:59Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/770#issuecomment-1548113230)
 
 @chenyangxueHDU feel free to take it
 
-### Comment by [@chenyangxueHDU](https://github.com/chenyangxueHDU) — 2023-05-16T03:07:30Z
+### 2023-05-16T03:07:30Z · @chenyangxueHDU commented · [link](https://github.com/kubernetes-sigs/kueue/issues/770#issuecomment-1548910305)
 
 Yes, they are the same.

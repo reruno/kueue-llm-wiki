@@ -1,31 +1,31 @@
-# Issue #1407: nodeLabels from ResourceFlavor not added as Node-Selector values to Kubeflow PytorchJobs
-
-**Summary**: nodeLabels from ResourceFlavor not added as Node-Selector values to Kubeflow PytorchJobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1407
-
-**Last updated**: 2023-12-15T19:09:41Z
-
+---
+kind: issue
+number: 1407
+title: "nodeLabels from ResourceFlavor not added as Node-Selector values to Kubeflow PytorchJobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1407"
+state: closed
+state_reason: completed
+author: jrleslie
+author_association: NONE
+created: 2023-12-05T16:52:34Z
+updated: 2023-12-15T19:09:41Z
+closed: 2023-12-15T17:59:10Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["alculquicondor", "jrleslie", "tenzen-y"]
+mentioned: ["alculquicondor", "jrleslie", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 41
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@jrleslie](https://github.com/jrleslie)
-- **Created**: 2023-12-05T16:52:34Z
-- **Updated**: 2023-12-15T19:09:41Z
-- **Closed**: 2023-12-15T17:59:10Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 41
+# Issue #1407: nodeLabels from ResourceFlavor not added as Node-Selector values to Kubeflow PytorchJobs
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**: 
 When submitting a kubeflow pytorch job to a localqueue. The pods associated with pytorch job never get the `Node-Selectors` values specified via nodeLabels in the ResourceFlavor added to the pod. The Node-Selectors get set as `<none>`  .
@@ -64,82 +64,90 @@ AWS
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-05T18:07:23Z
+- 2023-12-05T16:52:34Z · @jrleslie labels: added `kind/bug`
+
+### 2023-12-05T18:07:23Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841340460)
 
 @tenzen-y have you observed this?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-05T19:29:38Z
+- 2023-12-05T19:29:27Z · @alculquicondor referenced in PR [#1409](https://github.com/kubernetes-sigs/kueue/pull/1409)
+
+### 2023-12-05T19:29:38Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841486483)
 
 I just double checked and we have integration tests for this.
 
 Can you share your PyTorchJob yaml?
 Is it possible that you didn't define requests for your pods?
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-05T20:25:19Z
+- 2023-12-05T19:34:11Z · @alculquicondor referenced in issue [#1410](https://github.com/kubernetes-sigs/kueue/issues/1410)
+
+### 2023-12-05T20:25:19Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841559894)
 
 @alculquicondor can't share the full yaml, but the master and worker pytorch pods both have requests specified. See here                    
 ![image](https://github.com/kubernetes-sigs/kueue/assets/14949272/9696e9a2-3c9c-4fb1-af38-372510e7b952)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-05T20:30:42Z
+### 2023-12-05T20:30:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841566751)
 
 Can you share the status of the Workload object associated with your PyTorchJob?
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-05T20:42:45Z
+### 2023-12-05T20:42:45Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841581619)
 
 <img width="878" alt="image" src="https://github.com/kubernetes-sigs/kueue/assets/14949272/fc627788-c741-41e6-8340-e7279cc6c375">
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-05T20:45:57Z
+### 2023-12-05T20:45:57Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841585615)
 
 If you're looking for a particular stanza, let me know and I can pull it.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-05T20:47:36Z
+### 2023-12-05T20:47:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841588010)
 
 I actually wanted to see the flavor assignments.... But it looks like the flavors got something assigned, so no problem on that side.
 
 Definitely some problem passing the flavor information into the PyTorchJob.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-05T20:49:45Z
+### 2023-12-05T20:49:45Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841590803)
 
 Do all resources (cpu, memory, etc) share the same flavor or are they different ones? Are both master and worker pods missing the node labels?
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-05T20:53:16Z
+### 2023-12-05T20:53:16Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841595048)
 
 Yep, single flavor.  Everything that's redacted is just the single flavor name.
 
 Both pytorchjob master and worker pods are missing the node label.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-06T02:21:46Z
+### 2023-12-06T02:21:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1841979047)
 
 > @tenzen-y have you observed this?
 
 No, I haven't seen this issue never.
 Let me investigate this issue.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-06T14:03:04Z
+### 2023-12-06T14:03:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1842952017)
 
 /assign @tenzen-y
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-06T19:01:21Z
+- 2023-12-06T14:03:06Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2023-12-06T19:01:21Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1843520808)
 
 @tenzen-y any luck replicating this behavior on your end?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-07T05:51:36Z
+### 2023-12-07T05:51:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1844594151)
 
 > any luck replicating this behavior on your end?
 
 I'm trying to reproduce this. Please give me some time.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-07T13:24:24Z
+### 2023-12-07T13:24:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1845338903)
 
 @jrleslie I couldn't reproduce this issue. If you submit PyTorchJob with nodeSelecotr without a Kueue label, do pods have nodeSelectors?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-07T13:35:39Z
+### 2023-12-07T13:35:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1845355305)
 
 Also, which versions do you use the training-operator?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-07T14:39:13Z
+### 2023-12-07T14:39:13Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1845459727)
 
 Oh, I can reproduce this issue in the following steps:
 
@@ -169,11 +177,13 @@ $ kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/kueue/main/
 @jrleslie Once you use `ytenzen/kueue-manager:debug`, this issue will be resolved.
 I will create a PR to apply a patch to the upstream.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-07T14:40:53Z
+### 2023-12-07T14:40:53Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1845462609)
 
 However, I could not reproduce this issue in any of our unit/integraiton tests :(
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-07T16:30:43Z
+- 2023-12-07T15:28:12Z · @tenzen-y referenced in PR [#1422](https://github.com/kubernetes-sigs/kueue/pull/1422)
+
+### 2023-12-07T16:30:43Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1845658794)
 
 > Also, which versions do you use the training-operator?
 
@@ -183,7 +193,7 @@ We're using v1.70 for training-operator.
 
 What is this a reference to? Is it a docker image or config that needs be set somewhere. Can't find it anywhere.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-08T04:23:15Z
+### 2023-12-08T04:23:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1846527567)
 
 > What is this a reference to? Is it a docker image or config that needs be set somewhere. Can't find it anywhere.
 
@@ -194,11 +204,11 @@ https://hub.docker.com/layers/ytenzen/kueue-manager/debug/images/sha256-937b71c1
 You can verify this patch image resolve this issue once you modify the kueue-controller-manager deployment's image to this patch image.
 Please let me know if this issue isn't resolved even if you replaced the kueue-controller-manager deployment's image with `ytenzen/kueue-manager:debug`.
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-08T14:52:52Z
+### 2023-12-08T14:52:52Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1847321477)
 
 Thank you @tenzen-y. Will test and let you know shortly.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-08T15:08:26Z
+### 2023-12-08T15:08:26Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1847343777)
 
 > Oh, I can reproduce this issue in the following steps:
 > 
@@ -255,7 +265,7 @@ EOF
 $ kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/kueue/main/site/static/examples/jobs/sample-pytorchjob.yaml
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-08T15:11:37Z
+### 2023-12-08T15:11:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1847349206)
 
 > Thank you @tenzen-y. Will test and let you know shortly.
 
@@ -263,17 +273,17 @@ $ kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/kueue/main/
 
 So, Can I get an answer about orders for deploying components? Did you deploy the training operator before deploying Kueue?
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-12T21:17:45Z
+### 2023-12-12T21:17:45Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1852825272)
 
 @tenzen-y Is it possible there's a diff between the kueue helm chart and the direct manifest you are using in your steps above? You are correct in that your steps above show it working, which I validated. But when I attempted to use the helm chart, I see the same behavior where there are no Node-Selectors added to the pytorch job. 
 
 Would you be able to test using the v0.5.1 helm chart?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-13T13:59:30Z
+### 2023-12-13T13:59:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1853971279)
 
 @jrleslie the key question is whether you installed kubeflow training-operator (more specifically, the CRDs) before installing kueue.
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-13T14:22:50Z
+### 2023-12-13T14:22:50Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1854010076)
 
 yep - kubeflow training operator and crds are always installed prior to kueue being installed.
 
@@ -285,7 +295,7 @@ cd kueue/charts
 helm install kueue kueue/ --create-namespace --namespace kueue-system
 `
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-13T14:24:50Z
+### 2023-12-13T14:24:50Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1854013522)
 
 ```
 git checkout tags/0.5.1 
@@ -293,11 +303,11 @@ cd kueue/charts
 helm install kueue kueue/ --create-namespace --namespace kueue-system
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-13T15:46:31Z
+### 2023-12-13T15:46:31Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1854177973)
 
 Can you share the first ~20 lines of the logs when the kueue-manager first starts? Any errors?
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-13T21:22:23Z
+### 2023-12-13T21:22:23Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1854719830)
 
 There are two errors related to the certs that I see popping up in the log. 
 
@@ -334,37 +344,39 @@ kueue-controller-manager-9bf76c49b-7dmsg manager {"level":"info","ts":"2023-12-1
 kueue-controller-manager-9bf76c49b-7dmsg manager {"level":"error","ts":"2023-12-13T21:12:31.901610299Z","logger":"cert-rotation","caller":"rotator/rotator.go:770","msg":"secret is not well-formed, cannot update webhook configurations","error":"Cert secret is not well-formed, missing ca.crt","errorVerbose":"Cert secret is not well-formed, missing ca.crt\ngithub.com/open-policy-agent/cert-controller/pkg/rotator.buildArtifactsFromSecret\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:488\ngithub.com/open-policy-agent/cert-controller/pkg/rotator.(*ReconcileWH).Reconcile\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:768\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:119\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:316\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:266\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:227\nruntime.goexit\n\t/usr/local/go/src/runtime/asm_amd64.s:1650","stacktrace":"github.com/open-policy-agent/cert-controller/pkg/rotator.(*ReconcileWH).Reconcile\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:770\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:119\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:316\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:266\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:227"}
 ```
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-13T21:23:39Z
+### 2023-12-13T21:23:39Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1854721508)
 
 ```
 {"level":"error","ts":"2023-12-13T17:00:01.51310104Z","logger":"cert-rotation","caller":"rotator/rotator.go:309","msg":"could not refresh CA and server certs","error":"Operation cannot be fulfilled on secrets \"kueue-webhook-server-cert\": the object has been modified; please apply your changes to the latest version and try again","stacktrace":"github.com/open-policy-agent/cert-controller/pkg/rotator.(*CertRotator).refreshCertIfNeeded.func1\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:309\nk8s.io/apimachinery/pkg/util/wait.runConditionWithCrashProtection\n\t/go/pkg/mod/k8s.io/apimachinery@v0.28.3/pkg/util/wait/wait.go:145\nk8s.io/apimachinery/pkg/util/wait.ExponentialBackoff\n\t/go/pkg/mod/k8s.io/apimachinery@v0.28.3/pkg/util/wait/backoff.go:461\ngithub.com/open-policy-agent/cert-controller/pkg/rotator.(*CertRotator).refreshCertIfNeeded\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:337\ngithub.com/open-policy-agent/cert-controller/pkg/rotator.(*ReconcileWH).Reconcile\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:756\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:119\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:316\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:266\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:227"}
 kueue-controller-manager-859c9597fb-5wddx manager {"level":"info","ts":"2023-12-13T17:00:01.532163215Z","logger":"cert-rotation","caller":"rotator/rotator.go:334","msg":"no cert refresh needed"}
 kueue-controller-manager-859c9597fb-5wddx manager {"level":"error","ts":"2023-12-13T17:00:01.532199684Z","logger":"cert-rotation","caller":"rotator/rotator.go:770","msg":"secret is not well-formed, cannot update webhook configurations","error":"Cert secret is not well-formed, missing ca.crt","errorVerbose":"Cert secret is not well-formed, missing ca.crt\ngithub.com/open-policy-agent/cert-controller/pkg/rotator.buildArtifactsFromSecret\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:488\ngithub.com/open-policy-agent/cert-controller/pkg/rotator.(*ReconcileWH).Reconcile\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:768\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:119\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:316\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:266\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:227\nruntime.goexit\n\t/usr/local/go/src/runtime/asm_amd64.s:1650","stacktrace":"github.com/open-policy-agent/cert-controller/pkg/rotator.(*ReconcileWH).Reconcile\n\t/go/pkg/mod/github.com/open-policy-agent/cert-controller@v0.10.0/pkg/rotator/rotator.go:770\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:119\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:316\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:266\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.2/pkg/internal/controller/controller.go:227"}```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-14T18:04:46Z
+### 2023-12-14T18:04:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1856340533)
 
 Not sure if related, but other problems related to the cert-rotator are being looked at https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1856265087
 
 That said, I don't see how that could be related to the pytorch reconciler. And why wouldn't jobs be affected.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-14T18:08:28Z
+### 2023-12-14T18:08:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1856345823)
 
 Do you see any log line saying `Certs ready`?
 Or `No matching API server for job framework, skip to create controller and webhook`.
 
 Also, are you creating your pytorch jobs with the suspend field set? I have the feeling that these jobs are just bypassing kueue altogether.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T14:12:57Z
+- 2023-12-14T19:08:09Z · @alculquicondor referenced in PR [#1457](https://github.com/kubernetes-sigs/kueue/pull/1457)
+
+### 2023-12-15T14:12:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1857951527)
 
 I found the helm chart doesn't have webhookConfigurations for kubeflowjobs. I will create a PR.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-15T14:25:20Z
+### 2023-12-15T14:25:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1857968257)
 
 uhm... I hope we can make the webhook files synchronization part of the checks, but I remember it was hard as we needed some overrides.
 
 Worth thinking about it after a hotfix
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T14:27:18Z
+### 2023-12-15T14:27:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1857970930)
 
 > uhm... I hope we can make the webhook files synchronization part of the checks, but I remember it was hard as we needed some overrides.
 > 
@@ -372,47 +384,39 @@ Worth thinking about it after a hotfix
 
 I agree. We should add script in follow ups.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T14:32:34Z
+- 2023-12-15T14:30:57Z · @tenzen-y referenced in PR [#1460](https://github.com/kubernetes-sigs/kueue/pull/1460)
+
+### 2023-12-15T14:32:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1857978419)
 
 Created: #1460
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-15T15:40:57Z
+- 2023-12-15T14:46:52Z · @tenzen-y referenced in issue [#1461](https://github.com/kubernetes-sigs/kueue/issues/1461)
+
+### 2023-12-15T15:40:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1858080609)
 
 @jrleslie can you test the helm installation using this branch? https://github.com/kubernetes-sigs/kueue/tree/release-0.5/charts/kueue
 
 We can maybe do an official release right after New Year's.
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-15T15:53:53Z
+### 2023-12-15T15:53:53Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1858099936)
 
 Yep - I can test on my side. Give me a few minutes.
 
-### Comment by [@jrleslie](https://github.com/jrleslie) — 2023-12-15T17:22:21Z
+### 2023-12-15T17:22:21Z · @jrleslie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1858225951)
 
 @alculquicondor @tenzen-y I think that may have resolved it. Ran the test scenario above end-to-end on both a local kind cluster and our ec2 based cluster and things look good with the node-selectors. 
 
 I was originally seeing some inconsistencies with the crds on the ec2 based cluster, but I think that may have been caused by a race condition where crds were still being removed and running test scenarios too quickly back-to-back.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-15T17:59:06Z
+### 2023-12-15T17:59:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1858279259)
 
 /close
 Feel free to reopen if you find any other problems
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-12-15T17:59:11Z
+- 2023-12-15T17:59:10Z · @k8s-ci-robot closed this (completed)
+- 2023-12-15T17:59:11Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1858279458)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1858279259):
-
->/close
->Feel free to reopen if you find any other problems
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T19:09:40Z
+### 2023-12-15T19:09:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1407#issuecomment-1858364940)
 
 > @alculquicondor @tenzen-y I think that may have resolved it. Ran the test scenario above end-to-end on both a local kind cluster and our ec2 based cluster and things look good with the node-selectors.
 > 

@@ -1,27 +1,31 @@
-# Issue #7297: Simplify TAS-related validation based on the pattern in Kubeflow
-
-**Summary**: Simplify TAS-related validation based on the pattern in Kubeflow
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7297
-
-**Last updated**: 2026-05-11T08:30:07Z
-
+---
+kind: issue
+number: 7297
+title: "Simplify TAS-related validation based on the pattern in Kubeflow"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7297"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-16T13:00:00Z
+updated: 2026-05-11T08:30:07Z
+closed: 2026-05-11T08:30:07Z
+labels: ["lifecycle/stale", "kind/cleanup", "priority/important-longterm"]
+milestone: null
+assignees: ["kaisoz"]
+participants: ["kaisoz", "mimowo"]
+mentioned: ["kaisoz", "kshalot"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [10966]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-16T13:00:00Z
-- **Updated**: 2026-05-11T08:30:07Z
-- **Closed**: 2026-05-11T08:30:07Z
-- **Labels**: `lifecycle/stale`, `kind/cleanup`, `priority/important-longterm`
-- **Assignees**: [@kaisoz](https://github.com/kaisoz)
-- **Comments**: 6
+# Issue #7297: Simplify TAS-related validation based on the pattern in Kubeflow
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -36,62 +40,37 @@ or at least investigate that deeper.
 
 To simplify the validation code.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-16T13:00:23Z
+- 2025-10-16T13:00:02Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-10-16T13:00:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7297#issuecomment-3410786340)
 
 cc @kshalot , @kaisoz
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-14T13:12:45Z
+- 2025-10-16T13:00:42Z · @mimowo referenced in PR [#7249](https://github.com/kubernetes-sigs/kueue/pull/7249)
+- 2026-01-14T13:12:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7297#issuecomment-3749510209)
+- 2026-01-14T13:12:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T13:29:44Z
+### 2026-01-14T13:29:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7297#issuecomment-3749575218)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T13:29:52Z
+- 2026-01-14T13:29:47Z · @k8s-ci-robot labels: added `priority/important-longterm`; removed `lifecycle/stale`
+
+### 2026-01-14T13:29:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7297#issuecomment-3749575778)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-14T14:21:50Z
+- 2026-04-14T14:21:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7297#issuecomment-4244632425)
+- 2026-04-14T14:21:53Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2026-04-24T20:41:02Z
+### 2026-04-24T20:41:02Z · @kaisoz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7297#issuecomment-4316229535)
 
 /assign 
 
 I can do this one ☺️
+
+- 2026-04-24T20:41:04Z · @k8s-ci-robot assigned @kaisoz
+- 2026-05-05T15:54:10Z · @kaisoz referenced in PR [#10966](https://github.com/kubernetes-sigs/kueue/pull/10966)
+- 2026-05-11T08:30:07Z · @k8s-ci-robot closed this (completed)

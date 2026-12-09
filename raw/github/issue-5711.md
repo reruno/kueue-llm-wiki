@@ -1,42 +1,38 @@
-# Issue #5711: resourceflavor taints for RayJobs should account for submitter Job Pod
-
-**Summary**: resourceflavor taints for RayJobs should account for submitter Job Pod
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5711
-
-**Last updated**: 2025-11-22T04:02:22Z
-
+---
+kind: issue
+number: 5711
+title: "resourceflavor taints for RayJobs should account for submitter Job Pod"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5711"
+state: closed
+state_reason: not_planned
+author: "j4ckstraw"
+author_association: NONE
+created: 2025-06-23T09:30:42Z
+updated: 2025-11-22T04:02:22Z
+closed: 2025-11-22T04:02:21Z
+labels: ["kind/support", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["j4ckstraw", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@j4ckstraw](https://github.com/j4ckstraw)
-- **Created**: 2025-06-23T09:30:42Z
-- **Updated**: 2025-11-22T04:02:22Z
-- **Closed**: 2025-11-22T04:02:21Z
-- **Labels**: `kind/support`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #5711: resourceflavor taints for RayJobs should account for submitter Job Pod
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
-
 
 **What happened**:
 I want to test default local queue function as in https://kueue.sigs.k8s.io/docs/tasks/manage/enforce_job_management/setup_default_local_queue/
 
-
 I run rayjob according to https://docs.ray.io/en/master/cluster/kubernetes/k8s-ecosystem/kueue.html#step-4-gang-scheduling-with-kueue tutorial.
 
 but submitter pod do not scheduled on given resourceflavor node.
-
-
 
 related https://github.com/kubernetes-sigs/kueue/issues/1434
 
@@ -93,7 +89,6 @@ EOF
 kubectl create -f kueue-config.yaml
 
 kubectl create -f https://raw.githubusercontent.com/ray-project/kuberay/master/ray-operator/config/samples/ray-job.kueue-toy-sample.yaml
-
 
 k get pod -owide
 NAME                                                            READY   STATUS    RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
@@ -311,29 +306,13 @@ Linux joey 6.11.0-26-generic #26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Apr 17 1
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-21T10:19:48Z
+- 2025-06-23T09:30:44Z · @j4ckstraw labels: added `kind/bug`
+- 2025-09-21T10:19:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5711#issuecomment-3315899627)
+- 2025-09-21T10:19:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-22T14:02:45Z
+### 2025-09-22T14:02:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5711#issuecomment-3319233904)
 
 Thank you for creating this issue.
 It looks like your ResourceFlavor is not correct for your case.
@@ -360,7 +339,9 @@ As you can see in https://kueue.sigs.k8s.io/docs/concepts/resource_flavor/#resou
 /remove-kind bug
 /kind support
 
-### Comment by [@j4ckstraw](https://github.com/j4ckstraw) — 2025-09-23T03:19:13Z
+- 2025-09-22T14:02:47Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+
+### 2025-09-23T03:19:13Z · @j4ckstraw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5711#issuecomment-3322239243)
 
 @tenzen-y Thank you for your reply. I change the resourceflavor as follow, the result remains the same.
 ```
@@ -378,72 +359,8 @@ spec:
     effect: "NoSchedule"
 ```
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-23T03:33:56Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-22T04:02:16Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-22T04:02:22Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5711#issuecomment-3565531699):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-23T03:33:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5711#issuecomment-3434941012)
+- 2025-10-23T03:33:59Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-11-22T04:02:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/5711#issuecomment-3565531699)
+- 2025-11-22T04:02:21Z · @k8s-ci-robot closed this (not_planned)
+- 2025-11-22T04:02:22Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/5711#issuecomment-3565531813)

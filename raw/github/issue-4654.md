@@ -1,27 +1,31 @@
-# Issue #4654: Log namespace to improve debuggability of  ginkgo tests
-
-**Summary**: Log namespace to improve debuggability of  ginkgo tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4654
-
-**Last updated**: 2025-03-19T16:24:41Z
-
+---
+kind: issue
+number: 4654
+title: "Log namespace to improve debuggability of  ginkgo tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4654"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-17T14:20:01Z
+updated: 2025-03-19T16:24:41Z
+closed: 2025-03-19T16:24:41Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4690]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-17T14:20:01Z
-- **Updated**: 2025-03-19T16:24:41Z
-- **Closed**: 2025-03-19T16:24:41Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #4654: Log namespace to improve debuggability of  ginkgo tests
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -37,12 +41,19 @@ However, currently the namespace is not logged for most test failures, so we nee
 
 Example: https://github.com/kubernetes-sigs/kueue/issues/4651, or https://github.com/kubernetes-sigs/kueue/issues/4626 show issues without namespace logged. We can figure out by timestamps, but it is not convenient.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T14:20:11Z
+- 2025-03-17T14:20:01Z · @mimowo labels: added `kind/feature`
+
+### 2025-03-17T14:20:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4654#issuecomment-2729696968)
 
 cc @mszadkow @tenzen-y
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-17T14:21:56Z
+### 2025-03-17T14:21:56Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4654#issuecomment-2729702250)
 
 /assign
+
+- 2025-03-17T14:21:59Z · @k8s-ci-robot assigned @mszadkow
+- 2025-03-19T13:45:59Z · @mszadkow referenced in PR [#4690](https://github.com/kubernetes-sigs/kueue/pull/4690)
+- 2025-03-19T16:24:41Z · @k8s-ci-robot closed this (completed)
+- 2025-03-20T15:04:14Z · @mszadkow referenced in PR [#4721](https://github.com/kubernetes-sigs/kueue/pull/4721)

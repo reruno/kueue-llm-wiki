@@ -1,31 +1,31 @@
-# Issue #5058: PropagateResourceRequests always generates diff on CPU
-
-**Summary**: PropagateResourceRequests always generates diff on CPU
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5058
-
-**Last updated**: 2025-04-26T14:03:25Z
-
+---
+kind: issue
+number: 5058
+title: "PropagateResourceRequests always generates diff on CPU"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5058"
+state: closed
+state_reason: completed
+author: alexeldeib
+author_association: MEMBER
+created: 2025-04-21T16:01:23Z
+updated: 2025-04-26T14:03:25Z
+closed: 2025-04-26T14:03:25Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["alexeldeib"]
+participants: ["alexeldeib", "PBundyra", "tenzen-y"]
+mentioned: ["gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5110]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alexeldeib](https://github.com/alexeldeib)
-- **Created**: 2025-04-21T16:01:23Z
-- **Updated**: 2025-04-26T14:03:25Z
-- **Closed**: 2025-04-26T14:03:25Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@alexeldeib](https://github.com/alexeldeib)
-- **Comments**: 4
+# Issue #5058: PropagateResourceRequests always generates diff on CPU
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 PropagateResourceRequests always generates a diff on CPU apparently, which was spamming reconciles
 
@@ -47,7 +47,6 @@ resources: v1.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:
 oh...the internally generated private string field differs during reflection comparison...because maps.Equal just calls direct struct equality for the entries https://cs.opensource.google/go/go/+/refs/tags/go1.24.2:src/maps/maps.go;l=22
 
 switching to cmp.Equal resolves that
-
 
 **What happened**:
 
@@ -72,9 +71,11 @@ Create an integration test with workloads blocked on CPU quota using integral CP
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-21T20:08:51Z
+- 2025-04-21T16:01:23Z · @alexeldeib labels: added `kind/bug`
+
+### 2025-04-21T20:08:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5058#issuecomment-2819400728)
 
 Thank you for reporting this. Could you point out the place where you fase the noisy logs? Or could you pointing out the noisy log messages?
 
@@ -88,7 +89,7 @@ var a, b resource.Quantity
 a.Equal(b)
 ```
 
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2025-04-21T21:46:30Z
+### 2025-04-21T21:46:30Z · @alexeldeib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5058#issuecomment-2819568275)
 
 oh sorry! the logs are my addition inside the func -- I was seeing [this func](https://github.com/kubernetes-sigs/kueue/blob/3279d9c05817e465229fac6bdc64250c890ea7dd/pkg/scheduler/scheduler.go#L657) return true when I expected no diff, so I added my own debug logs to validate
 
@@ -122,12 +123,18 @@ So, I guess we should use Quantity Equal function someting like
 
 TIL, makes sense
 
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2025-04-21T22:07:43Z
+### 2025-04-21T22:07:43Z · @alexeldeib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5058#issuecomment-2819596577)
 
 /assign
 
 might roll a fix into https://github.com/kubernetes-sigs/kueue/pull/4935 but will tackle it either way
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-04-24T08:22:37Z
+- 2025-04-21T22:07:45Z · @k8s-ci-robot assigned @alexeldeib
+- 2025-04-22T15:18:14Z · @alexeldeib referenced in PR [#4935](https://github.com/kubernetes-sigs/kueue/pull/4935)
+
+### 2025-04-24T08:22:37Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5058#issuecomment-2826772054)
 
 cc @gabesaba
+
+- 2025-04-24T18:57:38Z · @alexeldeib referenced in PR [#5110](https://github.com/kubernetes-sigs/kueue/pull/5110)
+- 2025-04-26T14:03:25Z · @k8s-ci-robot closed this (completed)

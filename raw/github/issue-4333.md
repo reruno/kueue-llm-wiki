@@ -1,31 +1,31 @@
-# Issue #4333: ClusterQueue not reclaiming resources from high-weight ClusterQueue in cohort
-
-**Summary**: ClusterQueue not reclaiming resources from high-weight ClusterQueue in cohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4333
-
-**Last updated**: 2025-03-06T15:23:51Z
-
+---
+kind: issue
+number: 4333
+title: "ClusterQueue not reclaiming resources from high-weight ClusterQueue in cohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4333"
+state: closed
+state_reason: completed
+author: "yuvalaz99"
+author_association: CONTRIBUTOR
+created: 2025-02-20T08:31:07Z
+updated: 2025-03-06T15:23:51Z
+closed: 2025-03-06T15:23:50Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["gabesaba", "yuvalaz99"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@yuvalaz99](https://github.com/yuvalaz99)
-- **Created**: 2025-02-20T08:31:07Z
-- **Updated**: 2025-03-06T15:23:51Z
-- **Closed**: 2025-03-06T15:23:50Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #4333: ClusterQueue not reclaiming resources from high-weight ClusterQueue in cohort
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -40,7 +40,6 @@ ClusterQueueA:
 ClusterQueueB:
 - nominalQuota: 0
 - weight: 9999999
-
 
 **What you expected to happen**:
 
@@ -71,32 +70,22 @@ Is this expected behavior, or is there a misalignment in how weighted share inte
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-02-20T11:48:06Z
+- 2025-02-20T08:31:07Z · @yuvalaz99 labels: added `kind/bug`
+
+### 2025-02-20T11:48:06Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4333#issuecomment-2671265221)
 
 > The weightedShare of ClusterQueueB remains 0, which might be preventing preemption.
 
 I suspect this to be the root cause - that when weight is high, the weightedShare collapses to zero. This is a known issue, which we are tracking in #4247
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-03-06T15:23:45Z
+### 2025-03-06T15:23:45Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4333#issuecomment-2704165942)
 
 /close
 
 In favor of #4247. Until that issue is fixed, is it acceptable to scale your weights to be smaller?
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-06T15:23:50Z
-
-@gabesaba: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4333#issuecomment-2704165942):
-
->/close
->
->In favor of #4247. Until that issue is fixed, is it acceptable to scale your weights to be smaller?
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-06T15:23:50Z · @k8s-ci-robot (bot): @gabesaba: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4333#issuecomment-2704166217)
+- 2025-03-06T15:23:50Z · @k8s-ci-robot closed this (completed)
+- 2025-03-06T15:24:07Z · @gabesaba referenced in issue [#4247](https://github.com/kubernetes-sigs/kueue/issues/4247)

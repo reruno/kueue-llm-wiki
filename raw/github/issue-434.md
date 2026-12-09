@@ -1,27 +1,31 @@
-# Issue #434: Make ClusterQueue.spec.queuingStrategy immutable
-
-**Summary**: Make ClusterQueue.spec.queuingStrategy immutable
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/434
-
-**Last updated**: 2022-12-07T13:19:09Z
-
+---
+kind: issue
+number: 434
+title: "Make ClusterQueue.spec.queuingStrategy immutable"
+url: "https://github.com/kubernetes-sigs/kueue/issues/434"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-11-23T19:02:49Z
+updated: 2022-12-07T13:19:09Z
+closed: 2022-12-07T13:17:20Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["nayihz"]
+participants: ["alculquicondor", "kannon92", "nayihz"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-11-23T19:02:49Z
-- **Updated**: 2022-12-07T13:19:09Z
-- **Closed**: 2022-12-07T13:17:20Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@nayihz](https://github.com/nayihz)
-- **Comments**: 5
+# Issue #434: Make ClusterQueue.spec.queuingStrategy immutable
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,9 +45,12 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@nayihz](https://github.com/nayihz) — 2022-12-01T10:29:45Z
+- 2022-11-23T19:02:49Z · @alculquicondor labels: added `kind/feature`
+- 2022-11-25T18:59:37Z · @ahg-g changed the title from "Make ClusterQueue.spec.queuingStrategy inmutable "
+
+### 2022-12-01T10:29:45Z · @nayihz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/434#issuecomment-1333550206)
 
 In k8s 1.25, we can do this by add 
 ```
@@ -59,33 +66,24 @@ In k8s 1.25, we can do this by add
 ```
 refs: https://kubernetes.io/blog/2022/09/29/enforce-immutability-using-cel/
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-12-01T14:12:48Z
+### 2022-12-01T14:12:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/434#issuecomment-1333829332)
 
 That's awesome!
 For now, we want to support 1.23+ though.
 
-### Comment by [@nayihz](https://github.com/nayihz) — 2022-12-01T14:25:33Z
+### 2022-12-01T14:25:33Z · @nayihz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/434#issuecomment-1333846553)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2022-12-07T13:17:15Z
+- 2022-12-01T14:25:34Z · @k8s-ci-robot assigned @nayihz
+- 2022-12-03T03:17:47Z · @nayihz referenced in PR [#456](https://github.com/kubernetes-sigs/kueue/pull/456)
+
+### 2022-12-07T13:17:15Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/434#issuecomment-1340955447)
 
 I think we can close due to https://github.com/kubernetes-sigs/kueue/pull/456
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-12-07T13:17:21Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/434#issuecomment-1340955447):
-
->I leave we can close due to https://github.com/kubernetes-sigs/kueue/pull/456
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2022-12-07T13:17:20Z · @k8s-ci-robot closed this (completed)
+- 2022-12-07T13:17:21Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/434#issuecomment-1340955580)
+- 2023-04-10T11:38:46Z · @nayihz referenced in kubernetes/org issue [#4154](https://github.com/kubernetes/org/issues/4154)

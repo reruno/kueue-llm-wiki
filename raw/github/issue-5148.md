@@ -1,31 +1,31 @@
-# Issue #5148: Can't change workload priority class of deployment
-
-**Summary**: Can't change workload priority class of deployment
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5148
-
-**Last updated**: 2025-05-13T12:31:25Z
-
+---
+kind: issue
+number: 5148
+title: "Can't change workload priority class of deployment"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5148"
+state: closed
+state_reason: completed
+author: "Gab-Menezes"
+author_association: NONE
+created: 2025-05-02T05:47:14Z
+updated: 2025-05-13T12:31:25Z
+closed: 2025-05-13T12:31:23Z
+labels: ["kind/bug", "kind/documentation"]
+milestone: null
+assignees: []
+participants: ["Gab-Menezes", "IrvingMg", "kannon92", "tenzen-y"]
+mentioned: ["gab-menezes", "irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Gab-Menezes](https://github.com/Gab-Menezes)
-- **Created**: 2025-05-02T05:47:14Z
-- **Updated**: 2025-05-13T12:31:25Z
-- **Closed**: 2025-05-13T12:31:23Z
-- **Labels**: `kind/bug`, `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #5148: Can't change workload priority class of deployment
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**: The label `kueue.x-k8s.io/priority-class` is immutable for deployments.
 
@@ -85,19 +85,21 @@ for: "<redacted>": error when patching "<redacted>": admission webhook "vdeploym
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@Gab-Menezes](https://github.com/Gab-Menezes) — 2025-05-02T08:04:38Z
+- 2025-05-02T05:47:14Z · @Gab-Menezes labels: added `kind/bug`
+
+### 2025-05-02T08:04:38Z · @Gab-Menezes commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2846612337)
 
 Btw this also applies to `kueue.x-k8s.io/queue-name`, but idk if the queue name should always be mutable. The doc doesn't state it
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-02T12:25:40Z
+### 2025-05-02T12:25:40Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2847087519)
 
 Is it valid to patch labels for deployments without queue? 
 
 It’s unclear if the webhook validation comes from Kueue or kube.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-02T18:29:56Z
+### 2025-05-02T18:29:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2847843919)
 
 Actually, the documentation is not valid. Additionally, immutable `kueue.x-k8s.io/queue-name` is intended during Job w/o suspended.
 
@@ -105,39 +107,26 @@ Actually, the documentation is not valid. Additionally, immutable `kueue.x-k8s.i
 
 The workloadPriorityClass Name in Job is immutable, but WorkloadPriorityClass value (`.value`) is mutable.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-02T18:30:19Z
+### 2025-05-02T18:30:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2847844606)
 
 /kind documentation
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-05-08T19:53:20Z
+- 2025-05-02T18:30:21Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2025-05-08T19:53:20Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2864118642)
 
 This seems to be related to #5004. We're currently working on #5197, which should make the `kueue.x-k8s.io/priority-class` label mutable.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-05-13T08:50:58Z
+### 2025-05-13T08:50:58Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2875598439)
 
 @Gab-Menezes, the PR #5197 has been merged. I think that should fix this issue. The PR makes the `kueue.x-k8s.io/priority-class` label mutable as long as the workload is suspended. If unsuspended, the field becomes immutable.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-13T12:31:19Z
+### 2025-05-13T12:31:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2876326099)
 
 @IrvingMg Thank you for your work. Let us close this one.
 @Gab-Menezes If you have another issue, feel free to open new ones.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-13T12:31:24Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2876326099):
-
->@IrvingMg Thank you for your work. Let us close this one.
->@Gab-Menezes If you have another issue, feel free to open new ones.
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-13T12:31:23Z · @k8s-ci-robot closed this (completed)
+- 2025-05-13T12:31:24Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5148#issuecomment-2876326324)

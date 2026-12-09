@@ -1,30 +1,31 @@
-# Issue #9954: Flaky test: MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]
-
-**Summary**: Flaky test: MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9954
-
-**Last updated**: 2026-04-17T09:15:59Z
-
+---
+kind: issue
+number: 9954
+title: "Flaky test: MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9954"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-03-17T17:31:52Z
+updated: 2026-04-17T09:15:59Z
+closed: 2026-04-17T09:15:58Z
+labels: ["kind/bug", "kind/flake", "area/multikueue"]
+milestone: null
+assignees: ["kshalot"]
+participants: ["kshalot", "mimowo", "olekzabl", "tenzen-y"]
+mentioned: ["kshalot", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-03-17T17:31:52Z
-- **Updated**: 2026-04-17T09:15:59Z
-- **Closed**: 2026-04-17T09:15:58Z
-- **Labels**: `kind/bug`, `kind/flake`, `area/multikueue`
-- **Assignees**: [@kshalot](https://github.com/kshalot)
-- **Comments**: 12
+# Issue #9954: Flaky test: MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -69,76 +70,80 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-17T17:35:56Z
+- 2026-03-17T17:31:53Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+- 2026-03-17T17:32:21Z · @tenzen-y referenced in PR [#9953](https://github.com/kubernetes-sigs/kueue/pull/9953)
+
+### 2026-03-17T17:35:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4076762344)
 
 cc @kshalot ptal
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-03-17T18:16:56Z
+### 2026-03-17T18:16:56Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4077038226)
 
 /assign
 
 I saw this once, made some changes and then re-ran the test locally in a loop and it did not flake. So I guess I got lucky then.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-27T13:06:38Z
+- 2026-03-17T18:16:59Z · @k8s-ci-robot assigned @kshalot
+- 2026-03-19T06:08:43Z · @mbobrovskyi referenced in PR [#9994](https://github.com/kubernetes-sigs/kueue/pull/9994)
+- 2026-03-25T13:03:06Z · @kshalot referenced in issue [#10101](https://github.com/kubernetes-sigs/kueue/issues/10101)
+
+### 2026-03-27T13:06:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4142457710)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/10081/pull-kueue-test-integration-multikueue-main/2037512650392342528
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-04-07T15:03:16Z
+- 2026-03-27T13:06:47Z · @mimowo referenced in PR [#10081](https://github.com/kubernetes-sigs/kueue/pull/10081)
+- 2026-03-27T18:35:20Z · @kshalot referenced in PR [#9670](https://github.com/kubernetes-sigs/kueue/pull/9670)
+- 2026-04-03T07:08:39Z · @tenzen-y referenced in PR [#10287](https://github.com/kubernetes-sigs/kueue/pull/10287)
+
+### 2026-04-07T15:03:16Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4199995662)
 
 This was addressed in https://github.com/kubernetes-sigs/kueue/pull/9670. I'll monitor the flakiness.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-08T11:09:59Z
+### 2026-04-08T11:09:59Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4205807405)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-multikueue-main/2041810094642958336
 This still fails on the same assert, pretty often actually
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-08T11:10:52Z
+### 2026-04-08T11:10:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4205811957)
 
 /retitle MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]
 
 Including the full title for easier search in the existing issues
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-08T11:11:42Z
+- 2026-04-08T11:10:55Z · @k8s-ci-robot changed the title from "Flaky Test: should not trigger concurrent preemptions [area:multikueue, feature:multikueue]"
+
+### 2026-04-08T11:11:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4205816564)
 
 Another occurrence: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-multikueue-main/2041628898977910784
 /retitle Flaky test: MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-04-08T12:40:49Z
+- 2026-04-08T11:11:45Z · @k8s-ci-robot changed the title from "MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]"
+
+### 2026-04-08T12:40:49Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4206290305)
 
 > Another occurrence: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-multikueue-main/2041628898977910784 /retitle Flaky test: MultiKueue with scheduler when MultiKueueOrchestratedPreemption is enabled [It] should not trigger concurrent preemptions [area:multikueue, feature:multikueue]
 
 @mimowo this looks more like https://github.com/kubernetes-sigs/kueue/issues/10304
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-04-08T12:45:10Z
+### 2026-04-08T12:45:10Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4206316114)
 
 But it is indeed failing (https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-integration-multikueue-main). And I think I see why, only the e2e test was aligned in https://github.com/kubernetes-sigs/kueue/pull/9670 and not the integration test.
 
 I'll make the change.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-04-16T08:07:26Z
+### 2026-04-16T08:07:26Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4258385527)
 
 /area multikueue
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-04-17T09:15:52Z
+- 2026-04-16T08:07:29Z · @k8s-ci-robot labels: added `area/multikueue`
+
+### 2026-04-17T09:15:52Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4266762142)
 
 /close
 
 Looks like it's solved by https://github.com/kubernetes-sigs/kueue/pull/10367.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-17T09:15:59Z
-
-@kshalot: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4266762142):
-
->/close
->
->Looks like it's solved by https://github.com/kubernetes-sigs/kueue/pull/10367.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-17T09:15:58Z · @k8s-ci-robot closed this (completed)
+- 2026-04-17T09:15:59Z · @k8s-ci-robot (bot): @kshalot: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9954#issuecomment-4266762726)

@@ -1,31 +1,31 @@
-# Issue #8638: Kueue: e2e tests hang on macOS due to incompatible Bash parameter
-
-**Summary**: Kueue: e2e tests hang on macOS due to incompatible Bash parameter
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8638
-
-**Last updated**: 2026-01-16T16:13:19Z
-
+---
+kind: issue
+number: 8638
+title: "Kueue: e2e tests hang on macOS due to incompatible Bash parameter"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8638"
+state: closed
+state_reason: completed
+author: "anahas-redhat"
+author_association: MEMBER
+created: 2026-01-16T15:17:19Z
+updated: 2026-01-16T16:13:19Z
+closed: 2026-01-16T16:13:19Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["anahas-redhat", "mbobrovskyi", "sohankunkerkar"]
+mentioned: ["anahas-redhat", "mykysha", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8639]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@anahas-redhat](https://github.com/anahas-redhat)
-- **Created**: 2026-01-16T15:17:19Z
-- **Updated**: 2026-01-16T16:13:19Z
-- **Closed**: 2026-01-16T16:13:19Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 5
+# Issue #8638: Kueue: e2e tests hang on macOS due to incompatible Bash parameter
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When trying to run e2e tests on MacOS, execution gets stuck.
@@ -67,28 +67,37 @@ Darwin Kernel Version 25.2.0
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-16T15:28:05Z
+- 2026-01-16T15:17:20Z · @anahas-redhat labels: added `kind/bug`
+
+### 2026-01-16T15:28:05Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8638#issuecomment-3760592247)
 
 Hmm, we already fixed this with @mykysha in #5838.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-16T15:29:23Z
+### 2026-01-16T15:29:23Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8638#issuecomment-3760598085)
 
 I see. It was reverted by this PR #7772. Actually, I don't know why.
 
 cc: @sohankunkerkar
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-16T15:40:09Z
+- 2026-01-16T15:39:26Z · @mbobrovskyi referenced in PR [#8639](https://github.com/kubernetes-sigs/kueue/pull/8639)
+
+### 2026-01-16T15:40:09Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8638#issuecomment-3760653872)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-16T15:40:31Z
+- 2026-01-16T15:40:11Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2026-01-16T15:40:31Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8638#issuecomment-3760655638)
 
 @anahas-redhat Thanks for catching that!
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-16T15:47:39Z
+### 2026-01-16T15:47:39Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8638#issuecomment-3760688340)
 
 >I see. It was reverted by this PR https://github.com/kubernetes-sigs/kueue/pull/7772. Actually, I don't know why.
 
 Actually, I didn’t realize that since my local machine uses Linux, but yeah, that should be reverted.
+
+- 2026-01-16T16:13:19Z · @k8s-ci-robot closed this (completed)
+- 2026-10-30T12:55:45Z · @anahas-redhat referenced in kubernetes/org issue [#6773](https://github.com/kubernetes/org/issues/6773)

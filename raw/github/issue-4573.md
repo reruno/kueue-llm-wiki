@@ -1,23 +1,29 @@
-# Issue #4573: TAS: rank-based ordering does not work for implicit requests
-
-**Summary**: TAS: rank-based ordering does not work for implicit requests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4573
-
-**Last updated**: 2025-03-13T16:26:35Z
-
+---
+kind: issue
+number: 4573
+title: "TAS: rank-based ordering does not work for implicit requests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4573"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-12T15:45:22Z
+updated: 2025-03-13T16:26:35Z
+closed: 2025-03-13T16:26:33Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: ["mwysokin", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-12T15:45:22Z
-- **Updated**: 2025-03-13T16:26:35Z
-- **Closed**: 2025-03-13T16:26:33Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 3
+# Issue #4573: TAS: rank-based ordering does not work for implicit requests
 
 ## Description
 
@@ -37,29 +43,25 @@ The rank-based ordering works normal for workloads using implicit TAS scheduling
 2. Create a Job without the TAS podset annotations
 Issue: the job is scheduled without the rank-based ordering
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-12T15:45:56Z
+- 2025-03-12T15:45:22Z · @mimowo labels: added `kind/bug`
+
+### 2025-03-12T15:45:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4573#issuecomment-2718328046)
 
 cc @PBundyra @mwysokin 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T16:26:27Z
+- 2025-03-12T15:45:58Z · @k8s-ci-robot assigned @mimowo
+- 2025-03-12T15:46:08Z · @mimowo referenced in PR [#4567](https://github.com/kubernetes-sigs/kueue/pull/4567)
+- 2025-03-12T15:50:56Z · @mimowo referenced in PR [#4574](https://github.com/kubernetes-sigs/kueue/pull/4574)
+- 2025-03-13T11:48:49Z · @mimowo referenced in issue [#4590](https://github.com/kubernetes-sigs/kueue/issues/4590)
+
+### 2025-03-13T16:26:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4573#issuecomment-2721885802)
 
 /close
 Closing as it is not a problem we aim to tackle in 0.11. We may or may not return to it when "preferred" becomes the default in the future. For now, the default is "unconstrained" which does not make users expected rank-based ordering: or packing, see also: https://github.com/kubernetes-sigs/kueue/pull/4574#issuecomment-2721156510.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-13T16:26:34Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4573#issuecomment-2721885802):
-
->/close
->Closing as it is not a problem we aim to tackle in 0.11. We may or may not return to it when "preferred" becomes the default in the future. For now, the default is "unconstrained" which does not make users expected rank-based ordering: or packing, see also: https://github.com/kubernetes-sigs/kueue/pull/4574#issuecomment-2721156510.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-13T16:26:33Z · @k8s-ci-robot closed this (completed)
+- 2025-03-13T16:26:34Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4573#issuecomment-2721886549)
+- 2025-09-01T11:05:19Z · @mimowo referenced in PR [#6615](https://github.com/kubernetes-sigs/kueue/pull/6615)

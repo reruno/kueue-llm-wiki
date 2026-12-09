@@ -1,30 +1,31 @@
-# Issue #2100: Fleky Test: Scheduler Suite: [It] Preemption When most quota is in a shared ClusterQueue in a cohort should allow preempting workloads while borrowing
-
-**Summary**: Fleky Test: Scheduler Suite: [It] Preemption When most quota is in a shared ClusterQueue in a cohort should allow preempting workloads while borrowing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2100
-
-**Last updated**: 2024-04-30T16:38:31Z
-
+---
+kind: issue
+number: 2100
+title: "Fleky Test: Scheduler Suite: [It] Preemption When most quota is in a shared ClusterQueue in a cohort should allow preempting workloads while borrowing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2100"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-04-29T16:21:51Z
+updated: 2024-04-30T16:38:31Z
+closed: 2024-04-30T16:38:29Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "tenzen-y"]
+mentioned: ["irvingmg", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-04-29T16:21:51Z
-- **Updated**: 2024-04-30T16:38:31Z
-- **Closed**: 2024-04-30T16:38:29Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 6
+# Issue #2100: Fleky Test: Scheduler Suite: [It] Preemption When most quota is in a shared ClusterQueue in a cohort should allow preempting workloads while borrowing
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -107,17 +108,22 @@ No errors happen.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-29T16:22:29Z
+- 2024-04-29T16:21:51Z · @tenzen-y labels: added `kind/bug`
+- 2024-04-29T16:21:53Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-04-29T16:22:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2100#issuecomment-2083159537)
 
 I observed this at #2081.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-04-30T07:11:47Z
+### 2024-04-30T07:11:47Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2100#issuecomment-2084539493)
 
 /assign
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-04-30T14:56:35Z
+- 2024-04-30T07:11:48Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2024-04-30T14:56:35Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2100#issuecomment-2085567444)
 
 @tenzen-y This issue seems to be caused because we're missing the deletion of the resource flavor after each test. Here we're creating it 
 https://github.com/kubernetes-sigs/kueue/blob/8127d46d54febb2d5fd5f5a19ed32e0fc8206099/test/integration/scheduler/preemption_test.go#L417 
@@ -128,7 +134,7 @@ https://github.com/kubernetes-sigs/kueue/blob/8127d46d54febb2d5fd5f5a19ed32e0fc8
 
 However, this was fixed already in #1930. Should we cherry pick that commit?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-30T16:14:12Z
+### 2024-04-30T16:14:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2100#issuecomment-2085826697)
 
 > @tenzen-y This issue seems to be caused because we're missing the deletion of the resource flavor after each test. Here we're creating it
 > 
@@ -143,23 +149,12 @@ However, this was fixed already in #1930. Should we cherry pick that commit?
 @IrvingMg Oh, good catch! Thank you for investigating this!
 Let me cherry-pick that PR by prow.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-30T16:38:26Z
+- 2024-04-30T16:15:18Z · @tenzen-y referenced in PR [#1930](https://github.com/kubernetes-sigs/kueue/pull/1930)
+
+### 2024-04-30T16:38:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2100#issuecomment-2085924108)
 
 This would be resolved by #2103 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-30T16:38:30Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2100#issuecomment-2085924108):
-
->This would be resolved by #2103 
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-04-30T16:38:29Z · @k8s-ci-robot closed this (completed)
+- 2024-04-30T16:38:30Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2100#issuecomment-2085924340)

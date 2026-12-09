@@ -1,23 +1,29 @@
-# Issue #1007: Organize tasks under personas
-
-**Summary**: Organize tasks under personas
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1007
-
-**Last updated**: 2023-08-29T18:11:23Z
-
+---
+kind: issue
+number: 1007
+title: "Organize tasks under personas"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1007"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-07-21T14:34:15Z
+updated: 2023-08-29T18:11:23Z
+closed: 2023-08-29T18:11:23Z
+labels: ["kind/feature", "kind/documentation"]
+milestone: null
+assignees: []
+participants: ["alculquicondor"]
+mentioned: ["alizaidis", "moficodes"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1076]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-07-21T14:34:15Z
-- **Updated**: 2023-08-29T18:11:23Z
-- **Closed**: 2023-08-29T18:11:23Z
-- **Labels**: `kind/feature`, `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #1007: Organize tasks under personas
 
 ## Description
 
@@ -49,8 +55,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-07-21T14:34:43Z
+- 2023-07-21T14:34:15Z · @alculquicondor labels: added `kind/feature`
+- 2023-07-21T14:34:17Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2023-07-21T14:34:43Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1007#issuecomment-1645692544)
 
 cc @moficodes @alizaidis
+
+- 2023-07-21T14:36:11Z · @alculquicondor referenced in PR [#1003](https://github.com/kubernetes-sigs/kueue/pull/1003)
+- 2023-07-28T12:24:42Z · @alculquicondor referenced in PR [#1022](https://github.com/kubernetes-sigs/kueue/pull/1022)
+- 2023-07-28T12:27:38Z · @alculquicondor referenced in PR [#1016](https://github.com/kubernetes-sigs/kueue/pull/1016)
+- 2023-08-22T00:02:32Z · @BinL233 referenced in PR [#1076](https://github.com/kubernetes-sigs/kueue/pull/1076)
+- 2023-08-29T18:11:23Z · @k8s-ci-robot closed this (completed)

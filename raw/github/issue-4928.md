@@ -1,23 +1,29 @@
-# Issue #4928: Helm: inconsistency between version in repo and chart metadata
-
-**Summary**: Helm: inconsistency between version in repo and chart metadata
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4928
-
-**Last updated**: 2025-04-15T14:11:12Z
-
+---
+kind: issue
+number: 4928
+title: "Helm: inconsistency between version in repo and chart metadata"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4928"
+state: closed
+state_reason: completed
+author: "j-vizcaino"
+author_association: CONTRIBUTOR
+created: 2025-04-11T11:35:44Z
+updated: 2025-04-15T14:11:12Z
+closed: 2025-04-15T14:11:12Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["j-vizcaino", "mimowo"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4929]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@j-vizcaino](https://github.com/j-vizcaino)
-- **Created**: 2025-04-11T11:35:44Z
-- **Updated**: 2025-04-15T14:11:12Z
-- **Closed**: 2025-04-15T14:11:12Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #4928: Helm: inconsistency between version in repo and chart metadata
 
 ## Description
 
@@ -62,8 +68,13 @@ Example: registry uses `0.11.3` but `Chart.yaml` indicates `version: v0.11.3`
 - Cloud provider or hardware configuration: AWS/EKS
 - Install tools: Terraform 1.8.2, Helm provider 2.17.0
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-11T12:13:21Z
+- 2025-04-11T11:35:44Z · @j-vizcaino labels: added `kind/bug`
+- 2025-04-11T12:00:18Z · @j-vizcaino referenced in PR [#4929](https://github.com/kubernetes-sigs/kueue/pull/4929)
+
+### 2025-04-11T12:13:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4928#issuecomment-2796742298)
 
 cc @tenzen-y ptal
+
+- 2025-04-15T14:11:12Z · @k8s-ci-robot closed this (completed)

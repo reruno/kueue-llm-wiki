@@ -1,31 +1,31 @@
-# Issue #7350: [MultiKueue] Eviction initiated on manager doesn't work
-
-**Summary**: [MultiKueue] Eviction initiated on manager doesn't work
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7350
-
-**Last updated**: 2025-12-19T16:56:32Z
-
+---
+kind: issue
+number: 7350
+title: "[MultiKueue] Eviction initiated on manager doesn't work"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7350"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-10-23T07:18:44Z
+updated: 2025-12-19T16:56:32Z
+closed: 2025-12-19T16:56:32Z
+labels: ["kind/bug", "priority/critical-urgent", "area/multikueue"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mimowo", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8151, 9308]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-10-23T07:18:44Z
-- **Updated**: 2025-12-19T16:56:32Z
-- **Closed**: 2025-12-19T16:56:32Z
-- **Labels**: `kind/bug`, `priority/critical-urgent`, `area/multikueue`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 10
+# Issue #7350: [MultiKueue] Eviction initiated on manager doesn't work
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I'm trying to create high priority job to preempt low priority job but it is not working as expect. The workload stuck on.
@@ -106,21 +106,27 @@ The high priority job should be successfully admitted.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-23T07:18:59Z
+- 2025-10-23T07:18:46Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2025-10-23T07:18:59Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3435495726)
 
 /cc @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-29T15:20:11Z
+- 2025-10-29T15:19:41Z · @mimowo referenced in issue [#7429](https://github.com/kubernetes-sigs/kueue/issues/7429)
+
+### 2025-10-29T15:20:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3462191756)
 
 This is prerequisite issue for https://github.com/kubernetes-sigs/kueue/issues/7429
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-04T08:40:41Z
+### 2025-11-04T08:40:41Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3484609021)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-04T11:22:55Z
+- 2025-11-04T08:40:42Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-11-04T11:22:55Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3485464140)
 
 We checked this together with @mszadkow and found the problem.
 
@@ -141,43 +147,48 @@ https://github.com/kubernetes-sigs/kueue/blob/7a8b75bc06450cc4e319280eb2091f95e8
 
 I think this issue affects not only preemption but also other types of eviction.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-04T11:24:47Z
+- 2025-11-04T11:24:38Z · @mbobrovskyi closed this (completed)
+
+### 2025-11-04T11:24:47Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3485475824)
 
 /reopen
 
 Sorry, closed by mistake.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-04T11:24:53Z
+- 2025-11-04T11:24:52Z · @k8s-ci-robot reopened this
+- 2025-11-04T11:24:53Z · @k8s-ci-robot (bot): @mbobrovskyi: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3485476325)
 
-@mbobrovskyi: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3485475824):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-04T11:33:01Z
+### 2025-11-04T11:33:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3485522450)
 
 I think to fix this, we need to update the workload controller and all adapters — specifically, the SyncJob function in each of them. We should copy the job spec from the local job to the remote job in each change, and copy the remote job status back to the local one. In that case, it should work, and we’ll be able to update and know the Active() status in the local (manager) cluster.
 
 @mimowo @tenzen-y WDYT?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-09T14:25:56Z
+- 2025-12-01T12:19:24Z · @mimowo referenced in issue [#8019](https://github.com/kubernetes-sigs/kueue/issues/8019)
+- 2025-12-05T09:32:52Z · @mimowo referenced in issue [#8089](https://github.com/kubernetes-sigs/kueue/issues/8089)
+
+### 2025-12-09T14:25:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3632534319)
 
 After investigating, I found that the problem is not only with preemption (as part of eviction) but with eviction itself. So I decided to rename the issue.
 
 /retitle [MultiKueue] The eviction is not working
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-17T13:16:56Z
+- 2025-12-09T14:25:58Z · @k8s-ci-robot changed the title from "[MultiKueue] The preemption is not working"
+- 2025-12-09T16:10:26Z · @mbobrovskyi referenced in PR [#8151](https://github.com/kubernetes-sigs/kueue/pull/8151)
+- 2025-12-10T08:44:01Z · @mimowo referenced in issue [#5979](https://github.com/kubernetes-sigs/kueue/issues/5979)
+
+### 2025-12-17T13:16:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3665314915)
 
 /retitle [MultiKueue] Eviction initiated on manager doesn't work
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:22:19Z
+- 2025-12-17T13:16:58Z · @k8s-ci-robot changed the title from "[MultiKueue] The eviction is not working"
+
+### 2025-12-19T08:22:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7350#issuecomment-3674062590)
 
 /area multikueue
 /priority critical-urgent
+
+- 2025-12-19T08:22:22Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/critical-urgent`
+- 2025-12-19T16:56:32Z · @k8s-ci-robot closed this (completed)
+- 2026-02-17T09:24:48Z · @olekzabl referenced in PR [#9308](https://github.com/kubernetes-sigs/kueue/pull/9308)
+- 2026-06-01T10:20:48Z · @olekzabl referenced in issue [#11375](https://github.com/kubernetes-sigs/kueue/issues/11375)

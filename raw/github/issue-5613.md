@@ -1,30 +1,31 @@
-# Issue #5613: MutliKueue: Local Job status is not updated upon remote Job completion.
-
-**Summary**: MutliKueue: Local Job status is not updated upon remote Job completion.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5613
-
-**Last updated**: 2025-06-20T20:24:53Z
-
+---
+kind: issue
+number: 5613
+title: "MutliKueue: Local Job status is not updated upon remote Job completion."
+url: "https://github.com/kubernetes-sigs/kueue/issues/5613"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-06-11T04:20:59Z
+updated: 2025-06-20T20:24:53Z
+closed: 2025-06-20T20:24:53Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mimowo"]
+mentioned: ["ichekrygin", "irvingmg", "mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5615]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-06-11T04:20:59Z
-- **Updated**: 2025-06-20T20:24:53Z
-- **Closed**: 2025-06-20T20:24:53Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #5613: MutliKueue: Local Job status is not updated upon remote Job completion.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -67,9 +68,11 @@ Create a batch `Job` using the [MultiKueue batch/Job example](https://kueue.sigs
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T04:31:56Z
+- 2025-06-11T04:21:00Z · @ichekrygin labels: added `kind/bug`
+
+### 2025-06-11T04:31:56Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961208565)
 
 This issue appears to stem from the following `if` block:
 [https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobs/job/job\_multikueue\_adapter.go#L64-L68](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobs/job/job_multikueue_adapter.go#L64-L68)
@@ -93,16 +96,16 @@ The comment:
 
 implies that the routine attempts to patch the **local Job spec**, and that leaving the Job suspended is intended to prevent a spec patching error. However, upon inspection, there does not appear to be any code within this routine that actually patches the local Job spec—only status updates are performed. If that’s the case, this check might be unnecessarily blocking status reconciliation.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T04:35:38Z
+### 2025-06-11T04:35:38Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961212835)
 
 **Update:**
 Removing the aforementioned `if` block resolves the issue and allows the local Job status to be updated as expected.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T04:53:49Z
+### 2025-06-11T04:53:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961235595)
 
 @ichekrygin please try enabling MultiKueueBatchJobWithManagedBy=true. This feature gate enables the syncing. The syncing was blocked by default, because it couldn't be used on k8s versions <=1.31. This is related to the graduation to beta of the ManagedBy feature: https://github.com/kubernetes/enhancements/issues/4368
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T05:37:44Z
+### 2025-06-11T05:37:44Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961318618)
 
 Hi @mimowo, thank you for looking into this issue.
 
@@ -138,7 +141,7 @@ However, it appears that this field is being wiped somewhere during admission. I
 
 Let me know if you have any insights or if there’s a recommended way to ensure the field is preserved and the workload passes admission.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T05:42:25Z
+### 2025-06-11T05:42:25Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961325750)
 
 Honestly, I don’t think the `MultiKueueBatchJobWithManagedBy=true` feature gate is relevant in this particular case. The reason is that the check for a suspended Job—and the early return—is the **first** conditional block in the remote Job processing logic:
 
@@ -180,7 +183,7 @@ if err == nil {
 
 Since the suspended check short-circuits the logic before any feature gate or final status evaluation occurs, the presence or absence of `MultiKueueBatchJobWithManagedBy` has no effect on this path.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T05:44:49Z
+### 2025-06-11T05:44:49Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961329348)
 
 ^ My finding is also corroborated by the following log message:
 
@@ -190,7 +193,7 @@ Since the suspended check short-circuits the logic before any feature gate or fi
 
 This clearly confirms that the sync logic exits early due to the suspended state, regardless of the feature gate.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T05:53:47Z
+### 2025-06-11T05:53:47Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961343189)
 
 To my earlier comment: 
 
@@ -198,7 +201,7 @@ To my earlier comment:
 
 It looks like I need to enable the `JobManagedBy` Kubernetes feature gate (which is disabled by default in v1.31) in order for this value to be propagated appropriately. This might be a good detail to call out explicitly in the Kueue documentation (if it isn't already)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T05:55:10Z
+### 2025-06-11T05:55:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961345668)
 
 What is the k8s version you are using? For 1.32+ you should enable the feature gate. it was introduced specifically for this reason.
 
@@ -206,11 +209,11 @@ The error about multikueue not set suggest the webhook didn't kick in as it shou
 
 Finally the block of code you are experimenting with deleting was introduced intentionally to prevent another bug we encountered. You can find details by tracing the PR with git blame for the block of code
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T05:56:27Z
+### 2025-06-11T05:56:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961347766)
 
 I'm not saying there isn't a bug somewhere, but I would like to make sure first that we use the setup as intended. This will make debug easier.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T06:25:09Z
+### 2025-06-11T06:25:09Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961400305)
 
 I can confirm that with both the Kubernetes `JobManagedBy` feature gate **enabled** and Kueue’s `MultiKueueBatchJobWithManagedBy` **enabled**, the Job status is updated correctly.
 
@@ -228,7 +231,9 @@ This suggests either:
 * There’s a valid bug preventing the final status sync, or
 * The documentation needs to be updated to reflect the current behavior.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T06:55:33Z
+- 2025-06-11T06:55:20Z · @ichekrygin changed the title from "MutliKeueu: Local Job status is not updated upon remote Job completion."
+
+### 2025-06-11T06:55:33Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961462094)
 
 > I can confirm that with both the Kubernetes JobManagedBy feature gate enabled and Kueue’s MultiKueueBatchJobWithManagedBy enabled, the Job status is updated correctly.
 
@@ -251,7 +256,7 @@ I think the code should look like this (putting the check under `MultiKueueBatch
 
 cc @IrvingMg @mszadkow who also often contribute to MultiKueue.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-11T07:00:14Z
+### 2025-06-11T07:00:14Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961477859)
 
 > I think the code should look like this (putting the check under `MultiKueueBatchJobWithManagedBy=true`. Let me [@ichekrygin](https://github.com/ichekrygin) know if you would like to submit a PR fix.
 
@@ -273,6 +278,9 @@ Do you mean something like:
 		}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T07:02:01Z
+### 2025-06-11T07:02:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5613#issuecomment-2961482137)
 
 Exactly.
+
+- 2025-06-11T07:08:17Z · @ichekrygin referenced in PR [#5615](https://github.com/kubernetes-sigs/kueue/pull/5615)
+- 2025-06-20T20:24:53Z · @k8s-ci-robot closed this (completed)

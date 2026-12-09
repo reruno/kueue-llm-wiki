@@ -1,27 +1,31 @@
-# Issue #6691: Take into account Pod observedGeneration in E2E test for v1.34
-
-**Summary**: Take into account Pod observedGeneration in E2E test for v1.34
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6691
-
-**Last updated**: 2025-08-29T07:41:10Z
-
+---
+kind: issue
+number: 6691
+title: "Take into account Pod observedGeneration in E2E test for v1.34"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6691"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-08-28T16:30:23Z
+updated: 2025-08-29T07:41:10Z
+closed: 2025-08-29T07:41:10Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["haardikdharma10", "mbobrovskyi", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6694]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-08-28T16:30:23Z
-- **Updated**: 2025-08-29T07:41:10Z
-- **Closed**: 2025-08-29T07:41:10Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 4
+# Issue #6691: Take into account Pod observedGeneration in E2E test for v1.34
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -121,20 +125,28 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/pod_test.
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-28T16:53:10Z
+- 2025-08-28T16:30:25Z · @tenzen-y labels: added `kind/cleanup`
+- 2025-08-28T16:31:19Z · @tenzen-y referenced in kubernetes/test-infra PR [#35415](https://github.com/kubernetes/test-infra/pull/35415)
+
+### 2025-08-28T16:53:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6691#issuecomment-3234244242)
 
 We must implement this mechanism alongside to add 1.34 to CI.
 
-### Comment by [@haardikdharma10](https://github.com/haardikdharma10) — 2025-08-28T22:13:55Z
+### 2025-08-28T22:13:55Z · @haardikdharma10 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6691#issuecomment-3235108485)
 
 @tenzen-y - In the test, should the `observedgeneration` field be compared with pod's `.metadata.generation` or be included in the ignored fields?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-08-29T06:10:13Z
+### 2025-08-29T06:10:13Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6691#issuecomment-3235844110)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-29T06:25:28Z
+- 2025-08-29T06:10:15Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-08-29T06:25:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6691#issuecomment-3235873873)
 
 We can just ignore that the same as the other resources: https://github.com/kubernetes-sigs/kueue/blob/main/test/util/constants.go
+
+- 2025-08-29T06:47:25Z · @mbobrovskyi referenced in PR [#6694](https://github.com/kubernetes-sigs/kueue/pull/6694)
+- 2025-08-29T07:41:10Z · @k8s-ci-robot closed this (completed)

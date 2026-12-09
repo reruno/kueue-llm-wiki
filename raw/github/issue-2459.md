@@ -1,31 +1,31 @@
-# Issue #2459: Panic when updateCqStatusIfChanged in function of Pending() in cluster_queue
-
-**Summary**: Panic when updateCqStatusIfChanged in function of Pending() in cluster_queue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2459
-
-**Last updated**: 2024-07-02T13:32:41Z
-
+---
+kind: issue
+number: 2459
+title: "Panic when updateCqStatusIfChanged in function of Pending() in cluster_queue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2459"
+state: closed
+state_reason: completed
+author: "GithubWangdf"
+author_association: NONE
+created: 2024-06-20T19:16:32Z
+updated: 2024-07-02T13:32:41Z
+closed: 2024-07-02T13:32:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "GithubWangdf", "mbobrovskyi", "mimowo"]
+mentioned: ["githubwangdf", "mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2461]
+reactions: 2
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@GithubWangdf](https://github.com/GithubWangdf)
-- **Created**: 2024-06-20T19:16:32Z
-- **Updated**: 2024-07-02T13:32:41Z
-- **Closed**: 2024-07-02T13:32:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 13
+# Issue #2459: Panic when updateCqStatusIfChanged in function of Pending() in cluster_queue
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Panic when updating cluster queue status, error logs below
@@ -77,21 +77,25 @@ Not sure how to easily repro it yet. this is observed when we do the capacity up
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-20T23:17:53Z
+- 2024-06-20T19:16:32Z · @GithubWangdf labels: added `kind/bug`
+
+### 2024-06-20T23:17:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2181700680)
 
 /assign @mbobrovskyi
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-20T23:18:35Z
+- 2024-06-20T23:17:55Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-06-20T23:18:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2181702082)
 
 cc @mimowo
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-20T23:19:31Z
+### 2024-06-20T23:19:31Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2181703110)
 
 @GithubWangdf do you know if this was increasing or reducing the quotas?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-21T08:46:57Z
+### 2024-06-21T08:46:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2182302281)
 
 @GithubWangdf did the "capacity updating for a cohort" involve only changing the quotas, or also creating / deleting the CQs? 
 
@@ -99,28 +103,31 @@ I ask because it  appears to me there might be a race condition (bug) if the CQ 
 
 I guess if this is the case then we could make the Pending function just throw a dedicated "non exist" error, rather than panic.
 
-### Comment by [@GithubWangdf](https://github.com/GithubWangdf) — 2024-06-21T16:15:12Z
+- 2024-06-21T08:52:24Z · @mbobrovskyi referenced in PR [#2461](https://github.com/kubernetes-sigs/kueue/pull/2461)
+- 2024-06-21T16:12:57Z · @k8s-ci-robot closed this (completed)
+
+### 2024-06-21T16:15:12Z · @GithubWangdf commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2183047679)
 
 Seems I don’t need answer the question any more, thanks @mbobrovskyi , @mimowo for the quick action
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-21T17:40:33Z
+### 2024-06-21T17:40:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2183172510)
 
 It's still useful if you can confirm our suspicions, just in case we missed something.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-21T18:48:36Z
+### 2024-06-21T18:48:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2183283230)
 
 Image `gcr.io/k8s-staging-kueue/kueue:v20240621-v0.7.0-10-g6d2f00dc` contains the fix.
 
 Please reopen with some more details about the steps you were performing during the panic, if the issue persists.
 
-### Comment by [@GithubWangdf](https://github.com/GithubWangdf) — 2024-06-21T18:51:44Z
+### 2024-06-21T18:51:44Z · @GithubWangdf commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2183287187)
 
 sure, here is the update, hope it helps.
 1. we didn’t do any CQ deletion
 2. we add one resource flavor to existing CQ
 3. we add a few new CQs, but none of them are triggering any issues, from log, we see those new CQs are handled correctly, only the one which has new resource flavor added has the panic, and the one which has the issue is an existing CQ
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-21T19:09:33Z
+### 2024-06-21T19:09:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2183309621)
 
 I suspect a CQ could temporarily be unavailable in the cache while processing an update and that could have caused the issue. Although we should be removing and adding a CQ to the cache while holding the lock, to avoid this.
 
@@ -128,49 +135,21 @@ I suspect a CQ could temporarily be unavailable in the cache while processing an
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-21T19:09:37Z
+- 2024-06-21T19:09:36Z · @k8s-ci-robot reopened this
+- 2024-06-21T19:09:37Z · @k8s-ci-robot (bot): @alculquicondor: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2183309710)
 
-@alculquicondor: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2183309621):
-
->I suspect a CQ could temporarily be unavailable in the cache while processing an update and that could have caused the issue. Although we should be removing and adding a CQ to the cache while holding the lock, to avoid this.
->
->@mbobrovskyi can you double check?
->
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-02T06:47:03Z
+### 2024-07-02T06:47:03Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2202080208)
 
 I don't see any other problems that could have caused this issue. We are locking update of ClusterQueue and also we are not removing previous one.
 
 https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/core/clusterqueue_controller.go#L319-L321
 https://github.com/kubernetes-sigs/kueue/blob/main/pkg/queue/manager.go#L157-L158
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-02T13:32:36Z
+### 2024-07-02T13:32:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2203176231)
 
 /close
 
 @GithubWangdf please reopen with any details about what the actions you performed, if you see the issue again.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-02T13:32:40Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2203176231):
-
->/close
->
->@GithubWangdf please reopen with any details about what the actions you performed, if you see the issue again.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-07-02T13:32:39Z · @k8s-ci-robot closed this (completed)
+- 2024-07-02T13:32:40Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2459#issuecomment-2203176433)

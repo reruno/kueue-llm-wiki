@@ -1,23 +1,29 @@
-# Issue #7078: [flaky test] MultiKueue Should run a TrainJob on worker if admitted
-
-**Summary**: [flaky test] MultiKueue Should run a TrainJob on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7078
-
-**Last updated**: 2025-10-02T09:32:59Z
-
+---
+kind: issue
+number: 7078
+title: "[flaky test] MultiKueue Should run a TrainJob on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7078"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-30T12:37:14Z
+updated: 2025-10-02T09:32:59Z
+closed: 2025-10-02T09:32:59Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["ichekrygin", "kaisoz", "mimowo", "mszadkow"]
+mentioned: ["andreyvelich", "ichekrygin", "kaisoz", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7132]
+reactions: 0
+comments: 18
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-30T12:37:14Z
-- **Updated**: 2025-10-02T09:32:59Z
-- **Closed**: 2025-10-02T09:32:59Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 18
+# Issue #7078: [flaky test] MultiKueue Should run a TrainJob on worker if admitted
 
 ## Description
 
@@ -57,25 +63,32 @@ make: *** [Makefile-test.mk:90: test-multikueue-integration] Error 1
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T12:37:22Z
+- 2025-09-30T12:37:15Z · @mimowo labels: added `kind/bug`
+- 2025-09-30T12:37:19Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-09-30T12:37:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3351876385)
 
 cc @ichekrygin
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-30T16:07:09Z
+- 2025-09-30T12:39:41Z · @mimowo referenced in PR [#7077](https://github.com/kubernetes-sigs/kueue/pull/7077)
+- 2025-09-30T14:08:45Z · @mimowo referenced in PR [#7081](https://github.com/kubernetes-sigs/kueue/pull/7081)
+- 2025-09-30T14:22:36Z · @mimowo referenced in PR [#7085](https://github.com/kubernetes-sigs/kueue/pull/7085)
+
+### 2025-09-30T16:07:09Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3352889597)
 
 Is this intermitted or more/less consistent repro?
 
 Hoping, I can flush it out during https://github.com/kubernetes-sigs/kueue/pull/7095
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T17:21:38Z
+### 2025-09-30T17:21:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3353137697)
 
 Unfortunately no easy repro for now. What is worse is that when it fails, then it does not say any specific reason.
 
 We had a similar issue in the past where running with INTEGRATION_NPROC>1 would not output the DATA RACE of panics sometimes, so I opened https://github.com/kubernetes-sigs/kueue/pull/7085 but no luck so far
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T08:52:34Z
+### 2025-10-01T08:52:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3355368183)
 
 @mszadkow I seem to remember you were investigating similarly failing multikueue integration tests (also without a clear indication of the reason). And for that reason we decreased INTEGRATION_NPROCS_MULTIKUEUE from 4 to 3. 
 
@@ -85,7 +98,7 @@ I seem to remember this was after we added the Ray CRDs to the suite, maybe not 
 
 So, maybe this has nothing to do with the ElasticJobs which is just red herring here.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T09:12:15Z
+### 2025-10-01T09:12:15Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3355432857)
 
 Ok, I did a bit of archeology and for context we had this similar issue here: https://github.com/kubernetes-sigs/kueue/pull/3986, and as mitigation steps the proposal was summarized here: https://github.com/kubernetes-sigs/kueue/issues/4040:
 
@@ -100,7 +113,7 @@ I'm not yet totally sure what is the best way to move forward. I suppose the iss
 
 If the issue continues and we cannot understand still maybe we need to mitigate again by decreasing parallelism (not sure yet, brainstorming).
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-01T11:13:38Z
+### 2025-10-01T11:13:38Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3355843805)
 
 I have been able to reproduce the issue, here is the log with race condition
 `ginkgo --race -r --procs=4 --repeat=10`
@@ -222,9 +235,7 @@ MultiKueue Should run a TrainJob on worker if admitted
 Ran 31 of 31 Specs in 147.607 seconds
 SUCCESS! -- 31 Passed | 0 Failed | 0 Pending | 0 Skipped
 
-
 Tests failed on attempt #3
-
 
 Ginkgo ran 1 suite in 7m49.903828292s
 
@@ -232,19 +243,19 @@ Test Suite Failed
 (prow-artifacts) [12:35:27 @michal_szadkowski:~/workspace/kueue/test/integration/multikueue]
 ```
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-01T11:16:34Z
+### 2025-10-01T11:16:34Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3355851969)
 
 Well this is unfortunate that race conditions are not visible when we run tests with Makefile.
 However I do believe this is different from https://github.com/kubernetes-sigs/kueue/issues/3987 
 There we had a panic and test suite stopped working all together.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T11:25:32Z
+### 2025-10-01T11:25:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3355878114)
 
 nice, thank you for the repro. I see the TrainJob on the stracktrace which is a new card indeed. Do you know which specific It (test case) triggers the race?
 
 cc @kaisoz
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-01T11:42:24Z
+### 2025-10-01T11:42:24Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3355936156)
 
 I think this is this one:
 ```
@@ -252,7 +263,7 @@ MultiKueue Should run a TrainJob on worker if admitted
 kueue/test/integration/multikueue/jobs_test.go:1564
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T12:07:50Z
+### 2025-10-01T12:07:50Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3356013550)
 
 I see, so this looks like two threads are modifying the internal state of the `runtime` somewhere here: https://github.com/kubernetes-sigs/kueue/blob/81113ca514a6b20dce3e0b3fecc6d6fe14b75109/pkg/controller/jobs/trainjob/trainjob_controller.go#L176C15-L176C43
 
@@ -260,19 +271,23 @@ I guess we may need to DeepCopy the runtime before calling RuntimeInfo. Or avoid
 
 EDIT: if that does not work we may need to take a mutex on the getChildJobSet function (or even just around calling RuntimeInfo).
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-01T12:09:04Z
+### 2025-10-01T12:09:04Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3356017348)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T12:18:22Z
+- 2025-10-01T12:09:07Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-10-01T12:18:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3356048572)
 
 /retitle [flaky test] MultiKueue Should run a TrainJob on worker if admitted
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T12:26:39Z
+- 2025-10-01T12:18:25Z · @k8s-ci-robot changed the title from "[flaky integration multikueue test]"
+
+### 2025-10-01T12:26:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3356075372)
 
 cc @tenzen-y @andreyvelich I'm also wondering if TrainerJob could / should internally avoid mutating the state by calling RuntimeInfo.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-01T13:25:42Z
+### 2025-10-01T13:25:42Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3356313962)
 
 Actually if we talk about the first idea, what it could be, I learnt that is quite easy to reproduce, by increasing number of processes
 When we run: `ginkgo --race -r --procs=6 --repeat=10`
@@ -326,11 +341,11 @@ Ran 31 of 31 Specs in 170.093 seconds
 FAIL! -- 31 Passed | 0 Failed | 0 Pending | 0 Skipped
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T13:28:43Z
+### 2025-10-01T13:28:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3356330021)
 
 nice!
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2025-10-01T21:43:23Z
+### 2025-10-01T21:43:23Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3358261946)
 
 > ...Or avoid storing "runtimes" as state, seems like premature optimization (potentially). If you have a reliable repro then worth checking if DeepCopy or getting new runtime each time helps.
 
@@ -338,7 +353,10 @@ Unfortunately the runtimes can ony be created once at this moment (I've tried it
 
 The call to the runtimes [New](https://github.com/kubernetes-sigs/kueue/blob/81113ca514a6b20dce3e0b3fecc6d6fe14b75109/pkg/controller/jobs/trainjob/trainjob_controller.go#L93) function  (implementation [here](https://github.com/kubeflow/trainer/blob/b918411a6b4d5dfc4e68a328139cdb7d821040f2/pkg/runtime/core/core.go#L31)) ends up calling each runtime constructor, which in turn [register the field in the indexer](https://github.com/kubeflow/trainer/blob/b918411a6b4d5dfc4e68a328139cdb7d821040f2/pkg/runtime/core/trainingruntime.go#L65). This registration **can only be done once**
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-02T07:53:39Z
+- 2025-10-02T07:17:38Z · @mbobrovskyi referenced in PR [#7122](https://github.com/kubernetes-sigs/kueue/pull/7122)
+- 2025-10-02T07:51:29Z · @mszadkow referenced in PR [#7132](https://github.com/kubernetes-sigs/kueue/pull/7132)
+
+### 2025-10-02T07:53:39Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3359694820)
 
 > > ...Or avoid storing "runtimes" as state, seems like premature optimization (potentially). If you have a reliable repro then worth checking if DeepCopy or getting new runtime each time helps.
 > 
@@ -348,9 +366,13 @@ The call to the runtimes [New](https://github.com/kubernetes-sigs/kueue/blob/811
 
 I guess lock on `trainjob.getChildJobSet` is the best option here
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T07:59:15Z
+### 2025-10-02T07:59:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7078#issuecomment-3359716006)
 
 > I guess lock on trainjob.getChildJobSet is the best option here
 
 I think so, at least as a quick fix. We can report in the Kubeflow Trainer to make it thread safe. 
 Also, I think you don't need to get mutex for entire getChildJobSet, just calling RuntimeInfo (could be extracted to another helper wrapped in mutex like), runtimeInfo.
+
+- 2025-10-02T08:03:47Z · @IrvingMg referenced in PR [#6736](https://github.com/kubernetes-sigs/kueue/pull/6736)
+- 2025-10-02T09:07:45Z · @mszadkow referenced in kubeflow/trainer issue [#2873](https://github.com/kubeflow/trainer/issues/2873)
+- 2025-10-02T09:33:00Z · @k8s-ci-robot closed this (completed)

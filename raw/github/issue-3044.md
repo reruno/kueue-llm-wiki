@@ -1,31 +1,31 @@
-# Issue #3044: Flaky: Should allow fetching information about pending workloads in LocalQueue.
-
-**Summary**: Flaky: Should allow fetching information about pending workloads in LocalQueue.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3044
-
-**Last updated**: 2024-09-16T07:07:15Z
-
+---
+kind: issue
+number: 3044
+title: "Flaky: Should allow fetching information about pending workloads in LocalQueue."
+url: "https://github.com/kubernetes-sigs/kueue/issues/3044"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-09-13T17:14:11Z
+updated: 2024-09-16T07:07:15Z
+closed: 2024-09-16T07:07:15Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3047]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-09-13T17:14:11Z
-- **Updated**: 2024-09-16T07:07:15Z
-- **Closed**: 2024-09-16T07:07:15Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #3044: Flaky: Should allow fetching information about pending workloads in LocalQueue.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Flaky test on `pull-kueue-test-e2e-main-1-31`:
@@ -65,8 +65,15 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-13T17:14:53Z
+- 2024-09-13T17:14:11Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-09-13T17:14:34Z · @mbobrovskyi changed the title from "Flaky: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job Should allow fetching information about pending workloads in LocalQueue."
+
+### 2024-09-13T17:14:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3044#issuecomment-2349510743)
 
 /kind flake
+
+- 2024-09-13T17:14:56Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-09-13T18:26:08Z · @mbobrovskyi referenced in PR [#3047](https://github.com/kubernetes-sigs/kueue/pull/3047)
+- 2024-09-16T07:07:15Z · @k8s-ci-robot closed this (completed)

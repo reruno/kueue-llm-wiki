@@ -1,30 +1,31 @@
-# Issue #8400: TAS resource flavor controller regularly reconciled by irrelevant node updates
-
-**Summary**: TAS resource flavor controller regularly reconciled by irrelevant node updates
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8400
-
-**Last updated**: 2026-01-08T17:05:05Z
-
+---
+kind: issue
+number: 8400
+title: "TAS resource flavor controller regularly reconciled by irrelevant node updates"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8400"
+state: closed
+state_reason: completed
+author: "Ladicle"
+author_association: CONTRIBUTOR
+created: 2025-12-24T01:24:44Z
+updated: 2026-01-08T17:05:05Z
+closed: 2026-01-07T16:19:42Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: []
+participants: ["kshalot", "Ladicle", "mimowo", "PBundyra", "tenzen-y"]
+mentioned: ["kshalot", "ladicle", "mimowo", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8452]
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Ladicle](https://github.com/Ladicle)
-- **Created**: 2025-12-24T01:24:44Z
-- **Updated**: 2026-01-08T17:05:05Z
-- **Closed**: 2026-01-07T16:19:42Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #8400: TAS resource flavor controller regularly reconciled by irrelevant node updates
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -91,19 +92,21 @@ func (h *nodeHandler) queueReconcileForNode(node *corev1.Node, q workqueue.Typed
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-12-24T02:59:02Z
+- 2025-12-24T01:24:45Z · @Ladicle labels: added `kind/bug`
+
+### 2025-12-24T02:59:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3688495710)
 
 @Ladicle, which TAS feature do you enable?
 
 https://kueue.sigs.k8s.io/docs/installation/#feature-gates-for-alpha-and-beta-features
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2025-12-24T04:28:18Z
+### 2025-12-24T04:28:18Z · @Ladicle commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3688637310)
 
 Ah, sorry. We only enable `TopologyAwareScheduling`.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-12-24T15:40:35Z
+### 2025-12-24T15:40:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3690119775)
 
 > Ah, sorry. We only enable `TopologyAwareScheduling`.
 
@@ -117,35 +120,43 @@ For queueing interval customization, let's track it in another issue as you ment
 
 @kshalot Failure controller PoV, do you think the proposed node event filtering has an impact on the node failure controller behaviors? (I believe that we don't have such a problem, but let me check carefully).
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-01-07T10:09:35Z
+### 2026-01-07T10:09:35Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3718167307)
 
 @tenzen-y Sorry for the late response, I just got back from my holiday break.
 
 The node event filtering/taint change rate limiting won't have an impact on the failure recovery controller. There is no dependency between those two controllers + IIUC all the changes proposed are "local" to `tas_resource_flavor_controller`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T10:20:42Z
+### 2026-01-07T10:20:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3718206989)
 
 +1 for the proposal. The initial fix was only scoped for heartbeats: https://github.com/kubernetes-sigs/kueue/issues/8340, but filtering only what is needed is a much better approach. @Ladicle would you like to submit a PR?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T10:21:11Z
+- 2026-01-07T10:20:43Z · @mimowo closed this (completed)
+- 2026-01-07T10:20:49Z · @mimowo reopened this
+
+### 2026-01-07T10:21:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3718208652)
 
 > For queueing interval customization, let's track it in another issue as you mentioned if it is really needed.
 
 +1
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T10:21:38Z
+### 2026-01-07T10:21:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3718210243)
 
 /priority important-soon
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2026-01-07T10:26:40Z
+- 2026-01-07T10:21:40Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-07T10:26:40Z · @Ladicle commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3718228046)
 
 Yes, I'm happy to submit a PR for this.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2026-01-07T10:56:52Z
+### 2026-01-07T10:56:52Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3718332796)
 
 +1 for this feature
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-07T16:22:22Z
+- 2026-01-07T15:20:43Z · @Ladicle referenced in PR [#8452](https://github.com/kubernetes-sigs/kueue/pull/8452)
+- 2026-01-07T16:19:42Z · @k8s-ci-robot closed this (completed)
+
+### 2026-01-07T16:22:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3719668150)
 
 > [@tenzen-y](https://github.com/tenzen-y) Sorry for the late response, I just got back from my holiday break.
 > 
@@ -153,11 +164,13 @@ Yes, I'm happy to submit a PR for this.
 
 No worries, thank you for checking that. That sounds reasonable 👍
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T17:03:14Z
+- 2026-01-08T17:02:19Z · @mimowo referenced in kubernetes/kubernetes issue [#135357](https://github.com/kubernetes/kubernetes/issues/135357)
+
+### 2026-01-08T17:03:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3724816424)
 
 @Ladicle @PBundyra @tenzen-y turns out part of the issues (unnecessary updates to runtimeHandlers) is already tracked as issue in the core k8s: https://github.com/kubernetes/kubernetes/issues/135357
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-08T17:05:05Z
+### 2026-01-08T17:05:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8400#issuecomment-3724824436)
 
 > @Ladicle @PBundyra @tenzen-y turns out part of the issues (unnecessary updates to runtimeHandlers) is already tracked as issue in the core k8s: https://github.com/kubernetes/kubernetes/issues/135357
 

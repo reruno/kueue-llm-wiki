@@ -1,27 +1,30 @@
-# Issue #7164: Auto-manage KAL version and avoid hardcoded golangci-lint version
-
-**Summary**: Auto-manage KAL version and avoid hardcoded golangci-lint version
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7164
-
-**Last updated**: 2026-05-15T11:44:19Z
-
+---
+kind: issue
+number: 7164
+title: "Auto-manage KAL version and avoid hardcoded golangci-lint version"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7164"
+state: open
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-10-03T14:09:32Z
+updated: 2026-05-15T11:44:19Z
+closed: null
+labels: ["kind/cleanup", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["JoelSpeed", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["everettraven", "joelspeed", "kannon92", "mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-10-03T14:09:32Z
-- **Updated**: 2026-05-15T11:44:19Z
-- **Closed**: —
-- **Labels**: `kind/cleanup`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #7164: Auto-manage KAL version and avoid hardcoded golangci-lint version
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,68 +36,39 @@ As we discussed in https://github.com/kubernetes-sigs/kueue/pull/7017#discussion
 **Why is this needed**:
 We should rely on dependabot or an automation mechanism to manage third-party tools so that we can better handle the supply chain.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-03T14:10:36Z
+- 2025-10-03T14:09:33Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-10-03T14:10:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7164#issuecomment-3365834765)
 
 cc @mbobrovskyi @mimowo @kannon92
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-03T14:40:28Z
+### 2025-10-03T14:40:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7164#issuecomment-3365972761)
 
 sgtm, thank you for raising
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:47:23Z
+### 2025-12-19T10:47:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7164#issuecomment-3674575449)
 
 /priority important-longterm
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-14T20:57:18Z
+- 2025-12-19T10:47:26Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2026-01-14T20:57:18Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7164#issuecomment-3751685679)
 
 cc @JoelSpeed @everettraven 
 
 Is it possible to use something like dependabot to manage this for us?
 
-### Comment by [@JoelSpeed](https://github.com/JoelSpeed) — 2026-01-15T11:05:12Z
+### 2026-01-15T11:05:12Z · @JoelSpeed commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7164#issuecomment-3754197255)
 
 If you were to switch to the [plugin style mode](https://github.com/kubernetes-sigs/kube-api-linter?tab=readme-ov-file#golangci-lint-plugin) that K/K uses, then you manage the version of both golangci-lint and KAL from the go.mod, in which case, I suspect dependabot would be perfectly happy to oblige in keeping it up to date
 
 https://github.com/kubernetes/kubernetes/blob/0ba578f91f5de11776152b55bac37491d9848ef3/hack/tools/golangci-lint/go.mod#L7
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-15T11:36:50Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-15T11:44:17Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-04-15T11:36:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7164#issuecomment-4251647868)
+- 2026-04-15T11:36:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-15T11:44:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7164#issuecomment-4459456813)
+- 2026-05-15T11:44:19Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-11-18T23:27:01Z · @chethanuk referenced in chethanuk/kueue PR [#4](https://github.com/chethanuk/kueue/pull/4)
+- 2026-11-19T06:46:53Z · @chethanuk referenced in PR [#19118](https://github.com/kubernetes-sigs/kueue/pull/19118)

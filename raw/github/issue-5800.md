@@ -1,27 +1,31 @@
-# Issue #5800: Allow for excludeResources to be specified at Cluster Queue Level
-
-**Summary**: Allow for excludeResources to be specified at Cluster Queue Level
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5800
-
-**Last updated**: 2025-11-19T17:28:23Z
-
+---
+kind: issue
+number: 5800
+title: "Allow for excludeResources to be specified at Cluster Queue Level"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5800"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-06-29T16:32:09Z
+updated: 2025-11-19T17:28:23Z
+closed: 2025-11-19T17:28:22Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["kannon92"]
+mentioned: ["gabesaba", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-06-29T16:32:09Z
-- **Updated**: 2025-11-19T17:28:23Z
-- **Closed**: 2025-11-19T17:28:22Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #5800: Allow for excludeResources to be specified at Cluster Queue Level
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -35,7 +39,6 @@ Deploying a new value to the configuration requires a restart of the controller 
 
 ref: https://kueue.sigs.k8s.io/docs/tasks/manage/administer_cluster_quotas/#exclude-arbitrary-resources-in-the-quota-management
 
-
 **Completion requirements**:
 
 This enhancement requires the following artifacts:
@@ -46,29 +49,13 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-27T17:25:55Z
+- 2025-06-29T16:32:10Z · @kannon92 labels: added `kind/feature`
+- 2025-09-27T17:25:55Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5800#issuecomment-3341932707)
+- 2025-09-27T17:25:57Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-28T18:00:38Z
+### 2025-09-28T18:00:38Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5800#issuecomment-3344010946)
 
 /remove-lifecycle stale
 
@@ -78,24 +65,16 @@ WDYT?
 
 I can see a limitation of the config map is that this is global for all ClusterQueues.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-19T17:28:17Z
+- 2025-09-28T18:00:40Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-10-27T19:57:28Z · @kannon92 referenced in PR [#7415](https://github.com/kubernetes-sigs/kueue/pull/7415)
+- 2025-11-02T17:19:45Z · @kannon92 referenced in PR [#7492](https://github.com/kubernetes-sigs/kueue/pull/7492)
+- 2025-11-04T03:32:42Z · @kannon92 referenced in issue [#7513](https://github.com/kubernetes-sigs/kueue/issues/7513)
+
+### 2025-11-19T17:28:17Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5800#issuecomment-3553881406)
 
 /close
 
 I don't think this is a good idea.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-19T17:28:23Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5800#issuecomment-3553881406):
-
->/close
->
->I don't think this is a good idea.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-19T17:28:22Z · @k8s-ci-robot closed this (completed)
+- 2025-11-19T17:28:23Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5800#issuecomment-3553881760)

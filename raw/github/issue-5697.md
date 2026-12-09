@@ -1,27 +1,31 @@
-# Issue #5697: Doc: Add schedulingStats
-
-**Summary**: Doc: Add schedulingStats
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5697
-
-**Last updated**: 2026-08-31T08:32:11Z
-
+---
+kind: issue
+number: 5697
+title: "Doc: Add schedulingStats"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5697"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-06-20T13:02:03Z
+updated: 2026-08-31T08:32:11Z
+closed: 2026-08-31T08:32:11Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: []
+participants: ["krabiswabbie", "mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11930]
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-06-20T13:02:03Z
-- **Updated**: 2026-08-31T08:32:11Z
-- **Closed**: 2026-08-31T08:32:11Z
-- **Labels**: `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 16
+# Issue #5697: Doc: Add schedulingStats
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,24 +47,28 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T13:02:24Z
+- 2025-06-20T13:02:04Z · @tenzen-y labels: added `kind/feature`
+
+### 2025-06-20T13:02:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2991533786)
 
 /remove-kind feature
 /kind documentation
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T13:02:39Z
+- 2025-06-20T13:02:27Z · @k8s-ci-robot labels: added `kind/documentation`; removed `kind/feature`
+
+### 2025-06-20T13:02:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2991534517)
 
 cc @mimowo @mszadkow @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-20T13:05:56Z
+### 2025-06-20T13:05:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2991548828)
 
 Do we need to document Workload fields? I would prefer not need to do it. Documenting every workload API field is a lot of work.
 
 I think some API comments to the fields should be enough for knowledgeable admins.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T13:12:00Z
+### 2025-06-20T13:12:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2991580111)
 
 > Do we need to document Workload fields? I would prefer not need to do it. Documenting every workload API field is a lot of work.
 > 
@@ -72,7 +80,7 @@ Indeed, we already have doc to describe for how to observe the requeueState.
 This `schedulingStats` has a bit of complicated features. So, we can describe the mechanism.
 The API comment will not reveal the mechanism depending on the `schedulingStats` field.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-20T13:16:38Z
+### 2025-06-20T13:16:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2991604062)
 
 Ok, I don't have a strong view but I would prefer to keep the docs user oriented and mostly focused on the user facing APIs. 
 
@@ -80,7 +88,7 @@ Workload officially is not a user facing API, but I agree some users need to kno
 
 The field was added to be able to track the information needed for the metrics, so I think the main thing is to make sure the metrics are documented.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T14:50:45Z
+### 2025-06-20T14:50:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2991919540)
 
 > Ok, I don't have a strong view but I would prefer to keep the docs user oriented and mostly focused on the user facing APIs.
 > 
@@ -93,110 +101,48 @@ And, admins should know Workload API concept and functionalities to leverage all
 
 Additionally, we already have https://kueue.sigs.k8s.io/docs/concepts/workload/ page which allows us to describe the Workload description. So, I think we can keep using this page.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-20T15:09:23Z
+### 2025-06-20T15:09:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2991974265)
 
 I see, ok let's add a section in  https://kueue.sigs.k8s.io/docs/concepts/workload/
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T15:17:12Z
+### 2025-06-20T15:17:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-2992003664)
 
 > I see, ok let's add a section in https://kueue.sigs.k8s.io/docs/concepts/workload/
 
 SGTM, thanks
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-18T15:53:47Z
+- 2025-09-18T15:53:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-3308263690)
+- 2025-09-18T15:53:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T15:58:13Z
+### 2025-09-18T15:58:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-3308284765)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-17T16:43:05Z
+- 2025-09-18T15:58:16Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-12-17T16:43:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-3666209799)
+- 2025-12-17T16:43:07Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-16T17:38:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-3761108365)
+- 2026-01-16T17:38:19Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-16T17:38:17Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-16T17:42:29Z
+### 2026-01-16T17:42:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-3761121325)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-16T17:52:51Z
+- 2026-01-16T17:42:32Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-04-16T17:52:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-4262271789)
+- 2026-04-16T17:52:55Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-16T18:18:55Z
+### 2026-04-16T18:18:55Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-4262425144)
 
 /remove-lifecycle stale
 
-### Comment by [@krabiswabbie](https://github.com/krabiswabbie) — 2026-06-03T09:43:00Z
+- 2026-04-16T18:18:57Z · @k8s-ci-robot labels: removed `lifecycle/stale`
 
-  /assign
+### 2026-06-03T09:43:00Z · @krabiswabbie commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5697#issuecomment-4611020290)
+
+/assign
   
   Picking this up - will add a section to the Workload concepts page per the discussion above.
+
+- 2026-06-04T06:13:12Z · @krabiswabbie referenced in PR [#11930](https://github.com/kubernetes-sigs/kueue/pull/11930)
+- 2026-08-31T08:32:12Z · @kubernetes-prow closed this (completed)

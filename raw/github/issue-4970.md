@@ -1,31 +1,31 @@
-# Issue #4970: Controller panics when request is zero using TAS
-
-**Summary**: Controller panics when request is zero using TAS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4970
-
-**Last updated**: 2025-04-15T06:53:07Z
-
+---
+kind: issue
+number: 4970
+title: "Controller panics when request is zero using TAS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4970"
+state: closed
+state_reason: completed
+author: "qti-haeyoon"
+author_association: CONTRIBUTOR
+created: 2025-04-15T02:24:14Z
+updated: 2025-04-15T06:53:07Z
+closed: 2025-04-15T06:53:07Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92", "qti-haeyoon"]
+mentioned: ["kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4971]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@qti-haeyoon](https://github.com/qti-haeyoon)
-- **Created**: 2025-04-15T02:24:14Z
-- **Updated**: 2025-04-15T06:53:07Z
-- **Closed**: 2025-04-15T06:53:07Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #4970: Controller panics when request is zero using TAS
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -171,12 +171,18 @@ spec:
 - Kubernetes version (use `kubectl version`): v1.29.4
 - Kueue version (use `git describe --tags --dirty --always`): v0.11.3
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-15T02:52:41Z
+- 2025-04-15T02:24:14Z · @qti-haeyoon labels: added `kind/bug`
+
+### 2025-04-15T02:52:41Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4970#issuecomment-2803618748)
 
 Interesting find! Are you interested in fixing this?
 
-### Comment by [@qti-haeyoon](https://github.com/qti-haeyoon) — 2025-04-15T02:57:35Z
+### 2025-04-15T02:57:35Z · @qti-haeyoon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4970#issuecomment-2803624490)
 
 @kannon92 , sure! Let me try to come up with a PR.
+
+- 2025-04-15T04:19:04Z · @qti-haeyoon referenced in PR [#4971](https://github.com/kubernetes-sigs/kueue/pull/4971)
+- 2025-04-15T06:53:07Z · @k8s-ci-robot closed this (completed)
+- 2026-08-07T00:48:58Z · @phoenix1712 referenced in issue [#13932](https://github.com/kubernetes-sigs/kueue/issues/13932)

@@ -1,23 +1,29 @@
-# Issue #8828: TAS: evict workloads which are running on nodes which become tainted
-
-**Summary**: TAS: evict workloads which are running on nodes which become tainted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8828
-
-**Last updated**: 2026-06-27T20:12:53Z
-
+---
+kind: issue
+number: 8828
+title: "TAS: evict workloads which are running on nodes which become tainted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8828"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-27T15:50:20Z
+updated: 2026-07-23T22:49:53Z
+closed: 2026-07-23T22:49:53Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["j-skiba"]
+participants: ["j-skiba", "mimowo", "tenzen-y"]
+mentioned: ["gabesaba", "j-skiba", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-27T15:50:20Z
-- **Updated**: 2026-06-27T20:12:53Z
-- **Closed**: 2026-06-27T20:12:52Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: [@j-skiba](https://github.com/j-skiba)
-- **Comments**: 14
+# Issue #8828: TAS: evict workloads which are running on nodes which become tainted
 
 ## Description
 
@@ -54,39 +60,27 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T15:50:36Z
+- 2026-01-27T15:50:21Z · @mimowo labels: added `kind/feature`
+
+### 2026-01-27T15:50:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3805980500)
 
 /assign @j-skiba
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-27T15:50:39Z
+- 2026-01-27T15:50:39Z · @k8s-ci-robot (bot): @mimowo: GitHub didn't allow me to assign the following users: j-skiba. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on thi… · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3805980756)
 
-@mimowo: GitHub didn't allow me to assign the following users: j-skiba.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3805980500):
-
->/assign @j-skiba 
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T15:50:44Z
+### 2026-01-27T15:50:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3805981126)
 
 cc @tenzen-y @gabesaba
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2026-01-28T07:04:01Z
+### 2026-01-28T07:04:01Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3809366082)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-28T07:43:22Z
+- 2026-01-28T07:04:03Z · @k8s-ci-robot assigned @j-skiba
+
+### 2026-01-28T07:43:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3809557429)
 
 > Currently, pods of such a workload get deleted (evicted) by kubernetes core, but the workload continues to "run", and Kueue's TAS cache still keeps space for the workload.
 
@@ -95,13 +89,13 @@ Only when the cluster admins call `kubectl drain` command, the pods will be evic
 
 What does "kubernetes core" mean? Any cloud provider-specific extension you say?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-28T08:04:03Z
+### 2026-01-28T08:04:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3809641724)
 
 Yes, k8s core evicts pods running only to the NoExecute taint, and the code is in [TaintEviction controller](pkg/controller/tainteviction/taint_eviction.go).
 
 For the NoSchedule taints the pods continue. So, here we can only evict the workload if we observe the Pods are not yet scheduled, or are evicted by some user tooling. Basically, if user deleted the pods manually or with tooling we know the pods will not get re-scheduled on the same nodes.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-28T17:11:15Z
+### 2026-01-28T17:11:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3812649248)
 
 > Yes, k8s core evicts pods running only to the NoExecute taint, and the code is in [TaintEviction controller](pkg/controller/tainteviction/taint_eviction.go).
 > 
@@ -111,7 +105,7 @@ Yes, exactly. I was wondering which `effect` (NoSchedule, NoExecute) will you ha
 
 Additionally, we probably need to consider how to handle `tolerationSeconds` in Pod which probably could be "delay" semantic or we might be able to introduce another Kueue specific delay mechanism.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-28T18:38:41Z
+### 2026-01-28T18:38:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3813131755)
 
 surely we handle both. 
 
@@ -121,103 +115,35 @@ Then in case of NoExecute it will trigger workload eviction, because NodeHotSwap
 
 Similarly, in case of untolerated NoSchedule this will trigger workload eviction by NodeHotSwap if user evicts the Pods manually. If user does not evict the Pods manually, they will continue to run undisturbed.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-28T18:44:02Z
+### 2026-01-28T18:44:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3813165524)
 
 > Similarly, in case of untolerated NoSchedule this will trigger workload eviction by NodeHotSwap if user evicts the Pods manually. If user does not evict the Pods manually, they will continue to run undisturbed.
 
 Basically LGTM. But how to block scheduling Pods by kube-scheduler after users issue eviction manually?
 Do you assume to implement webhook mechanism for manually evicted pods which will inject a TAS scheduling gate?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-28T18:48:14Z
+### 2026-01-28T18:48:14Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-3813195094)
 
 I might be missing something, but I think we dont need any special mechanism. If the new NoSchedule taint is untolerated kube-scheduler will not schedule the pods on the newly tainted nodes. It will also not schedule them on other pods due to the NodeSelector injected by TopologyUngater.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-28T19:46:38Z
+- 2026-02-02T10:14:33Z · @j-skiba referenced in PR [#8929](https://github.com/kubernetes-sigs/kueue/pull/8929)
+- 2026-02-03T14:16:59Z · @j-skiba referenced in PR [#8964](https://github.com/kubernetes-sigs/kueue/pull/8964)
+- 2026-02-05T06:34:33Z · @j-skiba referenced in PR [#8997](https://github.com/kubernetes-sigs/kueue/pull/8997)
+- 2026-02-09T11:31:46Z · @mimowo referenced in issue [#9019](https://github.com/kubernetes-sigs/kueue/issues/9019)
+- 2026-02-24T12:49:02Z · @j-skiba referenced in PR [#9450](https://github.com/kubernetes-sigs/kueue/pull/9450)
+- 2026-04-28T19:46:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-4338543840)
+- 2026-04-28T19:46:40Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-28T19:51:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-4567667167)
+- 2026-05-28T19:51:46Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-06-27T20:12:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-4821141931)
+- 2026-06-27T20:12:52Z · @kubernetes-prow closed this (not_planned)
+- 2026-06-27T20:12:53Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-4821143061)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
+### 2026-07-23T22:49:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-5064295268)
 
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
+/remove-lifecycle rotten
+It was actually done, eg https://github.com/kubernetes-sigs/kueue/pull/8997
 
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-28T19:51:44Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-27T20:12:46Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-06-27T20:12:53Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8828#issuecomment-4821141931):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-07-23T22:49:44Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+- 2026-07-23T22:49:51Z · @mimowo reopened this
+- 2026-07-23T22:49:53Z · @mimowo closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #4495: Flaky test: TopologyAwareScheduling for AppWrapper when Creating an AppWrapper Should place pods
-
-**Summary**: Flaky test: TopologyAwareScheduling for AppWrapper when Creating an AppWrapper Should place pods
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4495
-
-**Last updated**: 2025-03-05T20:37:11Z
-
+---
+kind: issue
+number: 4495
+title: "Flaky test: TopologyAwareScheduling for AppWrapper when Creating an AppWrapper Should place pods"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4495"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-05T08:26:24Z
+updated: 2025-03-05T20:37:11Z
+closed: 2025-03-05T20:15:47Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["dgrove-oss", "mimowo"]
+participants: ["dgrove-oss", "mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "mbobrovskyi", "mimowo", "nasedil"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4507]
+reactions: 0
+comments: 17
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-05T08:26:24Z
-- **Updated**: 2025-03-05T20:37:11Z
-- **Closed**: 2025-03-05T20:15:47Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@dgrove-oss](https://github.com/dgrove-oss), [@mimowo](https://github.com/mimowo)
-- **Comments**: 17
+# Issue #4495: Flaky test: TopologyAwareScheduling for AppWrapper when Creating an AppWrapper Should place pods
 
 ## Description
 
@@ -210,17 +216,22 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/tas/appwrapper_test.go:
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T08:26:48Z
+- 2025-03-05T08:26:24Z · @mimowo labels: added `kind/bug`
+- 2025-03-05T08:26:27Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-03-05T08:26:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2700201254)
 
 cc @dgrove-oss  @nasedil @mbobrovskyi
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-05T14:49:43Z
+- 2025-03-05T08:27:26Z · @mimowo referenced in PR [#4493](https://github.com/kubernetes-sigs/kueue/pull/4493)
+
+### 2025-03-05T14:49:43Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701163809)
 
 interesting... the pod list has an extra element (length 5).  Wonder how that happened. It must have had length 4 just above (line 120) to have gotten to the test at line 129 that failed with a persistent length of 5.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T15:26:37Z
+### 2025-03-05T15:26:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701271351)
 
 Actually, looking the kube-controller-manager logs: https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4493/pull-kueue-test-e2e-tas-main/1897195533643026432/artifacts/run-test-tas-e2e-1.31.1/kind-control-plane/pods/kube-system_kube-controller-manager-kind-control-plane_dda87b33b5146c881a881b2a944d8a25/kube-controller-manager/0.log we see indeed 5 pods were created:
 ```
@@ -232,17 +243,17 @@ Actually, looking the kube-controller-manager logs: https://storage.googleapis.c
 2025-03-05T08:20:58.009740771Z stderr F I0305 08:20:58.009648       1 event.go:389] "Event occurred" logger="job-controller" object="e2e-tas-aw-dnz4h/job-0" fieldPath="" kind="Job" apiVersion="batch/v1" type="Normal" reason="SuccessfulCreate" message="Created pod: job-0-7fxns"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T15:29:27Z
+### 2025-03-05T15:29:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701282041)
 
 Interestingly:
 - the last pod was created 14s later than the first 4
 - there is a potentially related bug in k/k https://github.com/kubernetes/kubernetes/issues/130103 which could result in Job controller racing and creating more pods than needed, however in this case Job controller would have planty of time before creating the 5th
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T15:31:08Z
+### 2025-03-05T15:31:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701289487)
 
 I suppose we could chase it down based on the pod names and looking into kubelet logs. Maybe one of the pods failed for a weird reason and was replaced. In that case we could just filter only "Running" pods in the function.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-05T16:23:41Z
+### 2025-03-05T16:23:41Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701442277)
 
 I don't often get to the level of looking at [kubelet logs](https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4493/pull-kueue-test-e2e-tas-main/1897195533643026432/artifacts/run-test-tas-e2e-1.31.1/kind-worker/kubelet.log), but it seems like the pod `job-0-pvmf9` did fail.
 
@@ -252,11 +263,11 @@ Mar 05 08:21:25 kind-worker kubelet[251]: I0305 08:21:25.575391     251 status_m
 
 Although those timestamps of `8:21:25` are after the `8:20:58` of the job-controller-logs...a bit off.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T16:27:34Z
+### 2025-03-05T16:27:34Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701453085)
 
 But this is interesting because the Pod was still pending so it didn't event had a chance to start( it transitioned directly Pending - Failed). Wondering if maybe it was deleted by some actor. Does Appswrapper under some circumstances delete pods directly?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T16:31:01Z
+### 2025-03-05T16:31:01Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701463148)
 
 But this is interesting because the Pod was still pending so it didn't event had a chce to start. Wondering if maybe it was deleted by some actor. Does Appswrapper under some circumstances delete pods directly?
 
@@ -264,13 +275,13 @@ Edit actually the log line tyou posted is 1min later so at this point maybe it w
 
 I think likely the reason to create the 5th pod was indeed that one of the pods was deleted, but this particular one seems was killed after the 5th pod was created.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-05T16:33:57Z
+### 2025-03-05T16:33:57Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701471035)
 
 > But this is interesting because the Pod was still pending so it didn't event had a chance to start( it transitioned directly Pending - Failed). Wondering if maybe it was deleted by some actor. Does Appswrapper under some circumstances delete pods directly?
 
 Yes.  This is part of the fault tolerance AppWrapper does.  It monitors the pods created by the jobs it is wrapping and if they haven't been scheduled within a "reasonable" time, it interprets that as a job failure, deletes the wrapped resource, waits a bit, and then tries again (recreates the wrapped resource).   The default threshold for pods to be scheduled is 60 seconds, since we are normally expecting that if Kueue admits an AppWrapper then the Pods should be scheduled by Kubernetes relatively quickly.   It can be set to a higher value via an annotation on the appwrapper.   Let me go look at the AppWrapper logs and see if I can see evidence of this happening.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-05T16:45:48Z
+### 2025-03-05T16:45:48Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701502617)
 
 That doesn't appear to be happening.
 ```
@@ -292,7 +303,7 @@ That doesn't appear to be happening.
 
 We would have emitted a log message with `phase` being `Suspending`.  The AppWrapper is in the `Running` phase until it is externally deleted.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T18:11:39Z
+### 2025-03-05T18:11:39Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701709510)
 
 Ok, I see in kubelet logs on [kind-worker4](https://gcsweb.k8s.io/gcs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4493/pull-kueue-test-e2e-tas-main/1897195533643026432/artifacts/run-test-tas-e2e-1.31.1/kind-worker4/kubelet.log) that `e2e-tas-aw-dnz4h/job-0-2tk5q` failed, and it was running for a while:
 08:20:47: (we have: phase: Running)
@@ -317,7 +328,7 @@ so, indeed it was not deleted. The options I see:
 
 So, my thinking is  1. or 2., but in any case it seems we could just make the test a little more robust by only including Running pods.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T18:39:35Z
+### 2025-03-05T18:39:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701769996)
 
 A bit closer look at kubelet logs we see "ContainerDied":
 
@@ -336,7 +347,7 @@ Mar 05 08:20:51 kind-worker4 containerd[111]: time="2025-03-05T08:20:51.82020966
 ```
 seeing CONTAINER_EXITED, and we know exit code is 1, so this is unlikely OOM (it would rather be 137). So, it seems some sort of a crash of the agnhost.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T18:42:25Z
+### 2025-03-05T18:42:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701776688)
 
 haha, ok got it looking at the container logs: https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4493/pull-kueue-test-e2e-tas-main/1897195533643026432/artifacts/run-test-tas-e2e-1.31.1/kind-worker4/pods/e2e-tas-aw-dnz4h_job-0-2tk5q_7e5b1126-3a4b-4310-9637-41e061a0de48/c/0.log
 ```
@@ -344,19 +355,28 @@ haha, ok got it looking at the container logs: https://storage.googleapis.com/ku
 ```
 We need to use the `Image(util.E2eTestAgnHostImage, util.BehaviorWaitForDeletion).` instead.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-05T18:45:00Z
+### 2025-03-05T18:45:00Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701783133)
 
 Bad merge/rebase 🤦‍♂   I think the PR adding this test was closely overlapping with the PR to switch testing images.  We got the image switch, but missed changing the argument.   Nice investigation!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-05T19:32:18Z
+### 2025-03-05T19:32:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701881069)
 
 @dgrove-oss @mimowo As I checked entire Kueue E2E, this case is only place using incorrect command in `Image()`.
 Could you open fix PR?
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-05T19:44:23Z
+### 2025-03-05T19:44:23Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2701905163)
 
 I will do one.  Thanks to @mimowo for finding the bug!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-05T20:37:08Z
+- 2025-03-05T19:54:01Z · @dgrove-oss referenced in PR [#4507](https://github.com/kubernetes-sigs/kueue/pull/4507)
+- 2025-03-05T20:15:47Z · @k8s-ci-robot closed this (completed)
+
+### 2025-03-05T20:37:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4495#issuecomment-2702009379)
 
 /assign @mimowo @dgrove-oss
+
+- 2025-03-05T20:37:11Z · @k8s-ci-robot assigned @dgrove-oss
+- 2025-03-05T20:37:11Z · @k8s-ci-robot assigned @mimowo
+- 2025-03-06T08:15:19Z · @mimowo referenced in issue [#4508](https://github.com/kubernetes-sigs/kueue/issues/4508)
+- 2025-03-06T08:21:50Z · @mimowo referenced in issue [#4509](https://github.com/kubernetes-sigs/kueue/issues/4509)
+- 2025-03-06T10:18:32Z · @mimowo referenced in issue [#4140](https://github.com/kubernetes-sigs/kueue/issues/4140)

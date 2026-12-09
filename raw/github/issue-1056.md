@@ -1,30 +1,34 @@
-# Issue #1056: Release v0.4.1
-
-**Summary**: Release v0.4.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1056
-
-**Last updated**: 2023-08-15T14:01:09Z
-
+---
+kind: issue
+number: 1056
+title: "Release v0.4.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1056"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-08-14T20:27:48Z
+updated: 2023-08-15T14:01:09Z
+closed: 2023-08-15T13:59:22Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1058]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-08-14T20:27:48Z
-- **Updated**: 2023-08-15T14:01:09Z
-- **Closed**: 2023-08-15T13:59:22Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 2
+# Issue #1056: Release v0.4.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -54,8 +58,7 @@ Please do not remove items from the checklist
 - [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`. Link: https://groups.google.com/a/kubernetes.io/g/wg-batch/c/vQld0eIC8mg
 - [x] Update `README.md`, `CHANGELOG`, `site/content/en/installation`, `charts/kueue/Chart.yaml` (`appVersion`) and `chats/kueue/values.yaml` (`controllerManager.manager.image.tag`) in `main` branch: #1058
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 ### Bug or Regression
@@ -65,12 +68,20 @@ Please do not remove items from the checklist
 - Prevent workloads in ClusterQueue with StrictFIFO from blocking higher priority workloads in other ClusterQueues in the same cohort that require preemption (#1030, @alculquicondor)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-14T20:29:22Z
+- 2023-08-14T20:27:49Z · @alculquicondor assigned @alculquicondor
+- 2023-08-14T20:27:49Z · @alculquicondor assigned @denkensk
+- 2023-08-14T20:27:49Z · @alculquicondor assigned @ArangoGutierrez
+- 2023-08-14T20:27:50Z · @alculquicondor assigned @ahg-g
+
+### 2023-08-14T20:29:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1056#issuecomment-1678014312)
 
 cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-08-15T04:54:59Z
+### 2023-08-15T04:54:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1056#issuecomment-1678426696)
 
 It looks good to me! Thanks!
+
+- 2023-08-15T13:47:19Z · @alculquicondor referenced in PR [#1058](https://github.com/kubernetes-sigs/kueue/pull/1058)
+- 2023-08-15T13:59:23Z · @k8s-ci-robot closed this (completed)

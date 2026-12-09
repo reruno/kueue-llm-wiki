@@ -1,30 +1,31 @@
-# Issue #5430: Inconsistent `certDir` handling between Kueue configuration and cert-manager rotator.
-
-**Summary**: Inconsistent `certDir` handling between Kueue configuration and cert-manager rotator.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5430
-
-**Last updated**: 2025-06-04T04:28:39Z
-
+---
+kind: issue
+number: 5430
+title: "Inconsistent `certDir` handling between Kueue configuration and cert-manager rotator."
+url: "https://github.com/kubernetes-sigs/kueue/issues/5430"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-05-31T00:38:07Z
+updated: 2025-06-04T04:28:39Z
+closed: 2025-06-04T04:28:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5432]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-05-31T00:38:07Z
-- **Updated**: 2025-06-04T04:28:39Z
-- **Closed**: 2025-06-04T04:28:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #5430: Inconsistent `certDir` handling between Kueue configuration and cert-manager rotator.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 Currently, Kueue allows configuring an alternative `webhook.certDir` via the manager configuration.
 However, the internal cert-manager rotator still uses the default constant value:
@@ -34,7 +35,6 @@ As a result, if `webhook.certDir` is set to a custom value in the configuration,
 
 Expected behavior:
 When a custom webhook.certDir is configured, the cert-manager rotator should respect and use that same directory, ensuring compatibility and successful startup.
-
 
 **What happened**:
 The Kueue manager failed to start when a custom (non-default) `certDir` was specified.
@@ -56,8 +56,14 @@ Start the Kueue manager with a configuration that sets webhook.certDir to a cust
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-31T17:09:29Z
+- 2025-05-31T00:38:07Z · @ichekrygin labels: added `kind/bug`
+- 2025-05-31T00:40:25Z · @ichekrygin changed the title from "Inconsistent certDir handling between Kueue configuration and cert-manager rotator."
+
+### 2025-05-31T17:09:29Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5430#issuecomment-2925446969)
 
 Thanks for reporting this! Do you want to investigate ways to fix this?
+
+- 2025-06-01T00:40:04Z · @ichekrygin referenced in PR [#5432](https://github.com/kubernetes-sigs/kueue/pull/5432)
+- 2025-06-04T04:28:39Z · @k8s-ci-robot closed this (completed)

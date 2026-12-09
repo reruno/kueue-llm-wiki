@@ -1,27 +1,31 @@
-# Issue #9895: Introduce less verbose ginkgo formatter
-
-**Summary**: Introduce less verbose ginkgo formatter
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9895
-
-**Last updated**: 2026-03-16T17:25:41Z
-
+---
+kind: issue
+number: 9895
+title: "Introduce less verbose ginkgo formatter"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9895"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-16T12:26:25Z
+updated: 2026-03-16T17:25:41Z
+closed: 2026-03-16T17:25:41Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["reruno"]
+participants: ["mbobrovskyi", "mimowo", "reruno"]
+mentioned: ["mbobrovskyi", "reruno"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9896]
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-16T12:26:25Z
-- **Updated**: 2026-03-16T17:25:41Z
-- **Closed**: 2026-03-16T17:25:41Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@reruno](https://github.com/reruno)
-- **Comments**: 4
+# Issue #9895: Introduce less verbose ginkgo formatter
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -53,33 +57,26 @@ Hostname: "",
 Subdomain: "",
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-16T12:26:48Z
+- 2026-03-16T12:26:26Z · @mimowo labels: added `kind/cleanup`
+
+### 2026-03-16T12:26:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9895#issuecomment-4067299725)
 
 cc @mbobrovskyi @reruno
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-16T16:56:41Z
+- 2026-03-16T12:36:46Z · @reruno referenced in PR [#9896](https://github.com/kubernetes-sigs/kueue/pull/9896)
+
+### 2026-03-16T16:56:41Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9895#issuecomment-4069163812)
 
 /assign @reruno
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-16T16:56:46Z
+- 2026-03-16T16:56:46Z · @k8s-ci-robot (bot): @mbobrovskyi: GitHub didn't allow me to assign the following users: reruno. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on… · [link](https://github.com/kubernetes-sigs/kueue/issues/9895#issuecomment-4069164378)
 
-@mbobrovskyi: GitHub didn't allow me to assign the following users: reruno.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9895#issuecomment-4069163812):
-
->/assign @reruno 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@reruno](https://github.com/reruno) — 2026-03-16T17:02:54Z
+### 2026-03-16T17:02:54Z · @reruno commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9895#issuecomment-4069201089)
 
 /assign
+
+- 2026-03-16T17:02:58Z · @k8s-ci-robot assigned @reruno
+- 2026-03-16T17:25:41Z · @k8s-ci-robot closed this (completed)
+- 2026-04-17T10:37:20Z · @reruno referenced in kubernetes/org issue [#6300](https://github.com/kubernetes/org/issues/6300)

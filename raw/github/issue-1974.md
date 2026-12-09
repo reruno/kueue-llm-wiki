@@ -1,23 +1,29 @@
-# Issue #1974: Too many preemptions within ClusterQueue when already above nominal quota
-
-**Summary**: Too many preemptions within ClusterQueue when already above nominal quota
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1974
-
-**Last updated**: 2024-04-17T15:50:45Z
-
+---
+kind: issue
+number: 1974
+title: "Too many preemptions within ClusterQueue when already above nominal quota"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1974"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-04-11T22:32:53Z
+updated: 2024-04-17T15:50:45Z
+closed: 2024-04-17T15:50:45Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["alculquicondor", "mimowo", "tenzen-y"]
+mentioned: ["mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1979, 1988, 2110]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-04-11T22:32:53Z
-- **Updated**: 2024-04-17T15:50:45Z
-- **Closed**: 2024-04-17T15:50:45Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 9
+# Issue #1974: Too many preemptions within ClusterQueue when already above nominal quota
 
 ## Description
 
@@ -63,15 +69,19 @@ Wanted behavior: only 2 workloads in A are preempted.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-11T22:33:06Z
+- 2024-04-11T22:32:53Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-04-11T22:33:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2050664128)
 
 /assign @mimowo 
 
 FYI @tenzen-y
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-12T12:26:02Z
+- 2024-04-11T22:33:07Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-04-12T12:26:02Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051664155)
 
 We can also consider dropping the limitation described in point 1: `A workload is only eligible to do preemptions if it fits fully within nominal quota`.
 
@@ -79,24 +89,27 @@ Just rules 2 and 3, in combination, seem easier to explain in user documentation
 
 UPDATE: discarded this approach, see https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051866435
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-12T12:33:03Z
+### 2024-04-12T12:33:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051674935)
 
 I'm wondering if we can just change the behavior, or should make it opt-it by config, or feature gate. 
 
 I think it is unlikely someone would rely on previous behavior, but a feature gate (that enables the new behavior by defailt, but let's some users to revert) might be safer. WDYT?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-12T13:00:38Z
+### 2024-04-12T13:00:38Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051718207)
 
 yes, a feature gate could help
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-12T14:26:24Z
+### 2024-04-12T14:26:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051866435)
 
 @mimowo and I discussed offline and decided against https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051664155 for two reasons:
 
 - we cannot really guarantee that the freed quota is used by the workload causing the preemptions.
 - it increases the size of the patch, so it's more risky to cherry-pick.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-15T19:20:43Z
+- 2024-04-12T18:11:26Z · @mimowo referenced in PR [#1979](https://github.com/kubernetes-sigs/kueue/pull/1979)
+- 2024-04-15T14:42:35Z · @k8s-ci-robot closed this (completed)
+
+### 2024-04-15T19:20:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2057637296)
 
 > @mimowo and I discussed offline and decided against [#1974 (comment)](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051664155) for two reasons:
 > 
@@ -113,35 +126,10 @@ BTW, It seems that there are not any document updates.
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-15T19:20:47Z
+- 2024-04-15T19:20:46Z · @k8s-ci-robot reopened this
+- 2024-04-15T19:20:47Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2057637407)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2057637296):
-
->> @mimowo and I discussed offline and decided against [#1974 (comment)](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2051664155) for two reasons:
->> 
->> * we cannot really guarantee that the freed quota is used by the workload causing the preemptions.
->> * it increases the size of the patch, so it's more risky to cherry-pick.
->
->SGTM. I think that dropping the limitation described in point 1 would bring us slightly aggressive behavior.
->The batch admins should increase nominalQuota when the admins face the situation.
->
->BTW, It seems that there are not any document updates.
->@mimowo Could you work on it?
->
->> Once implemented, we should add the rules above into the user documentation.
->
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-16T07:33:57Z
+### 2024-04-16T07:33:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2058427350)
 
 > BTW, It seems that there are not any document updates.
 > @mimowo Could you work on it?
@@ -150,7 +138,9 @@ Sure, I will open a PR documenting the current set of rules.
 
 I guess I will put them [here](https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/#preemption) for now, but it would be nice to have a docs page devoted to preemption at some point, as proposed [here](https://github.com/kubernetes-sigs/kueue/issues/1587).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-16T15:30:47Z
+- 2024-04-16T13:30:05Z · @mimowo referenced in PR [#1988](https://github.com/kubernetes-sigs/kueue/pull/1988)
+
+### 2024-04-16T15:30:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1974#issuecomment-2059373606)
 
 > > BTW, It seems that there are not any document updates.
 > > @mimowo Could you work on it?
@@ -160,3 +150,7 @@ I guess I will put them [here](https://kueue.sigs.k8s.io/docs/concepts/cluster_q
 > I guess I will put them [here](https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/#preemption) for now, but it would be nice to have a docs page devoted to preemption at some point, as proposed [here](https://github.com/kubernetes-sigs/kueue/issues/1587).
 
 SGTM, thank you!
+
+- 2024-04-17T15:50:45Z · @k8s-ci-robot closed this (completed)
+- 2024-05-01T16:03:20Z · @alculquicondor referenced in PR [#2110](https://github.com/kubernetes-sigs/kueue/pull/2110)
+- 2026-10-01T13:48:26Z · @sohankunkerkar referenced in PR [#16060](https://github.com/kubernetes-sigs/kueue/pull/16060)

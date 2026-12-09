@@ -1,27 +1,31 @@
-# Issue #8093: Easy to use running e2e test for developers
-
-**Summary**: Easy to use running e2e test for developers
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8093
-
-**Last updated**: 2026-01-19T13:47:17Z
-
+---
+kind: issue
+number: 8093
+title: "Easy to use running e2e test for developers"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8093"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-05T13:01:39Z
+updated: 2026-01-19T13:47:17Z
+closed: 2026-01-19T13:47:16Z
+labels: ["kind/feature", "priority/important-soon", "area/multikueue"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["kannon92", "mbobrovskyi", "mimowo", "mszadkow", "vladikkuzn"]
+mentioned: ["maysamacedo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8524, 8640]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-05T13:01:39Z
-- **Updated**: 2026-01-19T13:47:17Z
-- **Closed**: 2026-01-19T13:47:16Z
-- **Labels**: `kind/feature`, `priority/important-soon`, `area/multikueue`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 8
+# Issue #8093: Easy to use running e2e test for developers
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -53,47 +57,60 @@ As a developer I want the cluster to stay around for (1.) manual investigation a
 
 Currently this is cumbersome because the test goal deletes the cluster.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-05T13:04:24Z
+- 2025-12-05T13:01:40Z · @mimowo labels: added `kind/feature`
+
+### 2025-12-05T13:04:24Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3616857299)
 
 > 2. don't delete cluster
 
 We need to think about how to clean this up. For singlecluster it’s easy – just execute `kind delete cluster`. But what about multikueue?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-05T13:11:38Z
+### 2025-12-05T13:11:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3616879806)
 
 /cc @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T13:20:46Z
+### 2025-12-05T13:20:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3616909711)
 
 > We need to think about how to clean this up. For singlecluster it’s easy – just execute kind delete cluster. But what about multikueue?
 
 We can introduce `E2E_SKIP_CLUSTER_CLEANUP=true` for MultiKueue, but I would still keep the clusters around in the developer mode by default
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-05T16:21:14Z
+### 2025-12-05T16:21:14Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3617566890)
 
 cc @MaysaMacedo 
 
 I know you were running into some challenges with working with the e2e tests. Curious on your thoughts?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-12-08T08:09:33Z
+### 2025-12-08T08:09:33Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3625541357)
 
 > k about how to clean this up. For singlecluster it’s easy – just execute `kind delete cluster`. But what about multikueue?
 
 Do you refer to cleaning up the clusters before another run or removing them out later?
 Because ` kind delete cluster` removes it, while we want them to stay
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T08:46:55Z
+### 2025-12-10T08:46:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3635999652)
 
 I think this option would work really well for developing MultiKueue where we want to often use the test setup to priovision the clusters. This has been also raised in:
 https://github.com/kubernetes-sigs/kueue/issues/6036 and https://github.com/kubernetes-sigs/kueue/issues/6033
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:19:30Z
+- 2025-12-10T08:47:18Z · @mimowo referenced in issue [#6033](https://github.com/kubernetes-sigs/kueue/issues/6033)
+- 2025-12-10T08:47:22Z · @mimowo referenced in issue [#6036](https://github.com/kubernetes-sigs/kueue/issues/6036)
+
+### 2025-12-19T08:19:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3674053528)
 
 /area multikueue
 /priority important-soon
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2026-01-06T13:18:40Z
+- 2025-12-19T08:19:33Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-soon`
+
+### 2026-01-06T13:18:40Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8093#issuecomment-3714668897)
 
 /assign
+
+- 2026-01-06T13:18:43Z · @k8s-ci-robot assigned @vladikkuzn
+- 2026-01-10T19:58:11Z · @vladikkuzn referenced in PR [#8524](https://github.com/kubernetes-sigs/kueue/pull/8524)
+- 2026-01-16T18:20:37Z · @vladikkuzn referenced in PR [#8640](https://github.com/kubernetes-sigs/kueue/pull/8640)
+- 2026-01-19T13:47:17Z · @k8s-ci-robot closed this (completed)
+- 2026-01-26T11:25:04Z · @mimowo referenced in issue [#8780](https://github.com/kubernetes-sigs/kueue/issues/8780)

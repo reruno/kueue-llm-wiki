@@ -1,23 +1,29 @@
-# Issue #603: Swap Admitted condition value when setting .status.admission
-
-**Summary**: Swap Admitted condition value when setting .status.admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/603
-
-**Last updated**: 2023-04-04T17:05:44Z
-
+---
+kind: issue
+number: 603
+title: "Swap Admitted condition value when setting .status.admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/603"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-03-03T17:03:17Z
+updated: 2023-04-04T17:05:44Z
+closed: 2023-04-04T17:05:44Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mcariatm"]
+participants: ["alculquicondor", "mcariatm", "mwielgus"]
+mentioned: ["mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [654]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-03-03T17:03:17Z
-- **Updated**: 2023-04-04T17:05:44Z
-- **Closed**: 2023-04-04T17:05:44Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mcariatm](https://github.com/mcariatm)
-- **Comments**: 4
+# Issue #603: Swap Admitted condition value when setting .status.admission
 
 ## Description
 
@@ -50,20 +56,33 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-03T18:07:43Z
+- 2023-03-03T17:03:17Z · @alculquicondor labels: added `kind/feature`
+- 2023-03-03T17:05:43Z · @alculquicondor referenced in PR [#604](https://github.com/kubernetes-sigs/kueue/pull/604)
+
+### 2023-03-03T18:07:43Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/603#issuecomment-1453906179)
 
 Applies to the MPIJob controller as well
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-07T16:29:17Z
+### 2023-03-07T16:29:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/603#issuecomment-1458464098)
 
 /assign @mwielgus
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-03-14T10:19:20Z
+- 2023-03-07T16:29:18Z · @k8s-ci-robot assigned @mwielgus
+- 2023-03-09T19:32:38Z · @alculquicondor referenced in PR [#615](https://github.com/kubernetes-sigs/kueue/pull/615)
+- 2023-03-13T19:41:57Z · @alculquicondor referenced in PR [#628](https://github.com/kubernetes-sigs/kueue/pull/628)
+
+### 2023-03-14T10:19:20Z · @mcariatm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/603#issuecomment-1467810825)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-14T13:34:43Z
+- 2023-03-14T10:19:21Z · @k8s-ci-robot assigned @mcariatm
+
+### 2023-03-14T13:34:43Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/603#issuecomment-1468115624)
 
 /unassign @mwielgus
+
+- 2023-03-14T13:34:44Z · @k8s-ci-robot unassigned @mwielgus
+- 2023-03-20T13:20:42Z · @mcariatm referenced in PR [#654](https://github.com/kubernetes-sigs/kueue/pull/654)
+- 2023-04-04T17:05:44Z · @k8s-ci-robot closed this (completed)

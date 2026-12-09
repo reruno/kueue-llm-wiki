@@ -1,23 +1,29 @@
-# Issue #7728: TAS: nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution is ignored
-
-**Summary**: TAS: nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution is ignored
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7728
-
-**Last updated**: 2025-11-26T17:58:36Z
-
+---
+kind: issue
+number: 7728
+title: "TAS: nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution is ignored"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7728"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-18T12:27:05Z
+updated: 2025-11-26T17:58:36Z
+closed: 2025-11-26T17:58:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kshalot"]
+participants: ["kshalot", "mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi", "mwysokin", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7899]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-18T12:27:05Z
-- **Updated**: 2025-11-26T17:58:36Z
-- **Closed**: 2025-11-26T17:58:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kshalot](https://github.com/kshalot)
-- **Comments**: 4
+# Issue #7728: TAS: nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution is ignored
 
 ## Description
 
@@ -50,20 +56,31 @@ affinity:
           - high-mem-2xlarge
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T12:30:43Z
+- 2025-11-18T12:27:06Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-18T12:30:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7728#issuecomment-3547430201)
 
 cc @mwysokin @mbobrovskyi @vladikkuzn
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-20T16:26:51Z
+### 2025-11-20T16:26:51Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7728#issuecomment-3558957363)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-24T10:07:08Z
+- 2025-11-20T16:26:53Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-11-24T10:07:08Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7728#issuecomment-3569898109)
 
 /unassign
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2025-11-24T10:12:42Z
+- 2025-11-24T10:07:09Z · @k8s-ci-robot unassigned @mszadkow
+
+### 2025-11-24T10:12:42Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7728#issuecomment-3569924803)
 
 /assign
+
+- 2025-11-24T10:12:44Z · @k8s-ci-robot assigned @kshalot
+- 2025-11-26T09:35:21Z · @kshalot referenced in PR [#7899](https://github.com/kubernetes-sigs/kueue/pull/7899)
+- 2025-11-26T17:58:37Z · @k8s-ci-robot closed this (completed)
+- 2025-12-05T11:09:29Z · @mimowo referenced in PR [#8090](https://github.com/kubernetes-sigs/kueue/pull/8090)

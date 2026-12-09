@@ -1,23 +1,29 @@
-# Issue #2723: [scalability]  TestScalability/WorkloadClasses/large fails occasionally
-
-**Summary**: [scalability]  TestScalability/WorkloadClasses/large fails occasionally
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2723
-
-**Last updated**: 2024-07-30T11:21:05Z
-
+---
+kind: issue
+number: 2723
+title: "[scalability]  TestScalability/WorkloadClasses/large fails occasionally"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2723"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-07-30T09:44:53Z
+updated: 2024-07-30T11:21:05Z
+closed: 2024-07-30T11:21:03Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-07-30T09:44:53Z
-- **Updated**: 2024-07-30T11:21:05Z
-- **Closed**: 2024-07-30T11:21:03Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #2723: [scalability]  TestScalability/WorkloadClasses/large fails occasionally
 
 ## Description
 
@@ -46,32 +52,23 @@ failure message:
 --- FAIL: TestScalability/WorkloadClasses/large (0.00s)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-30T09:45:33Z
+- 2024-07-30T09:44:53Z · @mimowo labels: added `kind/bug`
+- 2024-07-30T09:44:55Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-07-30T09:45:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2723#issuecomment-2257934399)
 
 /cc @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-30T11:15:28Z
+### 2024-07-30T11:15:28Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2723#issuecomment-2258103307)
 
 This is a duplicate of #2708
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-30T11:21:00Z
+### 2024-07-30T11:21:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2723#issuecomment-2258113223)
 
 Ah, I missed it, thanks
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-30T11:21:04Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2723#issuecomment-2258113223):
-
->Ah, I missed it, thanks
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-07-30T11:21:03Z · @k8s-ci-robot closed this (completed)
+- 2024-07-30T11:21:04Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2723#issuecomment-2258113318)

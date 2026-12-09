@@ -1,23 +1,28 @@
-# Issue #5145: Helm E2E Tests
-
-**Summary**: Helm E2E Tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5145
-
-**Last updated**: 2026-10-15T23:20:14Z
-
+---
+kind: issue
+number: 5145
+title: "Helm E2E Tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5145"
+state: open
+author: "kannon92"
+author_association: MEMBER
+created: 2025-04-30T15:29:16Z
+updated: 2026-10-15T23:20:14Z
+closed: null
+labels: ["area/testing"]
+milestone: null
+assignees: []
+participants: ["HsiuChuanHsu", "kannon92", "mimowo", "SD-13", "tenzen-y"]
+mentioned: ["mimowo", "sd-13", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 24
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-04-30T15:29:16Z
-- **Updated**: 2026-10-15T23:20:14Z
-- **Closed**: —
-- **Labels**: `area/testing`
-- **Assignees**: _none_
-- **Comments**: 24
+# Issue #5145: Helm E2E Tests
 
 ## Description
 
@@ -25,40 +30,49 @@ As Kueue has both kustomize/Helm, we should consider having e2e tests that make 
 
 I think we should deploy helm (rather than kustomize) and then run the e2e suite.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-30T15:29:28Z
+### 2025-04-30T15:29:28Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2842381862)
 
 /help
 /good-first-issue
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T05:55:22Z
+- 2025-04-30T15:29:31Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
+
+### 2025-05-01T05:55:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2844159777)
 
 I don't think that we should add E2E only for Helm.
 What we want to verify is whether or not the generated manifests are correct. The helm manifests generation does not related to actual Kueue behavior.
 
 So, instead of this one, we want to add generated manifests verifications by https://github.com/helm-unittest/helm-unittest
 
-### Comment by [@SD-13](https://github.com/SD-13) — 2025-05-01T07:40:55Z
+### 2025-05-01T07:40:55Z · @SD-13 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2844265734)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T07:45:56Z
+- 2025-05-01T07:40:57Z · @k8s-ci-robot assigned @SD-13
+
+### 2025-05-01T07:45:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2844271514)
 
 This is not yet accepted.
 /remove-assign
 
 /remove-help
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T07:46:24Z
+- 2025-05-01T07:45:59Z · @k8s-ci-robot labels: removed `help wanted`
+- 2025-05-01T07:46:00Z · @k8s-ci-robot labels: removed `good first issue`
+
+### 2025-05-01T07:46:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2844271975)
 
 /unassign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T07:46:33Z
+### 2025-05-01T07:46:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2844272131)
 
 /unassign @SD-13
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-01T16:22:41Z
+- 2025-05-01T07:46:34Z · @k8s-ci-robot unassigned @SD-13
+
+### 2025-05-01T16:22:41Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2845181430)
 
 > I don't think that we should add E2E only for Helm. What we want to verify is whether or not the generated manifests are correct. The helm manifests generation does not related to actual Kueue behavior.
 > 
@@ -70,7 +84,7 @@ It would just verify that helm is valid.
 
 For JobSet, I would like to add https://github.com/kubernetes-sigs/jobset/issues/899. We also have helm-unittests but we still would like to catch failures in deploying of JobSet and anything that would cause our e2e tests to fail.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T18:59:34Z
+### 2025-05-01T18:59:34Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2845509331)
 
 The root cause of the installation issue for Helm is not tied to the actual cluster. The problem is that unintended manifests are generated, isn't it?
 
@@ -80,7 +94,7 @@ Adding non-essential E2E testings lead longer CI time. Instead of that, we shoul
 
 I'm not JobSet owner, so I don't argue JobSet should not have E2E testings for Helm.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-05T06:50:29Z
+### 2025-05-05T06:50:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2850067822)
 
 Bugs which surface in runtime, but not when generating manifests aren't common, but they are possible. I think this is one example: https://github.com/kubernetes-sigs/kueue/pull/4903. So, I see some value in e2e testing helms.
 
@@ -88,7 +102,7 @@ Bugs which surface in runtime, but not when generating manifests aren't common, 
 
 Well, if we introduced a dedicated CI job like e2e-helm, it would not extend the CI time for developer perspective.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-07T15:12:32Z
+### 2025-05-07T15:12:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2858994039)
 
 > Bugs which surface in runtime, but not when generating manifests aren't common, but they are possible. I think this is one example: [#4903](https://github.com/kubernetes-sigs/kueue/pull/4903). So, I see some value in e2e testing helms.
 > 
@@ -98,7 +112,7 @@ Well, if we introduced a dedicated CI job like e2e-helm, it would not extend the
 
 As I can check #4903, that looks like manifests errors, that is not related Kueue behavior. Shouldn't we determine what is expected to be generated from Helm instead of real cluster testing?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T06:56:59Z
+### 2025-06-09T06:56:59Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2954858675)
 
 > As I can check [#4903](https://github.com/kubernetes-sigs/kueue/pull/4903), that looks like manifests errors, that is not related Kueue behavior. Shouldn't we determine what is expected to be generated from Helm instead of real cluster testing?
 
@@ -108,7 +122,9 @@ We have a similar case here actually: https://github.com/kubernetes-sigs/kueue/i
 
 I would actually be leaning to have e2e tests seeing the other bug.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-09T10:36:33Z
+- 2025-06-09T06:58:00Z · @mimowo referenced in issue [#5186](https://github.com/kubernetes-sigs/kueue/issues/5186)
+
+### 2025-06-09T10:36:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2955400181)
 
 > > As I can check [#4903](https://github.com/kubernetes-sigs/kueue/pull/4903), that looks like manifests errors, that is not related Kueue behavior. Shouldn't we determine what is expected to be generated from Helm instead of real cluster testing?
 > 
@@ -121,115 +137,59 @@ I would actually be leaning to have e2e tests seeing the other bug.
 I think that the pointed problem is caused by generated CRD files which is not related Helm.
 Adding tests against the generated CRD files would be better instead of Helm dedicated tests.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T10:58:52Z
+### 2025-06-09T10:58:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-2955450799)
 
 This issue was only present for the helm manifests, take a look at the diff for the fix pr
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-07T11:24:51Z
+- 2025-07-29T09:37:09Z · @mimowo referenced in PR [#5174](https://github.com/kubernetes-sigs/kueue/pull/5174)
+- 2025-09-07T11:24:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-3263705277)
+- 2025-09-07T11:24:53Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T07:00:28Z
+### 2025-09-12T07:00:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-3284009742)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T07:03:25Z
+- 2025-09-12T07:00:30Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-09-12T07:02:46Z · @mimowo referenced in issue [#6797](https://github.com/kubernetes-sigs/kueue/issues/6797)
+
+### 2025-09-12T07:03:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-3284021786)
 
 Recently we had this issue: https://github.com/kubernetes-sigs/kueue/issues/6797
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-11T07:33:34Z
+- 2025-10-24T09:24:31Z · @mimowo referenced in PR [#7368](https://github.com/kubernetes-sigs/kueue/pull/7368)
+- 2025-12-11T07:33:34Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-3640622921)
+- 2025-12-11T07:33:37Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T07:38:06Z
+### 2025-12-11T07:38:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-3640637279)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-11T07:38:30Z
+- 2025-12-11T07:38:08Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-03-11T07:38:30Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-4037126712)
+- 2026-03-11T07:38:32Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-11T07:43:36Z
+### 2026-03-11T07:43:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-4037152658)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-09T08:20:48Z
+- 2026-03-11T07:43:38Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-06-09T08:20:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-4657750086)
+- 2026-06-09T08:20:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-09T08:21:25Z
+### 2026-06-09T08:21:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-4657755557)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-10-09T11:52:55Z
+- 2026-06-09T08:21:27Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-10-09T11:52:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-6080312001)
 
 /area testing
 
-### Comment by [@HsiuChuanHsu](https://github.com/HsiuChuanHsu) — 2026-10-15T23:20:14Z
+- 2026-10-09T11:52:58Z · @kubernetes-prow labels: added `area/testing`
+- 2026-10-09T11:54:26Z · @mimowo referenced in PR [#14142](https://github.com/kubernetes-sigs/kueue/pull/14142)
+
+### 2026-10-15T23:20:14Z · @HsiuChuanHsu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5145#issuecomment-6204314377)
 
 Hi @mimowo @tenzen-y, here is an update on Helm e2e coverage.
 
@@ -246,10 +206,8 @@ I found two types of missing that support we might need a regular run of *-helm 
 - The Helm path did not install the alpha CRDs, causing four PreemptionConfig RBAC specs to fail. Fixed in [#17050](https://github.com/kubernetes-sigs/kueue/pull/17050).
 - make test-multikueue-e2e-helm still depends on the removed test-multikueue-e2e target, so it cannot start. This remains to be fixed.
 
-
 **Local results**
 The first six results below are from main at 4f8aa9cc7. The MultiKueue results are from the open [PR #17229](https://github.com/kubernetes-sigs/kueue/pull/17229).
-
 
 | Target | Result |
 | --- | --- |
@@ -268,8 +226,6 @@ The first six results below are from main at 4f8aa9cc7. The MultiKueue results a
 
 The kustomize `test-tas-e2e-extended` target fails the same way on my machine, so the JobSet failure appears to be a local resource limit rather than a Helm-specific failure.
 
-
 I thnk we should consider add one test-infra periodic job. It does not run on PRs, so it does not add CI time for developers, as @mimowo noted above.
-
 
 AI-assisted  finding out the Chart bugs issue.

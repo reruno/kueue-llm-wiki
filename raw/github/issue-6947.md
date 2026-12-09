@@ -1,23 +1,29 @@
-# Issue #6947: Inadmissible Workload Blocks ClusterQueue
-
-**Summary**: Inadmissible Workload Blocks ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6947
-
-**Last updated**: 2025-09-23T07:32:28Z
-
+---
+kind: issue
+number: 6947
+title: "Inadmissible Workload Blocks ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6947"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-09-22T13:41:23Z
+updated: 2025-09-23T07:32:28Z
+closed: 2025-09-23T07:32:27Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["amy", "gabesaba", "ichekrygin"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-09-22T13:41:23Z
-- **Updated**: 2025-09-23T07:32:28Z
-- **Closed**: 2025-09-23T07:32:27Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #6947: Inadmissible Workload Blocks ClusterQueue
 
 ## Description
 
@@ -45,20 +51,22 @@ See integration test: https://github.com/kubernetes-sigs/kueue/commit/6883dcca57
 **Environment**:
 - Kueue version (use `git describe --tags --dirty --always`): v0.14.0-rc.0-5-g6883dcca5 (main at commit efc4a1bc10eacdd8a86129ccae34eadf3dd75424)
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-22T13:47:25Z
+- 2025-09-22T13:41:25Z · @gabesaba labels: added `kind/bug`
+
+### 2025-09-22T13:47:25Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6947#issuecomment-3319152251)
 
 Two paths worth considering:
 
 1) exponential backoff workloads which failed to schedule for certain reasons e.g. `NoFit` assigned by FlavorAssigner, as in the case of Workload(4) in this issue
 2) exponential backoff for preempted workloads (related to https://github.com/kubernetes-sigs/kueue/issues/6861, if we wanted to have a mechanism to stop preemption loops/frequent preemptions)
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-22T16:03:16Z
+### 2025-09-22T16:03:16Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6947#issuecomment-3319921200)
 
 It looks like this could be related to: https://github.com/kubernetes-sigs/kueue/issues/6929
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-22T16:12:42Z
+### 2025-09-22T16:12:42Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6947#issuecomment-3319966515)
 
 If its the same, I prefer to close this one to continue the discussion on https://github.com/kubernetes-sigs/kueue/issues/6929
 
@@ -66,24 +74,12 @@ Just in case its there's some nuanced difference. I dont like exponential backof
 
 This could mean that p1 inadmissible blocks p2 admissible forever / a really long time. For which... maybe there's a way to provide metrics insight on when a head is blocking admissible candidates. (Thinking about the algorithm though, this seems really hard.)
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-23T07:32:22Z
+### 2025-09-23T07:32:22Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6947#issuecomment-3322767967)
 
 Yes, it is the same. Will close in favor of #6929 
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-23T07:32:28Z
-
-@gabesaba: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6947#issuecomment-3322767967):
-
->Yes, it is the same. Will close in favor of #6929 
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-23T07:32:27Z · @k8s-ci-robot closed this (completed)
+- 2025-09-23T07:32:28Z · @k8s-ci-robot (bot): @gabesaba: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6947#issuecomment-3322768249)
+- 2026-07-28T00:20:51Z · @amy referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)

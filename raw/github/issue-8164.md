@@ -1,23 +1,29 @@
-# Issue #8164: website: setup dead links checker
-
-**Summary**: website: setup dead links checker
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8164
-
-**Last updated**: 2026-02-12T19:30:02Z
-
+---
+kind: issue
+number: 8164
+title: "website: setup dead links checker"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8164"
+state: closed
+state_reason: completed
+author: alexandear
+author_association: MEMBER
+created: 2025-12-10T11:29:55Z
+updated: 2026-02-12T19:30:02Z
+closed: 2026-02-12T19:30:02Z
+labels: ["good first issue", "help wanted", "kind/cleanup", "priority/important-longterm"]
+milestone: null
+assignees: ["yashnib"]
+participants: ["alexandear", "kannon92", "mimowo", "yashnib"]
+mentioned: ["yashnib"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8879]
+reactions: 2
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alexandear](https://github.com/alexandear)
-- **Created**: 2025-12-10T11:29:55Z
-- **Updated**: 2026-02-12T19:30:02Z
-- **Closed**: 2026-02-12T19:30:02Z
-- **Labels**: `good first issue`, `help wanted`, `kind/cleanup`, `priority/important-longterm`
-- **Assignees**: [@yashnib](https://github.com/yashnib)
-- **Comments**: 5
+# Issue #8164: website: setup dead links checker
 
 ## Description
 
@@ -29,50 +35,35 @@ Set up an automated dead-link checker for the website documentation and integrat
 
 To prevent regressions like https://github.com/kubernetes-sigs/kueue/issues/7285, where multiple dead links appeared on the website.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-10T13:12:26Z
+- 2025-12-10T11:29:56Z · @alexandear labels: added `kind/cleanup`
+
+### 2025-12-10T13:12:26Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8164#issuecomment-3637031396)
 
 /help
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-10T13:12:29Z
+- 2025-12-10T13:12:29Z · @k8s-ci-robot (bot): @kannon92: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any… · [link](https://github.com/kubernetes-sigs/kueue/issues/8164#issuecomment-3637031581)
+- 2025-12-10T13:12:29Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@kannon92: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://www.kubernetes.dev/docs/guide/help-wanted/#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8164):
-
->/help
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@yashnib](https://github.com/yashnib) — 2025-12-14T03:14:57Z
+### 2025-12-14T03:14:57Z · @yashnib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8164#issuecomment-3650130822)
 
 Hi, I can implement a CI dead-link checker for the website. Please assign this to me. Thanks!
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-14T03:56:33Z
+### 2025-12-14T03:56:33Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8164#issuecomment-3650168063)
 
 /assign @yashnib
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:38:17Z
+- 2025-12-14T03:56:35Z · @k8s-ci-robot assigned @yashnib
+
+### 2025-12-19T09:38:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8164#issuecomment-3674306698)
 
 /priority important-longterm
+
+- 2025-12-19T09:38:20Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-01-12T20:29:16Z · @yashnib referenced in PR [#8555](https://github.com/kubernetes-sigs/kueue/pull/8555)
+- 2026-01-29T22:59:09Z · @yashnib referenced in PR [#8878](https://github.com/kubernetes-sigs/kueue/pull/8878)
+- 2026-01-30T00:23:52Z · @yashnib referenced in PR [#8879](https://github.com/kubernetes-sigs/kueue/pull/8879)
+- 2026-02-12T19:30:02Z · @k8s-ci-robot closed this (completed)
+- 2026-03-17T12:04:38Z · @alexandear referenced in kubernetes/org issue [#6218](https://github.com/kubernetes/org/issues/6218)

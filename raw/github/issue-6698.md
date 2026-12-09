@@ -1,23 +1,29 @@
-# Issue #6698: ElasticJob integration test depends on ordering of Workload items
-
-**Summary**: ElasticJob integration test depends on ordering of Workload items
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6698
-
-**Last updated**: 2025-08-29T22:36:52Z
-
+---
+kind: issue
+number: 6698
+title: "ElasticJob integration test depends on ordering of Workload items"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6698"
+state: closed
+state_reason: completed
+author: "VassilisVassiliadis"
+author_association: CONTRIBUTOR
+created: 2025-08-29T14:40:10Z
+updated: 2025-08-29T22:36:52Z
+closed: 2025-08-29T22:36:52Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["tenzen-y", "VassilisVassiliadis"]
+mentioned: ["vassilisvassiliadis"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@VassilisVassiliadis](https://github.com/VassilisVassiliadis)
-- **Created**: 2025-08-29T14:40:10Z
-- **Updated**: 2025-08-29T22:36:52Z
-- **Closed**: 2025-08-29T22:36:52Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #6698: ElasticJob integration test depends on ordering of Workload items
 
 ## Description
 
@@ -29,7 +35,6 @@ The test in question is https://github.com/kubernetes-sigs/kueue/blob/3658e05bae
 
 It uses `testJobWorkload.name` as a means of identifying the workload item that's supposed to have finished. The problem is that the for loop also updates the reference `testJobWorkload`. This implicitly makes the code assume that the `workload.Items` are in the order [workload-before-scale, workload-after-scale].
 
-
 Explanation:
 
 If the 1st object in workload.Items is the "post-scale" workload then the condition in the if statement of line 3219 will evaluate to False. The code below the if statement will then point the `testJobWorkload` to the "post-scale" object. 
@@ -40,9 +45,7 @@ Changing `testJobWorkload` to point to workload.Items[0] now makes the next iter
 
 <details><summary>A trace of the code with the 2 different orderings of the objects</summary>
 
-
 Now here's what I think happens when the order of the items is [postScale, preScale]:
-
 
 - 3219: condition is False because testJobWorkload.name != postScale.name
 - 3223: testJobWorkload is now postScale
@@ -91,35 +94,23 @@ INTEGRATION_TARGET='test/integration/singlecluster/controller/jobs/job' GINKGO_A
 
 This test will randomly fail during the `old workload is finished and new workload is admitted` step on the assertion for `verifiedFinished == true`.
 
-## Discussion
+## Timeline
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-08-29T14:40:33Z
+- 2025-08-29T14:40:11Z · @VassilisVassiliadis labels: added `kind/bug`
+
+### 2025-08-29T14:40:33Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6698#issuecomment-3237267993)
 
 The PR for this is in https://github.com/kubernetes-sigs/kueue/pull/6692
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-29T22:36:47Z
+- 2025-08-29T14:41:10Z · @VassilisVassiliadis referenced in PR [#6662](https://github.com/kubernetes-sigs/kueue/pull/6662)
+- 2025-08-29T19:30:22Z · @tenzen-y referenced in PR [#6692](https://github.com/kubernetes-sigs/kueue/pull/6692)
+
+### 2025-08-29T22:36:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6698#issuecomment-3238473736)
 
 @VassilisVassiliadis Thank you for reporting this issue!
 
 Closing by #6692 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-29T22:36:52Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6698#issuecomment-3238473736):
-
->@VassilisVassiliadis Thank you for reporting this issue!
->
->Closing by #6692 
->/close
->
->
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-29T22:36:52Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6698#issuecomment-3238474060)
+- 2025-08-29T22:36:52Z · @k8s-ci-robot closed this (completed)

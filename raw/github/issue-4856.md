@@ -1,26 +1,31 @@
-# Issue #4856: getting ImagePullBackOff for registry.k8s.io/kueue/kueue:v0.11.2
-
-**Summary**: getting ImagePullBackOff for registry.k8s.io/kueue/kueue:v0.11.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4856
-
-**Last updated**: 2025-04-01T22:58:25Z
-
+---
+kind: issue
+number: 4856
+title: "getting ImagePullBackOff for registry.k8s.io/kueue/kueue:v0.11.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4856"
+state: closed
+state_reason: completed
+author: linde
+author_association: NONE
+created: 2025-04-01T17:53:24Z
+updated: 2025-04-01T22:58:25Z
+closed: 2025-04-01T22:58:24Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["kannon92", "linde"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@linde](https://github.com/linde)
-- **Created**: 2025-04-01T17:53:24Z
-- **Updated**: 2025-04-01T22:58:25Z
-- **Closed**: 2025-04-01T22:58:24Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #4856: getting ImagePullBackOff for registry.k8s.io/kueue/kueue:v0.11.2
 
 ## Description
-
 
 **What happened**:
 
@@ -41,14 +46,12 @@ it is on a local kind cluster created in a vanilla way.
 
 successful installation!
 
-
 **How to reproduce it (as minimally and precisely as possible)**:
 
 ```
 kind create cluster --name=queue
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.11.2/manifests.yaml
 ```
-
 
 **Anything else we need to know?**:
 
@@ -73,9 +76,11 @@ Linux stevenlinde58 6.12.12-1rodete2-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.12
 
 didn't clone the repo, but it's `kueue:v0.11.2` based on the image URL.
 
-## Discussion
+## Timeline
 
-### Comment by [@linde](https://github.com/linde) — 2025-04-01T18:06:15Z
+- 2025-04-01T17:53:24Z · @linde labels: added `kind/bug`
+
+### 2025-04-01T18:06:15Z · @linde commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4856#issuecomment-2770290755)
 
 fwiw, the helm installation instructions also have a similar error:
 
@@ -88,7 +93,7 @@ $ helm install kueue oci://registry.k8s.io/kueue/charts/kueue \
 Error: INSTALLATION FAILED: failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://prod-registry-k8s-io-us-west-1.s3.dualstack.us-west-1.amazonaws.com/containers/images/sha256:77338a332f45d0d2ce5c018a739040ad9a9e878d21ab8544cf81c59839dcfdad": dial tcp: lookup prod-registry-k8s-io-us-west-1.s3.dualstack.us-west-1.amazonaws.com on 127.0.0.1:53: server misbehaving
 ```
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-01T18:31:41Z
+### 2025-04-01T18:31:41Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4856#issuecomment-2770351892)
 
 /remove-kind bug
 /kind support
@@ -126,10 +131,14 @@ Your logs:
 
 It sounds like there is something going wrong with your aws registry.
 
-### Comment by [@linde](https://github.com/linde) — 2025-04-01T22:46:28Z
+- 2025-04-01T18:31:44Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+
+### 2025-04-01T22:46:28Z · @linde commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4856#issuecomment-2770848824)
 
 oh, interesting -- thanks so much for the quick response. let me check more in my environment.
 
-### Comment by [@linde](https://github.com/linde) — 2025-04-01T22:58:24Z
+### 2025-04-01T22:58:24Z · @linde commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4856#issuecomment-2770864940)
 
 yes, confirmed. it was a DNS issue in my environment. sorry for the bother!
+
+- 2025-04-01T22:58:24Z · @linde closed this (completed)

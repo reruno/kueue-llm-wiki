@@ -1,27 +1,31 @@
-# Issue #820: [JobSet] Support partial admission
-
-**Summary**: [JobSet] Support partial admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/820
-
-**Last updated**: 2024-06-23T17:31:01Z
-
+---
+kind: issue
+number: 820
+title: "[JobSet] Support partial admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/820"
+state: closed
+state_reason: not_planned
+author: alculquicondor
+author_association: MEMBER
+created: 2023-05-29T18:06:37Z
+updated: 2024-06-23T17:31:01Z
+closed: 2024-06-23T17:31:00Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: ["trasc"]
+participants: ["ahg-g", "alculquicondor", "mwielgus", "tenzen-y", "trasc"]
+mentioned: ["ahg-g", "alculquicondor", "mwielgus", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-05-29T18:06:37Z
-- **Updated**: 2024-06-23T17:31:01Z
-- **Closed**: 2024-06-23T17:31:00Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 15
+# Issue #820: [JobSet] Support partial admission
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -45,166 +49,66 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-29T18:06:50Z
+- 2023-05-29T18:06:37Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-05-29T18:06:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1567396771)
 
 @ahg-g @mwielgus for comment
 
-### Comment by [@mwielgus](https://github.com/mwielgus) — 2023-05-31T19:26:52Z
+- 2023-05-29T20:19:44Z · @alculquicondor referenced in PR [#771](https://github.com/kubernetes-sigs/kueue/pull/771)
+
+### 2023-05-31T19:26:52Z · @mwielgus commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1570816177)
 
 I would opt for trying to keep things as simple as possible until we hear a strong push from the users. I'm worried that with couple of such features stacked together, it will be extremely hard to predict what should/would exactly happen. So maybe let's start with a single-dimension partial admission for one podset/replicatedjob and wait for user feedback?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-31T20:21:48Z
+### 2023-05-31T20:21:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1570894725)
 
 @trasc as FYI
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2023-06-01T02:50:10Z
+### 2023-06-01T02:50:10Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1571246238)
 
 I agree with @mwielgus, so I guess we validate that only one PodSet sets MinCount?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-01T12:04:47Z
+### 2023-06-01T12:04:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1571927693)
 
 Yes, that would be my preference.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-06-15T08:07:31Z
+### 2023-06-15T08:07:31Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1592567865)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-07-05T13:50:26Z
+- 2023-06-15T08:07:33Z · @k8s-ci-robot assigned @trasc
+- 2023-06-26T12:25:35Z · @trasc referenced in PR [#901](https://github.com/kubernetes-sigs/kueue/pull/901)
+- 2023-06-30T13:22:45Z · @k8s-ci-robot closed this (completed)
+
+### 2023-07-05T13:50:26Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1621803851)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-07-05T13:50:30Z
+- 2023-07-05T13:50:30Z · @k8s-ci-robot (bot): @trasc: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1621803995)
+- 2023-07-05T13:50:30Z · @k8s-ci-robot reopened this
+- 2023-07-19T08:51:09Z · @trasc referenced in PR [#1001](https://github.com/kubernetes-sigs/kueue/pull/1001)
 
-@trasc: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1621803851):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@trasc](https://github.com/trasc) — 2023-07-19T08:56:46Z
+### 2023-07-19T08:56:46Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1641697271)
 
 @alculquicondor @mwielgus @ahg-g  #1001  describes what I believe we'll need in order to support this. 
 
 Since the actual pod-set count for a jobset is `parallelism * replicas`  we can only decrement one of them, I think `replicas` should be the one changed.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-24T20:07:05Z
+- 2024-01-24T20:07:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1908835917)
+- 2024-01-24T20:07:08Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-25T16:10:41Z
+### 2024-01-25T16:10:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-1910523781)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-24T16:58:38Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-24T17:09:15Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-23T17:30:57Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-23T17:31:01Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-2185214814):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-01-25T16:10:42Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-04-24T16:58:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-2075423876)
+- 2024-04-24T16:58:40Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-05-24T17:09:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-2130013927)
+- 2024-05-24T17:09:17Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2024-06-23T17:30:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-2185214814)
+- 2024-06-23T17:31:00Z · @k8s-ci-robot closed this (not_planned)
+- 2024-06-23T17:31:01Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/820#issuecomment-2185214860)

@@ -1,23 +1,29 @@
-# Issue #6251: TAS: documentation for 2-level scheduling: JobSet and LWS
-
-**Summary**: TAS: documentation for 2-level scheduling: JobSet and LWS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6251
-
-**Last updated**: 2025-12-08T11:04:54Z
-
+---
+kind: issue
+number: 6251
+title: "TAS: documentation for 2-level scheduling: JobSet and LWS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6251"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-29T13:30:30Z
+updated: 2025-12-08T11:04:54Z
+closed: 2025-12-08T11:04:53Z
+labels: ["lifecycle/stale", "kind/documentation"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["lchrzaszcz", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-29T13:30:30Z
-- **Updated**: 2025-12-08T11:04:54Z
-- **Closed**: 2025-12-08T11:04:53Z
-- **Labels**: `lifecycle/stale`, `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #6251: TAS: documentation for 2-level scheduling: JobSet and LWS
 
 ## Description
 
@@ -25,52 +31,28 @@
 
 Describe the API for using 2-level scheduling in JobSet (PodSet + PodSetSlice) and LWS (PodSetGroup + PodSet).
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T13:30:41Z
+- 2025-07-29T13:30:33Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2025-07-29T13:30:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6251#issuecomment-3132557938)
 
 cc @tenzen-y @lchrzaszcz
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-08T08:06:55Z
+- 2025-07-29T13:31:00Z · @mimowo changed the title from "2-level scheduling: JobSet and LWS"
+- 2025-07-31T08:25:44Z · @tenzen-y referenced in PR [#6315](https://github.com/kubernetes-sigs/kueue/pull/6315)
+
+### 2025-09-08T08:06:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6251#issuecomment-3265086701)
 
 cc @mwysokin
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-07T08:48:31Z
+- 2025-12-07T08:48:31Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6251#issuecomment-3621828645)
+- 2025-12-07T08:48:33Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-08T11:04:48Z
+### 2025-12-08T11:04:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6251#issuecomment-3626356325)
 
 /close 
 Replaced by https://github.com/kubernetes-sigs/kueue/issues/8039 and https://github.com/kubernetes-sigs/kueue/issues/8038
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-08T11:04:54Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6251#issuecomment-3626356325):
-
->/close 
->Replaced by https://github.com/kubernetes-sigs/kueue/issues/8039 and https://github.com/kubernetes-sigs/kueue/issues/8038
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-08T11:04:53Z · @k8s-ci-robot closed this (completed)
+- 2025-12-08T11:04:54Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6251#issuecomment-3626356662)

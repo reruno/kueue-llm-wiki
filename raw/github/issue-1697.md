@@ -1,23 +1,29 @@
-# Issue #1697: Kueue assumes Pods with different names of volumes belong to different pod groups
-
-**Summary**: Kueue assumes Pods with different names of volumes belong to different pod groups
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1697
-
-**Last updated**: 2024-02-07T17:30:58Z
-
+---
+kind: issue
+number: 1697
+title: "Kueue assumes Pods with different names of volumes belong to different pod groups"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1697"
+state: closed
+state_reason: completed
+author: nstogner
+author_association: CONTRIBUTOR
+created: 2024-02-06T16:28:13Z
+updated: 2024-02-07T17:30:58Z
+closed: 2024-02-07T17:30:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["nstogner"]
+participants: ["nstogner"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1698]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nstogner](https://github.com/nstogner)
-- **Created**: 2024-02-06T16:28:13Z
-- **Updated**: 2024-02-07T17:30:58Z
-- **Closed**: 2024-02-07T17:30:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@nstogner](https://github.com/nstogner)
-- **Comments**: 1
+# Issue #1697: Kueue assumes Pods with different names of volumes belong to different pod groups
 
 ## Description
 
@@ -46,8 +52,14 @@ Follow the steps above, using a different PVC name in the volumes array for each
 - Install tools: NA
 - Others: NA
 
-## Discussion
+## Timeline
 
-### Comment by [@nstogner](https://github.com/nstogner) — 2024-02-06T16:30:37Z
+- 2024-02-06T16:28:13Z · @nstogner labels: added `kind/bug`
+
+### 2024-02-06T16:30:37Z · @nstogner commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1697#issuecomment-1930257296)
 
 /assign
+
+- 2024-02-06T16:30:39Z · @k8s-ci-robot assigned @nstogner
+- 2024-02-06T19:58:54Z · @nstogner referenced in PR [#1698](https://github.com/kubernetes-sigs/kueue/pull/1698)
+- 2024-02-07T17:30:58Z · @k8s-ci-robot closed this (completed)

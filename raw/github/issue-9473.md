@@ -1,23 +1,29 @@
-# Issue #9473: [flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up, scale down fast
-
-**Summary**: [flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up, scale down fast
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9473
-
-**Last updated**: 2026-03-09T07:59:13Z
-
+---
+kind: issue
+number: 9473
+title: "[flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up, scale down fast"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9473"
+state: closed
+state_reason: completed
+author: "j-skiba"
+author_association: MEMBER
+created: 2026-02-25T12:42:06Z
+updated: 2026-03-09T07:59:13Z
+closed: 2026-03-09T07:59:13Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["falconlee236"]
+participants: ["falconlee236", "j-skiba", "mimowo"]
+mentioned: ["falconlee236", "j-skiba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9740]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@j-skiba](https://github.com/j-skiba)
-- **Created**: 2026-02-25T12:42:06Z
-- **Updated**: 2026-03-09T07:59:13Z
-- **Closed**: 2026-03-09T07:59:13Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@falconlee236](https://github.com/falconlee236)
-- **Comments**: 4
+# Issue #9473: [flaky test] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up, scale down fast
 
 ## Description
 
@@ -55,22 +61,30 @@ LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale u
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2026-02-25T12:43:30Z
+- 2026-02-25T12:42:07Z · @j-skiba labels: added `kind/bug`, `kind/flake`
+- 2026-02-25T12:43:08Z · @j-skiba referenced in PR [#9450](https://github.com/kubernetes-sigs/kueue/pull/9450)
+
+### 2026-02-25T12:43:30Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9473#issuecomment-3959016022)
 
 found here - https://github.com/kubernetes-sigs/kueue/pull/9450
 
-### Comment by [@falconlee236](https://github.com/falconlee236) — 2026-03-04T03:50:50Z
+### 2026-03-04T03:50:50Z · @falconlee236 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9473#issuecomment-3995082229)
 
 Can I follow up this issue?  @j-skiba 
 /assign
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2026-03-04T06:37:19Z
+- 2026-03-04T03:50:53Z · @k8s-ci-robot assigned @falconlee236
+
+### 2026-03-04T06:37:19Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9473#issuecomment-3995618027)
 
 @falconlee236 yes, sure
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-06T12:48:21Z
+### 2026-03-06T12:48:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9473#issuecomment-4011565001)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-release-0-16-1-33/2029614059627745280
 another occurrence
+
+- 2026-03-08T04:18:11Z · @falconlee236 referenced in PR [#9740](https://github.com/kubernetes-sigs/kueue/pull/9740)
+- 2026-03-09T07:59:13Z · @k8s-ci-robot closed this (completed)

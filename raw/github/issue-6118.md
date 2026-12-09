@@ -1,23 +1,28 @@
-# Issue #6118: Dynamic Local/Remote Workload Placement in MultiKueue Using Resource Flavors
-
-**Summary**: Dynamic Local/Remote Workload Placement in MultiKueue Using Resource Flavors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6118
-
-**Last updated**: 2026-04-18T09:13:58Z
-
+---
+kind: issue
+number: 6118
+title: "Dynamic Local/Remote Workload Placement in MultiKueue Using Resource Flavors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6118"
+state: open
+author: gbenhaim
+author_association: NONE
+created: 2025-07-21T13:41:01Z
+updated: 2026-04-18T09:13:58Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["gbenhaim", "haoqing0110", "kannon92", "mimowo"]
+mentioned: ["haoqing0110"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 7
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@gbenhaim](https://github.com/gbenhaim)
-- **Created**: 2025-07-21T13:41:01Z
-- **Updated**: 2026-04-18T09:13:58Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`, `lifecycle/rotten`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #6118: Dynamic Local/Remote Workload Placement in MultiKueue Using Resource Flavors
 
 ## Description
 
@@ -160,9 +165,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-22T15:36:04Z
+- 2025-07-21T13:41:03Z · @gbenhaim labels: added `kind/feature`
+
+### 2025-07-22T15:36:04Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-3103436919)
 
 Reading this I am reminded of OCM + MK: https://github.com/open-cluster-management-io/ocm/tree/main/solutions/kueue-admission-check
 
@@ -170,94 +177,25 @@ cc @haoqing0110
 
 Could there be a world OCM's placements could be used here?
 
-### Comment by [@haoqing0110](https://github.com/haoqing0110) — 2025-07-23T11:00:53Z
+### 2025-07-23T11:00:53Z · @haoqing0110 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-3107004782)
 
 With the [implementation](https://github.com/kubernetes-sigs/kueue/pull/5782) of [MultiKueue dispatcher API](https://github.com/kubernetes-sigs/kueue/issues/5141), I suppose we can do so with OCM's placements [decision group](https://open-cluster-management.io/docs/concepts/content-placement/placement/#decision-strategy) + MK. 
 
 In one placement, you can define local and remote clusters into 2 groups, and the external controller (not the one in current OCM + MK solution) can schedule workload in the order of the group, like local first, and if it fails, then go to remote. In placement, you can organize the order according to any requirement, not limited to local and remote
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-21T11:05:55Z
+- 2025-10-21T11:05:55Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-3425974191)
+- 2025-10-21T11:05:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-11-20T12:01:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-3557647488)
+- 2025-11-20T12:01:19Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-20T12:01:17Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:25:10Z
+### 2025-12-19T08:25:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-3674072238)
 
 /area multikueue
 /priority important-longterm
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T08:44:23Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T09:13:55Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2025-12-19T08:25:12Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-longterm`; removed `lifecycle/rotten`
+- 2026-03-19T08:44:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-4088641224)
+- 2026-03-19T08:44:27Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T09:13:55Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-4273308914)
+- 2026-04-18T09:13:58Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`

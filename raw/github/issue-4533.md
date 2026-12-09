@@ -1,30 +1,34 @@
-# Issue #4533: Release v0.11.0
-
-**Summary**: Release v0.11.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4533
-
-**Last updated**: 2025-03-20T14:58:34Z
-
+---
+kind: issue
+number: 4533
+title: "Release v0.11.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4533"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-10T08:33:16Z
+updated: 2025-03-20T14:58:34Z
+closed: 2025-03-20T14:58:32Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["dgrove-oss", "mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "gabesaba", "kannon92", "mwielgus", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-10T08:33:16Z
-- **Updated**: 2025-03-20T14:58:34Z
-- **Closed**: 2025-03-20T14:58:32Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 13
+# Issue #4533: Release v0.11.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/4707
   - [x] Cherry-pick the pull request onto the `website` branch
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] For a major or minor release, prepare the repo for the next version:
   - [x] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -82,8 +86,7 @@ Please do not remove items from the checklist
         https://github.com/kubernetes/test-infra/pull/34559
   - [x] Create the presubmits and the periodic jobs for the next patch release: https://github.com/kubernetes/test-infra/pull/34561
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `0.10.0`:
@@ -189,9 +192,12 @@ Changes since `0.10.0`:
 - The APF configuration, using v1beta3 API dedicated for Kubernetes 1.28 (or older), for the visibility server is no longer part of the release artifacts of Kueue. (#3983, @mbobrovskyi)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-10T09:02:25Z
+- 2025-03-10T08:33:17Z · @mimowo assigned @mimowo
+- 2025-03-10T08:33:17Z · @mimowo assigned @tenzen-y
+
+### 2025-03-10T09:02:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2709866451)
 
 cc @tenzen-y @dgrove-oss @kannon92 @mwielgus @mwysokin @PBundyra @gabesaba 
 
@@ -199,66 +205,68 @@ We are aiming for the release March 18th.
 
 Prior to that, this week (probably Thursday or Friday), I would like to have RC1.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-10T13:23:57Z
+### 2025-03-10T13:23:57Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2710587687)
 
 Is there any chance of a slightly earlier RC1 (eg Wed)?
 
 The AppWrapper 1.0.x release line supports both Kueue 0.10 (as an external framework) and Kueue main (as a built-in framework).   I'd like to make an AppWrapper 1.1.x release line that would only support Kueue 0.11, because it makes the AppWrapper controller simpler and easier to configure/deploy (I get to remove all the external framework implementation).   I need a KueueRC (with images I can reliably pull in the AppWrapper CI) before I can make the AppWrapper 1.1.0 release and then do a PR to update Kueue from AppWrapper 1.0.6 to 1.1.0.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-10T13:29:43Z
+### 2025-03-10T13:29:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2710603062)
 
 Wednesday sgtm, wdyt @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-10T13:44:48Z
+### 2025-03-10T13:44:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2710647540)
 
 I'm also fine on Wed
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-12T07:35:37Z
+### 2025-03-12T07:35:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2716902178)
 
 The release note differences for RC release: https://www.diffchecker.com/4JqW3gRp/
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-12T07:46:54Z
+### 2025-03-12T07:46:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2716938748)
 
 The diff of notes lgtm
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-12T07:58:57Z
+### 2025-03-12T07:58:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2716970516)
 
 First RC version has been released: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.11.0-rc.0
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-12T10:15:40Z
+### 2025-03-12T10:15:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2717358397)
 
 Folks, we are considering moving the release date from 18th to 20th (or 21st) to make it easier for me and @tenzen-y to find a common slot. Let me know if you have some preference, otherwise we will assume the 20th and 21st are equally good.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T10:42:12Z
+### 2025-03-17T10:42:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2729027618)
 
 FYI: the new tentative date is 20th of March.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-20T08:23:32Z
+- 2025-03-19T11:35:36Z · @mimowo referenced in issue [#4249](https://github.com/kubernetes-sigs/kueue/issues/4249)
+
+### 2025-03-20T08:23:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2739551237)
 
 Diff of release notes since https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2716902178: https://www.diffchecker.com/xAJ59uBp/
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-20T08:25:51Z
+### 2025-03-20T08:25:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2739557649)
 
 > https://www.diffchecker.com/xAJ59uBp/
 
 SGTM, thank you
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-20T14:58:26Z
+- 2025-03-20T08:38:41Z · @mimowo referenced in PR [#4698](https://github.com/kubernetes-sigs/kueue/pull/4698)
+- 2025-03-20T08:48:03Z · @mimowo referenced in PR [#4699](https://github.com/kubernetes-sigs/kueue/pull/4699)
+- 2025-03-20T09:14:20Z · @mimowo referenced in kubernetes/k8s.io PR [#7900](https://github.com/kubernetes/k8s.io/pull/7900)
+- 2025-03-20T09:58:06Z · @mimowo referenced in kubernetes/k8s.io PR [#7901](https://github.com/kubernetes/k8s.io/pull/7901)
+- 2025-03-20T10:23:18Z · @mimowo referenced in kubernetes/k8s.io PR [#7903](https://github.com/kubernetes/k8s.io/pull/7903)
+- 2025-03-20T10:56:08Z · @mimowo referenced in PR [#4707](https://github.com/kubernetes-sigs/kueue/pull/4707)
+- 2025-03-20T12:17:12Z · @mimowo referenced in kubernetes/test-infra PR [#34559](https://github.com/kubernetes/test-infra/pull/34559)
+- 2025-03-20T12:30:36Z · @mimowo referenced in kubernetes/test-infra PR [#34561](https://github.com/kubernetes/test-infra/pull/34561)
+- 2025-03-20T13:10:57Z · @mimowo referenced in kubernetes/test-infra PR [#34562](https://github.com/kubernetes/test-infra/pull/34562)
+- 2025-03-20T13:45:08Z · @mimowo referenced in PR [#4717](https://github.com/kubernetes-sigs/kueue/pull/4717)
+- 2025-03-20T14:10:20Z · @mimowo referenced in kubernetes/test-infra PR [#34564](https://github.com/kubernetes/test-infra/pull/34564)
+
+### 2025-03-20T14:58:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2740757679)
 
 /close
 All steps are done. Enjoy 🥳
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-20T14:58:33Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2740757679):
-
->/close
->All steps are done. Enjoy 🥳 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-20T14:58:32Z · @k8s-ci-robot closed this (completed)
+- 2025-03-20T14:58:33Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4533#issuecomment-2740757977)

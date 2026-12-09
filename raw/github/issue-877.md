@@ -1,31 +1,31 @@
-# Issue #877: Not allowed create job if integration is disabled
-
-**Summary**: Not allowed create job if integration is disabled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/877
-
-**Last updated**: 2023-06-23T16:37:26Z
-
+---
+kind: issue
+number: 877
+title: "Not allowed create job if integration is disabled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/877"
+state: closed
+state_reason: completed
+author: stuton
+author_association: CONTRIBUTOR
+created: 2023-06-19T15:43:35Z
+updated: 2023-06-23T16:37:26Z
+closed: 2023-06-23T16:37:26Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["stuton"]
+participants: ["stuton"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [883]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@stuton](https://github.com/stuton)
-- **Created**: 2023-06-19T15:43:35Z
-- **Updated**: 2023-06-23T16:37:26Z
-- **Closed**: 2023-06-23T16:37:26Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@stuton](https://github.com/stuton)
-- **Comments**: 1
+# Issue #877: Not allowed create job if integration is disabled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When we apply any job from an integration (JobSet, MPIJob, etc) with a local queue specified in the metadata.labels section and this integration is disabled in the queue controller configuration, we can see the uncontrolled behavior of creating / deleting jobs.
@@ -51,8 +51,15 @@ When applying a job with ```kueue.x-k8s.io/queue-name``` label, get an error say
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-06-19T15:43:46Z
+- 2023-06-19T15:43:35Z · @stuton labels: added `kind/bug`
+
+### 2023-06-19T15:43:46Z · @stuton commented · [link](https://github.com/kubernetes-sigs/kueue/issues/877#issuecomment-1597404681)
 
 /assign
+
+- 2023-06-19T15:43:47Z · @k8s-ci-robot assigned @stuton
+- 2023-06-21T12:26:35Z · @stuton referenced in PR [#883](https://github.com/kubernetes-sigs/kueue/pull/883)
+- 2023-06-23T16:37:26Z · @k8s-ci-robot closed this (completed)
+- 2023-10-25T14:41:29Z · @stuton referenced in kubernetes/org issue [#4543](https://github.com/kubernetes/org/issues/4543)

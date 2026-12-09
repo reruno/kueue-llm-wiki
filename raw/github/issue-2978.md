@@ -1,23 +1,29 @@
-# Issue #2978: [kjobctl] The example does not work as copy-paste
-
-**Summary**: [kjobctl] The example does not work as copy-paste
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2978
-
-**Last updated**: 2024-09-04T12:53:24Z
-
+---
+kind: issue
+number: 2978
+title: "[kjobctl] The example does not work as copy-paste"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2978"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-04T11:04:10Z
+updated: 2024-09-04T12:53:24Z
+closed: 2024-09-04T12:53:24Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2979]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-04T11:04:10Z
-- **Updated**: 2024-09-04T12:53:24Z
-- **Closed**: 2024-09-04T12:53:24Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #2978: [kjobctl] The example does not work as copy-paste
 
 ## Description
 
@@ -48,9 +54,15 @@ The examples should be copy-paste.
 
 Use the example from the help.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-04T11:04:24Z
+- 2024-09-04T11:04:10Z · @mimowo labels: added `kind/bug`
+
+### 2024-09-04T11:04:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2978#issuecomment-2328598510)
 
 /assign @mbobrovskyi 
 /cc @mwysokin
+
+- 2024-09-04T11:04:26Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-09-04T12:43:34Z · @mbobrovskyi referenced in PR [#2979](https://github.com/kubernetes-sigs/kueue/pull/2979)
+- 2024-09-04T12:53:24Z · @k8s-ci-robot closed this (completed)

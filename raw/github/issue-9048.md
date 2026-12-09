@@ -1,31 +1,31 @@
-# Issue #9048: TAS SecondPassFailed with "insufficient unused quota" error
-
-**Summary**: TAS SecondPassFailed with "insufficient unused quota" error
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9048
-
-**Last updated**: 2026-05-08T07:33:20Z
-
+---
+kind: issue
+number: 9048
+title: "TAS SecondPassFailed with \"insufficient unused quota\" error"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9048"
+state: closed
+state_reason: completed
+author: "GonzaloSaez"
+author_association: NONE
+created: 2026-02-07T12:03:22Z
+updated: 2026-05-08T07:33:20Z
+closed: 2026-05-08T07:33:20Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["cvgenesis", "GonzaloSaez", "mimowo"]
+mentioned: ["yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11005]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@GonzaloSaez](https://github.com/GonzaloSaez)
-- **Created**: 2026-02-07T12:03:22Z
-- **Updated**: 2026-05-08T07:33:20Z
-- **Closed**: 2026-05-08T07:33:20Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #9048: TAS SecondPassFailed with "insufficient unused quota" error
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -185,9 +185,6 @@ apiVersion: kueue.x-k8s.io/v1beta2
                 nvidia.com/gpu: 8
 ```
 
-
-
-
 **Anything else we need to know?**:
 
 **Environment**:
@@ -199,9 +196,11 @@ apiVersion: kueue.x-k8s.io/v1beta2
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-09T08:20:32Z
+- 2026-02-07T12:03:24Z · @GonzaloSaez labels: added `kind/bug`
+
+### 2026-02-09T08:20:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9048#issuecomment-3870053926)
 
 Can you share the Workload status, by `kubectl get kwl <workloadname> -n<namespace> -oyaml`, and also `kubectl describe node/nodename` for one of the provisioned nodes?
 
@@ -224,7 +223,7 @@ spec:
 ```
 cc @yaroslava-serdiuk
 
-### Comment by [@cvgenesis](https://github.com/cvgenesis) — 2026-05-05T18:55:06Z
+### 2026-05-05T18:55:06Z · @cvgenesis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9048#issuecomment-4382124768)
 
 I have a similar problem. GKE, standard node pool, TAS + autoscaling with provisioningClassName: best-effort-atomic-scale-up.autoscaling.x-k8s.io
 
@@ -483,3 +482,6 @@ If I edit ClusterQueue and add 8 to nominal quota, the job slips into Running
     pendingWorkloads: 0
     reservingWorkloads: 4
 ```
+
+- 2026-05-07T09:23:11Z · @cvgenesis referenced in PR [#11005](https://github.com/kubernetes-sigs/kueue/pull/11005)
+- 2026-05-08T07:33:20Z · @k8s-ci-robot closed this (completed)

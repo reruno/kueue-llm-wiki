@@ -1,31 +1,31 @@
-# Issue #1413: Installation failed in kind cluster
-
-**Summary**: Installation failed in kind cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1413
-
-**Last updated**: 2023-12-06T10:28:00Z
-
+---
+kind: issue
+number: 1413
+title: "Installation failed in kind cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1413"
+state: closed
+state_reason: completed
+author: kamalkraj
+author_association: CONTRIBUTOR
+created: 2023-12-06T10:23:05Z
+updated: 2023-12-06T10:28:00Z
+closed: 2023-12-06T10:26:05Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["kamalkraj", "tenzen-y"]
+mentioned: ["kamalkraj"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kamalkraj](https://github.com/kamalkraj)
-- **Created**: 2023-12-06T10:23:05Z
-- **Updated**: 2023-12-06T10:28:00Z
-- **Closed**: 2023-12-06T10:26:05Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #1413: Installation failed in kind cluster
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Installation `0.5.1` failed. `0.4.2` is installed propertly
@@ -101,9 +101,11 @@ install without any error
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-06T10:25:23Z
+- 2023-12-06T10:23:05Z · @kamalkraj labels: added `kind/bug`
+
+### 2023-12-06T10:25:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1413#issuecomment-1842595305)
 
 @kamalkraj You can avoid the error in the following command:
 
@@ -113,26 +115,18 @@ kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases
 
 https://kueue.sigs.k8s.io/docs/installation/#install-a-released-version
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-06T10:26:01Z
+### 2023-12-06T10:26:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1413#issuecomment-1842596178)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-12-06T10:26:06Z
+- 2023-12-06T10:26:05Z · @k8s-ci-robot closed this (completed)
+- 2023-12-06T10:26:06Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1413#issuecomment-1842596314)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1413#issuecomment-1842596178):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-06T10:27:57Z
+### 2023-12-06T10:27:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1413#issuecomment-1842599276)
 
 /remove-kind bug
 /kind support
+
+- 2023-12-06T10:27:59Z · @k8s-ci-robot labels: added `kind/support`
+- 2023-12-06T10:28:00Z · @k8s-ci-robot labels: removed `kind/bug`
+- 2023-12-06T10:59:48Z · @kamalkraj referenced in PR [#1414](https://github.com/kubernetes-sigs/kueue/pull/1414)

@@ -1,27 +1,31 @@
-# Issue #5420: [YAML Processor] Does not exist warnings
-
-**Summary**: [YAML Processor] Does not exist warnings
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5420
-
-**Last updated**: 2025-05-30T16:28:20Z
-
+---
+kind: issue
+number: 5420
+title: "[YAML Processor] Does not exist warnings"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5420"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-05-30T08:01:53Z
+updated: 2025-05-30T16:28:20Z
+closed: 2025-05-30T16:28:20Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: ["irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5425]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-05-30T08:01:53Z
-- **Updated**: 2025-05-30T16:28:20Z
-- **Closed**: 2025-05-30T16:28:20Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #5420: [YAML Processor] Does not exist warnings
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -249,12 +253,20 @@ We get a lot of warnings when running `make update-helm`.
 
 Avoid showing unnecessary warnings.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-30T08:02:10Z
+- 2025-05-30T08:01:54Z · @mbobrovskyi labels: added `kind/cleanup`
+
+### 2025-05-30T08:02:10Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5420#issuecomment-2921545802)
 
 cc @IrvingMg
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-30T10:52:42Z
+- 2025-05-30T08:09:01Z · @mbobrovskyi changed the title from "[YAML Processor]"
+
+### 2025-05-30T10:52:42Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5420#issuecomment-2922013729)
 
 /assign
+
+- 2025-05-30T10:52:45Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-05-30T14:09:23Z · @mbobrovskyi referenced in PR [#5425](https://github.com/kubernetes-sigs/kueue/pull/5425)
+- 2025-05-30T16:28:20Z · @k8s-ci-robot closed this (completed)

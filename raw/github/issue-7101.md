@@ -1,31 +1,31 @@
-# Issue #7101: preemption bug with LessThanOrEqualToFinalShare and infinite preemption, v0.13.5
-
-**Summary**: preemption bug with LessThanOrEqualToFinalShare and infinite preemption, v0.13.5
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7101
-
-**Last updated**: 2025-10-07T15:05:03Z
-
+---
+kind: issue
+number: 7101
+title: "preemption bug with LessThanOrEqualToFinalShare and infinite preemption, v0.13.5"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7101"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-09-30T22:19:28Z
+updated: 2025-10-07T15:05:03Z
+closed: 2025-10-07T15:05:03Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["amy", "gabesaba", "mimowo", "nuonuoli2009", "varunsyal"]
+mentioned: ["amy", "gabesaba", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7157]
+reactions: 1
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-09-30T22:19:28Z
-- **Updated**: 2025-10-07T15:05:03Z
-- **Closed**: 2025-10-07T15:05:03Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #7101: preemption bug with LessThanOrEqualToFinalShare and infinite preemption, v0.13.5
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Note: There are 2 parts to this bug
@@ -93,9 +93,11 @@ kueue configmap fairshare settings:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@varunsyal](https://github.com/varunsyal) — 2025-10-01T00:32:58Z
+- 2025-09-30T22:19:30Z · @amy labels: added `kind/bug`
+
+### 2025-10-01T00:32:58Z · @varunsyal commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3354249803)
 
 I was able to reproduce the same, and observed that even at `step 4: proj-2: submit 1 podgroup. podgroup has 4 pods`, the last submitted workload in proj-1 goes into a preemption loop. Describing the workload, the events look like the following:
 ```
@@ -115,7 +117,7 @@ Events:
   Normal   OwnerReferencesAdded   7s (x19 over 2m40s)     pod-kueue-controller  Added 1 owner reference(s)
 ```
 
-### Comment by [@amy](https://github.com/amy) — 2025-10-01T02:10:12Z
+### 2025-10-01T02:10:12Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3354431933)
 
 To simplify this example, it also repros if you have this setup
 
@@ -191,7 +193,7 @@ Digging through one of the cycles, here's one of them (podgroup 2 and 5):
 ```
 Here, we can see that pod-group-2 then pod-group-5 won, because they have equivalent drs values. And then use timestamp to tiebreak and preempt each other. (will continue analyzing the cycles and add findings here)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T07:29:30Z
+### 2025-10-01T07:29:30Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3355104724)
 
 > Here, we can see that pod-group-2 then pod-group-5 won, because they have equivalent drs values. And then use timestamp to tiebreak and preempt each other. (will continue analyzing the cycles and add findings here)
 
@@ -201,7 +203,7 @@ EDIT: note that we don't have a proof for no PreemptionCycles yet in the Hierarc
 
 cc @gabesaba @PBundyra
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-10-01T13:41:04Z
+### 2025-10-01T13:41:04Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3356391754)
 
 I think that this is similar to https://github.com/kubernetes-sigs/kueue/issues/6929: Admissible (due to winning DRS) workload 7 or 8 triggered preemptions. Then, the preempted workloads sneak in during the next cycle when the inadmissible (in this case, due to too high DRS) workloads 5 & 6 are requeued.
 
@@ -213,7 +215,7 @@ I think that this is similar to https://github.com/kubernetes-sigs/kueue/issues/
 
 I was unable to reproduce this scenario. I observed proj-2's workload preempting workloads from proj-1 and scheduling
 
-### Comment by [@amy](https://github.com/amy) — 2025-10-01T14:01:59Z
+### 2025-10-01T14:01:59Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3356501993)
 
 1. @gabesaba Ah yeah, I agree with your assessment head of CQ blocking diagnosis for step 4. Let's chat about my proposal on the respective thread: https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3316170804
 If the proposed solution looks good, I can pick up #6929
@@ -222,19 +224,23 @@ If the proposed solution looks good, I can pick up #6929
 
 3. Priority wise, preemption cycling takes precedence
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T07:56:36Z
+- 2025-10-02T07:55:24Z · @mimowo referenced in issue [#7133](https://github.com/kubernetes-sigs/kueue/issues/7133)
+
+### 2025-10-02T07:56:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3359705905)
 
 @amy as a side note I noticed you are using still `PrioritySortingWithinCohort=false` with Fair sharing. This feature gate was intended only for a time being before introduction of FairSharing. I would like to consider dropping this feature gate now: https://github.com/kubernetes-sigs/kueue/issues/7133
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-10-02T12:28:26Z
+- 2025-10-02T12:27:35Z · @gabesaba referenced in issue [#6929](https://github.com/kubernetes-sigs/kueue/issues/6929)
+
+### 2025-10-02T12:28:26Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3360983232)
 
 I proposed a solution to solve both issues here: https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3360978483
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-10-02T12:39:52Z
+### 2025-10-02T12:39:52Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3361039397)
 
 Am I understanding correctly that proj2 is preempting workoads from proj1, but never the other way around? Proj1 is never preempting proj2, correct?
 
-### Comment by [@amy](https://github.com/amy) — 2025-10-02T16:43:32Z
+### 2025-10-02T16:43:32Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3362128495)
 
 proj 1:
 podgroup1 (2 pods) - never preempted
@@ -248,7 +254,7 @@ podgroup6 (5 pods) - never admitted (and never preempted)
 podgroup7 (4 pods) - never admitted (and never preempted)
 podgroup8 (3 pods) - never admitted (and never preempted)
 
-### Comment by [@amy](https://github.com/amy) — 2025-10-02T17:19:46Z
+### 2025-10-02T17:19:46Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3362252652)
 
 I'm not following: https://github.com/kubernetes-sigs/kueue/issues/6929#issuecomment-3360978483
 
@@ -275,6 +281,10 @@ proj-2: submit 1 podgroup. podgroup has 3 pods.
 
 I don't see in the logs that different preemptors are preempting the pods in proj-1. Its the same preemptor.
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-10-02T18:11:47Z
+### 2025-10-02T18:11:47Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7101#issuecomment-3362412778)
 
 For the infinite preemption: we re-test in kueue version 0.13.4, run exactly steps in the original description and the feature gate setting is the same. Step 4 , tasks group of size 4 did not get in. But for step 5 with tasks group of size 3  submit, it did not trigger any infinite preemption. Tasks group of size 3 could get admitted and start running.
+
+- 2025-10-03T12:37:59Z · @gabesaba referenced in PR [#7157](https://github.com/kubernetes-sigs/kueue/pull/7157)
+- 2025-10-07T15:05:03Z · @k8s-ci-robot closed this (completed)
+- 2026-07-28T00:20:51Z · @amy referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)

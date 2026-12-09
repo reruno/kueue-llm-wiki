@@ -1,27 +1,31 @@
-# Issue #2609: Add a column to workload indicating if it is finished
-
-**Summary**: Add a column to workload indicating if it is finished
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2609
-
-**Last updated**: 2024-07-16T00:39:11Z
-
+---
+kind: issue
+number: 2609
+title: "Add a column to workload indicating if it is finished"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2609"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-07-15T07:26:09Z
+updated: 2024-07-16T00:39:11Z
+closed: 2024-07-16T00:39:11Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["highpon"]
+participants: ["highpon", "mimowo"]
+mentioned: ["highpon", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2615]
+reactions: 2
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-07-15T07:26:09Z
-- **Updated**: 2024-07-16T00:39:11Z
-- **Closed**: 2024-07-16T00:39:11Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@highpon](https://github.com/highpon)
-- **Comments**: 3
+# Issue #2609: Add a column to workload indicating if it is finished
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -48,20 +52,26 @@ job-sample-jobxzqqn-a74a9   user-queue                              4m7s
 job-sample-jobzdjwb-b9051   user-queue                              4m41s
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@highpon](https://github.com/highpon) — 2024-07-15T12:30:25Z
+- 2024-07-15T07:26:09Z · @mimowo labels: added `kind/feature`
+
+### 2024-07-15T12:30:25Z · @highpon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2609#issuecomment-2228392947)
 
 @mimowo 
 Very interesting feature!
 I would like to implement this feature if you allow me.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-15T12:43:31Z
+### 2024-07-15T12:43:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2609#issuecomment-2228418062)
 
 @highpon feel free to propose a PR
 
-### Comment by [@highpon](https://github.com/highpon) — 2024-07-15T12:45:13Z
+### 2024-07-15T12:45:13Z · @highpon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2609#issuecomment-2228421342)
 
 Thanks!
 
 /assign
+
+- 2024-07-15T12:45:16Z · @k8s-ci-robot assigned @highpon
+- 2024-07-15T16:05:18Z · @highpon referenced in PR [#2615](https://github.com/kubernetes-sigs/kueue/pull/2615)
+- 2024-07-16T00:39:11Z · @k8s-ci-robot closed this (completed)

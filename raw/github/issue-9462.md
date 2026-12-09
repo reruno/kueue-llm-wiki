@@ -1,31 +1,31 @@
-# Issue #9462: PreemptionOverBorrowing FlavorFungibility leading to undesirable scheduling behavior
-
-**Summary**: PreemptionOverBorrowing FlavorFungibility leading to undesirable scheduling behavior
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9462
-
-**Last updated**: 2026-02-26T08:59:57Z
-
+---
+kind: issue
+number: 9462
+title: "PreemptionOverBorrowing FlavorFungibility leading to undesirable scheduling behavior"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9462"
+state: closed
+state_reason: completed
+author: varunsyal
+author_association: CONTRIBUTOR
+created: 2026-02-24T21:50:10Z
+updated: 2026-02-26T08:59:57Z
+closed: 2026-02-26T08:59:56Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y", "varunsyal"]
+mentioned: ["gabesaba", "mimowo", "varunsyal"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9464]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@varunsyal](https://github.com/varunsyal)
-- **Created**: 2026-02-24T21:50:10Z
-- **Updated**: 2026-02-26T08:59:57Z
-- **Closed**: 2026-02-26T08:59:56Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #9462: PreemptionOverBorrowing FlavorFungibility leading to undesirable scheduling behavior
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 While moving from v0.15 to v0.16, we are trying to remove the feature gate "FlavorFungibilityImplicitPreferenceDefault" that we have been using but no longer supported since v0.16. In order to enable the same functionality without the feature flag, we have set the FlavorFungibility as the following on the Clusterqueues:
@@ -76,9 +76,11 @@ Adding YAML test files:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-25T03:12:15Z
+- 2026-02-24T21:50:11Z · @varunsyal labels: added `kind/bug`
+
+### 2026-02-25T03:12:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9462#issuecomment-3956462620)
 
 @varunsyal Thank you for reporting that.
 
@@ -98,11 +100,15 @@ I guess that the correct approach is the following:
 	}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T06:06:22Z
+### 2026-02-25T06:06:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9462#issuecomment-3957055513)
 
 Good spot, looks like a good candidate fox fixing place.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-26T08:59:51Z
+- 2026-02-25T06:10:07Z · @tenzen-y referenced in PR [#9463](https://github.com/kubernetes-sigs/kueue/pull/9463)
+- 2026-02-25T11:53:36Z · @mimowo referenced in PR [#9407](https://github.com/kubernetes-sigs/kueue/pull/9407)
+- 2026-02-26T08:56:25Z · @tenzen-y referenced in PR [#9464](https://github.com/kubernetes-sigs/kueue/pull/9464)
+
+### 2026-02-26T08:59:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9462#issuecomment-3965124611)
 
 I'm closing this as we fixed. @varunsyal Please let us know when you face other bugs, thanks!
 
@@ -110,22 +116,6 @@ Fixed by #9464
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-26T08:59:57Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9462#issuecomment-3965124611):
-
->I'm closing this as we fixed. @varunsyal Please let us know when you face other bugs, thanks!
->
->Fixed by #9464
->
->/close
->
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-26T08:59:56Z · @k8s-ci-robot closed this (completed)
+- 2026-02-26T08:59:57Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9462#issuecomment-3965125373)
+- 2026-11-15T10:34:32Z · @YevheniiOrlovEngineering referenced in issue [#18801](https://github.com/kubernetes-sigs/kueue/issues/18801)

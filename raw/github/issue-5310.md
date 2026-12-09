@@ -1,23 +1,29 @@
-# Issue #5310: Reconciliation logic should not happen in predicates
-
-**Summary**: Reconciliation logic should not happen in predicates
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5310
-
-**Last updated**: 2026-06-06T15:47:49Z
-
+---
+kind: issue
+number: 5310
+title: "Reconciliation logic should not happen in predicates"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5310"
+state: closed
+state_reason: not_planned
+author: gabesaba
+author_association: MEMBER
+created: 2025-05-22T08:57:27Z
+updated: 2026-07-06T16:26:03Z
+closed: 2026-07-06T16:26:02Z
+labels: ["kind/cleanup", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["adoi", "gabesaba", "mimowo", "Singularity23x0", "tenzen-y"]
+mentioned: ["gabesaba", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 21
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-05-22T08:57:27Z
-- **Updated**: 2026-06-06T15:47:49Z
-- **Closed**: —
-- **Labels**: `kind/cleanup`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 19
+# Issue #5310: Reconciliation logic should not happen in predicates
 
 ## Description
 
@@ -29,65 +35,61 @@ This is especially problematic when the logic may throw an error
 **Why is this needed**:
 Errors are being swallowed by filters, and not retried. If we had logic which may throw errors in the Reconciler, we could solve #5276 by having the TASCache throw an error
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-22T08:57:35Z
+- 2025-05-22T08:57:28Z · @gabesaba labels: added `kind/cleanup`
+
+### 2025-05-22T08:57:35Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-2900436780)
 
 cc @mimowo
 
-### Comment by [@adoi](https://github.com/adoi) — 2025-05-30T13:43:43Z
+- 2025-05-22T13:07:57Z · @mimowo referenced in PR [#5276](https://github.com/kubernetes-sigs/kueue/pull/5276)
+
+### 2025-05-30T13:43:43Z · @adoi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-2922440195)
 
 @mimowo / @gabesaba  is this already under progress? I can take a look here if needed.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-30T13:46:45Z
+### 2025-05-30T13:46:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-2922447428)
 
 No it is ready to be grabbed, but we are not yet fully committed to the final shape of the solution, so please share early PR and thoughts for early feedback.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-30T16:04:38Z
+### 2025-05-30T16:04:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-2922788820)
 
 It looks like `filiter` indicates predicates.
 
 /retitle Reconciliation logic should not happen in predicates
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-30T16:06:45Z
+- 2025-05-30T16:04:40Z · @k8s-ci-robot changed the title from "Reconciliation logic should not happen in filters"
+
+### 2025-05-30T16:06:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-2922793645)
 
 @gabesaba @mimowo Do we look for ways to re-trigger reconciliation instead of just ignoring when predicates face any errors?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-28T17:02:29Z
+- 2025-07-17T20:00:59Z · @mimowo referenced in issue [#5041](https://github.com/kubernetes-sigs/kueue/issues/5041)
+- 2025-08-28T17:02:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3234269130)
+- 2025-08-28T17:02:32Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-01T12:45:12Z
+### 2025-09-01T12:45:12Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3242226967)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-16T08:22:52Z
+- 2025-09-01T12:45:15Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-09-16T08:22:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3296533978)
 
 Maybe it is important to decompose the problem. I would probably suggest focusing on this place specifically: https://github.com/kubernetes-sigs/kueue/blob/39ac24559f93bba69d6b74098dd04de3a336c4e6/pkg/controller/core/workload_controller.go#L625. 
 
 I believe this is the source of issues on Kueue reboot, so this would not be just cleanup, but bugfix if proven.
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2025-10-07T14:28:55Z
+- 2025-09-16T17:54:35Z · @mimowo referenced in PR [#5873](https://github.com/kubernetes-sigs/kueue/pull/5873)
+
+### 2025-10-07T14:28:55Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3377170048)
 
 /assign
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2025-10-09T09:32:43Z
+- 2025-10-07T14:28:57Z · @k8s-ci-robot assigned @Singularity23x0
+
+### 2025-10-09T09:32:43Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3384990570)
 
 Core controllers (`pkg/controller/core/`) identified to have reconciliation logic embedded in predicates:
 
@@ -97,15 +99,15 @@ Core controllers (`pkg/controller/core/`) identified to have reconciliation logi
 * `resourceflavor_controller.go`
 * `workload_controller.go`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-09T10:01:44Z
+### 2025-10-09T10:01:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3385110509)
 
 Let's focus on the workload_controller, I think this the most involving
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2025-10-15T12:34:08Z
+### 2025-10-15T12:34:08Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3406186001)
 
 Upon researching the contents of the controller, I can see that the reconciliation logic differs significantly depending on whether we create, update or delete - do we have a way to assume what is the case in the "Reconcile" method specifically? I know we don't get that information by design, so what are the condition describing what is happening to the workload that can help infer whether the workload is being created, updated or deleted?
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2025-10-30T14:29:45Z
+### 2025-10-30T14:29:45Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3468318138)
 
 > Maybe it is important to decompose the problem. I would probably suggest focusing on this place specifically:
 > 
@@ -127,11 +129,24 @@ Running multiple iterations of the test without the step creating the 3rd, auxil
 
 As such the bug seems to be more complex and the refactor is unlikely to be the only thing needed for the bug to be resolved.
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2025-10-30T14:47:27Z
+### 2025-10-30T14:47:27Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3468402441)
 
 One thing that seems to be consistent for each failing run is that upon the update of the admitted workload to the finished status, the cluster queue is consistently missing the inadmissible workload from its "inadmissibleWorkloads" list (see https://github.com/kubernetes-sigs/kueue/blob/94aa4c112962110377fb63f701bcbfd928b1ebe2/pkg/cache/queue/manager.go#L535 -> https://github.com/kubernetes-sigs/kueue/blob/94aa4c112962110377fb63f701bcbfd928b1ebe2/pkg/cache/queue/manager.go#L601)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-09T15:24:24Z
+- 2025-11-17T13:21:23Z · @Singularity23x0 referenced in PR [#7585](https://github.com/kubernetes-sigs/kueue/pull/7585)
+- 2025-11-26T08:39:18Z · @mimowo referenced in PR [#7780](https://github.com/kubernetes-sigs/kueue/pull/7780)
+- 2025-11-26T11:43:35Z · @Singularity23x0 referenced in issue [#6711](https://github.com/kubernetes-sigs/kueue/issues/6711)
+- 2025-11-26T15:01:14Z · @Singularity23x0 referenced in PR [#7915](https://github.com/kubernetes-sigs/kueue/pull/7915)
+- 2025-11-28T16:05:58Z · @Singularity23x0 referenced in PR [#8001](https://github.com/kubernetes-sigs/kueue/pull/8001)
+- 2025-12-01T09:43:43Z · @Singularity23x0 referenced in PR [#8015](https://github.com/kubernetes-sigs/kueue/pull/8015)
+- 2025-12-02T11:32:44Z · @Singularity23x0 referenced in PR [#8037](https://github.com/kubernetes-sigs/kueue/pull/8037)
+- 2025-12-22T13:36:34Z · @Singularity23x0 referenced in PR [#8391](https://github.com/kubernetes-sigs/kueue/pull/8391)
+- 2025-12-22T15:57:02Z · @Singularity23x0 referenced in PR [#8392](https://github.com/kubernetes-sigs/kueue/pull/8392)
+- 2025-12-29T12:21:00Z · @Singularity23x0 referenced in PR [#8427](https://github.com/kubernetes-sigs/kueue/pull/8427)
+- 2025-12-30T15:57:28Z · @Singularity23x0 referenced in PR [#8433](https://github.com/kubernetes-sigs/kueue/pull/8433)
+- 2026-01-09T15:14:02Z · @mimowo referenced in issue [#8501](https://github.com/kubernetes-sigs/kueue/issues/8501)
+
+### 2026-01-09T15:24:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3729373683)
 
 Once we move some predicate logics to the reconciler, which could occur, reconcile request requeuing in case of errors during reconciliations.
 
@@ -140,7 +155,19 @@ So, we might need to make our cache locks more fine-grained.
 
 But, basically, I agree with this approach.
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-02-06T14:03:41Z
+- 2026-01-12T12:51:14Z · @Singularity23x0 referenced in PR [#8540](https://github.com/kubernetes-sigs/kueue/pull/8540)
+- 2026-01-15T10:23:00Z · @Singularity23x0 referenced in PR [#8604](https://github.com/kubernetes-sigs/kueue/pull/8604)
+- 2026-01-15T11:27:28Z · @Singularity23x0 referenced in PR [#8608](https://github.com/kubernetes-sigs/kueue/pull/8608)
+- 2026-01-19T10:16:02Z · @gabesaba referenced in PR [#8484](https://github.com/kubernetes-sigs/kueue/pull/8484)
+- 2026-01-19T10:56:23Z · @Singularity23x0 referenced in PR [#8655](https://github.com/kubernetes-sigs/kueue/pull/8655)
+- 2026-01-26T13:59:13Z · @Singularity23x0 referenced in issue [#8756](https://github.com/kubernetes-sigs/kueue/issues/8756)
+- 2026-01-28T09:21:38Z · @gabesaba referenced in PR [#8839](https://github.com/kubernetes-sigs/kueue/pull/8839)
+- 2026-01-29T15:24:07Z · @Singularity23x0 referenced in PR [#8872](https://github.com/kubernetes-sigs/kueue/pull/8872)
+- 2026-02-03T09:12:29Z · @Singularity23x0 referenced in PR [#8959](https://github.com/kubernetes-sigs/kueue/pull/8959)
+- 2026-02-05T15:28:54Z · @Singularity23x0 referenced in PR [#9010](https://github.com/kubernetes-sigs/kueue/pull/9010)
+- 2026-02-06T13:48:30Z · @Singularity23x0 referenced in issue [#9030](https://github.com/kubernetes-sigs/kueue/issues/9030)
+
+### 2026-02-06T14:03:41Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3860663163)
 
 Status:
 - Currently was able to move the logic form the Delete predicate of WorkloadController to the Reconcile.
@@ -157,46 +184,16 @@ An example of how issue (ii) could be problematic is when moving the Backoff han
 6. Reconciler continues, overriding the caches: wl is Pending, so it adds it to the queue cache (where it is missing) and removes it from scheduler cache (where it was placed).
 7. Scheduler begins another cycle, retrieving the wl again from the queue cache, and schedules it for a second time -> BUG
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-02-06T14:03:58Z
+### 2026-02-06T14:03:58Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-3860664471)
 
 /unassign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-07T14:54:45Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-06T15:47:46Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-02-06T14:04:01Z · @k8s-ci-robot unassigned @Singularity23x0
+- 2026-05-07T14:54:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-4398223869)
+- 2026-05-07T14:54:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-06T15:47:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-4639519368)
+- 2026-06-06T15:47:48Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-06T16:25:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-4895154988)
+- 2026-07-06T16:26:02Z · @kubernetes-prow closed this (not_planned)
+- 2026-07-06T16:26:03Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/5310#issuecomment-4895156195)
+- 2026-11-05T10:11:56Z · @mykysha referenced in PR [#18349](https://github.com/kubernetes-sigs/kueue/pull/18349)

@@ -1,23 +1,29 @@
-# Issue #9750: LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should only recreate the deleted pod when policy is set to NoneRestartPolicy
-
-**Summary**: LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should only recreate the deleted pod when policy is set to NoneRestartPolicy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9750
-
-**Last updated**: 2026-03-18T14:34:34Z
-
+---
+kind: issue
+number: 9750
+title: "LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should only recreate the deleted pod when policy is set to NoneRestartPolicy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9750"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-09T08:53:24Z
+updated: 2026-03-18T14:34:34Z
+closed: 2026-03-18T14:34:34Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9755]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-09T08:53:24Z
-- **Updated**: 2026-03-18T14:34:34Z
-- **Closed**: 2026-03-18T14:34:34Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 1
+# Issue #9750: LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should only recreate the deleted pod when policy is set to NoneRestartPolicy
 
 ## Description
 
@@ -49,8 +55,14 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluster/leade
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2026-03-09T10:04:40Z
+- 2026-03-09T08:53:25Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-03-09T10:04:40Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9750#issuecomment-4022598284)
 
 /assign
+
+- 2026-03-09T10:04:42Z · @k8s-ci-robot assigned @vladikkuzn
+- 2026-03-09T10:35:59Z · @vladikkuzn referenced in PR [#9755](https://github.com/kubernetes-sigs/kueue/pull/9755)
+- 2026-03-18T14:34:35Z · @k8s-ci-robot closed this (completed)

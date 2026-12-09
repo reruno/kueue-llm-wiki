@@ -1,23 +1,29 @@
-# Issue #574: [Website] Display problem at kueue homepage
-
-**Summary**: [Website] Display problem at kueue homepage
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/574
-
-**Last updated**: 2024-01-19T16:25:40Z
-
+---
+kind: issue
+number: 574
+title: "[Website] Display problem at kueue homepage"
+url: "https://github.com/kubernetes-sigs/kueue/issues/574"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-02-16T03:15:28Z
+updated: 2024-01-19T16:25:40Z
+closed: 2024-01-19T16:25:38Z
+labels: ["kind/bug", "lifecycle/stale", "kind/ux"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kerthcet", "moficodes"]
+mentioned: ["moficodes"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-02-16T03:15:28Z
-- **Updated**: 2024-01-19T16:25:40Z
-- **Closed**: 2024-01-19T16:25:38Z
-- **Labels**: `kind/bug`, `lifecycle/stale`, `kind/ux`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #574: [Website] Display problem at kueue homepage
 
 ## Description
 
@@ -27,27 +33,18 @@ We should fix this logo
 Also I'm not an expert at frontend, but this looks unclear, is this intended? 
 ![image](https://user-images.githubusercontent.com/18364341/219258657-4f62e190-4d53-4e82-b471-07070c820dcb.png)
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-16T03:16:01Z
+- 2023-02-16T03:15:28Z · @kerthcet labels: added `kind/bug`
+
+### 2023-02-16T03:16:01Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1432434064)
 
 /kind ux ?
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-02-16T03:16:03Z
+- 2023-02-16T03:16:03Z · @k8s-ci-robot (bot): @kerthcet: The label(s) `kind/?` cannot be applied, because the repository doesn't have them. · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1432434129)
+- 2023-02-16T03:16:03Z · @k8s-ci-robot labels: added `kind/ux`
 
-@kerthcet: The label(s) `kind/?` cannot be applied, because the repository doesn't have them.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1432434064):
-
->/kind ux ?
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-16T16:36:00Z
+### 2023-02-16T16:36:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1433373123)
 
 logo request https://github.com/kubernetes/steering/issues/264
 
@@ -57,61 +54,31 @@ Do you mean it's hard to see? Maybe we can put a darker background.
 
 cc @moficodes
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-17T04:08:22Z
+### 2023-02-17T04:08:22Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1434069409)
 
 > Do you mean it's hard to see? 
 
 yeah
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-03T13:09:47Z
+### 2023-05-03T13:09:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1533005444)
 
 ah, we never fixed this
 @moficodes could you add a darker tone?
 
-### Comment by [@moficodes](https://github.com/moficodes) — 2023-05-04T02:12:15Z
+### 2023-05-04T02:12:15Z · @moficodes commented · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1533985852)
 
 That background was always a placeholder. Once we have our logo finalized. (Saw the email today looks like its ready) We probably will change it anyway. 
 
 I will look into it. Thanks for reminding me!
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-19T15:59:59Z
+- 2024-01-19T15:59:59Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1900679999)
+- 2024-01-19T16:00:01Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-19T16:25:34Z
+### 2024-01-19T16:25:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1900719057)
 
 I think we fixed this
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-19T16:25:39Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1900719057):
-
->I think we fixed this
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-01-19T16:25:39Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/574#issuecomment-1900719166)
+- 2024-01-19T16:25:39Z · @k8s-ci-robot closed this (completed)

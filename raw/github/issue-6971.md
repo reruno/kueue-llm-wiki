@@ -1,26 +1,31 @@
-# Issue #6971: Kueue 0.13.4 has OOM issue with 18Gi config in kueue controller
-
-**Summary**: Kueue 0.13.4 has OOM issue with 18Gi config in kueue controller
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6971
-
-**Last updated**: 2025-09-29T20:24:52Z
-
+---
+kind: issue
+number: 6971
+title: "Kueue 0.13.4 has OOM issue with 18Gi config in kueue controller"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6971"
+state: closed
+state_reason: completed
+author: "nuonuoli2009"
+author_association: NONE
+created: 2025-09-23T20:22:50Z
+updated: 2025-09-29T20:24:52Z
+closed: 2025-09-29T20:24:51Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["amy", "ichekrygin", "mimowo", "mwysokin", "nuonuoli2009", "tenzen-y"]
+mentioned: ["amy", "mwysokin", "nuonuoli2009", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 21
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nuonuoli2009](https://github.com/nuonuoli2009)
-- **Created**: 2025-09-23T20:22:50Z
-- **Updated**: 2025-09-29T20:24:52Z
-- **Closed**: 2025-09-29T20:24:51Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 21
+# Issue #6971: Kueue 0.13.4 has OOM issue with 18Gi config in kueue controller
 
 ## Description
-
 
 **What happened**:
 We upgrade Kueue from 0.12.8 to 0.13.4
@@ -47,36 +52,36 @@ Server Version: v1.32.7-eks-b707fbb
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-23T20:24:14Z
+- 2025-09-23T20:22:51Z · @nuonuoli2009 labels: added `kind/bug`
+
+### 2025-09-23T20:24:14Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3325426065)
 
 /cc
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-24T03:03:47Z
+### 2025-09-24T03:03:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3326263784)
 
 Thanks for reporting that.
 @nuonuoli2009 Are you able to share the kueue-controller-manager logs when you hit the OOM issue?
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-24T05:27:37Z
-
-
+### 2025-09-24T05:27:37Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3326596357)
 
 > Thanks for reporting that. [@nuonuoli2009](https://github.com/nuonuoli2009) Are you able to share the kueue-controller-manager logs when you hit the OOM issue?
 
 Thanks for checking. Unfortunately, there is no logs from the OOM controller pod
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-24T05:43:13Z
+### 2025-09-24T05:43:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3326626451)
 
 After you bumped memory to 36Gi what is your usage? Also is it increasing gradually or stable at high level.
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-24T05:48:16Z
+### 2025-09-24T05:48:16Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3326636167)
 
 > After you bumped memory to 36Gi what is your usage? Also is it increasing gradually or stable at high level.
 
 first we config it as 18Gi and it crushed immediately right after the pod deployed without any logs and we config it to 36Gi to resolve the OOM issue. But it does not make sense to use 18 GI memory
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-24T06:00:16Z
+### 2025-09-24T06:00:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3326658814)
 
 Well depends on the size of your deployment, and features enabled. For example Pod integration or TAS I imagine are mem hungry, because for these features controller-runtime maintains a cache of all Pods.
 
@@ -86,53 +91,55 @@ It would be helpful to know
 1. how much memory is actually used (not declared in requests)
 2. did the memory requirements bump after upgrade? How much memory was enough before upgrade
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-24T06:00:33Z
+### 2025-09-24T06:00:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3326659740)
 
 cc @mwysokin
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-09-24T14:00:44Z
+### 2025-09-24T14:00:44Z · @mwysokin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3328653221)
 
 @nuonuoli2009 Thanks for letting us now about this! We'll be running our MegaCluster GKE scale tests with Kueue this week to compare the last 3 releases (.12, .13 and upcoming .14). We can probably share some report about the outcome. So far we're not aware of any memory leaks or issues related to increased memory consumption.
 
 Could you maybe share some more data about memory consumption in 0.12 and now in 0.13? Has anything else changed in your infrastructure? Was the memory consumption trending up? Or was it stable and suddenly went up?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-24T14:02:21Z
+### 2025-09-24T14:02:21Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3328663686)
 
 @nuonuoli2009 Indeed, we enabled Hierarchical Cohort (Cohort API) by default in v0.13.
 So, can you disable the `HierarchicalCohort` feature gate to follow https://kueue.sigs.k8s.io/docs/installation/#change-the-feature-gates-configuration so that we can confirm that the Cohort-associated features do not raise a memory leak?
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-24T15:55:49Z
+### 2025-09-24T15:55:49Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3329624054)
 
 At the time of this test these were the feature flags: `--feature-gates=PrioritySortingWithinCohort=false,VisibilityOnDemand=false,MultiplePreemptions=true,FlavorFungibilityImplicitPreferenceDefault=true`
 
 We can try explicitly turning off `HierarchicalCohort` as a test.
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-24T18:57:53Z
+### 2025-09-24T18:57:53Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3330253343)
 
 @tenzen-y it looks HierarchicalCohort	true	Beta	0.11	 
 enabled since 0.11. Is that true ? 
 
 <img width="630" height="52" alt="Image" src="https://github.com/user-attachments/assets/6da22ae3-707d-42f0-aee4-3f32976163ec" />
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-25T16:55:48Z
+- 2025-09-25T08:43:55Z · @mimowo referenced in issue [#6972](https://github.com/kubernetes-sigs/kueue/issues/6972)
+
+### 2025-09-25T16:55:48Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3335079813)
 
 The memory in version 0.12  is under 1Gi and in the version 0.13.4 it crushed immediately and It is hard to catch how much memory it is using.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-25T20:40:50Z
+### 2025-09-25T20:40:50Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3335872854)
 
 We can't explicitly turn off HierarchicalCohort because its in GA now and is no longer recognized as a featuregate (ie the pod will crashloopbackoff with an error about the featuregate not being valid). We've turned on pprof. Also fixing some metrics so that we can see overall historical memory usage for the pod (ie whether memory usage plateaus at some point). Will update with findings.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-25T21:32:20Z
+### 2025-09-25T21:32:20Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3336014794)
 
 Is it a cold start, i.e., w/out preexisting workloads in queues?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-25T21:37:51Z
+### 2025-09-25T21:37:51Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3336026656)
 
 > At the time of this test these were the feature flags: `--feature-gates=PrioritySortingWithinCohort=false,VisibilityOnDemand=false,MultiplePreemptions=true,FlavorFungibilityImplicitPreferenceDefault=true`
 
 Something just caught my eye, is `MultiplePreemptions=true` a valid feature gate for `v0.13.4`?
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-26T17:36:50Z
+### 2025-09-26T17:36:50Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3339803248)
 
 > Is it a cold start, i.e., w/out preexisting workloads in queues?
 
@@ -281,7 +288,7 @@ sample trace for k8s.io/apimachinery/pkg/apis/meta/v1.(*FieldsV1).Unmarshal
              k8s.io/client-go/tools/cache.(*Reflector).list.func1
 ```
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-27T01:36:48Z
+### 2025-09-27T01:36:48Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3340976554)
 
 Found it:
 `logBody` gets used when zap logging is 8+, we have ours set to 10. When I change logging level down to 3, `0.13.4` gets spiked to only 5Gi. 
@@ -292,30 +299,21 @@ We can lower the log level to 7.
 
 Curious about the significant difference between 0.13.4 and 0.12.8 in terms of cache informer list requests to api server. Because both `0.13.4` and `0.12.8` had logging verbosity set to `10`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T09:12:15Z
+### 2025-09-29T09:12:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3345858447)
 
 @amy thank you for the analysis. Generally in Kueue we take the freedom to add verbose logs at V5+. Such high verbosity logs are not optimized for performance, and I would only focus during review making sure V2 and V3 are not verbose too much.
 
 Still, there can be some bug / regression in the amount of logging in 0.13 and might be worth exploring. However, as you report there is a signifficant difference between V7 and V10. I couldn't find any logs produced by Kueue at this level, so I suppose it might be due to bumping dependencies such as controller-runtime or k8s itself.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-29T16:35:29Z
+### 2025-09-29T16:35:29Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3347982443)
 
 Yeah not sure if its worth exploring or not. I'll create a followup issue just so we remember this happened in case something related in the future pops up. Maybe one concern is apiserver load on kueue controller restart.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-29T20:24:46Z
+- 2025-09-29T16:42:13Z · @amy referenced in issue [#7060](https://github.com/kubernetes-sigs/kueue/issues/7060)
+
+### 2025-09-29T20:24:46Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3348920037)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-29T20:24:52Z
-
-@amy: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3348920037):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-29T20:24:51Z · @k8s-ci-robot closed this (completed)
+- 2025-09-29T20:24:52Z · @k8s-ci-robot (bot): @amy: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3348920364)

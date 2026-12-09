@@ -1,27 +1,30 @@
-# Issue #6587: Wall time limits for ClusterQueues
-
-**Summary**: Wall time limits for ClusterQueues
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6587
-
-**Last updated**: 2026-11-25T19:42:20Z
-
+---
+kind: issue
+number: 6587
+title: "Wall time limits for ClusterQueues"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6587"
+state: open
+author: "kannon92"
+author_association: MEMBER
+created: 2025-08-15T03:35:38Z
+updated: 2026-11-25T19:42:20Z
+closed: null
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["amy", "dubmarm", "ichekrygin", "itsomri", "kannon92", "tenzen-y"]
+mentioned: ["arangogutierrez", "catblade", "kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 25
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-08-15T03:35:38Z
-- **Updated**: 2026-11-25T19:42:20Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 25
+# Issue #6587: Wall time limits for ClusterQueues
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -94,11 +97,9 @@ type WallTimeFlavorUsage struct {
 }       
 ```
 
-
 **Why is this needed**:
 
 A popular feature for HPC schedulers is to limit users by wall time. A researcher gets x amount of compute hours and they are free to use the resource how they want until their allotment is full. 
-
 
 **Budget Similarity**:
 
@@ -118,9 +119,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-15T23:34:28Z
+- 2025-08-15T03:35:39Z · @kannon92 labels: added `kind/feature`
+
+### 2025-08-15T23:34:28Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3193001672)
 
 So does this affect both guarantees and borrowingLimits? So you hit walltime allotment, and your CQ usage for this flavor is shut off?
 
@@ -128,7 +131,7 @@ Whats the expected lifecycle behavior of this CQ/flavor? Finance gives the user 
 
 (for sure interesting concept that seems useful)
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-16T17:09:58Z
+### 2025-08-16T17:09:58Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3193794420)
 
 > So does this affect both guarantees and borrowingLimits?
 
@@ -144,7 +147,7 @@ Or one can create new CQ.
 
 What do you think? I can see refreshing based on a cron syntax (daily, weekly, monthly, yearly).
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-16T19:19:35Z
+### 2025-08-16T19:19:35Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3193858801)
 
 Sounds interesting! Probably want a combination of setting wallTimeUsage back to 0 and new CQs when you want the size of the allotments to change. So like: originally give a team an allotment with 10 GPUs. Then you realize after that expires, theres 2 teams that want allotments with 5GPUs. 
 
@@ -152,11 +155,11 @@ Something tricky which I assume most organizations that use Kueue have is... an 
 
 In your description, I like that it seems like youre explicitly gating against this to be implemented within Kueue: "Team can use this quota starting on X future date". And that this should be external to Kueue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-18T10:56:08Z
+### 2025-08-18T10:56:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3196168155)
 
 @kannon92 Why not use Admission FairSharing?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-24T16:07:37Z
+### 2025-08-24T16:07:37Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3218210098)
 
 > [@kannon92](https://github.com/kannon92) Why not use Admission FairSharing?
 
@@ -168,13 +171,13 @@ I wanted to start thinking about way to support Budgets but take a smaller step.
 
 For AFS, is it possible to block the CQ if usage limit is exceeded? It looks like admission fair sharing prioritizes people who use less resources but it doesn't block admission once the usage limit has been exceeded.
 
-### Comment by [@itsomri](https://github.com/itsomri) — 2025-09-16T10:39:50Z
+### 2025-09-16T10:39:50Z · @itsomri commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3297628399)
 
 IMO, it can be very useful for many use cases: either when budgeting expensive resources for research (i.e, department X in a university would like to reserve X GPU-hours needed for running experiments), or for recurring batch workloads (queues that run ETLs at known times, e.g a spark workloads starts at 02:00AM every day, uses 64 CPUs and is expected to have a 1h runtime)
 
 Can you expand more on "ActionWhenWallTimeExhausted"? Ideally, there would be a way to not disrupt over-budget workloads if the resources are not in contention.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-18T15:19:19Z
+### 2025-09-18T15:19:19Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3308082873)
 
 > Can you expand more on "ActionWhenWallTimeExhausted"? Ideally, there would be a way to not disrupt over-budget workloads if the resources are not in contention.
 
@@ -182,25 +185,27 @@ That was my thought. I had options `Hold` and `HoldAndDrain` which just mean don
 
 I was thinking there may be options that people want based on what happens if you exceed wall time limits.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T16:51:49Z
+### 2025-09-18T16:51:49Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3308535738)
 
 > A popular feature for HPC schedulers is to limit users by wall time. 
 
 In the context of `WallTime` and flavors, what exactly represents the "user"? Is it intended to be tied to a namespace, a `LocalQueue`, or something else?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-18T16:57:06Z
+### 2025-09-18T16:57:06Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3308558680)
 
 Generally, I've heard that "users" in HPC could be a research group which researchers would share that time together.
 
 But your point is valid. In Slurm I see that we can have partitions and user wall time limits.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-21T16:18:37Z
+- 2025-09-21T16:17:34Z · @kannon92 referenced in PR [#6933](https://github.com/kubernetes-sigs/kueue/pull/6933)
+
+### 2025-09-21T16:18:37Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3316096428)
 
 I don't have a fully functional POC yet but I drafted up the idea in a KEP.
 
 https://github.com/kubernetes-sigs/kueue/pull/6933/commits/a70d89b3c98030a386cec42a27aa7a84b53f454e
 
-### Comment by [@dubmarm](https://github.com/dubmarm) — 2025-09-27T00:48:20Z
+### 2025-09-27T00:48:20Z · @dubmarm commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3340897991)
 
 HPC administrator here. I was directed to this discussion when I was trying to think of SLURM use cases vs Kueue.
 
@@ -241,7 +246,7 @@ The key thing to take away is Hour / Time management is big in Traditional HPC s
 
 Time / Hours are a very common demoninator in HPC, this is a valid discussion.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-27T02:36:57Z
+### 2025-09-27T02:36:57Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3341052385)
 
 Thanks for that write up!
 
@@ -251,7 +256,7 @@ Do they go to a lower priority or you forbid submission?
 
 And do you refill computer hours on a periodic basis?
 
-### Comment by [@dubmarm](https://github.com/dubmarm) — 2025-09-28T03:26:24Z
+### 2025-09-28T03:26:24Z · @dubmarm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3342233971)
 
 In my facility, when people reach their limits its up to the discretion of me and my team (among principal investigators). The point is, time on a machine is fluid at an authoritive body's discrection.
 
@@ -268,7 +273,7 @@ I do refill hours, usually every fiscal year. I can add "credit hours" as ad-hoc
 4. We require users to state how long they desire on the machine, if it finishes early they are billed for the time used. If they needed more time, the job will die at the pre-determined time.
 5. We manage QOS groups where if you are member of Group == Short, you can only run for 2 Days. If you are a member of Group == Long, you can run for 7 days *example). Point is, time is divided into resource groups for convienence. These resource groups can also throttle other resources such as how many nodes to use or how many jobs/pods are allowed to exist at a given time, my prior post shows alternatives to these contraints but TIME is also a groupable resource much like NODES or JOB COUNTS.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-28T16:59:55Z
+### 2025-09-28T16:59:55Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3343882595)
 
 Do you require that all jobs must have a timelimit?
 
@@ -278,7 +283,9 @@ I guess in this case someone submits to a certain group and a time limit is adde
 
 And if the entity runs out of hours on an existing job, does your scheduler terminate the job?
 
-### Comment by [@dubmarm](https://github.com/dubmarm) — 2025-09-29T17:44:23Z
+- 2025-09-28T17:28:11Z · @kannon92 referenced in issue [#7029](https://github.com/kubernetes-sigs/kueue/issues/7029)
+
+### 2025-09-29T17:44:23Z · @dubmarm commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3348234459)
 
 Yes, a group will define your MAX RUN TIME ... but there is still the discussion of time between 0 AND MAX ( see below, this is a key concept in HPC )
 
@@ -306,7 +313,7 @@ Because of backfilling, we require users to define how LONG their job will run. 
 
 We all compete for time. We have hard rules because we all have to share a machine.
 
-### Comment by [@dubmarm](https://github.com/dubmarm) — 2025-09-30T18:46:25Z
+### 2025-09-30T18:46:25Z · @dubmarm commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3353387952)
 
 Note: without backfilling, Job3 would be stuck waiting on Job2 to complete. You'd have an underutilized machine (20/30 nodes running) for 2 days on Job1 + 2 days on Job2 (4 days total at 66% utilization... i lost 33% of productivity!) and then the simple Job3 will get to run it's very simple job.
 
@@ -316,7 +323,7 @@ In order to have ASSUMPTIONS, we must have stead-fast rules to hold assumptions 
 
 Philosophy: Is the stead-fast ideal? NO, sometimes the machine is under-utilized and so a stead-fast rule is silly (let the job go over estimate, I have the resources open now). But machines are binary, and it's a 0 or 1 in a flag on a config. The amount of time lost due to the false-case of under-utilized macines with stead-fast terminating jobs past estimate requires the administrator to ponder, "how long do my users wait in a QUEUE before their job is run". The wait time is discretionary to the Admin, perhaps hours of wait is okay and so the concern of stead-fast termination to under-utilization is good enough. To this point , these are FLAGS and CONFIGS with their own binary settings of True/False. So, we call this a compromise of the situation. I'd say, at a minimum we should endorse this general rule of functionality, but accept that fluidity of utilization on a machine is constant on a machine.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-30T18:54:04Z
+### 2025-09-30T18:54:04Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3353410280)
 
 A few areas I have been thinking through:
 
@@ -326,7 +333,7 @@ And for HPC sites, do you compute hours the same if one uses GPUs or a CPU only 
 
 Do you weight hours differently (ie count GPU hours more aggressively than cpu hours)?
 
-### Comment by [@dubmarm](https://github.com/dubmarm) — 2025-09-30T19:03:15Z
+### 2025-09-30T19:03:15Z · @dubmarm commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3353440431)
 
 When I think of resources I think of the hardware structure.
 
@@ -359,7 +366,6 @@ I believe what you are pondering is the reconciliation of SHARING vs BACKFILLING
    - do I just accept that if a user asks for a NODE, it is theirs to slap around how they please for the next 1HR (least dangerous, not always utilized)
    - even if I do all the fancy work of maximum utilization, who's to say my machine wont be sleepy at sometime. What do I do then? SETI@HOME?
 
-
 The point is, when we have to manage a machine. We come to compromises. These compromises are reflected in the 0's and 1's we choose in our configs. How many 0's and 1's we have available is up to the community. For this discussion, getting the simple Walltime concepts hashed do us 80-90% of circumstances which is a heck of a lot better than what's current there ... 0%.
 
 So,
@@ -370,7 +376,7 @@ So,
 Stretch goal:
 1. Have concept of weights. Perhaps a GPU NODE == 2HRs and a CPU NODE == 1 hour (messy but I see why someone things like this, again, a queue speaks for itself... a queue is the actualization of Supply vs Demand)
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-03T15:59:26Z
+### 2025-12-03T15:59:26Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3607569463)
 
 TBH adding this at CQ was a bit harder than I thought.
 
@@ -382,97 +388,17 @@ So right now, my POC does the following:
 - LocalQueue has a spec and status field for setting wall time limits on namespace queue resources
 - Aiming to implement StopPolicy based on wall time being exhausted on local queue.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-03T16:16:38Z
+- 2026-03-03T16:16:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-3992100719)
+- 2026-03-03T16:16:40Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-02T16:44:14Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-4179115045)
+- 2026-04-02T16:44:17Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-04-14T19:17:29Z · @kannon92 referenced in PR [#10479](https://github.com/kubernetes-sigs/kueue/pull/10479)
+- 2026-04-17T23:24:47Z · @kannon92 referenced in PR [#10596](https://github.com/kubernetes-sigs/kueue/pull/10596)
+- 2026-05-02T17:37:37Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-4364366055)
+- 2026-05-02T17:37:42Z · @k8s-ci-robot closed this (not_planned)
+- 2026-05-02T17:37:43Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-4364366211)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-02T16:44:14Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-02T17:37:37Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-02T17:37:43Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-4364366055):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-11-25T19:42:10Z
+### 2026-11-25T19:42:10Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7172654180)
 
 /reopen
 
@@ -480,20 +406,5 @@ We had a lot of discussions around this at KubeCon. Openeing it up as I think it
 
 cc @catblade @ArangoGutierrez
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-11-25T19:42:20Z
-
-@kannon92: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7172654180):
-
->/reopen
->
->We had a lot of discussions around this at KubeCon. Openeing it up as I think its still a relevant ask.
->
->cc @catblade @ArangoGutierrez 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-11-25T19:42:18Z · @kubernetes-prow reopened this
+- 2026-11-25T19:42:20Z · @kubernetes-prow (bot): @kannon92: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7172657882)

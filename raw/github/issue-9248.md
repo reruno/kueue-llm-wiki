@@ -1,30 +1,31 @@
-# Issue #9248: [FlakyTFJob controller with TopologyAwareScheduling should admit workload which fits in a required topology domain [Redundant]]
-
-**Summary**: [FlakyTFJob controller with TopologyAwareScheduling should admit workload which fits in a required topology domain [Redundant]]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9248
-
-**Last updated**: 2026-05-11T07:28:46Z
-
+---
+kind: issue
+number: 9248
+title: "[FlakyTFJob controller with TopologyAwareScheduling should admit workload which fits in a required topology domain [Redundant]]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9248"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-15T05:23:26Z
+updated: 2026-05-11T07:28:46Z
+closed: 2026-05-11T07:28:45Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-15T05:23:26Z
-- **Updated**: 2026-05-11T07:28:46Z
-- **Closed**: 2026-05-11T07:28:45Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #9248: [FlakyTFJob controller with TopologyAwareScheduling should admit workload which fits in a required topology domain [Redundant]]
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -51,24 +52,15 @@ In [BeforeEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlec
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-11T07:28:40Z
+- 2026-02-15T05:23:26Z · @mbobrovskyi labels: added `kind/bug`, `kind/flake`
+- 2026-02-15T05:23:50Z · @mbobrovskyi referenced in PR [#9247](https://github.com/kubernetes-sigs/kueue/pull/9247)
+
+### 2026-05-11T07:28:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9248#issuecomment-4418431536)
 
 /close
 Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-11T07:28:46Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9248#issuecomment-4418431536):
-
->/close
->Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-11T07:28:45Z · @k8s-ci-robot closed this (completed)
+- 2026-05-11T07:28:46Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9248#issuecomment-4418432229)

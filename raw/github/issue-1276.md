@@ -1,31 +1,31 @@
-# Issue #1276: [Job] Job could not borrow quota from the next Flavor
-
-**Summary**: [Job] Job could not borrow quota from the next Flavor
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1276
-
-**Last updated**: 2023-10-30T02:47:33Z
-
+---
+kind: issue
+number: 1276
+title: "[Job] Job could not borrow quota from the next Flavor"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1276"
+state: closed
+state_reason: completed
+author: "B1F030"
+author_association: MEMBER
+created: 2023-10-27T10:24:36Z
+updated: 2023-10-30T02:47:33Z
+closed: 2023-10-30T02:47:33Z
+labels: ["kind/bug", "triage/needs-information"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "B1F030"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@B1F030](https://github.com/B1F030)
-- **Created**: 2023-10-27T10:24:36Z
-- **Updated**: 2023-10-30T02:47:33Z
-- **Closed**: 2023-10-30T02:47:33Z
-- **Labels**: `kind/bug`, `triage/needs-information`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #1276: [Job] Job could not borrow quota from the next Flavor
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 ![image](https://github.com/kubernetes-sigs/kueue/assets/77265354/ffa6aa27-7337-44d0-8271-718cfa957499)
@@ -102,23 +102,27 @@ v0.5.0
 manifests.yaml
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-27T13:39:54Z
+- 2023-10-27T10:24:36Z · @B1F030 labels: added `kind/bug`
+
+### 2023-10-27T13:39:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1276#issuecomment-1782939201)
 
 I don't see a cohort defined for this ClusterQueue. And do you have a 2nd ClusterQueue?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-27T13:40:05Z
+### 2023-10-27T13:40:05Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1276#issuecomment-1782939476)
 
 /triage needs-information
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-10-28T05:55:31Z
+- 2023-10-27T13:40:06Z · @k8s-ci-robot labels: added `triage/needs-information`
+
+### 2023-10-28T05:55:31Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1276#issuecomment-1783714186)
 
 Thanks! I thought this "borrowing" can happen in one ClusterQueue without cohort...
 Now I tried this on two ClusterQueue within one cohort, and it works!
 By the way i can paste my yaml on, in case somebody else meet this situation as i do.
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-10-28T05:58:55Z
+### 2023-10-28T05:58:55Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1276#issuecomment-1783714838)
 
 `# cat arch-arm-cq.yaml`
 ```
@@ -208,8 +212,11 @@ spec:
       restartPolicy: Never
 ```
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-10-28T06:03:14Z
+### 2023-10-28T06:03:14Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1276#issuecomment-1783715634)
 
 ![16984723334843](https://github.com/kubernetes-sigs/kueue/assets/77265354/2431c4c2-3e3f-4757-ae5f-7cdb251585d4)
 It works now, with correct yaml, Job can borrow quota from the next Flavor.
 Thanks again for inspiring me! I think this issue has been resolved, can be closed anytime.
+
+- 2023-10-30T02:47:33Z · @B1F030 closed this (completed)
+- 2024-02-04T03:20:18Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)

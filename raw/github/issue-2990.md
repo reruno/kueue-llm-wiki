@@ -1,23 +1,29 @@
-# Issue #2990: Visibility Test Flake
-
-**Summary**: Visibility Test Flake
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2990
-
-**Last updated**: 2024-09-05T16:33:59Z
-
+---
+kind: issue
+number: 2990
+title: "Visibility Test Flake"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2990"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2024-09-05T10:04:13Z
+updated: 2024-09-05T16:33:59Z
+closed: 2024-09-05T16:33:59Z
+labels: ["kind/flake", "kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["gabesaba", "mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "pbundyra", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2999]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2024-09-05T10:04:13Z
-- **Updated**: 2024-09-05T16:33:59Z
-- **Closed**: 2024-09-05T16:33:59Z
-- **Labels**: `kind/flake`, `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2990: Visibility Test Flake
 
 ## Description
 
@@ -29,9 +35,12 @@ Summarizing 1 Failure:
   /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/visibility_test.go:186
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-05T10:06:20Z
+- 2024-09-05T10:04:13Z · @gabesaba labels: added `kind/cleanup`
+- 2024-09-05T10:04:44Z · @gabesaba referenced in PR [#2989](https://github.com/kubernetes-sigs/kueue/pull/2989)
+
+### 2024-09-05T10:06:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2990#issuecomment-2331126642)
 
 /kind flake
 /cc @PBundyra 
@@ -39,6 +48,12 @@ Summarizing 1 Failure:
 /cc @mbobrovskyi @trasc 
 in case you have capacity to look at it
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-05T13:40:56Z
+- 2024-09-05T10:06:23Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-09-05T13:40:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2990#issuecomment-2331716351)
 
 /assign
+
+- 2024-09-05T13:40:58Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-09-05T15:21:15Z · @mbobrovskyi referenced in PR [#2999](https://github.com/kubernetes-sigs/kueue/pull/2999)
+- 2024-09-05T16:33:59Z · @k8s-ci-robot closed this (completed)

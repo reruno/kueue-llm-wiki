@@ -1,27 +1,31 @@
-# Issue #1204: Support vcjob in kueue
-
-**Summary**: Support vcjob in kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1204
-
-**Last updated**: 2025-05-09T06:08:35Z
-
+---
+kind: issue
+number: 1204
+title: "Support vcjob in kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1204"
+state: closed
+state_reason: not_planned
+author: kerthcet
+author_association: MEMBER
+created: 2023-10-12T06:19:37Z
+updated: 2025-05-09T06:08:35Z
+closed: 2025-05-09T06:08:33Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["ace-cohere", "alculquicondor", "alexeldeib", "kerthcet"]
+mentioned: ["alculquicondor", "alexeldeib", "ghangzh", "kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 23
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-10-12T06:19:37Z
-- **Updated**: 2025-05-09T06:08:35Z
-- **Closed**: 2025-05-09T06:08:33Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 23
+# Issue #1204: Support vcjob in kueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -45,13 +49,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-16T14:39:41Z
+- 2023-10-12T06:19:37Z · @kerthcet labels: added `kind/feature`
+
+### 2023-10-16T14:39:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1764627830)
 
 sgtm
 
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2024-01-25T13:38:22Z
+- 2023-11-07T08:19:13Z · @kerthcet referenced in issue [#1269](https://github.com/kubernetes-sigs/kueue/issues/1269)
+
+### 2024-01-25T13:38:22Z · @alexeldeib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1910239309)
 
 I see in #1269 @kerthcet mentioned
 
@@ -59,23 +67,23 @@ I see in #1269 @kerthcet mentioned
 
 anyone have additional context? I'd be interested in seeing this land and would like to understand current blockers/if the community can help? I found https://kueue.sigs.k8s.io/docs/tasks/integrate_a_custom_job/ and other implementations but it wasn't clear to me if there are any missing dependencies/or quirks in functionality (I see some called out for Ray)
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-26T02:12:20Z
+### 2024-01-26T02:12:20Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1911299306)
 
 Yes, we have a friend @GhangZh who already has some practice with this, but this requires supporting `Suspend` in volcano project, but I didn't have enough time right now, we need volunteers.
 
 By the way, can you describe your scenarios which can help us better understand the feature. @alexeldeib
 
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2024-01-27T19:51:25Z
+### 2024-01-27T19:51:25Z · @alexeldeib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1913310158)
 
 We use volcano plugins to do some automatic field injection today (pytorch, ssh for mpirun, similar stuff), we can probably do it the manual way with kueue + jobsets, although it's a nice convenience layer to write simpler manifests.
 
 I see Suspend exists in Volcano APIs/CLI today? What's actually missing?
 
-### Comment by [@alexeldeib](https://github.com/alexeldeib) — 2024-01-27T20:48:28Z
+### 2024-01-27T20:48:28Z · @alexeldeib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1913331681)
 
 looks like it's an issue of the kueue <-> volcano APIs? volcano uses commands but kueue expected a spec field to edit with no return value to pass to client.Update() https://github.com/kubernetes-sigs/kueue/blob/3b37fbf0a06f7778d40bc656bbe312aeaabcc2e9/pkg/controller/jobframework/reconciler.go#L252-L253
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-30T23:12:53Z
+### 2024-01-30T23:12:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1918071042)
 
 You can also try to run PyTorch and MPI with kubeflow, for which the support is already there.
 
@@ -87,7 +95,7 @@ Kueue needs to be able to tell Volcano when it's time to create Pods (because th
 
 Not sure what you mean.
 
-### Comment by [@ace-cohere](https://github.com/ace-cohere) — 2024-01-31T00:20:37Z
+### 2024-01-31T00:20:37Z · @ace-cohere commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1918137326)
 
 >> volcano uses commands
 
@@ -103,7 +111,7 @@ I see volcano [can](https://github.com/volcano-sh/volcano/blob/a566d48f54b7f3151
 
 Honestly, I'm leaning kueue + jobset + a thin layer to replace volcano plugins to avoid human errors in yaml-ing. maybe kustomize functions or helm or something, not sure...
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-31T00:36:57Z
+### 2024-01-31T00:36:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1918153211)
 
 That is a very uncommon design 🤔 
 
@@ -111,7 +119,7 @@ I would imagine that at some point the "command" translates into a change into a
 
 In any case, the job reconciler supports a few different interfaces that allows you modify how multiple actions are performed that don't necessarily assume a declarative API.
 
-### Comment by [@ace-cohere](https://github.com/ace-cohere) — 2024-01-31T01:03:25Z
+### 2024-01-31T01:03:25Z · @ace-cohere commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1918176220)
 
 for posterity for future aspirational users/issue solvers
 
@@ -123,201 +131,55 @@ I probably will not personally pursue this path further but sharing my thoughts 
 
 (and I’ll check out kubeflow — sounds like maybe that’s along the lines of what I want)
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-31T06:50:17Z
+### 2024-01-31T06:50:17Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1918491217)
 
 > I was trying to follow the issue with Suspend. Maybe there's no issue :D
 
 I checked the volcano code, the aborted action is somehow similar to `Suspend` as you said, I think we can use that directly.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-31T06:55:55Z
+### 2024-01-31T06:55:55Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-1918497436)
 
 > We use volcano plugins to do some automatic field injection today (pytorch, ssh for mpirun, similar stuff), we can probably do it the manual way with kueue + jobsets
 
 Then if I understood correctly, heading with this way, you're no longer need the volcano anymore, what we want to do here is we hope kueue can manage vcjob as well.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-30T07:15:49Z
+- 2024-04-30T07:15:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2084549979)
+- 2024-04-30T07:15:51Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-04-30T07:22:32Z
+### 2024-04-30T07:22:32Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2084574611)
 
 Will talk with @GhangZh offline to see how to push this forward.
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-07-29T07:23:37Z
+- 2024-04-30T07:22:33Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-07-29T07:23:37Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2255150360)
+- 2024-07-29T07:23:39Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-08-05T02:37:36Z
+### 2024-08-05T02:37:36Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2268062361)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-11-03T03:26:55Z
+- 2024-08-05T02:37:38Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-11-03T03:26:55Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2453278655)
+- 2024-11-03T03:26:57Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-12-03T04:20:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2513515281)
+- 2024-12-03T04:20:19Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-03T04:20:16Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-03T07:05:43Z
+### 2024-12-03T07:05:43Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2513716593)
 
 /remove-lifecycle rotten
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-10T03:44:16Z
+- 2024-12-03T07:05:45Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2024-12-10T03:44:16Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2530194166)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-10T04:29:59Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-09T05:30:23Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-09T06:08:28Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-09T06:08:34Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2865251493):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-12-10T03:44:19Z · @k8s-ci-robot assigned @kerthcet
+- 2025-03-10T04:29:59Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2709404057)
+- 2025-03-10T04:30:01Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-04-09T05:30:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2788322077)
+- 2025-04-09T05:30:25Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-05-09T06:08:28Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2865251493)
+- 2025-05-09T06:08:33Z · @k8s-ci-robot closed this (not_planned)
+- 2025-05-09T06:08:34Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1204#issuecomment-2865251646)

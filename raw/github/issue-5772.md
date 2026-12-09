@@ -1,23 +1,29 @@
-# Issue #5772: Flaky e2e TAS test due to concurrent node changes
-
-**Summary**: Flaky e2e TAS test due to concurrent node changes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5772
-
-**Last updated**: 2025-07-16T06:40:25Z
-
+---
+kind: issue
+number: 5772
+title: "Flaky e2e TAS test due to concurrent node changes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5772"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-25T13:40:50Z
+updated: 2025-07-16T06:40:25Z
+closed: 2025-07-16T06:40:25Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5982]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-25T13:40:50Z
-- **Updated**: 2025-07-16T06:40:25Z
-- **Closed**: 2025-07-16T06:40:25Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 3
+# Issue #5772: Flaky e2e TAS test due to concurrent node changes
 
 ## Description
 
@@ -78,13 +84,19 @@ In [BeforeSuite] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/tas/suite_test
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-25T13:40:57Z
+- 2025-06-25T13:40:52Z · @mimowo labels: added `kind/bug`
+- 2025-06-25T13:40:54Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-06-25T13:40:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5772#issuecomment-3004826979)
 
 cc @mbobrovskyi
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-07-15T13:07:23Z
+- 2025-06-25T13:41:22Z · @mimowo referenced in PR [#5767](https://github.com/kubernetes-sigs/kueue/pull/5767)
+- 2025-06-25T16:32:33Z · @mimowo referenced in PR [#5774](https://github.com/kubernetes-sigs/kueue/pull/5774)
+
+### 2025-07-15T13:07:23Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5772#issuecomment-3073529869)
 
 API server audit logs reveal very close node patches:
 ```
@@ -96,6 +108,10 @@ API server audit logs reveal very close node patches:
 The one sent by our test has `global-default` priority level, so even if they were happening at the exact time would not be picked.
 What I think will work here is to retry the call with `Eventually`.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-07-15T13:07:52Z
+### 2025-07-15T13:07:52Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5772#issuecomment-3073531491)
 
 /assign
+
+- 2025-07-15T13:07:54Z · @k8s-ci-robot assigned @mszadkow
+- 2025-07-15T13:20:25Z · @mszadkow referenced in PR [#5982](https://github.com/kubernetes-sigs/kueue/pull/5982)
+- 2025-07-16T06:40:25Z · @k8s-ci-robot closed this (completed)

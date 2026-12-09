@@ -1,27 +1,31 @@
-# Issue #1962: [metrics] Add Kueue scheduler preemption metrics
-
-**Summary**: [metrics] Add Kueue scheduler preemption metrics
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1962
-
-**Last updated**: 2024-04-12T08:07:16Z
-
+---
+kind: issue
+number: 1962
+title: "[metrics] Add Kueue scheduler preemption metrics"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1962"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-09T12:45:46Z
+updated: 2024-04-12T08:07:16Z
+closed: 2024-04-12T08:07:15Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-09T12:45:46Z
-- **Updated**: 2024-04-12T08:07:16Z
-- **Closed**: 2024-04-12T08:07:15Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #1962: [metrics] Add Kueue scheduler preemption metrics
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -37,13 +41,19 @@ This is inspired by the scalability tests in https://github.com/kubernetes-sigs/
 
 We need some observability for Job-level preemptions by Kueue.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-09T12:49:18Z
+- 2024-04-09T12:45:47Z · @mimowo labels: added `kind/feature`
+- 2024-04-09T12:45:58Z · @mimowo changed the title from "[metrics] Add scheduler metrics for preemption"
+
+### 2024-04-09T12:49:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2045107674)
 
 /cc @alculquicondor @tenzen-y WDYT?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-09T15:17:49Z
+- 2024-04-09T12:57:58Z · @mimowo changed the title from "[metrics] Add Kueue scheduler metrics for preemption"
+- 2024-04-09T13:01:42Z · @mimowo changed the title from "[metrics] Add Kueue scheduler metrics for preemption and cycle time"
+
+### 2024-04-09T15:17:49Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2045449500)
 
 > PreemptedWorkloadsTotal
 
@@ -57,7 +67,7 @@ This could be useful to understand the performance.
 
 We have `admission_attempt_duration_seconds`. But we might want to add some granularity for certain steps (like preemption calculation).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-10T09:28:50Z
+### 2024-04-10T09:28:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2047018108)
 
 > > PreemptedWorkloadsTotal
 > 
@@ -73,7 +83,7 @@ We have `admission_attempt_duration_seconds`. But we might want to add some gran
 
 SGTM
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-11T19:26:08Z
+### 2024-04-11T19:26:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2050369243)
 
 > > PreemptedWorkloadsTotal
 > 
@@ -87,26 +97,16 @@ I see, I missed `admissionAttemptDuration` (the analog of `SchedulingCycleDurati
 
 I  think that we don't need more granularity into preemption calculations at this moment.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-11T19:29:52Z
+### 2024-04-11T19:29:52Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2050377159)
 
 I'm hesitant regarding `PreemptionAttemptsTotal`. It will be mostly redundant to EvictedWorkloads[reason=Preempted], but maybe useful if the preemption attempts are retried continuously.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-12T08:07:11Z
+- 2024-04-11T19:32:19Z · @mimowo changed the title from "[metrics] Add Kueue scheduler metrics"
+
+### 2024-04-12T08:07:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2051236476)
 
 /close
 Let's close for now, as the original plan is mostly covered as per https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2050369243
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-12T08:07:16Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2051236476):
-
->/close
->Let's close for now, as the original plan is mostly covered as per https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2050369243
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-04-12T08:07:15Z · @k8s-ci-robot closed this (completed)
+- 2024-04-12T08:07:16Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1962#issuecomment-2051236601)

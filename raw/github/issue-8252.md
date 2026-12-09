@@ -1,23 +1,29 @@
-# Issue #8252: [Discussion] Deprecate External Frameworks in MK config
-
-**Summary**: [Discussion] Deprecate External Frameworks in MK config
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8252
-
-**Last updated**: 2025-12-16T14:59:03Z
-
+---
+kind: issue
+number: 8252
+title: "[Discussion] Deprecate External Frameworks in MK config"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8252"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-12-15T20:47:14Z
+updated: 2025-12-16T14:59:03Z
+closed: 2025-12-16T14:59:02Z
+labels: []
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo"]
+mentioned: ["khrm", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-12-15T20:47:14Z
-- **Updated**: 2025-12-16T14:59:03Z
-- **Closed**: 2025-12-16T14:59:02Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #8252: [Discussion] Deprecate External Frameworks in MK config
 
 ## Description
 
@@ -35,9 +41,9 @@ Otherwise I worry that we hit an unecessary bug where someone can configure the 
 
 cc @khrm @mimowo
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-16T08:32:23Z
+### 2025-12-16T08:32:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8252#issuecomment-3659384073)
 
 This is actually done by purpose. It is possible that some external frameworks don't support MultiKueue. To support MultiKueue the external framework needs to have the `spec.managedBy` which is not guaranteed. 
 
@@ -47,24 +53,11 @@ Also, in the future we are planning to expand that configuration to introduce ex
 
 Yeah, syncing configuration for MultiKueue is a challange overall probably not limited to just this potential issue. Maybe we can mitigate it better with error messages.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-16T14:58:57Z
+### 2025-12-16T14:58:57Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8252#issuecomment-3660985189)
 
 Sounds good.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-16T14:59:03Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8252#issuecomment-3660985189):
-
->Sounds good.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-16T14:59:02Z · @k8s-ci-robot closed this (completed)
+- 2025-12-16T14:59:03Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8252#issuecomment-3660985625)

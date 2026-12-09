@@ -1,31 +1,31 @@
-# Issue #697: QueueName in Workload sometimes is removed
-
-**Summary**: QueueName in Workload sometimes is removed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/697
-
-**Last updated**: 2023-05-03T12:01:59Z
-
+---
+kind: issue
+number: 697
+title: "QueueName in Workload sometimes is removed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/697"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-04-14T20:36:53Z
+updated: 2023-05-03T12:01:59Z
+closed: 2023-05-03T12:01:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["alculquicondor", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [713]
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-04-14T20:36:53Z
-- **Updated**: 2023-05-03T12:01:59Z
-- **Closed**: 2023-05-03T12:01:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 15
+# Issue #697: QueueName in Workload sometimes is removed
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 After I deployed two MPIJobs and the kueue-controller created Workload with QueueName, the kueue-controller sometimes removes `.spec.queueName` in Workload.
@@ -217,24 +217,28 @@ UBUNTU_CODENAME=focal
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-14T20:37:22Z
+- 2023-04-14T20:36:53Z · @tenzen-y labels: added `kind/bug`
+
+### 2023-04-14T20:37:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1509227585)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-14T22:41:03Z
+- 2023-04-14T20:37:23Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2023-04-14T22:41:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1509364641)
 
 Please include a change for the changelog when you work on the fix. You probably need to create a new file for 0.4. Once approved we can cherry pick.
 Thanks for reporting!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-17T12:22:57Z
+### 2023-04-17T12:22:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1511239899)
 
 > Please include a change for the changelog when you work on the fix. You probably need to create a new file for 0.4. Once approved we can cherry pick. Thanks for reporting!
 
 Sure!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-22T20:23:51Z
+### 2023-04-22T20:23:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1518771931)
 
 Through more investigation, the below process updates the queue name with an empty:
 
@@ -242,17 +246,19 @@ https://github.com/kubernetes-sigs/kueue/blob/9ca57c86cf06c11a94a2d5b7badf60233a
 
 When I commented on the above place, the queue name wasn't updated with an empty.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-22T21:07:27Z
+### 2023-04-22T21:07:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1518806673)
 
 Oh, I could reach the root cause :)
 It seems that the batch/v1 Job integration controller updates the field.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-24T18:36:22Z
+- 2023-04-22T22:21:04Z · @tenzen-y referenced in PR [#713](https://github.com/kubernetes-sigs/kueue/pull/713)
+
+### 2023-04-24T18:36:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1520646038)
 
 Was there something putting the queue name back? Or is the MPIJob permanently stuck?
 Depending on the answer, we might want to release 0.3.1 with just this fix.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-24T18:44:55Z
+### 2023-04-24T18:44:55Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1520655185)
 
 > Was there something putting the queue name back? Or is the MPIJob permanently stuck? Depending on the answer, we might want to release 0.3.1 with just this fix.
 
@@ -262,57 +268,36 @@ The queue name in the workload continues to be updated infinitely :)
 
 empty value -> appropriate queue name -> empty value -> appropriate queue name -> ...
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-24T19:36:01Z
+- 2023-04-24T18:47:05Z · @k8s-ci-robot closed this (completed)
+
+### 2023-04-24T19:36:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1520721233)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-04-24T19:36:05Z
+- 2023-04-24T19:36:05Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1520721303)
+- 2023-04-24T19:36:05Z · @k8s-ci-robot reopened this
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1520721233):
-
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-24T19:44:12Z
+### 2023-04-24T19:44:12Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1520730200)
 
 IMO, I'd like to cut a patch release since if we deploy many MPIJobs, the number of reconciling probably will explode :(
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-25T14:10:11Z
+### 2023-04-25T14:10:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1521860140)
 
 Uhm... how about after we fix #704?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-04-25T15:42:34Z
+### 2023-04-25T15:42:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1522021961)
 
 > Uhm... how about after we fix #704?
 
 I'm ok with cutting a patch release after #704 is fixed.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-03T12:01:11Z
+### 2023-05-03T12:01:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1532901848)
 
 The cherry-pick #729 is merged
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-03T12:01:54Z
+### 2023-05-03T12:01:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1532902786)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-03T12:01:58Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1532902786):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-05-03T12:01:58Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/697#issuecomment-1532902874)
+- 2023-05-03T12:01:58Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #9879: Restarted pods remain schedule-gated
-
-**Summary**: Restarted pods remain schedule-gated
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9879
-
-**Last updated**: 2026-04-10T11:32:37Z
-
+---
+kind: issue
+number: 9879
+title: "Restarted pods remain schedule-gated"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9879"
+state: closed
+state_reason: completed
+author: "ns-sundar"
+author_association: NONE
+created: 2026-03-15T23:53:19Z
+updated: 2026-04-10T11:32:37Z
+closed: 2026-04-10T11:32:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["hiboyang", "mimowo", "ns-sundar", "rueian"]
+mentioned: ["ichekrygin", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ns-sundar](https://github.com/ns-sundar)
-- **Created**: 2026-03-15T23:53:19Z
-- **Updated**: 2026-04-10T11:32:37Z
-- **Closed**: 2026-04-10T11:32:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #9879: Restarted pods remain schedule-gated
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When Kueue with elastic jobs gate is deployed with KubeRay, and a Ray Serve workload with elastic job annotation is created, after killing a Ray worker pod, the restarted pod remains permanently gated with Kueue's elastic job gate. 
@@ -45,7 +45,7 @@ The restarted pod should get its scheduling gate removed and run normally.
 **Anything else we need to know?**:
 The pod remains gated due to the race described below. I have a partial fix for this race. I request community input for this partial fix, and discussions for a full fix. 
 
-### Problem
+#### Problem
 During a restart scenario, here are the main events.
 
 1. The current pod A gets a deletion timestamp and eventually terminates.
@@ -69,7 +69,7 @@ If a pod for a workload is being deleted, there are 2 sets of scenarios, and any
  * Restart scenarios: The pod crashed, was evicted or was manually deleted. A new equivalent pod will eventually replace it.
  * Downscale due to autoscaling: no new pod will replace it.
 
-### Partial fix
+#### Partial fix
 Among the problematic event sequences — ABC, ACB and BAC — the first two can be addressed with a simple fix: when a pod associated with a workload has a deletion timestamp, defer reconciliation for a short time, such as D=1000 milliseconds.
 
 * If this were a pod restart scenario, this gives time for a new pod to be added to the indexer. If this were a downscale scenario, the creation of the new workload to reflect the downscaling may be a little delayed but will happen eventually.
@@ -79,14 +79,14 @@ Among the problematic event sequences — ABC, ACB and BAC — the first two can
 
 This fix is seen to work in our environment for Ray Serve workloads with D=1000 milliseconds.
 
-### Full fix is difficult
+#### Full fix is difficult
 To handle the event sequence BAC, we note that during Ray Cluster reconciliation in Kueue, the old pod A has already been removed from the index, while the new pod has not been added yet. 
 
 This situation can be detected by comparing the total number of pods when the workload was admitted to the currently available set of pods. In that situation, we could defer reconciliation by D seconds, like the partial fix above.
 
 However, this will fail the downscaling scenario — because the pod count is intentionally lower, this change will never create a new workload.
 
-### Workaround for Recovery
+#### Workaround for Recovery
 The pod remains gated because no further reconcile loop is triggered for that Ray Cluster. We can trigger it manually by applying a dummy annotation to the Ray Cluster. That is seen to ungate the pod. 
 
 **Environment**:
@@ -94,13 +94,15 @@ The pod remains gated because no further reconcile loop is triggered for that Ra
 - Kueue version (use `git describe --tags --dirty --always`): 0.15 
 - Cloud provider or hardware configuration: AWS
 
-## Discussion
+## Timeline
 
-### Comment by [@ns-sundar](https://github.com/ns-sundar) — 2026-03-15T23:54:09Z
+- 2026-03-15T23:53:19Z · @ns-sundar labels: added `kind/bug`
+
+### 2026-03-15T23:54:09Z · @ns-sundar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4064212399)
 
 /mimowo May I request your input on this issue?
 
-### Comment by [@rueian](https://github.com/rueian) — 2026-03-17T21:26:29Z
+### 2026-03-17T21:26:29Z · @rueian commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4078099923)
 
 I am a bit curious whether kueue can observe ABC events in any order. If so, I feel like that is a bug in the informer cache.
 
@@ -108,7 +110,7 @@ But anyway, could this be caused by the fact that there may be no subsequent upd
 
 If so, I think one possible fix would be for Kueue to reconcile RayClusters periodically, rather than relying only on watched-object updates, similar to how KubeRay does an unconditional requeue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-18T06:41:59Z
+### 2026-03-18T06:41:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4080119211)
 
 My understanding is that the genericJob reconciler (used for RayCluster) in Kueue does not watch Pod events directly. Instead, it reacts to changes on the RayCluster object itself.
 
@@ -126,7 +128,9 @@ cc @sohankunkerkar @ichekrygin who are also pretty familar with the elastic Jobs
 
 **Mitigation:** when encountering rare Pod failures, and if you are ok with Restarting the entire RayJob, then try WaitForPodsReady.recoveryTimeout. When the timeout is reached, the entire RayCluster will be rescheduled, which may be a reasonable temporary workaround.
 
-### Comment by [@ns-sundar](https://github.com/ns-sundar) — 2026-03-19T03:04:41Z
+- 2026-03-18T16:48:25Z · @mimowo referenced in issue [#9986](https://github.com/kubernetes-sigs/kueue/issues/9986)
+
+### 2026-03-19T03:04:41Z · @ns-sundar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4087377759)
 
 Thank you all.
 
@@ -136,7 +140,7 @@ Yes, that's exactly what I am seeing.
 
 Meanwhile, there's another change being proposed which always does a RequeueAfter after StartWorkSlicePods(). That seems to address all these concerns. If all validations pass, we can close this issue.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-03-19T16:05:09Z
+### 2026-03-19T16:05:09Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4091292603)
 
 > Thank you all.
 > 
@@ -149,28 +153,19 @@ Meanwhile, there's another change being proposed which always does a RequeueAfte
 
 Cool, we experimented exactly same thing `does RequeueAfter after StartWorkSlicePods()` and it worked. Will send out a PR soon.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-03-19T22:35:09Z
+- 2026-03-19T22:34:20Z · @hiboyang referenced in PR [#10035](https://github.com/kubernetes-sigs/kueue/pull/10035)
+
+### 2026-03-19T22:35:09Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4093723196)
 
 Created PR https://github.com/kubernetes-sigs/kueue/pull/10035 with `JobWithCustomRequeue` to trigger requeue. Would love to hear feedbacks.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-10T11:32:30Z
+- 2026-04-01T09:11:49Z · @mimowo referenced in issue [#10258](https://github.com/kubernetes-sigs/kueue/issues/10258)
+
+### 2026-04-10T11:32:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4223455284)
 
 I think this should be already addressed by https://github.com/kubernetes-sigs/kueue/issues/10258
 /close
 let's re-open if not
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-10T11:32:37Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4223455284):
-
->I think this should be already addressed by https://github.com/kubernetes-sigs/kueue/issues/10258
->/close
->let's re-open if not
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-10T11:32:36Z · @k8s-ci-robot closed this (completed)
+- 2026-04-10T11:32:37Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9879#issuecomment-4223455828)

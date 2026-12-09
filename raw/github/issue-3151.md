@@ -1,31 +1,31 @@
-# Issue #3151: [batch/job] Cannot re-admit a a job which was previously partially admitted
-
-**Summary**: [batch/job] Cannot re-admit a a job which was previously partially admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3151
-
-**Last updated**: 2024-09-30T10:04:04Z
-
+---
+kind: issue
+number: 3151
+title: "[batch/job] Cannot re-admit a a job which was previously partially admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3151"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2024-09-27T09:34:09Z
+updated: 2024-09-30T10:04:04Z
+closed: 2024-09-30T10:04:04Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3153]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2024-09-27T09:34:09Z
-- **Updated**: 2024-09-30T10:04:04Z
-- **Closed**: 2024-09-30T10:04:04Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #3151: [batch/job] Cannot re-admit a a job which was previously partially admitted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -133,8 +133,14 @@ should be reworked to allow the Restoration of the parallelism.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-27T09:34:18Z
+- 2024-09-27T09:34:09Z · @trasc labels: added `kind/bug`
+
+### 2024-09-27T09:34:18Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3151#issuecomment-2378862836)
 
 /assign
+
+- 2024-09-27T09:34:20Z · @k8s-ci-robot assigned @trasc
+- 2024-09-27T14:14:21Z · @trasc referenced in PR [#3153](https://github.com/kubernetes-sigs/kueue/pull/3153)
+- 2024-09-30T10:04:04Z · @k8s-ci-robot closed this (completed)

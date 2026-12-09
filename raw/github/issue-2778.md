@@ -1,23 +1,29 @@
-# Issue #2778: Decide if we release kjobctl as part of Kueue
-
-**Summary**: Decide if we release kjobctl as part of Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2778
-
-**Last updated**: 2024-12-03T18:59:01Z
-
+---
+kind: issue
+number: 2778
+title: "Decide if we release kjobctl as part of Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2778"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-08-06T07:34:20Z
+updated: 2024-12-03T18:59:01Z
+closed: 2024-12-03T18:59:01Z
+labels: []
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mbobrovskyi", "mimowo", "mwysokin", "soltysh", "tenzen-y"]
+mentioned: ["alculquicondor", "mwielgus", "mwysokin", "soltysh", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3726]
+reactions: 2
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-08-06T07:34:20Z
-- **Updated**: 2024-12-03T18:59:01Z
-- **Closed**: 2024-12-03T18:59:01Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 19
+# Issue #2778: Decide if we release kjobctl as part of Kueue
 
 ## Description
 
@@ -29,38 +35,46 @@ However, in the long run we discussed that the plan is to move it at some point 
 
 Until that happens - should we release it as part of Kueue release process (exposing the artifacts)?
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-06T07:35:19Z
+### 2024-08-06T07:35:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2270586776)
 
 /cc @alculquicondor @mwielgus @tenzen-y 
 I open this as a follow up to https://github.com/kubernetes-sigs/kueue/pull/2642.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-14T16:19:22Z
+- 2024-08-06T07:35:47Z · @mimowo referenced in PR [#2642](https://github.com/kubernetes-sigs/kueue/pull/2642)
+- 2024-08-13T06:33:33Z · @tenzen-y referenced in PR [#2819](https://github.com/kubernetes-sigs/kueue/pull/2819)
+
+### 2024-08-14T16:19:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2289232306)
 
 TBH, I'm ok with either approach. But, I'm wondering if we can create separate repository since I'm not familiar with criterion for new repositories in the k-sigs org.
 
 I just want to say that we should commonize all duplicated scripts as root scripts when we decide to we manage kjobctl in this repository.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-10T13:38:52Z
+### 2024-09-10T13:38:52Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2340822615)
 
 @alculquicondor WDYT?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-10T16:15:54Z
+### 2024-09-10T16:15:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2341398712)
 
 We can split after we have the MVP, to avoid disrupting the developer flow.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T08:18:22Z
+- 2024-09-12T06:39:06Z · @mbobrovskyi referenced in PR [#3031](https://github.com/kubernetes-sigs/kueue/pull/3031)
+- 2024-10-04T13:14:01Z · @mimowo referenced in issue [#3192](https://github.com/kubernetes-sigs/kueue/issues/3192)
+- 2024-10-16T07:04:17Z · @mimowo referenced in issue [#3243](https://github.com/kubernetes-sigs/kueue/issues/3243)
+- 2024-10-30T07:28:50Z · @mimowo referenced in PR [#2736](https://github.com/kubernetes-sigs/kueue/pull/2736)
+
+### 2024-11-06T08:18:22Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2458969293)
 
 FYI I asked around and it seems if we want to move it to separate repo the next step would be to create an issue analogus to [this one for Jobset](https://github.com/kubernetes/org/issues/4137). 
 
 Let me yet confirm the decision with @mwysokin and @mwielgus
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2024-11-06T09:18:07Z
+### 2024-11-06T09:18:07Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459090555)
 
 SGTM 🖖
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T09:34:28Z
+### 2024-11-06T09:34:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459122981)
 
 > FYI I asked around and it seems if we want to move it to separate repo the next step would be to create an issue analogus to [this one for Jobset](https://github.com/kubernetes/org/issues/4137).
 > 
@@ -68,7 +82,7 @@ SGTM 🖖
 
 Which SIGs sponsor kjobctl? I guess sig-apps? In that case, I guess that we need to negotiate with the SIG lead in advance.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T09:40:50Z
+### 2024-11-06T09:40:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459138674)
 
 > Which SIGs sponsor kjobctl? I guess sig-apps?
 
@@ -78,11 +92,11 @@ This seems the most natural fit.
 
 I see, so we should bring this topic to agenda for sig-apps meeting?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T09:42:20Z
+### 2024-11-06T09:42:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459142007)
 
 Or alternatively, do you think we could move the project under umbrella of being sponsored by wg-batch?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T09:43:40Z
+### 2024-11-06T09:43:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459144832)
 
 > > Which SIGs sponsor kjobctl? I guess sig-apps?
 > 
@@ -94,13 +108,13 @@ Or alternatively, do you think we could move the project under umbrella of being
 
 I think so too. I know that SIG sometimes recommends outside of Kube org.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T09:44:10Z
+### 2024-11-06T09:44:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459145904)
 
 > Or alternatively, do you think we could move the project under umbrella of being sponsored by wg-batch?
 
 It is not available. All subprojects must be sponsored by SIG, not WG.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T09:46:42Z
+### 2024-11-06T09:46:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459151376)
 
 > > Or alternatively, do you think we could move the project under umbrella of being sponsored by wg-batch?
 > 
@@ -108,32 +122,32 @@ It is not available. All subprojects must be sponsored by SIG, not WG.
 
 https://github.com/kubernetes/community/blob/master/governance.md
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T09:46:57Z
+### 2024-11-06T09:46:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459151909)
 
 The next sig-apps meeting will probably be after KubeCon, so Nov 25, we can raise it then.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T09:49:56Z
+### 2024-11-06T09:49:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459158334)
 
 FYI we are already presenting the kjobctl as an idea at the [wg-batch meeting Jun 6th, 2024](https://docs.google.com/document/d/1XOeUN-K0aKmJJNq7H07r74n-mGgSFyiEDQ3ecwsGhec).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T09:54:11Z
+### 2024-11-06T09:54:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459167107)
 
 > FYI we are already presenting the kjobctl as an idea at the [wg-batch meeting Jun 6th, 2024](https://docs.google.com/document/d/1XOeUN-K0aKmJJNq7H07r74n-mGgSFyiEDQ3ecwsGhec).
 
 Yeah, I attended that. IIRC, Maciej represented some concerns about the kjobctl templating mechanism.
 Anyway, we need to negotiate in the next sig-apps.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T10:10:43Z
+### 2024-11-06T10:10:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459202427)
 
 cc @soltysh as sig-apps lead to also align on the next steps here.
 
-### Comment by [@soltysh](https://github.com/soltysh) — 2024-11-06T12:26:56Z
+### 2024-11-06T12:26:56Z · @soltysh commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459619501)
 
 Based on my understanding kjobctl is tightly coupled with kueue, and reading through comments that also holds on the code level. What exactly a separate repository provides you that can't be achieve when releasing kjobctl together with kueue? I can't speak of the maturity of the command itself, so I'll leave that to be answered by the maintainers. Did you finished the MVP mentioned earlier? 
 
 I don't have any strong objections, but I'd like to better understand where you are and what the plan for the future are before making the decision to add another repository.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T12:50:29Z
+### 2024-11-06T12:50:29Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2459671996)
 
 > Based on my understanding kjobctl is tightly coupled with kueue, and reading through comments that also holds on the code level. 
 
@@ -149,6 +163,11 @@ I think so, here we have a [documented list of supported commands](https://githu
 
 Let me check if @mwysokin or @mwielgus something is still missing to call the MVP complete.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-03T13:13:09Z
+- 2024-11-28T12:48:46Z · @mimowo referenced in kubernetes/org issue [#5279](https://github.com/kubernetes/org/issues/5279)
+
+### 2024-12-03T13:13:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2778#issuecomment-2514525416)
 
 FYI: we have the new and shiny repo: https://github.com/kubernetes-sigs/kjob. The code is perfectly clean :)
+
+- 2024-12-03T15:40:35Z · @mbobrovskyi referenced in PR [#3726](https://github.com/kubernetes-sigs/kueue/pull/3726)
+- 2024-12-03T18:59:01Z · @k8s-ci-robot closed this (completed)

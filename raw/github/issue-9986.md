@@ -1,23 +1,29 @@
-# Issue #9986: Deleted/restarted pod for autoscaling RayJob stuck in scheduling gated status
-
-**Summary**: Deleted/restarted pod for autoscaling RayJob stuck in scheduling gated status
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9986
-
-**Last updated**: 2026-04-10T11:32:53Z
-
+---
+kind: issue
+number: 9986
+title: "Deleted/restarted pod for autoscaling RayJob stuck in scheduling gated status"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9986"
+state: closed
+state_reason: completed
+author: hiboyang
+author_association: MEMBER
+created: 2026-03-18T16:37:45Z
+updated: 2026-04-10T11:32:53Z
+closed: 2026-04-10T11:32:52Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["hiboyang", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@hiboyang](https://github.com/hiboyang)
-- **Created**: 2026-03-18T16:37:45Z
-- **Updated**: 2026-04-10T11:32:53Z
-- **Closed**: 2026-04-10T11:32:52Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #9986: Deleted/restarted pod for autoscaling RayJob stuck in scheduling gated status
 
 ## Description
 
@@ -50,30 +56,21 @@ RayService seems have similar issue
 - Install tools: KubeRay
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-18T16:48:24Z
+- 2026-03-18T16:37:46Z · @hiboyang labels: added `kind/bug`
+
+### 2026-03-18T16:48:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9986#issuecomment-4084029126)
 
 Looks like the same root cause as https://github.com/kubernetes-sigs/kueue/issues/9879, I think the proper fix is to refactor the ungating mechanism
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-10T11:32:46Z
+- 2026-03-19T22:34:20Z · @hiboyang referenced in PR [#10035](https://github.com/kubernetes-sigs/kueue/pull/10035)
+
+### 2026-04-10T11:32:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9986#issuecomment-4223456618)
 
 I think this should be already addressed by https://github.com/kubernetes-sigs/kueue/issues/10258
 /close
 let's re-open if not
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-10T11:32:53Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9986#issuecomment-4223456618):
-
->I think this should be already addressed by https://github.com/kubernetes-sigs/kueue/issues/10258
->/close
->let's re-open if not
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-10T11:32:52Z · @k8s-ci-robot closed this (completed)
+- 2026-04-10T11:32:53Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9986#issuecomment-4223457112)

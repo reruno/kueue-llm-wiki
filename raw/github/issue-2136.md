@@ -1,27 +1,31 @@
-# Issue #2136: [kueuectl] Add stop ClusterQueue command
-
-**Summary**: [kueuectl] Add stop ClusterQueue command
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2136
-
-**Last updated**: 2024-05-21T06:28:51Z
-
+---
+kind: issue
+number: 2136
+title: "[kueuectl] Add stop ClusterQueue command"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2136"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-05-06T07:17:43Z
+updated: 2024-05-21T06:28:51Z
+closed: 2024-05-21T06:28:51Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mbobrovskyi", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2200]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-05-06T07:17:43Z
-- **Updated**: 2024-05-21T06:28:51Z
-- **Closed**: 2024-05-21T06:28:51Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 1
+# Issue #2136: [kueuectl] Add stop ClusterQueue command
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Add stop ClusterQueue command on kueuectl.
@@ -41,8 +45,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2024-05-13T00:08:26Z
+- 2024-05-06T07:17:43Z · @mbobrovskyi labels: added `kind/feature`
+- 2024-05-06T07:31:43Z · @mbobrovskyi referenced in issue [#2076](https://github.com/kubernetes-sigs/kueue/issues/2076)
+
+### 2024-05-13T00:08:26Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2136#issuecomment-2106422024)
 
 /assign
+
+- 2024-05-13T00:08:28Z · @k8s-ci-robot assigned @vladikkuzn
+- 2024-05-14T19:58:47Z · @vladikkuzn referenced in PR [#2200](https://github.com/kubernetes-sigs/kueue/pull/2200)
+- 2024-05-21T06:28:51Z · @k8s-ci-robot closed this (completed)

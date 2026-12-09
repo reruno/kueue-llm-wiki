@@ -1,27 +1,31 @@
-# Issue #1164: [rayjob] status update not as timely as expected
-
-**Summary**: [rayjob] status update not as timely as expected
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1164
-
-**Last updated**: 2024-01-30T09:34:52Z
-
+---
+kind: issue
+number: 1164
+title: "[rayjob] status update not as timely as expected"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1164"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-09-26T15:50:54Z
+updated: 2024-01-30T09:34:52Z
+closed: 2024-01-30T09:34:51Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kerthcet"]
+mentioned: ["achernevskii"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-09-26T15:50:54Z
-- **Updated**: 2024-01-30T09:34:52Z
-- **Closed**: 2024-01-30T09:34:51Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #1164: [rayjob] status update not as timely as expected
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -42,41 +46,28 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-27T13:06:50Z
+- 2023-09-26T15:50:54Z · @kerthcet labels: added `kind/feature`
+
+### 2023-09-27T13:06:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1164#issuecomment-1737365069)
 
 Isn't this on the rayjob side? the implementation of suspend?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-10T16:44:13Z
+### 2023-10-10T16:44:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1164#issuecomment-1755831325)
 
 @achernevskii can you take this one?
 It seems to me that this would be in kuberay side, not kueue.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-11T07:14:02Z
+### 2023-10-11T07:14:02Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1164#issuecomment-1756995822)
 
 Sorry, I just recorded here in case of forgotten, sorry for the confusion, I will dig into the reason and close this if necessary.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-30T03:14:46Z
+- 2024-01-30T03:14:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1164#issuecomment-1915998129)
+- 2024-01-30T03:14:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-30T09:31:45Z
+### 2024-01-30T09:31:45Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1164#issuecomment-1916422621)
 
 /close as not kueue's responsibility.
+
+- 2024-01-30T09:34:52Z · @kerthcet closed this (completed)

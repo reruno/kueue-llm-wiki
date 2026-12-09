@@ -1,30 +1,31 @@
-# Issue #5161: [Flaky E2E Test]: Deployment should admit workloads after change queue-name if AvailableReplicas = 0
-
-**Summary**: [Flaky E2E Test]: Deployment should admit workloads after change queue-name if AvailableReplicas = 0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5161
-
-**Last updated**: 2025-05-06T06:45:21Z
-
+---
+kind: issue
+number: 5161
+title: "[Flaky E2E Test]: Deployment should admit workloads after change queue-name if AvailableReplicas = 0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5161"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-05-05T12:23:37Z
+updated: 2025-05-06T06:45:21Z
+closed: 2025-05-06T06:45:21Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5163]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-05-05T12:23:37Z
-- **Updated**: 2025-05-06T06:45:21Z
-- **Closed**: 2025-05-06T06:45:21Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #5161: [Flaky E2E Test]: Deployment should admit workloads after change queue-name if AvailableReplicas = 0
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 End To End Suite: kindest/node:v1.30.10: [It] Deployment should admit workloads after change queue-name if AvailableReplicas = 0
@@ -60,8 +61,17 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-05T12:57:51Z
+- 2025-05-05T12:23:38Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-05-05T12:23:39Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-05-05T12:24:11Z · @mbobrovskyi changed the title from "Flaky E2E Test: Deployment should admit workloads after change queue-name if AvailableReplicas = 0"
+- 2025-05-05T12:24:35Z · @mbobrovskyi referenced in PR [#5160](https://github.com/kubernetes-sigs/kueue/pull/5160)
+- 2025-05-05T12:56:58Z · @mbobrovskyi referenced in PR [#5163](https://github.com/kubernetes-sigs/kueue/pull/5163)
+
+### 2025-05-05T12:57:51Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5161#issuecomment-2850916273)
 
 /assign
+
+- 2025-05-05T12:57:53Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-05-06T06:45:21Z · @k8s-ci-robot closed this (completed)

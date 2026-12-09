@@ -1,27 +1,33 @@
-# Issue #8807: LWS inconsistent behavior when mutating `.spec.leaderWorkerTemplate.size`
-
-**Summary**: LWS inconsistent behavior when mutating `.spec.leaderWorkerTemplate.size`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8807
-
-**Last updated**: 2026-06-26T19:50:26Z
-
+---
+kind: issue
+number: 8807
+title: "LWS inconsistent behavior when mutating `.spec.leaderWorkerTemplate.size`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8807"
+state: closed
+state_reason: not_planned
+author: ichekrygin
+author_association: MEMBER
+created: 2026-01-27T05:56:01Z
+updated: 2026-06-26T19:50:26Z
+closed: 2026-06-26T19:50:25Z
+labels: ["lifecycle/rotten", "kind/documentation"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2026-01-27T05:56:01Z
-- **Updated**: 2026-06-26T19:50:26Z
-- **Closed**: 2026-06-26T19:50:25Z
-- **Labels**: `lifecycle/rotten`, `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #8807: LWS inconsistent behavior when mutating `.spec.leaderWorkerTemplate.size`
 
 ## Description
 
-### Summary
+#### Summary
 
 Kueue currently enforces **LeaderWorkerSet immutability at the PodTemplateSpec level**, specifically for:
 
@@ -34,7 +40,7 @@ All other properties under `.spec.leaderWorkerTemplate` remain mutable. One nota
 
 This results in **inconsistent and potentially surprising behavior** when the `size` field is changed after the Workload is created, regardless of whether it has been admitted.
 
-### Background
+#### Background
 
 The `size: N` attribute defines the total number of Pods in an LWS pod group, where:
 
@@ -44,7 +50,7 @@ The `size: N` attribute defines the total number of Pods in an LWS pod group, wh
 * `N = 3` → one leader + two workers
 * and so on
 
-### Observed behavior
+#### Observed behavior
 
 Changing the LWS `size` after creation behaves differently depending on the direction of the change.
 
@@ -75,7 +81,7 @@ Changing the LWS `size` after creation behaves differently depending on the dire
 
 ---
 
-### Concrete example
+#### Concrete example
 
 Using the Kueue documentation example defined with `size: 3`:
 
@@ -92,7 +98,7 @@ After the LWS is created:
 
 ---
 
-### Question
+#### Question
 
 Is this behavior expected?
 
@@ -111,9 +117,12 @@ If not:
 
 Clarifying this would help set correct expectations and avoid subtle quota accounting issues.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-27T16:53:01Z
+- 2026-01-27T05:56:02Z · @ichekrygin labels: added `kind/documentation`
+- 2026-01-27T06:00:48Z · @ichekrygin referenced in issue [#8808](https://github.com/kubernetes-sigs/kueue/issues/8808)
+
+### 2026-01-27T16:53:01Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-3806324157)
 
 > Kueue currently enforces LeaderWorkerSet immutability at the PodTemplateSpec level, specifically for:
 
@@ -121,7 +130,7 @@ Maybe I am mistaken but kueue doesn't enforce this. The LWS controller does.
 
 https://github.com/kubernetes-sigs/lws/blob/main/pkg/webhooks/leaderworkerset_webhook.go#L102
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-27T17:07:17Z
+### 2026-01-27T17:07:17Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-3806405821)
 
 I don’t think LWS checks or enforces immutability on `.spec.leaderWorkerTemplate.size`. It does validate that `size > 0`, but that appears to be the extent of the validation. I was able to reproduce this behavior, which is how I initially discovered the issue, both with the Kueue integration enabled and when running LeaderWorkerSet as a standalone controller.
 
@@ -129,132 +138,12 @@ More generally, Kueue’s immutability enforcement is largely scoped to PodTempl
 
 Kueue appears to handle mutations to `spec.replicas` in a well-defined way, whereas mutations to `spec.leaderWorkerTemplate.size` follow a different path, it’s not clear whether this divergence is intentional or incidental.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-27T17:27:43Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-27T18:27:45Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-27T19:27:42Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-27T19:35:43Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-26T19:50:20Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-06-26T19:50:26Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-4812956081):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-27T17:27:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-4329116419)
+- 2026-04-27T17:27:45Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-27T18:27:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-4329481140)
+- 2026-04-27T19:27:42Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-4329841059)
+- 2026-05-27T19:35:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-4558028639)
+- 2026-05-27T19:35:46Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-06-26T19:50:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-4812956081)
+- 2026-06-26T19:50:25Z · @kubernetes-prow closed this (not_planned)
+- 2026-06-26T19:50:26Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/8807#issuecomment-4812956678)

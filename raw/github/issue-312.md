@@ -1,27 +1,30 @@
-# Issue #312: Add FlavorAssignmentStrategy or flavor priorities to ClusterQueue
-
-**Summary**: Add FlavorAssignmentStrategy or flavor priorities to ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/312
-
-**Last updated**: 2023-02-07T14:48:16Z
-
+---
+kind: issue
+number: 312
+title: "Add FlavorAssignmentStrategy or flavor priorities to ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/312"
+state: open
+author: alculquicondor
+author_association: MEMBER
+created: 2022-08-04T20:52:07Z
+updated: 2023-02-07T14:48:16Z
+closed: null
+labels: ["kind/feature", "kind/api-change", "lifecycle/frozen"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["alculquicondor", "kerthcet", "maaft", "tenzen-y"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 23
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-08-04T20:52:07Z
-- **Updated**: 2023-02-07T14:48:16Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `kind/api-change`, `lifecycle/frozen`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 23
+# Issue #312: Add FlavorAssignmentStrategy or flavor priorities to ClusterQueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,26 +46,32 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-04T20:53:02Z
+- 2022-08-04T20:52:07Z · @alculquicondor labels: added `kind/feature`
+
+### 2022-08-04T20:53:02Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1205756145)
 
 /kind api-change
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-19T07:58:41Z
+- 2022-08-04T20:53:03Z · @k8s-ci-robot labels: added `kind/api-change`
+
+### 2022-08-19T07:58:41Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1220369578)
 
 It seems like it's part of https://github.com/kubernetes-sigs/kueue/issues/171, I'd like to take a look so we can release 0.2.0 soon.
 /assign
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-19T08:00:39Z
+- 2022-08-19T07:58:42Z · @k8s-ci-robot assigned @kerthcet
+
+### 2022-08-19T08:00:39Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1220371377)
 
 Sorry, it actually should be https://github.com/kubernetes-sigs/kueue/issues/328, but I can also take a look of this.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-19T13:33:05Z
+### 2022-08-19T13:33:05Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1220688939)
 
 This is not part of #328. Yes, it will need to be validated, but we don't have this field yet.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-22T10:29:44Z
+### 2022-08-22T10:29:44Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1222162540)
 
 I thought about it a little, I think `minimizeBorrowing` should be the default policy we should follow, we can borrow resources but we should avoid it if possible for sharing between clusterQueues can be break up.
 
@@ -70,11 +79,11 @@ Besides, rather than prioritize the flavors by the slice order, maybe we should 
 
 I don't know whether we should introduce policies like binpack/spread/balanced to FlavorAssignmentStrategy(or FlavorManageStrategy), if we do, it seems we reinvent the wheels in scheduling. I think we can let this fly for a while until community users really need it.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-23T02:37:52Z
+### 2022-08-23T02:37:52Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1223454733)
 
 cc @alculquicondor for thoughts
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-23T13:12:18Z
+### 2022-08-23T13:12:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1224056877)
 
 We can only change the default behavior if we introduce a new API version. We can probably do it as we launch v1beta1.
 
@@ -86,8 +95,7 @@ I don't think that adds much value. Going in order is a clear API.
 
 As long as there is a valid use case, we can consider it. Otherwise, I would start with the obvious ones: InOrder, MinimizeBorrowing.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-23T15:37:54Z
-
+### 2022-08-23T15:37:54Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1224247338)
 
 > > maybe we should a new field priority
 > 
@@ -97,22 +105,24 @@ They can't express the meaning that two flavors are of the same priority. This i
 
 But as you say, let's wait to see if we really need them.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-23T16:08:20Z
+### 2022-08-23T16:08:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1224286573)
 
 but if you use `minimizeBorrowing`, we would first sort by how much they borrow. If there are multiple flavors that borrow the same (or borrow nothing), we fallback to the order in the list. It is comprehensive enough, in my opinion.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-24T10:52:01Z
+- 2022-08-24T10:45:40Z · @kerthcet referenced in issue [#83](https://github.com/kubernetes-sigs/kueue/issues/83)
+
+### 2022-08-24T10:52:01Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1225555315)
 
 I think priority should be the first decision factor, then we apply other policies. 
 Whatever, I'll try to implement these two strategies as mentioned and evolve gradually.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-24T13:44:15Z
+### 2022-08-24T13:44:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1225747801)
 
 I see what you mean. You want to do minimizeBorrowing within a group of flavors. Then, if it doesn't fit, go to the next group of flavors which have lower priority.
 
 To keep some level of "backwards compatibility", we can add a validation rule that priorities can only be decreasing in the list.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-24T15:41:06Z
+### 2022-08-24T15:41:06Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1225898247)
 
 So the conclusion is:
 1) Add a new field `Priority` to api field `Flavor`
@@ -130,7 +140,7 @@ type Flavor struct {
 
 Right?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-24T15:53:24Z
+### 2022-08-24T15:53:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1225913606)
 
 1. I agree, although probably a pointer.
 2. Do we have another strategy? Once you add priority, minimizeBorrowing seems like the only reasonable option for flavors with the same priority.
@@ -138,64 +148,55 @@ Right?
 
 Maybe worth a design doc after all? It doesn't have to be long.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-24T23:44:28Z
+### 2022-08-24T23:44:28Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1226605695)
 
 Yes, I'll write a simplify KEP for this.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-09-20T06:36:50Z
+- 2022-09-01T20:47:21Z · @ahg-g referenced in issue [#360](https://github.com/kubernetes-sigs/kueue/issues/360)
+- 2022-09-06T17:55:23Z · @alculquicondor changed the title from "Add FlavorAssignmentStrategy to ClusterQueue"
+- 2022-09-07T11:07:48Z · @kerthcet referenced in PR [#376](https://github.com/kubernetes-sigs/kueue/pull/376)
+
+### 2022-09-20T06:36:50Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1251903321)
 
 FYI: I'm already working on this, but considering the k/k KEP deadline is approaching and I'll have a holiday in Oct., let me focus on k/k first, and turn back ASAP.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-09-20T13:40:59Z
+### 2022-09-20T13:40:59Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1252372404)
 
 yup, k/k deadlines are tight
 
 FYI #401
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2022-12-19T13:50:07Z
+- 2022-10-19T11:06:42Z · @kerthcet referenced in PR [#410](https://github.com/kubernetes-sigs/kueue/pull/410)
+- 2022-12-19T13:50:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs. This bot triages issues and PRs according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d o… · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1357702152)
+- 2022-12-19T13:50:08Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.
-
-This bot triages issues and PRs according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue or PR as fresh with `/remove-lifecycle stale`
-- Mark this issue or PR as rotten with `/lifecycle rotten`
-- Close this issue or PR with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2022-12-21T18:50:42Z
+### 2022-12-21T18:50:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1361886476)
 
 /lifecycle frozen
 
-### Comment by [@maaft](https://github.com/maaft) — 2023-02-07T11:18:12Z
+- 2022-12-21T18:50:43Z · @k8s-ci-robot labels: added `lifecycle/frozen`; removed `lifecycle/stale`
+
+### 2023-02-07T11:18:12Z · @maaft commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1420609761)
 
 Hi, any eta for this? I'd really like to use preemption and as far as I see, this is the only blocker left for v0.3! :rocket:
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-07T11:53:33Z
+### 2023-02-07T11:53:33Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1420650562)
 
 This might be after https://github.com/kubernetes-sigs/kueue/pull/532/, and the design may also be changed(TBD) since we changed the API, so likely this will not be included in v0.3(preemption is already big enough), but I'll try my best, Let's see. I'm working on another feature now.
 
-### Comment by [@maaft](https://github.com/maaft) — 2023-02-07T12:02:36Z
+### 2023-02-07T12:02:36Z · @maaft commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1420660893)
 
 just to confirm: preemption will be included in v0.3 regardless of this feature? That'll be great :)
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-07T12:38:21Z
+### 2023-02-07T12:38:21Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1420705854)
 
 > just to confirm: preemption will be included in v0.3 regardless of this feature? That'll be great :)
 
 It's not great, it's my bad... :(
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-07T14:48:16Z
+### 2023-02-07T14:48:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/312#issuecomment-1420898234)
 
 Yes, preemption is independent of this feature.
 I'm also working on #532 before the release.
+
+- 2023-02-17T18:30:20Z · @alculquicondor referenced in issue [#582](https://github.com/kubernetes-sigs/kueue/issues/582)

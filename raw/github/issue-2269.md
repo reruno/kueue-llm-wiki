@@ -1,23 +1,29 @@
-# Issue #2269: Kueue might lose fields when admitting jobs
-
-**Summary**: Kueue might lose fields when admitting jobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2269
-
-**Last updated**: 2024-07-11T20:30:37Z
-
+---
+kind: issue
+number: 2269
+title: "Kueue might lose fields when admitting jobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2269"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-23T15:41:14Z
+updated: 2024-07-11T20:30:37Z
+closed: 2024-07-11T20:30:37Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi", "mimowo", "PBundyra", "tenzen-y"]
+mentioned: ["mbobrovskyi", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2501, 2553]
+reactions: 2
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-23T15:41:14Z
-- **Updated**: 2024-07-11T20:30:37Z
-- **Closed**: 2024-07-11T20:30:37Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 10
+# Issue #2269: Kueue might lose fields when admitting jobs
 
 ## Description
 
@@ -42,61 +48,63 @@ Kueue to be resilient to upgrades of Job CRDs.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-23T15:41:22Z
+- 2024-05-23T15:41:14Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-05-23T15:41:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2127452578)
 
 /assign @PBundyra
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-23T17:13:08Z
+- 2024-05-23T15:41:24Z · @k8s-ci-robot assigned @PBundyra
+
+### 2024-05-23T17:13:08Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2127671065)
 
 As a hotfix for jobset integration, we need to bump the version of jobset in the release-0.6 branch.
 
 We might have to do it manually https://github.com/kubernetes-sigs/kueue/pull/1984
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-24T18:25:48Z
+- 2024-05-23T17:44:54Z · @alculquicondor referenced in PR [#2271](https://github.com/kubernetes-sigs/kueue/pull/2271)
+
+### 2024-05-24T18:25:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2130129465)
 
 intersting. Which job types did you observe this issue?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-24T18:42:00Z
+### 2024-05-24T18:42:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2130153330)
 
 jobset
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-24T18:47:43Z
+### 2024-05-24T18:47:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2130160361)
 
 I see. It's only JobSet. Thanks.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-24T18:50:42Z
+### 2024-05-24T18:50:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2130166045)
 
 It could be anything, but jobset is the only API that is changing quite fast.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-24T18:54:41Z
+### 2024-05-24T18:54:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2130173509)
 
 > It could be anything, but jobset is the only API that is changing quite fast.
 
 That makes sense.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T14:17:52Z
+### 2024-06-25T14:17:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2189091700)
 
 /assign @mbobrovskyi 
 /unassign @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-09T15:08:57Z
+- 2024-06-25T14:17:54Z · @k8s-ci-robot unassigned @PBundyra
+- 2024-06-25T14:17:55Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-06-28T15:26:38Z · @mbobrovskyi referenced in PR [#2501](https://github.com/kubernetes-sigs/kueue/pull/2501)
+- 2024-07-08T08:28:29Z · @k8s-ci-robot closed this (completed)
+
+### 2024-07-09T15:08:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2217979517)
 
 /reopen
 Let's keep it open to keep track of the outstanding work in https://github.com/kubernetes-sigs/kueue/pull/2553 which is not just cleanup but also semantic change from non-strict to strict patches.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-09T15:09:02Z
-
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2217979517):
-
->/reopen
->Let's keep it open to keep track of the outstanding work in https://github.com/kubernetes-sigs/kueue/pull/2553 which is not just cleanup but also semantic change from non-strict to strict patches.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-07-09T15:09:01Z · @k8s-ci-robot reopened this
+- 2024-07-09T15:09:02Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2269#issuecomment-2217979655)
+- 2024-07-09T15:22:21Z · @mbobrovskyi referenced in PR [#2553](https://github.com/kubernetes-sigs/kueue/pull/2553)
+- 2024-07-09T20:24:01Z · @alculquicondor referenced in PR [#2565](https://github.com/kubernetes-sigs/kueue/pull/2565)
+- 2024-07-11T20:30:37Z · @k8s-ci-robot closed this (completed)

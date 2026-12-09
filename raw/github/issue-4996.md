@@ -1,30 +1,34 @@
-# Issue #4996: Release v0.11.4
-
-**Summary**: Release v0.11.4
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4996
-
-**Last updated**: 2025-04-24T21:09:06Z
-
+---
+kind: issue
+number: 4996
+title: "Release v0.11.4"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4996"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-04-16T08:31:54Z
+updated: 2025-04-24T21:09:06Z
+closed: 2025-04-24T21:09:04Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "kannon92", "mwielgus", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-04-16T08:31:54Z
-- **Updated**: 2025-04-24T21:09:06Z
-- **Closed**: 2025-04-24T21:09:04Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 5
+# Issue #4996: Release v0.11.4
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -82,14 +86,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [ ] Drop CI Jobs for testing the out-of-support branch:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.11.3`:
@@ -117,18 +120,28 @@ Changes since `v0.11.3`:
 - TAS: Fix bug where scheduling panics when the workload using TopologyAwareScheduling has container request value specified as zero. (#4973, @qti-haeyoon)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-16T08:36:48Z
+- 2025-04-16T08:31:55Z · @mimowo assigned @mimowo
+- 2025-04-16T08:31:55Z · @mimowo assigned @tenzen-y
+
+### 2025-04-16T08:36:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4996#issuecomment-2808825280)
 
 +1
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-16T11:32:47Z
+### 2025-04-16T11:32:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4996#issuecomment-2809294570)
 
 cc @mwysokin @mwielgus  @dgrove-oss @kannon92
 We are aiming with @tenzen-y for the release on April 23.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-24T20:00:51Z
+- 2025-04-16T12:26:27Z · @mimowo referenced in kubernetes/release PR [#3971](https://github.com/kubernetes/release/pull/3971)
+- 2025-04-24T15:01:00Z · @tenzen-y referenced in PR [#5090](https://github.com/kubernetes-sigs/kueue/pull/5090)
+- 2025-04-24T15:45:55Z · @tenzen-y referenced in PR [#5094](https://github.com/kubernetes-sigs/kueue/pull/5094)
+- 2025-04-24T16:36:41Z · @tenzen-y referenced in kubernetes/k8s.io PR [#8034](https://github.com/kubernetes/k8s.io/pull/8034)
+- 2025-04-24T16:50:33Z · @mimowo referenced in PR [#5097](https://github.com/kubernetes-sigs/kueue/pull/5097)
+- 2025-04-24T18:22:22Z · @tenzen-y referenced in PR [#5105](https://github.com/kubernetes-sigs/kueue/pull/5105)
+
+### 2025-04-24T20:00:51Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4996#issuecomment-2828725074)
 
 ```shell
 $ docker run -it registry.k8s.io/kueue/kueue:v0.11.4
@@ -149,23 +162,10 @@ Digest: sha256:0c58ed6e88716c90da94dce0351694b8788552421c63f0c30739ed5bc8bb659c
         image: "registry.k8s.io/kueue/kueue:v0.11.4"
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-24T21:09:00Z
+### 2025-04-24T21:09:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4996#issuecomment-2828864983)
 
 Completed, thank you for all!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-24T21:09:05Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4996#issuecomment-2828864983):
-
->Completed, thank you for all!
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-24T21:09:04Z · @k8s-ci-robot closed this (completed)
+- 2025-04-24T21:09:05Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4996#issuecomment-2828865188)

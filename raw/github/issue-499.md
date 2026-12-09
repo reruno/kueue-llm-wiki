@@ -1,23 +1,29 @@
-# Issue #499: custom workload
-
-**Summary**: custom workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/499
-
-**Last updated**: 2023-01-11T13:23:35Z
-
+---
+kind: issue
+number: 499
+title: "custom workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/499"
+state: closed
+state_reason: completed
+author: "talcoh2x"
+author_association: NONE
+created: 2022-12-30T15:11:05Z
+updated: 2023-01-11T13:23:35Z
+closed: 2023-01-11T13:23:34Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "talcoh2x"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@talcoh2x](https://github.com/talcoh2x)
-- **Created**: 2022-12-30T15:11:05Z
-- **Updated**: 2023-01-11T13:23:35Z
-- **Closed**: 2023-01-11T13:23:34Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #499: custom workload
 
 ## Description
 
@@ -33,9 +39,11 @@ CRD.
 we are working with PodGroup so what really interesting us is "queue  control" step before the workload get into the scheduler ( I think that exactly what your doing here). my concern is how to do the integration with other CRD and how can I "extend" our reqirments into kueue.
 for example in k8 scheduler we extended preFilter/Filter and score with plugins that related to our clusters requirement wondering how it will work here
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-01-03T13:22:37Z
+- 2022-12-30T15:11:05Z · @talcoh2x labels: added `kind/support`
+
+### 2023-01-03T13:22:37Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/499#issuecomment-1369764210)
 
 Hello,
 There is currently no support for kubeflow jobs.
@@ -50,7 +58,9 @@ This is an advantage of Kueue in comparison to the approach of having plugins: T
 
 Kueue supports priority. In the case of batch/Job, priority comes from the priority set in the pod template. You can define priority for your CRDs as you wish (adding a field, an annotation or simply using the pod priority too).
 
-### Comment by [@talcoh2x](https://github.com/talcoh2x) — 2023-01-10T16:18:47Z
+- 2023-01-09T02:29:39Z · @kerthcet referenced in issue [#369](https://github.com/kubernetes-sigs/kueue/issues/369)
+
+### 2023-01-10T16:18:47Z · @talcoh2x commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/499#issuecomment-1377514983)
 
 Hi thanks for your inputs! 
 i have one more question, do we have an option to extend kueue in a similar way to k8s scheduler e.g: "filter", "pre-filter" ...
@@ -60,13 +70,13 @@ or
 to prioritize POD with LABEL X/Y ... 
 ?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-01-10T18:19:51Z
+### 2023-01-10T18:19:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/499#issuecomment-1377667862)
 
 This was suggested in #10, but there is no progress. We probably should gather more feedback before committing to such thing.
 
 In your examples, could you add priorities to the job templates in a webhook or something like that?
 
-### Comment by [@talcoh2x](https://github.com/talcoh2x) — 2023-01-11T07:12:39Z
+### 2023-01-11T07:12:39Z · @talcoh2x commented · [link](https://github.com/kubernetes-sigs/kueue/issues/499#issuecomment-1378325161)
 
 Yes, we set different priority (we have around 3 4 different priority) for different use cases, that will work i believe. I just checking how we can "extend" and modify the queue as we want without to changed the code only by adding as "extender"/"plugin".
 it will give us the flexibility we need. 
@@ -75,7 +85,7 @@ I'll continue follow https://github.com/kubernetes-sigs/kueue/issues/10
 
 thank you! hope also we will join to the effort here
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-01-11T13:23:31Z
+### 2023-01-11T13:23:31Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/499#issuecomment-1378747323)
 
 Let's close this issue and continue discussions in the already opened issues.
 
@@ -83,20 +93,5 @@ Feel free to open more if you have other feedback.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-01-11T13:23:35Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/499#issuecomment-1378747323):
-
->Let's close this issue and continue discussions in the already opened issues.
->
->Feel free to open more if you have other feedback.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-01-11T13:23:35Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/499#issuecomment-1378747393)
+- 2023-01-11T13:23:35Z · @k8s-ci-robot closed this (completed)

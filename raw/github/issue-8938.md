@@ -1,30 +1,31 @@
-# Issue #8938: [Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created [It] Rolling update with maxSurge creates workloads for surge pods and completes successfully
-
-**Summary**: [Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created [It] Rolling update with maxSurge creates workloads for surge pods and completes successfully
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8938
-
-**Last updated**: 2026-02-03T08:53:42Z
-
+---
+kind: issue
+number: 8938
+title: "[Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created [It] Rolling update with maxSurge creates workloads for surge pods and completes successfully"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8938"
+state: closed
+state_reason: completed
+author: "IrvingMg"
+author_association: MEMBER
+created: 2026-02-02T15:20:24Z
+updated: 2026-02-03T08:53:42Z
+closed: 2026-02-03T08:53:41Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["PannagaRao"]
+participants: ["IrvingMg", "mbobrovskyi", "mimowo", "PannagaRao"]
+mentioned: ["pannagarao"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@IrvingMg](https://github.com/IrvingMg)
-- **Created**: 2026-02-02T15:20:24Z
-- **Updated**: 2026-02-03T08:53:42Z
-- **Closed**: 2026-02-03T08:53:41Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@PannagaRao](https://github.com/PannagaRao)
-- **Comments**: 6
+# Issue #8938: [Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created [It] Rolling update with maxSurge creates workloads for surge pods and completes successfully
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 LeaderWorkerSet integration when LeaderWorkerSet created [It] Rolling update with maxSurge creates workloads for surge pods and completes successfully
@@ -52,17 +53,22 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-02T15:39:55Z
+- 2026-02-02T15:20:25Z · @IrvingMg labels: added `kind/bug`, `kind/flake`
+- 2026-02-02T15:22:06Z · @IrvingMg referenced in PR [#8935](https://github.com/kubernetes-sigs/kueue/pull/8935)
+
+### 2026-02-02T15:39:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8938#issuecomment-3835964996)
 
 oh I think this test was recently added, wondering if this is due to short timeout, or the rolling update getting stuck.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-02T16:28:18Z
+### 2026-02-02T16:28:18Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8938#issuecomment-3836277830)
 
 cc: @PannagaRao
 
-### Comment by [@PannagaRao](https://github.com/PannagaRao) — 2026-02-03T00:52:44Z
+- 2026-02-02T21:45:05Z · @PannagaRao referenced in PR [#8942](https://github.com/kubernetes-sigs/kueue/pull/8942)
+
+### 2026-02-03T00:52:44Z · @PannagaRao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8938#issuecomment-3838129656)
 
 Ran "Rolling update with maxSurge creates workloads for surge pods and completes successfully" 200 times - all passed without flaking . Verified that this was a timing issue and  `VeryLongTimeout` fix resolves the issue.
 
@@ -70,28 +76,18 @@ https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_k
 
 Will create a clean PR with only the timeout change.
 
-### Comment by [@PannagaRao](https://github.com/PannagaRao) — 2026-02-03T00:53:00Z
+### 2026-02-03T00:53:00Z · @PannagaRao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8938#issuecomment-3838130471)
 
 /assign @PannagaRao
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-03T08:53:35Z
+- 2026-02-03T00:53:02Z · @k8s-ci-robot assigned @PannagaRao
+- 2026-02-03T04:56:33Z · @PannagaRao referenced in PR [#8946](https://github.com/kubernetes-sigs/kueue/pull/8946)
+
+### 2026-02-03T08:53:35Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8938#issuecomment-3839964688)
 
 /close
 
 Fixed by #8946
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-03T08:53:41Z
-
-@IrvingMg: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8938#issuecomment-3839964688):
-
->/close
->
->Fixed by #8946 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-03T08:53:41Z · @k8s-ci-robot (bot): @IrvingMg: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8938#issuecomment-3839965129)
+- 2026-02-03T08:53:41Z · @k8s-ci-robot closed this (completed)

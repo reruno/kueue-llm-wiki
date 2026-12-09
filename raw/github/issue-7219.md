@@ -1,34 +1,40 @@
-# Issue #7219: Ray Job against existing RayCluster shouldn't be handled by Kueue as the RayCluster is already admitted.
-
-**Summary**: Ray Job against existing RayCluster shouldn't be handled by Kueue as the RayCluster is already admitted.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7219
-
-**Last updated**: 2025-10-15T16:35:56Z
-
+---
+kind: issue
+number: 7219
+title: "Ray Job against existing RayCluster shouldn't be handled by Kueue as the RayCluster is already admitted."
+url: "https://github.com/kubernetes-sigs/kueue/issues/7219"
+state: closed
+state_reason: completed
+author: laurafitzgerald
+author_association: CONTRIBUTOR
+created: 2025-10-09T16:29:08Z
+updated: 2025-10-15T16:35:56Z
+closed: 2025-10-15T16:35:55Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["kannon92", "laurafitzgerald", "mimowo"]
+mentioned: ["laurafitzgerald"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@laurafitzgerald](https://github.com/laurafitzgerald)
-- **Created**: 2025-10-09T16:29:08Z
-- **Updated**: 2025-10-15T16:35:56Z
-- **Closed**: 2025-10-15T16:35:55Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #7219: Ray Job against existing RayCluster shouldn't be handled by Kueue as the RayCluster is already admitted.
 
 ## Description
 
-### Title
+#### Title
 RayJob webhook panics when clusterSelector is set
 
 Addressed by: https://github.com/kubernetes-sigs/kueue/pull/7218
 
 Also some related discussion: https://github.com/kubernetes-sigs/kueue/pull/6844
 
-### Description
+#### Description
 
 **Problem:**
 When a RayJob has `spec.clusterSelector` set (to use an existing RayCluster), the Kueue webhook validation panics with a nil pointer dereference. This occurs because the validation code attempts to access fields in `spec.RayClusterSpec` that may be nil or incomplete when using an existing cluster.
@@ -70,13 +76,15 @@ spec:
   entrypoint: python script.py
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-09T17:02:33Z
+- 2025-10-09T16:29:09Z · @laurafitzgerald labels: added `kind/feature`
+
+### 2025-10-09T17:02:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7219#issuecomment-3386742690)
 
 Thank you for the issue, and the fix.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-10-15T16:35:50Z
+### 2025-10-15T16:35:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7219#issuecomment-3407350527)
 
 @laurafitzgerald I believe this is fixed in main, 0.14 and 0.13.
 
@@ -84,20 +92,5 @@ Thank you for the issue, and the fix.
 
 If I am mistaken please feel free to reopen.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-15T16:35:56Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7219#issuecomment-3407350527):
-
->@laurafitzgerald I believe this is fixed in main, 0.14 and 0.13.
->
->/close
->
->If I am mistaken please feel free to reopen.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-15T16:35:55Z · @k8s-ci-robot closed this (completed)
+- 2025-10-15T16:35:56Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7219#issuecomment-3407350842)

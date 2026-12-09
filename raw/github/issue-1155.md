@@ -1,27 +1,31 @@
-# Issue #1155: [Ray] Update Go Module version
-
-**Summary**: [Ray] Update Go Module version
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1155
-
-**Last updated**: 2023-10-20T10:55:40Z
-
+---
+kind: issue
+number: 1155
+title: "[Ray] Update Go Module version"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1155"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-09-22T23:16:55Z
+updated: 2023-10-20T10:55:40Z
+closed: 2023-10-20T10:55:40Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["lowang-bh"]
+participants: ["kerthcet", "lowang-bh", "tenzen-y"]
+mentioned: ["lowang-bh", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1231]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-09-22T23:16:55Z
-- **Updated**: 2023-10-20T10:55:40Z
-- **Closed**: 2023-10-20T10:55:40Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@lowang-bh](https://github.com/lowang-bh)
-- **Comments**: 5
+# Issue #1155: [Ray] Update Go Module version
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 We should upgrade go module version for kuberay.
@@ -42,19 +46,23 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-22T23:17:25Z
+- 2023-09-22T23:16:55Z · @tenzen-y labels: added `kind/feature`
+
+### 2023-09-22T23:17:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1155#issuecomment-1732119548)
 
 @trasc Could you take this one?
 
-### Comment by [@lowang-bh](https://github.com/lowang-bh) — 2023-09-23T13:40:11Z
+### 2023-09-23T13:40:11Z · @lowang-bh commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1155#issuecomment-1732320979)
 
 Hi @tenzen-y  Could I take it?
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-25T07:39:26Z
+- 2023-09-23T13:40:12Z · @k8s-ci-robot assigned @lowang-bh
+
+### 2023-09-25T07:39:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1155#issuecomment-1733091169)
 
 > Hi @tenzen-y Could I take it?
 > 
@@ -62,12 +70,16 @@ Hi @tenzen-y  Could I take it?
 
 Sure.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-18T06:31:49Z
+### 2023-10-18T06:31:49Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1155#issuecomment-1767761083)
 
 @lowang-bh are you still working on this?
 
-### Comment by [@lowang-bh](https://github.com/lowang-bh) — 2023-10-20T07:09:48Z
+- 2023-10-20T07:07:36Z · @lowang-bh referenced in PR [#1231](https://github.com/kubernetes-sigs/kueue/pull/1231)
+
+### 2023-10-20T07:09:48Z · @lowang-bh commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1155#issuecomment-1772202102)
 
 > @lowang-bh are you still working on this?
 
 Done in PR #1231
+
+- 2023-10-20T10:55:40Z · @k8s-ci-robot closed this (completed)

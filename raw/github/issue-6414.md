@@ -1,30 +1,34 @@
-# Issue #6414: Release v0.13.2
-
-**Summary**: Release v0.13.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6414
-
-**Last updated**: 2025-08-11T16:45:53Z
-
+---
+kind: issue
+number: 6414
+title: "Release v0.13.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6414"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-08-04T09:20:55Z
+updated: 2025-08-11T16:45:53Z
+closed: 2025-08-11T16:45:52Z
+labels: []
+milestone: null
+assignees: ["mimowo", "gabesaba", "tenzen-y"]
+participants: ["gabesaba", "mimowo", "tenzen-y"]
+mentioned: ["gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-08-04T09:20:55Z
-- **Updated**: 2025-08-11T16:45:53Z
-- **Closed**: 2025-08-11T16:45:52Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@gabesaba](https://github.com/gabesaba), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 10
+# Issue #6414: Release v0.13.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -38,7 +42,7 @@ Please do not remove items from the checklist
 - [x] Update the release branch:
   - [x] Update `RELEASE_BRANCH` and `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Update the `CHANGELOG`
-  - [x] Submit a pull request with the changes: <!-- PREPARE_PULL --> <!-- example #211 #214 -->
+  - [x] Submit a pull request with the changes:  
 - [x] An OWNER creates a signed tag running
      `git tag -s $VERSION`
       and inserts the changelog into the tag description.
@@ -57,11 +61,11 @@ Please do not remove items from the checklist
       via UI or `gh release --repo kubernetes-sigs/kueue upload $VERSION artifacts/*`.
 - [x] Submit a PR against [k8s.io](https://github.com/kubernetes/k8s.io) to
       [promote the container images and Helm Chart](https://github.com/kubernetes/k8s.io/tree/main/registry.k8s.io#image-promoter)
-      to production: <!-- example kubernetes/k8s.io#7899 -->
+      to production: 
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
-      Link: <!-- example https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0 -->
+      Link: 
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [ ] Update the `main` branch :
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/6536
   - [ ] Cherry-pick the pull request onto the `website` branch
 - [ ] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [ ] For a major or minor release, prepare the repo for the next version:
   - [ ] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [ ] Drop CI Jobs for testing the out-of-support branch:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.13.1`:
@@ -107,17 +110,28 @@ Changes since `v0.13.1`:
 - TAS: fix the bug that Kueue is crashing when PodSet has size 0, eg. no workers in LeaderWorkerSet instance. (#6522, @mimowo)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-08-11T12:09:19Z
+- 2025-08-04T09:20:55Z · @mimowo assigned @mimowo
+- 2025-08-04T09:20:56Z · @mimowo assigned @tenzen-y
+- 2025-08-04T09:22:45Z · @mbobrovskyi referenced in PR [#6415](https://github.com/kubernetes-sigs/kueue/pull/6415)
+- 2025-08-04T12:39:04Z · @mbobrovskyi referenced in PR [#6427](https://github.com/kubernetes-sigs/kueue/pull/6427)
+- 2025-08-04T12:39:14Z · @mbobrovskyi referenced in PR [#6428](https://github.com/kubernetes-sigs/kueue/pull/6428)
+- 2025-08-06T06:47:00Z · @mbobrovskyi referenced in mbobrovskyi/kueue PR [#58](https://github.com/mbobrovskyi/kueue/pull/58)
+- 2025-08-06T06:47:20Z · @mbobrovskyi referenced in mbobrovskyi/kueue PR [#59](https://github.com/mbobrovskyi/kueue/pull/59)
+- 2025-08-06T08:28:21Z · @mbobrovskyi referenced in PR [#6479](https://github.com/kubernetes-sigs/kueue/pull/6479)
+
+### 2025-08-11T12:09:19Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3174494655)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-11T12:10:30Z
+- 2025-08-11T12:09:21Z · @k8s-ci-robot assigned @gabesaba
+
+### 2025-08-11T12:10:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3174498166)
 
 LGTM
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-08-11T12:33:43Z
+### 2025-08-11T12:33:43Z · @gabesaba commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3174571790)
 
 Generated release notes:
 
@@ -125,7 +139,7 @@ Generated release notes:
 release-notes --org kubernetes-sigs --repo kueue --branch release-0.13 --start-sha 81236abed536034d41156c5af20d614590f82935 --end-sha 5174e3b2c94869544f3a464f7477e1af71aa3dfd --dependencies=false --required-author=""
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-11T12:36:22Z
+### 2025-08-11T12:36:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3174584983)
 
 @gabesaba Could we use this form, and replace @ k8s-infra-cherrypick-robot with proper ones?
 
@@ -147,21 +161,27 @@ Changes since `v0.13.1`:
 - TAS: fix the bug that Kueue is crashing when PodSet has size 0, eg. no workers in LeaderWorkerSet instance. (#6522, @k8s-infra-cherrypick-robot)
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-11T12:51:41Z
+- 2025-08-11T12:45:36Z · @gabesaba referenced in PR [#6526](https://github.com/kubernetes-sigs/kueue/pull/6526)
+
+### 2025-08-11T12:51:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3174655159)
 
 Oh yes, the latest released "release-notes" script  may not yet contain these fixes: https://github.com/kubernetes/release/pulls?q=is%3Apr+author%3AIrvingMg+is%3Aclosed
 
 So for now I compiled the script locally.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-11T12:55:56Z
+- 2025-08-11T12:55:33Z · @mimowo referenced in kubernetes/release issue [#4083](https://github.com/kubernetes/release/issues/4083)
+
+### 2025-08-11T12:55:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3174673668)
 
 Opened https://github.com/kubernetes/release/issues/4083 to track the release of the script
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-11T12:58:25Z
+### 2025-08-11T12:58:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3174691678)
 
 We can install the latest one with `GOBIN=$(pwd)/bin go install k8s.io/release/cmd/release-notes@master`.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-08-11T14:15:00Z
+- 2025-08-11T13:49:31Z · @gabesaba referenced in kubernetes/k8s.io PR [#8392](https://github.com/kubernetes/k8s.io/pull/8392)
+
+### 2025-08-11T14:15:00Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3175043006)
 
 Verified images promoted
 ```
@@ -187,22 +207,13 @@ v0.13.2: Pulling from kueue/kueueviz-frontend
 Digest: sha256:5bd9700c66bf631b63e38c8e4056423a93d605135ade258743e4e950fb8d01b4
 Status: Image is up to date for registry.k8s.io/kueue/kueueviz-frontend:v0.13.2
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-11T16:45:48Z
+- 2025-08-11T14:24:23Z · @gabesaba referenced in PR [#6536](https://github.com/kubernetes-sigs/kueue/pull/6536)
+
+### 2025-08-11T16:45:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3175855651)
 
 /close 
 Just marked `Submit a pull request with the changes: Update main with release 0.13.2 #6536` and `Send an announcement email to sig-scheduling@kubernetes.io and wg-batch@kubernetes.io with the subject [ANNOUNCE] kueue $VERSION is released.`
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-11T16:45:53Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3175855651):
-
->/close 
->Just marked `Submit a pull request with the changes: Update main with release 0.13.2 #6536` and `Send an announcement email to sig-scheduling@kubernetes.io and wg-batch@kubernetes.io with the subject [ANNOUNCE] kueue $VERSION is released.`
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-11T16:45:52Z · @k8s-ci-robot closed this (completed)
+- 2025-08-11T16:45:53Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6414#issuecomment-3175856390)
+- 2025-08-12T09:00:01Z · @gabesaba referenced in PR [#6555](https://github.com/kubernetes-sigs/kueue/pull/6555)

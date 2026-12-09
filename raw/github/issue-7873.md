@@ -1,23 +1,29 @@
-# Issue #7873: Cloud provider specific documentation
-
-**Summary**: Cloud provider specific documentation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7873
-
-**Last updated**: 2026-04-18T09:13:56Z
-
+---
+kind: issue
+number: 7873
+title: "Cloud provider specific documentation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7873"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-25T10:02:27Z
+updated: 2026-07-15T18:43:24Z
+closed: 2026-07-15T18:43:24Z
+labels: ["priority/important-soon", "lifecycle/rotten", "kind/documentation", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["hdp617", "kannon92", "mwielgus", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [13074]
+reactions: 3
+comments: 4
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-25T10:02:27Z
-- **Updated**: 2026-04-18T09:13:56Z
-- **Closed**: —
-- **Labels**: `priority/important-soon`, `lifecycle/rotten`, `kind/documentation`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #7873: Cloud provider specific documentation
 
 ## Description
 
@@ -43,54 +49,26 @@ Vendor-specific:
   - Topology-AwareScheduling
   - ...
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-25T10:06:11Z
+- 2025-11-25T10:02:30Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2025-11-25T10:06:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7873#issuecomment-3574812504)
 
 cc @tenzen-y  @mwielgus @kannon92  who may be interested in the structure of the docs
 cc @hdp617 who is working on ClusterProfiles and could follow up with GKE specific bits as part of  https://github.com/kubernetes-sigs/kueue/issues/7764 once the structure is set
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:20:22Z
+- 2025-12-18T17:17:22Z · @hdp617 referenced in GoogleCloudPlatform/gke-fleet-management PR [#108](https://github.com/GoogleCloudPlatform/gke-fleet-management/pull/108)
+
+### 2025-12-19T08:20:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7873#issuecomment-3674056143)
 
 /area multikueue
 /priority important-soon
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T08:44:20Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T09:13:52Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2025-12-19T08:20:25Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-soon`
+- 2026-03-19T08:44:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7873#issuecomment-4088640994)
+- 2026-03-19T08:44:23Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T09:13:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7873#issuecomment-4273308839)
+- 2026-04-18T09:13:55Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-15T12:40:27Z · @MichalZylinski referenced in PR [#13074](https://github.com/kubernetes-sigs/kueue/pull/13074)
+- 2026-07-15T18:43:24Z · @kubernetes-prow closed this (completed)

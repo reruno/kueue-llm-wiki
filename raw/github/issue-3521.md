@@ -1,30 +1,34 @@
-# Issue #3521: Release v0.9.1
-
-**Summary**: Release v0.9.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3521
-
-**Last updated**: 2024-11-18T12:43:32Z
-
+---
+kind: issue
+number: 3521
+title: "Release v0.9.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3521"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-13T10:06:16Z
+updated: 2024-11-18T12:43:32Z
+closed: 2024-11-18T12:43:30Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "kpostoffice", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-13T10:06:16Z
-- **Updated**: 2024-11-18T12:43:32Z
-- **Closed**: 2024-11-18T12:43:30Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 5
+# Issue #3521: Release v0.9.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -81,12 +85,11 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits jobs for the next patch release:
-        <!-- example https://github.com/kubernetes/test-infra/pull/33107 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 
@@ -112,9 +115,12 @@ Changes since `v0.9.0`:
   and so an admin can easily re-activate such a workload manually without tweaking the checks. (#3518, @KPostOffice)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-13T10:10:32Z
+- 2024-11-13T10:06:16Z · @mimowo assigned @mimowo
+- 2024-11-13T10:06:17Z · @mimowo assigned @tenzen-y
+
+### 2024-11-13T10:10:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3521#issuecomment-2473071131)
 
 cc @tenzen-y @PBundyra , I also want to include https://github.com/kubernetes-sigs/kueue/pull/3514. 
 
@@ -126,11 +132,11 @@ cc @dgrove-oss @KPostOffice @mwysokin
 
 Let me know if you are aware of other pending fixes which would be good to include.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-13T16:40:23Z
+### 2024-11-13T16:40:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3521#issuecomment-2474154257)
 
 +1
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-18T10:09:57Z
+### 2024-11-18T10:09:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3521#issuecomment-2482522431)
 
 ```shell
 $ git logs --oneline
@@ -147,22 +153,13 @@ abe6931e Automated cherry pick of #3350: reset admission check after deactivatio
 d3b8af0f (tag: v0.9.0) Prepare release v0.9.0 (#3458)
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T12:43:26Z
+- 2024-11-18T10:26:56Z · @tenzen-y referenced in kubernetes/k8s.io PR [#7530](https://github.com/kubernetes/k8s.io/pull/7530)
+- 2024-11-18T10:54:40Z · @mimowo referenced in issue [#3563](https://github.com/kubernetes-sigs/kueue/issues/3563)
+
+### 2024-11-18T12:43:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3521#issuecomment-2482938421)
 
 /close
 As the release is out
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-18T12:43:31Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3521#issuecomment-2482938421):
-
->/close
->As the release is out
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-18T12:43:31Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3521#issuecomment-2482938632)
+- 2024-11-18T12:43:31Z · @k8s-ci-robot closed this (completed)

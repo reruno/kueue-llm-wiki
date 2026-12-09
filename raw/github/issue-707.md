@@ -1,31 +1,31 @@
-# Issue #707: WaitForPodsReady doesn't work
-
-**Summary**: WaitForPodsReady doesn't work
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/707
-
-**Last updated**: 2023-04-19T12:32:27Z
-
+---
+kind: issue
+number: 707
+title: "WaitForPodsReady doesn't work"
+url: "https://github.com/kubernetes-sigs/kueue/issues/707"
+state: closed
+state_reason: completed
+author: "KunWuLuan"
+author_association: MEMBER
+created: 2023-04-19T06:59:06Z
+updated: 2023-04-19T12:32:27Z
+closed: 2023-04-19T08:55:16Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["KunWuLuan"]
+participants: ["alculquicondor", "KunWuLuan"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@KunWuLuan](https://github.com/KunWuLuan)
-- **Created**: 2023-04-19T06:59:06Z
-- **Updated**: 2023-04-19T12:32:27Z
-- **Closed**: 2023-04-19T08:55:16Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@KunWuLuan](https://github.com/KunWuLuan)
-- **Comments**: 6
+# Issue #707: WaitForPodsReady doesn't work
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 WaitForPodsReady always return true when scheduling.
@@ -185,15 +185,19 @@ metadata:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-04-19T07:00:30Z
+- 2023-04-19T06:59:06Z · @KunWuLuan labels: added `kind/bug`
+
+### 2023-04-19T07:00:30Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/707#issuecomment-1514226800)
 
 And I'm working to find out whether the bug exists in the latest commit.
 If it still exists, I will fix it.
 /assign
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-04-19T07:16:18Z
+- 2023-04-19T07:00:31Z · @k8s-ci-robot assigned @KunWuLuan
+
+### 2023-04-19T07:16:18Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/707#issuecomment-1514243958)
 
 ```
 ➜  kueue k get job
@@ -265,35 +269,20 @@ kueue-controller-manager-7c5c7f8f8d-rrlm6   2/2     Running   0          4m12s
 
 ```
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-04-19T08:55:12Z
+### 2023-04-19T08:55:12Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/707#issuecomment-1514372730)
 
 I found the problem. I need two tasks that are allowed to run.
 So this issue is not a bug actually.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-04-19T08:55:16Z
+- 2023-04-19T08:55:16Z · @k8s-ci-robot (bot): @KunWuLuan: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/707#issuecomment-1514372835)
+- 2023-04-19T08:55:16Z · @k8s-ci-robot closed this (completed)
 
-@KunWuLuan: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/707#issuecomment-1514372730):
-
->I found the problem. I need two tasks that are allowed to run.
->So this issue is not a bug actually.
->/close
->
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-19T09:22:40Z
+### 2023-04-19T09:22:40Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/707#issuecomment-1514411444)
 
 Do you think our documentation around this could be improved? Feel free to submit a PR for that :)
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-04-19T12:32:27Z
+### 2023-04-19T12:32:27Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/707#issuecomment-1514655139)
 
 Okay! Thank you for your help! I will see if there's anything I can do to help the community.
 😆

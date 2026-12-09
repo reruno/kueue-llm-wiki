@@ -1,27 +1,31 @@
-# Issue #5779: Write a unit test to make sure `sliceState` is set to 0 between TAS fitting consecutive PodSets in a single Workload
-
-**Summary**: Write a unit test to make sure `sliceState` is set to 0 between TAS fitting consecutive PodSets in a single Workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5779
-
-**Last updated**: 2025-09-08T10:59:29Z
-
+---
+kind: issue
+number: 5779
+title: "Write a unit test to make sure `sliceState` is set to 0 between TAS fitting consecutive PodSets in a single Workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5779"
+state: closed
+state_reason: completed
+author: lchrzaszcz
+author_association: MEMBER
+created: 2025-06-26T09:53:37Z
+updated: 2025-09-08T10:59:29Z
+closed: 2025-09-08T10:59:29Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi", "vladikkuzn"]
+participants: ["lchrzaszcz", "mbobrovskyi", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6576]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@lchrzaszcz](https://github.com/lchrzaszcz)
-- **Created**: 2025-06-26T09:53:37Z
-- **Updated**: 2025-09-08T10:59:29Z
-- **Closed**: 2025-09-08T10:59:29Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi), [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 2
+# Issue #5779: Write a unit test to make sure `sliceState` is set to 0 between TAS fitting consecutive PodSets in a single Workload
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 Slice-level topology in Kueue TAS has been added recently:
@@ -36,12 +40,21 @@ It would be best to tackle [this](https://github.com/kubernetes-sigs/kueue/issue
 **Why is this needed**:
 As far as I know we had a hard to track bug connected with not resetting `state`, which is similar to `sliceState`. Given that, we should write a test for this as it is easy to break in the future.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-07-10T11:06:22Z
+- 2025-06-26T09:53:39Z · @lchrzaszcz labels: added `kind/cleanup`
+
+### 2025-07-10T11:06:22Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5779#issuecomment-3056962876)
+
+/assign
+
+- 2025-07-10T11:06:25Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-07-11T07:33:56Z · @lchrzaszcz referenced in kubernetes/org issue [#5696](https://github.com/kubernetes/org/issues/5696)
+
+### 2025-08-11T08:41:11Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5779#issuecomment-3173779994)
 
 /assign
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-08-11T08:41:11Z
-
-/assign
+- 2025-08-11T08:41:12Z · @k8s-ci-robot assigned @vladikkuzn
+- 2025-08-13T21:45:30Z · @vladikkuzn referenced in PR [#6576](https://github.com/kubernetes-sigs/kueue/pull/6576)
+- 2025-09-08T10:59:29Z · @k8s-ci-robot closed this (completed)

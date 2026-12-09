@@ -1,23 +1,29 @@
-# Issue #72: Ensure test cases are independent
-
-**Summary**: Ensure test cases are independent
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/72
-
-**Last updated**: 2023-02-07T13:19:03Z
-
+---
+kind: issue
+number: 72
+title: "Ensure test cases are independent"
+url: "https://github.com/kubernetes-sigs/kueue/issues/72"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-02-25T20:20:38Z
+updated: 2023-02-07T13:19:03Z
+closed: 2023-02-07T13:19:03Z
+labels: ["good first issue", "help wanted", "priority/backlog"]
+milestone: null
+assignees: ["shuheiktgw", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "shuheiktgw", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [262, 538]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-02-25T20:20:38Z
-- **Updated**: 2023-02-07T13:19:03Z
-- **Closed**: 2023-02-07T13:19:03Z
-- **Labels**: `good first issue`, `help wanted`, `priority/backlog`
-- **Assignees**: [@shuheiktgw](https://github.com/shuheiktgw), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 9
+# Issue #72: Ensure test cases are independent
 
 ## Description
 
@@ -37,82 +43,55 @@ And there are similar situations in the following, but it's more like a single c
 
 /priority backlog
 
-## Discussion
+## Timeline
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-03-09T01:25:04Z
+- 2022-02-25T20:20:40Z · @k8s-ci-robot labels: added `priority/backlog`
+
+### 2022-03-09T01:25:04Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1062459418)
 
 /help
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-03-09T01:25:05Z
+- 2022-03-09T01:25:05Z · @k8s-ci-robot (bot): @ahg-g: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any co… · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1062459429)
+- 2022-03-09T01:25:06Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
+- 2022-03-16T14:05:57Z · @alculquicondor referenced in PR [#104](https://github.com/kubernetes-sigs/kueue/pull/104)
 
-@ahg-g: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/72):
-
->/help
->/good-first-issue 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@shuheiktgw](https://github.com/shuheiktgw) — 2022-05-13T00:14:31Z
+### 2022-05-13T00:14:31Z · @shuheiktgw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1125535116)
 
 Let me work on this issue!
 /assign
 
-### Comment by [@shuheiktgw](https://github.com/shuheiktgw) — 2022-05-13T00:15:59Z
+- 2022-05-13T00:14:32Z · @k8s-ci-robot assigned @shuheiktgw
+
+### 2022-05-13T00:15:59Z · @shuheiktgw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1125535795)
 
 Seems like TestCacheCapacityOperations does not exist anyomre?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-05-13T15:15:18Z
+### 2022-05-13T15:15:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1126165919)
 
 It's now `TestCacheClusterQueueOperations`
 
-### Comment by [@shuheiktgw](https://github.com/shuheiktgw) — 2022-05-15T01:16:14Z
+- 2022-05-14T02:38:07Z · @shuheiktgw referenced in PR [#262](https://github.com/kubernetes-sigs/kueue/pull/262)
+
+### 2022-05-15T01:16:14Z · @shuheiktgw commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1126836908)
 
 Looks like the issue with TestCacheCapacityOperations (TestCacheClusterQueueOperations) was already resolved in https://github.com/kubernetes-sigs/kueue/pull/133 🙂  Looking into the scheduler integration test
 
-### Comment by [@shuheiktgw](https://github.com/shuheiktgw) — 2022-05-17T00:21:19Z
+### 2022-05-17T00:21:19Z · @shuheiktgw commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1128265233)
 
 I found the problem with the scheduler integration tests was resolved in https://github.com/kubernetes-sigs/kueue/pull/90
 I'm looking into snapshot_test.go next
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-01-05T20:30:24Z
+- 2022-05-24T00:24:30Z · @shuheiktgw referenced in PR [#269](https://github.com/kubernetes-sigs/kueue/pull/269)
+- 2022-05-26T13:23:24Z · @k8s-ci-robot closed this (completed)
+
+### 2023-01-05T20:30:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1372709532)
 
 /reopen
 /assign
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-01-05T20:30:28Z
-
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1372709532):
-
->/reopen
->/assign
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-01-05T20:30:26Z · @k8s-ci-robot assigned @tenzen-y
+- 2023-01-05T20:30:28Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/72#issuecomment-1372709594)
+- 2023-01-05T20:30:28Z · @k8s-ci-robot reopened this
+- 2023-01-30T15:56:00Z · @tenzen-y referenced in PR [#538](https://github.com/kubernetes-sigs/kueue/pull/538)
+- 2023-02-07T13:19:04Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #1369: Flaky job controller integration test
-
-**Summary**: Flaky job controller integration test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1369
-
-**Last updated**: 2023-12-05T01:09:02Z
-
+---
+kind: issue
+number: 1369
+title: "Flaky job controller integration test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1369"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2023-11-27T11:38:48Z
+updated: 2023-12-05T01:09:02Z
+closed: 2023-12-05T01:09:02Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "PBundyra", "stuton", "tenzen-y", "trasc"]
+mentioned: ["stuton"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1400]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2023-11-27T11:38:48Z
-- **Updated**: 2023-12-05T01:09:02Z
-- **Closed**: 2023-12-05T01:09:02Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 8
+# Issue #1369: Flaky job controller integration test
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Job controller partial admission integration test failed
@@ -48,38 +48,51 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2023-11-27T11:40:39Z
+- 2023-11-27T11:38:48Z · @PBundyra labels: added `kind/bug`
+
+### 2023-11-27T11:40:39Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1827667762)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-01T01:12:56Z
+- 2023-11-27T11:40:41Z · @k8s-ci-robot labels: added `kind/flake`
+- 2023-12-01T01:12:26Z · @tenzen-y referenced in issue [#1389](https://github.com/kubernetes-sigs/kueue/issues/1389)
+
+### 2023-12-01T01:12:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1835242417)
 
 This flaky test happened: https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1252/pull-kueue-test-integration-main/1730371464466534400
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-01T14:48:02Z
+### 2023-12-01T14:48:02Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1836238955)
 
 @stuton can you take a look?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-01T14:49:01Z
+### 2023-12-01T14:49:01Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1836240600)
 
 Also failed in periodic tests https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-integration-main/1729168625044033536
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-12-01T14:53:33Z
+### 2023-12-01T14:53:33Z · @stuton commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1836253208)
 
 > @stuton can you take a look?
 
 yes, sure
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-01T15:38:23Z
+### 2023-12-01T15:38:23Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1836322639)
 
 /assign stuton
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-04T15:00:16Z
+- 2023-12-01T15:38:26Z · @k8s-ci-robot assigned @stuton
+
+### 2023-12-04T15:00:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1838827727)
 
 /assign trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-04T15:00:27Z
+- 2023-12-04T15:00:18Z · @k8s-ci-robot assigned @trasc
+
+### 2023-12-04T15:00:27Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1369#issuecomment-1838828076)
 
 /unassign stuton
+
+- 2023-12-04T15:00:30Z · @k8s-ci-robot unassigned @stuton
+- 2023-12-04T16:25:05Z · @trasc referenced in PR [#1400](https://github.com/kubernetes-sigs/kueue/pull/1400)
+- 2023-12-05T01:09:02Z · @k8s-ci-robot closed this (completed)

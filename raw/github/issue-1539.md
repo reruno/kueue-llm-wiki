@@ -1,30 +1,34 @@
-# Issue #1539: Release v0.5.2
-
-**Summary**: Release v0.5.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1539
-
-**Last updated**: 2024-01-18T22:50:53Z
-
+---
+kind: issue
+number: 1539
+title: "Release v0.5.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1539"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-01-02T19:51:13Z
+updated: 2024-01-18T22:50:53Z
+closed: 2024-01-18T22:50:51Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "tenzen-y"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-01-02T19:51:13Z
-- **Updated**: 2024-01-18T22:50:53Z
-- **Closed**: 2024-01-18T22:50:51Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 11
+# Issue #1539: Release v0.5.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -56,10 +60,10 @@ Please do not remove items from the checklist
       to production: https://github.com/kubernetes/k8s.io/pull/6292
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [Github releases page](https://github.com/kubernetes-sigs/kueue/releases).
-      Link: <!-- example https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0 -->
+      Link: 
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] Update the below files with respective values in `main` branch : 
   - Latest version in `README.md`
   - Release notes in the `CHANGELOG`
@@ -73,10 +77,9 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.5.1`:
@@ -95,61 +98,56 @@ Changes since `v0.5.1`:
 - Webhooks are served in non-leading replicas (#1511, @astefanutti)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-02T19:51:24Z
+- 2024-01-02T19:51:13Z · @tenzen-y assigned @alculquicondor
+- 2024-01-02T19:51:14Z · @tenzen-y assigned @ahg-g
+- 2024-01-02T19:51:14Z · @tenzen-y assigned @tenzen-y
+
+### 2024-01-02T19:51:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1874475769)
 
 cc @alculquicondor
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-04T09:11:56Z
+### 2024-01-04T09:11:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1876750382)
 
 We're waiting for https://github.com/kubernetes-sigs/kueue/pull/1523.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-11T13:34:59Z
+### 2024-01-11T13:34:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1887175852)
 
 Also, we're waiting for #1567.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-15T16:31:53Z
+### 2024-01-15T16:31:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1892480695)
 
 All waiting PRs were done.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-15T18:58:04Z
+### 2024-01-15T18:58:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1892650674)
 
 I want to add #1585
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-16T04:59:47Z
+### 2024-01-16T04:59:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1893072829)
 
 > I want to add #1585
 
 It makes sense.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-18T18:42:42Z
+### 2024-01-18T18:42:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1899020998)
 
 All required PRs are completed.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-18T19:16:20Z
+### 2024-01-18T19:16:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1899065562)
 
 I updated the release-note.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-18T19:25:22Z
+### 2024-01-18T19:25:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1899077358)
 
 Release notes LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-18T22:50:48Z
+- 2024-01-18T20:25:43Z · @tenzen-y referenced in kubernetes/k8s.io PR [#6292](https://github.com/kubernetes/k8s.io/pull/6292)
+- 2024-01-18T20:54:43Z · @tenzen-y referenced in PR [#1613](https://github.com/kubernetes-sigs/kueue/pull/1613)
+
+### 2024-01-18T22:50:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1899344662)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-18T22:50:52Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1899344662):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-01-18T22:50:52Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1539#issuecomment-1899344725)
+- 2024-01-18T22:50:52Z · @k8s-ci-robot closed this (completed)

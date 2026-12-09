@@ -1,30 +1,31 @@
-# Issue #3028: Flaky Test: MultiKueue when Creating a multikueue admission check Should run a MPIJob on worker if admitted.
-
-**Summary**: Flaky Test: MultiKueue when Creating a multikueue admission check Should run a MPIJob on worker if admitted.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3028
-
-**Last updated**: 2024-09-12T08:21:14Z
-
+---
+kind: issue
+number: 3028
+title: "Flaky Test: MultiKueue when Creating a multikueue admission check Should run a MPIJob on worker if admitted."
+url: "https://github.com/kubernetes-sigs/kueue/issues/3028"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-09-12T02:46:23Z
+updated: 2024-09-12T08:21:14Z
+closed: 2024-09-12T08:21:14Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3029]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-09-12T02:46:23Z
-- **Updated**: 2024-09-12T08:21:14Z
-- **Closed**: 2024-09-12T08:21:14Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #3028: Flaky Test: MultiKueue when Creating a multikueue admission check Should run a MPIJob on worker if admitted.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -73,3 +74,11 @@ This happens after https://github.com/kubernetes-sigs/kueue/pull/2880.
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2024-09-12T02:46:23Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-09-12T02:46:26Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-09-12T02:47:12Z · @mbobrovskyi referenced in PR [#3027](https://github.com/kubernetes-sigs/kueue/pull/3027)
+- 2024-09-12T04:57:03Z · @mbobrovskyi referenced in PR [#3029](https://github.com/kubernetes-sigs/kueue/pull/3029)
+- 2024-09-12T08:21:14Z · @k8s-ci-robot closed this (completed)

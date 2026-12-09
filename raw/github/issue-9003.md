@@ -1,23 +1,29 @@
-# Issue #9003: SanitizePodSets feature only work on containers but not on init containers
-
-**Summary**: SanitizePodSets feature only work on containers but not on init containers
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9003
-
-**Last updated**: 2026-02-11T14:46:05Z
-
+---
+kind: issue
+number: 9003
+title: "SanitizePodSets feature only work on containers but not on init containers"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9003"
+state: closed
+state_reason: completed
+author: "monabil08"
+author_association: CONTRIBUTOR
+created: 2026-02-05T12:01:21Z
+updated: 2026-02-11T14:46:05Z
+closed: 2026-02-11T14:46:05Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["monabil08"]
+participants: ["mimowo", "monabil08"]
+mentioned: ["mbobrovskyi", "monabil08"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9118]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@monabil08](https://github.com/monabil08)
-- **Created**: 2026-02-05T12:01:21Z
-- **Updated**: 2026-02-11T14:46:05Z
-- **Closed**: 2026-02-11T14:46:05Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@monabil08](https://github.com/monabil08)
-- **Comments**: 3
+# Issue #9003: SanitizePodSets feature only work on containers but not on init containers
 
 ## Description
 
@@ -45,17 +51,23 @@ From [the code](https://github.com/kubernetes-sigs/kueue/blob/7210ffd8e5ed4e7a0b
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@monabil08](https://github.com/monabil08) — 2026-02-05T12:01:45Z
+- 2026-02-05T12:01:23Z · @monabil08 labels: added `kind/bug`
+
+### 2026-02-05T12:01:45Z · @monabil08 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9003#issuecomment-3853199052)
 
 Happy to work on a fix if a member can confirm this as a bug.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-05T12:33:54Z
+### 2026-02-05T12:33:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9003#issuecomment-3853361253)
 
 Oh yes, I think this is a bug we missed. Feel free to go ahead with the fix 👍 
 cc @mbobrovskyi
 
-### Comment by [@monabil08](https://github.com/monabil08) — 2026-02-05T13:07:59Z
+### 2026-02-05T13:07:59Z · @monabil08 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9003#issuecomment-3853543090)
 
 /assign @monabil08
+
+- 2026-02-05T13:08:02Z · @k8s-ci-robot assigned @monabil08
+- 2026-02-11T11:20:26Z · @monabil08 referenced in PR [#9118](https://github.com/kubernetes-sigs/kueue/pull/9118)
+- 2026-02-11T14:46:05Z · @k8s-ci-robot closed this (completed)

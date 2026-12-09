@@ -1,23 +1,29 @@
-# Issue #2491: Add a metric that tracks the number of preemptions issued by a ClusterQueue
-
-**Summary**: Add a metric that tracks the number of preemptions issued by a ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2491
-
-**Last updated**: 2024-07-18T14:16:55Z
-
+---
+kind: issue
+number: 2491
+title: "Add a metric that tracks the number of preemptions issued by a ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2491"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-06-27T14:31:31Z
+updated: 2024-07-18T14:16:55Z
+closed: 2024-07-18T14:16:55Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["alculquicondor", "trasc", "vladikkuzn"]
+mentioned: ["vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2538]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-06-27T14:31:31Z
-- **Updated**: 2024-07-18T14:16:55Z
-- **Closed**: 2024-07-18T14:16:55Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 6
+# Issue #2491: Add a metric that tracks the number of preemptions issued by a ClusterQueue
 
 ## Description
 
@@ -41,17 +47,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-27T14:31:38Z
+- 2024-06-27T14:31:32Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-06-27T14:31:38Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2491#issuecomment-2194891993)
 
 /assign @vladikkuzn
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-02T15:19:22Z
+- 2024-06-27T14:31:40Z · @k8s-ci-robot assigned @vladikkuzn
+
+### 2024-07-02T15:19:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2491#issuecomment-2203506943)
 
 To clarify, this counter should increment for every workload that is preempted.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-03T05:59:33Z
+### 2024-07-03T05:59:33Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2491#issuecomment-2205158203)
 
 In this case we can just extend 
 
@@ -59,7 +69,7 @@ https://github.com/kubernetes-sigs/kueue/blob/1d849aa016c8d3672adb3afcddedc23527
 
 and add an additional label for the preemption scope.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-03T11:50:02Z
+### 2024-07-03T11:50:02Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2491#issuecomment-2205893364)
 
 Yes, indeed, that would be useful.
 
@@ -67,12 +77,15 @@ But this counter is from the point-of-view of the preemptee CQ.
 
 The request is from the point-of-view of the preemptor CQ.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-03T12:29:31Z
+### 2024-07-03T12:29:31Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2491#issuecomment-2205963662)
 
 ...  that is a bit different , so count the preemptees but group but group by the preemptor's CQ name. We could ad yet another metric label "preemptor_cluster_queue" but we can end up creating too many metric data-points.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-03T14:17:50Z
+### 2024-07-03T14:17:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2491#issuecomment-2206248413)
 
 Preemption is one of the few actions that involves two entities.
 We could also have one metric that has both clusterqueues as labels, but that could cause explosion of cardinality.
 Having one for each side sounds like a reasonable compromise.
+
+- 2024-07-05T09:07:55Z · @vladikkuzn referenced in PR [#2538](https://github.com/kubernetes-sigs/kueue/pull/2538)
+- 2024-07-18T14:16:55Z · @k8s-ci-robot closed this (completed)

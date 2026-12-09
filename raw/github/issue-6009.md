@@ -1,27 +1,31 @@
-# Issue #6009: Update updateCohortTreeResources to use updateCohortTreeResourcesIfNoCycle when error silenced
-
-**Summary**: Update updateCohortTreeResources to use updateCohortTreeResourcesIfNoCycle when error silenced
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6009
-
-**Last updated**: 2025-07-21T08:12:28Z
-
+---
+kind: issue
+number: 6009
+title: "Update updateCohortTreeResources to use updateCohortTreeResourcesIfNoCycle when error silenced"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6009"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-07-17T20:55:15Z
+updated: 2025-07-21T08:12:28Z
+closed: 2025-07-21T08:12:28Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["amy"]
+participants: ["amy"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6032]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-07-17T20:55:15Z
-- **Updated**: 2025-07-21T08:12:28Z
-- **Closed**: 2025-07-21T08:12:28Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@amy](https://github.com/amy)
-- **Comments**: 1
+# Issue #6009: Update updateCohortTreeResources to use updateCohortTreeResourcesIfNoCycle when error silenced
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 Update updateCohortTreeResources to use updateCohortTreeResourcesIfNoCycle when error silenced
@@ -31,8 +35,15 @@ Context here: https://github.com/kubernetes-sigs/kueue/pull/5985#discussion_r221
 
 Dependent on https://github.com/kubernetes-sigs/kueue/pull/5985 to merge
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-17T20:55:22Z
+- 2025-07-17T20:55:16Z · @amy labels: added `kind/cleanup`
+
+### 2025-07-17T20:55:22Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6009#issuecomment-3085443954)
 
 /assign
+
+- 2025-07-17T20:55:24Z · @k8s-ci-robot assigned @amy
+- 2025-07-18T21:47:27Z · @amy referenced in PR [#6032](https://github.com/kubernetes-sigs/kueue/pull/6032)
+- 2025-07-21T08:12:28Z · @k8s-ci-robot closed this (completed)
+- 2025-07-24T02:44:28Z · @amy referenced in kubernetes/org issue [#5727](https://github.com/kubernetes/org/issues/5727)

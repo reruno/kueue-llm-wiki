@@ -1,27 +1,31 @@
-# Issue #8526: [MultiKueue] Support Long running services
-
-**Summary**: [MultiKueue] Support Long running services
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8526
-
-**Last updated**: 2026-06-16T12:01:29Z
-
+---
+kind: issue
+number: 8526
+title: "[MultiKueue] Support Long running services"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8526"
+state: closed
+state_reason: not_planned
+author: ravisantoshgudimetla
+author_association: MEMBER
+created: 2026-01-12T06:18:49Z
+updated: 2026-07-16T12:10:52Z
+closed: 2026-07-16T12:10:51Z
+labels: ["kind/feature", "lifecycle/rotten", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["mimowo", "olekzabl", "ravisantoshgudimetla"]
+mentioned: ["mwielgus", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ravisantoshgudimetla](https://github.com/ravisantoshgudimetla)
-- **Created**: 2026-01-12T06:18:49Z
-- **Updated**: 2026-06-16T12:01:29Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #8526: [MultiKueue] Support Long running services
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 When a serving workload needs to move clusters (e.g., GPU type change), Multi-Kueue immediately deletes the old serving when quota moves, causing a service gap until the new serving is ready in the target cluster.
@@ -50,52 +54,23 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-12T08:13:57Z
+- 2026-01-12T06:18:50Z · @ravisantoshgudimetla labels: added `kind/feature`
+
+### 2026-01-12T08:13:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8526#issuecomment-3737340349)
 
 cc @mwielgus @mwysokin
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:50:39Z
+### 2026-02-16T10:50:39Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8526#issuecomment-3907771322)
 
 /area multikueue
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-17T11:20:52Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-16T12:01:26Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-02-16T10:50:41Z · @k8s-ci-robot labels: added `area/multikueue`
+- 2026-05-17T11:20:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8526#issuecomment-4470413712)
+- 2026-05-17T11:20:55Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-16T12:01:26Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8526#issuecomment-4718492964)
+- 2026-06-16T12:01:28Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-16T12:10:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/8526#issuecomment-4991655553)
+- 2026-07-16T12:10:52Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/8526#issuecomment-4991656666)
+- 2026-07-16T12:10:52Z · @kubernetes-prow closed this (not_planned)

@@ -1,23 +1,29 @@
-# Issue #2208: Deleted Pending Pods count as active in Pod Groups
-
-**Summary**: Deleted Pending Pods count as active in Pod Groups
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2208
-
-**Last updated**: 2024-05-17T14:54:22Z
-
+---
+kind: issue
+number: 2208
+title: "Deleted Pending Pods count as active in Pod Groups"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2208"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-15T20:29:24Z
+updated: 2024-05-17T14:54:22Z
+closed: 2024-05-17T14:54:22Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2212]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-15T20:29:24Z
-- **Updated**: 2024-05-17T14:54:22Z
-- **Closed**: 2024-05-17T14:54:22Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #2208: Deleted Pending Pods count as active in Pod Groups
 
 ## Description
 
@@ -49,8 +55,14 @@ A replacement Pod for a Pod that never got scheduled should be allowed to run
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-15T20:29:38Z
+- 2024-05-15T20:29:24Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-05-15T20:29:38Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2208#issuecomment-2113403050)
 
 /assign @trasc
+
+- 2024-05-15T20:29:39Z · @k8s-ci-robot assigned @trasc
+- 2024-05-16T16:44:41Z · @trasc referenced in PR [#2212](https://github.com/kubernetes-sigs/kueue/pull/2212)
+- 2024-05-17T14:54:23Z · @k8s-ci-robot closed this (completed)

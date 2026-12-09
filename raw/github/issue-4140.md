@@ -1,23 +1,29 @@
-# Issue #4140: [Flaky test]  TopologyAwareScheduling when Creating a Pod requesting TAS should admit a single Pod via TAS
-
-**Summary**: [Flaky test]  TopologyAwareScheduling when Creating a Pod requesting TAS should admit a single Pod via TAS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4140
-
-**Last updated**: 2025-08-07T08:29:30Z
-
+---
+kind: issue
+number: 4140
+title: "[Flaky test]  TopologyAwareScheduling when Creating a Pod requesting TAS should admit a single Pod via TAS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4140"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-02-03T16:10:05Z
+updated: 2025-08-07T08:29:30Z
+closed: 2025-08-07T08:29:29Z
+labels: ["kind/bug", "lifecycle/stale", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "nasedil"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 36
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-02-03T16:10:05Z
-- **Updated**: 2025-08-07T08:29:30Z
-- **Closed**: 2025-08-07T08:29:29Z
-- **Labels**: `kind/bug`, `lifecycle/stale`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 36
+# Issue #4140: [Flaky test]  TopologyAwareScheduling when Creating a Pod requesting TAS should admit a single Pod via TAS
 
 ## Description
 
@@ -60,17 +66,25 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/tas_test.
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-03T16:10:16Z
+- 2025-02-03T16:10:05Z · @mimowo labels: added `kind/bug`
+- 2025-02-03T16:10:09Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-02-03T16:10:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2631440651)
 
 cc @mbobrovskyi PTAL
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-04T13:16:38Z
+- 2025-02-03T16:13:57Z · @mimowo referenced in PR [#4131](https://github.com/kubernetes-sigs/kueue/pull/4131)
+
+### 2025-03-04T13:16:38Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2697547356)
 
 /assign
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T09:59:27Z
+- 2025-03-04T13:16:39Z · @k8s-ci-robot assigned @nasedil
+- 2025-03-04T15:04:55Z · @nasedil referenced in PR [#4475](https://github.com/kubernetes-sigs/kueue/pull/4475)
+
+### 2025-03-06T09:59:27Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2703364564)
 
 I've tried to reproduce locally 30 times using the following script:
 ```
@@ -89,7 +103,7 @@ fi
 ```
 and then again 100 times while running `stress --cpu 90`, but so far no failures
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T10:18:31Z
+### 2025-03-06T10:18:31Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2703413312)
 
 You can try to add --race to GINKGO_ARGS, but not sure this will change it much. Might be a tough one as I haven't seen it repeat.
 
@@ -97,18 +111,18 @@ I would suggest to also explore the logs related to the pods from artifacts. Fir
 
 EDIT: and grep Kueue logs related to the pod. Feel free to post them in a comment.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T13:24:57Z
+### 2025-03-06T13:24:57Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2703847898)
 
 Is there a way to download the logs from artifact page like that: https://gcsweb.k8s.io/gcs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4131/pull-kueue-test-e2e-main-1-31/1886439313864921088/ ? Instead of looking at them in browser
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T13:40:42Z
+### 2025-03-06T13:40:42Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2703885444)
 
 probably there is a way to download them as a package, but what I normally do is downloading the files I'm interested in one-by-one with curl, eg.:
 ```
 curl -Lv https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4131/pull-kueue-test-e2e-main-1-31/1886439313864921088/artifacts/run-test-e2e-1.31.0/kind-control-plane/pods/kube-system_kube-apiserver-kind-control-plane_279a78e3b8722226a896e74ee09ca078/kube-apiserver/0.log.20250203-155314 -oapiserver.log
 ```
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T13:41:20Z
+### 2025-03-06T13:41:20Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2703886943)
 
 there is no mention of "test-pod" in apiserver container log https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4131/pull-kueue-test-e2e-main-1-31/1886439313864921088/artifacts/run-test-e2e-1.31.0/kind-control-plane/containers/kube-apiserver-kind-control-plane_kube-system_kube-apiserver-8777d7573967876827dabd8bbdffee29b0d782120253f6c089291eec7d678a66.log
 
@@ -178,7 +192,7 @@ there are 2 mentions in kube scheduler pod log https://storage.googleapis.com/ku
 2025-02-03T15:52:14.346048023Z stderr F I0203 15:52:14.345818       1 eventhandlers.go:201] "Delete event for unscheduled pod" pod="e2e-tas-fmr5x/test-pod"
 ```
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T14:23:12Z
+### 2025-03-06T14:23:12Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2703996787)
 
 Also there is no mention in kube controller manager https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4131/pull-kueue-test-e2e-main-1-31/1886439313864921088/artifacts/run-test-e2e-1.31.0/kind-control-plane/pods/kube-system_kube-controller-manager-kind-control-plane_a97c8ce14f20fa592e2406d83f45cd81/kube-controller-manager/0.log
 
@@ -187,17 +201,17 @@ only found 1 namespace-related match (grep by `e2e-tas-fmr5x`) :
 2025-02-03T15:52:25.607263592Z stderr F I0203 15:52:25.607093       1 namespace_controller.go:187] "Namespace has been deleted" logger="namespace-controller" namespace="e2e-tas-fmr5x"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T15:47:55Z
+### 2025-03-06T15:47:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704233080)
 
 It seems the pod was never scheduled, wondering if this might be because there was no availbale node, or the scheduling gate was not deleted. Can you also grep the Kueue logs?
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T16:09:58Z
+### 2025-03-06T16:09:58Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704295203)
 
 > It seems the pod was never scheduled, wondering if this might be because there was no availbale node, or the scheduling gate was not deleted. Can you also grep the Kueue logs?
 
 can you clarify what kind of Kueue logs to grep?  There are no log containers or pods that have "Kueue" in its name, and if I grep `Kueue` there are quite many matches.  Also quite many matches when I grep `cluster-queue`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T16:16:37Z
+### 2025-03-06T16:16:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704312918)
 
 Sure, Kueue (kueue-controller-manager) runs as a regular Pod on a worker node (it is not part of the control-plane). 
 What complicates debugging slightly is that we have 2 Kueue replicas running in the e2e tests, but only one of them is active (processing requests). The other is just in "stand by" mode and should have minimal logging.
@@ -207,7 +221,7 @@ another for the replica: https://storage.googleapis.com/kubernetes-ci-logs/pr-lo
 
 another replica is on kind-worker2.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T16:27:57Z
+### 2025-03-06T16:27:57Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704341645)
 
 Actually, what is the difference between container and pod logs, in context of the test?
 
@@ -284,21 +298,21 @@ $ grep "test-pod" ./worker2-kueue-controller-manager.log
 2025-02-03T15:52:14.321043216Z stderr F 2025-02-03T15:52:14.320822652Z	LEVEL(-2)	tas/topology_ungater.go:151	Reconcile Topology Ungater	{"controller": "tas-topology-ungater", "controllerGroup": "kueue.x-k8s.io", "controllerKind": "Workload", "Workload": {"name":"pod-test-pod-abd90","namespace":"e2e-tas-fmr5x"}, "namespace": "e2e-tas-fmr5x", "name": "pod-test-pod-abd90", "reconcileID": "1afbae49-c3bc-4754-b04d-8c8937093adf", "workload": "e2e-tas-fmr5x/pod-test-pod-abd90"}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T16:34:59Z
+### 2025-03-06T16:34:59Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704359026)
 
 I think this is quite interesting and a couple of lines look suspicious. In particular the line saying the ClustrQueue is inactive. Maybe this is a race condition. In some other tests we wait explicitly for the CQ to be active. Compra if this line is present in the analogous successful run. I believe this might be one of the first lines were the fail and success runs diverge but worth diffing them.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T16:41:31Z
+### 2025-03-06T16:41:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704374742)
 
 Another thing drawing attention is the 10s gap in logs. Looks like the test timeout, does it correlate with test logs?
 
 in that case maybe we should just increase to LongTineout. This is what we mostly do in E2e tests, because lower down the logs suggest the workload was successfully admitted.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T17:05:47Z
+### 2025-03-06T17:05:47Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704435221)
 
 I checked to tests so far with `grep "test-pod" ./0.log | grep "inadmissible"` and so far no matches
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T17:09:17Z
+### 2025-03-06T17:09:17Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704443753)
 
 > Another thing drawing attention is the 10s gap in logs. Looks like the test timeout, does it correlate with test logs?
 
@@ -318,18 +332,17 @@ and inadmissible workloads are 10s before that:
 2025-02-03T15:52:14.2933964Z stderr F 2025-02-03T15:52:14.292908762Z	LEVEL(-2)	scheduler	scheduler/scheduler.go:505	Workload successfully admitted and assigned flavors	{"schedulingCycle": 1, "workload": {"name":"pod-test-pod-abd90","namespace":"e2e-tas-fmr5x"}, "clusterQueue": {"name":"cluster-queue"}, "assignments": [{"name":"main","flavors":{"cpu":"on-demand","memory":"on-demand"},"resourceUsage":{"cpu":"100m","memory":"100Mi"},"count":1,"topologyAssignment":{"levels":["kubernetes.io/hostname"],"domains":[{"values":["kind-worker"],"count":1}]}}]}
 ```
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T17:16:32Z
+### 2025-03-06T17:16:32Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704460483)
 
 I also can see in logs that it was admitted at the end, the difference between the last log line and the first is slightly less than 10 seconds (15:52:04.652 to 15:52:14.320).  Does it mean it almost passed but it was too late for test check?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T17:16:44Z
+### 2025-03-06T17:16:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704460966)
 
 Yeah, so it seems this Cluster inactive is a sign of things going wrong. But it seems the CQ got active at some point as the workload was admitted. I would speculate it got active due to the test starting to delete in After each. So it seems there might be some very rare race condition when the CQ gets stuck in the inactive state 
 
 So I think the next step would be to grep logs not for the Pod, because the issue started earlier, but for the controllers responsible for TAS, that is ClustrQueue, tas_resource_flavor and topology.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T17:36:43Z
-
+### 2025-03-06T17:36:43Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704518638)
 
 tas-resource-flavor-controller logs:
 ```
@@ -366,11 +379,11 @@ TopologyAwareScheduling when Creating a Job requesting TAS should admit a Job vi
 ------------------------------
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T17:43:45Z
+### 2025-03-06T17:43:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704535789)
 
 yeah, from when the test started till the 10s gap.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-06T19:18:33Z
+### 2025-03-06T19:18:33Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2704736322)
 
 Here are the tas-topology-controller logs:
 ```
@@ -434,7 +447,7 @@ Here are ClusterQueue logs:
 2025-02-03T15:52:14.578350517Z stderr F 2025-02-03T15:52:14.578179594Z	LEVEL(-2)	cluster-queue-reconciler	core/clusterqueue_controller.go:323	Cleared resource metrics for deleted ClusterQueue.	{"clusterQueue": {"name":"cluster-queue"}}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-07T07:51:24Z
+### 2025-03-07T07:51:24Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2705763826)
 
 Thank you for digging down the logs! This one seems quite rare and tough to understand, but important. 
 
@@ -461,7 +474,7 @@ To reproduce, one way is to inject time.Sleep(X seconds) into the first line of 
 
 However, the suggestion is still speculative, so take it with caution :)
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-07T08:18:18Z
+### 2025-03-07T08:18:18Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2705810069)
 
 resourceflavor_controller logs:
 ```
@@ -480,7 +493,7 @@ resourceflavor_controller logs:
 2025-02-03T15:52:14.84737427Z stderr F 2025-02-03T15:52:14.847138636Z	LEVEL(-2)	resourceflavor-reconciler	core/resourceflavor_controller.go:153	ResourceFlavor delete event	{"resourceFlavor": {"name":"on-demand"}}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-07T08:35:19Z
+### 2025-03-07T08:35:19Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2705842984)
 
 Notice that in the topology controller we didn't see this logged: https://github.com/kubernetes-sigs/kueue/blob/62f4b2c80899c771a4d8621a9b7c1c9a99e34477/pkg/controller/tas/topology_controller.go#L155.
 
@@ -490,7 +503,7 @@ This suggests that we called NotifyTopologyUpdateWatchers, but it didn't trigger
 
 Wondering how to repro / confirm reliably.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-07T09:02:52Z
+### 2025-03-07T09:02:52Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2705900554)
 
 I injected delays in the order they happened in the logs above, and it failed: https://github.com/kubernetes-sigs/kueue/pull/4475#issuecomment-2705877788
 
@@ -501,7 +514,7 @@ I injected delays in the order they happened in the logs above, and it failed: h
 
 EDIT:  but also the other tests are failing, including integration tests
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-07T09:13:08Z
+### 2025-03-07T09:13:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2705922907)
 
 Right, which is a sign some other tests are also timing sensitive. 
 
@@ -509,7 +522,7 @@ However, this particular TAS test didn't fail, or any other TAS. So focusing on 
 
 TBH Im not sure what needs to be the order of events yet to repro this. Something else also might be relevant here is hard to control from our code, which is the controller runtime caches which are responsible for serving clients calls to List, eg. in topology controller when we list resource flavors. These caches have their own delays.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-07T11:58:47Z
+### 2025-03-07T11:58:47Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2706271834)
 
 > Notice that in the topology controller we didn't see this logged:
 https://github.com/kubernetes-sigs/kueue/blob/62f4b2c80899c771a4d8621a9b7c1c9a99e34477/pkg/controller/tas/topology_controller.go#L155
@@ -518,23 +531,23 @@ I checked logs from successful run https://prow.k8s.io/view/gs/kubernetes-ci-log
 
 Also ran more local tests with different combinations of delays, no failures so far.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-07T13:15:38Z
+### 2025-03-07T13:15:38Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2706431455)
 
 I also cannot find any lines that match `tas-resource-flavor-controller` in logs from the successful run.  Do you know what might be the reason?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-07T13:24:18Z
+### 2025-03-07T13:24:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2706449108)
 
 > I also cannot find any lines that match tas-resource-flavor-controller in logs from the successful run. Do you know what might be the reason?
 
 Hm, grepping by `tas/resource_flavor.go` gives results in this [file](https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4475/pull-kueue-test-e2e-main-1-31/1897218139498745856/artifacts/run-test-e2e-singlecluster-1.31.0/kind-worker2/pods/kueue-system_kueue-controller-manager-5d5b5785bb-kpkpg_fda6bb92-0d9a-4dc3-90dc-a119b66d9783/manager/0.log)
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-07T14:29:17Z
+### 2025-03-07T14:29:17Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2706588400)
 
 I've realized it's better to compare to logs from a successful run from the same commit, like https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4131/pull-kueue-test-e2e-main-1-31/1886444172156604416/artifacts/run-test-e2e-1.31.0/kind-worker/pods/kueue-system_kueue-controller-manager-778456579-nqrgl_1fa2fe13-4762-407e-b760-f5a31060fe20/manager/0.log
 
 Then same events are logged and line numbers in logs are the same.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-07T14:46:39Z
+### 2025-03-07T14:46:39Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2706631911)
 
 Here are logs from successful run, maybe it could be useful:
 ```
@@ -662,50 +675,22 @@ or with removed lines related to workload, expectations and local queues:
 2025-02-03T16:07:11.647506388Z stderr F 2025-02-03T16:07:11.647300597Z	LEVEL(-2)	cluster-queue-reconciler	core/clusterqueue_controller.go:341	ClusterQueue update event	{"clusterQueue": {"name":"cluster-queue"}}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-07T14:53:37Z
+### 2025-03-07T14:53:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2706651513)
 
 What could be useful is to restrict the successful logs only to the flaky test. Similarly, show the kueue logs for a failed run from the controllers, but only. Then, maybe diffing them would reveal something useful.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-04-09T18:33:35Z
+### 2025-04-09T18:33:35Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-2790601941)
 
 /unassign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-08T19:22:45Z
+- 2025-04-09T18:33:39Z · @k8s-ci-robot unassigned @nasedil
+- 2025-07-08T19:22:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-3050059877)
+- 2025-07-08T19:22:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-07T08:29:24Z
+### 2025-08-07T08:29:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-3163075653)
 
 /close 
 I think this is likely a race condition already solved by https://github.com/kubernetes-sigs/kueue/pull/5309. I haven't seen it since then. Let's re-open if this repeats.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-07T08:29:30Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-3163075653):
-
->/close 
->I think this is likely a race condition already solved by https://github.com/kubernetes-sigs/kueue/pull/5309. I haven't seen it since then. Let's re-open if this repeats.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-07T08:29:29Z · @k8s-ci-robot closed this (completed)
+- 2025-08-07T08:29:30Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4140#issuecomment-3163076107)

@@ -1,23 +1,29 @@
-# Issue #8081: Investigation: check scheduler performance when there are many workloads
-
-**Summary**: Investigation: check scheduler performance when there are many workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8081
-
-**Last updated**: 2025-12-05T14:05:59Z
-
+---
+kind: issue
+number: 8081
+title: "Investigation: check scheduler performance when there are many workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8081"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-04T16:56:39Z
+updated: 2025-12-05T14:05:59Z
+closed: 2025-12-05T14:05:58Z
+labels: []
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mwielgus", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-04T16:56:39Z
-- **Updated**: 2025-12-05T14:05:59Z
-- **Closed**: 2025-12-05T14:05:58Z
-- **Labels**: _none_
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 4
+# Issue #8081: Investigation: check scheduler performance when there are many workloads
 
 ## Description
 
@@ -31,32 +37,23 @@ Question: do we send another request to update the Workload-X, or we just skip t
 
 The ask comes to better understand if we could improve performance on large scale deployments where we have 10k workloads, and constant inflow of new workloads, so "requeue" is called almost all the time, and workloads are constantly re-evaluated.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-04T16:56:48Z
+### 2025-12-04T16:56:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8081#issuecomment-3613236931)
 
 cc @mbobrovskyi @PBundyra @mwielgus
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-05T11:20:41Z
+### 2025-12-05T11:20:41Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8081#issuecomment-3616462406)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T14:05:53Z
+- 2025-12-05T11:20:43Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-12-05T13:49:25Z · @mimowo referenced in issue [#8095](https://github.com/kubernetes-sigs/kueue/issues/8095)
+
+### 2025-12-05T14:05:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8081#issuecomment-3617064259)
 
 /close 
 as we have more generic https://github.com/kubernetes-sigs/kueue/issues/8095
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-05T14:05:59Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8081#issuecomment-3617064259):
-
->/close 
->as we have more generic https://github.com/kubernetes-sigs/kueue/issues/8095
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-05T14:05:58Z · @k8s-ci-robot closed this (completed)
+- 2025-12-05T14:05:59Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8081#issuecomment-3617064584)

@@ -1,27 +1,31 @@
-# Issue #3263: Can the event type in insufficient resource wait situations be changed from `Normal` to `Warning`?
-
-**Summary**: Can the event type in insufficient resource wait situations be changed from `Normal` to `Warning`?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3263
-
-**Last updated**: 2024-10-18T14:35:05Z
-
+---
+kind: issue
+number: 3263
+title: "Can the event type in insufficient resource wait situations be changed from `Normal` to `Warning`?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3263"
+state: closed
+state_reason: completed
+author: "kebe7jun"
+author_association: CONTRIBUTOR
+created: 2024-10-18T10:30:08Z
+updated: 2024-10-18T14:35:05Z
+closed: 2024-10-18T14:35:05Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kebe7jun", "mimowo"]
+mentioned: ["alculquicondor", "mwielgus", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3264]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kebe7jun](https://github.com/kebe7jun)
-- **Created**: 2024-10-18T10:30:08Z
-- **Updated**: 2024-10-18T14:35:05Z
-- **Closed**: 2024-10-18T14:35:05Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #3263: Can the event type in insufficient resource wait situations be changed from `Normal` to `Warning`?
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -54,9 +58,12 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-18T10:42:03Z
+- 2024-10-18T10:30:08Z · @kebe7jun labels: added `kind/feature`
+- 2024-10-18T10:30:17Z · @kebe7jun changed the title from "Can the event `type` in insufficient resource wait situations be changed from `Normal` to `Warning`?"
+
+### 2024-10-18T10:42:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3263#issuecomment-2422169570)
 
 Maybe, IIUC this [doc](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md#changing-the-api) doesn't specify expectations for events API. IIUC they are mostly for informative purposes, so backwards compatibility does not seem an issue.
 
@@ -64,10 +71,14 @@ I checked that `kube-scheduler` produces Warning `FailedScheduling` event in bas
 
 /cc @tenzen-y @alculquicondor @mwielgus   in case you have some opinions here.
 
-### Comment by [@kebe7jun](https://github.com/kebe7jun) — 2024-10-18T13:08:01Z
+- 2024-10-18T13:06:32Z · @kebe7jun referenced in PR [#3264](https://github.com/kubernetes-sigs/kueue/pull/3264)
+
+### 2024-10-18T13:08:01Z · @kebe7jun commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3263#issuecomment-2422439644)
 
 I submitted a PR for this issue, feel free to discuss.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-10-18T13:29:32Z
+### 2024-10-18T13:29:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3263#issuecomment-2422482305)
 
 Yeah, it sounds reasonable to match the same type as kube-scheduler.
+
+- 2024-10-18T14:35:05Z · @k8s-ci-robot closed this (completed)

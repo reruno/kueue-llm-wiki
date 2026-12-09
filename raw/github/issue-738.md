@@ -1,23 +1,29 @@
-# Issue #738: Support JobSet in Kueue
-
-**Summary**: Support JobSet in Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/738
-
-**Last updated**: 2023-06-29T13:11:38Z
-
+---
+kind: issue
+number: 738
+title: "Support JobSet in Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/738"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-05-02T21:51:21Z
+updated: 2023-06-29T13:11:38Z
+closed: 2023-06-29T13:11:38Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mcariatm"]
+participants: ["alculquicondor", "kannon92", "kerthcet", "mcariatm", "tenzen-y", "trasc"]
+mentioned: ["mcariatm", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [762]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-05-02T21:51:21Z
-- **Updated**: 2023-06-29T13:11:38Z
-- **Closed**: 2023-06-29T13:11:38Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mcariatm](https://github.com/mcariatm)
-- **Comments**: 10
+# Issue #738: Support JobSet in Kueue
 
 ## Description
 
@@ -39,48 +45,63 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-02T21:51:51Z
+- 2023-05-02T21:51:21Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-05-02T21:51:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1532201421)
 
 The first release of jobset came up https://github.com/kubernetes-sigs/jobset/releases/tag/v0.1.0
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-02T21:51:58Z
+### 2023-05-02T21:51:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1532201518)
 
 /assign @trasc
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-05-03T12:26:09Z
+- 2023-05-02T21:52:00Z · @k8s-ci-robot assigned @trasc
+
+### 2023-05-03T12:26:09Z · @mcariatm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1532936194)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-03T12:38:48Z
+- 2023-05-03T12:26:10Z · @k8s-ci-robot assigned @mcariatm
+
+### 2023-05-03T12:38:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1532960299)
 
 /unassign @trasc
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2023-05-03T12:44:00Z
+- 2023-05-03T12:38:50Z · @k8s-ci-robot unassigned @trasc
+
+### 2023-05-03T12:44:00Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1532967030)
 
 I helped write the suspend code in Jobset so feel free to tag if you find issues.
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-05-10T14:39:52Z
+### 2023-05-10T14:39:52Z · @mcariatm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1542324419)
 
 For initially unsuspend, setting NodeAffinity foreach  ReplicatedJob Template should be enough.
 But if the jobs are already created the node selectors should be updated on each of them.
 I propose to do that in jobset_contolled in resumeJobSetIfNecessary function on Jobset Operator.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-25T16:41:53Z
+- 2023-05-10T15:03:45Z · @alculquicondor referenced in issue [#636](https://github.com/kubernetes-sigs/kueue/issues/636)
+- 2023-05-10T15:54:04Z · @alculquicondor referenced in kubernetes-sigs/jobset issue [#134](https://github.com/kubernetes-sigs/jobset/issues/134)
+- 2023-05-11T08:23:02Z · @mcariatm referenced in PR [#762](https://github.com/kubernetes-sigs/kueue/pull/762)
+
+### 2023-05-25T16:41:53Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1563206630)
 
 Any progress on this?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-25T16:44:49Z
+### 2023-05-25T16:44:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1563210641)
 
 @mcariatm is working on this at the jobset side.
 
 https://github.com/kubernetes-sigs/jobset/issues/134
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-25T16:45:37Z
+### 2023-05-25T16:45:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1563211597)
 
 So it will take a bit of time.
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-05-25T16:47:48Z
+### 2023-05-25T16:47:48Z · @mcariatm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/738#issuecomment-1563214074)
 
 Yes, I'm still working on it. On both sides kueue and jobset. I think tomorrow I will put all changes for kueue. Working on tests now.
+
+- 2023-06-16T08:53:50Z · @mcariatm referenced in PR [#862](https://github.com/kubernetes-sigs/kueue/pull/862)
+- 2023-06-29T13:11:39Z · @k8s-ci-robot closed this (completed)

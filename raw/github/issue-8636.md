@@ -1,27 +1,31 @@
-# Issue #8636: TAS: Investigate and fix (if needed) the case when one node is prefix for other nodes in assignment
-
-**Summary**: TAS: Investigate and fix (if needed) the case when one node is prefix for other nodes in assignment
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8636
-
-**Last updated**: 2026-01-19T20:34:44Z
-
+---
+kind: issue
+number: 8636
+title: "TAS: Investigate and fix (if needed) the case when one node is prefix for other nodes in assignment"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8636"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-16T13:29:39Z
+updated: 2026-01-19T20:34:44Z
+closed: 2026-01-19T20:34:43Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["olekzabl"]
+participants: ["mimowo", "olekzabl", "tenzen-y"]
+mentioned: ["olekzabl", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-16T13:29:39Z
-- **Updated**: 2026-01-19T20:34:44Z
-- **Closed**: 2026-01-19T20:34:43Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@olekzabl](https://github.com/olekzabl)
-- **Comments**: 8
+# Issue #8636: TAS: Investigate and fix (if needed) the case when one node is prefix for other nodes in assignment
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -53,17 +57,22 @@ To make sure this scenario works, as this naming scheme may happen on kind: http
 
 This might be an overlooked corner case when we introduced v1beta2.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-16T13:30:01Z
+- 2026-01-16T13:29:41Z · @mimowo labels: added `kind/cleanup`
+- 2026-01-16T13:29:52Z · @mimowo referenced in issue [#8635](https://github.com/kubernetes-sigs/kueue/issues/8635)
+
+### 2026-01-16T13:30:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3760034434)
 
 cc @tenzen-y @olekzabl
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-01-16T13:32:34Z
+### 2026-01-16T13:32:34Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3760043575)
 
 /assign
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-01-19T12:48:27Z
+- 2026-01-16T13:32:36Z · @k8s-ci-robot assigned @olekzabl
+
+### 2026-01-19T12:48:27Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3768176620)
 
 For the start, I checked it manually (without writing a test).
 
@@ -81,7 +90,7 @@ List of running child Pods (including one on `kind-worker`):
 GIven this, I won't treat writing an e2e test for this as urgent.
 Please LMK if I still should.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:27:41Z
+### 2026-01-19T16:27:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3769214296)
 
 Thank you @olekzabl for confirming it is working ok 👍 
 
@@ -89,29 +98,18 @@ Actually I now think this e2e test already proves this is working fine: https://
 
 It is just hidden behind the `V1Beta2From` helper, wdyt?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:28:49Z
+### 2026-01-19T16:28:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3769220543)
 
 If this is the case I'm happy to close it (feel free to do so @olekzabl )
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T16:35:42Z
+### 2026-01-19T16:35:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3769255210)
 
 I'm fine with closing this issue as well.
 Thank you for confirming that! @olekzabl
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-01-19T20:34:39Z
+### 2026-01-19T20:34:39Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3770037808)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-19T20:34:44Z
-
-@olekzabl: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3770037808):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-19T20:34:43Z · @k8s-ci-robot closed this (completed)
+- 2026-01-19T20:34:44Z · @k8s-ci-robot (bot): @olekzabl: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8636#issuecomment-3770038034)

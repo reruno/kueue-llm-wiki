@@ -1,23 +1,29 @@
-# Issue #2146: The e2e test "Pod groups when Single CQ should admit group that fits" flakes
-
-**Summary**: The e2e test "Pod groups when Single CQ should admit group that fits" flakes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2146
-
-**Last updated**: 2024-05-08T19:13:13Z
-
+---
+kind: issue
+number: 2146
+title: "The e2e test \"Pod groups when Single CQ should admit group that fits\" flakes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2146"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-05-07T07:57:18Z
+updated: 2024-05-08T19:13:13Z
+closed: 2024-05-08T19:13:13Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "mimowo", "trasc"]
+mentioned: ["alculquicondor", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2164]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-05-07T07:57:18Z
-- **Updated**: 2024-05-08T19:13:13Z
-- **Closed**: 2024-05-08T19:13:13Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 3
+# Issue #2146: The e2e test "Pod groups when Single CQ should admit group that fits" flakes
 
 ## Description
 
@@ -28,7 +34,6 @@
 The test failed on the main branch: https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-e2e-main-1-27/1787143043464302592
 
 ![image](https://github.com/kubernetes-sigs/kueue/assets/10359181/bda25d4b-73ff-4d4b-aaae-4b6c46c5f55d)
-
 
 **What you expected to happen**:
 
@@ -91,20 +96,28 @@ suggest there might also be an issue of clearing the cache (but it required more
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-07T07:58:05Z
+- 2024-05-07T07:57:18Z · @mimowo labels: added `kind/bug`
+- 2024-05-07T07:57:21Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-05-07T07:58:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2146#issuecomment-2097682777)
 
 /cc @alculquicondor
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-07T13:32:16Z
+### 2024-05-07T13:32:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2146#issuecomment-2098419983)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-08T17:08:50Z
+- 2024-05-07T13:32:18Z · @k8s-ci-robot assigned @trasc
+- 2024-05-08T15:33:09Z · @trasc referenced in PR [#2164](https://github.com/kubernetes-sigs/kueue/pull/2164)
+
+### 2024-05-08T17:08:50Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2146#issuecomment-2101033605)
 
 The clear cache error is logged both in ok and fail cases, and I did not found a direct connection to this test failing.
 
 For now I propose to way for two distinct intervals: 
 - 5s to observe the pods deleted.
 - 5s to observe thw workload deleted.
+
+- 2024-05-08T19:13:13Z · @k8s-ci-robot closed this (completed)

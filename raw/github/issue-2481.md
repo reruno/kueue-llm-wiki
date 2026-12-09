@@ -1,27 +1,31 @@
-# Issue #2481: Allow usage of plain Pod owned by integrations that are disabled
-
-**Summary**: Allow usage of plain Pod owned by integrations that are disabled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2481
-
-**Last updated**: 2024-07-12T15:32:44Z
-
+---
+kind: issue
+number: 2481
+title: "Allow usage of plain Pod owned by integrations that are disabled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2481"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-06-26T13:31:22Z
+updated: 2024-07-12T15:32:44Z
+closed: 2024-07-12T15:32:44Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2493]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-06-26T13:31:22Z
-- **Updated**: 2024-07-12T15:32:44Z
-- **Closed**: 2024-07-12T15:32:44Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #2481: Allow usage of plain Pod owned by integrations that are disabled
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,8 +47,14 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-26T13:31:29Z
+- 2024-06-26T13:31:22Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-06-26T13:31:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2481#issuecomment-2191711864)
 
 /assign @trasc
+
+- 2024-06-26T13:31:31Z · @k8s-ci-robot assigned @trasc
+- 2024-06-27T17:54:47Z · @trasc referenced in PR [#2493](https://github.com/kubernetes-sigs/kueue/pull/2493)
+- 2024-07-12T15:32:45Z · @k8s-ci-robot closed this (completed)

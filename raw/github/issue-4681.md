@@ -1,27 +1,31 @@
-# Issue #4681: Support webhook reinvocationPolicy configuration in kueue helm chart
-
-**Summary**: Support webhook reinvocationPolicy configuration in kueue helm chart
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4681
-
-**Last updated**: 2025-06-20T04:31:02Z
-
+---
+kind: issue
+number: 4681
+title: "Support webhook reinvocationPolicy configuration in kueue helm chart"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4681"
+state: closed
+state_reason: completed
+author: "yuvalaz99"
+author_association: CONTRIBUTOR
+created: 2025-03-19T09:49:22Z
+updated: 2025-06-20T04:31:02Z
+closed: 2025-06-20T04:31:01Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: ["yuvalaz99"]
+participants: ["mimowo", "tenzen-y", "yuvalaz99"]
+mentioned: ["mbobrovskyi", "mszadkow", "mykysha"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@yuvalaz99](https://github.com/yuvalaz99)
-- **Created**: 2025-03-19T09:49:22Z
-- **Updated**: 2025-06-20T04:31:02Z
-- **Closed**: 2025-06-20T04:31:01Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: [@yuvalaz99](https://github.com/yuvalaz99)
-- **Comments**: 5
+# Issue #4681: Support webhook reinvocationPolicy configuration in kueue helm chart
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 An option in the Helm chart to configure the webhook with `reinvocationPolicy: IfNeeded`
@@ -43,55 +47,32 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T09:59:33Z
+- 2025-03-19T09:49:22Z · @yuvalaz99 labels: added `kind/feature`
+
+### 2025-03-19T09:59:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4681#issuecomment-2736001973)
 
 cc @mbobrovskyi @mszadkow @mykysha
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2025-03-20T10:18:48Z
+### 2025-03-20T10:18:48Z · @yuvalaz99 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4681#issuecomment-2739859771)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-18T11:11:22Z
+- 2025-03-20T10:18:50Z · @k8s-ci-robot assigned @yuvalaz99
+- 2025-03-20T13:32:22Z · @yuvalaz99 referenced in PR [#4715](https://github.com/kubernetes-sigs/kueue/pull/4715)
+- 2025-04-06T11:10:47Z · @yuvalaz99 referenced in PR [#4871](https://github.com/kubernetes-sigs/kueue/pull/4871)
+- 2025-04-22T08:06:30Z · @yuvalaz99 referenced in PR [#5063](https://github.com/kubernetes-sigs/kueue/pull/5063)
+- 2025-06-18T11:11:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4681#issuecomment-2983762581)
+- 2025-06-18T11:11:24Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T04:30:57Z
+### 2025-06-20T04:30:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4681#issuecomment-2989763545)
 
 This has been done by https://github.com/kubernetes-sigs/kueue/pull/5063
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-20T04:31:02Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4681#issuecomment-2989763545):
-
->This has been done by https://github.com/kubernetes-sigs/kueue/pull/5063
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-20T04:31:02Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4681#issuecomment-2989763638)
+- 2025-06-20T04:31:02Z · @k8s-ci-robot closed this (completed)
+- 2025-09-08T19:32:44Z · @akshayv referenced in silogen/cluster-forge PR [#395](https://github.com/silogen/cluster-forge/pull/395)
+- 2025-09-09T04:52:43Z · @akshayv referenced in silogen/kaiwo PR [#297](https://github.com/silogen/kaiwo/pull/297)

@@ -1,23 +1,29 @@
-# Issue #5275: Kueue should provide RBAC permissions for cohorts OOTB
-
-**Summary**: Kueue should provide RBAC permissions for cohorts OOTB
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5275
-
-**Last updated**: 2025-06-02T12:37:07Z
-
+---
+kind: issue
+number: 5275
+title: "Kueue should provide RBAC permissions for cohorts OOTB"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5275"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-19T06:50:05Z
+updated: 2025-06-02T12:37:07Z
+closed: 2025-06-02T12:37:06Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mbobrovskyi", "mimowo", "vladikkuzn"]
+mentioned: ["gabesaba", "tenzen-y", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-19T06:50:05Z
-- **Updated**: 2025-06-02T12:37:07Z
-- **Closed**: 2025-06-02T12:37:06Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 5
+# Issue #5275: Kueue should provide RBAC permissions for cohorts OOTB
 
 ## Description
 
@@ -43,38 +49,30 @@ https://github.com/kubernetes-sigs/kueue/blob/main/config/components/rbac/resour
 
 https://github.com/kubernetes-sigs/kueue/blob/main/config/components/rbac/resourceflavor_viewer_role.yaml
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-19T06:50:21Z
+- 2025-05-19T06:50:06Z · @mimowo labels: added `kind/bug`
+
+### 2025-05-19T06:50:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5275#issuecomment-2889819608)
 
 cc @gabesaba @vladikkuzn
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-19T06:50:30Z
+### 2025-05-19T06:50:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5275#issuecomment-2889819961)
 
 cc @tenzen-y
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-05-27T14:17:49Z
+### 2025-05-27T14:17:49Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5275#issuecomment-2912693479)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-02T12:37:02Z
+- 2025-05-27T14:17:52Z · @k8s-ci-robot assigned @vladikkuzn
+- 2025-05-31T22:36:17Z · @vladikkuzn referenced in PR [#5431](https://github.com/kubernetes-sigs/kueue/pull/5431)
+
+### 2025-06-02T12:37:02Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5275#issuecomment-2930479544)
 
 /close
 
 Due to fixed on https://github.com/kubernetes-sigs/kueue/pull/5431.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-02T12:37:06Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5275#issuecomment-2930479544):
-
->/close
->
->Due to fixed on https://github.com/kubernetes-sigs/kueue/pull/5431.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-02T12:37:06Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5275#issuecomment-2930479883)
+- 2025-06-02T12:37:06Z · @k8s-ci-robot closed this (completed)

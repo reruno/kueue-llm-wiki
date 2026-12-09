@@ -1,27 +1,31 @@
-# Issue #1194: [dep] Updated `k8s.io/autoscaler/cluster-autoscaler` version to a stable one.
-
-**Summary**: [dep] Updated `k8s.io/autoscaler/cluster-autoscaler` version to a stable one.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1194
-
-**Last updated**: 2024-05-13T13:05:59Z
-
+---
+kind: issue
+number: 1194
+title: "[dep] Updated `k8s.io/autoscaler/cluster-autoscaler` version to a stable one."
+url: "https://github.com/kubernetes-sigs/kueue/issues/1194"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2023-10-11T07:37:52Z
+updated: 2024-05-13T13:05:59Z
+closed: 2024-05-13T13:05:57Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["tenzen-y", "trasc"]
+mentioned: ["tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2023-10-11T07:37:52Z
-- **Updated**: 2024-05-13T13:05:59Z
-- **Closed**: 2024-05-13T13:05:57Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #1194: [dep] Updated `k8s.io/autoscaler/cluster-autoscaler` version to a stable one.
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -31,85 +35,44 @@ Use a released version of `k8s.io/autoscaler/cluster-autoscaler` containing http
 
 Have clean dependencies.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-30T03:14:46Z
+- 2023-10-11T07:37:52Z · @trasc labels: added `kind/cleanup`
+- 2023-10-11T09:29:07Z · @trasc referenced in PR [#1154](https://github.com/kubernetes-sigs/kueue/pull/1154)
+- 2024-01-30T03:14:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-1915998137)
+- 2024-01-30T03:14:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-30T13:00:56Z
+### 2024-01-30T13:00:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-1916795754)
 
 /remove-lifecycle stale
 
 @trasc Since released the new cluster-autoscaler with PriviosningRequest API, we can do this, right?
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-12T07:03:41Z
+- 2024-01-30T13:00:59Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-02-12T07:03:41Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-1938145952)
 
 @tenzen-y Indeed the the code we need is now part of a github release [1.29.0](https://github.com/kubernetes/autoscaler/releases/tag/cluster-autoscaler-1.29.0) but unfortunately the release is tagged with `cluster-autoscaler-1.29.0` instead of `cluster-autoscaler/v1.29.0` and it cannot be referenced from go.mod.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-12T13:20:44Z
+### 2024-02-12T13:20:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-1938669123)
 
 > @tenzen-y Indeed the the code we need is now part of a github release [1.29.0](https://github.com/kubernetes/autoscaler/releases/tag/cluster-autoscaler-1.29.0) but unfortunately the release is tagged with `cluster-autoscaler-1.29.0` instead of `cluster-autoscaler/v1.29.0` and it cannot be referenced from go.mod.
 
 @trasc Yea, that makes sense. Indeed, I'm working on new tag format `k8s.io/autoscaler/cluster-autoscaler/apis` in https://github.com/kubernetes/autoscaler/pull/6315#issuecomment-1893441957.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-12T14:15:36Z
+- 2024-05-12T14:15:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-2106261746)
+- 2024-05-12T14:15:38Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-13T13:04:56Z
+### 2024-05-13T13:04:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-2107526547)
 
 /remove-lifecycle stale
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-13T13:05:53Z
+- 2024-05-13T13:04:58Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-05-13T13:05:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-2107529221)
 
 This is replaced with #1896 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-05-13T13:05:58Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-2107529221):
-
->This is replaced with #1896 
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-05-13T13:05:57Z · @k8s-ci-robot closed this (completed)
+- 2024-05-13T13:05:58Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1194#issuecomment-2107529437)

@@ -1,31 +1,31 @@
-# Issue #8178: [TAS] Investigate LeastFreeCapacity algorithm for TAS podset groups
-
-**Summary**: [TAS] Investigate LeastFreeCapacity algorithm for TAS podset groups
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8178
-
-**Last updated**: 2026-01-14T09:09:36Z
-
+---
+kind: issue
+number: 8178
+title: "[TAS] Investigate LeastFreeCapacity algorithm for TAS podset groups"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8178"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-12-11T09:36:34Z
+updated: 2026-01-14T09:09:36Z
+closed: 2026-01-14T09:09:36Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo", "PBundyra"]
+mentioned: ["irvingmg", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8207]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-12-11T09:36:34Z
-- **Updated**: 2026-01-14T09:09:36Z
-- **Closed**: 2026-01-14T09:09:36Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 4
+# Issue #8178: [TAS] Investigate LeastFreeCapacity algorithm for TAS podset groups
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 During static analysis, I've encountered piece of code that I think may lead to undesired behavior of LeastFreeCapacity algorithm when using podset groups. When using LeastFreeCapacity In `sortedDomainsWithLeader` function we don't sort ascending by the `stateWithLeader` field which I believe we should:
@@ -49,23 +49,31 @@ This need confirmation and then unit tests to ensure it wai.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T09:39:45Z
+- 2025-12-11T09:36:35Z · @PBundyra labels: added `kind/bug`
+
+### 2025-12-11T09:39:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8178#issuecomment-3641080760)
 
 +1, the context from me is that we suppose the "unconstrained" mode does not work well for LWS as this code https://github.com/kubernetes-sigs/kueue/blob/c5063426e936c2f53a1c398344d49e804c01938a/pkg/cache/scheduler/tas_flavor_snapshot.go#L1317-L1319 lacks the check for "LeastFreeCapacity" (used by "unconstrained") as done above: 
 https://github.com/kubernetes-sigs/kueue/blob/main/pkg/cache/scheduler/tas_flavor_snapshot.go#L1309-L1313
 
 So likely when using LWS with "unconstrained" the domains are selected from those which can accomodate most workers, while correctly we should start from domains which can accomodate least workers.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-11T09:40:24Z
+### 2025-12-11T09:40:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8178#issuecomment-3641083236)
 
 cc @mszadkow @IrvingMg
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-12-12T08:53:34Z
+### 2025-12-12T08:53:34Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8178#issuecomment-3645541203)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:37:03Z
+- 2025-12-12T08:53:36Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-12-12T11:13:39Z · @IrvingMg referenced in PR [#8207](https://github.com/kubernetes-sigs/kueue/pull/8207)
+
+### 2025-12-19T09:37:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8178#issuecomment-3674302143)
 
 /priority important-soon
+
+- 2025-12-19T09:37:06Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2026-01-14T09:09:36Z · @k8s-ci-robot closed this (completed)

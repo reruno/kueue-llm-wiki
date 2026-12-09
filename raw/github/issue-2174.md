@@ -1,31 +1,31 @@
-# Issue #2174: WaitForPodsReady: After a Workload is deactivated by exceeded the backoffLimit, the reactivated Workload could be immediately re-deactivated
-
-**Summary**: WaitForPodsReady: After a Workload is deactivated by exceeded the backoffLimit, the reactivated Workload could be immediately re-deactivated
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2174
-
-**Last updated**: 2024-05-27T15:25:12Z
-
+---
+kind: issue
+number: 2174
+title: "WaitForPodsReady: After a Workload is deactivated by exceeded the backoffLimit, the reactivated Workload could be immediately re-deactivated"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2174"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-05-09T22:22:40Z
+updated: 2024-05-27T15:25:12Z
+closed: 2024-05-27T15:25:12Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["alculquicondor", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2219]
+reactions: 0
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-05-09T22:22:40Z
-- **Updated**: 2024-05-27T15:25:12Z
-- **Closed**: 2024-05-27T15:25:12Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 14
+# Issue #2174: WaitForPodsReady: After a Workload is deactivated by exceeded the backoffLimit, the reactivated Workload could be immediately re-deactivated
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -54,21 +54,29 @@ The reactivated Workload should be tried to re-queue until backoffLimit.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-09T22:38:26Z
+- 2024-05-09T22:22:40Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-05-09T22:38:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2103556837)
 
 cc: @alculquicondor @mimowo
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-09T22:41:42Z
+- 2024-05-09T22:38:43Z · @tenzen-y referenced in issue [#2175](https://github.com/kubernetes-sigs/kueue/issues/2175)
+
+### 2024-05-09T22:41:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2103559571)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-09T22:59:23Z
+- 2024-05-09T22:41:44Z · @k8s-ci-robot assigned @tenzen-y
+- 2024-05-09T22:49:24Z · @tenzen-y changed the title from "WaitForPodsReady: reactivated Workload with requeueing state is immidiately deactivated"
+- 2024-05-09T22:49:35Z · @tenzen-y changed the title from "WaitForPodsReady: After a Workload is deactivated by exceeded the backoffLimit, the reactivated Workload could be immediately re-activated"
+
+### 2024-05-09T22:59:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2103573914)
 
 See also: #2175
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-09T23:16:53Z
+### 2024-05-09T23:16:53Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2103588835)
 
 [REJECTED]
 
@@ -84,7 +92,7 @@ Additionally, we could avoid requeuing (race condition) the Workload with Evicte
 
 @alculquicondor @mimowo WDYT?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-10T15:24:10Z
+### 2024-05-10T15:24:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104801565)
 
 > The jobframework reconciler deactivates the Job instead of the suspend here
 
@@ -92,7 +100,7 @@ It can be done in the workload controller as well.
 
 However, how would a user "reactivate" the job (without having to clear the Evicted condition).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-10T15:31:37Z
+### 2024-05-10T15:31:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104812670)
 
 > > The jobframework reconciler deactivates the Job instead of the suspend here
 > 
@@ -105,22 +113,22 @@ Yes, that's right. If we don't want to add deactivation in the jobframework reco
 Once the Workload is re-activated (`.spec.active: false` ->  `.spec.active: true`), the workload-controller transits Eviction condition True to False during the workload-controller resets the requeueState (`.status.requeueState`).
 @alculquicondor Does it sound good?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-10T15:39:43Z
+### 2024-05-10T15:39:43Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104824414)
 
 The above proposal conflicts with step 3 (deactivating when the Evicted condition is set).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-10T15:47:18Z
+### 2024-05-10T15:47:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104835624)
 
 > The above proposal conflicts with step 3 (deactivating when the Evicted condition is set).
 
 Oh, you're right...
 If we want to avoid resetting the requeueState, we need to update both the `.spec.active` and Evicted condition as a single API call... But, actually those are 2 API calls...
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-10T15:58:28Z
+### 2024-05-10T15:58:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104851817)
 
 Based on this discussion, I will create a PR to reset the requeueState.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-10T16:00:53Z
+### 2024-05-10T16:00:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104855438)
 
 I think we can do the following:
 
@@ -130,23 +138,23 @@ I think we can do the following:
 
 If there is no `requeueState`, the controller assumes that the active field was set by the user instead.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-10T16:26:29Z
+### 2024-05-10T16:26:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104893170)
 
 That makes sense. Thanks.
 I'm assuming that we can expand the below to implement step 3.
 
 https://github.com/kubernetes-sigs/kueue/blob/2ab58f69992db5689506cc2c6fe91fc338553878/pkg/controller/core/workload_controller.go#L196
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-10T16:27:52Z
+### 2024-05-10T16:27:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104895161)
 
 Additionally, we need to add different implementation in the main branch and release-0.6 :(
 Because the workload controller evolved much more in the main branch.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-10T16:39:52Z
+### 2024-05-10T16:39:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104912416)
 
 Is this bug in 0.6?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-10T16:47:24Z
+### 2024-05-10T16:47:24Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2174#issuecomment-2104922681)
 
 > Is this bug in 0.6?
 
@@ -155,3 +163,8 @@ As an initial design, we assumed that the webhook resets the `requeueState.count
 But, after that, we found that we could not perform webhook defaulting against both `spec` and `status.`
 
 So, the root cause is not resetting the `.status.requeueState.count` when the Workload exceeds backoffLimit. That brought us the race condition between scheduler and workload-controller.
+
+- 2024-05-17T15:52:33Z · @tenzen-y referenced in PR [#2219](https://github.com/kubernetes-sigs/kueue/pull/2219)
+- 2024-05-17T16:48:18Z · @tenzen-y referenced in PR [#2220](https://github.com/kubernetes-sigs/kueue/pull/2220)
+- 2024-05-20T07:27:18Z · @tenzen-y referenced in issue [#2231](https://github.com/kubernetes-sigs/kueue/issues/2231)
+- 2024-05-27T15:25:12Z · @k8s-ci-robot closed this (completed)

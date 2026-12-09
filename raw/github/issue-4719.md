@@ -1,23 +1,29 @@
-# Issue #4719: Support PodGroups for  MultiKueue, including e2e testing & docs
-
-**Summary**: Support PodGroups for  MultiKueue, including e2e testing & docs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4719
-
-**Last updated**: 2025-04-16T18:27:19Z
-
+---
+kind: issue
+number: 4719
+title: "Support PodGroups for  MultiKueue, including e2e testing & docs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4719"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-20T14:27:35Z
+updated: 2025-04-16T18:27:19Z
+closed: 2025-04-16T18:27:19Z
+labels: ["kind/bug", "kind/cleanup", "kind/documentation"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mszadkow", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4854, 4981]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-20T14:27:35Z
-- **Updated**: 2025-04-16T18:27:19Z
-- **Closed**: 2025-04-16T18:27:19Z
-- **Labels**: `kind/bug`, `kind/cleanup`, `kind/documentation`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 8
+# Issue #4719: Support PodGroups for  MultiKueue, including e2e testing & docs
 
 ## Description
 
@@ -36,26 +42,36 @@ Also, update documentation for PodGroups in https://kueue.sigs.k8s.io/docs/tasks
 
 To make sure PodGroups work with MK and there is no regression in future.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-20T14:44:42Z
+- 2025-03-20T14:27:35Z · @mimowo labels: added `kind/cleanup`
+- 2025-03-20T14:27:38Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2025-03-20T14:44:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2740714698)
 
 /kind feature
 as it seems not being supported actually
 cc @mszadkow @mwysokin
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-20T14:52:19Z
+- 2025-03-20T14:44:44Z · @k8s-ci-robot labels: added `kind/feature`
+- 2025-03-20T14:45:20Z · @mimowo changed the title from "Add MultiKueue e2e testing & docs for PodGroups"
+
+### 2025-03-20T14:52:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2740738554)
 
 /assign @mszadkow 
 tentatively
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-20T15:08:45Z
+- 2025-03-20T14:52:21Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-03-20T15:08:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2740793810)
 
 /kind bug
 /remove-kind feature
 Actualy, it probably does not require any API changes, we just need to make sure we create mirror copies of all Pods.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-28T11:40:28Z
+- 2025-03-20T15:08:47Z · @k8s-ci-robot labels: added `kind/bug`; removed `kind/feature`
+
+### 2025-03-28T11:40:28Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2761122844)
 
 I think I got it...
 Pod-group fails in `multikueue/workload.go` with `No multikueue adapter found` and that's because the `.OwnerReference.Controller` is not set.
@@ -65,7 +81,7 @@ It works fine for single-cluster env, because there is no Multikueue wl reconcil
 
 Question: Why was it OwnerReference instead of OwnerController for pod group in the first place?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-28T11:44:47Z
+### 2025-03-28T11:44:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2761130961)
 
 > Question: Why was it OwnerReference instead of OwnerController for pod group in the first place?
 
@@ -73,29 +89,22 @@ ControllerReference implies there is only one owners IIRC. You can have multiple
 
 However, I think this is a technical detail, the main issue it does not work is that in the SyncJob we need to create mirror pods for the entire group, and our code assumes always creating only one "mirror" job / pod.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-28T11:55:11Z
+### 2025-03-28T11:55:11Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2761151522)
 
 We do not pass this point - https://kueue.sigs.k8s.io/docs/concepts/multikueue/#job-flow
 `When the job’s Workload gets a QuotaReservation in the manager cluster, a copy of that Workload will be created in all the configured worker clusters.`
 Our workload gets rejected before the copy is created in workers.
 Sure possibly there is another issue, but this one is not a detail
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-08T06:31:22Z
+- 2025-04-02T10:36:11Z · @mszadkow referenced in PR [#4854](https://github.com/kubernetes-sigs/kueue/pull/4854)
+- 2025-04-08T06:24:41Z · @k8s-ci-robot closed this (completed)
+
+### 2025-04-08T06:31:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2785371105)
 
 /reopen
 Let's also add some note indicating pod groups are supported in the docs, as of 0.11.4. We may need to time the release of website and the 0.11.4.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-08T06:31:27Z
-
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2785371105):
-
->/reopen
->Let's also add some note indicating pod groups are supported in the docs, as of 0.11.4. We may need to time the release of website and the 0.11.4.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-08T06:31:26Z · @k8s-ci-robot reopened this
+- 2025-04-08T06:31:27Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4719#issuecomment-2785371294)
+- 2025-04-15T13:02:13Z · @mszadkow referenced in PR [#4981](https://github.com/kubernetes-sigs/kueue/pull/4981)
+- 2025-04-16T18:27:19Z · @k8s-ci-robot closed this (completed)

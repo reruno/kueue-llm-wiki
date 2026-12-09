@@ -1,31 +1,31 @@
-# Issue #5048: The workload is not admitted if queue-name is set while manageJobsWithoutQueueName is enabled
-
-**Summary**: The workload is not admitted if queue-name is set while manageJobsWithoutQueueName is enabled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5048
-
-**Last updated**: 2025-06-23T09:46:56Z
-
+---
+kind: issue
+number: 5048
+title: "The workload is not admitted if queue-name is set while manageJobsWithoutQueueName is enabled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5048"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-04-18T12:29:29Z
+updated: 2025-06-23T09:46:56Z
+closed: 2025-06-23T09:46:56Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5047]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-04-18T12:29:29Z
-- **Updated**: 2025-06-23T09:46:56Z
-- **Closed**: 2025-06-23T09:46:56Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #5048: The workload is not admitted if queue-name is set while manageJobsWithoutQueueName is enabled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -138,8 +138,14 @@ nginx-statefulset-0   0/1     SchedulingGated   0          2m31s
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-18T14:04:51Z
+- 2025-04-18T12:29:29Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-04-18T12:29:40Z · @mbobrovskyi referenced in PR [#5047](https://github.com/kubernetes-sigs/kueue/pull/5047)
+
+### 2025-04-18T14:04:51Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5048#issuecomment-2815511465)
 
 /assign
+
+- 2025-04-18T14:04:53Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-06-23T09:46:56Z · @k8s-ci-robot closed this (completed)

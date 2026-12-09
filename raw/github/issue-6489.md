@@ -1,27 +1,31 @@
-# Issue #6489: Stopgap to prevent a CQ from being blocked by head - Implement timeout
-
-**Summary**: Stopgap to prevent a CQ from being blocked by head - Implement timeout
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6489
-
-**Last updated**: 2025-09-23T21:31:31Z
-
+---
+kind: issue
+number: 6489
+title: "Stopgap to prevent a CQ from being blocked by head - Implement timeout"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6489"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-08-06T21:04:16Z
+updated: 2025-09-23T21:31:31Z
+closed: 2025-09-23T21:31:30Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["amy"]
+participants: ["amy", "mimowo", "mwysokin", "rphillips"]
+mentioned: ["amy", "rphillips"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-08-06T21:04:16Z
-- **Updated**: 2025-09-23T21:31:31Z
-- **Closed**: 2025-09-23T21:31:30Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@amy](https://github.com/amy)
-- **Comments**: 7
+# Issue #6489: Stopgap to prevent a CQ from being blocked by head - Implement timeout
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Because CQ heads are blocking, pending preemption of the preemption target, we have this scenario in production:
@@ -44,24 +48,31 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-06T21:49:24Z
+- 2025-08-06T21:04:18Z · @amy labels: added `kind/feature`
+- 2025-08-06T21:04:44Z · @amy referenced in issue [#6143](https://github.com/kubernetes-sigs/kueue/issues/6143)
+- 2025-08-06T21:07:03Z · @amy referenced in issue [#6490](https://github.com/kubernetes-sigs/kueue/issues/6490)
+
+### 2025-08-06T21:49:24Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3161734017)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-08T11:29:16Z
+- 2025-08-06T21:49:25Z · @k8s-ci-robot assigned @amy
+- 2025-08-08T11:20:58Z · @amy referenced in issue [#6498](https://github.com/kubernetes-sigs/kueue/issues/6498)
+
+### 2025-08-08T11:29:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3167556005)
 
 I think this deserves a KEP, because:
 - the new timeout likely requires API configuration
 - it is not clear for me atm how to measure it
 - maybe instead of a Pod we could consider Workload as the unit of preemption for which we measure the timeout. Then, maybe this is equivalent with waiting for `Eviction=True` until `QuotaReserved=False || Deactivated || Finished`.
 
-### Comment by [@rphillips](https://github.com/rphillips) — 2025-08-12T20:30:54Z
+### 2025-08-12T20:30:54Z · @rphillips commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3180931252)
 
 Perhaps consider using the pod's terminatonGracePeriodSeconds timeout + some fudge factor. Kueue might not need an API change.
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-12T20:37:13Z
+### 2025-08-12T20:37:13Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3180949634)
 
 @rphillips what is fudge factor?
 
@@ -69,28 +80,16 @@ And this is specific to when we do use terminationGracePeriodSeconds timeout + p
 
 TLDR; this problem would be solved if we used Job workload type. But we can't. Kueue will block on preemption until the workload is preempted. And in this case, if you have zombie pods, the workload never gets preempted blocking the entire cq queue.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-09-23T14:42:41Z
+### 2025-09-23T14:42:41Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3324333012)
 
 @amy Has this issue been resolved with https://github.com/kubernetes-sigs/kueue/pull/6872? Or is there more to it?
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-23T21:31:25Z
+### 2025-09-23T21:31:25Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3325621193)
 
 yup! Its resolved. Closing!
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-23T21:31:31Z
-
-@amy: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3325621193):
-
->yup! Its resolved. Closing!
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-23T21:31:30Z · @k8s-ci-robot closed this (completed)
+- 2025-09-23T21:31:31Z · @k8s-ci-robot (bot): @amy: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6489#issuecomment-3325621385)
+- 2026-07-28T00:20:51Z · @amy referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)

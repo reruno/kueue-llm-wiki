@@ -1,27 +1,31 @@
-# Issue #7577: Compile using Kubeflow Trainer v2.1.0
-
-**Summary**: Compile using Kubeflow Trainer v2.1.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7577
-
-**Last updated**: 2025-11-12T10:00:58Z
-
+---
+kind: issue
+number: 7577
+title: "Compile using Kubeflow Trainer v2.1.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7577"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-07T08:50:27Z
+updated: 2025-11-12T10:00:58Z
+closed: 2025-11-07T17:16:53Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["andreyvelich", "astefanutti", "IrvingMg", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["andreyvelich", "astefanutti", "irvingmg", "mbobrovskyi", "mimowo", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7586]
+reactions: 0
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-07T08:50:27Z
-- **Updated**: 2025-11-12T10:00:58Z
-- **Closed**: 2025-11-07T17:16:53Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 14
+# Issue #7577: Compile using Kubeflow Trainer v2.1.0
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,21 +37,25 @@ so we should bump our go.mod: https://github.com/kubernetes-sigs/kueue/blob/main
 
 To avoid using RC of Kubeflow in the next release of Kueue.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-07T08:50:54Z
+- 2025-11-07T08:50:28Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-11-07T08:50:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3501349393)
 
 cc @IrvingMg @mszadkow @mbobrovskyi
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-11-07T08:58:46Z
+### 2025-11-07T08:58:46Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3501372791)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-07T14:12:34Z
+- 2025-11-07T08:58:48Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2025-11-07T14:12:34Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3502792261)
 
 Do we need to update 0.14 with Trainer 2.1?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-07T15:31:47Z
+### 2025-11-07T15:31:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3503216026)
 
 Good question. On one hand it could break users who are already using Kueue with Kubeflow 2.0.0, otoh the integration is alpha for now so I think we have freedom to upgrade.
 
@@ -55,26 +63,28 @@ Pragmatically, I think it is unlikely that any users would have already started 
 
 cc @tenzen-y @andreyvelich any opinion here?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-07T17:19:46Z
+- 2025-11-07T16:22:51Z · @IrvingMg referenced in PR [#7586](https://github.com/kubernetes-sigs/kueue/pull/7586)
+- 2025-11-07T17:16:54Z · @k8s-ci-robot closed this (completed)
+
+### 2025-11-07T17:19:46Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3503769077)
 
 cc @astefanutti
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-07T17:22:00Z
+### 2025-11-07T17:22:00Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3503779472)
 
 > Good question. On one hand it could break users who are already using Kueue with Kubeflow 2.0.0, otoh the integration is alpha for now so I think we have freedom to upgrade.
 
 AFAIK we have never made any distinction about the integration itself being alpha. its not under a feature gate and I believe kueue would support this right?
 
-### Comment by [@andreyvelich](https://github.com/andreyvelich) — 2025-11-08T01:24:14Z
+### 2025-11-08T01:24:14Z · @andreyvelich commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3505551745)
 
 > On one hand it could break users who are already using Kueue with Kubeflow 2.0.0,
 
 @mimowo Could you clarify how that will break existing users, if any ? IIUC, PodSpecOverride and PodTemplateOverride APIs are managed by Kueue controller, so users don't touch it.
 
-
 I am not sure about adoption of TrainJob in v0.14, since we didn't even publish docs for the previous release.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-08T16:25:22Z
+### 2025-11-08T16:25:22Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3506693440)
 
 For Openshift AI we are very interested in TrainJob in v0.14. 
 
@@ -82,7 +92,7 @@ I would like to understand what features are limited by Kubeflow 2.0 and what we
 
 If there is feature work that enables things for Trainer v2.1.0 then I am okay to not cherry-pick 2.1.0 into 0.14.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-10T16:14:53Z
+### 2025-11-10T16:14:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3512638945)
 
 > > Good question. On one hand it could break users who are already using Kueue with Kubeflow 2.0.0, otoh the integration is alpha for now so I think we have freedom to upgrade.
 > 
@@ -91,7 +101,7 @@ If there is feature work that enables things for Trainer v2.1.0 then I am okay t
 The alpha level support is just discretion during development, as we discussed in the issue for Trainer integrations.
 So, we do not have any public rule. But, yes. We say the Trainer integration is alpha since the agreement when we introduced Trainer integration.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-10T16:17:47Z
+### 2025-11-10T16:17:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3512650145)
 
 > For Openshift AI we are very interested in TrainJob in v0.14.
 > 
@@ -102,7 +112,7 @@ So, we do not have any public rule. But, yes. We say the Trainer integration is 
 We evolved the Kueue TrainJob controller to support TAS, which depends on the Trainer v2.1 as a minimum version.
 So, even if cherry-pick the Trainer dependency update PR, the released version (v0.14 / v0.13) could not support TAS with TrainJob. And we do not want to cherry-pick TrainJob TAS implementations to released branch.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2025-11-10T19:16:25Z
+### 2025-11-10T19:16:25Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3513502173)
 
 > For Openshift AI we are very interested in TrainJob in v0.14.
 
@@ -116,7 +126,7 @@ So I think we fall in the category of users @mimowo mentioned:
 
 > However, some users may use Kueue 0.14 for prod with Kubeflow 2.1.0 in the coming months.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-12T09:54:55Z
+### 2025-11-12T09:54:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3521061211)
 
 > The alpha level support is just discretion during development, as we discussed in the issue for Trainer integrations.
 
@@ -135,7 +145,7 @@ Yes, users don't touch it, but if a user has an already running workload then it
 
 I would be happy if someone could prepare the PR. We are to maintain 0.14 for long, so maintaining the old version does not seem good, especially as it would not support TAS anyway.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-12T09:57:31Z
+### 2025-11-12T09:57:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3521073370)
 
 IIUC we need to cherrypick the following PRs:
 - https://github.com/kubernetes-sigs/kueue/pull/7249
@@ -143,6 +153,8 @@ IIUC we need to cherrypick the following PRs:
 
 @IrvingMg can you try to prepare the cherrypick PR, and test manually the upgrade so that we know exactly what happens?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-12T10:00:58Z
+### 2025-11-12T10:00:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7577#issuecomment-3521086804)
 
 Since this issue is already close I open https://github.com/kubernetes-sigs/kueue/issues/7608  to track the effort and experimentation
+
+- 2025-11-12T10:01:14Z · @mimowo referenced in issue [#7608](https://github.com/kubernetes-sigs/kueue/issues/7608)

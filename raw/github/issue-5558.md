@@ -1,23 +1,29 @@
-# Issue #5558: [Deflake] Stop checking  TAS NodeToReplaceAnnotation directly in test code
-
-**Summary**: [Deflake] Stop checking  TAS NodeToReplaceAnnotation directly in test code
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5558
-
-**Last updated**: 2025-06-10T07:46:25Z
-
+---
+kind: issue
+number: 5558
+title: "[Deflake] Stop checking  TAS NodeToReplaceAnnotation directly in test code"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5558"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-09T07:51:12Z
+updated: 2025-06-10T07:46:25Z
+closed: 2025-06-10T07:46:25Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["mimowo", "pajakd"]
+mentioned: ["mbobrovskyi", "mszadkow", "pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5593]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-09T07:51:12Z
-- **Updated**: 2025-06-10T07:46:25Z
-- **Closed**: 2025-06-10T07:46:25Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 5
+# Issue #5558: [Deflake] Stop checking  TAS NodeToReplaceAnnotation directly in test code
 
 ## Description
 
@@ -58,28 +64,41 @@ ginkgo.By("verify the workload has the NodeToReplaceAnnotation", func() {
 
 I think the asserts where added as a temporary measures before setting the annotation was done as the first PR, and only then we added the node replacing. However, it is now important to cleanup the technical debt.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T07:51:43Z
+- 2025-06-09T07:51:13Z · @mimowo labels: added `kind/bug`
+- 2025-06-09T07:51:14Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-06-09T07:51:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5558#issuecomment-2954980393)
 
 cc @PBundyra @pajakd @mbobrovskyi @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T08:04:58Z
+- 2025-06-09T08:03:57Z · @mimowo referenced in issue [#5559](https://github.com/kubernetes-sigs/kueue/issues/5559)
+
+### 2025-06-09T08:04:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5558#issuecomment-2955009231)
 
 The additional flakiness in the test makes it really hard to debug https://github.com/kubernetes-sigs/kueue/issues/5511, similarly as https://github.com/kubernetes-sigs/kueue/issues/5559.
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-06-09T08:46:29Z
+- 2025-06-09T08:11:12Z · @mimowo referenced in issue [#5511](https://github.com/kubernetes-sigs/kueue/issues/5511)
+
+### 2025-06-09T08:46:29Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5558#issuecomment-2955105033)
 
 /assign
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-06-09T12:48:15Z
+- 2025-06-09T08:46:31Z · @k8s-ci-robot assigned @pajakd
+- 2025-06-09T10:46:33Z · @pajakd referenced in PR [#5565](https://github.com/kubernetes-sigs/kueue/pull/5565)
+
+### 2025-06-09T12:48:15Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5558#issuecomment-2955697024)
 
 Not sure how to deal with e2e tests. The sole purpose of the tests "Should update nodesToReplace at the workload when a node fails" and "Should update nodesToReplace at the workload when a node is deleted" is to validate that the annotation behaves correctly upon node failure. We do have integration tests that cover this so perhaps the e2e tests are redundant. Instead, we should perhaps have e2e tests that checks the full functionality, wdyt?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T13:16:38Z
+### 2025-06-09T13:16:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5558#issuecomment-2955767928)
 
 Yes, so currently the integration tests provide more coverage than e2e. 
 
 I think ultimately we will want to have an e2e test for the feature which is true e2e, without checking the presence of the annotation as interim step.
 
 I'm ok to drop the existing tests even for a time being until we have a proper test, given that in the current form the e2e cause non-obvious flakes in other tests, see: https://github.com/kubernetes-sigs/kueue/issues/5555#issuecomment-2954781126.
+
+- 2025-06-10T07:15:00Z · @pajakd referenced in PR [#5593](https://github.com/kubernetes-sigs/kueue/pull/5593)
+- 2025-06-10T07:46:25Z · @k8s-ci-robot closed this (completed)

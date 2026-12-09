@@ -1,23 +1,29 @@
-# Issue #2964: Dynamic Job Parallelism and Resource Scaling Based on Backlog Metrics
-
-**Summary**: Dynamic Job Parallelism and Resource Scaling Based on Backlog Metrics
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2964
-
-**Last updated**: 2025-09-14T22:42:44Z
-
+---
+kind: issue
+number: 2964
+title: "Dynamic Job Parallelism and Resource Scaling Based on Backlog Metrics"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2964"
+state: closed
+state_reason: not_planned
+author: "woehrl01"
+author_association: CONTRIBUTOR
+created: 2024-09-03T06:13:11Z
+updated: 2025-09-14T22:42:44Z
+closed: 2025-09-14T22:42:43Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kannon92", "mimowo", "tenzen-y", "woehrl01"]
+mentioned: ["alculquicondor", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@woehrl01](https://github.com/woehrl01)
-- **Created**: 2024-09-03T06:13:11Z
-- **Updated**: 2025-09-14T22:42:44Z
-- **Closed**: 2025-09-14T22:42:43Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 14
+# Issue #2964: Dynamic Job Parallelism and Resource Scaling Based on Backlog Metrics
 
 ## Description
 
@@ -41,19 +47,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-03T12:55:09Z
+- 2024-09-03T06:13:11Z · @woehrl01 labels: added `kind/feature`
+
+### 2024-09-03T12:55:09Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2326454210)
 
 Reading the ask, I’m not entirely sure Kueue is the right place for this.
 
 It sounds like you want metrics to influence elastic job scaling. AFAIK Kueue would help admit jobs based on dynamic scaling but I think the controller that looks at metrics and patches elastic jobs would probably be a separate CRD. I would think that this CRD would be separate from Kueue as it seems you want HPA at the job level.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-03T17:56:09Z
+### 2024-09-03T17:56:09Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2327109783)
 
 I'll leave the final decision on scope to @tenzen-y or @alculquicondor.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-03T19:01:54Z
+### 2024-09-03T19:01:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2327216918)
 
 > similar to KEDA or HPA
 
@@ -68,170 +76,40 @@ Still there are two things that we need to do in Kueue to improve the experience
 And in Kubernetes:
 - Support the `/scale` sub resource for jobs (if this is the API you are targeting).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-06T10:08:13Z
+### 2024-09-06T10:08:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2333724110)
 
 FYI the request to support dynamically scaled Jobs in Kueue: https://github.com/kubernetes-sigs/kueue/issues/77, it already has a KEP: https://github.com/kubernetes-sigs/kueue/tree/main/keps/77-dynamically-sized-jobs
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-06T10:12:11Z
+### 2024-09-06T10:12:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2333731481)
 
 > FYI the request to support dynamically scaled Jobs in Kueue: #77, it already has a KEP: https://github.com/kubernetes-sigs/kueue/tree/main/keps/77-dynamically-sized-jobs
 
 Yes, that's right. After we implement the feature, we may be able to use DynamicJob + Keda.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-05T10:39:57Z
+- 2024-12-05T10:39:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2519934930)
+- 2024-12-05T10:39:59Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-05T17:47:47Z
+### 2024-12-05T17:47:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2521043662)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-05T17:51:16Z
+- 2024-12-05T17:47:49Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-03-05T17:51:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2701663658)
+- 2025-03-05T17:51:18Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-04-04T17:54:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2779416075)
+- 2025-04-04T17:54:22Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-04T17:54:19Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-17T21:28:07Z
+### 2025-04-17T21:28:07Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-2814058643)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-16T21:54:42Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-15T22:39:51Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-14T22:42:38Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-14T22:42:44Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-3289985746):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-17T21:28:09Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2025-04-17T21:30:47Z · @kannon92 referenced in issue [#4927](https://github.com/kubernetes-sigs/kueue/issues/4927)
+- 2025-07-16T21:54:42Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-3081220097)
+- 2025-07-16T21:54:45Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-08-15T22:39:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-3192923795)
+- 2025-08-15T22:39:53Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-09-14T22:42:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-3289985746)
+- 2025-09-14T22:42:43Z · @k8s-ci-robot closed this (not_planned)
+- 2025-09-14T22:42:44Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/2964#issuecomment-3289985797)
+- 2026-03-16T11:04:44Z · @tradeqvest referenced in issue [#9891](https://github.com/kubernetes-sigs/kueue/issues/9891)

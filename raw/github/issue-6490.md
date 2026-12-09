@@ -1,27 +1,31 @@
-# Issue #6490: Emit metric for workloads stuck in termination
-
-**Summary**: Emit metric for workloads stuck in termination
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6490
-
-**Last updated**: 2025-08-07T21:45:49Z
-
+---
+kind: issue
+number: 6490
+title: "Emit metric for workloads stuck in termination"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6490"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-08-06T21:07:02Z
+updated: 2025-08-07T21:45:49Z
+closed: 2025-08-07T21:45:48Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["amy", "kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-08-06T21:07:02Z
-- **Updated**: 2025-08-07T21:45:49Z
-- **Closed**: 2025-08-07T21:45:48Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #6490: Emit metric for workloads stuck in termination
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Related Issue: https://github.com/kubernetes-sigs/kueue/issues/6489
@@ -40,13 +44,16 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-06T21:46:10Z
+- 2025-08-06T21:07:03Z · @amy labels: added `kind/feature`
+- 2025-08-06T21:07:24Z · @amy referenced in issue [#6143](https://github.com/kubernetes-sigs/kueue/issues/6143)
+
+### 2025-08-06T21:46:10Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6490#issuecomment-3161724034)
 
 Potentially related to this: https://github.com/kubernetes-sigs/kueue/issues/6122
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-07T20:05:39Z
+### 2025-08-07T20:05:39Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6490#issuecomment-3165558859)
 
 This is a pretty common problem but I'm not sure if Kueue is the right place for this.
 
@@ -58,26 +65,15 @@ Its also a pretty common problem that once a workload is being deleted we should
 
 I am reminded of https://github.com/kubernetes/kubernetes/issues/120756.
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-07T21:44:56Z
+### 2025-08-07T21:44:56Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6490#issuecomment-3165872688)
 
 Yeah... overall agree from discussion on other threads. I think we can just use this: https://github.com/kubernetes-sigs/kueue/issues/6122 `Metric that measures time between eviction and actual preemption` and alert when it passes some time threshold. Working on a PR for this. 
 
 I'll close this issue.
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-07T21:45:44Z
+### 2025-08-07T21:45:44Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6490#issuecomment-3165876535)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-07T21:45:49Z
-
-@amy: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6490#issuecomment-3165876535):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-07T21:45:48Z · @k8s-ci-robot closed this (completed)
+- 2025-08-07T21:45:49Z · @k8s-ci-robot (bot): @amy: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6490#issuecomment-3165876774)

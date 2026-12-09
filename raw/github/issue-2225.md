@@ -1,30 +1,31 @@
-# Issue #2225: Faky test: Pod groups when Single CQ should admit group that fits
-
-**Summary**: Faky test: Pod groups when Single CQ should admit group that fits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2225
-
-**Last updated**: 2024-05-21T09:00:48Z
-
+---
+kind: issue
+number: 2225
+title: "Faky test: Pod groups when Single CQ should admit group that fits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2225"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-05-17T19:07:03Z
+updated: 2024-05-21T09:00:48Z
+closed: 2024-05-21T09:00:48Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi", "trasc"]
+participants: ["alculquicondor", "mbobrovskyi", "tenzen-y", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2236]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-05-17T19:07:03Z
-- **Updated**: 2024-05-21T09:00:48Z
-- **Closed**: 2024-05-21T09:00:48Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi), [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #2225: Faky test: Pod groups when Single CQ should admit group that fits
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -59,14 +60,25 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T19:20:25Z
+- 2024-05-17T19:07:03Z · @tenzen-y labels: added `kind/bug`
+- 2024-05-17T19:07:06Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-05-17T19:07:25Z · @tenzen-y referenced in PR [#2221](https://github.com/kubernetes-sigs/kueue/pull/2221)
+
+### 2024-05-17T19:20:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2225#issuecomment-2118238077)
 
 It also happened in the periodic tests https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-e2e-main-1-27/1787143043464302592
 
 /assign @trasc
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-20T10:09:36Z
+- 2024-05-17T19:20:27Z · @k8s-ci-robot assigned @trasc
+- 2024-05-20T07:27:18Z · @tenzen-y referenced in issue [#2231](https://github.com/kubernetes-sigs/kueue/issues/2231)
+
+### 2024-05-20T10:09:36Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2225#issuecomment-2120125550)
 
 /assign
+
+- 2024-05-20T10:09:38Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-05-20T11:15:17Z · @mbobrovskyi referenced in PR [#2236](https://github.com/kubernetes-sigs/kueue/pull/2236)
+- 2024-05-21T09:00:48Z · @k8s-ci-robot closed this (completed)

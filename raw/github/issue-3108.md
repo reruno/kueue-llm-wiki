@@ -1,23 +1,29 @@
-# Issue #3108: [PartialAdmission] A partially admitted workload blocks admission when free resources
-
-**Summary**: [PartialAdmission] A partially admitted workload blocks admission when free resources
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3108
-
-**Last updated**: 2024-09-26T08:00:07Z
-
+---
+kind: issue
+number: 3108
+title: "[PartialAdmission] A partially admitted workload blocks admission when free resources"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3108"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-20T17:36:11Z
+updated: 2024-09-26T08:00:07Z
+closed: 2024-09-26T08:00:07Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3118]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-20T17:36:11Z
-- **Updated**: 2024-09-26T08:00:07Z
-- **Closed**: 2024-09-26T08:00:07Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #3108: [PartialAdmission] A partially admitted workload blocks admission when free resources
 
 ## Description
 
@@ -122,8 +128,15 @@ Steps:
 4. delete the small Jobs, the big Job continues to use 3 pods, but reports consuming 9 resources
 5. I create two new small jobs requesting 3 pods which should fit (as the big one only created 3 pods), **but they remain suspended**
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-20T17:36:19Z
+- 2024-09-20T17:36:11Z · @mimowo labels: added `kind/bug`
+
+### 2024-09-20T17:36:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3108#issuecomment-2364202431)
 
 /assign @trasc
+
+- 2024-09-20T17:36:21Z · @k8s-ci-robot assigned @trasc
+- 2024-09-20T17:36:34Z · @mimowo referenced in PR [#2826](https://github.com/kubernetes-sigs/kueue/pull/2826)
+- 2024-09-23T12:58:52Z · @trasc referenced in PR [#3118](https://github.com/kubernetes-sigs/kueue/pull/3118)
+- 2024-09-26T08:00:07Z · @k8s-ci-robot closed this (completed)

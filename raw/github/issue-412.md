@@ -1,23 +1,29 @@
-# Issue #412: Add Job webhook to mark them as suspended on creation
-
-**Summary**: Add Job webhook to mark them as suspended on creation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/412
-
-**Last updated**: 2022-11-24T19:20:06Z
-
+---
+kind: issue
+number: 412
+title: "Add Job webhook to mark them as suspended on creation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/412"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-10-07T11:37:40Z
+updated: 2022-11-24T19:20:06Z
+closed: 2022-11-24T19:20:06Z
+labels: ["kind/feature", "help wanted"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["alculquicondor", "kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [414]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-10-07T11:37:40Z
-- **Updated**: 2022-11-24T19:20:06Z
-- **Closed**: 2022-11-24T19:20:06Z
-- **Labels**: `kind/feature`, `help wanted`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 3
+# Issue #412: Add Job webhook to mark them as suspended on creation
 
 ## Description
 
@@ -39,41 +45,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-10-07T11:37:46Z
+- 2022-10-07T11:37:40Z · @alculquicondor labels: added `kind/feature`
+
+### 2022-10-07T11:37:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/412#issuecomment-1271479074)
 
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-10-07T11:37:47Z
+- 2022-10-07T11:37:47Z · @k8s-ci-robot (bot): @alculquicondor: This request has been marked as needing help from a contributor. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are t… · [link](https://github.com/kubernetes-sigs/kueue/issues/412#issuecomment-1271479093)
+- 2022-10-07T11:37:48Z · @k8s-ci-robot labels: added `help wanted`
 
-@alculquicondor: 
-	This request has been marked as needing help from a contributor.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-help` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/412):
-
->/help
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-10-09T06:59:36Z
+### 2022-10-09T06:59:36Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/412#issuecomment-1272472264)
 
 /assign
+
+- 2022-10-09T06:59:37Z · @k8s-ci-robot assigned @kerthcet
+- 2022-10-09T10:35:41Z · @kerthcet referenced in PR [#414](https://github.com/kubernetes-sigs/kueue/pull/414)
+- 2022-11-24T19:20:06Z · @k8s-ci-robot closed this (completed)

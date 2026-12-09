@@ -1,23 +1,29 @@
-# Issue #9223: Set thresholds for TAS performance test
-
-**Summary**: Set thresholds for TAS performance test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9223
-
-**Last updated**: 2026-02-27T16:45:42Z
-
+---
+kind: issue
+number: 9223
+title: "Set thresholds for TAS performance test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9223"
+state: closed
+state_reason: completed
+author: "ASverdlov"
+author_association: CONTRIBUTOR
+created: 2026-02-13T14:57:57Z
+updated: 2026-02-27T16:45:42Z
+closed: 2026-02-27T16:45:42Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["ASverdlov"]
+participants: ["ASverdlov", "mimowo"]
+mentioned: ["asverdlov", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9495]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ASverdlov](https://github.com/ASverdlov)
-- **Created**: 2026-02-13T14:57:57Z
-- **Updated**: 2026-02-27T16:45:42Z
-- **Closed**: 2026-02-27T16:45:42Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@ASverdlov](https://github.com/ASverdlov)
-- **Comments**: 6
+# Issue #9223: Set thresholds for TAS performance test
 
 ## Description
 
@@ -37,37 +43,12 @@ https://github.com/kubernetes/test-infra/pull/36375. The plan was to let the tes
 /kind cleanup
 /area testing
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-13T14:58:01Z
+- 2026-02-13T14:57:59Z · @ASverdlov labels: added `kind/cleanup`
+- 2026-02-13T14:58:01Z · @k8s-ci-robot (bot): @ASverdlov: The label(s) `area/testing` cannot be applied, because the repository doesn't have them. · [link](https://github.com/kubernetes-sigs/kueue/issues/9223#issuecomment-3897662685)
 
-@ASverdlov: The label(s) `area/testing` cannot be applied, because the repository doesn't have them.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9223):
-
->**What would you like to be cleaned**:
->Calibrate the TAS performance test thresholds (`rangespec.yaml`) based on actual CI execution history. The current thresholds are placeholder values (`10_000_000` ms) that effectively disable regression detection.
->
->**Why is this needed**:
->PR #8917 added a TAS performance test with provisional thresholds. The corresponding CI job was added in
->https://github.com/kubernetes/test-infra/pull/36375. The plan was to let the test run in CI for some time, collect timing data, and then set meaningful thresholds — similarly to how the baseline test thresholds were calibrated from 5 trial runs (see `configs/baseline/rangespec.yaml`).
->
->**Proposed plan**
->1. Collect data from ~10+ CI runs of the TAS performance test
->2. Compute average and variance for each metric (wall time, queue usage, per-class admission time)
->3. Set thresholds with appropriate margins (following the baseline pattern: avg + 20-35% for time, avg - 5-7% for usage)
->4. Update `test/performance/scheduler/configs/tas/rangespec.yaml` with the calibrated values
->
->/kind cleanup
->/area testing
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-13T16:25:53Z
+### 2026-02-13T16:25:53Z · @ASverdlov commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9223#issuecomment-3898092604)
 
 It's difficult to come up with non-flaky thresholds right now as TAS performance test stats show a very high variance compared to average ([CV](https://en.wikipedia.org/wiki/Coefficient_of_variation)) for admission times across test runs (up to 30%). It looks like we don't have enough workloads in the generator configuration for some workload patterns to reduce that variance.
 
@@ -89,19 +70,26 @@ We might also need to increase the timeout for the test from 10 minutes to e.g. 
 
 cc @mimowo
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-13T21:18:01Z
+### 2026-02-13T21:18:01Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9223#issuecomment-3899531957)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T16:09:26Z
+- 2026-02-13T21:18:03Z · @k8s-ci-robot assigned @ASverdlov
+- 2026-02-13T21:21:51Z · @ASverdlov referenced in PR [#9238](https://github.com/kubernetes-sigs/kueue/pull/9238)
+
+### 2026-02-25T16:09:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9223#issuecomment-3960359445)
 
 @ASverdlov any update here? I believe we should already have enough data
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-25T16:12:17Z
+### 2026-02-25T16:12:17Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9223#issuecomment-3960377037)
 
 Hey @mimowo 
 I'll take a look today!
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-25T23:55:03Z
+- 2026-02-25T23:51:50Z · @ASverdlov referenced in PR [#9495](https://github.com/kubernetes-sigs/kueue/pull/9495)
+
+### 2026-02-25T23:55:03Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9223#issuecomment-3962972641)
 
 The admission time volatility is much better now (CV% < 5)! Created a PR with setting the thresholds ^
+
+- 2026-02-27T16:45:42Z · @k8s-ci-robot closed this (completed)

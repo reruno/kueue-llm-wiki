@@ -1,31 +1,31 @@
-# Issue #4934: scheduler.go uses ApplyAdmissionStatusPatch, fails on missing fields due to fieldManager
-
-**Summary**: scheduler.go uses ApplyAdmissionStatusPatch, fails on missing fields due to fieldManager
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4934
-
-**Last updated**: 2025-04-24T08:48:49Z
-
+---
+kind: issue
+number: 4934
+title: "scheduler.go uses ApplyAdmissionStatusPatch, fails on missing fields due to fieldManager"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4934"
+state: closed
+state_reason: completed
+author: alexeldeib
+author_association: MEMBER
+created: 2025-04-11T16:45:04Z
+updated: 2025-04-24T08:48:49Z
+closed: 2025-04-24T08:48:49Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alexeldeib"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4935]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alexeldeib](https://github.com/alexeldeib)
-- **Created**: 2025-04-11T16:45:04Z
-- **Updated**: 2025-04-24T08:48:49Z
-- **Closed**: 2025-04-24T08:48:49Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #4934: scheduler.go uses ApplyAdmissionStatusPatch, fails on missing fields due to fieldManager
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 We get an error like this during scheduler loop
@@ -63,3 +63,10 @@ Create a jobset with ACC checks, ensure it is in a state that does not get nomin
 - Kernel (e.g. `uname -a`): n/a
 - Install tools: n/a
 - Others: n/a
+
+## Timeline
+
+- 2025-04-11T16:45:04Z · @alexeldeib labels: added `kind/bug`
+- 2025-04-11T16:46:20Z · @alexeldeib referenced in PR [#4935](https://github.com/kubernetes-sigs/kueue/pull/4935)
+- 2025-04-22T00:52:22Z · @alexeldeib referenced in issue [#5061](https://github.com/kubernetes-sigs/kueue/issues/5061)
+- 2025-04-24T08:48:50Z · @k8s-ci-robot closed this (completed)

@@ -1,30 +1,31 @@
-# Issue #8911: [Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster [no image]
-
-**Summary**: [Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster [no image]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8911
-
-**Last updated**: 2026-02-13T08:52:02Z
-
+---
+kind: issue
+number: 8911
+title: "[Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster [no image]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8911"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-30T12:43:46Z
+updated: 2026-02-13T08:52:02Z
+closed: 2026-02-13T08:52:02Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["kshalot", "mbobrovskyi", "mimowo", "mszadkow"]
+mentioned: ["kshalot", "mbobrovskyi", "mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9081]
+reactions: 0
+comments: 18
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-30T12:43:46Z
-- **Updated**: 2026-02-13T08:52:02Z
-- **Closed**: 2026-02-13T08:52:02Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 18
+# Issue #8911: [Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster [no image]
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -67,9 +68,12 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-mult
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-30T14:45:55Z
+- 2026-01-30T12:43:47Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-01-30T12:43:49Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2026-01-30T14:45:55Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3824133087)
 
 I analyzed the logs a bit, first [kube scheduler logs](https://storage.googleapis.com/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-main/2017192467891228672/artifacts/run-test-multikueue-e2e-1.34.3/kind-manager-control-plane/pods/kube-system_kube-scheduler-kind-manager-control-plane_3f477774c95bba5be6157bdcc9dadb3d/kube-scheduler/0.log) indicate the new Kueue replica was `kueue-controller-manager-8494d6795b-8vqfm`:
 
@@ -105,13 +109,15 @@ these images indicate there was a problem with the image, so I think we have two
 
 cc @mszadkow @mbobrovskyi any ideas here?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-30T14:47:38Z
+### 2026-01-30T14:47:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3824140914)
 
 /assign @mszadkow 
 tentatively who already have all the context for building the plugin image
 cc @kshalot who may also have some ideas here
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-01-30T16:45:09Z
+- 2026-01-30T14:47:40Z · @k8s-ci-robot assigned @mszadkow
+
+### 2026-01-30T16:45:09Z · @kshalot commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3824671223)
 
 > 2. in any case, the question why the image `us-central1-docker.pkg.dev/k8s-staging-images/kueue/secretreader-plugin:0.0.1` wasn't there (but I don't know why, maybe we didn't built it somehow?)
 
@@ -119,7 +125,7 @@ If it wasn't built in the first place this wouldn't be working from the get go I
 
 @mimowo is there some "garbage collection" of the images in the staging registry? For example, I see that the kueue images only go as far as 03.11.2025, the kueueviz ones are from 26.10.2025. The Cluster Profile feature was developed around November, maybe the image was added there around that time, it became stale and was automatically removed?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-30T16:50:30Z
+### 2026-01-30T16:50:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3824692540)
 
 Thanks for looking into this. Surely we have GC of images in staging registry, after 90 days. However, I think this image is built on every CI build, and is not stored in the registry. You can see all images here:
 http://us-central1-docker.pkg.dev/k8s-staging-images/kueue
@@ -128,7 +134,7 @@ http://us-central1-docker.pkg.dev/k8s-staging-images/kueue
 
 So, I think one of the two (a) somehow this image wasn't built on the CI run, (b) it was built on the CI run but not loaded to the Kind worker.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-30T16:50:44Z
+### 2026-01-30T16:50:44Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3824693393)
 
 Image was built:
 ```
@@ -145,15 +151,17 @@ Loading image 'us-central1-docker.pkg.dev/k8s-staging-images/kueue/secretreader-
   Loading image to node: kind-worker2-worker
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-30T16:52:54Z
+### 2026-01-30T16:52:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3824701314)
 
 Oh, interesting, could it be a race condition that we upload the image to all currently existing clusters, and the "manager" cluster wasn't provisioned at that time yet? This could explain the "flaky" nature.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-02T07:52:43Z
+### 2026-02-02T07:52:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3833513328)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-release-0-15/2017955730673373184
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-02T15:14:15Z
+- 2026-02-02T07:53:46Z · @mimowo referenced in issue [#8819](https://github.com/kubernetes-sigs/kueue/issues/8819)
+
+### 2026-02-02T15:14:15Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3835749145)
 
 Ok, actually the last failure was differenet:
 
@@ -200,11 +208,13 @@ let me create a separete ticket, because I think the root cause is different her
 EDIT: extracted this failure https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-release-0-15/2017955730673373184
 to the issue: https://github.com/kubernetes-sigs/kueue/issues/8937
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-02T15:16:18Z
+### 2026-02-02T15:16:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3835768048)
 
 /retitle [Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster [no image]
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-02-09T12:52:56Z
+- 2026-02-02T15:16:21Z · @k8s-ci-robot changed the title from "[Flaky MultiKueue E2E] MultiKueue when Connection via ClusterProfile with plugins Should be able to use ClusterProfile as way to connect worker cluster"
+
+### 2026-02-09T12:52:56Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3871536438)
 
 Seems that none of the base images were loaded onto `kind-manager` cluster.
 First one to loaded was `appwrapper` - agnhost, kueue, secretereader-plugin were skipped.
@@ -229,7 +239,7 @@ We could add something like: `wait_for_kind_cluster_ready` before leaving `clust
 
 Wdyt? @mimowo @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-09T13:08:40Z
+### 2026-02-09T13:08:40Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3871608238)
 
 > We don't actually wait for all of the nodes to be ready, we wait for 1 minute for control-plane node.
 
@@ -240,7 +250,7 @@ We could add something like: wait_for_kind_cluster_ready before leaving cluster_
 
 This sounds reasonable. We should wait for the clusters to be provisioned before starting to load images, because otherwise we may skip some (as it happened). The only thing to be careful about is performance, to avoid sequential cluster_create -> cluster_create -> wait. Ideally we would trigger cluster creation in parallel, then wait for them all. Unless parallel cluster creation is not supported by Kind (I don't know).
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-02-09T18:16:48Z
+### 2026-02-09T18:16:48Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3873206477)
 
 Also @mbobrovskyi has good point, why only one test failed and not the others.
 
@@ -251,11 +261,11 @@ Only `secretreader-plugin` is loaded locally and if we skipped `cluster_kind_loa
 Maybe let's push the image to the registry too?
 wdyt @mimowo @mbobrovskyi ?
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-09T18:53:22Z
+### 2026-02-09T18:53:22Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3873374691)
 
 I feel that being able to pull the image from a registry introduces a bit of unpredictability to the process. Also I don't think the image is in the registry for presubmits in PRs, which run e2e tests as well.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-09T18:54:54Z
+### 2026-02-09T18:54:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3873377585)
 
 > Maybe let's push the image to the registry too?
 
@@ -263,7 +273,9 @@ Maybe, but I wouldn't couple it to this bugfix.
 
 Waiting for the provisioning of Kind clusters before loading or building images is something we should do regardless of where the images are taken from (pulled or built).
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-09T19:15:28Z
+- 2026-02-09T19:13:08Z · @mimowo referenced in PR [#9067](https://github.com/kubernetes-sigs/kueue/pull/9067)
+
+### 2026-02-09T19:15:28Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3873413029)
 
 To be honest it's very strange:
 
@@ -277,7 +289,7 @@ I think the problem with this line:
 
 https://github.com/kubernetes-sigs/kueue/blob/d6d2f92e1814371d498a9b71c847995f6b4bdbcc/hack/e2e-common.sh#L428
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-09T19:48:38Z
+### 2026-02-09T19:48:38Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3873508706)
 
 > We are loading only to worker nodes. But couple lines before we are loading agnhost for manager as well:
 > https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-main/2017192467891228672#1:build-log.txt%3A1215-1220
@@ -292,7 +304,9 @@ None of those were loaded to the manager:
 
 which suggests this https://github.com/kubernetes-sigs/kueue/pull/9067 is a potential fix, no?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-09T20:00:36Z
+- 2026-02-09T19:57:23Z · @mbobrovskyi referenced in PR [#9073](https://github.com/kubernetes-sigs/kueue/pull/9073)
+
+### 2026-02-09T20:00:36Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3873540166)
 
 > In the link you sent it's not the agnhost image being loaded to manager but the jobset one, they just aligned perfectly.
 
@@ -302,7 +316,7 @@ Ah you right. Thanks for catching.
 
 Unfortunately, no. https://github.com/kubernetes-sigs/kueue/pull/9067 only removes a redundant wrapper, and I don’t think that’s the source of the problem.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-09T20:02:48Z
+### 2026-02-09T20:02:48Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8911#issuecomment-3873550120)
 
 > Also none of the checks in cluster_create actually prevents to go further if something is lagging behind.
 We could add something like: wait_for_kind_cluster_ready before leaving cluster_create.
@@ -314,3 +328,7 @@ kubectl wait --for=condition=Ready node \
 --selector='!node-role.kubernetes.io/control-plane' \  
 --timeout=300s
 ```
+
+- 2026-02-10T08:25:08Z · @mszadkow referenced in PR [#9081](https://github.com/kubernetes-sigs/kueue/pull/9081)
+- 2026-02-10T08:30:50Z · @mszadkow referenced in PR [#9082](https://github.com/kubernetes-sigs/kueue/pull/9082)
+- 2026-02-13T08:52:02Z · @k8s-ci-robot closed this (completed)

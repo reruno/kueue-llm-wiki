@@ -1,27 +1,31 @@
-# Issue #3258: Add retry mechanism for AdmissionChecks in Kueue
-
-**Summary**: Add retry mechanism for AdmissionChecks in Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3258
-
-**Last updated**: 2025-11-17T10:45:40Z
-
+---
+kind: issue
+number: 3258
+title: "Add retry mechanism for AdmissionChecks in Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3258"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-10-17T15:46:21Z
+updated: 2025-11-17T10:45:40Z
+closed: 2025-11-17T10:45:40Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["Horiodino"]
+participants: ["dhenkel92", "Horiodino", "leipanhz", "mimowo", "PBundyra"]
+mentioned: ["dhenkel92", "mimowo", "mwielgus", "mwysokin", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7620]
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-10-17T15:46:21Z
-- **Updated**: 2025-11-17T10:45:40Z
-- **Closed**: 2025-11-17T10:45:40Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@Horiodino](https://github.com/Horiodino)
-- **Comments**: 16
+# Issue #3258: Add retry mechanism for AdmissionChecks in Kueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Retry mechanism for AdmissionChecks.
@@ -39,41 +43,31 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-01-15T16:42:09Z
+- 2024-10-17T15:46:21Z · @PBundyra labels: added `kind/feature`
+- 2024-10-18T08:40:34Z · @PBundyra referenced in PR [#3261](https://github.com/kubernetes-sigs/kueue/pull/3261)
+- 2024-10-18T08:56:11Z · @mimowo referenced in issue [#3192](https://github.com/kubernetes-sigs/kueue/issues/3192)
+- 2025-01-15T16:42:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2593418591)
+- 2025-01-15T16:42:12Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-01-16T10:06:09Z
+### 2025-01-16T10:06:09Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2595094544)
 
 /remove-lifecycle stale
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-01-23T08:37:05Z
+- 2025-01-16T10:06:12Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-01-23T08:37:05Z · @Horiodino commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2609166241)
 
 /assign @PBundyra  is this issue still opened ?
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-01-23T12:58:22Z
+- 2025-01-23T08:37:08Z · @k8s-ci-robot assigned @Horiodino
+
+### 2025-01-23T12:58:22Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2609746385)
 
 @PBundyra  can you specify in `AdmissionCheck` API  where is  `Retry` ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-23T13:58:57Z
+### 2025-01-23T13:58:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2609880359)
 
 `Retry` is one of the [states](https://github.com/kubernetes-sigs/kueue/blob/fd2519a76bc4d51b3b464d1f27525136a69b080e/apis/kueue/v1beta1/admissioncheck_types.go#L26-L30) an AdmissionCheck could be in.
 
@@ -83,7 +77,9 @@ The issue will require designing the API for a generic mechanism for retrying an
 
 While still the mechanism could be useful for other AdmissionChecks, I would like to hear first in the community how much of a need there remains, before investing time into development and reviews.
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2025-02-10T23:55:08Z
+- 2025-02-10T05:54:05Z · @hy00nc referenced in issue [#3543](https://github.com/kubernetes-sigs/kueue/issues/3543)
+
+### 2025-02-10T23:55:08Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2649517541)
 
 > `Retry` is one of the [states](https://github.com/kubernetes-sigs/kueue/blob/fd2519a76bc4d51b3b464d1f27525136a69b080e/apis/kueue/v1beta1/admissioncheck_types.go#L26-L30) an AdmissionCheck could be in.
 > 
@@ -95,7 +91,7 @@ While still the mechanism could be useful for other AdmissionChecks, I would lik
 
 Hi @mimowo , thanks for documenting this. Retry serves an important role for external admission check to work properly. Imho, the fact it only works with internal provision requests would limit Kueue's applicabilty.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-11T07:36:53Z
+### 2025-02-11T07:36:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2650025807)
 
 > the fact it only works with internal provision requests would limit Kueue's applicabilty.
 
@@ -103,7 +99,7 @@ Right, thanks for emphasizing the need for the feature to support external Admis
 
 cc @mwielgus @mwysokin
 
-### Comment by [@dhenkel92](https://github.com/dhenkel92) — 2025-04-02T19:54:11Z
+### 2025-04-02T19:54:11Z · @dhenkel92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2773581934)
 
 We are currently in the process of introducing Kueue to our infrastructure. One reason why we picked it is the ability to run custom admission checks to have more control over whether a workload can/should be run in a cluster or not.
 
@@ -115,7 +111,7 @@ However, this is not maintainable, so it would be great to have a proper solutio
 
 In case you have higher priorities, we would love to help.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-02T20:03:19Z
+### 2025-04-02T20:03:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2773599127)
 
 cc @mwielgus 
 
@@ -125,7 +121,7 @@ Regarding the priorities - yes it does not seem to be top priority now as we hav
 
 I think we will need some API for that, so we need KEP. One question is how to merry the retries at the AC level with the retries at the ProvReq level (or other controllers).
 
-### Comment by [@dhenkel92](https://github.com/dhenkel92) — 2025-04-03T21:05:03Z
+### 2025-04-03T21:05:03Z · @dhenkel92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2776916829)
 
 Sounds great. 
 
@@ -133,59 +129,37 @@ Sounds great.
 
 We'll start a KEP and can discuss further there. Is there anything else you think we should take into consideration?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-04T07:46:29Z
+### 2025-04-04T07:46:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2777841444)
 
 Not at the moment, maybe @PBundyra has some suggestions.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-04-09T09:25:14Z
+### 2025-04-09T09:25:14Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-2788980661)
 
 Hi @dhenkel92, thanks for the follow-up on this. You may also take a look on that slack thread https://kubernetes.slack.com/archives/C032ZE66A2X/p1729787805510569
 I believe one of your colleague also tried a similar issue so maybe he could also give some piecie of advice
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-08T10:21:45Z
+- 2025-04-25T20:03:58Z · @Smuger referenced in issue [#5129](https://github.com/kubernetes-sigs/kueue/issues/5129)
+- 2025-07-08T10:21:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-3048297523)
+- 2025-07-08T10:21:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-08T10:50:45Z
+### 2025-07-08T10:50:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-3048391436)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-06T11:42:22Z
+- 2025-07-08T10:50:48Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-07-28T14:07:46Z · @dhenkel92 referenced in PR [#6210](https://github.com/kubernetes-sigs/kueue/pull/6210)
+- 2025-08-08T07:24:32Z · @mimowo referenced in issue [#6498](https://github.com/kubernetes-sigs/kueue/issues/6498)
+- 2025-10-06T11:42:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-3371217132)
+- 2025-10-06T11:42:25Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-06T11:49:42Z
+### 2025-10-06T11:49:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3258#issuecomment-3371244946)
 
 /remove-lifecycle stale
+
+- 2025-10-06T11:49:45Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-10-13T12:34:52Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+- 2025-10-23T18:46:26Z · @dhenkel92 referenced in PR [#7370](https://github.com/kubernetes-sigs/kueue/pull/7370)
+- 2025-11-12T17:13:10Z · @sohankunkerkar referenced in PR [#7620](https://github.com/kubernetes-sigs/kueue/pull/7620)
+- 2025-11-17T10:45:40Z · @k8s-ci-robot closed this (completed)
+- 2026-11-02T09:06:43Z · @henry3260 referenced in PR [#18161](https://github.com/kubernetes-sigs/kueue/pull/18161)
+- 2026-11-02T10:55:40Z · @henry3260 referenced in PR [#18170](https://github.com/kubernetes-sigs/kueue/pull/18170)

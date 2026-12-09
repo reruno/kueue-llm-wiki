@@ -1,31 +1,31 @@
-# Issue #3351: Flaky Test: Multikueue Should requeue the workload with a delay when the connection to the admitting worker is lost
-
-**Summary**: Flaky Test: Multikueue Should requeue the workload with a delay when the connection to the admitting worker is lost
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3351
-
-**Last updated**: 2024-10-29T12:26:56Z
-
+---
+kind: issue
+number: 3351
+title: "Flaky Test: Multikueue Should requeue the workload with a delay when the connection to the admitting worker is lost"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3351"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-10-28T20:33:53Z
+updated: 2024-10-29T12:26:56Z
+closed: 2024-10-29T12:26:56Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3354]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-10-28T20:33:53Z
-- **Updated**: 2024-10-29T12:26:56Z
-- **Closed**: 2024-10-29T12:26:56Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #3351: Flaky Test: Multikueue Should requeue the workload with a delay when the connection to the admitting worker is lost
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -73,19 +73,23 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-28T20:34:01Z
+- 2024-10-28T20:33:53Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-10-28T20:34:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3351#issuecomment-2442568878)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-28T20:36:08Z
+- 2024-10-28T20:34:03Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-10-28T20:36:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3351#issuecomment-2442573682)
 
 I guess that this flaky testing brought by https://github.com/kubernetes-sigs/kueue/pull/3323
 
 cc: @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-29T07:25:15Z
+### 2024-10-29T07:25:15Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3351#issuecomment-2443442695)
 
 Ok, so I haven't done any testing, but I looked at the code and it seems with https://github.com/kubernetes-sigs/kueue/pull/3323 we essentially replace what MultiKueue controller was doing in this flow:
 1. setting Retry if the connection was lost (as in the test) (see [here](https://github.com/kubernetes-sigs/kueue/blob/90ef60760b849e475f7cf32d07669bb91bbb479f/pkg/controller/admissionchecks/multikueue/workload.go#L396-L401))
@@ -97,16 +101,22 @@ Since now (after  https://github.com/kubernetes-sigs/kueue/pull/3323) core kueue
 
 Still, I might be missing something, this wasn't tested.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-29T09:34:51Z
+- 2024-10-29T08:51:20Z · @PBundyra referenced in PR [#3354](https://github.com/kubernetes-sigs/kueue/pull/3354)
+
+### 2024-10-29T09:34:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3351#issuecomment-2443702583)
 
 IIUC this is not really a flaky test - it would fail deterministically, but it is disabled on presubmits
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-29T10:43:06Z
+### 2024-10-29T10:43:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3351#issuecomment-2443861675)
 
 > IIUC this is not really a flaky test - it would fail deterministically, but it is disabled on presubmits
 
 Yeah, the reason is this is marked as slow.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-29T12:21:15Z
+### 2024-10-29T12:21:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3351#issuecomment-2444059575)
 
 @PBundyra please open a follow up issue to remember to cleanup https://github.com/kubernetes-sigs/kueue/blob/90ef60760b849e475f7cf32d07669bb91bbb479f/pkg/controller/admissionchecks/multikueue/workload.go#L305-L307. I think this is no longer needed based on the investigation / summary in https://github.com/kubernetes-sigs/kueue/issues/3351#issuecomment-2443442695.
+
+- 2024-10-29T12:26:56Z · @k8s-ci-robot closed this (completed)
+- 2024-10-29T12:49:02Z · @mimowo referenced in issue [#3359](https://github.com/kubernetes-sigs/kueue/issues/3359)
+- 2024-10-31T11:36:07Z · @tenzen-y referenced in PR [#3395](https://github.com/kubernetes-sigs/kueue/pull/3395)

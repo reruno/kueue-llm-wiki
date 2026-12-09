@@ -1,31 +1,31 @@
-# Issue #2182: clusterqueue_controller panics when workload has no admission
-
-**Summary**: clusterqueue_controller panics when workload has no admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2182
-
-**Last updated**: 2024-06-25T20:37:57Z
-
+---
+kind: issue
+number: 2182
+title: "clusterqueue_controller panics when workload has no admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2182"
+state: closed
+state_reason: completed
+author: preslavgerchev
+author_association: NONE
+created: 2024-05-10T15:39:41Z
+updated: 2024-06-25T20:37:57Z
+closed: 2024-06-25T20:37:55Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "preslavgerchev", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "preslavgerchev", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 22
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@preslavgerchev](https://github.com/preslavgerchev)
-- **Created**: 2024-05-10T15:39:41Z
-- **Updated**: 2024-06-25T20:37:57Z
-- **Closed**: 2024-06-25T20:37:55Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 22
+# Issue #2182: clusterqueue_controller panics when workload has no admission
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 We have recently updated kueue to 0.6.2. After some time the kueue manager started crashing with the following panic:
@@ -149,9 +149,11 @@ kube-rbac-proxy: gcr.io/kubebuilder/kube-rbac-proxy:v0.8.0
 - Kueue version (use `git describe --tags --dirty --always`): 0.6.2
 - Cloud provider or hardware configuration: We're using GKE for our k8s cluster
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-10T17:40:34Z
+- 2024-05-10T15:39:41Z · @preslavgerchev labels: added `kind/bug`
+
+### 2024-05-10T17:40:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2105014235)
 
 Thank you for creating this issue!
 
@@ -159,7 +161,7 @@ Thank you for creating this issue!
 2. When was the Workload without `.status.admission.clusterQueue` created? Before upgrading to v0.6.2? Or, After upgraded to v0.6.2?
 3. When did the Workload without `.status.admission.clusterQueue` finish? Before upgrading to v0.6.2? Or, After upgraded to v0.6.2?
 
-### Comment by [@preslavgerchev](https://github.com/preslavgerchev) — 2024-05-10T18:00:12Z
+### 2024-05-10T18:00:12Z · @preslavgerchev commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2105046614)
 
 Thank you for the quick reply @tenzen-y!
 
@@ -173,15 +175,15 @@ kube-rbac-proxy: gcr.io/kubebuilder/kube-rbac-proxy:v0.8.0
 
 Edit: Also worth pointing out the workload had no template in `spec.podSets[0]` which I thought must be set?
 
-### Comment by [@preslavgerchev](https://github.com/preslavgerchev) — 2024-05-10T18:44:27Z
+### 2024-05-10T18:44:27Z · @preslavgerchev commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2105100956)
 
 For what its worth, I found this recent PR https://github.com/kubernetes-sigs/kueue/pull/2171/ where it looks like a nil check is being added against the `.status.admission` field if that's of any help (although that's in a different controller)
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-14T10:16:28Z
+### 2024-05-14T10:16:28Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2109820341)
 
 @preslavgerchev  do you still have the spec for the job `2ubekr94fbs28fshqol59hnkvn5o75u9m04o7p1dlbfhgebldqh0`, somehow the resulting workload has no template for spec.podSets[0] and I'm puzzled about this.
 
-### Comment by [@preslavgerchev](https://github.com/preslavgerchev) — 2024-05-14T10:31:05Z
+### 2024-05-14T10:31:05Z · @preslavgerchev commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2109847266)
 
 @trasc sure! Here's a slightly redacted yaml spec, just the values have been substituted. I have dropped the`managedFields` for brevity, let me know if you want those too:
 ```
@@ -281,13 +283,15 @@ spec:
           secretName: 43puiv1uboj90atcjnfflbhc92dd33fbn7kohq5736alneho8a1g
 ```
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-14T11:11:33Z
+### 2024-05-14T11:11:33Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2109928362)
 
 Thanks @preslavgerchev , I'll have a deeper look on this.
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-14T11:30:46Z
+- 2024-05-14T11:11:35Z · @k8s-ci-robot assigned @trasc
+
+### 2024-05-14T11:30:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2109965249)
 
 > Thanks @preslavgerchev , I'll have a deeper look on this.
 > 
@@ -295,13 +299,13 @@ Thanks @preslavgerchev , I'll have a deeper look on this.
 
 Thank you for taking this. I'm suspecting that QuotaReserved brought us breaking change without backward compatibility since we added it recently.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-14T13:19:12Z
+### 2024-05-14T13:19:12Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2110223991)
 
 @preslavgerchev is there any chance you still have `v1alpha2` kueue CRDs installed, temporary storing a workload as `v1aplpha2` will explain losing both the `spec.podSets[0].template` (which used to be a PodSpec) and `status.admission` (which used to be stored in `spec`).
 
 @alculquicondor  have you encountered something like this?
 
-### Comment by [@preslavgerchev](https://github.com/preslavgerchev) — 2024-05-14T13:34:19Z
+### 2024-05-14T13:34:19Z · @preslavgerchev commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2110262396)
 
 > @preslavgerchev is there any chance you still have `v1alpha2` kueue CRDs installed, temporary storing a workload as `v1aplpha2` will explain losing both the `spec.podSets[0].template` (which used to be a PodSpec) and `status.admission` (which used to be stored in `spec`).
 > 
@@ -310,7 +314,7 @@ Thank you for taking this. I'm suspecting that QuotaReserved brought us breaking
 Here's a link to the CRDs as we had them deployed as part of the upgrade
 https://gist.github.com/preslavgerchev/9f8ec2840a669133a535a36177d78b7e
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-14T13:44:16Z
+### 2024-05-14T13:44:16Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2110284882)
 
 > > @preslavgerchev is there any chance you still have `v1alpha2` kueue CRDs installed, temporary storing a workload as `v1aplpha2` will explain losing both the `spec.podSets[0].template` (which used to be a PodSpec) and `status.admission` (which used to be stored in `spec`).
 > 
@@ -320,27 +324,27 @@ https://gist.github.com/preslavgerchev/9f8ec2840a669133a535a36177d78b7e
 
 Unfortunately I don't know how to dig dipper in this multiple CRD version scenario, can you remove the `v1alpha2` CRD version and check if the issue will reproduce.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-15T15:09:41Z
+### 2024-05-15T15:09:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2112817198)
 
 Maybe additionally confirm if there is no other old pod of Kueue running. If there is a Pod running v0.2.x, then it might be responding to webhooks and dropping fields.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-15T15:12:50Z
+### 2024-05-15T15:12:50Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2112824736)
 
 > Maybe additionally confirm if there is no other old pod of Kueue running. If there is a Pod running v0.2.x, then it might be responding to webhooks and dropping fields.
 
 Unlikely, the wl has QuotaReserved condition which is more or less new.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-15T15:14:39Z
+### 2024-05-15T15:14:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2112828852)
 
 Yeah, but the webhook wouldn't drop conditions... it doesn't validate names of conditions, IIRC.
 
 We see that the Workload shared by the OP has no podset template or admission fields, which are two things that changed when we released v1beta1
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-15T15:25:24Z
+### 2024-05-15T15:25:24Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2112853129)
 
 So ... we have wl admitted by the `new kueue` and the `old kueue` doing an update and dropping the template and admission .... it could be it.
 
-### Comment by [@preslavgerchev](https://github.com/preslavgerchev) — 2024-05-26T15:51:32Z
+### 2024-05-26T15:51:32Z · @preslavgerchev commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2132268174)
 
 hi @trasc, sorry for the late reply on this one.
 
@@ -348,13 +352,13 @@ I currently cannot safely drop the `v1alpha2` definition from the CRD and update
  
 If this is the recommended approach, I will look into first stopping kueue entirely, ensuring there are no workload objects in the cluster and then upgrading.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-27T06:30:22Z
+### 2024-05-27T06:30:22Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2132735789)
 
 Hi @preslavgerchev,
 Who is creating and managing `v1alpha2` Workloads? 
 The kueue controller manager uses only `v1beta1` since v0.3.0.
 
-### Comment by [@preslavgerchev](https://github.com/preslavgerchev) — 2024-05-27T06:50:16Z
+### 2024-05-27T06:50:16Z · @preslavgerchev commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2132762350)
 
 > Hi @preslavgerchev, Who is creating and managing `v1alpha2` Workloads? The kueue controller manager uses only `v1beta1` since v0.3.0.
 
@@ -362,13 +366,13 @@ That should be the kueue controller. The only way we create jobs is by labelling
 
 When we upgraded, there were no workload objects in the cluster. Which means that the new kueue controller (v0.6.2) had taken a k8s job with that label and created a workload object for it with the missing admission and pod set fields
 
-### Comment by [@preslavgerchev](https://github.com/preslavgerchev) — 2024-05-27T06:50:35Z
+### 2024-05-27T06:50:35Z · @preslavgerchev commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2132762790)
 
 > Maybe additionally confirm if there is no other old pod of Kueue running. If there is a Pod running v0.2.x, then it might be responding to webhooks and dropping fields.
 
 Can confirm, we only had one pod (v0.6.2) of the controller manager running
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-27T07:05:54Z
+### 2024-05-27T07:05:54Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2132786380)
 
 > That should be the kueue controller. The only way we create jobs is by labelling k8s jobs with the `kueue.x-k8s.io/queue-name` label. We do not create the Workloads in any way.
 
@@ -376,28 +380,15 @@ The newer version of kueue controller v0.3+ are only using `v1beta1` api, any jo
 
 If there is no old kueue or custom controller working with `v1aplha2` there should be issue dropping the CRD.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-27T13:55:29Z
+### 2024-05-27T13:55:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2133539375)
 
 @preslavgerchev can you open a support ticket with GKE as well?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T20:37:51Z
+### 2024-06-25T20:37:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2189924923)
 
 /close
 
 Please reopen if the issue persists or you find more data points.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T20:37:55Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2189924923):
-
->/close
->
->Please reopen if the issue persists or you find more data points.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-25T20:37:55Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2182#issuecomment-2189925008)
+- 2024-06-25T20:37:55Z · @k8s-ci-robot closed this (completed)

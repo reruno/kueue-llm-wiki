@@ -1,23 +1,29 @@
-# Issue #4571: TAS: workloads with nodeSelectors are scheduled by TAS, but not kube-scheduler
-
-**Summary**: TAS: workloads with nodeSelectors are scheduled by TAS, but not kube-scheduler
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4571
-
-**Last updated**: 2025-04-24T10:34:37Z
-
+---
+kind: issue
+number: 4571
+title: "TAS: workloads with nodeSelectors are scheduled by TAS, but not kube-scheduler"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4571"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-12T14:49:03Z
+updated: 2025-04-24T10:34:37Z
+closed: 2025-04-24T10:34:37Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mwysokin"]
+participants: ["mbobrovskyi", "mimowo", "mwysokin", "PBundyra", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mwielgus", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4989]
+reactions: 1
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-12T14:49:03Z
-- **Updated**: 2025-04-24T10:34:37Z
-- **Closed**: 2025-04-24T10:34:37Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mwysokin](https://github.com/mwysokin)
-- **Comments**: 14
+# Issue #4571: TAS: workloads with nodeSelectors are scheduled by TAS, but not kube-scheduler
 
 ## Description
 
@@ -120,28 +126,30 @@ tas-sample-small-required-host-t29tv-1-2d97m   0/1     SchedulingGated   0      
 
 We already solve the similar problem for taints and tolerations. PTAL: https://github.com/kubernetes-sigs/kueue/blob/843e4df0a871cb83d0e1ed0b26bbe6f65e171a06/pkg/cache/tas_flavor_snapshot.go#L621-L628
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-12T14:49:25Z
+- 2025-03-12T14:49:03Z · @mimowo labels: added `kind/bug`
+
+### 2025-03-12T14:49:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2718154051)
 
 cc @PBundyra @tenzen-y @mwysokin @mwielgus @mbobrovskyi
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-13T00:26:12Z
+### 2025-03-13T00:26:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2719432459)
 
 Is this not related to kube-scheduler? It looks like we forgot to clear the schedulingGate after TAS scheduling, right?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T06:57:50Z
+### 2025-03-13T06:57:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720166040)
 
 I think in this case the topology_ungater was confused and didn't unschedule, because the node selector on workload was pointing to "kind-worker3" while TAS assigned "kind-worker". Ideally, the TAS assignment is correct and would only consider "kind-worker3" as the "matching" node. We already do such filtering for taints.
 
 Also, consider more generic case, where you have a TAS nodepool, and a user wants to split it into two parts "A" and "B". To achieve this when may add labels to node, say "part: A", and "part: B". Then, add the nodeSelectors to the workloads.
 For, example, a workload targeting part "A" has the selector "part: A", but currently TAS may assign it to "part B", because it considers the entire nodepool without any filtering.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-13T09:06:11Z
+### 2025-03-13T09:06:11Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720504540)
 
 Don't we have a similar issue when a workload has toleration assigned? In the code snippet you provided in the description we take into account tolerations, but those come from the resource flavor, not the job definition itself
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T09:15:04Z
+### 2025-03-13T09:15:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720529294)
 
 > Don't we have a similar issue when a workload has toleration assigned? 
 
@@ -151,11 +159,11 @@ We had originally, but it was solved by the code snippet, I attached to show how
 
 It takes both places into account. When calling the function we append the tolerations here: https://github.com/kubernetes-sigs/kueue/blob/843e4df0a871cb83d0e1ed0b26bbe6f65e171a06/pkg/cache/tas_flavor_snapshot.go#L425
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-13T09:37:54Z
+### 2025-03-13T09:37:54Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720594876)
 
 Ah right, I missed `podSetTolerations`
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-13T10:01:27Z
+### 2025-03-13T10:01:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720664073)
 
 > I think in this case the topology_ungater was confused and didn't unschedule, because the node selector on workload was pointing to "kind-worker3" while TAS assigned "kind-worker". Ideally, the TAS assignment is correct and would only consider "kind-worker3" as the "matching" node. We already do such filtering for taints.
 > 
@@ -165,7 +173,7 @@ In that case, I think we can take A. we support all scheduling directives like n
 
 I think B. is the easier way. In case of nodeSelector, we might be able to support it in TAS, but I guess users continue request full scheduling simulation rather than nodeSelector. So, for 0.11, we might want to take approach B. But, in the next and after the next release, we expand supporting scheduling directive step by step.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T10:07:48Z
+### 2025-03-13T10:07:48Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720684327)
 
 Right, the north star for TAS is to make sure that all scheduling directives are supported. In other words, whenever TAS makes an assignment, then kube-scheduler is compatible with it. 
 
@@ -173,7 +181,7 @@ I think the best way to achieve full compatibility is to vendor kube-scheduler h
 
 However, until then, supporting just nodeSelectors seems like a low hanging fruit, similarly as we did for taints.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-13T10:13:26Z
+### 2025-03-13T10:13:26Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720701744)
 
 > Right, the north star for TAS is to make sure that all scheduling directives are supported. In other words, whenever TAS makes an assignment, then kube-scheduler is compatible with it.
 > 
@@ -187,22 +195,30 @@ After that, let's investigate which kube-scheduler codes must be exposed as stag
 
 I guess we need to do a lot of effort...
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T10:17:23Z
+### 2025-03-13T10:17:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2720715164)
 
 Yeah, vendoring kube-scheduler will be a lot of effort on its own, ticketed as: https://github.com/kubernetes-sigs/kueue/issues/3755. So, I'm thinking before that we can support nodeSelector by ourselves.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-26T14:45:20Z
+### 2025-03-26T14:45:20Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2754691825)
 
 /assign
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-04-15T21:49:06Z
+- 2025-03-26T14:45:23Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-04-15T21:47:19Z · @mwysokin referenced in PR [#4989](https://github.com/kubernetes-sigs/kueue/pull/4989)
+
+### 2025-04-15T21:49:06Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2807603725)
 
 @mbobrovskyi I had a free evening and decided to take a stab at this issue. Since you originally were interested in it it'd be really great if you could take a look at my attempt https://github.com/kubernetes-sigs/kueue/pull/4989 🙏
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-18T09:42:50Z
+### 2025-04-18T09:42:50Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2815091980)
 
 /unassign
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-04-18T14:59:45Z
+- 2025-04-18T09:42:52Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2025-04-18T14:59:45Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4571#issuecomment-2815601559)
 
 /assign
+
+- 2025-04-18T14:59:47Z · @k8s-ci-robot assigned @mwysokin
+- 2025-04-24T10:34:37Z · @k8s-ci-robot closed this (completed)

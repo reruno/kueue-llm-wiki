@@ -1,23 +1,29 @@
-# Issue #3482: TAS: may report negative values of pods in messages for non-admitted workloads
-
-**Summary**: TAS: may report negative values of pods in messages for non-admitted workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3482
-
-**Last updated**: 2024-11-12T11:44:48Z
-
+---
+kind: issue
+number: 3482
+title: "TAS: may report negative values of pods in messages for non-admitted workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3482"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-07T13:02:49Z
+updated: 2024-11-12T11:44:48Z
+closed: 2024-11-12T11:44:48Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: ["hy00nc", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3490]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-07T13:02:49Z
-- **Updated**: 2024-11-12T11:44:48Z
-- **Closed**: 2024-11-12T11:44:48Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 3
+# Issue #3482: TAS: may report negative values of pods in messages for non-admitted workloads
 
 ## Description
 
@@ -51,20 +57,30 @@ status:
 
 It was reported first here: https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458900114
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-07T13:02:55Z
+- 2024-11-07T13:02:49Z · @mimowo labels: added `kind/bug`
+
+### 2024-11-07T13:02:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3482#issuecomment-2462186599)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-07T13:03:20Z
+- 2024-11-07T13:02:58Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-11-07T13:03:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3482#issuecomment-2462187450)
 
 /cc @tenzen-y @hy00nc
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-08T10:46:16Z
+- 2024-11-08T01:37:06Z · @KunWuLuan referenced in PR [#3488](https://github.com/kubernetes-sigs/kueue/pull/3488)
+- 2024-11-08T10:07:58Z · @mimowo referenced in PR [#3490](https://github.com/kubernetes-sigs/kueue/pull/3490)
+- 2024-11-08T10:08:32Z · @mimowo changed the title from "TAS: when using preferred topology annotation a non-admitted workload may report negative values of pods"
+
+### 2024-11-08T10:46:16Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3482#issuecomment-2464385508)
 
 After investigation it turns out that this is not only related to preferred - so I retitled the issue. 
 
 The root cause is that the usage of TAS workloads is multiplied by the number of resources, because of [this loop](https://github.com/kubernetes-sigs/kueue/blob/0f54466b991a7d198eeca306dc75f2aee518c482/pkg/cache/clusterqueue.go#L522) which iterates over pairs of (resource, flavor). So it would add the same usage for `(cpu, tas-flavor), (memory, tas-flavor), (gpu, tas-flavor)`.
 
 I proposed a fix https://github.com/kubernetes-sigs/kueue/pull/3490
+
+- 2024-11-12T11:44:48Z · @k8s-ci-robot closed this (completed)

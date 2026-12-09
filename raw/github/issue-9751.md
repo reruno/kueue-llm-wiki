@@ -1,27 +1,31 @@
-# Issue #9751: LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should recreate pods when policy is set to RecreateGroupOnPodRestart
-
-**Summary**: LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should recreate pods when policy is set to RecreateGroupOnPodRestart
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9751
-
-**Last updated**: 2026-03-25T13:50:19Z
-
+---
+kind: issue
+number: 9751
+title: "LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should recreate pods when policy is set to RecreateGroupOnPodRestart"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9751"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-09T08:55:24Z
+updated: 2026-03-25T13:50:19Z
+closed: 2026-03-25T13:50:19Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9757]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-09T08:55:24Z
-- **Updated**: 2026-03-25T13:50:19Z
-- **Closed**: 2026-03-25T13:50:19Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 1
+# Issue #9751: LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should recreate pods when policy is set to RecreateGroupOnPodRestart
 
 ## Description
-
-
 
 **Which test is flaking?**:
 LeaderWorkerSet integration when LeaderWorkerSet created with Restart Policy should recreate pods when policy is set to RecreateGroupOnPodRestart
@@ -1161,8 +1165,15 @@ In [AfterEach] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluste
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2026-03-09T10:46:14Z
+- 2026-03-09T08:55:25Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-03-09T10:46:14Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9751#issuecomment-4022841520)
 
 /assign
+
+- 2026-03-09T10:46:17Z · @k8s-ci-robot assigned @vladikkuzn
+- 2026-03-09T11:01:21Z · @vladikkuzn referenced in PR [#9757](https://github.com/kubernetes-sigs/kueue/pull/9757)
+- 2026-03-25T13:50:19Z · @k8s-ci-robot closed this (completed)
+- 2026-04-10T07:12:58Z · @jzhaojieh referenced in jzhaojieh/kueue PR [#2](https://github.com/jzhaojieh/kueue/pull/2)

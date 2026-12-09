@@ -1,31 +1,31 @@
-# Issue #2729: Flaky Test: Pod groups when Single CQ Failed Pod can be replaced in group
-
-**Summary**: Flaky Test: Pod groups when Single CQ Failed Pod can be replaced in group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2729
-
-**Last updated**: 2024-07-31T15:35:44Z
-
+---
+kind: issue
+number: 2729
+title: "Flaky Test: Pod groups when Single CQ Failed Pod can be replaced in group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2729"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-07-31T05:24:07Z
+updated: 2024-07-31T15:35:44Z
+closed: 2024-07-31T15:35:44Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2733]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-07-31T05:24:07Z
-- **Updated**: 2024-07-31T15:35:44Z
-- **Closed**: 2024-07-31T15:35:44Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2729: Flaky Test: Pod groups when Single CQ Failed Pod can be replaced in group
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -62,12 +62,21 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-e2e-main
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-31T05:24:32Z
+- 2024-07-31T05:24:07Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-07-31T05:24:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2729#issuecomment-2259696040)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-31T06:24:54Z
+- 2024-07-31T05:24:34Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-07-31T06:24:54Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2729#issuecomment-2259763392)
 
 /assign
+
+- 2024-07-31T06:24:55Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-31T10:54:16Z · @mbobrovskyi referenced in PR [#2733](https://github.com/kubernetes-sigs/kueue/pull/2733)
+- 2024-07-31T15:35:44Z · @k8s-ci-robot closed this (completed)
+- 2026-03-09T06:15:31Z · @sohankunkerkar referenced in issue [#9713](https://github.com/kubernetes-sigs/kueue/issues/9713)

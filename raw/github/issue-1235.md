@@ -1,27 +1,31 @@
-# Issue #1235: [Document] display all the feature kueue owned in the homepage
-
-**Summary**: [Document] display all the feature kueue owned in the homepage
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1235
-
-**Last updated**: 2023-11-07T03:50:14Z
-
+---
+kind: issue
+number: 1235
+title: "[Document] display all the feature kueue owned in the homepage"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1235"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-10-23T02:37:51Z
+updated: 2023-11-07T03:50:14Z
+closed: 2023-11-07T03:50:13Z
+labels: ["kind/cleanup", "kind/documentation"]
+milestone: null
+assignees: ["B1F030"]
+participants: ["alculquicondor", "B1F030", "kerthcet"]
+mentioned: ["b1f030"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-10-23T02:37:51Z
-- **Updated**: 2023-11-07T03:50:14Z
-- **Closed**: 2023-11-07T03:50:13Z
-- **Labels**: `kind/cleanup`, `kind/documentation`
-- **Assignees**: [@B1F030](https://github.com/B1F030)
-- **Comments**: 5
+# Issue #1235: [Document] display all the feature kueue owned in the homepage
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,36 +37,31 @@ Learn more about kueue for newcomers.
 
 /kind documentation
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-23T02:38:25Z
+- 2023-10-23T02:37:51Z · @kerthcet labels: added `kind/cleanup`
+- 2023-10-23T02:37:53Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2023-10-23T02:38:25Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1235#issuecomment-1774343396)
 
 also cc @B1F030
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-23T12:59:17Z
+### 2023-10-23T12:59:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1235#issuecomment-1775138840)
 
 I also wanted to give a link to the adopters in the homepage, instead of buried in the navbar.
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-10-24T02:32:52Z
+### 2023-10-24T02:32:52Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1235#issuecomment-1776404032)
 
 /assign
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-11-07T03:50:06Z
+- 2023-10-24T02:32:53Z · @k8s-ci-robot assigned @B1F030
+- 2023-10-28T06:24:38Z · @B1F030 referenced in PR [#1286](https://github.com/kubernetes-sigs/kueue/pull/1286)
+
+### 2023-11-07T03:50:06Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1235#issuecomment-1797699435)
 
 /close
 As done, thanks @B1F030
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-11-07T03:50:14Z
-
-@kerthcet: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1235#issuecomment-1797699435):
-
->/close
->As done, thanks @B1F030 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-11-07T03:50:13Z · @k8s-ci-robot closed this (completed)
+- 2023-11-07T03:50:14Z · @k8s-ci-robot (bot): @kerthcet: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1235#issuecomment-1797699571)
+- 2024-02-04T03:20:18Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)

@@ -1,23 +1,29 @@
-# Issue #9007: periodic-kueue-test-tas-scheduling-perf-release-0-15 is failing
-
-**Summary**: periodic-kueue-test-tas-scheduling-perf-release-0-15 is failing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9007
-
-**Last updated**: 2026-02-05T19:44:31Z
-
+---
+kind: issue
+number: 9007
+title: "periodic-kueue-test-tas-scheduling-perf-release-0-15 is failing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9007"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-05T14:45:27Z
+updated: 2026-02-05T19:44:31Z
+closed: 2026-02-05T19:44:31Z
+labels: ["kind/bug", "kind/failing-test"]
+milestone: null
+assignees: ["ikchifo"]
+participants: ["ikchifo", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9012]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-05T14:45:27Z
-- **Updated**: 2026-02-05T19:44:31Z
-- **Closed**: 2026-02-05T19:44:31Z
-- **Labels**: `kind/bug`, `kind/failing-test`
-- **Assignees**: [@ikchifo](https://github.com/ikchifo)
-- **Comments**: 2
+# Issue #9007: periodic-kueue-test-tas-scheduling-perf-release-0-15 is failing
 
 ## Description
 
@@ -55,12 +61,21 @@ make[1]: Leaving directory '/home/prow/go/src/kubernetes-sigs/kueue'
 make: *** [Makefile-test.mk:344: test-tas-performance-scheduler] Error 2
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-05T14:45:38Z
+- 2026-02-05T14:45:27Z · @mimowo labels: added `kind/bug`
+
+### 2026-02-05T14:45:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9007#issuecomment-3854135785)
 
 /kind failing-test
 
-### Comment by [@ikchifo](https://github.com/ikchifo) — 2026-02-05T19:01:05Z
+- 2026-02-05T14:45:41Z · @k8s-ci-robot labels: added `kind/failing-test`
+
+### 2026-02-05T19:01:05Z · @ikchifo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9007#issuecomment-3855605092)
 
 /assign
+
+- 2026-02-05T19:01:08Z · @k8s-ci-robot assigned @ikchifo
+- 2026-02-05T19:06:14Z · @ikchifo referenced in PR [#9012](https://github.com/kubernetes-sigs/kueue/pull/9012)
+- 2026-02-05T19:44:31Z · @k8s-ci-robot closed this (completed)
+- 2026-02-06T08:05:54Z · @mimowo referenced in issue [#9020](https://github.com/kubernetes-sigs/kueue/issues/9020)

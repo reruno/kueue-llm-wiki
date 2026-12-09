@@ -1,27 +1,30 @@
-# Issue #3476: Promote kueue apis to V1
-
-**Summary**: Promote kueue apis to V1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3476
-
-**Last updated**: 2026-10-23T07:17:17Z
-
+---
+kind: issue
+number: 3476
+title: "Promote kueue apis to V1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3476"
+state: open
+author: "kannon92"
+author_association: MEMBER
+created: 2024-11-06T14:47:25Z
+updated: 2026-10-23T07:17:17Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["kannon92", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 5
+comments: 25
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2024-11-06T14:47:25Z
-- **Updated**: 2026-10-23T07:17:17Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`
-- **Assignees**: _none_
-- **Comments**: 25
+# Issue #3476: Promote kueue apis to V1
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Promote the core Kueue APIs to V1.
@@ -39,19 +42,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-11-06T14:49:18Z
+- 2024-11-06T14:47:25Z · @kannon92 labels: added `kind/feature`
+
+### 2024-11-06T14:49:18Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2459954564)
 
 https://github.com/kubernetes-sigs/kueue/issues/3192#issuecomment-2394506049
 
 Some context is above.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-11-06T14:50:23Z
+### 2024-11-06T14:50:23Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2459957265)
 
 It is not clear to me if https://github.com/kubernetes-sigs/kueue/issues/768 must be satisfied before we promote to V1 or not.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T14:54:51Z
+### 2024-11-06T14:54:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2459968337)
 
 Actually, we use in Kueue both alpha and beta.
 
@@ -61,35 +66,35 @@ This would give us more flexibility and serial that we promote APIs which aren't
  
 WDYT @kannon92 @tenzen-y ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T14:56:08Z
+### 2024-11-06T14:56:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2459971548)
 
 > It is not clear to me if https://github.com/kubernetes-sigs/kueue/issues/768 must be satisfied before we promote to V1 or not.
 
 This is wishlist for v1beta2, so yes, this should happen before  v1
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-11-06T15:01:55Z
+### 2024-11-06T15:01:55Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2459988945)
 
 > This would give us more flexibility and serial that we promote APIs which aren't battle tested yet. In any case new features to Kueue will start in Alpha.
 
 I don't think we need features to start in alpha API fields. Unless we are introducing a new API field entirely. One can always add a new field to v1 or v1beta API.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-11-06T15:02:47Z
+### 2024-11-06T15:02:47Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2459993426)
 
 > This is whitelist for v1beta2, so yes, this should happen before v1
 
 My concern is not there isn't really a hard and fast rule on this one so I worry that it will stay as a wishlist with this API in beta while we add more items to it.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T15:10:47Z
+### 2024-11-06T15:10:47Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2460020808)
 
 When I was talking about new features I was thinking that the API objects, like recently introduced Topology or Cohort, should go via Alpha API. For extending existing objects, sure we have no choice than extend them.
 
 As for the wishlist, I'm with you, I would like to promote the APIs, but the list is long and so think it will be safer and with less friction if we move via interim step of v1beta2 than directly to v1.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T16:45:07Z
+### 2024-11-06T16:45:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2460279881)
 
 As I commented in https://github.com/kubernetes-sigs/kueue/issues/3192#issuecomment-2396510965, I would like to wait any API graduation (even v1beta2) for the graduation of the TAS and HirarchyCohort since both are still alpha stage and potentially plan API change.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-11-07T17:45:56Z
+### 2024-11-07T17:45:56Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2462869401)
 
 > I'm wondering if we could migrate to v1 only a subset of API which we consider already stable (like Workload, LQ, CQ and so on), while keeping the other still in alpha or beta (like Topology or MultiKueue, or other new features).
 
@@ -97,178 +102,72 @@ As I commented in https://github.com/kubernetes-sigs/kueue/issues/3192#issuecomm
 
 I would really like to see some kind of stabilization of the API for at least the core resources.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-02-05T18:09:03Z
+- 2024-12-06T16:50:23Z · @kannon92 referenced in PR [#3763](https://github.com/kubernetes-sigs/kueue/pull/3763)
+- 2025-02-05T18:09:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2637666466)
+- 2025-02-05T18:09:05Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-02-05T18:11:27Z
+### 2025-02-05T18:11:27Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2637671592)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-06T18:20:17Z
+- 2025-02-05T18:11:30Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-05-06T18:20:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2855514891)
+- 2025-05-06T18:20:20Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-06T18:22:21Z
+### 2025-05-06T18:22:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-2855519297)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-04T19:07:35Z
+- 2025-05-06T18:22:22Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-04T19:07:35Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-3152021227)
+- 2025-08-04T19:07:37Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-04T19:19:08Z
+### 2025-08-04T19:19:08Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-3152053651)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-02T20:03:06Z
+- 2025-08-04T19:19:11Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-14T17:03:19Z · @kannon92 referenced in issue [#6582](https://github.com/kubernetes-sigs/kueue/issues/6582)
+- 2025-11-02T20:03:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-3478232967)
+- 2025-11-02T20:03:09Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-19T17:27:15Z
+### 2025-11-19T17:27:15Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-3553877800)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:28:57Z
+- 2025-11-19T17:27:18Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-12-19T08:28:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-3674085552)
 
 /priority important-longterm
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T11:18:35Z
+- 2025-12-19T08:29:00Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2026-01-15T11:18:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-3754243677)
 
 I would like to consider that before v1: https://github.com/kubernetes-sigs/kueue/issues/8607 which relates to https://github.com/kubernetes-sigs/kueue/issues/7035
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-15T11:36:51Z
+- 2026-04-15T11:36:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-4251648032)
+- 2026-04-15T11:36:55Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-15T11:40:56Z
+### 2026-04-15T11:40:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-4251673525)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-07-14T12:24:39Z
+- 2026-04-15T11:40:58Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-07-14T12:24:39Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-4969109886)
+- 2026-07-14T12:24:42Z · @kubernetes-prow labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-07-14T12:41:11Z
+### 2026-07-14T12:41:11Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-4969249048)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-22T20:20:26Z
+- 2026-07-14T12:41:14Z · @kubernetes-prow labels: removed `lifecycle/stale`
+- 2026-10-22T20:20:26Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-6350434268)
+- 2026-10-22T20:20:29Z · @kubernetes-prow labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-10-23T07:17:14Z
+### 2026-10-23T07:17:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3476#issuecomment-6359644153)
 
 /remove-lifecycle stale
+
+- 2026-10-23T07:17:17Z · @kubernetes-prow labels: removed `lifecycle/stale`

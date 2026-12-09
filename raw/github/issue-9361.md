@@ -1,27 +1,30 @@
-# Issue #9361: [TAS] Supporting Preferred and Required constraints for different topology levels
-
-**Summary**: [TAS] Supporting Preferred and Required constraints for different topology levels
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9361
-
-**Last updated**: 2026-11-03T18:45:23Z
-
+---
+kind: issue
+number: 9361
+title: "[TAS] Supporting Preferred and Required constraints for different topology levels"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9361"
+state: open
+author: varunsyal
+author_association: CONTRIBUTOR
+created: 2026-02-19T08:54:08Z
+updated: 2026-11-03T18:45:23Z
+closed: null
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["amy", "kannon92", "mimowo", "mwysokin", "sohankunkerkar", "tenzen-y", "varunsyal"]
+mentioned: ["alaypatel07", "kshalot", "mimowo", "olekzabl", "sohankunkerkar", "tenzen-y", "varunsyal"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@varunsyal](https://github.com/varunsyal)
-- **Created**: 2026-02-19T08:54:08Z
-- **Updated**: 2026-11-03T18:45:23Z
-- **Closed**: —
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #9361: [TAS] Supporting Preferred and Required constraints for different topology levels
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 We want to enable a scenario with TAS such that the workload can be _preferred_ to be scheduled within a domain at a specific topology level while being strictly required to be scheduled within a domain at a higher topology level. Eg. a workload can be annotated such that all its pods are scheduled within a single block as a hard requirement, however, it should prefer to have all its pods within a single rack within the block only as a soft requirement. 
@@ -40,9 +43,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2026-02-25T19:21:57Z
+- 2026-02-19T08:54:10Z · @varunsyal labels: added `kind/feature`
+
+### 2026-02-25T19:21:57Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-3961474662)
 
 TLDR; Even though you cannot use both using just the required annotation at the higher level should trigger the right behavior (compact placement/bin-packing) at the lower levels (like with the additional preferred pointing to the lower levelss).
 
@@ -64,55 +69,23 @@ gke-cpu-tas-cluster-tas-pool-1-4eea6ff2-48xv   f729025594c5a515f820739576efa596 
 
 Now let's say that I have a five-node workload, and I care about performance (our general assumption in TAS is that we optimize for everyone's performance) I'd set required to block because that's my lowest acceptable bar. As a result I'll get hosts from subblock 950d4ae505c017837f05e37593181869 instead of 2 subblocks every single time, so it works as preferred subblock, required block with only the second part specified. Is this what you'd expect?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-26T19:40:46Z
+- 2026-05-26T19:40:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-4548004707)
+- 2026-05-26T19:40:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-25T20:27:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-4803867413)
+- 2026-06-25T20:27:18Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-25T20:27:16Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@amy](https://github.com/amy) — 2026-07-19T01:39:26Z
+### 2026-07-19T01:39:26Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-5013703069)
 
 @varunsyal bump. Curious if you're looking for behavior similar to kai's hierarchical gangs: https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/
 
-### Comment by [@amy](https://github.com/amy) — 2026-07-19T01:40:32Z
+### 2026-07-19T01:40:32Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-5013706041)
 
 /remove-lifecycle rotten
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-10-06T20:56:14Z
+- 2026-07-19T01:40:34Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+- 2026-10-06T02:16:37Z · @alaypatel07 referenced in ai-dynamo/grove issue [#871](https://github.com/ai-dynamo/grove/issues/871)
+
+### 2026-10-06T20:56:14Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-6025291829)
 
 cc @sohankunkerkar @mimowo @tenzen-y @kshalot @olekzabl 
 
@@ -120,30 +93,30 @@ This came up with the Kueue integration with Grove (https://github.com/ai-dynamo
 
 Seems this didn't get much traction.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-10-07T07:26:28Z
+### 2026-10-07T07:26:28Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-6033109552)
 
 So the idea is `required=block` and `preferred=rack` ? 
 
 You get this behavior already relying on our BestFit bin-packing by setting just `required=block` , because the bin-packing will try to squeeze under one "rack" if possible - if not possible it will spill over to the neighbour rack within the same block, so this is the expected behavior IIUC.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-10-07T20:33:37Z
+### 2026-10-07T20:33:37Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-6046324466)
 
 IIUC, I don't think `required: block` alone covers it. BestFit picks the block by its total free capacity and ignores how that capacity is split across racks. So a job can span two racks in the tightest block while another block has a rack that fits it whole. I'd keep that default and let users opt into rack locality with `required: block` + `preferred: rack`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-10-07T20:44:18Z
+### 2026-10-07T20:44:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-6046501448)
 
 > BestFit picks the block by its total free capacity and ignores how that capacity is split across racks. So a job can span two racks in the tightest block while another block has a rack that fits it whole.
 
 true, though this is a bit of a corner case. I'm wondering if this scenario what indeed the intention for the issue.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-10-07T20:54:22Z
+### 2026-10-07T20:54:22Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-6046661921)
 
 Yeah, I can't tell what the original intent was, because the issue doesn't say why it's needed. What brought it back is Grove (ai-dynamo/grove#871). Grove lets users set `required: block` and `preferred: rack` on the same group, and Kueue can't take both today, so the Grove backend has to reject it or drop one. I think that's the real reason to support the pair, more than this placement case.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-10-07T20:59:00Z
+### 2026-10-07T20:59:00Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-6046734528)
 
 forgot to tag @alaypatel07
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-11-03T18:45:23Z
+### 2026-11-03T18:45:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9361#issuecomment-6612540988)
 
 @alaypatel07 Any update on this? As we discussed in the community meeting, can you share concrete user stories to evaluate your requirements?

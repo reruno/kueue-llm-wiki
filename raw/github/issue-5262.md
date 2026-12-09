@@ -1,23 +1,29 @@
-# Issue #5262: Documentation for Admission Fair Sharing
-
-**Summary**: Documentation for Admission Fair Sharing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5262
-
-**Last updated**: 2025-06-24T10:01:56Z
-
+---
+kind: issue
+number: 5262
+title: "Documentation for Admission Fair Sharing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5262"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-15T17:30:51Z
+updated: 2025-06-24T10:01:56Z
+closed: 2025-06-24T09:57:34Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra"]
+mentioned: ["mwielgus", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-15T17:30:51Z
-- **Updated**: 2025-06-24T10:01:56Z
-- **Closed**: 2025-06-24T09:57:34Z
-- **Labels**: `kind/documentation`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 6
+# Issue #5262: Documentation for Admission Fair Sharing
 
 ## Description
 
@@ -37,41 +43,37 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T17:31:09Z
+- 2025-05-15T17:30:52Z · @mimowo labels: added `kind/feature`
+
+### 2025-05-15T17:31:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5262#issuecomment-2884573362)
 
 /assign @PBundyra 
 cc @mwielgus @tenzen-y 
 as the main contributor
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T17:34:09Z
+- 2025-05-15T17:31:12Z · @k8s-ci-robot assigned @PBundyra
+- 2025-05-15T17:31:32Z · @mimowo referenced in issue [#4136](https://github.com/kubernetes-sigs/kueue/issues/4136)
+
+### 2025-05-15T17:34:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5262#issuecomment-2884580697)
 
 /kind documentation
 /remove-kind feature
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-06-24T09:57:25Z
+- 2025-05-15T17:34:13Z · @k8s-ci-robot labels: added `kind/documentation`; removed `kind/feature`
+
+### 2025-06-24T09:57:25Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5262#issuecomment-2999625565)
 
 Addressed with https://github.com/kubernetes-sigs/kueue/pull/5476
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-06-24T09:57:29Z
+### 2025-06-24T09:57:29Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5262#issuecomment-2999626041)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-24T09:57:35Z
+- 2025-06-24T09:57:34Z · @k8s-ci-robot closed this (completed)
+- 2025-06-24T09:57:35Z · @k8s-ci-robot (bot): @PBundyra: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5262#issuecomment-2999626474)
 
-@PBundyra: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5262#issuecomment-2999626041):
-
->/close 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-24T10:01:56Z
+### 2025-06-24T10:01:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5262#issuecomment-2999640611)
 
 FYI the documentation is here: https://kueue.sigs.k8s.io/docs/concepts/admission_fair_sharing/

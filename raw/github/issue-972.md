@@ -1,23 +1,29 @@
-# Issue #972: Add metrics for ClusterQueue usage
-
-**Summary**: Add metrics for ClusterQueue usage
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/972
-
-**Last updated**: 2023-07-19T14:36:07Z
-
+---
+kind: issue
+number: 972
+title: "Add metrics for ClusterQueue usage"
+url: "https://github.com/kubernetes-sigs/kueue/issues/972"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-07-11T12:09:27Z
+updated: 2023-07-19T14:36:07Z
+closed: 2023-07-19T14:36:07Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [982]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-07-11T12:09:27Z
-- **Updated**: 2023-07-19T14:36:07Z
-- **Closed**: 2023-07-19T14:36:07Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #972: Add metrics for ClusterQueue usage
 
 ## Description
 
@@ -43,8 +49,16 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-07-11T14:59:12Z
+- 2023-07-11T12:09:27Z · @alculquicondor labels: added `kind/feature`
+- 2023-07-11T13:32:21Z · @alculquicondor referenced in issue [#974](https://github.com/kubernetes-sigs/kueue/issues/974)
+
+### 2023-07-11T14:59:12Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/972#issuecomment-1630990858)
 
 /assign
+
+- 2023-07-11T14:59:14Z · @k8s-ci-robot assigned @trasc
+- 2023-07-13T11:42:53Z · @trasc referenced in PR [#982](https://github.com/kubernetes-sigs/kueue/pull/982)
+- 2023-07-14T10:54:49Z · @trasc referenced in PR [#984](https://github.com/kubernetes-sigs/kueue/pull/984)
+- 2023-07-19T14:36:07Z · @k8s-ci-robot closed this (completed)

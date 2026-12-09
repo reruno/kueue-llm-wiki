@@ -1,30 +1,31 @@
-# Issue #8849: Flaky Test: Setup Controllers Should setup controller and webhook after CRD installation
-
-**Summary**: Flaky Test: Setup Controllers Should setup controller and webhook after CRD installation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8849
-
-**Last updated**: 2026-01-28T07:27:38Z
-
+---
+kind: issue
+number: 8849
+title: "Flaky Test: Setup Controllers Should setup controller and webhook after CRD installation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8849"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-28T07:10:02Z
+updated: 2026-01-28T07:27:38Z
+closed: 2026-01-28T07:27:37Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-28T07:10:02Z
-- **Updated**: 2026-01-28T07:27:38Z
-- **Closed**: 2026-01-28T07:27:37Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #8849: Flaky Test: Setup Controllers Should setup controller and webhook after CRD installation
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -103,30 +104,24 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-28T07:13:59Z
+- 2026-01-28T07:10:03Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-01-28T07:10:23Z · @mbobrovskyi referenced in PR [#8843](https://github.com/kubernetes-sigs/kueue/pull/8843)
+- 2026-01-28T07:13:50Z · @mbobrovskyi changed the title from "Setup Controllers Should setup controller and webhook after CRD installation"
+
+### 2026-01-28T07:13:59Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8849#issuecomment-3809412733)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-28T07:27:32Z
+- 2026-01-28T07:14:02Z · @k8s-ci-robot labels: added `kind/flake`
+- 2026-01-28T07:15:35Z · @mbobrovskyi changed the title from "[Flaky] Setup Controllers Should setup controller and webhook after CRD installation"
+
+### 2026-01-28T07:27:32Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8849#issuecomment-3809499791)
 
 /close 
 
 This is related issue for https://github.com/kubernetes-sigs/kueue/pull/8843.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-28T07:27:38Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8849#issuecomment-3809499791):
-
->/close 
->
->This is related issue for https://github.com/kubernetes-sigs/kueue/pull/8843.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-28T07:27:37Z · @k8s-ci-robot closed this (completed)
+- 2026-01-28T07:27:38Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8849#issuecomment-3809500422)

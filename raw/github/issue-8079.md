@@ -1,23 +1,29 @@
-# Issue #8079: CornerCase: Kueue blocks scheduling of workloads if they request "0" or resource not present in CQ definition
-
-**Summary**: CornerCase: Kueue blocks scheduling of workloads if they request "0" or resource not present in CQ definition
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8079
-
-**Last updated**: 2026-01-26T11:41:11Z
-
+---
+kind: issue
+number: 8079
+title: "CornerCase: Kueue blocks scheduling of workloads if they request \"0\" or resource not present in CQ definition"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8079"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-04T16:27:08Z
+updated: 2026-01-26T11:41:11Z
+closed: 2026-01-26T11:41:11Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "kannon92", "MaysaMacedo", "mimowo"]
+mentioned: ["kannon92", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8241]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-04T16:27:08Z
-- **Updated**: 2026-01-26T11:41:11Z
-- **Closed**: 2026-01-26T11:41:11Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 5
+# Issue #8079: CornerCase: Kueue blocks scheduling of workloads if they request "0" or resource not present in CQ definition
 
 ## Description
 
@@ -89,26 +95,36 @@ Will fail workload scheduling with:
       type: QuotaReserved
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-04T16:27:53Z
+- 2025-12-04T16:27:10Z · @mimowo labels: added `kind/bug`
+
+### 2025-12-04T16:27:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8079#issuecomment-3613090844)
 
 cc @tenzen-y @kannon92  as I may lack context if this is a bug or a deliberate decision, but I think we should aim for compatibility with the kube-scheduler, wdyt?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-05T00:40:54Z
+### 2025-12-05T00:40:54Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8079#issuecomment-3614868302)
 
 This reminds me of https://github.com/kubernetes-sigs/kueue/issues/7513.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-05T00:41:57Z
+### 2025-12-05T00:41:57Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8079#issuecomment-3614870143)
 
 0 value is weird but typically Kueue blocks on anything that isn't in CQ or excludeResourcePrefixes.
 
 So if gpu is not present in excludeResourcePrefixes I expect this to fail scheduling due to that "feature".
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-12-15T08:38:19Z
+### 2025-12-15T08:38:19Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8079#issuecomment-3654435684)
 
 /assign
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-12-19T11:25:50Z
+- 2025-12-15T08:38:21Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-12-15T10:30:14Z · @IrvingMg referenced in PR [#8241](https://github.com/kubernetes-sigs/kueue/pull/8241)
+
+### 2025-12-19T11:25:50Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8079#issuecomment-3674698995)
 
 @kannon92 @mimowo Is this issue tracking the same problem defined in [this other issue?](https://github.com/kubernetes-sigs/kueue/issues/7513)
+
+- 2026-01-26T11:41:11Z · @k8s-ci-robot closed this (completed)
+- 2026-01-28T16:13:59Z · @IrvingMg referenced in PR [#8863](https://github.com/kubernetes-sigs/kueue/pull/8863)
+- 2026-07-29T14:33:25Z · @ArangoGutierrez referenced in PR [#12924](https://github.com/kubernetes-sigs/kueue/pull/12924)
+- 2026-08-25T09:34:09Z · @garg02 referenced in issue [#14792](https://github.com/kubernetes-sigs/kueue/issues/14792)

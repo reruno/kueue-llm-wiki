@@ -1,31 +1,31 @@
-# Issue #6152: Kueue Controller-Manager and client certs provided by apiserver
-
-**Summary**: Kueue Controller-Manager and client certs provided by apiserver
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6152
-
-**Last updated**: 2025-12-21T17:26:12Z
-
+---
+kind: issue
+number: 6152
+title: "Kueue Controller-Manager and client certs provided by apiserver"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6152"
+state: closed
+state_reason: not_planned
+author: golpa
+author_association: NONE
+created: 2025-07-23T22:41:25Z
+updated: 2025-12-21T17:26:12Z
+closed: 2025-12-21T17:26:11Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["golpa", "kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@golpa](https://github.com/golpa)
-- **Created**: 2025-07-23T22:41:25Z
-- **Updated**: 2025-12-21T17:26:12Z
-- **Closed**: 2025-12-21T17:26:11Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 10
+# Issue #6152: Kueue Controller-Manager and client certs provided by apiserver
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**: 
 Trying to evaluate kueue but unable to get it operational. We believe the core problem is that the `v1beta1.visibility.kueue.x-k8s.io` API Service does not become available:  
@@ -72,9 +72,11 @@ We suspect the apiserver is providing the proxy certs as a client cert when conn
 - Install tools: helm
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-24T14:33:09Z
+- 2025-07-23T22:41:25Z · @golpa labels: added `kind/bug`
+
+### 2025-07-24T14:33:09Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3113711070)
 
 You could disable VisibilityOnDemand feature gate if this is not important to you.
 
@@ -84,23 +86,23 @@ https://github.com/kubernetes-sigs/kueue/issues/4433
 
 ref: https://github.com/kubernetes-sigs/kueue/issues/5610
 
-### Comment by [@golpa](https://github.com/golpa) — 2025-07-24T15:10:51Z
+### 2025-07-24T15:10:51Z · @golpa commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3113850471)
 
 Too early to tell if that feature is important to us or not so for now we can easily disable it. Based on a quick read on what that feature provides it might be important to us in the future but at least for now we can start trying out Kueue to see if it meets our needs. Hopefully by then this feature will have better cert management. 
 
 Thank you for that suggestion!
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-24T15:22:17Z
+### 2025-07-24T15:22:17Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3113898038)
 
 Are you passing your custom certs to other components?
 
-### Comment by [@golpa](https://github.com/golpa) — 2025-07-24T15:32:04Z
+### 2025-07-24T15:32:04Z · @golpa commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3113931416)
 
 Primarily the `--proxy-client-key-file` and `--proxy-client-cert-file` were enabled with a cert from our internal CA as a requirement to use kube-metrics so that specific cert is only used for that component.
 
 But our internal CA is used for a lot of other components. Our internal CA is what kubernetes is configured to use as the trusted CA in general. In other words `/run/secrets/kubernetes.io/serviceaccount/ca.crt` inside every pod has the CA cert that would validate our certs including the one above.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-24T15:36:27Z
+### 2025-07-24T15:36:27Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3113945998)
 
 So you are able to use this functionality with the helm chart?
 
@@ -108,98 +110,17 @@ I know that we did a lot of work to support Helm with Cert Manager and Prometheu
 
 Cool!
 
-### Comment by [@golpa](https://github.com/golpa) — 2025-07-24T15:45:52Z
+### 2025-07-24T15:45:52Z · @golpa commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3113974840)
 
 We are in really early testing and haven't actually been able to submit a job to Kueue and see it work in action. Our assumption was because of those errors we saw in the controller-manager which triggered this ticket. Now with your suggestion and by manually removing the apiservice we need to go back and retry it. 🤞 it will now work.
 
 Using cert-manager and prometheus integration are actually high priorities to get working next after we can get a simple job submitted. We have cert-manager configured to provide certs signed by our internal CA and prometheus is also configured to trust our internal CA.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-22T16:22:56Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-21T17:17:16Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-21T17:26:06Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-21T17:26:12Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3679121495):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-22T16:22:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3433221033)
+- 2025-10-22T16:22:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-11-21T17:17:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3563955855)
+- 2025-11-21T17:17:20Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-12-21T17:26:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3679121495)
+- 2025-12-21T17:26:11Z · @k8s-ci-robot closed this (not_planned)
+- 2025-12-21T17:26:12Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/6152#issuecomment-3679121554)
+- 2026-03-17T20:04:10Z · @kannon92 referenced in issue [#9965](https://github.com/kubernetes-sigs/kueue/issues/9965)

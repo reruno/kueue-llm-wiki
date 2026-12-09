@@ -1,23 +1,29 @@
-# Issue #7254: Combination of MultiKueue and a non-MultiKueue AdmissionChecks may return an empty list
-
-**Summary**: Combination of MultiKueue and a non-MultiKueue AdmissionChecks may return an empty list
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7254
-
-**Last updated**: 2026-04-07T15:35:34Z
-
+---
+kind: issue
+number: 7254
+title: "Combination of MultiKueue and a non-MultiKueue AdmissionChecks may return an empty list"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7254"
+state: closed
+state_reason: completed
+author: "ganczak-commits"
+author_association: CONTRIBUTOR
+created: 2025-10-14T05:36:44Z
+updated: 2026-04-07T15:35:34Z
+closed: 2026-04-07T15:35:34Z
+labels: ["kind/bug", "priority/important-longterm", "area/multikueue"]
+milestone: null
+assignees: ["Singularity23x0"]
+participants: ["ganczak-commits", "mimowo", "Singularity23x0"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9359]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ganczak-commits](https://github.com/ganczak-commits)
-- **Created**: 2025-10-14T05:36:44Z
-- **Updated**: 2026-04-07T15:35:34Z
-- **Closed**: 2026-04-07T15:35:34Z
-- **Labels**: `kind/bug`, `priority/important-longterm`, `area/multikueue`
-- **Assignees**: [@Singularity23x0](https://github.com/Singularity23x0)
-- **Comments**: 7
+# Issue #7254: Combination of MultiKueue and a non-MultiKueue AdmissionChecks may return an empty list
 
 ## Description
 
@@ -35,26 +41,37 @@ The PR should consist of:
 1. Create an integration test similar to the one that currently fails (with deletion of the linked part of the code) and add AdmissionCheckStrategy to it, with an AdmissionCheck defined only for a one out of two flavors in the CQ - this should prove that there's indeed a bug. No need to change anything in the production code, let's just add another integration test.
 1. When we prove that there's indeed a bug, fix the linked part of the code so that whenever there's a MultiKueue AdmissionCheck it should always be returned, regardless of different AdmissionChecks
 
-## Discussion
+## Timeline
 
-### Comment by [@ganczak-commits](https://github.com/ganczak-commits) — 2025-10-15T08:13:52Z
+- 2025-10-14T05:36:45Z · @ganczak-commits labels: added `kind/bug`
+- 2025-10-14T10:26:56Z · @ganczak-commits referenced in PR [#6785](https://github.com/kubernetes-sigs/kueue/pull/6785)
+
+### 2025-10-15T08:13:52Z · @ganczak-commits commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7254#issuecomment-3405120192)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:22:38Z
+- 2025-10-15T08:13:54Z · @k8s-ci-robot assigned @ganczak-commits
+
+### 2025-12-19T08:22:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7254#issuecomment-3674063569)
 
 /area multikueue
 /priority important-longterm
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-02-16T10:15:04Z
+- 2025-12-19T08:22:40Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-longterm`
+
+### 2026-02-16T10:15:04Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7254#issuecomment-3907604352)
 
 /assign
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-02-16T10:15:23Z
+- 2026-02-16T10:15:06Z · @k8s-ci-robot assigned @Singularity23x0
+
+### 2026-02-16T10:15:23Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7254#issuecomment-3907605894)
 
 /unassign ganczak-commits
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-02-16T10:25:26Z
+- 2026-02-16T10:15:25Z · @k8s-ci-robot unassigned @ganczak-commits
+
+### 2026-02-16T10:25:26Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7254#issuecomment-3907653500)
 
 Links:
 1. denotes AdmissionChecksForWorkload function: https://github.com/kubernetes-sigs/kueue/blob/9fd2597755e55160dc976866b1f2254f37d0c8bf/pkg/workload/workload.go#L1309
@@ -62,7 +79,9 @@ Links:
 
 Remaining links seem to point to correct places in code.
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-02-24T13:37:18Z
+- 2026-02-19T08:51:12Z · @Singularity23x0 referenced in PR [#9359](https://github.com/kubernetes-sigs/kueue/pull/9359)
+
+### 2026-02-24T13:37:18Z · @Singularity23x0 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7254#issuecomment-3951921223)
 
 Regarding the very possibility of defining an admission check separate form the MultiKueue admission check on a manager cluster queue - even if we ensure the MK AC is always present on the workload, the current logic does not support a correct handling of such checks:
 * Such a check would not affect the dispatch of a workload itself unless it enters the Rejected or Retry state. In fact, the check could remain in the Pending state, keeping the workload on the manager from being admitted (condition admitted), but the quota would be reserved and remotes would be created as usual. This could even lead to the workload finishing without being officially admitted at all. This behavior is not ideal and inconsistent with what an AC is meant to be doing: instead of keeping the workload from admission until Ready, it keeps it from admission only after it is Rejected (or Retrying after rejection).
@@ -72,7 +91,7 @@ We could resolve this in one of two ways:
 * by ether adding the support for such custom checks to be used by MK or
 * by adding an additional restriction to MK CQs - when the MK AC is defined it has to be the only AC on a cluster queue.
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-03-02T09:23:29Z
+### 2026-03-02T09:23:29Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7254#issuecomment-3983145667)
 
 > Regarding the very possibility of defining an admission check separate form the MultiKueue admission check on a manager cluster queue - even if we ensure the MK AC is always present on the workload, the current logic does not support a correct handling of such checks:
 > 
@@ -85,3 +104,7 @@ We could resolve this in one of two ways:
 > * by adding an additional restriction to MK CQs - when the MK AC is defined it has to be the only AC on a cluster queue.
 
 Followup bug created: #9622
+
+- 2026-03-02T09:24:54Z · @Singularity23x0 referenced in issue [#9622](https://github.com/kubernetes-sigs/kueue/issues/9622)
+- 2026-04-07T15:03:59Z · @Singularity23x0 referenced in PR [#10317](https://github.com/kubernetes-sigs/kueue/pull/10317)
+- 2026-04-07T15:35:34Z · @k8s-ci-robot closed this (completed)

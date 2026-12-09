@@ -1,27 +1,32 @@
-# Issue #6586: ResourceFlavor quota usage tracking in overlapping node scenarios
-
-**Summary**: ResourceFlavor quota usage tracking in overlapping node scenarios
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6586
-
-**Last updated**: 2026-04-11T16:41:51Z
-
+---
+kind: issue
+number: 6586
+title: "ResourceFlavor quota usage tracking in overlapping node scenarios"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6586"
+state: open
+author: ichekrygin
+author_association: MEMBER
+created: 2025-08-14T18:01:22Z
+updated: 2026-04-11T16:41:51Z
+closed: null
+labels: ["priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["amy", "ichekrygin", "kannon92"]
+mentioned: ["kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 8
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-08-14T18:01:22Z
-- **Updated**: 2026-04-11T16:41:51Z
-- **Closed**: —
-- **Labels**: `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #6586: ResourceFlavor quota usage tracking in overlapping node scenarios
 
 ## Description
 
-## Description
+#### Description
 
 Kueue’s [ResourceFlavor (RF)](https://kueue.sigs.k8s.io/docs/concepts/resource_flavor/) is a construct that defines available compute resources in a cluster, and enables fine-grained resource management by associating workloads with specific node types.
 
@@ -29,7 +34,7 @@ The primary purpose of an RF is to represent available resources from cluster no
 
 In homogeneous environments, Kueue allows the definition of “empty” ResourceFlavors that map all available nodes to a given RF. It is possible to define multiple RFs with partially or fully overlapping node sets, for example, creating more than one empty RF.
 
-## Quota Tracking Behavior
+#### Quota Tracking Behavior
 
 At a high level, an RF’s quota representation is similar to Kubernetes `ResourceQuota`,
 However, there is a key difference in quota usage tracking:
@@ -37,7 +42,7 @@ However, there is a key difference in quota usage tracking:
 * Both RF and `ResourceQuota` allow overlapping definitions (e.g., overlapping node sets),
 * **Unlike** `ResourceQuota`, RF **does not** track quota usage in overlapping scenarios. This can lead to situations where the actual available capacity is overestimated when RFs share nodes.
 
-### ResourceQuota Use-Case
+#### ResourceQuota Use-Case
 
 Example: Create two overlapping `ResourceQuota` objects referencing the same resource (CPU):
 
@@ -98,7 +103,7 @@ Error from server (Forbidden): exceeded quota: red, requested: cpu=1, used: cpu=
 
 ---
 
-### ResourceFlavor Use-Case
+#### ResourceFlavor Use-Case
 
 Replicating a similar setup with ResourceFlavors:
 
@@ -179,7 +184,7 @@ Only one RF used for admission tracks usage. The overlapping RF reports `0` CPU 
 
 ---
 
-## Impact
+#### Impact
 
 * Overlapping RF definitions can misrepresent capacity, effectively **double-counting** available resources,
   * Note: "double-count” implies just two, but in reality the overstatement scales with the number of overlapping RFs, so if a node belongs to three RFs its capacity is effectively counted three times in quota.
@@ -189,91 +194,45 @@ Only one RF used for admission tracks usage. The overlapping RF reports `0` CPU 
 
 ---
 
-## Possible Options
+#### Possible Options
 
 If these findings are correct, we could consider:
 
 1. **Documentation update**, explicitly warn about the behavior of overlapping RFs,
 2. **Enhanced accounting**, implement shared usage tracking for overlapping RFs, similar to `ResourceQuota` behavior.
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-14T21:12:15Z
+### 2025-08-14T21:12:15Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-3189887853)
 
 +1 to fixing this especially if you're using flavors to denote something like classes of service (rather than non-overlapping instance types).
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-12T21:50:09Z
+- 2025-11-12T21:50:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-3524066943)
+- 2025-11-12T21:50:12Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@amy](https://github.com/amy) — 2025-11-14T18:45:15Z
+### 2025-11-14T18:45:15Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-3534107674)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-02-12T19:18:04Z
+- 2025-11-14T18:45:18Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-02-12T19:18:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-3892915573)
+- 2026-02-12T19:18:07Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@amy](https://github.com/amy) — 2026-03-11T21:14:51Z
+### 2026-03-11T21:14:51Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-4042255956)
 
 /priority important-longterm
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-12T16:05:56Z
+- 2026-03-11T21:14:55Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2026-03-12T16:05:56Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-4047971435)
 
 Has anyone looked into how ResourceQuota solves this?
 
-### Comment by [@amy](https://github.com/amy) — 2026-03-12T16:16:30Z
+### 2026-03-12T16:16:30Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-4048055334)
 
 ResourceQuota though is scoped to accounting. The tricky part I feel like is the flavor selection changes needed for this. @kannon92
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-11T16:41:48Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-04-11T16:41:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6586#issuecomment-4229778180)
+- 2026-04-11T16:41:51Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-04-21T17:05:24Z · @amy referenced in issue [#10659](https://github.com/kubernetes-sigs/kueue/issues/10659)
+- 2026-06-06T20:39:55Z · @jia-gao referenced in llm-d/llm-d-autoscaling PR [#1222](https://github.com/llm-d/llm-d-autoscaling/pull/1222)

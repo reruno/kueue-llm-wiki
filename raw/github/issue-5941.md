@@ -1,28 +1,33 @@
-# Issue #5941: [flaky test] Topology Aware Scheduling when Delete Topology when ResourceFlavor exists should not allow to delete topology
-
-**Summary**: [flaky test] Topology Aware Scheduling when Delete Topology when ResourceFlavor exists should not allow to delete topology
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5941
-
-**Last updated**: 2025-07-11T14:09:33Z
-
+---
+kind: issue
+number: 5941
+title: "[flaky test] Topology Aware Scheduling when Delete Topology when ResourceFlavor exists should not allow to delete topology"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5941"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-11T08:37:06Z
+updated: 2025-07-11T14:09:33Z
+closed: 2025-07-11T14:09:33Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5942]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-11T08:37:06Z
-- **Updated**: 2025-07-11T14:09:33Z
-- **Closed**: 2025-07-11T14:09:33Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 4
+# Issue #5941: [flaky test] Topology Aware Scheduling when Delete Topology when ResourceFlavor exists should not allow to delete topology
 
 ## Description
 
 /kind flake
-
 
 **What happened**:
 
@@ -99,9 +104,12 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-11T10:37:47Z
+- 2025-07-11T08:37:07Z · @mimowo labels: added `kind/bug`
+- 2025-07-11T08:37:10Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-07-11T10:37:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5941#issuecomment-3061733979)
 
 ```
   [38;5;243mTimeline >>[0m
@@ -128,16 +136,21 @@ To address this issue I see two possibilities to somehow ensure ResourceFlavor i
 1. create CQ and await until it is Active. It only gets active if the ResourceFlavor is in cache
 2. add custom sleep, in this case 300ms would be enough, but we could use something like 500ms for some buffer
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-11T10:42:06Z
+### 2025-07-11T10:42:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5941#issuecomment-3061750230)
 
 cc @mbobrovskyi @tenzen-y any preferences or other ideas? I don't have a strong preference, and I'm perfectly fine with both. We applied the custom delay strategy [here](https://github.com/kubernetes-sigs/kueue/blob/edd0a329e1b90c66c4d567775a883ab1e590baa6/test/integration/singlecluster/controller/admissionchecks/provisioning/provisioning_test.go#L610), and so far the failure haven't returned. OTOH, the CQ approach seems more reliable, so we could start here.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-07-11T13:10:47Z
+### 2025-07-11T13:10:47Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5941#issuecomment-3062289582)
 
 > create CQ and await until it is Active. It only gets active if the ResourceFlavor is in cache
 
 I like this idea.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-07-11T13:15:50Z
+- 2025-07-11T13:14:34Z · @mbobrovskyi referenced in PR [#5942](https://github.com/kubernetes-sigs/kueue/pull/5942)
+
+### 2025-07-11T13:15:50Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5941#issuecomment-3062310652)
 
 /assign
+
+- 2025-07-11T13:15:52Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-07-11T14:09:33Z · @k8s-ci-robot closed this (completed)

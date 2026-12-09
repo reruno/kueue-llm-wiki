@@ -1,30 +1,31 @@
-# Issue #4160: [Flaky E2E] StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0
-
-**Summary**: [Flaky E2E] StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4160
-
-**Last updated**: 2025-02-10T13:39:59Z
-
+---
+kind: issue
+number: 4160
+title: "[Flaky E2E] StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4160"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-02-06T11:10:37Z
+updated: 2025-02-10T13:39:59Z
+closed: 2025-02-10T13:39:59Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4150]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-02-06T11:10:37Z
-- **Updated**: 2025-02-10T13:39:59Z
-- **Closed**: 2025-02-10T13:39:59Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #4160: [Flaky E2E] StatefulSet integration when StatefulSet created should allow to change queue name if ReadyReplicas=0
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -65,8 +66,16 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-02-06T11:14:05Z
+- 2025-02-06T11:10:37Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-02-06T11:10:40Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-02-06T11:10:58Z · @mbobrovskyi referenced in PR [#4159](https://github.com/kubernetes-sigs/kueue/pull/4159)
+
+### 2025-02-06T11:14:05Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4160#issuecomment-2639530416)
 
 /assign
+
+- 2025-02-06T11:14:07Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-02-06T11:14:22Z · @mbobrovskyi referenced in PR [#4150](https://github.com/kubernetes-sigs/kueue/pull/4150)
+- 2025-02-10T13:39:59Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #2084: Missing some validations for ConfigAPI
-
-**Summary**: Missing some validations for ConfigAPI
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2084
-
-**Last updated**: 2024-05-29T06:04:13Z
-
+---
+kind: issue
+number: 2084
+title: "Missing some validations for ConfigAPI"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2084"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-04-27T08:01:49Z
+updated: 2024-05-29T06:04:13Z
+closed: 2024-05-29T06:04:13Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2309]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-04-27T08:01:49Z
-- **Updated**: 2024-05-29T06:04:13Z
-- **Closed**: 2024-05-29T06:04:13Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 1
+# Issue #2084: Missing some validations for ConfigAPI
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The kubebuiler or controller-gen markers wouldn't work well since the ConfigAPI is not CRD.
@@ -56,8 +56,17 @@ Once the KueueConfig with invalid parameters is created, the kueue-controller-ma
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-27T08:01:56Z
+- 2024-04-27T08:01:49Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-04-27T08:01:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2084#issuecomment-2080408210)
 
 /assign
+
+- 2024-04-27T08:01:58Z · @k8s-ci-robot assigned @tenzen-y
+- 2024-05-04T15:14:49Z · @tenzen-y referenced in PR [#2129](https://github.com/kubernetes-sigs/kueue/pull/2129)
+- 2024-05-09T08:36:09Z · @tenzen-y referenced in PR [#2169](https://github.com/kubernetes-sigs/kueue/pull/2169)
+- 2024-05-17T07:49:22Z · @tenzen-y referenced in PR [#2214](https://github.com/kubernetes-sigs/kueue/pull/2214)
+- 2024-05-29T00:55:29Z · @tenzen-y referenced in PR [#2309](https://github.com/kubernetes-sigs/kueue/pull/2309)
+- 2024-05-29T06:04:13Z · @k8s-ci-robot closed this (completed)

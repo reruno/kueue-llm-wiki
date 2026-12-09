@@ -1,31 +1,31 @@
-# Issue #2730: Flaky Test: Pod groups when Single CQ should allow to preempt the lower priority group
-
-**Summary**: Flaky Test: Pod groups when Single CQ should allow to preempt the lower priority group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2730
-
-**Last updated**: 2024-08-01T09:26:30Z
-
+---
+kind: issue
+number: 2730
+title: "Flaky Test: Pod groups when Single CQ should allow to preempt the lower priority group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2730"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-07-31T05:26:00Z
+updated: 2024-08-01T09:26:30Z
+closed: 2024-08-01T09:26:30Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2731]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-07-31T05:26:00Z
-- **Updated**: 2024-08-01T09:26:30Z
-- **Closed**: 2024-08-01T09:26:30Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2730: Flaky Test: Pod groups when Single CQ should allow to preempt the lower priority group
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -62,12 +62,20 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-e2e-main
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-31T05:26:07Z
+- 2024-07-31T05:26:00Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-07-31T05:26:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2730#issuecomment-2259697689)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-31T07:09:58Z
+- 2024-07-31T05:26:09Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-07-31T07:09:58Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2730#issuecomment-2259827894)
 
 /assign
+
+- 2024-07-31T07:10:00Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-31T08:42:54Z · @mbobrovskyi referenced in PR [#2731](https://github.com/kubernetes-sigs/kueue/pull/2731)
+- 2024-08-01T09:26:30Z · @k8s-ci-robot closed this (completed)

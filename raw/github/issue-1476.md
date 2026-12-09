@@ -1,31 +1,31 @@
-# Issue #1476: pytorchjobs scheduling unaware of node resource topology
-
-**Summary**: pytorchjobs scheduling unaware of node resource topology
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1476
-
-**Last updated**: 2024-06-30T14:19:01Z
-
+---
+kind: issue
+number: 1476
+title: "pytorchjobs scheduling unaware of node resource topology"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1476"
+state: closed
+state_reason: not_planned
+author: "kchopra456"
+author_association: NONE
+created: 2023-12-16T13:08:12Z
+updated: 2024-06-30T14:19:01Z
+closed: 2024-06-30T14:18:34Z
+labels: ["kind/support", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["AllenXu93", "kchopra456", "tenzen-y"]
+mentioned: ["kchopra456"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@kchopra456](https://github.com/kchopra456)
-- **Created**: 2023-12-16T13:08:12Z
-- **Updated**: 2024-06-30T14:19:01Z
-- **Closed**: 2024-06-30T14:18:34Z
-- **Labels**: `kind/support`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #1476: pytorchjobs scheduling unaware of node resource topology
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 - Kueue when handling distributed jobs, such as pytorchjob makes node-unaware admission decisions for dedicated resource such as GPUs.
@@ -166,9 +166,11 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-26T11:49:22Z
+- 2023-12-16T13:08:12Z · @kchopra456 labels: added `kind/bug`
+
+### 2023-12-26T11:49:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-1869485172)
 
 @kchopra456 The kueue doesn't consider actual available node resources.
 As an alternative, I think that you can use the `sequential_admission` feature.
@@ -176,32 +178,16 @@ In the `sequential_admission` feature, if the unsuspended workload like PyTorchJ
 
 https://kueue.sigs.k8s.io/docs/tasks/setup_sequential_admission/
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-26T11:49:34Z
+### 2023-12-26T11:49:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-1869485292)
 
 /remove-kind bug
 /kind support
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-25T12:01:54Z
+- 2023-12-26T11:49:36Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+- 2024-03-25T12:01:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2017849452)
+- 2024-03-25T12:01:56Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@AllenXu93](https://github.com/AllenXu93) — 2024-04-24T07:05:38Z
+### 2024-04-24T07:05:38Z · @AllenXu93 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2074223727)
 
 > @kchopra456 The kueue doesn't consider actual available node resources. As an alternative, I think that you can use the `sequential_admission` feature. In the `sequential_admission` feature, if the unsuspended workload like PyTorchJob isn't ready in spite of timeout exceeding, the workload will be evicted and re-queued.
 > 
@@ -209,7 +195,7 @@ Please send feedback to sig-contributor-experience at [kubernetes/community](htt
 
 After job requeue, will it still pop by queue and still admit then hang in next schedule epoch?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-24T07:28:35Z
+### 2024-04-24T07:28:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2074263610)
 
 > > @kchopra456 The kueue doesn't consider actual available node resources. As an alternative, I think that you can use the `sequential_admission` feature. In the `sequential_admission` feature, if the unsuspended workload like PyTorchJob isn't ready in spite of timeout exceeding, the workload will be evicted and re-queued.
 > > https://kueue.sigs.k8s.io/docs/tasks/setup_sequential_admission/
@@ -218,7 +204,7 @@ After job requeue, will it still pop by queue and still admit then hang in next 
 
 Yes, it could happen again. But, we have a backoff and configurable limit re-queuing mechanism so that we could avoid the endless re-queueing.
 
-### Comment by [@AllenXu93](https://github.com/AllenXu93) — 2024-04-24T08:16:14Z
+### 2024-04-24T08:16:14Z · @AllenXu93 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2074354751)
 
 > > > @kchopra456 The kueue doesn't consider actual available node resources. As an alternative, I think that you can use the `sequential_admission` feature. In the `sequential_admission` feature, if the unsuspended workload like PyTorchJob isn't ready in spite of timeout exceeding, the workload will be evicted and re-queued.
 > > > https://kueue.sigs.k8s.io/docs/tasks/setup_sequential_admission/
@@ -233,7 +219,7 @@ Is there any plan to make kueue work better with schedule?
 For example,  kueue can do schedule simulation in admission check after admited, even before admited (because it maybe chose different resourceflavor by simulation result)
 And when schedule preempt some job or pod, kueue have some way to aware the pod status change.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-24T08:19:40Z
+### 2024-04-24T08:19:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2074365260)
 
 > > > > @kchopra456 The kueue doesn't consider actual available node resources. As an alternative, I think that you can use the `sequential_admission` feature. In the `sequential_admission` feature, if the unsuspended workload like PyTorchJob isn't ready in spite of timeout exceeding, the workload will be evicted and re-queued.
 > > > > https://kueue.sigs.k8s.io/docs/tasks/setup_sequential_admission/
@@ -248,7 +234,7 @@ And when schedule preempt some job or pod, kueue have some way to aware the pod 
 
 We have no plan since pod scheduling is out of the scope of kueue, as we described in https://kueue.sigs.k8s.io/docs/overview/#why-use-kueue.
 
-### Comment by [@AllenXu93](https://github.com/AllenXu93) — 2024-04-24T08:38:40Z
+### 2024-04-24T08:38:40Z · @AllenXu93 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2074405487)
 
 > > > > > @kchopra456 The kueue doesn't consider actual available node resources. As an alternative, I think that you can use the `sequential_admission` feature. In the `sequential_admission` feature, if the unsuspended workload like PyTorchJob isn't ready in spite of timeout exceeding, the workload will be evicted and re-queued.
 > > > > > https://kueue.sigs.k8s.io/docs/tasks/setup_sequential_admission/
@@ -268,7 +254,7 @@ Maybe I don't have expressed clearly.
 It don't mean that kueue to aware schedule or other module,  I think kueue can have a way to let other module work well with kueue. 
 When kueue chose resourceflavor,  other module(like schedule ) can help kueue to choose a better resourceflavor that meet schedule need or descide whether or not admit,  when some thing happen to admitted workload(like pod was preempted), other module can tell kueue to recalculate/update queue's usage.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-01T13:00:09Z
+### 2024-05-01T13:00:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2088429690)
 
 > When kueue chose resourceflavor, other module(like schedule ) can help kueue to choose a better resourceflavor that meet schedule need or descide whether or not admit, when some thing happen to admitted workload(like pod was preempted), other module can tell kueue to recalculate/update queue's usage.
 
@@ -276,76 +262,12 @@ As my understanding, that is Pod's pending status. The kube-scheduler evaluates 
 
 After that, the Kueue detects the Pending status and re-queues Pod.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-31T13:52:13Z
+- 2024-05-31T13:52:13Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2142216543)
+- 2024-05-31T13:52:15Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2024-06-30T14:18:30Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2198578356)
+- 2024-06-30T14:18:34Z · @k8s-ci-robot closed this (not_planned)
+- 2024-06-30T14:18:35Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2198578380)
 
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-30T14:18:30Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-30T14:18:35Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2198578356):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@AllenXu93](https://github.com/AllenXu93) — 2024-06-30T14:19:00Z
+### 2024-06-30T14:19:00Z · @AllenXu93 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1476#issuecomment-2198578504)
 
 您好，邮件已收到，我会尽快给您回复。

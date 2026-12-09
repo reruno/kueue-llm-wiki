@@ -1,27 +1,31 @@
-# Issue #3257: Support MPIJob managedBy feature for the MultiKueue
-
-**Summary**: Support MPIJob managedBy feature for the MultiKueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3257
-
-**Last updated**: 2024-10-29T10:56:04Z
-
+---
+kind: issue
+number: 3257
+title: "Support MPIJob managedBy feature for the MultiKueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3257"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-10-17T14:15:31Z
+updated: 2024-10-29T10:56:04Z
+closed: 2024-10-29T10:56:01Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mszadkow", "tenzen-y"]
+mentioned: ["mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3289]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-10-17T14:15:31Z
-- **Updated**: 2024-10-29T10:56:04Z
-- **Closed**: 2024-10-29T10:56:01Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 7
+# Issue #3257: Support MPIJob managedBy feature for the MultiKueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 If we want to use the current MPIJob MultiKueue feature, we need to uninstall the mpi-operator from the management cluster.
@@ -47,57 +51,42 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-17T14:15:54Z
+- 2024-10-17T14:15:31Z · @tenzen-y labels: added `kind/feature`
+
+### 2024-10-17T14:15:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2419677918)
 
 cc: @mimowo @mszadkow
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-10-17T14:21:24Z
+- 2024-10-17T14:18:17Z · @tenzen-y referenced in issue [#3192](https://github.com/kubernetes-sigs/kueue/issues/3192)
+
+### 2024-10-17T14:21:24Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2419693858)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-10-21T10:25:28Z
+- 2024-10-17T14:21:27Z · @k8s-ci-robot assigned @mszadkow
+- 2024-10-17T21:12:31Z · @tenzen-y changed the title from "Suuport MPIJob managedBy feature for the MultiKueue"
+
+### 2024-10-21T10:25:28Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2426262671)
 
 https://github.com/kubernetes-sigs/kueue/pull/3274
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-24T21:03:33Z
+- 2024-10-23T06:50:12Z · @mszadkow referenced in PR [#3289](https://github.com/kubernetes-sigs/kueue/pull/3289)
+- 2024-10-24T21:00:53Z · @k8s-ci-robot closed this (completed)
+
+### 2024-10-24T21:03:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2436334135)
 
 /reopen 
 For documentation.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-24T21:03:38Z
+- 2024-10-24T21:03:38Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2436334282)
+- 2024-10-24T21:03:38Z · @k8s-ci-robot reopened this
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2436334135):
-
->/reopen 
->For documentation.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-29T10:55:56Z
+### 2024-10-29T10:55:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2443889117)
 
 Closed by https://github.com/kubernetes-sigs/kueue/pull/3316
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-29T10:56:02Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2443889117):
-
->Closed by https://github.com/kubernetes-sigs/kueue/pull/3316
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-10-29T10:56:01Z · @k8s-ci-robot closed this (completed)
+- 2024-10-29T10:56:02Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3257#issuecomment-2443889321)

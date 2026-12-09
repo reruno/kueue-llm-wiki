@@ -1,31 +1,31 @@
-# Issue #2149: Nil pointer dereference when handling the ProvisioningRequest's Accepted condition
-
-**Summary**: Nil pointer dereference when handling the ProvisioningRequest's Accepted condition
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2149
-
-**Last updated**: 2024-05-07T15:40:58Z
-
+---
+kind: issue
+number: 2149
+title: "Nil pointer dereference when handling the ProvisioningRequest's Accepted condition"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2149"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-05-07T10:34:50Z
+updated: 2024-05-07T15:40:58Z
+closed: 2024-05-07T15:40:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["pajakd", "PBundyra"]
+mentioned: ["pajakd"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2151]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-05-07T10:34:50Z
-- **Updated**: 2024-05-07T15:40:58Z
-- **Closed**: 2024-05-07T15:40:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 2
+# Issue #2149: Nil pointer dereference when handling the ProvisioningRequest's Accepted condition
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Kueue paniced because of nil pointer dereference. It tried to [dereference a nil pointer](https://github.com/kubernetes-sigs/kueue/blob/bd42edb21408a70d8e52c76ddc8713b78aedd966/pkg/controller/admissionchecks/provisioning/controller.go#L540), as the `autoscaling.Provisioned` condition was not present.
@@ -46,12 +46,19 @@ Not panic
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-05-07T10:35:12Z
+- 2024-05-07T10:34:50Z · @PBundyra labels: added `kind/bug`
+
+### 2024-05-07T10:35:12Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2149#issuecomment-2098030315)
 
 @pajakd  Could you take a look please?
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2024-05-07T12:45:29Z
+- 2024-05-07T12:32:06Z · @pajakd referenced in PR [#2151](https://github.com/kubernetes-sigs/kueue/pull/2151)
+
+### 2024-05-07T12:45:29Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2149#issuecomment-2098324250)
 
 /assign
+
+- 2024-05-07T12:45:31Z · @k8s-ci-robot assigned @pajakd
+- 2024-05-07T15:40:58Z · @k8s-ci-robot closed this (completed)

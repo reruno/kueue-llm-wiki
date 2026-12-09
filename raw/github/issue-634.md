@@ -1,27 +1,31 @@
-# Issue #634: Avoid unnecessary casting for reconcillers
-
-**Summary**: Avoid unnecessary casting for reconcillers
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/634
-
-**Last updated**: 2023-06-16T14:30:22Z
-
+---
+kind: issue
+number: 634
+title: "Avoid unnecessary casting for reconcillers"
+url: "https://github.com/kubernetes-sigs/kueue/issues/634"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2023-03-15T14:07:52Z
+updated: 2023-06-16T14:30:22Z
+closed: 2023-06-16T14:30:22Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [859]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2023-03-15T14:07:52Z
-- **Updated**: 2023-06-16T14:30:22Z
-- **Closed**: 2023-06-16T14:30:22Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #634: Avoid unnecessary casting for reconcillers
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -36,32 +40,20 @@ However, despite an attempt I couldn't make it work, so it was deferred for late
 
 The library code should be as easy to use as possible.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-03-15T14:08:51Z
+- 2023-03-15T14:07:52Z · @mimowo labels: added `kind/cleanup`
+
+### 2023-03-15T14:08:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/634#issuecomment-1470078025)
 
 cc @alculquicondor @mwielgus
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2023-06-13T14:30:03Z
+- 2023-06-13T14:30:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/634#issuecomment-1589432063)
+- 2023-06-13T14:30:05Z · @k8s-ci-robot labels: added `lifecycle/stale`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-13T14:30:48Z
+### 2023-06-13T14:30:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/634#issuecomment-1589433406)
 
 /remove-lifecycle stale
+
+- 2023-06-15T10:17:15Z · @mimowo referenced in PR [#859](https://github.com/kubernetes-sigs/kueue/pull/859)
+- 2023-06-16T14:30:22Z · @k8s-ci-robot closed this (completed)

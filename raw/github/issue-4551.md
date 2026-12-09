@@ -1,30 +1,31 @@
-# Issue #4551: [Flaky test] End To End Suite: TopologyAwareScheduling when Creating a Pod requesting TAS should admit a Pod group via TAS
-
-**Summary**: [Flaky test] End To End Suite: TopologyAwareScheduling when Creating a Pod requesting TAS should admit a Pod group via TAS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4551
-
-**Last updated**: 2025-03-19T08:12:49Z
-
+---
+kind: issue
+number: 4551
+title: "[Flaky test] End To End Suite: TopologyAwareScheduling when Creating a Pod requesting TAS should admit a Pod group via TAS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4551"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-03-11T08:59:37Z
+updated: 2025-03-19T08:12:49Z
+closed: 2025-03-19T08:12:47Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-03-11T08:59:37Z
-- **Updated**: 2025-03-19T08:12:49Z
-- **Closed**: 2025-03-19T08:12:47Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #4551: [Flaky test] End To End Suite: TopologyAwareScheduling when Creating a Pod requesting TAS should admit a Pod group via TAS
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -105,9 +106,13 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T08:12:43Z
+- 2025-03-11T08:59:37Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-03-11T08:59:40Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-03-11T09:00:50Z · @mbobrovskyi referenced in PR [#4543](https://github.com/kubernetes-sigs/kueue/pull/4543)
+
+### 2025-03-19T08:12:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4551#issuecomment-2735674754)
 
 /close
 Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
@@ -120,25 +125,5 @@ If the failure re-occurs feel free to re-open or open a new one.
 
 Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-19T08:12:48Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4551#issuecomment-2735674754):
-
->/close
->Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
->
->The reason is that we recently bumped up the job resources, and it is expected to help for most of the flakes were attributed to long termination of a job. So, this way we can avoid people looking into an already solved problem.
->
->For more details check the PR [kubernetes/test-infra#34529](https://github.com/kubernetes/test-infra/pull/34529) as discussed here: [#4669](https://github.com/kubernetes-sigs/kueue/issues/4669).
->
->If the failure re-occurs feel free to re-open or open a new one.
->
->Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-19T08:12:47Z · @k8s-ci-robot closed this (completed)
+- 2025-03-19T08:12:48Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4551#issuecomment-2735675041)

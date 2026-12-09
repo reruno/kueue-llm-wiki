@@ -1,31 +1,31 @@
-# Issue #4726: 0.11.0 helm chart `kueueViz` nil pointer
-
-**Summary**: 0.11.0 helm chart `kueueViz` nil pointer
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4726
-
-**Last updated**: 2025-03-21T14:44:33Z
-
+---
+kind: issue
+number: 4726
+title: "0.11.0 helm chart `kueueViz` nil pointer"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4726"
+state: closed
+state_reason: completed
+author: kafonek
+author_association: NONE
+created: 2025-03-20T20:42:00Z
+updated: 2025-03-21T14:44:33Z
+closed: 2025-03-21T14:44:33Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kannon92"]
+participants: ["akram", "kafonek", "kannon92", "mimowo"]
+mentioned: ["kafonek", "kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4727, 4740]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kafonek](https://github.com/kafonek)
-- **Created**: 2025-03-20T20:42:00Z
-- **Updated**: 2025-03-21T14:44:33Z
-- **Closed**: 2025-03-21T14:44:33Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kannon92](https://github.com/kannon92)
-- **Comments**: 4
+# Issue #4726: 0.11.0 helm chart `kueueViz` nil pointer
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**: 
 
@@ -56,9 +56,11 @@ Creating a `kueueViz.frontend.image` and `kueueViz.backend.image` entry in `valu
 - Kueue version (use `git describe --tags --dirty --always`): 0.11.0 release
 - Cloud provider or hardware configuration: macos docker desktop
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-03-20T21:17:26Z
+- 2025-03-20T20:42:00Z · @kafonek labels: added `kind/bug`
+
+### 2025-03-20T21:17:26Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4726#issuecomment-2741680315)
 
 > Creating a kueueViz.frontend.image and kueueViz.backend.image entry in values.yaml fixed the error, the defaults in the chart templates don't get used without the keys existing though.
 
@@ -66,26 +68,21 @@ I also can confirm this. I had a branch I forgot to push up to address this.
 
 /assign
 
-### Comment by [@akram](https://github.com/akram) — 2025-03-21T07:24:14Z
+- 2025-03-20T21:17:28Z · @k8s-ci-robot assigned @kannon92
+- 2025-03-20T21:19:01Z · @kannon92 referenced in PR [#4727](https://github.com/kubernetes-sigs/kueue/pull/4727)
+
+### 2025-03-21T07:24:14Z · @akram commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4726#issuecomment-2742557026)
 
 thank you @kafonek and @kannon92 for reporting and fixing this. I will take a look at the PR.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T10:26:46Z
+- 2025-03-21T09:19:52Z · @akram referenced in PR [#4740](https://github.com/kubernetes-sigs/kueue/pull/4740)
+- 2025-03-21T10:14:33Z · @k8s-ci-robot closed this (completed)
+
+### 2025-03-21T10:26:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4726#issuecomment-2742945635)
 
 /reopen 
 For https://github.com/kubernetes-sigs/kueue/pull/4727
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-21T10:26:50Z
-
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4726#issuecomment-2742945635):
-
->/reopen 
->For https://github.com/kubernetes-sigs/kueue/pull/4727
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-21T10:26:50Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4726#issuecomment-2742945819)
+- 2025-03-21T10:26:50Z · @k8s-ci-robot reopened this
+- 2025-03-21T14:44:33Z · @k8s-ci-robot closed this (completed)

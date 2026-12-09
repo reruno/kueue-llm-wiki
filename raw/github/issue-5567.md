@@ -1,27 +1,31 @@
-# Issue #5567: Manage dependency versions list in a single place
-
-**Summary**: Manage dependency versions list in a single place
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5567
-
-**Last updated**: 2025-06-09T12:22:31Z
-
+---
+kind: issue
+number: 5567
+title: "Manage dependency versions list in a single place"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5567"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-06-09T10:55:44Z
+updated: 2025-06-09T12:22:31Z
+closed: 2025-06-09T12:22:31Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5569]
+reactions: 2
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-06-09T10:55:44Z
-- **Updated**: 2025-06-09T12:22:31Z
-- **Closed**: 2025-06-09T12:22:31Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #5567: Manage dependency versions list in a single place
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -31,16 +35,25 @@ Move all dependencies list of dependencies to the head of https://github.com/kub
 
 Currently, we are managing Go project-related dependency versions in some places (Makefile-test.mk / Makefile-deps.mk). However, it would be better to manage those a single place to mitigate duplicated declarations in multiple places.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-09T10:56:02Z
+- 2025-06-09T10:55:45Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-06-09T10:56:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5567#issuecomment-2955444469)
 
 cc @mbobrovskyi @mimowo
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-09T11:33:03Z
+- 2025-06-09T10:56:23Z · @tenzen-y referenced in PR [#5552](https://github.com/kubernetes-sigs/kueue/pull/5552)
+- 2025-06-09T11:30:23Z · @mbobrovskyi referenced in PR [#5569](https://github.com/kubernetes-sigs/kueue/pull/5569)
+
+### 2025-06-09T11:33:03Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5567#issuecomment-2955527014)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T11:33:56Z
+- 2025-06-09T11:33:05Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-06-09T11:33:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5567#issuecomment-2955528880)
 
 sgtm
+
+- 2025-06-09T12:22:31Z · @k8s-ci-robot closed this (completed)

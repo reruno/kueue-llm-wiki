@@ -1,31 +1,31 @@
-# Issue #7981: Flaky E2E Test: StatefulSet integration when StatefulSet created should admit group that fits
-
-**Summary**: Flaky E2E Test: StatefulSet integration when StatefulSet created should admit group that fits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7981
-
-**Last updated**: 2025-12-01T16:32:29Z
-
+---
+kind: issue
+number: 7981
+title: "Flaky E2E Test: StatefulSet integration when StatefulSet created should admit group that fits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7981"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-11-28T03:10:01Z
+updated: 2025-12-01T16:32:29Z
+closed: 2025-12-01T16:32:29Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: ["sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8003]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-11-28T03:10:01Z
-- **Updated**: 2025-12-01T16:32:29Z
-- **Closed**: 2025-12-01T16:32:29Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 5
+# Issue #7981: Flaky E2E Test: StatefulSet integration when StatefulSet created should admit group that fits
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -64,13 +64,17 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-main
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-28T03:10:16Z
+- 2025-11-28T03:10:02Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-11-28T03:10:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7981#issuecomment-3587777450)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-28T07:49:04Z
+- 2025-11-28T03:10:18Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-11-28T07:49:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7981#issuecomment-3588269017)
 
 Interesting, we have this error in the logs.
 
@@ -88,16 +92,21 @@ Interesting, we have this error in the logs.
 
 This is probably an issue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-28T07:55:32Z
+### 2025-11-28T07:55:32Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7981#issuecomment-3588282367)
 
 Hm, I don't see how this is related. 
 
 I observed in the past `ExpectLocalQueuesToBeActive` failing on other tests due to timeout in case leader election is still happening after restart (which may take 15s). I would check in the logs if we have any indication of leader election going on. If so it can help to bump timeout for the function to LongTimeout.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-11-28T13:07:33Z
+### 2025-11-28T13:07:33Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7981#issuecomment-3589289328)
 
 /assign @sohankunkerkar
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-01T07:34:54Z
+- 2025-11-28T13:07:36Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-11-29T01:02:17Z · @sohankunkerkar referenced in PR [#8003](https://github.com/kubernetes-sigs/kueue/pull/8003)
+
+### 2025-12-01T07:34:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7981#issuecomment-3595036412)
 
 I analyzed the logs and I indeed think the fix should be in certs_test.go to make sure Kueue recovers from scaling up and down, see [comment](https://github.com/kubernetes-sigs/kueue/pull/8003#issuecomment-3594874477). I think just waiting for the LQ Reconcile as suggested in the [comment](https://github.com/kubernetes-sigs/kueue/pull/8003#issuecomment-3594878915) should help.
+
+- 2025-12-01T16:32:29Z · @k8s-ci-robot closed this (completed)

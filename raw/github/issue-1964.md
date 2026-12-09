@@ -1,30 +1,34 @@
-# Issue #1964: Release v0.6.2
-
-**Summary**: Release v0.6.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1964
-
-**Last updated**: 2024-04-10T13:05:00Z
-
+---
+kind: issue
+number: 1964
+title: "Release v0.6.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1964"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-04-09T19:14:57Z
+updated: 2024-04-10T13:05:00Z
+closed: 2024-04-10T13:04:58Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-04-09T19:14:57Z
-- **Updated**: 2024-04-10T13:05:00Z
-- **Closed**: 2024-04-10T13:04:58Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 3
+# Issue #1964: Release v0.6.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -77,10 +81,9 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.6.1`:
@@ -97,26 +100,23 @@ Changes since `v0.6.1`:
 - Improve pod integration performance (#1953, @gabesaba)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-10T05:40:48Z
+- 2024-04-09T19:14:58Z · @alculquicondor assigned @alculquicondor
+- 2024-04-09T19:14:58Z · @alculquicondor assigned @ahg-g
+- 2024-04-09T19:14:58Z · @alculquicondor assigned @tenzen-y
+- 2024-04-09T20:12:17Z · @alculquicondor referenced in PR [#1965](https://github.com/kubernetes-sigs/kueue/pull/1965)
+
+### 2024-04-10T05:40:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1964#issuecomment-2046576379)
 
 +1
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-10T13:04:54Z
+- 2024-04-10T12:22:04Z · @alculquicondor referenced in kubernetes/k8s.io PR [#6681](https://github.com/kubernetes/k8s.io/pull/6681)
+- 2024-04-10T12:28:14Z · @alculquicondor referenced in PR [#1969](https://github.com/kubernetes-sigs/kueue/pull/1969)
+
+### 2024-04-10T13:04:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1964#issuecomment-2047490045)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-10T13:04:59Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1964#issuecomment-2047490045):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-04-10T13:04:58Z · @k8s-ci-robot closed this (completed)
+- 2024-04-10T13:04:59Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1964#issuecomment-2047490241)

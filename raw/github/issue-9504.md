@@ -1,30 +1,31 @@
-# Issue #9504: Flaky E2E test: TopologyAwareScheduling for TrainJob when Creating a TrainJob Should place pods in podset slices with two-level scheduling based on the ranks-ordering
-
-**Summary**: Flaky E2E test: TopologyAwareScheduling for TrainJob when Creating a TrainJob Should place pods in podset slices with two-level scheduling based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9504
-
-**Last updated**: 2026-03-02T10:50:15Z
-
+---
+kind: issue
+number: 9504
+title: "Flaky E2E test: TopologyAwareScheduling for TrainJob when Creating a TrainJob Should place pods in podset slices with two-level scheduling based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9504"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-02-26T06:02:53Z
+updated: 2026-03-02T10:50:15Z
+closed: 2026-03-02T10:50:15Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9571]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-02-26T06:02:53Z
-- **Updated**: 2026-03-02T10:50:15Z
-- **Closed**: 2026-03-02T10:50:15Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #9504: Flaky E2E test: TopologyAwareScheduling for TrainJob when Creating a TrainJob Should place pods in podset slices with two-level scheduling based on the ranks-ordering
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -79,3 +80,11 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/tas/trainjob_test.go:19
 ```
 
 **Anything else we need to know?**:
+
+## Timeline
+
+- 2026-02-26T06:02:55Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+- 2026-02-26T06:03:13Z · @tenzen-y referenced in PR [#9501](https://github.com/kubernetes-sigs/kueue/pull/9501)
+- 2026-02-27T11:49:51Z · @Sebastianhayashi referenced in PR [#9571](https://github.com/kubernetes-sigs/kueue/pull/9571)
+- 2026-03-02T10:18:02Z · @mimowo referenced in issue [#9609](https://github.com/kubernetes-sigs/kueue/issues/9609)
+- 2026-03-02T10:50:15Z · @k8s-ci-robot closed this (completed)

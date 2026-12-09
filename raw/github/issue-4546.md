@@ -1,31 +1,31 @@
-# Issue #4546: Deferred setup of controller/webhook for a Kind cannot remove noop webhook
-
-**Summary**: Deferred setup of controller/webhook for a Kind cannot remove noop webhook
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4546
-
-**Last updated**: 2025-03-11T14:07:48Z
-
+---
+kind: issue
+number: 4546
+title: "Deferred setup of controller/webhook for a Kind cannot remove noop webhook"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4546"
+state: closed
+state_reason: completed
+author: "dgrove-oss"
+author_association: MEMBER
+created: 2025-03-10T20:13:42Z
+updated: 2025-03-11T14:07:48Z
+closed: 2025-03-11T14:07:48Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["dgrove-oss"]
+participants: ["dgrove-oss", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4547]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@dgrove-oss](https://github.com/dgrove-oss)
-- **Created**: 2025-03-10T20:13:42Z
-- **Updated**: 2025-03-11T14:07:48Z
-- **Closed**: 2025-03-11T14:07:48Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@dgrove-oss](https://github.com/dgrove-oss)
-- **Comments**: 3
+# Issue #4546: Deferred setup of controller/webhook for a Kind cannot remove noop webhook
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I deployed Kueue.
@@ -54,20 +54,27 @@ See above description.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-10T20:13:54Z
+- 2025-03-10T20:13:42Z · @dgrove-oss labels: added `kind/bug`
+
+### 2025-03-10T20:13:54Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4546#issuecomment-2711714976)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-11T08:16:31Z
+- 2025-03-10T20:13:56Z · @k8s-ci-robot assigned @dgrove-oss
+- 2025-03-10T21:04:12Z · @dgrove-oss referenced in PR [#4547](https://github.com/kubernetes-sigs/kueue/pull/4547)
+
+### 2025-03-11T08:16:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4546#issuecomment-2713103796)
 
 > It instead silently ignores the attempt to install a new webhook on an already covered endpoint.
 
 Oh, this is quite bad, I'm wondering how it didn't surface earlier. Are you hitting `isAlreadyHandled` in [registerDefaultingWebhook](https://github.com/kubernetes-sigs/controller-runtime/blob/main/pkg/builder/webhook.go#L185-L192) and `registerValidatingWebhook`?
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-11T13:15:22Z
+### 2025-03-11T13:15:22Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4546#issuecomment-2714192315)
 
 Yes, that is the path that is taken.   I think we hadn't noticed because our e2e testing always installs the other operators before it starts Kueue's manager.   
 
 Users didn't notice because in prior versions of Kueue, the defaulting really only mattered if manageJobsWithoutQueueName was true (which is non-default).   We run configured like this in production, but AppWrapper was an external framework so wasn't subject to the bug.   You need a built-in integration whose API is installed after Kueue and a configuration where the defaulter/validator webhooks have an observable impact to notice.
+
+- 2025-03-11T14:07:49Z · @k8s-ci-robot closed this (completed)

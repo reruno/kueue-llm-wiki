@@ -1,26 +1,31 @@
-# Issue #3909: Preemption does not meet expectations
-
-**Summary**: Preemption does not meet expectations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3909
-
-**Last updated**: 2025-10-23T15:26:37Z
-
+---
+kind: issue
+number: 3909
+title: "Preemption does not meet expectations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3909"
+state: closed
+state_reason: not_planned
+author: "dafu-wu"
+author_association: NONE
+created: 2024-12-25T02:42:07Z
+updated: 2025-10-23T15:26:37Z
+closed: 2025-10-23T15:26:36Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["dafu-wu", "gabesaba", "KPostOffice", "mimowo", "vladikkuzn"]
+mentioned: ["dafu-wu", "gabesaba", "kpostoffice"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@dafu-wu](https://github.com/dafu-wu)
-- **Created**: 2024-12-25T02:42:07Z
-- **Updated**: 2025-10-23T15:26:37Z
-- **Closed**: 2025-10-23T15:26:36Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 13
+# Issue #3909: Preemption does not meet expectations
 
 ## Description
-
 
 **What happened**:
 There is a pytorchjob that occupies three nodes (master 1, worker 2) and 24 GPUs. The workload priority is 1000 and runs normally. Now, a pytorchjob with the same configuration is submitted to the same clusterqueue and the priority is 1000. High-priority tasks cannot Preempt low-priority tasks and report the following error:
@@ -40,9 +45,7 @@ There is a pytorchjob that occupies three nodes (master 1, worker 2) and 24 GPUs
     type: QuotaReserved 
 ```
 
-
 But, a pytorchjob（master 1, worker 2， 16GPUs） is submitted to the same clusterqueue and the priority is 1000，it‘s works
-
 
 **What you expected to happen**:
 It is hoped that the high-priority pytorchjob configured the same as the low-priority pytorchjob can normally preempt the low-priority pytorchjob.
@@ -127,8 +130,8 @@ spec:
           containers:
             - name: pytorch
               image: docker.io/kubeflowkatib/pytorch-mnist-cpu:v1beta1-21320b6
-#              If you have gpu, pytorch-mnist-gpu would be helpful. pytorch-mnist-gpu is approximately 22GB
-#              image: docker.io/kubeflowkatib/pytorch-mnist-cpu:latest
+####              If you have gpu, pytorch-mnist-gpu would be helpful. pytorch-mnist-gpu is approximately 22GB
+####              image: docker.io/kubeflowkatib/pytorch-mnist-cpu:latest
               imagePullPolicy: Always
               command:
                 - "python3"
@@ -146,8 +149,8 @@ spec:
           containers:
             - name: pytorch
               image: docker.io/kubeflowkatib/pytorch-mnist-cpu:v1beta1-21320b6
-#              If you have gpu, pytorch-mnist-gpu would be helpful. pytorch-mnist-gpu is approximately 22GB
-#              image: docker.io/kubeflowkatib/pytorch-mnist-cpu:latest
+####              If you have gpu, pytorch-mnist-gpu would be helpful. pytorch-mnist-gpu is approximately 22GB
+####              image: docker.io/kubeflowkatib/pytorch-mnist-cpu:latest
               imagePullPolicy: Always
               command:
                 - "python3"
@@ -176,8 +179,8 @@ spec:
           containers:
             - name: pytorch
               image: docker.io/kubeflowkatib/pytorch-mnist-cpu:v1beta1-21320b6
-#              If you have gpu, pytorch-mnist-gpu would be helpful. pytorch-mnist-gpu is approximately 22GB
-#              image: docker.io/kubeflowkatib/pytorch-mnist-cpu:latest
+####              If you have gpu, pytorch-mnist-gpu would be helpful. pytorch-mnist-gpu is approximately 22GB
+####              image: docker.io/kubeflowkatib/pytorch-mnist-cpu:latest
               imagePullPolicy: Always
               command:
                 - "python3"
@@ -196,9 +199,11 @@ spec:
 - OS (e.g: `cat /etc/os-release`):  Ubuntu 22.04.5 LTS
 - Kernel (e.g. `uname -a`): Linux scl-c26-r3-svr05 5.15.0-117-generic
 
-## Discussion
+## Timeline
 
-### Comment by [@dafu-wu](https://github.com/dafu-wu) — 2024-12-25T08:36:38Z
+- 2024-12-25T02:42:07Z · @dafu-wu labels: added `kind/bug`
+
+### 2024-12-25T08:36:38Z · @dafu-wu commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2561719504)
 
 Whether low priority workloads should be considered in maxCapacity？
 
@@ -206,11 +211,11 @@ Whether low priority workloads should be considered in maxCapacity？
 
 https://github.com/kubernetes-sigs/kueue/blame/95bc3b28da49862186f5e38924e1507ce4b7c703/pkg/scheduler/flavorassigner/flavorassigner.go#L608C22-L608C40
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2025-01-03T15:46:59Z
+### 2025-01-03T15:46:59Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2569443346)
 
 Can you share the [WorkloadPriorityClass](https://kueue.sigs.k8s.io/docs/concepts/workload_priority_class/) CRs associated with `high-priority` and `low-priority`?
 
-### Comment by [@dafu-wu](https://github.com/dafu-wu) — 2025-01-11T01:21:26Z
+### 2025-01-11T01:21:26Z · @dafu-wu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2584981281)
 
 @KPostOffice 
 
@@ -232,11 +237,11 @@ value: 1000
 description: "high priority"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-13T07:51:09Z
+### 2025-01-13T07:51:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2586418448)
 
 cc @gabesaba as closely related to scheduling
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-13T15:40:54Z
+### 2025-01-13T15:40:54Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2587466548)
 
 Hi @dafu-wu, is there any capacity provided by the Cohort? Based on the messages, it looks like, though there is a borrowing limit configured and Cohort configured, there is no capacity in the Cohort which to borrow.
 
@@ -245,124 +250,29 @@ When the high-priority workload with 24 GPUs is submitted, the master's pod-set 
 
 Apparently, the initial workload is able to assign the Master's podset to `multi-node-h100`, and assign the worker's podset to `single-node-h100`. But we fail to do this for the high-priority workload.
 
-### Comment by [@dafu-wu](https://github.com/dafu-wu) — 2025-01-25T00:21:06Z
+### 2025-01-25T00:21:06Z · @dafu-wu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2613644190)
 
 @gabesaba Yes, but why high-priority can't preempt the low-priority pytorchjob?
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-02-25T13:48:45Z
+- 2025-02-03T14:13:06Z · @gabesaba referenced in issue [#4134](https://github.com/kubernetes-sigs/kueue/issues/4134)
+
+### 2025-02-25T13:48:45Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2682040426)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-26T14:01:56Z
+- 2025-02-25T13:48:49Z · @k8s-ci-robot assigned @vladikkuzn
+- 2025-05-26T14:01:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2909861015)
+- 2025-05-26T14:01:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-26T14:17:13Z
+### 2025-05-26T14:17:13Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-2909903624)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-24T14:21:00Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-23T15:00:51Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-23T15:26:30Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-23T15:26:37Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-3437635737):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-26T14:17:15Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-24T14:21:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-3218148807)
+- 2025-08-24T14:21:02Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-09-23T15:00:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-3324403678)
+- 2025-09-23T15:00:54Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-10-23T15:26:30Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-3437635737)
+- 2025-10-23T15:26:36Z · @k8s-ci-robot closed this (not_planned)
+- 2025-10-23T15:26:37Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3909#issuecomment-3437636553)

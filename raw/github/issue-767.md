@@ -1,23 +1,29 @@
-# Issue #767: Job/MPIJob integration suite recreates the envtest for every test
-
-**Summary**: Job/MPIJob integration suite recreates the envtest for every test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/767
-
-**Last updated**: 2023-05-31T14:39:47Z
-
+---
+kind: issue
+number: 767
+title: "Job/MPIJob integration suite recreates the envtest for every test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/767"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-05-12T12:05:30Z
+updated: 2023-05-31T14:39:47Z
+closed: 2023-05-31T14:39:47Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [818]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-05-12T12:05:30Z
-- **Updated**: 2023-05-31T14:39:47Z
-- **Closed**: 2023-05-31T14:39:47Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #767: Job/MPIJob integration suite recreates the envtest for every test
 
 ## Description
 
@@ -34,8 +40,14 @@ And https://github.com/kubernetes-sigs/kueue/blob/main/test/integration/controll
 
 To speed up the run time of the suite
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-05-26T09:49:18Z
+- 2023-05-12T12:05:30Z · @alculquicondor labels: added `kind/cleanup`
+
+### 2023-05-26T09:49:18Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/767#issuecomment-1564121934)
 
 /assign
+
+- 2023-05-26T09:49:19Z · @k8s-ci-robot assigned @trasc
+- 2023-05-29T15:00:37Z · @trasc referenced in PR [#818](https://github.com/kubernetes-sigs/kueue/pull/818)
+- 2023-05-31T14:39:47Z · @k8s-ci-robot closed this (completed)

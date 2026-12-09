@@ -1,31 +1,31 @@
-# Issue #8443: Kueue does not remove the scheduling gate from Ray’s redis-cleanup jobs
-
-**Summary**: Kueue does not remove the scheduling gate from Ray’s redis-cleanup jobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8443
-
-**Last updated**: 2026-05-12T14:37:56Z
-
+---
+kind: issue
+number: 8443
+title: "Kueue does not remove the scheduling gate from Ray’s redis-cleanup jobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8443"
+state: closed
+state_reason: completed
+author: "ns-sundar"
+author_association: NONE
+created: 2026-01-05T23:11:46Z
+updated: 2026-07-14T21:17:49Z
+closed: 2026-07-14T21:17:49Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["ns-sundar"]
+participants: ["hiboyang", "mimowo", "ns-sundar", "yaroslava-serdiuk"]
+mentioned: ["andrewsykim", "hiboyang", "ns-sundar", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ns-sundar](https://github.com/ns-sundar)
-- **Created**: 2026-01-05T23:11:46Z
-- **Updated**: 2026-05-12T14:37:56Z
-- **Closed**: —
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@ns-sundar](https://github.com/ns-sundar)
-- **Comments**: 8
+# Issue #8443: Kueue does not remove the scheduling gate from Ray’s redis-cleanup jobs
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 In a K8s cluster with Kueue and KubeRay 1.4.0, I deployed a Ray Serve workload via Kueue-managed queue, with the `kueue.x-k8s.io/elastic-job: "true"` annotation and `spec.enableInTreeAutoscaling: true`. When the Ray Serve is being terminated, KubeRay launches a redis-cleanup batch job, which runs a pod to clean up the redis-cleanup config used by the Ray Cluster (RC), which was launched by Ray Serve.
@@ -66,57 +66,58 @@ Here's my analysis so far:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T10:33:19Z
+- 2026-01-05T23:11:47Z · @ns-sundar labels: added `kind/bug`
+
+### 2026-01-07T10:33:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-3718252249)
 
 /priority important-soon
 @yaroslava-serdiuk @hiboyang ptal
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-01-07T17:42:42Z
+- 2026-01-07T10:33:21Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-07T17:42:42Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-3720008302)
 
 @ns-sundar is testing a fix internally and will create a PR after verifying the fix.
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-02-06T08:44:36Z
+- 2026-01-14T00:51:41Z · @ns-sundar referenced in PR [#8579](https://github.com/kubernetes-sigs/kueue/pull/8579)
+
+### 2026-02-06T08:44:36Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-3858844376)
 
 Could you provide more info on cluster setup, please? 
 Could you provide the outcome for `kubectl describe job redis-cleanup` and `kubectl describe pod redis-cleanup`, please?
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-03-13T11:05:36Z
+### 2026-03-13T11:05:36Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-4054318542)
 
 /assign @ns-sundar since he is already working on it
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-13T11:05:40Z
+- 2026-03-13T11:05:39Z · @k8s-ci-robot assigned @ns-sundar
+- 2026-03-13T11:05:40Z · @k8s-ci-robot (bot): @yaroslava-serdiuk: GitHub didn't allow me to assign the following users: since, he, is, already, working, on, it. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collabo… · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-4054318814)
 
-@yaroslava-serdiuk: GitHub didn't allow me to assign the following users: since, he, is, already, working, on, it.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-4054318542):
-
->/assign @ns-sundar since he is already working on it
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-23T15:45:09Z
+### 2026-04-23T15:45:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-4305810716)
 
 We synced on the issue with  @yaroslava-serdiuk and @andrewsykim and it seems this issue could be workaround by using foreground deletion on the RayService, --cascade=foreground, so that the RayService is kept around before the Redis cleanup is done. Wondering if this is a feasible workaround before fixed, wdyt @ns-sundar ? 
 
 As for the fix, one approach would be to use a dedicated finalizer on the RayService to only delete it once the Redis cleanup job is done.
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-05-12T12:45:50Z
+### 2026-05-12T12:45:50Z · @yaroslava-serdiuk commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-4430613847)
 
 I run the test https://github.com/kubernetes-sigs/kueue/pull/11131 using the kind cluster with custom kuberay that includes the https://github.com/kubernetes-sigs/kueue/issues/10795 (using `KIND_CLUSTER_NAME="kind" GINKGO_ARGS="--label-filter=feature:kuberay --focus=redis-cleanup" E2E_MODE=dev make kind-image-build test-e2e-sequential-extended`. 
 My observation is that scheduling gates were added to redis cleanup pod, but then scheduling gates were immediately removed and the pod run and cleaned up the RayCluster. 
 So seems the original issue is not present in the latest Kueue version.
 
-### Comment by [@ns-sundar](https://github.com/ns-sundar) — 2026-05-12T14:37:56Z
+### 2026-05-12T14:37:56Z · @ns-sundar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-4431604884)
 
 Hi @yaroslava-serdiuk , I [responded](https://github.com/kubernetes-sigs/kueue/pull/11131/changes#r3227286883) in #11131 too, but that test case is not quite the same, because we are creating a dummy pod that we call redis-cleanup, rather than KubeRay creating a pod in its own specific way. 
 
 The [conditions when KubeRay creates a redis-cleanuo pod are listed here](https://github.com/kubernetes-sigs/kueue/pull/8579#issuecomment-4264729052).
+
+- 2026-05-19T09:16:06Z · @yaroslava-serdiuk referenced in PR [#11131](https://github.com/kubernetes-sigs/kueue/pull/11131)
+- 2026-07-13T11:05:21Z · @yaroslava-serdiuk referenced in PR [#13010](https://github.com/kubernetes-sigs/kueue/pull/13010)
+
+### 2026-07-14T21:17:49Z · @ns-sundar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8443#issuecomment-4974083247)
+
+Could not be reproduced with Kueue 0.17 and KubeRay 1.6.2.
+
+- 2026-07-14T21:17:49Z · @ns-sundar closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #7637: [Flaky] End To End Custom Configs: conversion webhook for kueue.x-k8s.io/v1beta1 failed
-
-**Summary**: [Flaky] End To End Custom Configs: conversion webhook for kueue.x-k8s.io/v1beta1 failed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7637
-
-**Last updated**: 2025-11-14T18:23:39Z
-
+---
+kind: issue
+number: 7637
+title: "[Flaky] End To End Custom Configs: conversion webhook for kueue.x-k8s.io/v1beta1 failed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7637"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-11-13T12:06:41Z
+updated: 2025-11-14T18:23:39Z
+closed: 2025-11-14T18:23:39Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7666]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-11-13T12:06:41Z
-- **Updated**: 2025-11-14T18:23:39Z
-- **Closed**: 2025-11-14T18:23:39Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #7637: [Flaky] End To End Custom Configs: conversion webhook for kueue.x-k8s.io/v1beta1 failed
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -88,8 +88,14 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-13T12:06:48Z
+- 2025-11-13T12:06:42Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2025-11-13T12:06:48Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7637#issuecomment-3527509791)
 
 /kind flake
+
+- 2025-11-13T12:06:51Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-11-14T14:40:07Z · @mbobrovskyi referenced in PR [#7666](https://github.com/kubernetes-sigs/kueue/pull/7666)
+- 2025-11-14T18:23:39Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #2638: Flaky Performance Test: Usage 55.19% is less then expected 56.00%
-
-**Summary**: Flaky Performance Test: Usage 55.19% is less then expected 56.00%
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2638
-
-**Last updated**: 2024-07-18T14:58:10Z
-
+---
+kind: issue
+number: 2638
+title: "Flaky Performance Test: Usage 55.19% is less then expected 56.00%"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2638"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-07-18T12:52:52Z
+updated: 2024-07-18T14:58:10Z
+closed: 2024-07-18T14:58:10Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2639]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-07-18T12:52:52Z
-- **Updated**: 2024-07-18T14:58:10Z
-- **Closed**: 2024-07-18T14:58:10Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #2638: Flaky Performance Test: Usage 55.19% is less then expected 56.00%
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 ```
@@ -52,8 +52,15 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-18T13:57:44Z
+- 2024-07-18T12:52:52Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-07-18T13:03:59Z · @mbobrovskyi changed the title from "Flaky Scheduling Test: Usage 55.19% is less then expected 56.00%"
+- 2024-07-18T13:49:59Z · @mbobrovskyi referenced in PR [#2639](https://github.com/kubernetes-sigs/kueue/pull/2639)
+
+### 2024-07-18T13:57:44Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2638#issuecomment-2236600227)
 
 /assign
+
+- 2024-07-18T13:57:46Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-18T14:58:10Z · @k8s-ci-robot closed this (completed)

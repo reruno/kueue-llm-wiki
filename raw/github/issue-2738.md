@@ -1,26 +1,31 @@
-# Issue #2738: [Flaky test] e2e tests occasionally fail when deleting kind cluster
-
-**Summary**: [Flaky test] e2e tests occasionally fail when deleting kind cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2738
-
-**Last updated**: 2025-04-17T17:01:44Z
-
+---
+kind: issue
+number: 2738
+title: "[Flaky test] e2e tests occasionally fail when deleting kind cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2738"
+state: closed
+state_reason: not_planned
+author: mimowo
+author_association: MEMBER
+created: 2024-08-01T09:23:11Z
+updated: 2025-04-17T17:01:44Z
+closed: 2025-04-17T17:01:43Z
+labels: ["kind/bug", "kind/flake", "lifecycle/rotten"]
+milestone: null
+assignees: ["trasc"]
+participants: ["aojea", "BenTheElder", "mbobrovskyi", "mimowo", "trasc"]
+mentioned: ["aojea", "mbobrovskyi", "mimowo", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-08-01T09:23:11Z
-- **Updated**: 2025-04-17T17:01:44Z
-- **Closed**: 2025-04-17T17:01:43Z
-- **Labels**: `kind/bug`, `kind/flake`, `lifecycle/rotten`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 19
+# Issue #2738: [Flaky test] e2e tests occasionally fail when deleting kind cluster
 
 ## Description
-
 
 **What happened**:
 
@@ -30,7 +35,6 @@ This may happen when the entire test suite is green.
 
 It looks like a rare flake (https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-multikueue-e2e-main): 
 ![image](https://github.com/user-attachments/assets/ac6390d4-4b2e-4b79-803e-1bf6e2c4cfe9)
-
 
 **What you expected to happen**:
 
@@ -69,21 +73,28 @@ Stopping Docker: dockerProgram process in pidfile '/var/run/docker-ssd.pid', 1 p
 ```
 It looks like we give 30s to teardown a kind cluster. I'm wondering if increasing the timeout to 45s could help.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-01T09:23:30Z
+- 2024-08-01T09:23:11Z · @mimowo labels: added `kind/bug`
+
+### 2024-08-01T09:23:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2262571563)
 
 /cc @mbobrovskyi @trasc
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-01T09:23:38Z
+### 2024-08-01T09:23:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2262571822)
 
 /kind flake
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-08-01T09:29:40Z
+- 2024-08-01T09:23:40Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-08-01T09:29:40Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2262583754)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-08-01T12:40:21Z
+- 2024-08-01T09:29:42Z · @k8s-ci-robot assigned @trasc
+- 2024-08-01T12:34:36Z · @trasc referenced in PR [#2745](https://github.com/kubernetes-sigs/kueue/pull/2745)
+
+### 2024-08-01T12:40:21Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2262940984)
 
 > It looks like we give 30s to teardown a kind cluster. I'm wondering if increasing the timeout to 45s could help.
 
@@ -91,7 +102,7 @@ That timeout is part of the test image and the failure at that point is already 
 
 The issue is indeed related to `kind delete` however since is very little we ca do about it and it has nothing to do with the e2e suites we should just ignore it as we do wit other cleanup steps.
 
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2024-08-02T17:20:04Z
+### 2024-08-02T17:20:04Z · @BenTheElder commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2265830627)
 
 This shouldn't be happening and as far as I know isn't in Kubernetes's e2e tests.
 
@@ -101,13 +112,13 @@ cc @aojea
 
 I'm fairly occupied today but can probably dig into this by sometime Monday.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-02T17:23:57Z
+### 2024-08-02T17:23:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2265835996)
 
 > This shouldn't be happening and as far as I know isn't in Kubernetes's e2e tests.
 
 Right, I've never seen this in the code k8s, but this is the first time I see it in Kueue too, so maybe this is some very rare one-off.
 
-### Comment by [@aojea](https://github.com/aojea) — 2024-08-02T17:43:16Z
+### 2024-08-02T17:43:16Z · @aojea commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2265862570)
 
 > refused to die.
 
@@ -117,7 +128,6 @@ https://storage.googleapis.com/kubernetes-jenkins/logs/periodic-kueue-test-multi
 
 > ERROR: failed to delete cluster "kind-manager": failed to delete nodes: command "docker rm -f -v kind-manager-control-plane" failed with error: exit status 1
 > Command Output: Error response from daemon: cannot remove container "/kind-manager-control-plane": could not kill: tried to kill container, but did not receive an exit event
-
 
 what are these e2e doing with the network @mimowo ?
 
@@ -131,7 +141,7 @@ what are these e2e doing with the network @mimowo ?
 [38;5;10m• [77.390 seconds][0m
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-05T07:19:59Z
+### 2024-08-05T07:19:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2268351072)
 
 > > refused to die.
 > 
@@ -145,11 +155,13 @@ These are tests for MultiKueue. We run 3 Kind clusters (one manager and 2 worker
 
 It is done to simulate transient connectivity issues between the clusters.
 
-### Comment by [@aojea](https://github.com/aojea) — 2024-08-05T12:11:51Z
+### 2024-08-05T12:11:51Z · @aojea commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2268925221)
 
 seems the other bug reported https://github.com/kubernetes/kubernetes/issues/123313 with the same symptom was fixed by https://github.com/kubernetes/test-infra/pull/32245
 
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2024-08-05T20:13:35Z
+- 2024-08-05T20:11:39Z · @BenTheElder referenced in kubernetes/test-infra issue [#33227](https://github.com/kubernetes/test-infra/issues/33227)
+
+### 2024-08-05T20:13:35Z · @BenTheElder commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2269836994)
 
 > This is something that we observe on every built - also successful, but I see it also on JobSet e2e tests and core k8s e2e tests, example [link](https://storage.googleapis.com/kubernetes-jenkins/pr-logs/pull/126534/pull-kubernetes-e2e-kind/1820084932546924544/build-log.txt).
 
@@ -161,134 +173,30 @@ In that link we can see `kind delete cluster` successfully deleting the nodes wi
 
 I think they may also run on different clusters (k8s-infra-prow-build vs the k8s infra EKS cluster) with different OS, machine type, etc. There may be some different quirk with the environment between them.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-11-03T20:31:56Z
+- 2024-11-03T20:31:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2453567943)
+- 2024-11-03T20:31:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-12-03T21:25:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2515581735)
+- 2024-12-03T21:25:20Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-03T21:25:17Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-12T09:58:38Z
+### 2024-12-12T09:58:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2538418306)
 
 /close
 I haven't seen a single failure like that in the last couple of months. Let's close for now and re-consider options when this happens again.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-12T09:58:42Z
+- 2024-12-12T09:58:42Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2538418478)
+- 2024-12-12T09:58:42Z · @k8s-ci-robot closed this (completed)
+- 2025-03-18T16:48:15Z · @mbobrovskyi referenced in PR [#4606](https://github.com/kubernetes-sigs/kueue/pull/4606)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2538418306):
-
->/close
->I haven't seen a single failure like that in the last couple of months. Let's close for now and re-consider options when this happens again.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-18T16:48:34Z
+### 2025-03-18T16:48:34Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2733995782)
 
 This issue happens again https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4606/pull-kueue-test-e2e-customconfigs-main/1902033866957262848.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-18T16:49:09Z
+### 2025-03-18T16:49:09Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2733998011)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-18T16:49:13Z
-
-@mbobrovskyi: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2733998011):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-17T17:01:38Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-17T17:01:43Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2813564575):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-18T16:49:13Z · @k8s-ci-robot (bot): @mbobrovskyi: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2733998220)
+- 2025-03-18T16:49:13Z · @k8s-ci-robot reopened this
+- 2025-04-17T17:01:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2813564575)
+- 2025-04-17T17:01:43Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/2738#issuecomment-2813564763)
+- 2025-04-17T17:01:43Z · @k8s-ci-robot closed this (not_planned)

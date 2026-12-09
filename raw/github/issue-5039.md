@@ -1,31 +1,31 @@
-# Issue #5039: TAS: 'couldn''t assign flavors to pod set main: no topology domains at level
-
-**Summary**: TAS: 'couldn''t assign flavors to pod set main: no topology domains at level
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5039
-
-**Last updated**: 2025-04-18T19:39:20Z
-
+---
+kind: issue
+number: 5039
+title: "TAS: 'couldn''t assign flavors to pod set main: no topology domains at level"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5039"
+state: closed
+state_reason: completed
+author: "OguzPastirmaci"
+author_association: MEMBER
+created: 2025-04-17T21:06:14Z
+updated: 2025-04-18T19:39:20Z
+closed: 2025-04-18T19:39:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "OguzPastirmaci"]
+mentioned: ["mimowo", "mwysokin", "oguzpastirmaci"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@OguzPastirmaci](https://github.com/OguzPastirmaci)
-- **Created**: 2025-04-17T21:06:14Z
-- **Updated**: 2025-04-18T19:39:20Z
-- **Closed**: 2025-04-18T19:39:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #5039: TAS: 'couldn''t assign flavors to pod set main: no topology domains at level
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The job doesn't start when trying to use topology aware scheduling with `'couldn''t assign flavors to pod set main: no topology domains at level: oci.oraclecloud.com/rdma.local_block_id'`. The nodes have enough free resources.
@@ -206,17 +206,19 @@ spec:
 - OS (e.g: `cat /etc/os-release`): Ubuntu 22.04.5 LTS
 - Kernel (e.g. `uname -a`): `Linux oke-cjzo2qrvfea-nli2morxp6q-sctxjmld7bq-1 6.8.0-1019-oracle #20~22.04.1-Ubuntu SMP Wed Jan 22 13:00:47 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux`
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-18T07:43:39Z
+- 2025-04-17T21:06:14Z · @OguzPastirmaci labels: added `kind/bug`
+
+### 2025-04-18T07:43:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5039#issuecomment-2814843153)
 
 @OguzPastirmaci thank you for reporting the issue. I think I saw similar problems in the past when the nodes didn't match the RF (for example the nodeLabel, `node.kubernetes.io/instance-type: "VM.Standard.E5.Flex"`, but more generally also taints). Can you maybe check that, and possibly share the example yaml of the node?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-18T07:44:38Z
+### 2025-04-18T07:44:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5039#issuecomment-2814844379)
 
 cc @mwysokin who also played testing TAS and may have recollections of this or similar scenario
 
-### Comment by [@OguzPastirmaci](https://github.com/OguzPastirmaci) — 2025-04-18T19:23:02Z
+### 2025-04-18T19:23:02Z · @OguzPastirmaci commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5039#issuecomment-2816060551)
 
 @mimowo thank you for following up. No taints on the nodes and they all have that label. Tried using `kubernetes.io/os: "linux"` instead in the resource flavor, but got the same error.
 
@@ -347,14 +349,17 @@ Allocated resources:
 Events:              <none>
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-18T19:33:30Z
+### 2025-04-18T19:33:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5039#issuecomment-2816081514)
 
 Ah, your node does not have the `hpc_island_id` label. All labels specified in the topology are required. 
 
 I would also recommend you to configure kubernetes.io/hostname as the lowest level, because only then node taints are respected, and also because otherwise you may still suffer due to fragmentation.
 
-### Comment by [@OguzPastirmaci](https://github.com/OguzPastirmaci) — 2025-04-18T19:39:19Z
+### 2025-04-18T19:39:19Z · @OguzPastirmaci commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5039#issuecomment-2816088040)
 
 Ah that makes sense, after adding that label now it works. I'll also add `kubernetes.io/hostname` as the lowest level.
 
 Thanks @mimowo !
+
+- 2025-04-18T19:39:19Z · @OguzPastirmaci closed this (completed)
+- 2026-09-04T01:34:46Z · @OguzPastirmaci referenced in kubernetes/org issue [#6608](https://github.com/kubernetes/org/issues/6608)

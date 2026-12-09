@@ -1,23 +1,29 @@
-# Issue #4520: Flaky test: StatefulSet created should allow to scale up after scale down to zero
-
-**Summary**: Flaky test: StatefulSet created should allow to scale up after scale down to zero
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4520
-
-**Last updated**: 2025-10-24T16:29:11Z
-
+---
+kind: issue
+number: 4520
+title: "Flaky test: StatefulSet created should allow to scale up after scale down to zero"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4520"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-07T17:26:53Z
+updated: 2025-10-24T16:29:11Z
+closed: 2025-10-24T16:26:57Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mbobrovskyi", "mimowo", "mszadkow", "nasedil", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mimowo", "mszadkow", "nasedil", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 29
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-07T17:26:53Z
-- **Updated**: 2025-10-24T16:29:11Z
-- **Closed**: 2025-10-24T16:26:57Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 29
+# Issue #4520: Flaky test: StatefulSet created should allow to scale up after scale down to zero
 
 ## Description
 
@@ -232,13 +238,19 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/statefuls
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-11T15:59:34Z
+- 2025-03-07T17:26:53Z · @mimowo labels: added `kind/bug`
+- 2025-03-07T17:26:56Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-03-07T17:27:13Z · @mimowo referenced in PR [#4519](https://github.com/kubernetes-sigs/kueue/pull/4519)
+- 2025-03-08T08:40:10Z · @tenzen-y referenced in PR [#4523](https://github.com/kubernetes-sigs/kueue/pull/4523)
+- 2025-03-10T12:25:45Z · @mimowo referenced in issue [#4516](https://github.com/kubernetes-sigs/kueue/issues/4516)
+
+### 2025-03-11T15:59:34Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2714885227)
 
 So far not managing to reproduce locally after 45 attempts with `stress --cpu 90`
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-11T18:55:01Z
+### 2025-03-11T18:55:01Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2715407507)
 
 End of logs for the 1st failed test (only selected namespace sts-e2e-xpspm), for [STEP: Wait for ReadyReplicas < 3](https://github.com/kubernetes-sigs/kueue/blob/65b4d527f868620a0d90a155a348dccb9b0e0296/test/e2e/singlecluster/statefulset_test.go#L313-L320):
 ```log
@@ -271,7 +283,7 @@ End of logs for the 1st failed test (only selected namespace sts-e2e-xpspm), for
 
 Note the error on the line before the last.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-11T19:17:33Z
+### 2025-03-11T19:17:33Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2715455015)
 
 End of the logs for the 2nd failed test (only lines for namespace sts-e2e-dkpsn), for [STEP: Waiting for replicas is ready](https://github.com/kubernetes-sigs/kueue/blob/65b4d527f868620a0d90a155a348dccb9b0e0296/test/e2e/singlecluster/statefulset_test.go#L370-L376):
 ```log
@@ -303,7 +315,7 @@ End of the logs for the 2nd failed test (only lines for namespace sts-e2e-dkpsn)
 2025-03-07T17:13:27.939285037Z stderr F 2025-03-07T17:13:27.939025244Z	LEVEL(-2)	localqueue-reconciler	core/localqueue_controller.go:170LocalQueue delete event	{"localQueue": {"name":"sts-lq","namespace":"sts-e2e-dkpsn"}}
 ```
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-11T19:23:25Z
+### 2025-03-11T19:23:25Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2715466598)
 
 End of the logs for the 3rd failed test (only lines for namespace sts-e2e-dkpsn), for [STEP: Check all pods are deleted](https://github.com/kubernetes-sigs/kueue/blob/65b4d527f868620a0d90a155a348dccb9b0e0296/test/e2e/singlecluster/statefulset_test.go#L420-L426):
 ```log
@@ -357,14 +369,14 @@ End of the logs for the 3rd failed test (only lines for namespace sts-e2e-dkpsn)
 2025-03-07T17:13:37.455331167Z stderr F 2025-03-07T17:13:37.455115534Z	LEVEL(-2)	core/localqueue_controller.go:109	Reconcile LocalQueue	{"controller": "localqueue", "controllerGroup": "kueue.x-k8s.io", "controllerKind": "LocalQueue", "LocalQueue": {"name":"sts-lq","namespace":"sts-e2e-zprbh"}, "namespace": "sts-e2e-zprbh", "name": "sts-lq", "reconcileID": "c1bf8abd-d478-4cf2-9569-a6b00d447b80"}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-12T10:11:04Z
+### 2025-03-12T10:11:04Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2717345798)
 
 > Note the error on the line before the last.
 
 cc @mbobrovskyi PTAL
 Could it be that the finalizer removal failed on the `sts-2` Pod due to "the object has been modified", and was not retried, for the STS? I'm speculating, but maybe we could try to repro the situation when the first finalizing request to the pod fails, and see if the the controller in Kueue would retry.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-13T09:51:26Z
+### 2025-03-13T09:51:26Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2720636131)
 
 I gathered Kueue logs for the first fail `End To End Suite: kindest/node:v1.31.0: [It] StatefulSet integration when StatefulSet created should allow to scale up after scale down to zero` from the start of the test till the moment of failure / end of `Wait for ReadyReplicas < 3` step.
 Log from the bad run:
@@ -372,7 +384,7 @@ https://gist.github.com/nasedil/3851560a1c243c56d76a47edf3fc2696
 Log from the good run:
 https://gist.github.com/nasedil/d9172108d1ec49c8d8624d77ebc6f9b9
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-13T09:55:30Z
+### 2025-03-13T09:55:30Z · @nasedil commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2720647560)
 
 > but maybe we could try to repro the situation when the first finalizing request to the pod fails, and see if the the controller in Kueue would retry.
 
@@ -380,7 +392,7 @@ https://gist.github.com/nasedil/d9172108d1ec49c8d8624d77ebc6f9b9
 
 Regarding the "the object has been modified" error, it appears in successful logs twice, but for the `sts-lq` object, not for the 'sts-2`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T10:01:42Z
+### 2025-03-13T10:01:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2720665085)
 
 This error means that the controller tried to modify object (like Pod in this case), but passed old "ResourceVersion" - another controller, probably Kubelet modified the pod in the meanwhile. Such situations in a distributed system like k8s happen all the time, so it is not an indication of a code bug by itself. The controller which failed to apply its patch should retry in the next "sync". However, in  the attached logs I don't see any indication the operation was "retried". 
 
@@ -390,19 +402,21 @@ No easy answer unfortunately.
 
 Maybe just somehow skip the attempt to Patch the pod, and return error, say with probabliliy 50%. Then, you should expect runs which fail on the first attempt but would succeed on the second.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-03-13T11:03:33Z
+### 2025-03-13T11:03:33Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2720853841)
 
 > Maybe just somehow skip the attempt to Patch the pod, and return error, say with probabliliy 50%. Then, you should expect runs which fail on the first attempt but would succeed on the second.
 
 Error points to `controller/controller.go:316`, but I cannot find this file in both Kueue and Kubernetes.  Also, where do you think the patching instruction is in the [statefulset_test.go](https://github.com/kubernetes-sigs/kueue/blob/65b4d527f868620a0d90a155a348dccb9b0e0296/test/e2e/singlecluster/statefulset_test.go#L278-L320)?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T11:07:10Z
+### 2025-03-13T11:07:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2720864120)
 
 this is code in controller-runtime, it means that one of our reoncilers returned error in the Reconcile function, for example here: https://github.com/kubernetes-sigs/kueue/blob/a454f0e133682887c8043b10cc360bc24f7d3924/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L64
 
 . This error was then handled and logged by controller-runtime.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T09:21:18Z
+- 2025-03-14T07:22:08Z · @mimowo referenced in PR [#4591](https://github.com/kubernetes-sigs/kueue/pull/4591)
+
+### 2025-03-14T09:21:18Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724124038)
 
 I looked at the kubelet logs for the sts-e2e-xpspm/sts-2 pod from https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2715407507
 
@@ -442,30 +456,32 @@ I'm leaning to actually do all of them, @tenzen-y @mszadkow @mbobrovskyi @nasedi
 
 I guess we could start with (1.) and (3.) as the smallest diff.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T09:39:01Z
+### 2025-03-14T09:39:01Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724165097)
 
 As proposed on slack by @mbobrovskyi I think also setting the Pod graceTerminationPeriod to 1s could help in this case, as we would SIGKILL the pod early rather than waiting for graceful termination. OTOH sigkilling a pod is not being nice, so I'm ok with that as a pragmatic idea, but we should reduce the "noisy neighbours".
 
 Another idea is just to increase the resources in test-infra, but again I would like to start by reducing the noise on kubelet whcih is under control of kueue tests code.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-14T09:40:49Z
+### 2025-03-14T09:40:49Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724168858)
 
 1. for sure 100%.
 3. is not bad, shouldn't hurt for duration of tests, but secure such situations.
 2. Maybe we could decrease graceful termination period to 0, if the pods are not killed by the agnhost request and just dies out on their own after deletion.
 (I see I was 1 minute late with the idea ;) )
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-14T09:45:32Z
+- 2025-03-14T09:41:02Z · @mbobrovskyi referenced in PR [#4608](https://github.com/kubernetes-sigs/kueue/pull/4608)
+
+### 2025-03-14T09:45:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724178416)
 
 I would like to start only (1) and (2). After we observe this flakiness again, we want to take (3).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T09:50:38Z
+### 2025-03-14T09:50:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724190576)
 
 > I would like to start only (1) and (2). After we observe this flakiness again, we want to take (3).
 
 we can, though (3.) might be pragmatic before release. But I think we still have a week so can explore (1.) and (2.).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T09:52:36Z
+### 2025-03-14T09:52:36Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724194581)
 
 > Maybe we could decrease graceful termination period to 0, if the pods are not killed by the agnhost request and just dies out on their own after deletion.
 
@@ -473,21 +489,28 @@ Yeah, I'm ok with setting grace termination period to 1s or whatever small for t
 
 But again - I'm ok to do so for a subset of selected tests which are most flaky due to this reason of very long graceful termination.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-14T09:56:21Z
+### 2025-03-14T09:56:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724202548)
 
 I think flaky test alerting is not a bad signal. That is a good opportunity to fix potential regressions.
 So, it would be better to avoid bumping timeout just for silencing alerts.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-14T10:17:29Z
+### 2025-03-14T10:17:29Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2724246217)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-17T14:51:18Z
+- 2025-03-14T10:17:31Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-03-14T10:38:59Z · @mbobrovskyi referenced in PR [#4611](https://github.com/kubernetes-sigs/kueue/pull/4611)
+- 2025-03-16T07:56:46Z · @mbobrovskyi referenced in PR [#4627](https://github.com/kubernetes-sigs/kueue/pull/4627)
+
+### 2025-03-17T14:51:18Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2729811776)
 
 /unassign
 /assign @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T08:13:13Z
+- 2025-03-17T14:51:19Z · @k8s-ci-robot unassigned @mbobrovskyi
+- 2025-03-17T14:51:20Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-03-19T08:13:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2735676084)
 
 /close
 Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
@@ -500,54 +523,21 @@ If the failure re-occurs feel free to re-open or open a new one.
 
 Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-19T08:13:18Z
+- 2025-03-19T08:13:17Z · @k8s-ci-robot closed this (completed)
+- 2025-03-19T08:13:18Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2735676357)
+- 2025-10-08T10:29:26Z · @tenzen-y referenced in PR [#7205](https://github.com/kubernetes-sigs/kueue/pull/7205)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2735676084):
-
->/close
->Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
->
->The reason is that we recently bumped up the job resources, and it is expected to help for most of the flakes were attributed to long termination of a job. So, this way we can avoid people looking into an already solved problem.
->
->For more details check the PR [kubernetes/test-infra#34529](https://github.com/kubernetes/test-infra/pull/34529) as discussed here: [#4669](https://github.com/kubernetes-sigs/kueue/issues/4669).
->
->If the failure re-occurs feel free to re-open or open a new one.
->
->Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-08T10:29:42Z
+### 2025-10-08T10:29:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3380861022)
 
 /reopen
 
 We observed this one again in https://github.com/kubernetes-sigs/kueue/pull/7205
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7205/pull-kueue-test-e2e-main-1-34/1975862374690721792
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-08T10:29:47Z
+- 2025-10-08T10:29:46Z · @k8s-ci-robot reopened this
+- 2025-10-08T10:29:47Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3380861307)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3380861022):
-
->/reopen
->
->We observed this one again in https://github.com/kubernetes-sigs/kueue/pull/7205
->https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7205/pull-kueue-test-e2e-main-1-34/1975862374690721792
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-10T12:03:29Z
+### 2025-10-10T12:03:29Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3389727034)
 
 I think we are back at - https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-2717345798
 
@@ -600,34 +590,22 @@ Nevertheless after  `sts-0` creation it was deleted due to missing workload.
 2025-10-08T10:14:15.043448255Z stderr F 2025-10-08T10:14:15.042494709Z	LEVEL(-2)	workload-reconciler	core/workload_controller.go:763	Workload delete event	{"workload": {"name":"statefulset-sts-18b6e","namespace":"sts-e2e-pldgc"}, "queue": "sts-lq", "status": "admitted"}
 ```
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-10T14:26:23Z
+### 2025-10-10T14:26:23Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3390459989)
 
 Looking at the timeline, workload was deleted (10:14:15.042494709) before pod was successfully created (10:14:15.073035) and that caused pod to fail.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-24T16:25:14Z
+### 2025-10-24T16:25:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3443983750)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7389/pull-kueue-test-e2e-main-1-32/1981745144096886784
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-24T16:26:52Z
+### 2025-10-24T16:26:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3443990854)
 
 /close
 It is a different assert now, and https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3380861022 was also different assert, likely different root cause. Let me start fresh
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-24T16:26:58Z
+- 2025-10-24T16:26:57Z · @k8s-ci-robot closed this (completed)
+- 2025-10-24T16:26:58Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3443991125)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3443990854):
-
->/close
->It is a different assert now, and https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3380861022 was also different assert, likely different root cause. Let me start fresh
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-24T16:29:11Z
+### 2025-10-24T16:29:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4520#issuecomment-3444002344)
 
 Opened new one: https://github.com/kubernetes-sigs/kueue/issues/7390

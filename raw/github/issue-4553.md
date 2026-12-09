@@ -1,23 +1,29 @@
-# Issue #4553: Assert Snapshot Unmodified in scheduler/preemption tests
-
-**Summary**: Assert Snapshot Unmodified in scheduler/preemption tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4553
-
-**Last updated**: 2025-04-25T07:44:15Z
-
+---
+kind: issue
+number: 4553
+title: "Assert Snapshot Unmodified in scheduler/preemption tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4553"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-03-11T09:53:43Z
+updated: 2025-04-25T07:44:15Z
+closed: 2025-04-25T07:44:14Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["Horiodino"]
+participants: ["gabesaba", "Horiodino"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-03-11T09:53:43Z
-- **Updated**: 2025-04-25T07:44:15Z
-- **Closed**: 2025-04-25T07:44:14Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@Horiodino](https://github.com/Horiodino)
-- **Comments**: 2
+# Issue #4553: Assert Snapshot Unmodified in scheduler/preemption tests
 
 ## Description
 
@@ -45,12 +51,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-03-17T03:54:13Z
+- 2025-03-11T09:53:43Z · @gabesaba labels: added `kind/feature`
+
+### 2025-03-17T03:54:13Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4553#issuecomment-2728059936)
 
 /assign
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-04-25T07:44:14Z
+- 2025-03-17T03:54:15Z · @k8s-ci-robot assigned @Horiodino
+- 2025-03-17T08:44:17Z · @Horiodino referenced in PR [#4635](https://github.com/kubernetes-sigs/kueue/pull/4635)
+- 2025-03-17T15:43:43Z · @gabesaba referenced in PR [#4658](https://github.com/kubernetes-sigs/kueue/pull/4658)
+- 2025-04-11T12:12:37Z · @gabesaba referenced in PR [#4930](https://github.com/kubernetes-sigs/kueue/pull/4930)
+
+### 2025-04-25T07:44:14Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4553#issuecomment-2829627377)
 
 /close
+
+- 2025-04-25T07:44:14Z · @gabesaba closed this (completed)

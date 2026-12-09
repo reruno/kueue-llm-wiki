@@ -1,33 +1,33 @@
-# Issue #8908: [Flaky] failed to delete cluster "kind"
-
-**Summary**: [Flaky] failed to delete cluster "kind"
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8908
-
-**Last updated**: 2026-02-16T14:18:02Z
-
+---
+kind: issue
+number: 8908
+title: "[Flaky] failed to delete cluster \"kind\""
+url: "https://github.com/kubernetes-sigs/kueue/issues/8908"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-30T11:47:37Z
+updated: 2026-02-16T14:18:02Z
+closed: 2026-02-16T14:18:02Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["nerdeveloper"]
+participants: ["mbobrovskyi", "nerdeveloper"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9261]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-30T11:47:37Z
-- **Updated**: 2026-02-16T14:18:02Z
-- **Closed**: 2026-02-16T14:18:02Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@nerdeveloper](https://github.com/nerdeveloper)
-- **Comments**: 1
+# Issue #8908: [Flaky] failed to delete cluster "kind"
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 /kind flake
-
 
 **What happened**:
 
@@ -62,8 +62,17 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@nerdeveloper](https://github.com/nerdeveloper) — 2026-02-16T03:44:24Z
+- 2026-01-30T11:47:38Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-01-30T11:47:40Z · @k8s-ci-robot labels: added `kind/flake`
+- 2026-01-30T11:49:01Z · @mbobrovskyi referenced in PR [#8893](https://github.com/kubernetes-sigs/kueue/pull/8893)
+- 2026-02-07T03:03:14Z · @mbobrovskyi referenced in PR [#9041](https://github.com/kubernetes-sigs/kueue/pull/9041)
+
+### 2026-02-16T03:44:24Z · @nerdeveloper commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8908#issuecomment-3906279634)
 
 /assign
+
+- 2026-02-16T03:44:25Z · @k8s-ci-robot assigned @nerdeveloper
+- 2026-02-16T04:30:27Z · @nerdeveloper referenced in PR [#9261](https://github.com/kubernetes-sigs/kueue/pull/9261)
+- 2026-02-16T14:18:02Z · @k8s-ci-robot closed this (completed)

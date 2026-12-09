@@ -1,27 +1,31 @@
-# Issue #1530: Filling up the gap between kueue with scheduler
-
-**Summary**: Filling up the gap between kueue with scheduler
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1530
-
-**Last updated**: 2024-01-03T11:56:04Z
-
+---
+kind: issue
+number: 1530
+title: "Filling up the gap between kueue with scheduler"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1530"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-12-29T06:40:53Z
+updated: 2024-01-03T11:56:04Z
+closed: 2024-01-03T03:11:31Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["kerthcet", "tenzen-y"]
+mentioned: ["kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-12-29T06:40:53Z
-- **Updated**: 2024-01-03T11:56:04Z
-- **Closed**: 2024-01-03T03:11:31Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #1530: Filling up the gap between kueue with scheduler
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -31,7 +35,6 @@ which will lead to underutilized resources as job is pending but resources are o
 There's no better way standing out so far but we can mitigate this with **TTL** strategy. The general idea is when Job is **Not Ready** for a duration of time, we'll suspend the job for reclaim. But the tricky thing is how we handle this kind of Jobs, maybe a backoffQ is something we can consider.
 
 Post for ideas.
-
 
 **Why is this needed**:
 
@@ -47,18 +50,22 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-29T08:20:05Z
+- 2023-12-29T06:40:53Z · @kerthcet labels: added `kind/feature`
+
+### 2023-12-29T08:20:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1871832181)
 
 @kerthcet What is different between `waitForPodsReady`?
 IIUC, `waitForPodsReady` seems to be sufficient for your use cases.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-02T02:33:27Z
+### 2024-01-02T02:33:27Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1873575858)
 
 The mainly difference is it's non-blocking, but will **reclaim** the Job if pending in starting for a period of time, **waitForPodsReady** is slow. It's also opt-in.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-02T19:04:03Z
+- 2024-01-02T08:05:29Z · @panpan0000 referenced in issue [#1537](https://github.com/kubernetes-sigs/kueue/issues/1537)
+
+### 2024-01-02T19:04:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1874427439)
 
 > The mainly difference is it's non-blocking, but will **reclaim** the Job if pending in starting for a period of time, **waitForPodsReady** is slow. It's also opt-in.
 
@@ -68,11 +75,11 @@ https://kueue.sigs.k8s.io/docs/reference/kueue-config.v1beta1/#WaitForPodsReady
 
 @kerthcet Any other difference?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-03T02:38:42Z
+### 2024-01-03T02:38:42Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1874782453)
 
 Doesn't the timeout only works when `waitForPodsReady` is enabled? Do you mean when `waitForPodsReady` is enabled and `blockAdmission` is disabled, we'll have a non-blocking queue and will reclaim not-ready jobs after timeout? Based on my understanding, that's not implemented, but I'll try.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-03T03:11:27Z
+### 2024-01-03T03:11:27Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1874797863)
 
 > Do you mean when waitForPodsReady is enabled and blockAdmission is disabled, we'll have a non-blocking queue and will reclaim not-ready jobs after timeout
 
@@ -80,25 +87,10 @@ seems the right path, I'll close this then. Thanks.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-03T03:11:32Z
+- 2024-01-03T03:11:32Z · @k8s-ci-robot (bot): @kerthcet: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1874797896)
+- 2024-01-03T03:11:32Z · @k8s-ci-robot closed this (completed)
 
-@kerthcet: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1874797863):
-
->> Do you mean when waitForPodsReady is enabled and blockAdmission is disabled, we'll have a non-blocking queue and will reclaim not-ready jobs after timeout
->
->seems the right path, I'll close this then. Thanks.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-03T11:56:03Z
+### 2024-01-03T11:56:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1530#issuecomment-1875258816)
 
 > Do you mean when waitForPodsReady is enabled and blockAdmission is disabled, we'll have a non-blocking queue and will reclaim not-ready jobs after timeout
 

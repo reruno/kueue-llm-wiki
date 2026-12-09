@@ -1,31 +1,31 @@
-# Issue #7363: jobframework JobReconciler don't update PodsReady condition timely when updata status failed
-
-**Summary**: jobframework JobReconciler don't update PodsReady condition timely when updata status failed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7363
-
-**Last updated**: 2025-11-07T11:18:58Z
-
+---
+kind: issue
+number: 7363
+title: "jobframework JobReconciler don't update PodsReady condition timely when updata status failed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7363"
+state: closed
+state_reason: completed
+author: "olderTaoist"
+author_association: CONTRIBUTOR
+created: 2025-10-23T11:34:21Z
+updated: 2025-11-07T11:18:58Z
+closed: 2025-11-07T11:18:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["olderTaoist"]
+participants: ["olderTaoist"]
+mentioned: ["mimowo", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7364]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@olderTaoist](https://github.com/olderTaoist)
-- **Created**: 2025-10-23T11:34:21Z
-- **Updated**: 2025-11-07T11:18:58Z
-- **Closed**: 2025-11-07T11:18:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@olderTaoist](https://github.com/olderTaoist)
-- **Comments**: 2
+# Issue #7363: jobframework JobReconciler don't update PodsReady condition timely when updata status failed
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 when enable `waitForPodsReady` feature,  submit  [batch job](https://kubernetes.io/docs/concepts/workloads/controllers/job/),  the jobframework [JobReconciler](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobframework/reconciler.go#L514) don't update PodsReady condition timely when update status failed, the error message is as follows
@@ -57,13 +57,18 @@ for example, in the above situation, access to the webhook sometimes works and s
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@olderTaoist](https://github.com/olderTaoist) — 2025-10-23T11:36:40Z
+- 2025-10-23T11:34:22Z · @olderTaoist labels: added `kind/bug`
+
+### 2025-10-23T11:36:40Z · @olderTaoist commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7363#issuecomment-3436473212)
 
 /assign olderTaoist
 
-### Comment by [@olderTaoist](https://github.com/olderTaoist) — 2025-11-03T11:49:04Z
+- 2025-10-23T11:36:42Z · @k8s-ci-robot assigned @olderTaoist
+- 2025-10-23T11:51:04Z · @olderTaoist referenced in PR [#7364](https://github.com/kubernetes-sigs/kueue/pull/7364)
+
+### 2025-11-03T11:49:04Z · @olderTaoist commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7363#issuecomment-3480131043)
 
 in my situation, i notice that when a [batch job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) pod changes from pending to ready, but the batch job's status.ready doesn't change, the job's [PodReady](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobs/job/job_controller.go#L318) remains false. Therefore, the batch job framework should also listen for pod event information. as fellow:
 ```
@@ -75,3 +80,6 @@ in my situation, i notice that when a [batch job](https://kubernetes.io/docs/con
 I'm not sure if this is a bug in batch jobs.
 
 @mimowo @PBundyra PTAL
+
+- 2025-11-07T11:18:58Z · @k8s-ci-robot closed this (completed)
+- 2025-11-10T06:25:31Z · @olderTaoist referenced in kubernetes/org issue [#5975](https://github.com/kubernetes/org/issues/5975)

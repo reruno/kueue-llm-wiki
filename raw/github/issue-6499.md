@@ -1,27 +1,31 @@
-# Issue #6499: [Flaky] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload
-
-**Summary**: [Flaky] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6499
-
-**Last updated**: 2025-08-21T11:41:07Z
-
+---
+kind: issue
+number: 6499
+title: "[Flaky] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6499"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-08-08T06:22:03Z
+updated: 2025-08-21T11:41:07Z
+closed: 2025-08-21T11:41:07Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mimowo", "mykysha"]
+mentioned: ["mbobrovskyi", "mykysha"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6630]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-08-08T06:22:03Z
-- **Updated**: 2025-08-21T11:41:07Z
-- **Closed**: 2025-08-21T11:41:07Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 2
+# Issue #6499: [Flaky] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload
 
 ## Description
-
-
 
 **What happened**:
 
@@ -97,13 +101,21 @@ There were additional failures detected after the initial failure. These are vis
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-08T06:22:20Z
+- 2025-08-08T06:22:05Z · @mimowo labels: added `kind/bug`
+
+### 2025-08-08T06:22:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6499#issuecomment-3166710332)
 
 /kind flake
 cc @mykysha @mbobrovskyi
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-08-19T15:01:36Z
+- 2025-08-08T06:22:23Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-08-19T15:01:36Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6499#issuecomment-3201122487)
 
 /assign
+
+- 2025-08-19T15:01:51Z · @k8s-ci-robot assigned @mykysha
+- 2025-08-21T08:30:58Z · @mykysha referenced in PR [#6630](https://github.com/kubernetes-sigs/kueue/pull/6630)
+- 2025-08-21T11:41:08Z · @k8s-ci-robot closed this (completed)

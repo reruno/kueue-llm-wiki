@@ -1,23 +1,29 @@
-# Issue #6095: Please stop spam the pull requests list @ls-2018
-
-**Summary**: Please stop spam the pull requests list @ls-2018
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6095
-
-**Last updated**: 2025-07-21T12:44:12Z
-
+---
+kind: issue
+number: 6095
+title: "Please stop spam the pull requests list @ls-2018"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6095"
+state: closed
+state_reason: completed
+author: windsonsea
+author_association: MEMBER
+created: 2025-07-21T03:30:55Z
+updated: 2025-07-21T12:44:12Z
+closed: 2025-07-21T12:44:11Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92", "ls-2018", "mimowo", "samzong", "windsonsea"]
+mentioned: ["ls-2018", "mimowo", "tenzen-y", "windsonsea"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@windsonsea](https://github.com/windsonsea)
-- **Created**: 2025-07-21T03:30:55Z
-- **Updated**: 2025-07-21T12:44:12Z
-- **Closed**: 2025-07-21T12:44:11Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #6095: Please stop spam the pull requests list @ls-2018
 
 ## Description
 
@@ -31,20 +37,22 @@ Hi @ls-2018,  a reminder to you:
 - Apply for a kubernetes member to remove the red label `needs-ok-to-test`:
   https://github.com/kubernetes/org/issues
 
-
 We need a mechanism to block this kind of behavior. @tenzen-y @mimowo
 
-## Discussion
+## Timeline
 
-### Comment by [@ls-2018](https://github.com/ls-2018) — 2025-07-21T03:34:14Z
+- 2025-07-21T03:30:57Z · @windsonsea labels: added `kind/bug`
+- 2025-07-21T03:32:21Z · @windsonsea referenced in PR [#6094](https://github.com/kubernetes-sigs/kueue/pull/6094)
+
+### 2025-07-21T03:34:14Z · @ls-2018 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3095119371)
 
 I'm very sorry for causing you all such trouble. I promise it won't happen again like this.
 
-### Comment by [@ls-2018](https://github.com/ls-2018) — 2025-07-21T03:49:02Z
+### 2025-07-21T03:49:02Z · @ls-2018 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3095134023)
 
 I will shut down almost entirely PRs and will gradually reopen them in the near future.
 
-### Comment by [@ls-2018](https://github.com/ls-2018) — 2025-07-21T03:56:11Z
+### 2025-07-21T03:56:11Z · @ls-2018 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3095141432)
 
 - https://github.com/kubernetes-sigs/kueue/pull/6057
 - https://github.com/kubernetes-sigs/kueue/pull/6059
@@ -83,8 +91,9 @@ I will shut down almost entirely PRs and will gradually reopen them in the near 
 - https://github.com/kubernetes-sigs/kueue/pull/6092
 - https://github.com/kubernetes-sigs/kueue/pull/6093
 - https://github.com/kubernetes-sigs/kueue/pull/6094
+- 2025-07-21T03:58:28Z · @ls-2018 referenced in PR [#6058](https://github.com/kubernetes-sigs/kueue/pull/6058)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-21T06:28:09Z
+### 2025-07-21T06:28:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3095410601)
 
 Thank you @windsonsea for your reaction. It helps to create a community where we are respectful of each other's time. 
 
@@ -97,11 +106,11 @@ These will allow you to open PRs in the future which require less review time.
 
 Thank you for your contributions and we are looking for more.
 
-### Comment by [@samzong](https://github.com/samzong) — 2025-07-21T06:31:27Z
+### 2025-07-21T06:31:27Z · @samzong commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3095417336)
 
 a tip:  Request to be a member like this https://github.com/kubernetes/org/issues/5700
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-21T12:43:20Z
+### 2025-07-21T12:43:20Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3096610156)
 
 Sometimes a dm to member also works in this case. 
 
@@ -109,20 +118,9 @@ Thank you for your work on this @ls-2018. I think it’s best to consult with ot
 
 And thank you again for working on this! Excited to see more localization of our docs!
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-21T12:44:06Z
+### 2025-07-21T12:44:06Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3096615922)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-21T12:44:12Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3096615922):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-21T12:44:11Z · @k8s-ci-robot closed this (completed)
+- 2025-07-21T12:44:12Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6095#issuecomment-3096617097)

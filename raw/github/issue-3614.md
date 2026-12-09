@@ -1,23 +1,29 @@
-# Issue #3614: TAS: Updates or deletion of Topology is not reflected in TAS cache resulting in wrong admission
-
-**Summary**: TAS: Updates or deletion of Topology is not reflected in TAS cache resulting in wrong admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3614
-
-**Last updated**: 2024-11-26T11:18:59Z
-
+---
+kind: issue
+number: 3614
+title: "TAS: Updates or deletion of Topology is not reflected in TAS cache resulting in wrong admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3614"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-22T08:26:47Z
+updated: 2024-11-26T11:18:59Z
+closed: 2024-11-26T11:18:59Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3615]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-22T08:26:47Z
-- **Updated**: 2024-11-26T11:18:59Z
-- **Closed**: 2024-11-26T11:18:59Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #3614: TAS: Updates or deletion of Topology is not reflected in TAS cache resulting in wrong admission
 
 ## Description
 
@@ -118,13 +124,22 @@ issue: the workload gets admitted
 2. instead of deleting the topology in (2.) change the level label to some non-existing
 3. create the same workload - workload gets admitted
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-22T08:27:07Z
+- 2024-11-22T08:26:47Z · @mimowo labels: added `kind/bug`
+
+### 2024-11-22T08:27:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3614#issuecomment-2493160384)
 
 /assign @mbobrovskyi 
 cc @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-22T08:29:40Z
+- 2024-11-22T08:27:09Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-11-22T08:29:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3614#issuecomment-2493166154)
 
 I think we need to start watching for updates to the Topology objects similarly as we watch Nodes, and we need indexer to quickly find what are the ResourceFlavor objects affected by Topology change (and reconcile them). The Reconcile function itself also needs fixes.
+
+- 2024-11-22T13:34:55Z · @mbobrovskyi referenced in PR [#3615](https://github.com/kubernetes-sigs/kueue/pull/3615)
+- 2024-11-26T08:04:47Z · @mimowo referenced in PR [#3641](https://github.com/kubernetes-sigs/kueue/pull/3641)
+- 2024-11-26T11:18:59Z · @k8s-ci-robot closed this (completed)
+- 2024-12-04T10:40:15Z · @mimowo referenced in issue [#3733](https://github.com/kubernetes-sigs/kueue/issues/3733)

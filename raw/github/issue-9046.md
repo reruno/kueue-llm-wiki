@@ -1,34 +1,40 @@
-# Issue #9046: TAS: Support Multi-Layer Topology Constraints
-
-**Summary**: TAS: Support Multi-Layer Topology Constraints
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9046
-
-**Last updated**: 2026-06-08T10:52:42Z
-
+---
+kind: issue
+number: 9046
+title: "TAS: Support Multi-Layer Topology Constraints"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9046"
+state: closed
+state_reason: completed
+author: "Huang-Wei"
+author_association: MEMBER
+created: 2026-02-07T08:41:54Z
+updated: 2026-06-08T10:52:42Z
+closed: 2026-06-08T10:49:54Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["Huang-Wei", "mimowo"]
+mentioned: ["gabesaba", "huang-wei", "mbobrovskyi", "mimowo", "mwielgus", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9506]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Huang-Wei](https://github.com/Huang-Wei)
-- **Created**: 2026-02-07T08:41:54Z
-- **Updated**: 2026-06-08T10:52:42Z
-- **Closed**: 2026-06-08T10:49:54Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #9046: TAS: Support Multi-Layer Topology Constraints
 
 ## Description
 
-## What would you like to be added
+#### What would you like to be added
 
 Support training workloads with **multi-layer topology constraints** (e.g., GB200/GB300 clusters).
 
 [kubernetes-sigs/kueue#6554 (comment)](https://github.com/kubernetes-sigs/kueue/issues/6554#issuecomment-3179837495) cleanly illustrates the need.
 Real-world data center topologies often have multiple physical levels (e.g., data center → building → row/NVLink domain/block → rack → host); to get the best performance, workloads increasingly need to express constraints at more than two of those levels simultaneously.
 
-## Current situation and gap
+#### Current situation and gap
 
 TAS balanced placement ([#6851](https://github.com/kubernetes-sigs/kueue/pull/6851), v0.15) is a best-effort primitive that balances pod placement on a specified topology. However, in real-world GB200 clusters we need to **guarantee** that a training Job's Pods are co-located into NVLink domain / rack / other topology levels with specific, layered criteria.
 
@@ -39,13 +45,13 @@ Even if we changed semantics of TAS balanced placement to guaranteed, it still l
 - groups of 16 Pods land within the same rack
 - (or even finer granularity)
 
-## Closest existing primitive
+#### Closest existing primitive
 
 The closest mechanism is [KEP-2724: Two-level Topology Aware Scheduling](https://github.com/kubernetes-sigs/kueue/pull/5449) (#5449 / #5596), which introduced the `podset-slice-required-topology` / `podset-slice-size` annotations. Although designed primarily for JobSet, the mechanism is generic enough to support arbitrary PodSet-based workloads.
 
 However, it is limited to exactly **2 constraint tiers**: one for the entire PodSet and one for slices — close to what we need, but not sufficient.
 
-## Proposed change
+#### Proposed change
 
 Extend TAS to support **multi-layer topology constraints** - up to N total constraint levels (1 podset-level + N−1 slice layers). Users specify **additional slice layers** that recursively subdivide slices into smaller groups, each constrained to a finer topology level.
 
@@ -119,17 +125,17 @@ index ce630751e..79a0d56b8 100644
  type Admission struct {
 ```
 
-## Why is this needed
+#### Why is this needed
 
-### 1. Real data center topologies are deeper than 2 levels
+#### 1. Real data center topologies are deeper than 2 levels
 
 Modern GPU clusters have hierarchies like **data center → building -> virtual zone -> NVLink Doamin/block/row → rack →  → host**. AI/ML training workloads need different communication granularities at each level: all-reduce within a host, ring-reduce within a rack, hierarchical all-reduce across racks within a block. Being limited to 2 constraint tiers means users can only optimize for 2 of these boundaries, leaving performance on the table.
 
-### 2. Natural extension of existing design
+#### 2. Natural extension of existing design
 
 The slice mechanism already supports recursive subdivision conceptually - a slice is just a fixed-size group constrained to a topology domain. Multi-layer slicing is "slices within slices," following the same pattern. The existing TAS algorithm's 2-phase traversal (greedy above slice level, parent-constrained at/below) generalizes naturally to N phases.
 
-### 3. Avoids workarounds
+#### 3. Avoids workarounds
 
 Without this, users must work around the limitation by:
 
@@ -137,7 +143,7 @@ Without this, users must work around the limitation by:
 - Using multiple JobSets with separate topology constraints, losing the "all in one topology" guarantee
 - Relying on the Kubernetes scheduler's topology spread constraints, which lack TAS's capacity-aware admission
 
-## Completion requirements
+#### Completion requirements
 
 This enhancement requires the following artifacts:
 
@@ -147,15 +153,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@Huang-Wei](https://github.com/Huang-Wei) — 2026-02-07T08:44:42Z
+- 2026-02-07T08:41:55Z · @Huang-Wei labels: added `kind/feature`
+
+### 2026-02-07T08:44:42Z · @Huang-Wei commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-3863970829)
 
 cc @mimowo @tenzen-y @mbobrovskyi PTAL when you get a chance.
 
 (internally we implemented this in a forked Kueue repo, and more than happy to contribute back)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-11T08:30:09Z
+### 2026-02-11T08:30:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-3883012666)
 
 Hi @Huang-Wei this looks very interesting! 
 
@@ -165,11 +173,11 @@ To move forward it would be great to see the KEP update, potentially with the pr
 
 cc @tenzen-y, @gabesaba, @mwielgus @mwysokin
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-11T16:07:39Z
+### 2026-02-11T16:07:39Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-3885415793)
 
 I think it would also make a great topic for the [wg-batch community](https://github.com/kubernetes/community/tree/master/wg-batch) meeting, so please consider presenting.
 
-### Comment by [@Huang-Wei](https://github.com/Huang-Wei) — 2026-02-11T19:14:39Z
+### 2026-02-11T19:14:39Z · @Huang-Wei commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-3886420250)
 
 > I think it would also make a great topic for the [wg-batch community](https://github.com/kubernetes/community/tree/master/wg-batch) meeting, so please consider presenting.
 
@@ -177,70 +185,32 @@ Yup, that's exactly what I'm planning to do - i've signed up in the 2/12 meeting
 
 After the meeting, if we can get to a consensus, I will update the existing TAS KEP, _probably_ introduce a new featuregate.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-06T10:55:38Z
+- 2026-02-15T02:11:26Z · @Huang-Wei referenced in PR [#9243](https://github.com/kubernetes-sigs/kueue/pull/9243)
+- 2026-02-26T07:12:07Z · @Huang-Wei referenced in PR [#9506](https://github.com/kubernetes-sigs/kueue/pull/9506)
+- 2026-03-06T09:44:22Z · @k8s-ci-robot closed this (completed)
+
+### 2026-03-06T10:55:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-4011034904)
 
 /reopen 
 To track the remaining effort:
 - make sure NodeHotSwap is supported
 - documentation
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-06T10:55:44Z
+- 2026-03-06T10:55:43Z · @k8s-ci-robot reopened this
+- 2026-03-06T10:55:44Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-4011035399)
+- 2026-03-08T00:57:33Z · @Huang-Wei referenced in PR [#9739](https://github.com/kubernetes-sigs/kueue/pull/9739)
+- 2026-03-21T01:18:13Z · @Huang-Wei referenced in PR [#10062](https://github.com/kubernetes-sigs/kueue/pull/10062)
+- 2026-03-21T02:18:38Z · @Huang-Wei referenced in PR [#10063](https://github.com/kubernetes-sigs/kueue/pull/10063)
+- 2026-03-21T02:22:37Z · @Huang-Wei referenced in PR [#9733](https://github.com/kubernetes-sigs/kueue/pull/9733)
+- 2026-06-04T11:22:58Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-4621673562)
+- 2026-06-04T11:23:00Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-4011034904):
-
->/reopen 
->To track the remaining effort:
->- make sure NodeHotSwap is supported
->- documentation
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-04T11:22:58Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-08T10:49:49Z
+### 2026-06-08T10:49:49Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-4648097368)
 
 /close 
 As this is already done in alpha and documented. 
 
 I will open a dedicated issue to graduate to beta: https://github.com/kubernetes-sigs/kueue/issues/11991
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-06-08T10:49:55Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-4648097368):
-
->/close 
->As this is already done in alpha and documented. 
->
->I will open a dedicated issue to graduate to beta.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-06-08T10:49:54Z · @k8s-ci-robot closed this (completed)
+- 2026-06-08T10:49:55Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9046#issuecomment-4648098005)

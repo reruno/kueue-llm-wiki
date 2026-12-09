@@ -1,23 +1,29 @@
-# Issue #5106: [Flaky test] Timeout and a tiny RecoveryTimeout should evict and requeue workload when pod failure causes recovery timeou
-
-**Summary**: [Flaky test] Timeout and a tiny RecoveryTimeout should evict and requeue workload when pod failure causes recovery timeou
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5106
-
-**Last updated**: 2025-12-10T16:17:36Z
-
+---
+kind: issue
+number: 5106
+title: "[Flaky test] Timeout and a tiny RecoveryTimeout should evict and requeue workload when pod failure causes recovery timeou"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5106"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-04-24T18:29:03Z
+updated: 2025-12-10T16:17:36Z
+closed: 2025-12-10T16:17:36Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "pbundyra", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8109]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-04-24T18:29:03Z
-- **Updated**: 2025-12-10T16:17:36Z
-- **Closed**: 2025-12-10T16:17:36Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 11
+# Issue #5106: [Flaky test] Timeout and a tiny RecoveryTimeout should evict and requeue workload when pod failure causes recovery timeou
 
 ## Description
 
@@ -51,66 +57,69 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/waitforpo
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-24T18:29:10Z
+- 2025-04-24T18:29:03Z · @mimowo labels: added `kind/bug`
+
+### 2025-04-24T18:29:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-2828527185)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-24T18:29:31Z
+- 2025-04-24T18:29:13Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-04-24T18:29:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-2828527922)
 
 cc @PBundyra @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-29T08:49:56Z
+- 2025-04-24T19:05:22Z · @mimowo referenced in PR [#5059](https://github.com/kubernetes-sigs/kueue/pull/5059)
+
+### 2025-04-29T08:49:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-2837981638)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-19T14:16:46Z
+- 2025-04-29T08:49:58Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-05-05T13:18:48Z · @mbobrovskyi referenced in issue [#5164](https://github.com/kubernetes-sigs/kueue/issues/5164)
+
+### 2025-06-19T14:16:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-2988263689)
 
 Unfortunately, we missed the logs from `kueue-controller-manager`. This was already fixed in #5164. It would be great to catch one more failure and check the logs from `kueue-controller-manager`.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-19T14:22:38Z
+### 2025-06-19T14:22:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-2988281570)
 
 Currently, the only possibility I see is that there's just enough time for the Pod to be rerun due to a tiny timeout.
 
 https://github.com/kubernetes-sigs/kueue/blob/10fea3f1850bc2e88966668e36a4390af37e2565/test/e2e/customconfigs/waitforpodsready_test.go#L212
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-17T14:48:41Z
+- 2025-09-17T14:48:41Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-3303372852)
+- 2025-09-17T14:48:43Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-17T14:49:51Z
+### 2025-09-17T14:49:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-3303377724)
 
 /remove-lifecycle stale
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-05T03:37:23Z
+- 2025-09-17T14:49:53Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-12-05T03:14:50Z · @mbobrovskyi referenced in PR [#8063](https://github.com/kubernetes-sigs/kueue/pull/8063)
+
+### 2025-12-05T03:37:23Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-3615172754)
 
 One more https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8063/pull-kueue-test-e2e-customconfigs-main/1996583380052873216.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T12:00:12Z
+- 2025-12-05T12:00:01Z · @mimowo referenced in PR [#8068](https://github.com/kubernetes-sigs/kueue/pull/8068)
+
+### 2025-12-05T12:00:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-3616600953)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8068/pull-kueue-test-e2e-customconfigs-main/1996555317856440320
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-05T16:45:12Z
+### 2025-12-05T16:45:12Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-3617674168)
 
 /unassign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-05T21:28:30Z
+- 2025-12-05T16:45:14Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2025-12-05T21:28:30Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5106#issuecomment-3618660582)
 
 /assign @sohankunkerkar
+
+- 2025-12-05T21:28:32Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-12-06T21:17:01Z · @sohankunkerkar referenced in PR [#8109](https://github.com/kubernetes-sigs/kueue/pull/8109)
+- 2025-12-10T16:17:36Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #8070: Make race condition fails more descriptive
-
-**Summary**: Make race condition fails more descriptive
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8070
-
-**Last updated**: 2026-06-17T10:13:36Z
-
+---
+kind: issue
+number: 8070
+title: "Make race condition fails more descriptive"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8070"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-12-04T12:35:33Z
+updated: 2026-07-13T09:06:21Z
+closed: 2026-07-13T09:06:21Z
+labels: ["kind/cleanup", "priority/important-longterm"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "mszadkow"]
+mentioned: ["mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [12893]
+reactions: 1
+comments: 9
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-12-04T12:35:33Z
-- **Updated**: 2026-06-17T10:13:36Z
-- **Closed**: —
-- **Labels**: `lifecycle/stale`, `kind/cleanup`, `priority/important-longterm`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #8070: Make race condition fails more descriptive
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -40,72 +44,52 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 
 To display the full trace for race conditions.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-04T12:35:40Z
+- 2025-12-04T12:35:34Z · @mbobrovskyi labels: added `kind/cleanup`
+
+### 2025-12-04T12:35:40Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-3612041186)
 
 /cc @mszadkow
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-04T12:57:47Z
+### 2025-12-04T12:57:47Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-3612136346)
 
 @mszadkow Do we need the `--output-interceptor-mode=none` option? It looks like this option hides logs.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-04T13:45:55Z
+### 2025-12-04T13:45:55Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-3612346939)
 
 It looks like the tests can get stuck without this flag if they hit a race condition:
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8063/pull-kueue-test-integration-baseline-main/1996566523904266240
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-12-08T08:18:32Z
+### 2025-12-08T08:18:32Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-3625584240)
 
 Yes, I don't remember exactly what was the reason to setup this flag, but I remember it was a trade-off.
 It's either we see something went wrong or we stuck forever and we have no clue.
 However I am all for it to enhance the message if possible.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:40:55Z
+### 2025-12-19T09:40:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-3674314959)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T09:45:24Z
+- 2025-12-19T09:40:57Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-01-09T07:17:23Z · @mbobrovskyi referenced in issue [#8463](https://github.com/kubernetes-sigs/kueue/issues/8463)
+- 2026-02-10T11:35:23Z · @mbobrovskyi referenced in PR [#8593](https://github.com/kubernetes-sigs/kueue/pull/8593)
+- 2026-03-19T09:45:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-4088945707)
+- 2026-03-19T09:45:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-19T09:53:30Z
+### 2026-03-19T09:53:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-4088985225)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-17T10:13:33Z
+- 2026-03-19T09:53:35Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-06-17T10:13:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-4728641147)
+- 2026-06-17T10:13:36Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-07-09T13:42:02Z · @vic-comm referenced in PR [#12893](https://github.com/kubernetes-sigs/kueue/pull/12893)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
+### 2026-07-09T15:10:15Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8070#issuecomment-4926590132)
 
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
+/remove-lifecycle stale
 
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-07-09T15:10:17Z · @kubernetes-prow labels: removed `lifecycle/stale`
+- 2026-07-13T09:06:21Z · @kubernetes-prow closed this (completed)

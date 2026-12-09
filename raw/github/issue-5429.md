@@ -1,27 +1,31 @@
-# Issue #5429: Support KubeRay RayService as a Kueue workload
-
-**Summary**: Support KubeRay RayService as a Kueue workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5429
-
-**Last updated**: 2025-07-07T18:02:40Z
-
+---
+kind: issue
+number: 5429
+title: "Support KubeRay RayService as a Kueue workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5429"
+state: closed
+state_reason: completed
+author: andrewsykim
+author_association: MEMBER
+created: 2025-05-30T20:39:50Z
+updated: 2025-07-07T18:02:40Z
+closed: 2025-07-07T18:02:40Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["andrewsykim", "kimminw00", "mimowo", "weizhaowz"]
+mentioned: ["weizhaowz"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@andrewsykim](https://github.com/andrewsykim)
-- **Created**: 2025-05-30T20:39:50Z
-- **Updated**: 2025-07-07T18:02:40Z
-- **Closed**: 2025-07-07T18:02:40Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #5429: Support KubeRay RayService as a Kueue workload
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,49 +45,41 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kimminw00](https://github.com/kimminw00) — 2025-06-04T02:05:02Z
+- 2025-05-30T20:39:51Z · @andrewsykim labels: added `kind/feature`
+
+### 2025-06-04T02:05:02Z · @kimminw00 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-2938068774)
 
 +1
 Advanced scheduling features like `Topology Aware Scheduling` (TAS) and `All-or-Nothing with Ready Pods` is essential in production-grade inference workloads.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2025-06-10T16:48:25Z
+### 2025-06-10T16:48:25Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-2959975256)
 
 @weizhaowz do you have cycles to implement this?
 
-### Comment by [@weizhaowz](https://github.com/weizhaowz) — 2025-06-10T17:30:42Z
+### 2025-06-10T17:30:42Z · @weizhaowz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-2960083080)
 
 > [@weizhaowz](https://github.com/weizhaowz) do you have cycles to implement this?
 
 Yes, I can do it.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-26T09:05:43Z
+- 2025-06-17T03:45:25Z · @weizhaowz referenced in PR [#5664](https://github.com/kubernetes-sigs/kueue/pull/5664)
+
+### 2025-06-26T09:05:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-3007755008)
 
 Thank you folks for driving that!
 
-### Comment by [@weizhaowz](https://github.com/weizhaowz) — 2025-07-07T17:53:05Z
+### 2025-07-07T17:53:05Z · @weizhaowz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-3046066168)
 
 Initially I tried add RayService controller, webhook and multikueue-adapter in [pr](https://github.com/kubernetes-sigs/kueue/pull/5664), but in testing, I found the the RayCluster created for the RayService cannot be updated as the RayCluster is managed by its own controller, so KubeRay cannot provision the RayCluster. Therefore, we decide to let Kueue manage RayService through RayCluster, and this [pr](https://github.com/kubernetes-sigs/kueue/pull/5822) contains details
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2025-07-07T18:02:35Z
+### 2025-07-07T18:02:35Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-3046089429)
 
 Thanks @weizhaowz 
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-07T18:02:40Z
-
-@andrewsykim: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-3046089429):
-
->Thanks @weizhaowz 
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-07T18:02:40Z · @k8s-ci-robot (bot): @andrewsykim: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5429#issuecomment-3046089656)
+- 2025-07-07T18:02:40Z · @k8s-ci-robot closed this (completed)
+- 2025-07-08T21:31:32Z · @andrewsykim referenced in kuberay-project/kuberay issue [#3841](https://github.com/kuberay-project/kuberay/issues/3841)

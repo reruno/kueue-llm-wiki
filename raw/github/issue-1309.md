@@ -1,31 +1,31 @@
-# Issue #1309: When preempt, the released resources cannot meet the scheduling needs
-
-**Summary**: When preempt, the released resources cannot meet the scheduling needs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1309
-
-**Last updated**: 2024-01-09T03:19:16Z
-
+---
+kind: issue
+number: 1309
+title: "When preempt, the released resources cannot meet the scheduling needs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1309"
+state: closed
+state_reason: completed
+author: hanlaipeng
+author_association: NONE
+created: 2023-11-06T13:36:08Z
+updated: 2024-01-09T03:19:16Z
+closed: 2024-01-09T03:19:14Z
+labels: ["kind/bug", "triage/needs-information"]
+milestone: null
+assignees: []
+participants: ["B1F030", "hanlaipeng", "kerthcet"]
+mentioned: ["b1f030", "kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@hanlaipeng](https://github.com/hanlaipeng)
-- **Created**: 2023-11-06T13:36:08Z
-- **Updated**: 2024-01-09T03:19:16Z
-- **Closed**: 2024-01-09T03:19:14Z
-- **Labels**: `kind/bug`, `triage/needs-information`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #1309: When preempt, the released resources cannot meet the scheduling needs
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I create two clusterqueue and set reclaimWithinCohort = Any,  when preempt, the released resources cannot meet the scheduling needs. 
@@ -50,13 +50,15 @@ I want this task to get 2 GPUs on the same machine,
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-11-07T03:23:06Z
+- 2023-11-06T13:36:08Z · @hanlaipeng labels: added `kind/bug`
+
+### 2023-11-07T03:23:06Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1797584514)
 
 cc @B1F030 can you help to take a look?
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-11-07T06:32:25Z
+### 2023-11-07T06:32:25Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1797898081)
 
 Could you please provide yaml of ResourceFlavor, ClusterQueue, and Job?
 /triage needs-information
@@ -65,7 +67,9 @@ For example, there are two clusterqueues: gpu-a-cq and gpu-b-cq, they are in the
 When preemption happens, everything goes right. But when you want to create a workload that can only run on gpu-a-cq, you will need to create another clusterqueue, as only-a-cq, that not belongs to any cohort.
 If you claim workload to the only-a-queue, this workload will only use gpu-a. Is that what you want?
 
-### Comment by [@hanlaipeng](https://github.com/hanlaipeng) — 2023-11-07T06:43:33Z
+- 2023-11-07T06:32:28Z · @k8s-ci-robot labels: added `triage/needs-information`
+
+### 2023-11-07T06:43:33Z · @hanlaipeng commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1797907202)
 
 > Could you please provide yaml of ResourceFlavor, ClusterQueue, and Job? /triage needs-information I guess you need to set an only-a-clusterqueue. For example, there are two clusterqueues: gpu-a-cq and gpu-b-cq, they are in the same cohort, so that they can share resources with eachother. When preemption happens, everything goes right. But when you want to create a workload that can only run on gpu-a-cq, you will need to create another clusterqueue, as only-a-cq, that not belongs to any cohort. If you claim workload to the only-a-queue, this workload will only use gpu-a. Is that what you want?
 
@@ -140,11 +144,11 @@ spec: {}
 
 resource pool has tow 4 GPUS nodes，i submit 2 GPUs * 1 pod job to gpu-a-cq, however the resources released after preemption are one machine has 0.5 GPUs and the other has 1.5 GPUs, can not meet the job scheduling needs
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-11-07T07:01:01Z
+### 2023-11-07T07:01:01Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1797922713)
 
 Could you also paste the Job yaml too?
 
-### Comment by [@hanlaipeng](https://github.com/hanlaipeng) — 2023-11-07T07:06:32Z
+### 2023-11-07T07:06:32Z · @hanlaipeng commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1797928252)
 
 > Could you also paste the Job yaml too?
 
@@ -161,7 +165,7 @@ Resources:
 
 kueue preemption strategy is to preempt those with lower priorities first, and those with the same priority that have a shorter startup time are preempted first.
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-11-07T07:55:24Z
+### 2023-11-07T07:55:24Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1797985523)
 
 Since your ResourceFlavor has nil spec, I recommend to use default-flavor.
 
@@ -279,40 +283,27 @@ spec:
 ```
 `kubectl create -f sample-job.yaml`
 
-### Comment by [@hanlaipeng](https://github.com/hanlaipeng) — 2024-01-08T06:37:42Z
+### 2024-01-08T06:37:42Z · @hanlaipeng commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1880453012)
 
 i had solved this problem by adding node resource scheduling in our internal environment，can i solve this problem ? gratefully  @kerthcet
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-08T10:18:49Z
+### 2024-01-08T10:18:49Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1880721132)
 
 Does the node resource scheduling means the nodeResourceFit plugin in kube-scheduler?
 
-### Comment by [@hanlaipeng](https://github.com/hanlaipeng) — 2024-01-08T11:06:44Z
+### 2024-01-08T11:06:44Z · @hanlaipeng commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1880794254)
 
 > Does the node resource scheduling means the nodeResourceFit plugin in kube-scheduler?
 
 yes，we can add this plugin to solve the problem of the released resources cannot meet the scheduling needs after preempted
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-09T03:19:10Z
+### 2024-01-09T03:19:10Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1882315380)
 
 Generally, kueue can not solve this problem as kueue and kube-scheduler are two different components, they can't aware of each other, so let's close this so far. Thanks for your feedbacks.
 
 And `waitForPodsReady` in kueue may help you here as well, the Job will be requeued after a period time of not-ready.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-09T03:19:15Z
-
-@kerthcet: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1882315380):
-
->Generally, kueue can not solve this problem as kueue and kube-scheduler are two different components, they can't aware of each other, so let's close this so far. Thanks for your feedbacks.
->
->And `waitForPodsReady` in kueue may help you here as well, the Job will be requeued after a period time of not-ready.
->/close 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-01-09T03:19:14Z · @k8s-ci-robot closed this (completed)
+- 2024-01-09T03:19:15Z · @k8s-ci-robot (bot): @kerthcet: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1309#issuecomment-1882315551)
+- 2024-02-04T03:20:18Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)

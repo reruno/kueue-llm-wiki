@@ -1,27 +1,31 @@
-# Issue #1503: Support Kubeflow Jobs type for resource quota reclaim
-
-**Summary**: Support Kubeflow Jobs type for resource quota reclaim
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1503
-
-**Last updated**: 2023-12-29T08:29:21Z
-
+---
+kind: issue
+number: 1503
+title: "Support Kubeflow Jobs type for resource quota reclaim"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1503"
+state: closed
+state_reason: completed
+author: "panpan0000"
+author_association: MEMBER
+created: 2023-12-21T08:57:16Z
+updated: 2023-12-29T08:29:21Z
+closed: 2023-12-27T13:27:53Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["anishasthana", "B1F030", "kerthcet", "panpan0000", "tenzen-y"]
+mentioned: ["b1f030", "kerthcet", "panpan0000", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@panpan0000](https://github.com/panpan0000)
-- **Created**: 2023-12-21T08:57:16Z
-- **Updated**: 2023-12-29T08:29:21Z
-- **Closed**: 2023-12-27T13:27:53Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 10
+# Issue #1503: Support Kubeflow Jobs type for resource quota reclaim
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -52,7 +56,6 @@ job-sleep-worker-1   0/1     Completed   0          15s
 NAME        STATE       AGE
 job-sleep   Succeeded   4m32s
 
-
 #(3)show queue usage again after job completed 
 kubectl  get localqueue -o yaml
     flavorUsage:
@@ -67,16 +70,12 @@ kubectl  get localqueue -o yaml
 
 ```
 
-
 **Why is this needed**:
 
 it makes no sense to kill the xxjob right after finish, we still need the Pytorchjob CRD for some reason.
 but kueue should reclaim the resource to reduce the `flavorUsage` after job completed.
 
 relevant issue : https://github.com/kubernetes-sigs/kueue/issues/1149
-
-
-
 
 **Completion requirements**:
 
@@ -88,17 +87,19 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-12-21T09:29:36Z
+- 2023-12-21T08:57:16Z · @panpan0000 labels: added `kind/feature`
+
+### 2023-12-21T09:29:36Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1865933999)
 
 cc @kerthcet  @B1F030
 
-### Comment by [@anishasthana](https://github.com/anishasthana) — 2023-12-21T14:39:40Z
+### 2023-12-21T14:39:40Z · @anishasthana commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1866388548)
 
 @panpan0000 Do you have a sample job CR I could use for testing? I'd be happy to take a stab at this.
 
-### Comment by [@panpan0000](https://github.com/panpan0000) — 2023-12-22T02:11:17Z
+### 2023-12-22T02:11:17Z · @panpan0000 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1867143528)
 
 it's very easy to reproduce the issue but requires training-operator from kubeflow instsalled:
 ```
@@ -134,23 +135,23 @@ spec:
     suspend: false
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-22T05:09:49Z
+### 2023-12-22T05:09:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1867247294)
 
 @panpan0000 I could not reproduce this issue. How to install kueue and training-operator? Also, which versions do you use kueue, training-operator, and kubernetes?
 
-### Comment by [@panpan0000](https://github.com/panpan0000) — 2023-12-27T08:53:34Z
+### 2023-12-27T08:53:34Z · @panpan0000 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1870087567)
 
 kueue 0.5.1
 training-operator: v1.7.0
 k8s: v1.27.5
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-27T09:01:03Z
+### 2023-12-27T09:01:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1870093594)
 
 > kueue 0.5.1 training-operator: v1.7.0 k8s: v1.27.5
 
 Also, how did you install those components? Could you provide reproducing steps?
 
-### Comment by [@panpan0000](https://github.com/panpan0000) — 2023-12-27T13:27:53Z
+### 2023-12-27T13:27:53Z · @panpan0000 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1870307358)
 
 It's wired ... I just tried again the issue gone ...
 maybe I was using kueue 0.5.0 at that time...
@@ -158,7 +159,9 @@ sorry for the confusion. I will reopen if the issue happen again.....
 
 sorry again @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-27T14:04:48Z
+- 2023-12-27T13:27:53Z · @panpan0000 closed this (completed)
+
+### 2023-12-27T14:04:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1870336511)
 
 > It's wired ... I just tried again the issue gone ... maybe I was using kueue 0.5.0 at that time... sorry for the confusion. I will reopen if the issue happen again.....
 > 
@@ -169,7 +172,9 @@ No problem :)
 /remove-kind feature
 /kind support
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-12-29T08:27:41Z
+- 2023-12-27T14:04:50Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/feature`
+
+### 2023-12-29T08:27:41Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1871835963)
 
 I tried in kubernetes `v1.27.3`
 To install kubeflow:
@@ -177,8 +182,10 @@ To install kubeflow:
 Under both kueue `v0.5.0` and `v0.5.1`, I fail to reproduce it, the resource quota reclaim works well.
 Maybe this situation is caused by other configuration, so I'm going to just record this process here.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-29T08:29:20Z
+### 2023-12-29T08:29:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1503#issuecomment-1871836820)
 
 > I tried in kubernetes `v1.27.3` To install kubeflow: `kubectl apply -k "github.com/kubeflow/training-operator/manifests/overlays/standalone"` Under both kueue `v0.5.0` and `v0.5.1`, I fail to reproduce it, the resource quota reclaim works well. Maybe this situation is caused by other configuration, so I'm going to just record this process here.
 
 It's a great recording :) Thanks.
+
+- 2024-02-04T03:20:18Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)

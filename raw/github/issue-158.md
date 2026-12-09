@@ -1,23 +1,29 @@
-# Issue #158: Flaky integration test for the scheduler?
-
-**Summary**: Flaky integration test for the scheduler?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/158
-
-**Last updated**: 2022-03-30T16:54:26Z
-
+---
+kind: issue
+number: 158
+title: "Flaky integration test for the scheduler?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/158"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-03-28T20:32:57Z
+updated: 2022-03-30T16:54:26Z
+closed: 2022-03-30T16:54:26Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [159, 163]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-03-28T20:32:57Z
-- **Updated**: 2022-03-30T16:54:26Z
-- **Closed**: 2022-03-30T16:54:26Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #158: Flaky integration test for the scheduler?
 
 ## Description
 
@@ -70,9 +76,15 @@ No idea. I will try to run the test multiple times.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-29T13:51:12Z
+- 2022-03-28T20:32:57Z · @alculquicondor labels: added `kind/bug`
+- 2022-03-28T20:33:22Z · @alculquicondor changed the title from "Flaky integration test?"
+- 2022-03-28T20:33:45Z · @alculquicondor referenced in PR [#157](https://github.com/kubernetes-sigs/kueue/pull/157)
+- 2022-03-28T21:26:52Z · @alculquicondor referenced in PR [#159](https://github.com/kubernetes-sigs/kueue/pull/159)
+- 2022-03-28T21:29:42Z · @k8s-ci-robot closed this (completed)
+
+### 2022-03-29T13:51:12Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/158#issuecomment-1081899027)
 
 /reopen
 
@@ -86,34 +98,18 @@ ERROR	scheduler	Admitting workload and assigning flavors	{"queuedWorkload": {"na
 
 which is somewhat expected (there was probably a status update in-between). However, we should have retried, and I see no indication that it happened. So maybe there is a bug when re-queueing.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-03-29T13:51:24Z
+- 2022-03-29T13:51:24Z · @k8s-ci-robot (bot): @alculquicondor: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/158#issuecomment-1081899253)
+- 2022-03-29T13:51:24Z · @k8s-ci-robot reopened this
+- 2022-03-29T15:29:19Z · @alculquicondor referenced in PR [#160](https://github.com/kubernetes-sigs/kueue/pull/160)
+- 2022-03-29T17:53:08Z · @alculquicondor referenced in PR [#161](https://github.com/kubernetes-sigs/kueue/pull/161)
+- 2022-03-29T18:45:59Z · @alculquicondor referenced in PR [#163](https://github.com/kubernetes-sigs/kueue/pull/163)
 
-@alculquicondor: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/158#issuecomment-1081899027):
-
->/reopen
->
->It looks like there is still another bug https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/157/pull-kueue-test-integration-main/1508802194659348480
->
->There is only one error in the log:
->
->```
->ERROR	scheduler	Admitting workload and assigning flavors	{"queuedWorkload": {"name":"job","namespace":"core-qsjsr"}, "clusterQueue": {"name":"cluster-queue-with-selector"}, "error": "Operation cannot be fulfilled on queuedworkloads.kueue.x-k8s.io \"job\": the object has been modified; please apply your changes to the latest version and try again"}
->```
->
->which is somewhat expected (there was probably a status update in-between). However, we should have retried, and I see no indication that it happened. So maybe there is a bug when re-queueing.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-29T21:05:06Z
+### 2022-03-29T21:05:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/158#issuecomment-1082372730)
 
 This last failure has more informative logs
 
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/163/pull-kueue-test-integration-main/1508910799555399680
 
 There is QW update event after the workload is assumed. The scheduler never retries.
+
+- 2022-03-30T16:54:26Z · @k8s-ci-robot closed this (completed)

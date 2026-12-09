@@ -1,28 +1,33 @@
-# Issue #7390: [flaky test]  StatefulSet integration when StatefulSet created should allow to scale up after scale down to zer
-
-**Summary**: [flaky test]  StatefulSet integration when StatefulSet created should allow to scale up after scale down to zer
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7390
-
-**Last updated**: 2025-11-03T08:00:06Z
-
+---
+kind: issue
+number: 7390
+title: "[flaky test]  StatefulSet integration when StatefulSet created should allow to scale up after scale down to zer"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7390"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-24T16:28:56Z
+updated: 2025-11-03T08:00:06Z
+closed: 2025-11-03T08:00:06Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7479]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-24T16:28:56Z
-- **Updated**: 2025-11-03T08:00:06Z
-- **Closed**: 2025-11-03T08:00:06Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 5
+# Issue #7390: [flaky test]  StatefulSet integration when StatefulSet created should allow to scale up after scale down to zer
 
 ## Description
 
 /kind flake
-
 
 **What happened**:
 failures 
@@ -35,7 +40,6 @@ no failure
 **How to reproduce it (as minimally and precisely as possible)**:
 ci
 **Anything else we need to know?**:
-
 
 ```
 End To End Suite: kindest/node:v1.32.8: [It] StatefulSet integration when StatefulSet created should allow to scale up after scale down to zero expand_less	58s
@@ -54,24 +58,44 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/statefuls
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-24T16:29:03Z
+- 2025-10-24T16:28:57Z · @mimowo labels: added `kind/bug`
+- 2025-10-24T16:28:58Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-10-24T16:29:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7390#issuecomment-3444001860)
 
 cc @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-27T06:37:52Z
+- 2025-10-24T16:29:12Z · @mimowo referenced in issue [#4520](https://github.com/kubernetes-sigs/kueue/issues/4520)
+
+### 2025-10-27T06:37:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7390#issuecomment-3449732874)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-main-1-34/1982173434930532352
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-27T06:37:58Z
+### 2025-10-27T06:37:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7390#issuecomment-3449733086)
 
 cc @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-29T14:37:29Z
+- 2025-10-29T08:27:14Z · @mbobrovskyi referenced in PR [#7401](https://github.com/kubernetes-sigs/kueue/pull/7401)
+
+### 2025-10-29T14:37:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7390#issuecomment-3461923213)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7420/pull-kueue-test-e2e-main-1-31/1983533293143855104
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-29T14:45:24Z
+- 2025-10-29T14:37:41Z · @mimowo referenced in PR [#7420](https://github.com/kubernetes-sigs/kueue/pull/7420)
+
+### 2025-10-29T14:45:24Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7390#issuecomment-3461970682)
 
 /assign
+
+- 2025-10-29T14:45:26Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-10-29T16:37:34Z · @brejman referenced in PR [#7430](https://github.com/kubernetes-sigs/kueue/pull/7430)
+- 2025-10-30T06:45:17Z · @mbobrovskyi referenced in PR [#7411](https://github.com/kubernetes-sigs/kueue/pull/7411)
+- 2025-10-30T07:48:08Z · @mimowo referenced in PR [#7432](https://github.com/kubernetes-sigs/kueue/pull/7432)
+- 2025-10-30T17:25:24Z · @mimowo referenced in PR [#7445](https://github.com/kubernetes-sigs/kueue/pull/7445)
+- 2025-10-30T19:44:47Z · @kannon92 referenced in PR [#7463](https://github.com/kubernetes-sigs/kueue/pull/7463)
+- 2025-10-31T08:02:33Z · @mimowo referenced in issue [#7471](https://github.com/kubernetes-sigs/kueue/issues/7471)
+- 2025-10-31T11:20:02Z · @IrvingMg referenced in PR [#7479](https://github.com/kubernetes-sigs/kueue/pull/7479)
+- 2025-11-03T08:00:06Z · @k8s-ci-robot closed this (completed)
+- 2025-11-04T10:44:08Z · @IrvingMg referenced in PR [#7512](https://github.com/kubernetes-sigs/kueue/pull/7512)

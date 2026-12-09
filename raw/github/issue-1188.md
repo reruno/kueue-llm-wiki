@@ -1,27 +1,31 @@
-# Issue #1188: AdmissionCheck: Add Active condition to AdmissionCheck object
-
-**Summary**: AdmissionCheck: Add Active condition to AdmissionCheck object
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1188
-
-**Last updated**: 2023-10-10T18:27:10Z
-
+---
+kind: issue
+number: 1188
+title: "AdmissionCheck: Add Active condition to AdmissionCheck object"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1188"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2023-10-09T14:09:02Z
+updated: 2023-10-10T18:27:10Z
+closed: 2023-10-10T18:27:10Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1193]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2023-10-09T14:09:02Z
-- **Updated**: 2023-10-10T18:27:10Z
-- **Closed**: 2023-10-10T18:27:10Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #1188: AdmissionCheck: Add Active condition to AdmissionCheck object
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -45,12 +49,20 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-09T14:09:12Z
+- 2023-10-09T14:09:02Z · @trasc labels: added `kind/feature`
+
+### 2023-10-09T14:09:12Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1188#issuecomment-1753087747)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-10T15:00:13Z
+- 2023-10-09T14:09:14Z · @k8s-ci-robot assigned @trasc
+
+### 2023-10-10T15:00:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1188#issuecomment-1755636925)
 
 /retitle AdmissionCheck: Add Active condition to AdmissionCheck object
+
+- 2023-10-10T15:00:15Z · @k8s-ci-robot changed the title from "AdmissionCheck, add `Active` semantics."
+- 2023-10-10T15:28:01Z · @trasc referenced in PR [#1193](https://github.com/kubernetes-sigs/kueue/pull/1193)
+- 2023-10-10T18:27:10Z · @k8s-ci-robot closed this (completed)

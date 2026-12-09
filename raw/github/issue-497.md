@@ -1,27 +1,31 @@
-# Issue #497: Send GenericEvents to the clusterqueue-controller only when ResourceFlavors are updated
-
-**Summary**: Send GenericEvents to the clusterqueue-controller only when ResourceFlavors are updated
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/497
-
-**Last updated**: 2023-06-30T12:26:45Z
-
+---
+kind: issue
+number: 497
+title: "Send GenericEvents to the clusterqueue-controller only when ResourceFlavors are updated"
+url: "https://github.com/kubernetes-sigs/kueue/issues/497"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2022-12-22T19:22:51Z
+updated: 2023-06-30T12:26:45Z
+closed: 2023-06-30T12:26:45Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["stuton"]
+participants: ["stuton", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [887]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2022-12-22T19:22:51Z
-- **Updated**: 2023-06-30T12:26:45Z
-- **Closed**: 2023-06-30T12:26:45Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@stuton](https://github.com/stuton)
-- **Comments**: 5
+# Issue #497: Send GenericEvents to the clusterqueue-controller only when ResourceFlavors are updated
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Follow up https://github.com/kubernetes-sigs/kueue/pull/415#discussion_r1055748611.
@@ -38,56 +42,32 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2023-03-22T20:37:21Z
+- 2022-12-22T19:22:51Z · @tenzen-y labels: added `kind/feature`
+- 2022-12-22T19:23:18Z · @tenzen-y referenced in PR [#415](https://github.com/kubernetes-sigs/kueue/pull/415)
+- 2022-12-22T20:16:29Z · @tenzen-y changed the title from "Send GenericEvents to the clusterqueue-controller when only ResourceFlavors are updated"
+- 2023-03-22T20:37:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/497#issuecomment-1480228832)
+- 2023-03-22T20:37:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-22T20:40:42Z
+### 2023-03-22T20:40:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/497#issuecomment-1480232240)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2023-06-20T21:03:57Z
+- 2023-03-22T20:40:43Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2023-06-20T21:03:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/497#issuecomment-1599498875)
+- 2023-06-20T21:03:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-20T21:04:27Z
+### 2023-06-20T21:04:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/497#issuecomment-1599500797)
 
 /remove-lifecycle stale
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-06-21T12:49:36Z
+- 2023-06-20T21:04:28Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2023-06-21T12:49:36Z · @stuton commented · [link](https://github.com/kubernetes-sigs/kueue/issues/497#issuecomment-1600775488)
 
 /assign
+
+- 2023-06-21T12:49:38Z · @k8s-ci-robot assigned @stuton
+- 2023-06-22T10:35:18Z · @stuton referenced in PR [#887](https://github.com/kubernetes-sigs/kueue/pull/887)
+- 2023-06-30T12:26:45Z · @k8s-ci-robot closed this (completed)

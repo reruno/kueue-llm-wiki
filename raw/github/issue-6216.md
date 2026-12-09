@@ -1,23 +1,29 @@
-# Issue #6216: Prevent re-admission of "old" workload slices that have not been properly finalized
-
-**Summary**: Prevent re-admission of "old" workload slices that have not been properly finalized
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6216
-
-**Last updated**: 2025-07-29T16:40:28Z
-
+---
+kind: issue
+number: 6216
+title: "Prevent re-admission of \"old\" workload slices that have not been properly finalized"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6216"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-07-28T17:00:34Z
+updated: 2025-07-29T16:40:28Z
+closed: 2025-07-29T16:40:28Z
+labels: []
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6221]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-07-28T17:00:34Z
-- **Updated**: 2025-07-29T16:40:28Z
-- **Closed**: 2025-07-29T16:40:28Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #6216: Prevent re-admission of "old" workload slices that have not been properly finalized
 
 ## Description
 
@@ -29,7 +35,7 @@ This issue is a regression introduced by changes in [#6203](https://github.com/k
 
 ---
 
-### ⚠️ Problem Summary
+#### ⚠️ Problem Summary
 
 While investigating recent behavior related to workload slice aggregation and eviction, we observed the following scenario:
 
@@ -45,7 +51,7 @@ If step 5 instead results in the **old** slice being picked *before* the **new**
 
 ---
 
-### 💡 Expected Behavior
+#### 💡 Expected Behavior
 
 The **old** workload slice should be **marked as `Finished`** (or `out-of-sync`) by the generic job reconciler to enforce a strict 1:1 relationship between a Job and its active workload slice.
 
@@ -54,15 +60,15 @@ This logic is already implemented here:
 
 ---
 
-### 🧩 Root Cause
+#### 🧩 Root Cause
 
 A regression in [FindNotFinishedWorkloads](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/workloadslicing/workloadslicing.go#L128) altered its behavior by **excluding** un-finished, active old workload slices from its return value.
 
 As a result, those slices are silently skipped by the reconciler and left eligible for re-admission.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T17:17:23Z
+### 2025-07-28T17:17:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6216#issuecomment-3128223172)
 
 Thank you for opening and reporting. Indeed the regression is likely. It would be great to add an integration test along with the fix. 
 
@@ -72,7 +78,7 @@ So, my gut feeling is, that to prevent race conditions we may consider:
 1. extending the eviction process to first ensure the "old" workload is finished
 2. adapt scheduler to exclude "old" workload from scheduling when the "new" exists.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-28T18:22:05Z
+### 2025-07-28T18:22:05Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6216#issuecomment-3128450940)
 
 To clarify, **prior to the regression**, the **old workload slice** was marked as `Finished` by both the **scheduler** and the **generic job reconciler**, with the latter handling the **preemption edge case**.
 
@@ -101,7 +107,7 @@ That said, we could make this determination possible via the following approache
 
 ---
 
-### Summary
+#### Summary
 
 Before the regression, it was possible to have a **transient inconsistency** where both the old and new workloads briefly appeared in a scheduled state. This occurred due to the generic job reconciler lagging behind the scheduler in marking the old slice as `Finished`. However, this inconsistency would resolve on the next reconciliation cycle.
 
@@ -109,7 +115,7 @@ In contrast, **post-regression**, the **old** workload may **never** be marked a
 
 To support **(d)**, I recommend **reverting the regression** by restoring the original behavior of `FindNotFinishedWorkloads`, combined with improved workload slice sorting. Then, evaluate whether a **transient inconsistency** is acceptable for the workload slice mechanism. Only if it is not, should we consider additional scheduler logic.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T18:38:10Z
+### 2025-07-28T18:38:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6216#issuecomment-3128490497)
 
 We certainly want to revert the regression, but I'm not convinced to reverting the PR as is, because it fixes race conditions already detected by existing tests.
 
@@ -117,12 +123,16 @@ I would like to explore the following approach: prevent having two "active" work
 
 I believe we could do around [here](https://github.com/kubernetes-sigs/kueue/blob/6243fca5de31e6cbd3844b8821822bd3bc0019b1/pkg/controller/jobframework/reconciler.go#L530-L553 ). If I'm not missing anything this would be even less code, and more resilient as we would never allow for two "Pending" workloads, even for a while.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-28T19:23:38Z
+### 2025-07-28T19:23:38Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6216#issuecomment-3128880933)
 
 > We certainly want to revert the regression, but I'm not convinced to reverting the PR as is
 
 Correct, regression only, not the PR wholesale.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-28T23:26:28Z
+### 2025-07-28T23:26:28Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6216#issuecomment-3130116998)
 
 /bug
+
+- 2025-07-29T05:05:11Z · @ichekrygin referenced in PR [#6221](https://github.com/kubernetes-sigs/kueue/pull/6221)
+- 2025-07-29T16:40:28Z · @k8s-ci-robot closed this (completed)
+- 2025-08-01T15:22:31Z · @mimowo referenced in issue [#6366](https://github.com/kubernetes-sigs/kueue/issues/6366)

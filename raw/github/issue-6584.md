@@ -1,31 +1,31 @@
-# Issue #6584: kueueviz-backend cannot query the cluster api
-
-**Summary**: kueueviz-backend cannot query the cluster api
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6584
-
-**Last updated**: 2025-08-20T13:15:11Z
-
+---
+kind: issue
+number: 6584
+title: "kueueviz-backend cannot query the cluster api"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6584"
+state: closed
+state_reason: completed
+author: upworkangelos
+author_association: NONE
+created: 2025-08-14T17:19:06Z
+updated: 2025-08-20T13:15:11Z
+closed: 2025-08-20T13:15:11Z
+labels: ["kind/bug", "triage/needs-information"]
+milestone: null
+assignees: []
+participants: ["kannon92", "tenzen-y", "upworkangelos", "yankay"]
+mentioned: ["akram", "kannon92", "yankay"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6603]
+reactions: 1
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@upworkangelos](https://github.com/upworkangelos)
-- **Created**: 2025-08-14T17:19:06Z
-- **Updated**: 2025-08-20T13:15:11Z
-- **Closed**: 2025-08-20T13:15:11Z
-- **Labels**: `kind/bug`, `triage/needs-information`
-- **Assignees**: _none_
-- **Comments**: 16
+# Issue #6584: kueueviz-backend cannot query the cluster api
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -71,13 +71,15 @@ hmm , We are working on a tight security cluster, so check the serviceaccount
 - Install tools: argocd
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-14T18:10:27Z
+- 2025-08-14T17:19:08Z · @upworkangelos labels: added `kind/bug`
+
+### 2025-08-14T18:10:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189424870)
 
 cc @kannon92 @akram
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-14T18:14:31Z
+### 2025-08-14T18:14:31Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189434921)
 
 Maybe you are running into auth issues.
 
@@ -85,7 +87,9 @@ You are not really giving us a lot of information to triage this.
 
 /triage needs-information
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-14T18:34:41Z
+- 2025-08-14T18:14:34Z · @k8s-ci-robot labels: added `triage/needs-information`
+
+### 2025-08-14T18:34:41Z · @upworkangelos commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189490343)
 
 This is because I do not have more information the backend pod does not provide logs why it gets 403
 case and point
@@ -133,12 +137,12 @@ Unknown macro: {    "continue"}
 
 Hope this is enough
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-14T18:36:14Z
+### 2025-08-14T18:36:14Z · @upworkangelos commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189494374)
 
 Since I am on this topic
 I am using envoy-gateway with httproutes
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-14T18:41:09Z
+### 2025-08-14T18:41:09Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189506732)
 
 Yea I think this may be more of a feature rather than a bug.
 
@@ -146,37 +150,39 @@ Right now I think we assume default service account for kueueviz.
 
 Our auth stance for kueue viz is not great atm.
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-14T18:48:13Z
+### 2025-08-14T18:48:13Z · @upworkangelos commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189526660)
 
- I may have found the issue. 
+I may have found the issue. 
 the user token in our setup is located at /run/secrets/kubernetes.io/serviceaccount/token
 not /var/run/...
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-14T18:52:33Z
+### 2025-08-14T18:52:33Z · @upworkangelos commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189538481)
 
 One more thing: the cert manager was bombing out with an error about: empty issued DN. So I had to route via our external facing envoy gateway. Does the backend do some kind of checking for certificates and such 
 ?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-14T19:24:27Z
+### 2025-08-14T19:24:27Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3189625261)
 
 I don’t think Kueueviz backend looks at certificates
 
-### Comment by [@yankay](https://github.com/yankay) — 2025-08-18T09:37:36Z
+### 2025-08-18T09:37:36Z · @yankay commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3195915140)
 
 I've reproduced this issue, and it seems related to kueueviz's [cros](https://github.com/kubernetes-sigs/kueue/blob/main/cmd/kueueviz/backend/middleware/cors.go)
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-18T09:43:06Z
+### 2025-08-18T09:43:06Z · @upworkangelos commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3195934234)
 
 Great News! 
 Now if you could only make the ingress enabling configurable ;-)
 
-### Comment by [@yankay](https://github.com/yankay) — 2025-08-18T10:38:00Z
+- 2025-08-18T10:33:00Z · @yankay referenced in PR [#6603](https://github.com/kubernetes-sigs/kueue/pull/6603)
+
+### 2025-08-18T10:38:00Z · @yankay commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3196116746)
 
 > Great News! Now if you could only make the ingress enabling configurable ;-)
 
 Before merging the fix PR, you can set KUEUEVIZ_ALLOWED_ORIGINS to the URL used by the browser, such as http://xxxx, and that will be sufficient.
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-18T11:02:43Z
+### 2025-08-18T11:02:43Z · @upworkangelos commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3196189827)
 
 test with a star
 
@@ -184,12 +190,12 @@ test with a star
 2025/08/18 11:01:32 Running in development mode
 panic: conflict settings: all origins disabled
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-18T11:05:56Z
+### 2025-08-18T11:05:56Z · @upworkangelos commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3196198415)
 
 with an fqdn
 2025/08/18 11:04:35 Warning: Invalid origin 'wss://kueueviz-backend-redacted' rejected
 
-### Comment by [@yankay](https://github.com/yankay) — 2025-08-18T11:08:06Z
+### 2025-08-18T11:08:06Z · @yankay commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3196204301)
 
 > test with a star
 > 
@@ -201,7 +207,7 @@ KUEUEVIZ_PORT=8081 KUEUEVIZ_ALLOWED_ORIGINS=http://10.64.26.1 ./bin/kueueviz
 ```
 `wss://kueueviz-backend-` and  `*` can not work because of the function https://github.com/kubernetes-sigs/kueue/blob/main/cmd/kueueviz/backend/middleware/cors.go#L33
 
-### Comment by [@upworkangelos](https://github.com/upworkangelos) — 2025-08-18T11:12:57Z
+### 2025-08-18T11:12:57Z · @upworkangelos commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3196218210)
 
 @yankay thanks for the effort but I am working in a very structured and strict environment , so quick hacks are really not possible to go into production. 
 
@@ -209,7 +215,7 @@ Even adding manually the KUEUEVIZ_ALLOWED_ORIGINS env var is considered a breaki
 
 Is there a way to simply tell the backend to allow everything and let our systems do the security checks ?
 
-### Comment by [@yankay](https://github.com/yankay) — 2025-08-18T11:25:52Z
+### 2025-08-18T11:25:52Z · @yankay commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6584#issuecomment-3196255218)
 
 > [@yankay](https://github.com/yankay) thanks for the effort but I am working in a very structured and strict environment , so quick hacks are really not possible to go into production.
 > 
@@ -218,3 +224,5 @@ Is there a way to simply tell the backend to allow everything and let our system
 > Is there a way to simply tell the backend to allow everything and let our systems do the security checks ?
 
 Sorry, I can't think of a way to solve the problem without modifying the environment variables either.
+
+- 2025-08-20T13:15:11Z · @k8s-ci-robot closed this (completed)

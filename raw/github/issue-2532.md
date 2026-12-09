@@ -1,26 +1,31 @@
-# Issue #2532: Flaky integration:  JobSet controller when basic setup Should allow to create jobset with one replicated job replica count 0
-
-**Summary**: Flaky integration:  JobSet controller when basic setup Should allow to create jobset with one replicated job replica count 0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2532
-
-**Last updated**: 2024-07-09T20:45:41Z
-
+---
+kind: issue
+number: 2532
+title: "Flaky integration:  JobSet controller when basic setup Should allow to create jobset with one replicated job replica count 0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2532"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-07-03T19:14:22Z
+updated: 2024-07-09T20:45:41Z
+closed: 2024-07-09T06:16:15Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["IrvingMg", "trasc"]
+participants: ["alculquicondor", "IrvingMg", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-07-03T19:14:22Z
-- **Updated**: 2024-07-09T20:45:41Z
-- **Closed**: 2024-07-09T06:16:15Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg), [@trasc](https://github.com/trasc)
-- **Comments**: 13
+# Issue #2532: Flaky integration:  JobSet controller when basic setup Should allow to create jobset with one replicated job replica count 0
 
 ## Description
-
 
 **What happened**:
 
@@ -57,21 +62,29 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-03T19:14:42Z
+- 2024-07-03T19:14:23Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-07-03T19:14:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2207018022)
 
 It happened in 0.7, but I suppose it also could happen in the main branch.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-03T19:16:16Z
+- 2024-07-03T19:15:03Z · @alculquicondor referenced in PR [#2531](https://github.com/kubernetes-sigs/kueue/pull/2531)
+
+### 2024-07-03T19:16:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2207020366)
 
 /assign @IrvingMg
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-04T13:59:04Z
+- 2024-07-03T19:16:18Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2024-07-04T13:59:04Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2209068571)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-05T14:24:16Z
+- 2024-07-04T13:59:06Z · @k8s-ci-robot assigned @trasc
+
+### 2024-07-05T14:24:16Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2210972441)
 
 @alculquicondor 
 
@@ -93,7 +106,7 @@ and get a second reconcile that confirms the jobset is unsuspended:
 
 For now, I wold just keep this issue open for a couple more days to see if this issue is observed again and not just increase the timeout.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-05T18:10:36Z
+### 2024-07-05T18:10:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2211243645)
 
 ```
 2024-07-03T18:35:48.874810343Z	LEVEL(-3)	jobframework/reconciler.go:499	Job running with admitted workload, nothing to do
@@ -110,48 +123,34 @@ Are you sure it didn't get unsuspended later on?
 
 The controller and the test share the same client, so I wouldn't expect them to see different objects.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-08T13:39:52Z
+### 2024-07-08T13:39:52Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2214107639)
 
 There are no other events processes by any of the integration test code, and there are no other components running. 
 
 To get more info on scenarios like this, we can add something as #2549 to get the logs from the api sever, the test time is similar but the logs size get 9x bigger with a `v=3` log level.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-08T16:38:38Z
+### 2024-07-08T16:38:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2214655275)
 
 I'm suspecting that CPU steals sometimes happen since recent integration tests often cusumed around 6 cores based on these metrics: https://monitoring-eks.prow.k8s.io/d/96Q8oOOZk/builds?orgId=1&from=now-7d&to=now&var-org=kubernetes-sigs&var-repo=kueue&var-job=pull-kueue-test-integration-main&var-build=All&refresh=30s
 
 But, we restrict the availability of cores here: https://github.com/kubernetes/test-infra/blob/7daf0254e022e4f48a4027a0853adb56539c6e70/config/jobs/kubernetes-sigs/kueue/kueue-presubmits-main.yaml#L52-L60
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-08T19:40:49Z
+### 2024-07-08T19:40:49Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2215033519)
 
 If we don't have any evidence of a bug, then let's close this for now.
 
 We know that the test infra is running out of resources overall, since sometimes we can't even get our jobs scheduled :(
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-09T06:16:11Z
+### 2024-07-09T06:16:11Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2216673220)
 
 /close
 
 We can still keep #2549 , with logging disabled by default as it can be useful at a later time.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-09T06:16:15Z
+- 2024-07-09T06:16:15Z · @k8s-ci-robot (bot): @trasc: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2216673525)
+- 2024-07-09T06:16:15Z · @k8s-ci-robot closed this (completed)
 
-@trasc: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2216673220):
-
->/close
->
->We can still keep #2549 , with logging disabled by default as it can be useful at a later time.
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-09T06:57:43Z
+### 2024-07-09T06:57:43Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2216746032)
 
 > I'm suspecting that CPU steals sometimes happen since recent integration tests often cusumed around 6 cores based on these metrics: https://monitoring-eks.prow.k8s.io/d/96Q8oOOZk/builds?orgId=1&from=now-7d&to=now&var-org=kubernetes-sigs&var-repo=kueue&var-job=pull-kueue-test-integration-main&var-build=All&refresh=30s
 > 
@@ -159,11 +158,11 @@ Instructions for interacting with me using PR comments are available [here](http
 
 Overall I guess we can think of tuning cpu values we have  `GOMAXPROCS` == `limits.cpu` but we run at least 3 go apps during the integration tests (the_test, apiserver, etcd) and in theory we can get 18 cpu usage.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-09T15:15:44Z
+### 2024-07-09T15:15:44Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2217994075)
 
 maybe we can do `GOMAXPROCS = 2/3 * limits.cpu`? I wouldn't do just 1/3, because most of the time a single binary is not using all the cpus available to it.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-09T20:45:40Z
+### 2024-07-09T20:45:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2532#issuecomment-2218700260)
 
 > maybe we can do `GOMAXPROCS = 2/3 * limits.cpu`? I wouldn't do just 1/3, because most of the time a single binary is not using all the cpus available to it.
 

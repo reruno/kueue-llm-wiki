@@ -1,30 +1,31 @@
-# Issue #2470: Race condition when setting MaxRetries on provisioning controller
-
-**Summary**: Race condition when setting MaxRetries on provisioning controller
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2470
-
-**Last updated**: 2024-06-25T21:32:39Z
-
+---
+kind: issue
+number: 2470
+title: "Race condition when setting MaxRetries on provisioning controller"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2470"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-06-21T20:17:19Z
+updated: 2024-06-25T21:32:39Z
+closed: 2024-06-25T21:32:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2471]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-06-21T20:17:19Z
-- **Updated**: 2024-06-25T21:32:39Z
-- **Closed**: 2024-06-25T21:32:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2470: Race condition when setting MaxRetries on provisioning controller
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 A race condition occurs when setting MaxRetries on provisioning controller.
@@ -71,12 +72,18 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-21T20:17:26Z
+- 2024-06-21T20:17:19Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2024-06-21T20:17:26Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2470#issuecomment-2183395564)
 
 /cc @alculquicondor
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-24T05:11:03Z
+### 2024-06-24T05:11:03Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2470#issuecomment-2185619027)
 
 /assign
+
+- 2024-06-24T05:11:05Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-06-24T05:23:56Z · @mbobrovskyi referenced in PR [#2471](https://github.com/kubernetes-sigs/kueue/pull/2471)
+- 2024-06-25T21:32:39Z · @k8s-ci-robot closed this (completed)

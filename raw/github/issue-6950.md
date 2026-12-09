@@ -1,23 +1,29 @@
-# Issue #6950: [flaky test] should update workload TopologyAssignment after a node recovers
-
-**Summary**: [flaky test] should update workload TopologyAssignment after a node recovers
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6950
-
-**Last updated**: 2025-09-23T14:00:30Z
-
+---
+kind: issue
+number: 6950
+title: "[flaky test] should update workload TopologyAssignment after a node recovers"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6950"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-23T07:40:51Z
+updated: 2025-09-23T14:00:30Z
+closed: 2025-09-23T14:00:30Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["mimowo", "pajakd"]
+mentioned: ["pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6953]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-23T07:40:51Z
-- **Updated**: 2025-09-23T14:00:30Z
-- **Closed**: 2025-09-23T14:00:30Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 3
+# Issue #6950: [flaky test] should update workload TopologyAssignment after a node recovers
 
 ## Description
 
@@ -71,16 +77,24 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-23T07:41:11Z
+- 2025-09-23T07:40:53Z · @mimowo labels: added `kind/bug`
+
+### 2025-09-23T07:41:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6950#issuecomment-3322791963)
 
 cc @PBundyra @pajakd seems like Node Hot Swap related flake?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-23T07:41:18Z
+### 2025-09-23T07:41:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6950#issuecomment-3322792282)
 
 /kind flake
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-09-23T08:25:37Z
+- 2025-09-23T07:41:21Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-09-23T08:25:37Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6950#issuecomment-3322924054)
 
 /assign
+
+- 2025-09-23T08:25:40Z · @k8s-ci-robot assigned @pajakd
+- 2025-09-23T09:01:31Z · @pajakd referenced in PR [#6953](https://github.com/kubernetes-sigs/kueue/pull/6953)
+- 2025-09-23T14:00:30Z · @k8s-ci-robot closed this (completed)

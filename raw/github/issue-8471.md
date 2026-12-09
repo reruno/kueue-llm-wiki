@@ -1,31 +1,31 @@
-# Issue #8471: TAS: TopologyUngater can not recognize rank-based ordering for MPIJob with runLauncherAsWorker
-
-**Summary**: TAS: TopologyUngater can not recognize rank-based ordering for MPIJob with runLauncherAsWorker
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8471
-
-**Last updated**: 2026-01-19T13:03:15Z
-
+---
+kind: issue
+number: 8471
+title: "TAS: TopologyUngater can not recognize rank-based ordering for MPIJob with runLauncherAsWorker"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8471"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-01-08T15:27:56Z
+updated: 2026-01-19T13:03:15Z
+closed: 2026-01-19T13:03:15Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["andreyvelich", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["andreyvelich", "astefanutti", "kannon92", "mimowo", "tenzen-y", "vsoch"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8618]
+reactions: 0
+comments: 30
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-01-08T15:27:56Z
-- **Updated**: 2026-01-19T13:03:15Z
-- **Closed**: 2026-01-19T13:03:15Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 30
+# Issue #8471: TAS: TopologyUngater can not recognize rank-based ordering for MPIJob with runLauncherAsWorker
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When I created a MPIJob with runLaucherAsWorker mode, Kueue failed to assign topology to Pods based on the rank ordering (`training.kubeflow.org/replica-index`) as you can see kueue-controller-manager logs in the following:
@@ -207,13 +207,15 @@ metadata:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-08T15:34:35Z
+- 2026-01-08T15:27:58Z · @tenzen-y labels: added `kind/bug`
+
+### 2026-01-08T15:34:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3724417573)
 
 We might need to allow them to specify `kueue.x-k8s.io/podset-group-name` for unconstrained and implicit TAS since runLauncherAsWorker is similar to PodSet group pattern. In this situation, Launcher and Worker are the same group over the replicaSpecs, similar to the LWS leader grouped worker.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T16:12:37Z
+### 2026-01-08T16:12:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3724596559)
 
 Thank you for reporting the issue.
  
@@ -223,7 +225,7 @@ So some approaches I can see:
 
 I'm ok either way, (2.) does not require any API changes, just a change in the integration logic, so seems lighter and we could cherrypick.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-08T16:23:39Z
+### 2026-01-08T16:23:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3724645166)
 
 > Thank you for reporting the issue.
 > 
@@ -243,11 +245,11 @@ So, I think (2) is better.
 
 WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T16:25:12Z
+### 2026-01-08T16:25:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3724651455)
 
 sgtm
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-08T16:27:12Z
+### 2026-01-08T16:27:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3724659569)
 
 > sgtm
 
@@ -255,17 +257,20 @@ Awesome!
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-08T21:45:48Z
+- 2026-01-08T16:27:15Z · @k8s-ci-robot assigned @tenzen-y
+- 2026-01-08T16:29:42Z · @tenzen-y changed the title from "TAS: TopologyUngator can not recognize rank-based ordering for MPIJob with runLauncherAsWorker"
+
+### 2026-01-08T21:45:48Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3725971076)
 
 I'm fine to fix this but I'm curious how long we support Both Kubeflow Training Operator v1 and Trainer together.
 
 Does this same problem happen for TrainJob MPI?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-08T21:46:08Z
+### 2026-01-08T21:46:08Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3725972036)
 
 cc @andreyvelich
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-09T02:45:11Z
+### 2026-01-09T02:45:11Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3726802276)
 
 > I'm fine to fix this but I'm curious how long we support Both Kubeflow Training Operator v1 and Trainer together.
 > 
@@ -273,19 +278,19 @@ cc @andreyvelich
 Kufeflow has 3 types of Training components: Trainer v1 (TFJob, PyTorchJob, XGBoostJob, ...), Trainer v2 (TrainJob), and MPIOperator (MPIJob).
 Trainer v1 will be shutting down in 2026 mid, but MPIOperator will be supported after Trainer v1 deletion.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-09T02:47:49Z
+### 2026-01-09T02:47:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3726807059)
 
 > > Does this same problem happen for TrainJob MPI?
 
 I didn't check that.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-09T03:11:18Z
+### 2026-01-09T03:11:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3726849271)
 
 @kannon92 As I check TrainJob MPI in my local, TrainJob doesn't have this problem, but it has another problem, where each replica is handled as another role, even though launcher and worker should be the same replica in case of runLauncherAsNode.
 
 I will create another issue in this repository.
 
-### Comment by [@andreyvelich](https://github.com/andreyvelich) — 2026-01-09T13:43:08Z
+### 2026-01-09T13:43:08Z · @andreyvelich commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3728966271)
 
 @tenzen-y I would love us at some point to talk about MPIJob future given the recent support of MPI in TrainJob.
 
@@ -295,7 +300,7 @@ I think, users will get additional benefits if they migrate their MPI workloads 
 
 cc @astefanutti
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-09T14:26:39Z
+### 2026-01-09T14:26:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3729129120)
 
 > [@tenzen-y](https://github.com/tenzen-y) I would love us at some point to talk about MPIJob future given the recent support of MPI in TrainJob.
 > 
@@ -309,7 +314,7 @@ Yes, we can discuss it. I'm not familiar with the Flux framework. So, if it can 
 
 But, in this issue, it is out of scope.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T10:56:31Z
+### 2026-01-15T10:56:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754167118)
 
 > Thank you for reporting the issue.
 > 
@@ -326,13 +331,13 @@ As a mitigation, we can consider implementing a Pod defaulting webhook for MPIJo
 
 So, we might need to select (1).... Any thoughts?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T10:59:18Z
+### 2026-01-15T10:59:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754176515)
 
 > @mimowo After some additional investigations, I found that (2) is not possible on the Kueue side because the Kueue PodIntegration webhook doesn't have a way to determine if an incoming Pod should consider an offset and add kueue.x-k8s.io/pod-group-pod-index to Pod annotations.
 
 I think (2.) is possible but you also need to set the `kueue.x-k8s.io/pod-group-pod-index-label: kueue.x-k8s.io/pod-group-pod-index` annotation. In fact for the label you can then use any name, does not need to be `kueue.x-k8s.io/pod-group-pod-index`. Could you verify that?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T11:06:43Z
+### 2026-01-15T11:06:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754202572)
 
 > > [@mimowo](https://github.com/mimowo) After some additional investigations, I found that (2) is not possible on the Kueue side because the Kueue PodIntegration webhook doesn't have a way to determine if an incoming Pod should consider an offset and add kueue.x-k8s.io/pod-group-pod-index to Pod annotations.
 > 
@@ -353,7 +358,7 @@ Currently, MPIJob Pods will be created in the following step:
 
 So, someone needs to be in charge of adding the kueue.x-k8s.io/pod-group-pod-index annotation to created Pods.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T11:34:05Z
+### 2026-01-15T11:34:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754293933)
 
 > What is the component name you assume adding kueue.x-k8s.io/pod-group-pod-index to Pod?
 
@@ -363,7 +368,7 @@ I might be missing something, but IIUC MPI project sets the replica label alread
 
 So, are you sure there is an issue with random order of calling the webhooks?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T11:51:22Z
+### 2026-01-15T11:51:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754360080)
 
 > I might be missing something, but IIUC MPI project sets the replica label already during creation (and not in webhook): https://github.com/kubeflow/mpi-operator/blob/master/pkg/controller/mpi_job_controller.go#L1464
 
@@ -384,7 +389,7 @@ type MPIJobPodWebhook struct {
 
 Currently, MPIJob integration have endpoint only for MPIJob: https://github.com/kubernetes-sigs/kueue/blob/18aa9e9a2c8dad20445e4cbf147bd05f30a5ee2d/config/components/webhook/manifests.yaml#L142-L160
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T11:58:37Z
+### 2026-01-15T11:58:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754385115)
 
 > So, are you sure there is an issue with random order of calling the webhooks?
 
@@ -392,7 +397,7 @@ If we add MPIJobPodWebhook and mutate Pod labels, both Pod integration defaulter
 
 But, I might be too worried. Do you think that such an edge case is possible to avoid on the kube-apiserver side?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T12:00:15Z
+### 2026-01-15T12:00:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754390825)
 
 > So, do you assume adding another endpoint for MPIJob Pods to https://github.com/kubernetes-sigs/kueue/tree/main/pkg/controller/jobs/mpijob (e.g., mpijob_pod_webhook.go)?
 > Currently, MPIJob integration have endpoint only for MPIJob:
@@ -401,7 +406,7 @@ I see, yeah this is what I was thinking about, but this seems quite involving, a
 
 So on the second thought I'm leaning to introduce (2.). Maybe we can make it more lightweight by a dedicated annotation rather than workload-level field, say `kueue.x-k8s.io/pod-index-offset: 1` would be set in the MPIJob template, and subtracted in computations. WDYT?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T12:15:57Z
+### 2026-01-15T12:15:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754445898)
 
 > I see, yeah this is what I was thinking about, but this seems quite involving, and the performance will worsen. It will also be very specific for MPIJob. Smilar naming pattern 0 for leader and 1... for workers seems like also possible for other projects.
 
@@ -416,19 +421,19 @@ But, in your solution, we have another problem. Who can recompute index based on
 
 I am missing anything what you represent. Please let me know whether this aligns with your idea.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T12:38:24Z
+### 2026-01-15T12:38:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754537531)
 
 > Do you assume a offset annotation is added by Kueue MPIJob integration webhook? or users?
 
 I think by "Kueue MPIJob integration webhook" we could inject it into the PodTemplate.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T12:39:37Z
+### 2026-01-15T12:39:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754545764)
 
 > But, in your solution, we have another problem. Who can recompute index based on offset annotation?
 
 I think the effective index would be computed in TopologyUngater. It will just additionally subtract the value of `kueue.x-k8s.io/pod-index-offset` from what it reads from `training.kubeflow.org/replica-index`
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T12:48:18Z
+### 2026-01-15T12:48:18Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754600591)
 
 > > But, in your solution, we have another problem. Who can recompute index based on offset annotation?
 > 
@@ -438,13 +443,13 @@ Oh, I see. I can catch up what you mean. In that case, the offset annotation cou
 
 As another point, I'm wondering if we should use `kueue.x-k8s.io/pod-group-pod-index-offset` rather than `kueue.x-k8s.io/pod-index-offset` to align with `kueue.x-k8s.io/pod-group-pod-index` pattern. Any thoughts?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T12:54:49Z
+### 2026-01-15T12:54:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754641000)
 
 > I'm wondering if we should use kueue.x-k8s.io/pod-group-pod-index-offset rather than kueue.x-k8s.io/pod-index-offset to align with kueue.x-k8s.io/pod-group-pod-index pattern. Any thoughts?
 
 I'm ok with `kueue.x-k8s.io/pod-group-pod-index-offset`. Yes, it will not be used on PodGroup as integration, but it will be used for the "conceptual" pod proup, so I'm ok with either that or `kueue.x-k8s.io/pod-index-offset`. No preference really.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T13:50:31Z
+### 2026-01-15T13:50:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3754975585)
 
 > > I'm wondering if we should use kueue.x-k8s.io/pod-group-pod-index-offset rather than kueue.x-k8s.io/pod-index-offset to align with kueue.x-k8s.io/pod-group-pod-index pattern. Any thoughts?
 > 
@@ -454,26 +459,35 @@ Uhm, that sounds reasonable. OTOH, we call it PodIndexLabel as we can see in htt
 
 So, I think your first proposal, `kueue.x-k8s.io/pod-index-offset` sounds better.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T13:59:11Z
+### 2026-01-15T13:59:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3755019798)
 
 Yes, maybe we should have named the previous annotation/labels as `kueue.x-k8s.io/pod-index`, and `kueue.x-k8s.io/pod-index-label`, but it does not feel like we need renaming now.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-15T15:06:07Z
+### 2026-01-15T15:06:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3755309544)
 
 > Yes, maybe we should have named the previous annotation/labels as `kueue.x-k8s.io/pod-index`, and `kueue.x-k8s.io/pod-index-label`, but it does not feel like we need renaming now.
 
 Yes, I think so too. We can just introduce a new `kueue.x-k8s.io/pod-index-offset` annotation.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-16T19:04:21Z
+- 2026-01-15T19:56:17Z · @tenzen-y referenced in PR [#8618](https://github.com/kubernetes-sigs/kueue/pull/8618)
+
+### 2026-01-16T19:04:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3761399767)
 
 I fixed this in https://github.com/kubernetes-sigs/kueue/pull/8618
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T12:37:06Z
+### 2026-01-19T12:37:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3768131510)
 
 As we discussed in https://github.com/kubernetes-sigs/kueue/pull/8618#discussion_r2704597604, I confirmed that our LWS integration has the same problem. Let me open another issue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T12:44:57Z
+- 2026-01-19T12:44:40Z · @tenzen-y referenced in issue [#8661](https://github.com/kubernetes-sigs/kueue/issues/8661)
+
+### 2026-01-19T12:44:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8471#issuecomment-3768162730)
 
 > As we discussed in [#8618 (comment)](https://github.com/kubernetes-sigs/kueue/pull/8618#discussion_r2704597604), I confirmed that our LWS integration has the same problem. Let me open another issue.
 
 Created: https://github.com/kubernetes-sigs/kueue/issues/8661
+
+- 2026-01-19T13:03:15Z · @k8s-ci-robot closed this (completed)
+- 2026-02-15T14:42:30Z · @tenzen-y referenced in PR [#9255](https://github.com/kubernetes-sigs/kueue/pull/9255)
+- 2026-08-14T15:09:39Z · @thc1006 referenced in PR [#14421](https://github.com/kubernetes-sigs/kueue/pull/14421)
+- 2026-08-14T15:15:02Z · @thc1006 referenced in issue [#14475](https://github.com/kubernetes-sigs/kueue/issues/14475)

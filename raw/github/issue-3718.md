@@ -1,31 +1,31 @@
-# Issue #3718: Flaky e2e MultiKueue test
-
-**Summary**: Flaky e2e MultiKueue test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3718
-
-**Last updated**: 2024-12-03T10:58:31Z
-
+---
+kind: issue
+number: 3718
+title: "Flaky e2e MultiKueue test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3718"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-12-03T10:40:47Z
+updated: 2024-12-03T10:58:31Z
+closed: 2024-12-03T10:58:30Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "PBundyra"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-12-03T10:40:47Z
-- **Updated**: 2024-12-03T10:58:31Z
-- **Closed**: 2024-12-03T10:58:30Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #3718: Flaky e2e MultiKueue test
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 E2e MultiKueue test failed
@@ -47,30 +47,19 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-03T10:40:58Z
+- 2024-12-03T10:40:47Z · @PBundyra labels: added `kind/bug`
+
+### 2024-12-03T10:40:58Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3718#issuecomment-2514180920)
 
 cc @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-03T10:58:25Z
+### 2024-12-03T10:58:25Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3718#issuecomment-2514220046)
 
 /close
 
 Duplicate of https://github.com/kubernetes-sigs/kueue/issues/3581.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-03T10:58:30Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3718#issuecomment-2514220046):
-
->/close
->
->Duplicate of https://github.com/kubernetes-sigs/kueue/issues/3581.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-12-03T10:58:30Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3718#issuecomment-2514220242)
+- 2024-12-03T10:58:30Z · @k8s-ci-robot closed this (completed)

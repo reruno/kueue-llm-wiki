@@ -1,31 +1,31 @@
-# Issue #4860: Kueue creates Workloads for child Jobs when one of the integrations in the ownership chain is disabled
-
-**Summary**: Kueue creates Workloads for child Jobs when one of the integrations in the ownership chain is disabled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4860
-
-**Last updated**: 2025-06-19T12:25:16Z
-
+---
+kind: issue
+number: 4860
+title: "Kueue creates Workloads for child Jobs when one of the integrations in the ownership chain is disabled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4860"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-04-02T11:57:16Z
+updated: 2025-06-19T12:25:16Z
+closed: 2025-06-19T12:25:15Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi"]
+mentioned: ["dgrove-oss", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-04-02T11:57:16Z
-- **Updated**: 2025-06-19T12:25:16Z
-- **Closed**: 2025-06-19T12:25:15Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #4860: Kueue creates Workloads for child Jobs when one of the integrations in the ownership chain is disabled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -207,30 +207,24 @@ default     job-jobset-jobs-2-40643                                             
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-02T11:57:53Z
+- 2025-04-02T11:57:16Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-04-02T11:57:34Z · @mbobrovskyi referenced in PR [#4824](https://github.com/kubernetes-sigs/kueue/pull/4824)
+
+### 2025-04-02T11:57:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4860#issuecomment-2772332501)
 
 cc: @mimowo @dgrove-oss
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-19T12:25:11Z
+- 2025-04-07T09:00:54Z · @mimowo referenced in PR [#4876](https://github.com/kubernetes-sigs/kueue/pull/4876)
+- 2025-04-07T13:21:05Z · @mbobrovskyi referenced in PR [#4888](https://github.com/kubernetes-sigs/kueue/pull/4888)
+- 2025-04-07T13:48:38Z · @mbobrovskyi referenced in PR [#4890](https://github.com/kubernetes-sigs/kueue/pull/4890)
+
+### 2025-06-19T12:25:11Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4860#issuecomment-2987916674)
 
 /close
 
 Due to fixed by https://github.com/kubernetes-sigs/kueue/pull/4824.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-19T12:25:16Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4860#issuecomment-2987916674):
-
->/close
->
->Due to fixed by https://github.com/kubernetes-sigs/kueue/pull/4824.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-19T12:25:15Z · @k8s-ci-robot closed this (completed)
+- 2025-06-19T12:25:16Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4860#issuecomment-2987916915)

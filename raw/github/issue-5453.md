@@ -1,23 +1,29 @@
-# Issue #5453: Docker images no longer exist for versions before 0.10.3
-
-**Summary**: Docker images no longer exist for versions before 0.10.3
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5453
-
-**Last updated**: 2025-06-03T03:36:41Z
-
+---
+kind: issue
+number: 5453
+title: "Docker images no longer exist for versions before 0.10.3"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5453"
+state: closed
+state_reason: completed
+author: "eric-higgins-ai"
+author_association: CONTRIBUTOR
+created: 2025-06-03T02:32:42Z
+updated: 2025-06-03T03:36:41Z
+closed: 2025-06-03T03:36:40Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["eric-higgins-ai"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@eric-higgins-ai](https://github.com/eric-higgins-ai)
-- **Created**: 2025-06-03T02:32:42Z
-- **Updated**: 2025-06-03T03:36:41Z
-- **Closed**: 2025-06-03T03:36:40Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #5453: Docker images no longer exist for versions before 0.10.3
 
 ## Description
 
@@ -44,8 +50,13 @@ I mostly want to understand why this happened. We're relying on kueue in product
 **What you expected to happen**:
 Prebuilt docker images exist.
 
-## Discussion
+## Timeline
 
-### Comment by [@eric-higgins-ai](https://github.com/eric-higgins-ai) — 2025-06-03T03:36:40Z
+- 2025-06-03T02:32:43Z · @eric-higgins-ai labels: added `kind/bug`
+- 2025-06-03T03:01:05Z · @eric-higgins-ai changed the title from "Docker images no longer exist for v0.10.1 and v0.10.2"
+
+### 2025-06-03T03:36:40Z · @eric-higgins-ai commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5453#issuecomment-2933279784)
 
 ah wait I think this is our bad. We were using a version of the helm chart off an unmerged branch, and it seems like y'all have some deployment step that replaces the staging repository with registry.k8s.io when releasing
+
+- 2025-06-03T03:36:40Z · @eric-higgins-ai closed this (completed)

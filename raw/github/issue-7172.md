@@ -1,23 +1,29 @@
-# Issue #7172: [flaky integration test] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited
-
-**Summary**: [flaky integration test] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7172
-
-**Last updated**: 2025-10-16T10:20:47Z
-
+---
+kind: issue
+number: 7172
+title: "[flaky integration test] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7172"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-06T08:56:10Z
+updated: 2025-10-16T10:20:47Z
+closed: 2025-10-16T10:20:46Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo", "PBundyra"]
+mentioned: ["irvingmg", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-06T08:56:10Z
-- **Updated**: 2025-10-16T10:20:47Z
-- **Closed**: 2025-10-16T10:20:46Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 12
+# Issue #7172: [flaky integration test] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited
 
 ## Description
 
@@ -51,17 +57,22 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-06T08:56:56Z
+- 2025-10-06T08:56:11Z · @mimowo labels: added `kind/bug`
+- 2025-10-06T08:56:13Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-10-06T08:56:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3370576864)
 
 cc @PBundyra @IrvingMg ptal, maybe the AFS logs we added can help to understand the issue
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-06T10:01:28Z
+### 2025-10-06T10:01:28Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3370831979)
 
 /assign
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-14T08:27:28Z
+- 2025-10-06T10:01:30Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2025-10-14T08:27:28Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3400693752)
 
 This issue is hard to reproduce. I’ve run the test several times, but I haven’t been able to catch it on my local. The only way I’ve seen it happen is by lowering the values of the usage parameters.
 
@@ -71,19 +82,19 @@ Right now, we are using 1 second for both `UsageHalfLifeTime` and `UsageSampling
 
 I’m not sure if using very small values is an edge case. But if it is, maybe we need to improve how penalties, usage calculation, and admissions work together.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-14T08:57:53Z
+### 2025-10-14T08:57:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3400803964)
 
 cc @PBundyra wdyt?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-14T09:03:36Z
+### 2025-10-14T09:03:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3400826190)
 
 @IrvingMg can we establish based on the log analysis which workloads, from which LQ / CQ where admitted / preempted during execution of he test?
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-10-14T09:17:54Z
+### 2025-10-14T09:17:54Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3400888969)
 
 Looking at my comment back then I proposed 1s interval and 10s half-life. Now I see that in code some tests use 1s interval+1 half-life and some use 1s interval+10 half-life. Let's be consistent and use 10s half-life everywhere. @IrvingMg please update the half life and run this particular test ~200 times
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-14T11:31:42Z
+### 2025-10-14T11:31:42Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3401347924)
 
 > [@IrvingMg](https://github.com/IrvingMg) can we establish based on the log analysis which workloads, from which LQ / CQ where admitted / preempted during execution of he test?
 
@@ -145,7 +156,7 @@ Updated LocalQueue fair sharing status  {"namespace": "core-6n6tl", "name": "lq-
 Updated LocalQueue fair sharing status  {"namespace": "core-6n6tl", "name": "lq-b", "consumedResources": {"cpu":"1932m"}}
 ```
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-14T11:42:50Z
+### 2025-10-14T11:42:50Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3401380651)
 
 > Looking at my comment back then I proposed 1s interval and 10s half-life. Now I see that in code some tests use 1s interval+1 half-life and some use 1s interval+10 half-life. Let's be consistent and use 10s half-life everywhere. [@IrvingMg](https://github.com/IrvingMg) please update the half life and run this particular test ~200 times
 
@@ -157,36 +168,25 @@ However, I'm wondering how we can estimate a proper minimum value for these para
 
 So, I would assume that with 5s the error shouldn’t happen either, but I'm not sure which values are truly safe to avoid failures like the one we’re seeing in the periodic build.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-14T11:59:46Z
+### 2025-10-14T11:59:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3401438607)
 
 @IrvingMg @PBundyra thank you for looking int this. I'm also thinking that some issue may be stemming from using this metric: ExpectReservingActiveWorkloadsMetric, as it is bumped before the request for "Admission" actually succeeds. We have a discovered and fixed flake due to this: https://github.com/kubernetes-sigs/kueue/pull/7155
 
 Could you maybe Irving submit a PR which starts to use ExpectAdmittedWorkloadsTotalMetric consistently whenever possible?
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-15T16:49:47Z
+- 2025-10-15T16:48:37Z · @IrvingMg referenced in PR [#7281](https://github.com/kubernetes-sigs/kueue/pull/7281)
+
+### 2025-10-15T16:49:47Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3407398074)
 
 > Could you maybe Irving submit a PR which starts to use ExpectAdmittedWorkloadsTotalMetric consistently whenever possible?
 
 Open #7281
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-16T10:20:41Z
+### 2025-10-16T10:20:41Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3410185883)
 
 /close
 
 Closing this issue for now. Let's see if the test flakes again after #7281.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-16T10:20:47Z
-
-@IrvingMg: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3410185883):
-
->/close
->
->Closing this issue for now. Let's see if the test flakes again after #7281.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-16T10:20:46Z · @k8s-ci-robot closed this (completed)
+- 2025-10-16T10:20:47Z · @k8s-ci-robot (bot): @IrvingMg: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7172#issuecomment-3410186198)

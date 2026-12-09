@@ -1,23 +1,29 @@
-# Issue #1578: Flaky UT: preemption_while_borrowing,_workload_waiting_for_preemption_should_not_block_a_borrowing_workload_in_another_CQ
-
-**Summary**: Flaky UT: preemption_while_borrowing,_workload_waiting_for_preemption_should_not_block_a_borrowing_workload_in_another_CQ
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1578
-
-**Last updated**: 2024-01-15T16:01:26Z
-
+---
+kind: issue
+number: 1578
+title: "Flaky UT: preemption_while_borrowing,_workload_waiting_for_preemption_should_not_block_a_borrowing_workload_in_another_CQ"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1578"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-13T16:16:13Z
+updated: 2024-01-15T16:01:26Z
+closed: 2024-01-15T16:01:26Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["alculquicondor", "mimowo"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1581]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-13T16:16:13Z
-- **Updated**: 2024-01-15T16:01:26Z
-- **Closed**: 2024-01-15T16:01:26Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 1
+# Issue #1578: Flaky UT: preemption_while_borrowing,_workload_waiting_for_preemption_should_not_block_a_borrowing_workload_in_another_CQ
 
 ## Description
 
@@ -55,8 +61,15 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-13T16:16:22Z
+- 2024-01-13T16:16:13Z · @alculquicondor labels: added `kind/bug`
+- 2024-01-13T16:16:16Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-01-13T16:16:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1578#issuecomment-1890564463)
 
 /assign @mimowo
+
+- 2024-01-13T16:16:23Z · @k8s-ci-robot assigned @mimowo
+- 2024-01-15T09:20:29Z · @mimowo referenced in PR [#1581](https://github.com/kubernetes-sigs/kueue/pull/1581)
+- 2024-01-15T16:01:26Z · @k8s-ci-robot closed this (completed)

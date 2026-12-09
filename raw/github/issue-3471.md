@@ -1,27 +1,31 @@
-# Issue #3471: Reduce number of API requests in the Provisioning Controller
-
-**Summary**: Reduce number of API requests in the Provisioning Controller
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3471
-
-**Last updated**: 2024-11-07T12:23:31Z
-
+---
+kind: issue
+number: 3471
+title: "Reduce number of API requests in the Provisioning Controller"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3471"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-11-06T09:57:02Z
+updated: 2024-11-07T12:23:31Z
+closed: 2024-11-07T12:23:31Z
+labels: ["kind/feature", "kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: ["mbobrovskyi", "mszadkow", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3477]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-11-06T09:57:02Z
-- **Updated**: 2024-11-07T12:23:31Z
-- **Closed**: 2024-11-07T12:23:31Z
-- **Labels**: `kind/feature`, `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #3471: Reduce number of API requests in the Provisioning Controller
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Currently Provisioning controller does up to three GET requests on ProvisioningRequestConfig per one reconcile loop
@@ -36,16 +40,24 @@ To reduce number of requests sent, optimize performance of the ProvisioningContr
 
 **Completion requirements**:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-11-06T10:02:55Z
+- 2024-11-06T09:57:02Z · @PBundyra labels: added `kind/feature`
+
+### 2024-11-06T10:02:55Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3471#issuecomment-2459185327)
 
 /kind cleanup
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T10:12:52Z
+- 2024-11-06T10:02:58Z · @k8s-ci-robot labels: added `kind/cleanup`
+
+### 2024-11-06T10:12:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3471#issuecomment-2459207027)
 
 cc @mbobrovskyi @vladikkuzn @mszadkow
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-06T15:57:46Z
+### 2024-11-06T15:57:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3471#issuecomment-2460146078)
 
 /assign
+
+- 2024-11-06T15:57:49Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-11-06T17:11:54Z · @mbobrovskyi referenced in PR [#3477](https://github.com/kubernetes-sigs/kueue/pull/3477)
+- 2024-11-07T12:23:31Z · @k8s-ci-robot closed this (completed)

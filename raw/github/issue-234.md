@@ -1,27 +1,31 @@
-# Issue #234: Trigger the movement of workload in ClusterQueue by ns event
-
-**Summary**: Trigger the movement of workload in ClusterQueue by ns event
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/234
-
-**Last updated**: 2022-07-18T18:25:16Z
-
+---
+kind: issue
+number: 234
+title: "Trigger the movement of workload in ClusterQueue by ns event"
+url: "https://github.com/kubernetes-sigs/kueue/issues/234"
+state: closed
+state_reason: completed
+author: denkensk
+author_association: MEMBER
+created: 2022-04-29T04:11:34Z
+updated: 2022-07-18T18:25:16Z
+closed: 2022-07-18T18:25:16Z
+labels: ["kind/bug", "kind/feature", "priority/critical-urgent"]
+milestone: null
+assignees: ["denkensk", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "denkensk"]
+mentioned: ["ahg-g", "denkensk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [300]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@denkensk](https://github.com/denkensk)
-- **Created**: 2022-04-29T04:11:34Z
-- **Updated**: 2022-07-18T18:25:16Z
-- **Closed**: 2022-07-18T18:25:16Z
-- **Labels**: `kind/bug`, `kind/feature`, `priority/critical-urgent`
-- **Assignees**: [@denkensk](https://github.com/denkensk), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 11
+# Issue #234: Trigger the movement of workload in ClusterQueue by ns event
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Watch the event of ns and trigger the movement of workload in ClusterQueue with BestFIFO.
@@ -29,62 +33,65 @@ Watch the event of ns and trigger the movement of workload in ClusterQueue with 
 **Why is this needed**:
 https://github.com/kubernetes-sigs/kueue/pull/227#discussion_r854973997_
 
-## Discussion
+## Timeline
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-04-30T20:33:05Z
+- 2022-04-29T04:11:34Z · @denkensk labels: added `kind/feature`
+- 2022-04-30T14:48:46Z · @denkensk referenced in PR [#227](https://github.com/kubernetes-sigs/kueue/pull/227)
+
+### 2022-04-30T20:33:05Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1114049833)
 
 /kind bug
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-04-30T20:33:33Z
+- 2022-04-30T20:33:07Z · @k8s-ci-robot labels: added `kind/bug`
+- 2022-04-30T20:33:33Z · @k8s-ci-robot (bot): @ahg-g: The label(s) `priority/important-critical` cannot be applied, because the repository doesn't have them. · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1114049902)
+- 2022-04-30T20:35:53Z · @ahg-g referenced in issue [#222](https://github.com/kubernetes-sigs/kueue/issues/222)
 
-@ahg-g: The label(s) `priority/important-critical` cannot be applied, because the repository doesn't have them.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1114049898):
-
->/priority important-critical
->
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-05-02T13:39:54Z
+### 2022-05-02T13:39:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1114896121)
 
 /priority critical-urgent
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-05-02T23:02:22Z
+- 2022-05-02T13:39:55Z · @k8s-ci-robot labels: added `priority/critical-urgent`
+
+### 2022-05-02T23:02:22Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1115448661)
 
 /assign
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-05-03T01:04:46Z
+- 2022-05-02T23:02:23Z · @k8s-ci-robot assigned @ahg-g
+
+### 2022-05-03T01:04:46Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1115515282)
 
 Actually @denkensk do you want to take this one?
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2022-05-03T01:10:06Z
+### 2022-05-03T01:10:06Z · @denkensk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1115517519)
 
 Yes, you can assign it to me.  @ahg-g
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-05-03T02:32:59Z
+### 2022-05-03T02:32:59Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1115556116)
 
 /assign @denkensk
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-05-03T02:33:10Z
+- 2022-05-03T02:33:00Z · @k8s-ci-robot assigned @denkensk
+
+### 2022-05-03T02:33:10Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1115556179)
 
 /unassign
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-06-15T10:56:02Z
+- 2022-05-03T02:33:11Z · @k8s-ci-robot unassigned @ahg-g
+
+### 2022-06-15T10:56:02Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1156322248)
 
 @denkensk any progress on this one?
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2022-06-15T12:28:08Z
+### 2022-06-15T12:28:08Z · @denkensk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1156409198)
 
 > @denkensk any progress on this one?
 
 @ahg-g  Sorry. I didn't have enough time last month. Will continue working on this this week.
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-07-15T14:27:20Z
+### 2022-07-15T14:27:20Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/234#issuecomment-1185600711)
 
 /assign
+
+- 2022-07-15T14:27:21Z · @k8s-ci-robot assigned @ahg-g
+- 2022-07-15T17:24:55Z · @ahg-g referenced in PR [#300](https://github.com/kubernetes-sigs/kueue/pull/300)
+- 2022-07-18T18:25:16Z · @k8s-ci-robot closed this (completed)

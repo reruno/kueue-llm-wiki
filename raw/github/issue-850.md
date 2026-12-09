@@ -1,30 +1,34 @@
-# Issue #850: Release v0.3.2
-
-**Summary**: Release v0.3.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/850
-
-**Last updated**: 2023-06-13T15:40:32Z
-
+---
+kind: issue
+number: 850
+title: "Release v0.3.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/850"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-06-13T14:07:01Z
+updated: 2023-06-13T15:40:32Z
+closed: 2023-06-13T15:34:01Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk", "tenzen-y"]
+mentioned: ["alculquicondor", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [853]
+reactions: 2
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-06-13T14:07:01Z
-- **Updated**: 2023-06-13T15:40:32Z
-- **Closed**: 2023-06-13T15:34:01Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 1
+# Issue #850: Release v0.3.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date #851
@@ -54,8 +58,7 @@ Please do not remove items from the checklist
 - [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`. Link: https://groups.google.com/a/kubernetes.io/g/wg-batch/c/yiL9P2vXXhI
 - [x] Update `README.md`, `CHANGELOG`, `site/content/en/installation`, `charts/kueue/Chart.yaml` (`appVersion`) and `chats/kueue/values.yaml` (`controllerManager.manager.image.tag`) in `main` branch: #853
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.3.1`:
@@ -69,8 +72,19 @@ Changes since `v0.3.1`:
 - Fixed preemption to prefer preempting workloads that were more recently admitted. (#845, @stuton)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-13T14:07:24Z
+- 2023-06-13T14:07:01Z · @alculquicondor assigned @alculquicondor
+- 2023-06-13T14:07:02Z · @alculquicondor assigned @denkensk
+- 2023-06-13T14:07:02Z · @alculquicondor assigned @ArangoGutierrez
+- 2023-06-13T14:07:02Z · @alculquicondor assigned @ahg-g
+
+### 2023-06-13T14:07:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/850#issuecomment-1589391277)
 
 /assign @tenzen-y @alculquicondor
+
+- 2023-06-13T14:07:27Z · @k8s-ci-robot assigned @tenzen-y
+- 2023-06-13T14:16:11Z · @alculquicondor referenced in PR [#851](https://github.com/kubernetes-sigs/kueue/pull/851)
+- 2023-06-13T15:07:00Z · @alculquicondor referenced in kubernetes/k8s.io PR [#5406](https://github.com/kubernetes/k8s.io/pull/5406)
+- 2023-06-13T15:07:30Z · @alculquicondor referenced in PR [#853](https://github.com/kubernetes-sigs/kueue/pull/853)
+- 2023-06-13T15:34:02Z · @k8s-ci-robot closed this (completed)

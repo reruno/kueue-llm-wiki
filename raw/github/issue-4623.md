@@ -1,23 +1,29 @@
-# Issue #4623: Flaky test: LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader only
-
-**Summary**: Flaky test: LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader only
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4623
-
-**Last updated**: 2025-08-07T08:34:23Z
-
+---
+kind: issue
+number: 4623
+title: "Flaky test: LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader only"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4623"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-14T17:48:04Z
+updated: 2025-08-07T08:34:23Z
+closed: 2025-08-07T08:31:49Z
+labels: ["kind/bug", "kind/flake", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-14T17:48:04Z
-- **Updated**: 2025-08-07T08:34:23Z
-- **Closed**: 2025-08-07T08:31:49Z
-- **Labels**: `kind/bug`, `kind/flake`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #4623: Flaky test: LeaderWorkerSet integration when LeaderWorkerSet created should admit group with leader only
 
 ## Description
 
@@ -194,72 +200,29 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/leaderwor
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-12T21:20:18Z
+- 2025-03-14T17:48:04Z · @mimowo labels: added `kind/bug`
+- 2025-03-14T17:48:17Z · @mimowo referenced in PR [#4591](https://github.com/kubernetes-sigs/kueue/pull/4591)
+- 2025-06-12T21:20:18Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4623#issuecomment-2968184957)
+- 2025-06-12T21:20:19Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-17T11:30:35Z
+### 2025-06-17T11:30:35Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4623#issuecomment-2979997319)
 
 /kind flake
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-17T11:52:44Z
+- 2025-06-17T11:30:37Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-07-17T11:52:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4623#issuecomment-3083766158)
+- 2025-07-17T11:52:46Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-07T08:31:44Z
+### 2025-08-07T08:31:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4623#issuecomment-3163084683)
 
 /close
 This is likely already fixed (there were many LWS fixes + more resources for e2e tests for CI), let's reopen if it re-occurs.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-07T08:31:49Z
+- 2025-08-07T08:31:49Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4623#issuecomment-3163085231)
+- 2025-08-07T08:31:49Z · @k8s-ci-robot closed this (completed)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4623#issuecomment-3163084683):
-
->/close
->This is likely already fixed (there were many LWS fixes + more resources for e2e tests for CI), let's reopen if it re-occurs.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-07T08:34:23Z
+### 2025-08-07T08:34:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4623#issuecomment-3163095769)
 
 Note that it was reported before https://github.com/kubernetes/test-infra/commit/5d436c9eee155b6db46b2dd291dab0742b2e4863

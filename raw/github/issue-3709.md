@@ -1,31 +1,31 @@
-# Issue #3709: Node has `node.kubernetes.io/not-ready` taint in integration tests even if the Node is ready
-
-**Summary**: Node has `node.kubernetes.io/not-ready` taint in integration tests even if the Node is ready
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3709
-
-**Last updated**: 2024-12-04T12:15:03Z
-
+---
+kind: issue
+number: 3709
+title: "Node has `node.kubernetes.io/not-ready` taint in integration tests even if the Node is ready"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3709"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-12-02T16:16:14Z
+updated: 2024-12-04T12:15:03Z
+closed: 2024-12-04T12:15:03Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3732]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-12-02T16:16:14Z
-- **Updated**: 2024-12-04T12:15:03Z
-- **Closed**: 2024-12-04T12:15:03Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #3709: Node has `node.kubernetes.io/not-ready` taint in integration tests even if the Node is ready
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 In the integration tests nodes have `node.kubernetes.io/not-ready` taint even if in their status `Ready` condition is set to `true` 
@@ -48,18 +48,25 @@ I believe we should add util function that removes the taint based on `Ready` co
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-02T16:16:27Z
+- 2024-12-02T16:16:14Z · @PBundyra labels: added `kind/bug`
+
+### 2024-12-02T16:16:27Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3709#issuecomment-2511999541)
 
 /cc @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-04T08:27:12Z
+### 2024-12-04T08:27:12Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3709#issuecomment-2516529219)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-04T08:29:12Z
+- 2024-12-04T08:27:14Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-12-04T08:29:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3709#issuecomment-2516534561)
 
 > I believe we should add util function that removes the taint based on Ready condition
 
 Or a function `createNode` which does 3 things: (1) creates the node, (2) updates status based on the object, (3) removes the taint if the node is Ready
+
+- 2024-12-04T10:37:31Z · @mbobrovskyi referenced in PR [#3732](https://github.com/kubernetes-sigs/kueue/pull/3732)
+- 2024-12-04T12:15:03Z · @k8s-ci-robot closed this (completed)

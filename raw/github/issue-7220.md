@@ -1,23 +1,29 @@
-# Issue #7220: Support larger workloads in TAS
-
-**Summary**: Support larger workloads in TAS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7220
-
-**Last updated**: 2025-11-17T11:13:42Z
-
+---
+kind: issue
+number: 7220
+title: "Support larger workloads in TAS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7220"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-09T17:27:45Z
+updated: 2025-11-17T11:13:42Z
+closed: 2025-11-17T11:13:42Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["olekzabl"]
+participants: ["mimowo", "mwielgus", "OguzPastirmaci", "olekzabl"]
+mentioned: ["mwielgus", "mwysokin", "olekzabl", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7544, 7697]
+reactions: 0
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-09T17:27:45Z
-- **Updated**: 2025-11-17T11:13:42Z
-- **Closed**: 2025-11-17T11:13:42Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@olekzabl](https://github.com/olekzabl)
-- **Comments**: 19
+# Issue #7220: Support larger workloads in TAS
 
 ## Description
 
@@ -68,13 +74,15 @@ One consideration is also that if the lowest topology domain is not `kubernetes.
 
 To support workloads spanning 40k+ nodes.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-09T17:28:01Z
+- 2025-10-09T17:27:47Z · @mimowo labels: added `kind/feature`
+
+### 2025-10-09T17:28:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3386864479)
 
 cc @mwysokin @mwielgus @olekzabl @tenzen-y
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-09T21:15:19Z
+### 2025-10-09T21:15:19Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3387511988)
 
 This looks great!
 
@@ -117,7 +125,7 @@ Three naive questions, if I may:
 3. Can the counts be stored as numbers, unquoted? \
     (That'd be a minor gain, but still, +2.3k nodes in the original proposal, and +7.5k in the "per-prefix" variant)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T05:57:04Z
+### 2025-10-10T05:57:04Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388392100)
 
 > Whichever format of topologyAssignment we pick, we could then theoretically improve by storing a GZIPped string.
 > I'm guessing that's not preferred - but I'm curious to learn why?
@@ -151,7 +159,7 @@ What we could do maybe is to have a generic mechanism like "longestCommonNodeNam
 
 I don't think they can, we don't control the serialization scheme between kube-apiserver and ETCd.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-10T08:27:54Z
+### 2025-10-10T08:27:54Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388849487)
 
 > > I understand the prefix length may be vendor-dependent; I'm hoping it should be acceptably easy to discover it automatically in Kueue code.
 > 
@@ -185,7 +193,7 @@ Hmm, aren't they unquoted in the current representation? \
 `Count` is [officially](https://github.com/kubernetes-sigs/kueue/blob/baf4c2392c60c13780b554d375c8fdb87c1d2f59/apis/kueue/v1beta1/workload_types.go#L298) an int32. \
 And in your initial example (of the current format), there is `"count": 1`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T08:36:41Z
+### 2025-10-10T08:36:41Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388888382)
 
 > Yes, more like this. (Did you imagine sth like I described above, or sth different?)
 
@@ -195,18 +203,20 @@ I imagined the simple "longestCommonNodeNamePrefix" across all nodeNames, inspir
 
 Oh, I think they are indeed unquoted, and this is my mistake in the original issue description, when I wrote `"counts": ["3","2"]`. However, this is what I **think**, and I might be wrong (haven't checked). To be absolutely sure it would be good to try to see the actual traffic by increasing the log level to 10 for API server and etcd. IIRC this should log the entire requests.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-10T08:45:02Z
+### 2025-10-10T08:45:02Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388917536)
 
 For now, I checked that `kubectl get workload xxxxx -o json` returns `"count": 1` there. \
 But if you say that's not enough to check, I'll trust you.
 
 In fact, I guess we'd anyway define the new `Counts` field to be `[]int32`, and then an actual verification whether these internally end up quoted or unquoted won't be very urgent.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-10T08:54:43Z
+### 2025-10-10T08:54:43Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388951819)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T08:56:08Z
+- 2025-10-10T08:54:45Z · @k8s-ci-robot assigned @olekzabl
+
+### 2025-10-10T08:56:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388958062)
 
 Yes, checking the counts is not urgent, it is not a deal breaker for any of the approaches anyway.
 
@@ -224,13 +234,13 @@ As for (3.) I think it is realistically, more likely, for the largest clusters t
 
 EDIT: at the moment I'm mostly hesitant between (1.) and (2.)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T09:00:56Z
+### 2025-10-10T09:00:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388972312)
 
 Importantly, for the context, in the k8s workload using string format for representation of arrays isn't unheard of, For example k8s Job is using string compact representation for indexes: https://github.com/kubernetes/kubernetes/blob/ee1ff4866e30ac3685da3e007979b0e9ab7651a6/pkg/apis/batch/types.go#L275-L289
 
 The motivation is very similar: compact format to avoid using "slices" and to push boundaries on the size of supported number of indexes.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-10T09:01:51Z
+### 2025-10-10T09:01:51Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3388975113)
 
 > As for (3.) I think it is realistically, more likely, for the largest clusters that the most efficient prefix is just the "clusterName", because multiple nodePools can be in use. So, it wouldn't give much compared to (1.) for users who are determined to push boundaries and name their clusters just one letter :).
 
@@ -238,7 +248,7 @@ Please note that my proposal [here](https://github.com/kubernetes-sigs/kueue/iss
 That way, it can noticeably help even when a user has multiple node pools (e.g. I considered 2300 node pools in my example calculations), _and_ 1-character cluster names. \
 (And then, it'd help even more if they have less node pools, or longer cluster names).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T09:15:59Z
+### 2025-10-10T09:15:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3389021146)
 
 > Please note that my proposal https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3387511988 goes beyond "one common prefix", to "multiple common prefixes".
 
@@ -246,7 +256,7 @@ Ah I see, clever.
 
 While we cannot check all vendors, and on-prem naming strategies, if we choose this approach we should check other strategies outside of gke, so that we don't over-optimize for a specific vendor.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-13T07:55:42Z
+### 2025-10-13T07:55:42Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3396293336)
 
 I tried to check this quickly for AWS & Azure.
 
@@ -257,15 +267,17 @@ Moreover, in both these cases (unlike in GKE), the optimal prefix/suffix lengths
 
 So the approach still seems to generally make sense - but I'd need to think how to adjust in detail.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-13T07:59:42Z
+### 2025-10-13T07:59:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3396304662)
 
 Yes, if we go this way we should rather be optimizing both prefixes and suffixes, but there is also a trade off between complexity of the solution and the size of supported workloads. Once we explore all the options more, another summary would be helpful.
 
-### Comment by [@mwielgus](https://github.com/mwielgus) — 2025-10-13T11:55:21Z
+### 2025-10-13T11:55:21Z · @mwielgus commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3397211018)
 
 In V1 the structure should support arbitrary large workloads. As we agreed to pass official Kuberntes review for V1, the API should rather avoid temporary hacks or be incompatible with standard Kuberentes tools. GZIP or anything like that should rather be used as a last resort. I wouldn't completely rule out TopologyAssignentSlices. TBH, they are the cleanest, but I understand that this option may require more work.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-13T15:04:41Z
+- 2025-10-13T12:34:52Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+
+### 2025-10-13T15:04:41Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3397899583)
 
 It might be good to advise a k8s API reviewer on that one. 
 
@@ -278,34 +290,32 @@ Finally, since they increase complexity if we are to finish for 0.15 we need to 
 
 EDIT: If TAS needs to support arbitrarily large workloads say 100k nodes then slices seem the only viable option. Still maybe that could come in V1 as an incremental addition as extraTopologySlices and for now we could push boundaries to 40k nodes or so within the single Workload
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-13T15:45:35Z
+### 2025-10-13T15:45:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3398060971)
 
 For context, this KEP may help a little bit with the current API https://github.com/kubernetes/enhancements/tree/master/keps/sig-api-machinery/4222-cbor-serializer, by reducing the overhead size, I'm not totally sure what is the impact though "in practice", one would need to perform an experiment.
 
-### Comment by [@OguzPastirmaci](https://github.com/OguzPastirmaci) — 2025-10-16T22:11:47Z
+### 2025-10-16T22:11:47Z · @OguzPastirmaci commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3413025542)
 
 To add a data point from Oracle Cloud for prefixes, here's how it works with managed node pools: https://docs.oracle.com/en-us/iaas/Content/ContEng/Reference/contenggeneratednodenames.htm
 
 We also have self-managed node pools, though. And for those it's up to the customer to decide how they want to name the nodes.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-17T10:20:51Z
+- 2025-10-17T13:20:06Z · @kannon92 referenced in PR [#7283](https://github.com/kubernetes-sigs/kueue/pull/7283)
+- 2025-10-28T13:49:24Z · @olekzabl referenced in PR [#7419](https://github.com/kubernetes-sigs/kueue/pull/7419)
+- 2025-10-31T08:37:24Z · @mimowo referenced in issue [#7113](https://github.com/kubernetes-sigs/kueue/issues/7113)
+- 2025-11-05T15:46:39Z · @olekzabl referenced in PR [#7544](https://github.com/kubernetes-sigs/kueue/pull/7544)
+- 2025-11-12T23:57:40Z · @olekzabl referenced in kubernetes/org issue [#5977](https://github.com/kubernetes/org/issues/5977)
+- 2025-11-14T09:25:47Z · @k8s-ci-robot closed this (completed)
+- 2025-11-17T10:20:03Z · @olekzabl referenced in PR [#7697](https://github.com/kubernetes-sigs/kueue/pull/7697)
+
+### 2025-11-17T10:20:51Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3540983291)
 
 For clarity, let me
 /reopen
 this until #7697 is merged.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-17T10:20:57Z
-
-@olekzabl: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3540983291):
-
->For clarity, let me
->/reopen
->this until #7697 is merged.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-17T10:20:56Z · @k8s-ci-robot reopened this
+- 2025-11-17T10:20:57Z · @k8s-ci-robot (bot): @olekzabl: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7220#issuecomment-3540983747)
+- 2025-11-17T11:13:42Z · @k8s-ci-robot closed this (completed)
+- 2026-08-19T12:50:30Z · @kshalot referenced in PR [#14554](https://github.com/kubernetes-sigs/kueue/pull/14554)
+- 2026-09-04T01:34:46Z · @OguzPastirmaci referenced in kubernetes/org issue [#6608](https://github.com/kubernetes/org/issues/6608)

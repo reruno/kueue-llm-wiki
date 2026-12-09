@@ -1,30 +1,31 @@
-# Issue #5864: [Flake] Preemption integration test failed due to invalid cleanup
-
-**Summary**: [Flake] Preemption integration test failed due to invalid cleanup
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5864
-
-**Last updated**: 2025-07-03T12:39:27Z
-
+---
+kind: issue
+number: 5864
+title: "[Flake] Preemption integration test failed due to invalid cleanup"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5864"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-07-03T11:23:02Z
+updated: 2025-07-03T12:39:27Z
+closed: 2025-07-03T12:39:27Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5867]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-07-03T11:23:02Z
-- **Updated**: 2025-07-03T12:39:27Z
-- **Closed**: 2025-07-03T12:39:27Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #5864: [Flake] Preemption integration test failed due to invalid cleanup
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 Integration test failed:
@@ -47,8 +48,14 @@ No failure
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-07-03T11:23:08Z
+- 2025-07-03T11:23:03Z · @PBundyra labels: added `kind/bug`
+
+### 2025-07-03T11:23:08Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5864#issuecomment-3031907516)
 
 /kind flake
+
+- 2025-07-03T11:23:11Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-07-03T11:48:35Z · @PBundyra referenced in PR [#5867](https://github.com/kubernetes-sigs/kueue/pull/5867)
+- 2025-07-03T12:39:27Z · @k8s-ci-robot closed this (completed)

@@ -1,30 +1,34 @@
-# Issue #5265: Release v0.12.0
-
-**Summary**: Release v0.12.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5265
-
-**Last updated**: 2025-05-27T12:14:30Z
-
+---
+kind: issue
+number: 5265
+title: "Release v0.12.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5265"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-16T06:42:48Z
+updated: 2025-05-27T12:14:30Z
+closed: 2025-05-27T12:14:30Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["dgrove-oss", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["akram", "dgrove-oss", "gabesaba", "kannon92", "mwielgus", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-16T06:42:48Z
-- **Updated**: 2025-05-27T12:14:30Z
-- **Closed**: 2025-05-27T12:14:30Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 13
+# Issue #5265: Release v0.12.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/5367
   - [x] Cherry-pick the pull request onto the `website` branch
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] For a major or minor release, prepare the repo for the next version:
   - [x] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -85,8 +89,7 @@ Please do not remove items from the checklist
   - [x] Drop CI Jobs for testing the out-of-support branch:
         https://github.com/kubernetes/test-infra/pull/34858
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.11.0`:
@@ -189,13 +192,16 @@ Changes since `v0.11.0`:
 - Remove deprecated KeepQuotaForProvReqRetry feature gate. (#5030, @mbobrovskyi)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-16T10:11:02Z
+- 2025-05-16T06:42:48Z · @mimowo assigned @mimowo
+- 2025-05-16T06:42:48Z · @mimowo assigned @tenzen-y
+
+### 2025-05-16T10:11:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2886285864)
 
 LGTM
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-16T16:33:54Z
+### 2025-05-16T16:33:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2887194954)
 
 Folks, we have RC0 just released, please test as much as possible: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.12.0-rc.0. Sanity check:
 ```
@@ -208,31 +214,33 @@ We already identified issues with @tenzen-y in the release of KueueViz which con
 
 cc @tenzen-y @gabesaba  @mwysokin @mwielgus @dgrove-oss @kannon92 @PBundyra @akram
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-05-16T19:43:29Z
+- 2025-05-16T16:34:58Z · @mimowo referenced in issue [#5002](https://github.com/kubernetes-sigs/kueue/issues/5002)
+
+### 2025-05-16T19:43:29Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2887545436)
 
 Successful run of AppWrapper CI with kueue 0.12.0-rc.0 deployed: https://github.com/project-codeflare/appwrapper/pull/354
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-19T12:36:59Z
+### 2025-05-19T12:36:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2890855242)
 
 We have rc1, with fixed tagging for KueueViz (or at least I think so): https://github.com/kubernetes-sigs/kueue/releases/tag/v0.12.0-rc.1
 
 Please test as much as possible, especially KueueViz as the release process is written from scratch for it. cc @akram @kannon92
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-19T13:17:13Z
+### 2025-05-19T13:17:13Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2891004314)
 
 What is the test process for a rc1?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-19T13:21:02Z
+### 2025-05-19T13:21:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2891016364)
 
 > What is the test process for a rc1?
 
 There is no official test process as of now. I think it would be nice if the contributors for specific features (like KueueViz) cover the new features. I'm thinking about KueueViz particularly, because this is totally new in this release.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-20T13:38:13Z
+### 2025-05-20T13:38:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2894448647)
 
 we will probably move the full release for Friday. Let me know if there are any objections. Until then I will publish new release candidates.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-21T05:33:44Z
+### 2025-05-21T05:33:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2896655466)
 
 We have RC2: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.12.0-rc.2 with Helm charts published under correct tag (PTAL):
 ```
@@ -241,27 +249,32 @@ Pulled: us-central1-docker.pkg.dev/k8s-staging-images/kueue/charts/kueue:0.12.0-
 Digest: sha256:7e6710497e30e7899554167eaad75a358899b103b76ca3ed9588b4850de425a6
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-22T09:22:10Z
+### 2025-05-22T09:22:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2900505723)
 
 We have [RC3](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.12.0-rc.3) including https://github.com/kubernetes-sigs/kueue/issues/5266. 
 
 At the moment https://github.com/kubernetes-sigs/kueue/issues/5230 is the last feature I'm aware that would be good to include in the release, plus the bugfix: https://github.com/kubernetes-sigs/kueue/pull/5276
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-23T16:37:01Z
+### 2025-05-23T16:37:01Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2905059207)
 
 This can go in as a cherry-pick but I think https://github.com/kubernetes-sigs/kueue/pull/5330 should be included in v0.12.0.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-26T14:22:07Z
+### 2025-05-26T14:22:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2909916606)
 
 Latest diff of release notes: https://www.diffchecker.com/0AVMTrMM/
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-26T14:24:25Z
+### 2025-05-26T14:24:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2909922627)
 
 > Latest diff of release notes: https://www.diffchecker.com/0AVMTrMM/
 
 LGTM, thanks
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-26T18:00:12Z
+- 2025-05-26T15:12:25Z · @mimowo referenced in PR [#5356](https://github.com/kubernetes-sigs/kueue/pull/5356)
+- 2025-05-26T15:56:48Z · @mimowo referenced in kubernetes/k8s.io PR [#8134](https://github.com/kubernetes/k8s.io/pull/8134)
+- 2025-05-26T16:40:59Z · @mimowo referenced in PR [#5363](https://github.com/kubernetes-sigs/kueue/pull/5363)
+- 2025-05-26T17:50:24Z · @mimowo referenced in PR [#5367](https://github.com/kubernetes-sigs/kueue/pull/5367)
+
+### 2025-05-26T18:00:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5265#issuecomment-2910365931)
 
 We have the 0.12.0 release ready, sanity checks:
 
@@ -279,3 +292,8 @@ Pulled: registry.k8s.io/kueue/charts/kueue:0.12.0
           image: 'registry.k8s.io/kueue/kueue/kueueviz-frontend:v0.12.0'
         image: "registry.k8s.io/kueue/kueue:v0.12.0"
 ```
+
+- 2025-05-27T06:39:50Z · @mimowo referenced in kubernetes/test-infra PR [#34857](https://github.com/kubernetes/test-infra/pull/34857)
+- 2025-05-27T07:07:38Z · @mimowo referenced in kubernetes/test-infra PR [#34858](https://github.com/kubernetes/test-infra/pull/34858)
+- 2025-05-27T12:14:30Z · @mimowo closed this (completed)
+- 2026-10-15T23:20:15Z · @HsiuChuanHsu referenced in issue [#5145](https://github.com/kubernetes-sigs/kueue/issues/5145)

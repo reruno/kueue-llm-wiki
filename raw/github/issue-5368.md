@@ -1,23 +1,29 @@
-# Issue #5368: Fix the GitVersion reported by Kueue to only contain tag
-
-**Summary**: Fix the GitVersion reported by Kueue to only contain tag
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5368
-
-**Last updated**: 2025-06-04T12:58:38Z
-
+---
+kind: issue
+number: 5368
+title: "Fix the GitVersion reported by Kueue to only contain tag"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5368"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-26T17:54:01Z
+updated: 2025-06-04T12:58:38Z
+closed: 2025-06-04T12:58:38Z
+labels: ["kind/bug", "kind/regression"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5370]
+reactions: 2
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-26T17:54:01Z
-- **Updated**: 2025-06-04T12:58:38Z
-- **Closed**: 2025-06-04T12:58:38Z
-- **Labels**: `kind/bug`, `kind/regression`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 6
+# Issue #5368: Fix the GitVersion reported by Kueue to only contain tag
 
 ## Description
 
@@ -38,9 +44,11 @@ Run
 {"level":"info","ts":"2025-05-26T17:52:32.290482621Z","logger":"setup","caller":"kueue/main.go:146","msg":"Initializing","gitVersion":"v20250526-v0.12.0","gitCommit":"b4306accba45a46b19c1aecc014de269dfeb9e13"}
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-26T17:54:32Z
+- 2025-05-26T17:54:03Z · @mimowo labels: added `kind/bug`
+
+### 2025-05-26T17:54:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5368#issuecomment-2910358387)
 
 /kind regression 
 since it was ok in 0.11.5
@@ -50,26 +58,32 @@ since it was ok in 0.11.5
 {"level":"info","ts":"2025-05-26T17:53:28.426163811Z","logger":"setup","caller":"kueue/main.go:146","msg":"Initializing","gitVersion":"v0.11.5","gitCommit":"7a3498f047900c8a66ac3f86fb4248cbca1edc5c"}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-26T17:54:42Z
+- 2025-05-26T17:54:34Z · @k8s-ci-robot labels: added `kind/regression`
+
+### 2025-05-26T17:54:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5368#issuecomment-2910358626)
 
 cc @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-27T05:38:40Z
+- 2025-05-26T18:00:13Z · @mimowo referenced in issue [#5265](https://github.com/kubernetes-sigs/kueue/issues/5265)
+
+### 2025-05-27T05:38:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5368#issuecomment-2911164116)
 
 I think this is the PR causing the regression https://github.com/kubernetes-sigs/kueue/pull/5210/files 
 
 let me assign tentatively, I think we can fix it and simplify the release flow
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-27T05:55:02Z
+- 2025-05-27T05:38:43Z · @k8s-ci-robot assigned @mimowo
+
+### 2025-05-27T05:55:02Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5368#issuecomment-2911196856)
 
 I think this happens because we're setting environment variables in `cloudbuild.yaml` using the format `vYYYYMMDD-hash` https://github.com/kubernetes-sigs/kueue/blob/main/cloudbuild.yaml#L15-L23  and it's replacing the tag with the new changes from https://github.com/kubernetes-sigs/kueue/pull/5210.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-27T06:02:25Z
+### 2025-05-27T06:02:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5368#issuecomment-2911209871)
 
 Yes, I don't think we even want the cloud build variable at all. it makes reasoning really hard because GIT_TAG is different locally and on CI. The local git command ( `git describe --tags --dirty --always`, used in Makefile as fallback) already generates unique tag so I don't see any reason for using the cloudbuild variable
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-27T06:31:43Z
+### 2025-05-27T06:31:43Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5368#issuecomment-2911270234)
 
 Just to confirm that the `kueuectl` version is correct.
 
@@ -80,3 +94,6 @@ $ ./kubectl-kueue-darwin-arm64 version
 Client Version: v0.12.0
 Kueue Controller Manager Image: us-central1-docker.pkg.dev/k8s-staging-images/kueue/kueue:v0.12.0
 ```
+
+- 2025-05-27T07:23:57Z · @mbobrovskyi referenced in PR [#5370](https://github.com/kubernetes-sigs/kueue/pull/5370)
+- 2025-06-04T12:58:38Z · @k8s-ci-robot closed this (completed)

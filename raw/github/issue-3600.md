@@ -1,23 +1,29 @@
-# Issue #3600: [multiKueue flakes] Creating a multikueue admission check Should run a job on worker if admitted
-
-**Summary**: [multiKueue flakes] Creating a multikueue admission check Should run a job on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3600
-
-**Last updated**: 2024-12-03T11:13:41Z
-
+---
+kind: issue
+number: 3600
+title: "[multiKueue flakes] Creating a multikueue admission check Should run a job on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3600"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-20T10:11:03Z
+updated: 2024-12-03T11:13:41Z
+closed: 2024-12-03T11:13:06Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi", "IrvingMg"]
+participants: ["IrvingMg", "mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-20T10:11:03Z
-- **Updated**: 2024-12-03T11:13:41Z
-- **Closed**: 2024-12-03T11:13:06Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi), [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 5
+# Issue #3600: [multiKueue flakes] Creating a multikueue admission check Should run a job on worker if admitted
 
 ## Description
 
@@ -51,39 +57,37 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/multikueue/e2e_test.go:
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-20T10:11:13Z
+- 2024-11-20T10:11:03Z · @mimowo labels: added `kind/bug`
+- 2024-11-20T10:11:07Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-11-20T10:11:13Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3600#issuecomment-2488154093)
 
 cc @mszadkow @mbobrovskyi 
 PTAL
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-11-21T10:51:32Z
+- 2024-11-20T10:12:21Z · @mimowo referenced in PR [#3591](https://github.com/kubernetes-sigs/kueue/pull/3591)
+
+### 2024-11-21T10:51:32Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3600#issuecomment-2490782815)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-02T15:18:06Z
+- 2024-11-21T10:51:35Z · @k8s-ci-robot assigned @IrvingMg
+- 2024-11-27T09:32:05Z · @IrvingMg referenced in issue [#3664](https://github.com/kubernetes-sigs/kueue/issues/3664)
+- 2024-11-28T17:31:14Z · @IrvingMg referenced in PR [#3685](https://github.com/kubernetes-sigs/kueue/pull/3685)
+
+### 2024-12-02T15:18:06Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3600#issuecomment-2511818513)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-03T11:13:01Z
+- 2024-12-02T15:18:10Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-12-03T11:13:01Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3600#issuecomment-2514252013)
 
 /close 
 
 Due to duplicate of https://github.com/kubernetes-sigs/kueue/issues/3581
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-03T11:13:07Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3600#issuecomment-2514252013):
-
->/close 
->
->Due to duplicate of https://github.com/kubernetes-sigs/kueue/issues/3600
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-12-03T11:13:06Z · @k8s-ci-robot closed this (completed)
+- 2024-12-03T11:13:07Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3600#issuecomment-2514252175)

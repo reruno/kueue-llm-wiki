@@ -1,27 +1,31 @@
-# Issue #2324: Support ClusterQueues defining DWS flavors
-
-**Summary**: Support ClusterQueues defining DWS flavors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2324
-
-**Last updated**: 2024-05-29T19:24:35Z
-
+---
+kind: issue
+number: 2324
+title: "Support ClusterQueues defining DWS flavors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2324"
+state: closed
+state_reason: completed
+author: colinjc
+author_association: NONE
+created: 2024-05-29T18:29:23Z
+updated: 2024-05-29T19:24:35Z
+closed: 2024-05-29T19:19:14Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "colinjc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@colinjc](https://github.com/colinjc)
-- **Created**: 2024-05-29T18:29:23Z
-- **Updated**: 2024-05-29T19:24:35Z
-- **Closed**: 2024-05-29T19:19:14Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #2324: Support ClusterQueues defining DWS flavors
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,9 +45,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-29T19:19:11Z
+- 2024-05-29T18:29:23Z · @colinjc labels: added `kind/feature`
+
+### 2024-05-29T19:19:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2324#issuecomment-2138102081)
 
 This is already supported in the upcoming release of Kueue v0.7.
 
@@ -51,24 +57,9 @@ Please give us one or two days to release. We are just finishing up some documen
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-05-29T19:19:15Z
+- 2024-05-29T19:19:14Z · @k8s-ci-robot closed this (completed)
+- 2024-05-29T19:19:15Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2324#issuecomment-2138102169)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2324#issuecomment-2138102081):
-
->This is already supported in the upcoming release of Kueue v0.7.
->
->Please give us one or two days to release. We are just finishing up some documentation #2305
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-29T19:24:34Z
+### 2024-05-29T19:24:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2324#issuecomment-2138110647)
 
 BTW, this was the original issue #1432

@@ -1,27 +1,31 @@
-# Issue #998: Hierarchical Quota
-
-**Summary**: Hierarchical Quota
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/998
-
-**Last updated**: 2023-07-18T16:49:39Z
-
+---
+kind: issue
+number: 998
+title: "Hierarchical Quota"
+url: "https://github.com/kubernetes-sigs/kueue/issues/998"
+state: closed
+state_reason: completed
+author: "ahg-g"
+author_association: MEMBER
+created: 2023-07-18T16:30:59Z
+updated: 2023-07-18T16:49:39Z
+closed: 2023-07-18T16:49:38Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["ahg-g", "alculquicondor", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ahg-g](https://github.com/ahg-g)
-- **Created**: 2023-07-18T16:30:59Z
-- **Updated**: 2023-07-18T16:49:39Z
-- **Closed**: 2023-07-18T16:49:38Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #998: Hierarchical Quota
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,26 +45,18 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-07-18T16:34:18Z
+- 2023-07-18T16:30:59Z · @ahg-g labels: added `kind/feature`
+
+### 2023-07-18T16:34:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/998#issuecomment-1640560599)
 
 Is this the same as #79?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-07-18T16:49:35Z
+### 2023-07-18T16:49:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/998#issuecomment-1640580870)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-07-18T16:49:39Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/998#issuecomment-1640580870):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-07-18T16:49:39Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/998#issuecomment-1640581017)
+- 2023-07-18T16:49:39Z · @k8s-ci-robot closed this (completed)
+- 2024-01-31T17:48:21Z · @alculquicondor referenced in issue [#1677](https://github.com/kubernetes-sigs/kueue/issues/1677)

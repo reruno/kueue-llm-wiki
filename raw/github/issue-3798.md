@@ -1,31 +1,31 @@
-# Issue #3798: Upgrade to react 19 by dependabot broke kueue-viz frontend
-
-**Summary**: Upgrade to react 19 by dependabot broke kueue-viz frontend
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3798
-
-**Last updated**: 2024-12-10T17:54:04Z
-
+---
+kind: issue
+number: 3798
+title: "Upgrade to react 19 by dependabot broke kueue-viz frontend"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3798"
+state: closed
+state_reason: completed
+author: akram
+author_association: MEMBER
+created: 2024-12-10T16:07:45Z
+updated: 2024-12-10T17:54:04Z
+closed: 2024-12-10T17:54:04Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["akram"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3799]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@akram](https://github.com/akram)
-- **Created**: 2024-12-10T16:07:45Z
-- **Updated**: 2024-12-10T17:54:04Z
-- **Closed**: 2024-12-10T17:54:04Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #3798: Upgrade to react 19 by dependabot broke kueue-viz frontend
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Upgrade to react 19 by dependabot broke kueue-viz frontend
@@ -43,3 +43,9 @@ Build the app, a blank screen only will show
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2024-12-10T16:07:45Z · @akram labels: added `kind/bug`
+- 2024-12-10T16:08:46Z · @akram referenced in PR [#3799](https://github.com/kubernetes-sigs/kueue/pull/3799)
+- 2024-12-10T17:54:04Z · @k8s-ci-robot closed this (completed)

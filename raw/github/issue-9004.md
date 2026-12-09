@@ -1,30 +1,31 @@
-# Issue #9004: [Flaky] Topology Aware Scheduling when Single TAS Resource Flavor when Nodes are created before test with rack being the lowest level [It] should respect TAS usage by admitted workloads after reboot; second workload created before reboot
-
-**Summary**: [Flaky] Topology Aware Scheduling when Single TAS Resource Flavor when Nodes are created before test with rack being the lowest level [It] should respect TAS usage by admitted workloads after reboot; second workload created before reboot
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9004
-
-**Last updated**: 2026-02-09T11:35:26Z
-
+---
+kind: issue
+number: 9004
+title: "[Flaky] Topology Aware Scheduling when Single TAS Resource Flavor when Nodes are created before test with rack being the lowest level [It] should respect TAS usage by admitted workloads after reboot; second workload created before reboot"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9004"
+state: closed
+state_reason: completed
+author: "IrvingMg"
+author_association: MEMBER
+created: 2026-02-05T12:06:45Z
+updated: 2026-02-09T11:35:26Z
+closed: 2026-02-09T11:35:25Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["IrvingMg", "mimowo", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9029]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@IrvingMg](https://github.com/IrvingMg)
-- **Created**: 2026-02-05T12:06:45Z
-- **Updated**: 2026-02-09T11:35:26Z
-- **Closed**: 2026-02-09T11:35:25Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 3
+# Issue #9004: [Flaky] Topology Aware Scheduling when Single TAS Resource Flavor when Nodes are created before test with rack being the lowest level [It] should respect TAS usage by admitted workloads after reboot; second workload created before reboot
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -61,13 +62,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-06T04:06:11Z
+- 2026-02-05T12:06:47Z · @IrvingMg labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-06T04:06:11Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9004#issuecomment-3857842790)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T14:00:25Z
+- 2026-02-06T04:06:14Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-02-06T13:29:53Z · @sohankunkerkar referenced in PR [#9029](https://github.com/kubernetes-sigs/kueue/pull/9029)
+
+### 2026-02-06T14:00:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9004#issuecomment-3860648878)
 
 actually I was aware of the issue, this is why I put this hack
 ```golang
@@ -88,10 +94,12 @@ Now, it is not a "big deal" issue, beacuse on a real producation system there wi
 
 Still, feel free to solve it properly, but then let's confirm the fix is working.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-06T16:45:17Z
+### 2026-02-06T16:45:17Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9004#issuecomment-3861451733)
 
 >Now, it is not a "big deal" issue, beacuse on a real producation system there will be many workloads, so some will trigger scheduling for sure. So we can as well just plumb the tests with the approach by calling QueueInadmissibleWorkloads as done in "non-TAS pod terminates, releasing capacity".
 
 > Still, feel free to solve it properly, but then let's confirm the fix is working.
 
 Ah, thanks for the background. Now it makes complete sense. I’d still lean toward fixing this the right way.
+
+- 2026-02-09T11:35:26Z · @k8s-ci-robot closed this (completed)

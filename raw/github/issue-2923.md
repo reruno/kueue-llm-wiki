@@ -1,31 +1,31 @@
-# Issue #2923: Broken preemption on TFJob with non default `runPolicy.ttlSecondsAfterFinished`
-
-**Summary**: Broken preemption on TFJob with non default `runPolicy.ttlSecondsAfterFinished`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2923
-
-**Last updated**: 2024-08-28T12:29:05Z
-
+---
+kind: issue
+number: 2923
+title: "Broken preemption on TFJob with non default `runPolicy.ttlSecondsAfterFinished`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2923"
+state: closed
+state_reason: not_planned
+author: mszadkow
+author_association: MEMBER
+created: 2024-08-28T11:10:01Z
+updated: 2024-08-28T12:29:05Z
+closed: 2024-08-28T12:29:04Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mszadkow"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@mszadkow](https://github.com/mszadkow)
-- **Created**: 2024-08-28T11:10:01Z
-- **Updated**: 2024-08-28T12:29:05Z
-- **Closed**: 2024-08-28T12:29:04Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #2923: Broken preemption on TFJob with non default `runPolicy.ttlSecondsAfterFinished`
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Preemption of TFJob is not done properly and keep the job in Running condition.
@@ -62,7 +62,6 @@ That prevents other jobs to pick up and run.
 
 ```
 
-
 **What you expected to happen**:
 Preempted TFJob status should be Suspended and there should be no active replicas.
 
@@ -95,7 +94,6 @@ Preempted TFJob status should be Suspended and there should be no active replica
 Create TFJob first and any other Job with higher priority as  second  to trigger a preemption.
 TFJob has to have the `runPolicy.ttlSecondsAfterFinished` set above 0.
 
-
 **Anything else we need to know?**:
 
 **Environment**:
@@ -107,12 +105,18 @@ TFJob has to have the `runPolicy.ttlSecondsAfterFinished` set above 0.
 - Install tools:
 - Others: Kubeflow v1.8.0
 
-## Discussion
+## Timeline
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-08-28T11:59:31Z
+- 2024-08-28T11:10:01Z · @mszadkow labels: added `kind/bug`
+
+### 2024-08-28T11:59:31Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2923#issuecomment-2315131188)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-08-28T12:29:05Z
+- 2024-08-28T11:59:33Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-08-28T12:29:05Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2923#issuecomment-2315190203)
 
 Wrong component, was destined for Kubeflow Training-Operator - https://github.com/kubeflow/training-operator/issues/2239
+
+- 2024-08-28T12:29:05Z · @mszadkow closed this (not_planned)

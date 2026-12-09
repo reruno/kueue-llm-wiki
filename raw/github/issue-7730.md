@@ -1,23 +1,29 @@
-# Issue #7730: pull-kueue-verify-main and pull-kueue-test-e2e-kueueviz-main are failing due to cypress download
-
-**Summary**: pull-kueue-verify-main and pull-kueue-test-e2e-kueueviz-main are failing due to cypress download
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7730
-
-**Last updated**: 2025-11-18T19:11:41Z
-
+---
+kind: issue
+number: 7730
+title: "pull-kueue-verify-main and pull-kueue-test-e2e-kueueviz-main are failing due to cypress download"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7730"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-18T16:22:09Z
+updated: 2025-11-18T19:11:41Z
+closed: 2025-11-18T19:11:41Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7738]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-18T16:22:09Z
-- **Updated**: 2025-11-18T19:11:41Z
-- **Closed**: 2025-11-18T19:11:41Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 5
+# Issue #7730: pull-kueue-verify-main and pull-kueue-test-e2e-kueueviz-main are failing due to cypress download
 
 ## Description
 
@@ -63,29 +69,38 @@ make: *** [Makefile:270: npm-depcheck] Error 1
 + set +o xtrace
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T16:22:45Z
+- 2025-11-18T16:22:11Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-18T16:22:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7730#issuecomment-3548467651)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T16:30:17Z
+- 2025-11-18T16:22:47Z · @k8s-ci-robot assigned @mimowo
+- 2025-11-18T16:28:51Z · @mimowo referenced in PR [#7731](https://github.com/kubernetes-sigs/kueue/pull/7731)
+
+### 2025-11-18T16:30:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7730#issuecomment-3548498833)
 
 Many of the failed jobs are due to this 
 
 <img width="998" height="514" alt="Image" src="https://github.com/user-attachments/assets/0c7ec982-fe1e-4812-afcb-f02ff26746a4" />
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T16:30:54Z
+### 2025-11-18T16:30:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7730#issuecomment-3548501235)
 
 Opened https://github.com/kubernetes-sigs/kueue/pull/7731 to temporarily mitigate the problem
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T16:44:48Z
+### 2025-11-18T16:44:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7730#issuecomment-3548556951)
 
 <img width="1076" height="447" alt="Image" src="https://github.com/user-attachments/assets/1e9e5ae1-b426-4656-b391-9d12719a68b6" />
 
 from https://www.cypressstatus.com/
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T17:59:22Z
+### 2025-11-18T17:59:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7730#issuecomment-3548897955)
 
 <img width="1049" height="179" alt="Image" src="https://github.com/user-attachments/assets/44b09588-7997-4c60-9d2b-9b1437865eb0" />
 looks healthy now
+
+- 2025-11-18T18:03:11Z · @IrvingMg referenced in PR [#7727](https://github.com/kubernetes-sigs/kueue/pull/7727)
+- 2025-11-18T18:15:06Z · @mimowo referenced in PR [#7738](https://github.com/kubernetes-sigs/kueue/pull/7738)
+- 2025-11-18T19:11:42Z · @k8s-ci-robot closed this (completed)

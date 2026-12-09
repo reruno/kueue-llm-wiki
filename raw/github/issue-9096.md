@@ -1,31 +1,31 @@
-# Issue #9096: position within clusterqueues is sorted randomly
-
-**Summary**: position within clusterqueues is sorted randomly
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9096
-
-**Last updated**: 2026-04-17T06:52:00Z
-
+---
+kind: issue
+number: 9096
+title: "position within clusterqueues is sorted randomly"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9096"
+state: closed
+state_reason: completed
+author: mmolisch
+author_association: CONTRIBUTOR
+created: 2026-02-10T15:31:44Z
+updated: 2026-04-17T06:52:00Z
+closed: 2026-02-12T07:12:03Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "mmolisch", "sohankunkerkar", "tenzen-y"]
+mentioned: ["mimowo", "mmolisch", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9101, 9899]
+reactions: 2
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mmolisch](https://github.com/mmolisch)
-- **Created**: 2026-02-10T15:31:44Z
-- **Updated**: 2026-04-17T06:52:00Z
-- **Closed**: 2026-02-12T07:12:03Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 10
+# Issue #9096: position within clusterqueues is sorted randomly
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Workloads within cluster-queue are sorted "randomly" each watch call -> nonstop changing `positionInClusterQueue`. No other workloads, in different queues, are waiting.
@@ -480,54 +480,64 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-10T16:22:03Z
+- 2026-02-10T15:31:46Z · @mmolisch labels: added `kind/bug`
+
+### 2026-02-10T16:22:03Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-3879046261)
 
 Thanks for the report. This looks like a real bug. The ordering used for the visibility snapshot isn’t fully deterministic (map iteration and sort tie-breaking), so `positionInClusterQueue` can change between requests.
 
 cc @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-10T16:52:11Z
+### 2026-02-10T16:52:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-3879328749)
 
 Hm, yes it needs to be deterministic.
 
 Ideally we use the same ordering function as for scheduling with the same rules for tie breaking. Iirc we fallback eventually to ordering by creation timestamp, then by UUID which should make it deterministic.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-10T17:03:58Z
+### 2026-02-10T17:03:58Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-3879423895)
 
 /assign
 
-### Comment by [@mmolisch](https://github.com/mmolisch) — 2026-02-12T09:11:59Z
+- 2026-02-10T17:04:00Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-02-10T20:11:18Z · @sohankunkerkar referenced in PR [#9101](https://github.com/kubernetes-sigs/kueue/pull/9101)
+- 2026-02-12T07:12:03Z · @k8s-ci-robot closed this (completed)
+
+### 2026-02-12T09:11:59Z · @mmolisch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-3889662228)
 
 Thank you guys!
 
-### Comment by [@mmolisch](https://github.com/mmolisch) — 2026-02-27T15:36:32Z
+### 2026-02-27T15:36:32Z · @mmolisch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-3973594790)
 
 The issue still persists on 0.15.5, do I have to setup something differently? 
 
 https://i.postimg.cc/KcKsYD6s/kueue-positions.gif ![]("https://i.postimg.cc/KcKsYD6s/kueue-positions.gif")
 
-### Comment by [@mmolisch](https://github.com/mmolisch) — 2026-03-09T10:12:39Z
+### 2026-03-09T10:12:39Z · @mmolisch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-4022645226)
 
 @mimowo @sohankunkerkar
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-16T06:14:43Z
+### 2026-03-16T06:14:43Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-4065297131)
 
 Hey @mmolisch, thanks for the follow-up and sorry this is still giving you trouble on v0.15.5. I think that fix only addressed the missing UID tie-breaker. Your config has `UsageBasedAdmissionFairSharing` enabled, which hits a different code path i.e. Snapshot() reads shared fair-sharing state (entry penalties, consumed resources) live during the sort. The scheduler updates that state concurrently, so the comparator sees inconsistent values mid-sort, breaking transitivity.
 
 I reproduced this: ~600/1000 Snapshot() calls produce invalid orderings under concurrent penalty updates. Your setup is correct. It looks like a bug in the code. Working on a fix, will link the PR here.
 
-### Comment by [@mmolisch](https://github.com/mmolisch) — 2026-04-16T13:54:37Z
+- 2026-03-16T15:19:54Z · @sohankunkerkar referenced in PR [#9899](https://github.com/kubernetes-sigs/kueue/pull/9899)
+
+### 2026-04-16T13:54:37Z · @mmolisch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-4260607524)
 
 Hello @sohankunkerkar the issue was resolved, but a new one was introduced. I upgraded to v0.17.0 and this is the behaviour of the same command as previously [![kueue-positions-v2.gif](https://i.postimg.cc/76BgCJXf/kueue-positions-v2.gif)](https://postimg.cc/5YCHT0hV)
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-04-16T14:47:33Z
+### 2026-04-16T14:47:33Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-4261001571)
 
 Hey @mmolisch, thanks for sharing the new GIF. The original random shuffling issue fixed by #9899 seems resolved in v0.17.0. What this GIF shows looks different. The result set itself is changing in size between requests, not just the ordering. That points more toward an HA visibility inconsistency rather than another sorting issue. Could you file a separate bug with all the relevant details and tag me there? I have a suspicion about what might be going on, but I’d prefer to look at more details before jumping to any conclusions.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-17T06:52:00Z
+### 2026-04-17T06:52:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9096#issuecomment-4266013229)
 
 > Hello [@sohankunkerkar](https://github.com/sohankunkerkar) the issue was resolved, but a new one was introduced. I upgraded to v0.17.0 and this is the behaviour of the same command as previously
 
 HI @mmolisch , we released the HA-related internal cache inconsistency issues in v0.17.1. Could you try the latest version and share your results? Thank you.
+
+- 2026-08-13T14:30:04Z · @thc1006 referenced in issue [#14400](https://github.com/kubernetes-sigs/kueue/issues/14400)

@@ -1,23 +1,29 @@
-# Issue #2682: manager unclosed action
-
-**Summary**: manager unclosed action
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2682
-
-**Last updated**: 2024-07-24T13:58:28Z
-
+---
+kind: issue
+number: 2682
+title: "manager unclosed action"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2682"
+state: closed
+state_reason: completed
+author: "serhii-kuzniechykov"
+author_association: NONE
+created: 2024-07-23T20:32:49Z
+updated: 2024-07-24T13:58:28Z
+closed: 2024-07-24T13:55:02Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "serhii-kuzniechykov"]
+mentioned: ["serhii-kuzniechykov"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2683]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@serhii-kuzniechykov](https://github.com/serhii-kuzniechykov)
-- **Created**: 2024-07-23T20:32:49Z
-- **Updated**: 2024-07-24T13:58:28Z
-- **Closed**: 2024-07-24T13:55:02Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2682: manager unclosed action
 
 ## Description
 
@@ -57,12 +63,18 @@ resources: {{- toYaml .Values.controllerManager.manager.resources | nindent 10 }
 - Install tools: Helm
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-24T05:54:16Z
+- 2024-07-23T20:32:49Z · @serhii-kuzniechykov labels: added `kind/bug`
+- 2024-07-24T05:53:43Z · @mbobrovskyi referenced in PR [#2683](https://github.com/kubernetes-sigs/kueue/pull/2683)
+
+### 2024-07-24T05:54:16Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2682#issuecomment-2246961149)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-24T13:58:26Z
+- 2024-07-24T05:54:18Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-24T13:55:02Z · @k8s-ci-robot closed this (completed)
+
+### 2024-07-24T13:58:26Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2682#issuecomment-2248038313)
 
 @serhii-kuzniechykov Could you check with last changes? If you still have an issue, please reopen it.

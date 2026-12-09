@@ -1,27 +1,31 @@
-# Issue #7373: v1beta2: graduate Config API
-
-**Summary**: v1beta2: graduate Config API
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7373
-
-**Last updated**: 2025-10-27T05:22:51Z
-
+---
+kind: issue
+number: 7373
+title: "v1beta2: graduate Config API"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7373"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-24T06:40:13Z
+updated: 2025-10-27T05:22:51Z
+closed: 2025-10-27T05:22:50Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7375]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-24T06:40:13Z
-- **Updated**: 2025-10-27T05:22:51Z
-- **Closed**: 2025-10-27T05:22:50Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #7373: v1beta2: graduate Config API
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -31,30 +35,23 @@ Graduate the configuration API (based on configMap).
 
 Part of #7113
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-24T06:53:14Z
+- 2025-10-24T06:40:14Z · @mimowo labels: added `kind/feature`
+- 2025-10-24T06:41:36Z · @mimowo referenced in issue [#7113](https://github.com/kubernetes-sigs/kueue/issues/7113)
+
+### 2025-10-24T06:53:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7373#issuecomment-3441374199)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-27T05:22:45Z
+- 2025-10-24T06:53:16Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-10-27T05:22:45Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7373#issuecomment-3449569960)
 
 /close
 
 Due to fixed on https://github.com/kubernetes-sigs/kueue/pull/7375.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-27T05:22:51Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7373#issuecomment-3449569960):
-
->/close
->
->Due to fixed on https://github.com/kubernetes-sigs/kueue/pull/7375.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-27T05:22:50Z · @k8s-ci-robot closed this (completed)
+- 2025-10-27T05:22:51Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7373#issuecomment-3449570160)
+- 2025-10-27T05:23:02Z · @mbobrovskyi referenced in PR [#7375](https://github.com/kubernetes-sigs/kueue/pull/7375)

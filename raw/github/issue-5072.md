@@ -1,23 +1,29 @@
-# Issue #5072: Helm: Prometheus ServiceMonitor does not capture all metrics
-
-**Summary**: Helm: Prometheus ServiceMonitor does not capture all metrics
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5072
-
-**Last updated**: 2025-04-24T12:48:32Z
-
+---
+kind: issue
+number: 5072
+title: "Helm: Prometheus ServiceMonitor does not capture all metrics"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5072"
+state: closed
+state_reason: completed
+author: "j-vizcaino"
+author_association: CONTRIBUTOR
+created: 2025-04-23T12:43:33Z
+updated: 2025-04-24T12:48:32Z
+closed: 2025-04-24T12:48:32Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["j-vizcaino", "kannon92", "mimowo"]
+mentioned: ["j-vizcaino", "kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5074]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@j-vizcaino](https://github.com/j-vizcaino)
-- **Created**: 2025-04-23T12:43:33Z
-- **Updated**: 2025-04-24T12:48:32Z
-- **Closed**: 2025-04-24T12:48:32Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #5072: Helm: Prometheus ServiceMonitor does not capture all metrics
 
 ## Description
 
@@ -48,20 +54,25 @@ It seems the ServiceMonitor **label selector is not precise enough** and ends up
 - Cloud provider or hardware configuration: AWS, EKS `v1.29.14-eks-bc803b4`
 - Install tools: Helm Terraform provider `2.17.0`
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-23T12:45:54Z
+- 2025-04-23T12:43:33Z · @j-vizcaino labels: added `kind/bug`
+
+### 2025-04-23T12:45:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5072#issuecomment-2824177226)
 
 cc @kannon92
 
-### Comment by [@j-vizcaino](https://github.com/j-vizcaino) — 2025-04-23T13:36:16Z
+### 2025-04-23T13:36:16Z · @j-vizcaino commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5072#issuecomment-2824335254)
 
 Can confirm that adding `app.kubernetes.io/component: metrics` (or some other label) to both `ServiceMonitor` label selector and metrics `Service` leads to the correct behavior. Kueue metrics are now scraped and surfaced correctly.
 
 Will open an MR to fix that.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-23T13:38:20Z
+### 2025-04-23T13:38:20Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5072#issuecomment-2824341619)
 
 Thank you @j-vizcaino for the detailed report and a potential fix. it is greatly apprechiated.
 
 I also noticed that our labelSelectors are a bit weird.
+
+- 2025-04-23T13:51:41Z · @j-vizcaino referenced in PR [#5074](https://github.com/kubernetes-sigs/kueue/pull/5074)
+- 2025-04-24T12:48:32Z · @k8s-ci-robot closed this (completed)

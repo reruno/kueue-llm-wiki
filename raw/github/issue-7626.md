@@ -1,30 +1,34 @@
-# Issue #7626: Release v0.15.0
-
-**Summary**: Release v0.15.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7626
-
-**Last updated**: 2025-11-28T13:15:04Z
-
+---
+kind: issue
+number: 7626
+title: "Release v0.15.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7626"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-13T06:49:21Z
+updated: 2025-11-28T13:15:04Z
+closed: 2025-11-28T13:14:53Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["j-skiba", "kannon92", "khrm", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["amy", "gabesaba", "j-skiba", "kannon92", "mbobrovskyi", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-13T06:49:21Z
-- **Updated**: 2025-11-28T13:15:04Z
-- **Closed**: 2025-11-28T13:14:53Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 14
+# Issue #7626: Release v0.15.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -38,7 +42,7 @@ Please do not remove items from the checklist
 - [x] Update the release branch:
   - [x] Update `RELEASE_BRANCH` and `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Update the `CHANGELOG`
-  - [x] Submit a pull request with the changes: #7987 <!-- example #211 #214 -->
+  - [x] Submit a pull request with the changes: #7987 
 - [x] An OWNER creates a signed tag running
      `git tag -s $VERSION`
       and inserts the changelog into the tag description.
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/7988
   - [ ] Cherry-pick the pull request onto the `website` branch
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] For a major or minor release, prepare the repo for the next version:
   - [x] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -81,12 +85,11 @@ Please do not remove items from the checklist
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
         https://github.com/kubernetes/test-infra/pull/35981
   - [x] Create the presubmits and the periodic jobs for the next patch release: kubernetes/test-infra#35982
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [x] Drop CI Jobs for testing the out-of-support branch: kubernetes/test-infra#35982
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.14.0`:
@@ -255,9 +258,12 @@ Changes since `v0.14.0`:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T07:08:50Z
+- 2025-11-13T06:49:21Z · @mimowo assigned @mimowo
+- 2025-11-13T06:49:21Z · @mimowo assigned @tenzen-y
+
+### 2025-11-13T07:08:50Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3525923927)
 
 As we are approaching the 0.15 release (planned for 17Nov, but possible 2weeks delay) I prepared the release candidate: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.15.0-rc.0, with the tentative plan for the release: https://github.com/kubernetes-sigs/kueue/issues/7245
 
@@ -265,13 +271,15 @@ Please give it a special round of testing given we introduce v1beta2. Still, we 
 
 cc @tenzen-y @gabesaba @mwysokin @kannon92 @amy
 
-### Comment by [@khrm](https://github.com/khrm) — 2025-11-14T14:53:12Z
+- 2025-11-14T09:07:03Z · @mimowo referenced in issue [#7656](https://github.com/kubernetes-sigs/kueue/issues/7656)
+
+### 2025-11-14T14:53:12Z · @khrm commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3533150423)
 
 Can we include #7669 as discussed in previous issue? We have done testing for this internally. We can't deploy this to production without it being beta or push it to customer.
 
 It's being used for Distributed CI/CD system using Tekton.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-14T14:58:56Z
+### 2025-11-14T14:58:56Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3533171384)
 
 > Can we include [#7669](https://github.com/kubernetes-sigs/kueue/pull/7669) as discussed in previous issue? We have done testing for this internally. We can't deploy this to production without it being beta or push it to customer.
 > 
@@ -279,25 +287,27 @@ It's being used for Distributed CI/CD system using Tekton.
 
 I'll review this PR but I don't see a reason why this can't be included.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-17T11:53:21Z
+### 2025-11-17T11:53:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3541418214)
 
 I have synced with @tenzen-y and the new tentative date is 25th November so that we can try to complete the ongoing work, see summary in https://github.com/kubernetes-sigs/kueue/issues/7245#issuecomment-3534085489
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T17:28:23Z
+- 2025-11-24T17:03:18Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+
+### 2025-11-24T17:28:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3571934890)
 
 Folks, we have https://github.com/kubernetes-sigs/kueue/releases/tag/v0.15.0-rc.1 which most notably is fixing the upgrade with https://github.com/kubernetes-sigs/kueue/pull/7772. 
 
 Please give it another round of testing.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-25T08:28:59Z
+### 2025-11-25T08:28:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3574337356)
 
 We have RC2 https://github.com/kubernetes-sigs/kueue/releases/tag/v0.15.0-rc.2, most importantly with the bugfix for MultiKueue via ClusterProfiles: https://github.com/kubernetes-sigs/kueue/pull/7863
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T15:33:56Z
+### 2025-11-27T15:33:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3586474567)
 
 We have RC3: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.15.0-rc.3, most importanly it contains the new experimental component: kueue-populator. @j-skiba @mbobrovskyi please check if  the published artifacts look good
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-27T15:44:16Z
+### 2025-11-27T15:44:16Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3586523210)
 
 ```
 ➜  kueue git:(cleanup/add-kueue-populator-on-releasing) helm install kueue-populator oci://us-central1-docker.pkg.dev/k8s-staging-images/kueue/charts/kueue-populator \
@@ -327,7 +337,7 @@ STATUS: deployed
 REVISION: 1
 ```
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2025-11-27T16:21:09Z
+### 2025-11-27T16:21:09Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3586660066)
 
 I confirm, it works.
 
@@ -398,7 +408,7 @@ NAME      AGE
 default   34s
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-28T02:26:14Z
+### 2025-11-28T02:26:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3587720602)
 
 LGTM, thank you!
 
@@ -422,7 +432,7 @@ W1127 21:12:27.038874   23316 warnings.go:70] unrecognized format "int32"
 W1127 21:12:27.038892   23316 warnings.go:70] unrecognized format "int64"
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-28T05:34:27Z
+### 2025-11-28T05:34:27Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3587977256)
 
 I see the same warnings when installing Kueue with manifests or just running `make install`.
 
@@ -444,7 +454,7 @@ customresourcedefinition.apiextensions.k8s.io/workloads.kueue.x-k8s.io serversid
 
 Probably it should be fixed in the next release: https://github.com/kubernetes/kubernetes/issues/133880.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-28T06:19:06Z
+### 2025-11-28T06:19:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3588053826)
 
 > I see the same warnings when installing Kueue with manifests or just running `make install`.
 > 
@@ -465,13 +475,17 @@ Probably it should be fixed in the next release: https://github.com/kubernetes/k
 
 I see. Thank you for investigating that 👍
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-28T09:34:32Z
+### 2025-11-28T09:34:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3588556489)
 
 Release note looks great to me, thank you!
 
 LGTM
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-28T11:23:06Z
+- 2025-11-28T09:40:17Z · @mimowo referenced in PR [#7987](https://github.com/kubernetes-sigs/kueue/pull/7987)
+- 2025-11-28T09:53:17Z · @mimowo referenced in PR [#7988](https://github.com/kubernetes-sigs/kueue/pull/7988)
+- 2025-11-28T10:46:07Z · @mimowo referenced in kubernetes/k8s.io PR [#8814](https://github.com/kubernetes/k8s.io/pull/8814)
+
+### 2025-11-28T11:23:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7626#issuecomment-3588957481)
 
 sanity checking the promoted artifacts:
 ```
@@ -544,3 +558,7 @@ Pulled: registry.k8s.io/kueue/charts/kueue-populator:0.15.0
 Digest: sha256:6534f3bc139fb0015a66aa8ec6575a971bb5082e671fd9ec2afa9258bf0bffe2
         image: "registry.k8s.io/kueue/kueue-populator:v0.15.0"
 ```
+
+- 2025-11-28T12:45:27Z · @mimowo referenced in kubernetes/test-infra PR [#35981](https://github.com/kubernetes/test-infra/pull/35981)
+- 2025-11-28T12:51:41Z · @mimowo referenced in kubernetes/test-infra PR [#35982](https://github.com/kubernetes/test-infra/pull/35982)
+- 2025-11-28T13:14:53Z · @mimowo closed this (completed)

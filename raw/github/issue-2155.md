@@ -1,30 +1,31 @@
-# Issue #2155: Flaky Test: Job controller interacting with scheduler when waitForPodsReady enabled when workload evicted due pods ready timeout should requeued after job status ready
-
-**Summary**: Flaky Test: Job controller interacting with scheduler when waitForPodsReady enabled when workload evicted due pods ready timeout should requeued after job status ready
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2155
-
-**Last updated**: 2024-05-08T08:46:22Z
-
+---
+kind: issue
+number: 2155
+title: "Flaky Test: Job controller interacting with scheduler when waitForPodsReady enabled when workload evicted due pods ready timeout should requeued after job status ready"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2155"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-05-07T15:04:55Z
+updated: 2024-05-08T08:46:22Z
+closed: 2024-05-08T08:46:22Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2158, 2161, 2190]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-05-07T15:04:55Z
-- **Updated**: 2024-05-08T08:46:22Z
-- **Closed**: 2024-05-08T08:46:22Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #2155: Flaky Test: Job controller interacting with scheduler when waitForPodsReady enabled when workload evicted due pods ready timeout should requeued after job status ready
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 **What happened**:
@@ -66,8 +67,18 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-08T05:51:45Z
+- 2024-05-07T15:04:55Z · @tenzen-y labels: added `kind/bug`
+- 2024-05-07T15:04:57Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-05-07T15:05:26Z · @tenzen-y referenced in PR [#2151](https://github.com/kubernetes-sigs/kueue/pull/2151)
+
+### 2024-05-08T05:51:45Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2155#issuecomment-2099792121)
 
 /assign
+
+- 2024-05-08T05:51:47Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-05-08T06:39:29Z · @mbobrovskyi referenced in PR [#2158](https://github.com/kubernetes-sigs/kueue/pull/2158)
+- 2024-05-08T08:46:22Z · @k8s-ci-robot closed this (completed)
+- 2024-05-08T14:24:58Z · @mbobrovskyi referenced in PR [#2161](https://github.com/kubernetes-sigs/kueue/pull/2161)
+- 2024-05-13T07:53:29Z · @mbobrovskyi referenced in PR [#2190](https://github.com/kubernetes-sigs/kueue/pull/2190)

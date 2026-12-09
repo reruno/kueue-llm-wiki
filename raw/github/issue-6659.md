@@ -1,47 +1,53 @@
-# Issue #6659: Graduate LendingLimit to GA
-
-**Summary**: Graduate LendingLimit to GA
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6659
-
-**Last updated**: 2026-08-24T13:13:31Z
-
+---
+kind: issue
+number: 6659
+title: "Graduate LendingLimit to GA"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6659"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-08-24T16:10:27Z
+updated: 2026-08-24T13:13:31Z
+closed: 2026-08-24T13:13:30Z
+labels: []
+milestone: null
+assignees: []
+participants: ["kannon92", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-08-24T16:10:27Z
-- **Updated**: 2026-08-24T13:13:31Z
-- **Closed**: 2026-08-24T13:13:30Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #6659: Graduate LendingLimit to GA
 
 ## Description
 
 LendingLimit feature gate has been beta since 0.9. Is there any reason not to graduate this to GA?
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T09:02:21Z
+### 2025-08-26T09:02:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-3223274347)
 
 The blocker is FlavorFungibility. Before graduate LendingLimit to GA , we should define the FlavorFungibility specificaton then move to GA.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-26T18:32:37Z
+### 2025-08-26T18:32:37Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-3225280197)
 
 > The blocker is FlavorFungibility. Before graduate LendingLimit to GA , we should define the FlavorFungibility specificaton then move to GA.
 
 Is there an issue for that?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-10T06:38:05Z
+### 2025-09-10T06:38:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-3273511036)
 
 > The blocker is FlavorFungibility. Before graduate LendingLimit to GA , we should define the FlavorFungibility specificaton then move to GA.
 
 Can you elaborate why FlavorFungability graduation would block graduation of LendingLimit? I don't recall blockers / discussions on that.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-10-27T19:28:55Z
+### 2025-10-27T19:28:55Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-3452957419)
 
 > > The blocker is FlavorFungibility. Before graduate LendingLimit to GA , we should define the FlavorFungibility specificaton then move to GA.
 > 
@@ -49,79 +55,28 @@ Can you elaborate why FlavorFungability graduation would block graduation of Len
 
 @tenzen-y any ideas here?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-25T01:46:16Z
+### 2025-11-25T01:46:16Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-3573432757)
 
 So for 0.16, can we promote this feature to GA?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-02-23T02:27:16Z
+- 2026-02-23T02:27:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-3942199957)
+- 2026-02-23T02:27:18Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-03-25T02:59:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-4122793523)
+- 2026-03-25T02:59:26Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-25T02:59:23Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-25T06:46:53Z
+### 2026-03-25T06:46:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-4124193567)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-23T07:30:02Z
+- 2026-03-25T06:46:56Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-06-23T07:30:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-4776792788)
+- 2026-06-23T07:30:05Z · @kubernetes-prow labels: added `lifecycle/stale`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-06-23T07:30:47Z
+### 2026-06-23T07:30:47Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-4776798142)
 
 /remove-lifecycle stale
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-08-24T13:13:25Z
+### 2026-08-24T13:13:25Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-5395697908)
 
 @mbobrovskyi 
 
@@ -129,20 +84,5 @@ I see https://github.com/kubernetes-sigs/kueue/pull/13067 so I think this was ac
 
 /close
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-08-24T13:13:31Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-5395697908):
-
->@mbobrovskyi 
->
->I see https://github.com/kubernetes-sigs/kueue/pull/13067 so I think this was actually done.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-08-24T13:13:30Z · @kubernetes-prow closed this (completed)
+- 2026-08-24T13:13:31Z · @kubernetes-prow (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6659#issuecomment-5395699173)

@@ -1,33 +1,33 @@
-# Issue #8437: [Flaky Perf Test] Client rate limiter Wait returned an error: context canceled"
-
-**Summary**: [Flaky Perf Test] Client rate limiter Wait returned an error: context canceled"
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8437
-
-**Last updated**: 2026-02-12T11:58:04Z
-
+---
+kind: issue
+number: 8437
+title: "[Flaky Perf Test] Client rate limiter Wait returned an error: context canceled\""
+url: "https://github.com/kubernetes-sigs/kueue/issues/8437"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-05T11:45:00Z
+updated: 2026-02-12T11:58:04Z
+closed: 2026-02-12T11:58:04Z
+labels: ["kind/bug", "priority/important-soon", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8439, 8711]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-05T11:45:00Z
-- **Updated**: 2026-02-12T11:58:04Z
-- **Closed**: 2026-02-12T11:58:04Z
-- **Labels**: `kind/bug`, `priority/important-soon`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 11
+# Issue #8437: [Flaky Perf Test] Client rate limiter Wait returned an error: context canceled"
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 /kind flake
-
 
 **What happened**:
 
@@ -76,19 +76,27 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-05T14:39:57Z
+- 2026-01-05T11:45:01Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-01-05T11:45:03Z · @k8s-ci-robot labels: added `kind/flake`
+- 2026-01-05T11:45:44Z · @mbobrovskyi referenced in PR [#8436](https://github.com/kubernetes-sigs/kueue/pull/8436)
+
+### 2026-01-05T14:39:57Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3710708553)
 
 /assign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-05T15:20:05Z
+- 2026-01-05T14:39:59Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2026-01-05T15:20:05Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3710865012)
 
 The flake happens because the test shuts down while the controller is still busy processing workloads. During the performance test, the controller handles a high volume of workloads which creates a backlog of pending API requests. When the test ends and triggers shutdown, some reconcilers are still waiting to make API calls. These waiting operations receive a "context canceled" signal, and this gets logged as an error. 
 
 I'm guessing this happens in perf tests because of the combination of high load and immediate shutdown. I think the test runner should recognize that "context canceled" errors occurring after shutdown begins are expected and shouldn't be treated as failures.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-07T07:03:39Z
+- 2026-01-05T18:19:55Z · @sohankunkerkar referenced in PR [#8439](https://github.com/kubernetes-sigs/kueue/pull/8439)
+
+### 2026-01-07T07:03:39Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3717590664)
 
 Actually, we have context deadline exceeded:
 
@@ -98,7 +106,7 @@ Actually, we have context deadline exceeded:
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8436/pull-kueue-test-scheduling-perf-main/2008104395681566720#1:build-log.txt%3A365
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-07T08:07:50Z
+### 2026-01-07T08:07:50Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3717749327)
 
 OK. From the logs, I can see that the first test attempt failed due to DeadlineExceeded. This is expected – sometimes the test-infra doesn’t have enough capacity due to overloading.
 
@@ -126,41 +134,32 @@ sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.
 
 But this is probably just a network issue, so we can close this issue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T08:15:34Z
+### 2026-01-07T08:15:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3717772151)
 
 > But this is probably just a network issue, so we can close this issue.
 
 It does not seem to involve external traffic. "client connection lost" shouldn't really happen for internal cluster traffic. All cases of connection lost for internal traffic I've seen so far were if Kueue was down for some reason.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T10:27:14Z
+### 2026-01-07T10:27:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3718229869)
 
 /priority important-soon
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-14T06:25:01Z
+- 2026-01-07T10:27:16Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2026-01-08T04:11:38Z · @k8s-ci-robot closed this (completed)
+
+### 2026-01-14T06:25:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3747990410)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-14T06:25:06Z
+- 2026-01-14T06:25:06Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3747990729)
+- 2026-01-14T06:25:06Z · @k8s-ci-robot reopened this
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3747990410):
-
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-14T06:26:02Z
+### 2026-01-14T06:26:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3747994163)
 
 We observed this again
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-scheduling-perf-main/2011287564287217664
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T07:39:36Z
+### 2026-01-14T07:39:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3748228022)
 
 What is characteristic for these failures is that the re-try was invoked, see https://gcsweb.k8s.io/gcs/kubernetes-ci-logs/logs/periodic-kueue-test-scheduling-perf-main/2011287564287217664/artifacts/
 
@@ -168,6 +167,9 @@ See the PR: https://github.com/kubernetes-sigs/kueue/pull/3020
 
 This retry mechanism was added intentionally to handle flakes, but maybe for some reason the mechanism stopped working.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T07:30:45Z
+### 2026-01-19T07:30:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8437#issuecomment-3766869990)
 
 https://storage.googleapis.com/kubernetes-ci-logs/logs/periodic-kueue-test-scheduling-perf-main/2012374868804243456/build-log.txt
+
+- 2026-01-21T06:40:30Z · @sohankunkerkar referenced in PR [#8711](https://github.com/kubernetes-sigs/kueue/pull/8711)
+- 2026-02-12T11:58:04Z · @k8s-ci-robot closed this (completed)

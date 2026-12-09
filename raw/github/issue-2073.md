@@ -1,23 +1,29 @@
-# Issue #2073: Single cluster e2e tests for pods fail to start occasionally
-
-**Summary**: Single cluster e2e tests for pods fail to start occasionally
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2073
-
-**Last updated**: 2024-07-08T11:20:52Z
-
+---
+kind: issue
+number: 2073
+title: "Single cluster e2e tests for pods fail to start occasionally"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2073"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-26T07:58:52Z
+updated: 2024-07-08T11:20:52Z
+closed: 2024-07-08T11:20:50Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mbobrovskyi", "mimowo", "mszadkow"]
+mentioned: ["mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-26T07:58:52Z
-- **Updated**: 2024-07-08T11:20:52Z
-- **Closed**: 2024-07-08T11:20:50Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 5
+# Issue #2073: Single cluster e2e tests for pods fail to start occasionally
 
 ## Description
 
@@ -73,17 +79,24 @@ The error suggests the webhooks are not ready yet.
     Internal error occurred: failed calling webhook "mjob.kb.io": failed to call webhook: Post "https://kueue-webhook-service.kueue-system.svc:443/mutate-batch-v1-job?timeout=10s": read tcp 172.18.0.3:40472->10.244.1.3:9443: read: connection reset by peer
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-17T17:49:07Z
+- 2024-04-26T07:58:52Z · @mimowo labels: added `kind/bug`
+- 2024-04-26T07:58:55Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-06-17T17:49:07Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2073#issuecomment-2173988654)
 
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/2412/pull-kueue-test-e2e-main-1-27/1802757113089363968
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-07-08T08:39:24Z
+- 2024-06-18T01:53:21Z · @mbobrovskyi referenced in issue [#2428](https://github.com/kubernetes-sigs/kueue/issues/2428)
+
+### 2024-07-08T08:39:24Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2073#issuecomment-2213380602)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-07-08T11:16:31Z
+- 2024-07-08T08:39:26Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-07-08T11:16:31Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2073#issuecomment-2213735253)
 
 The kueue-controller-manager was down due to panic - fixed [here](https://github.com/kubernetes-sigs/kueue/pull/2461/files), thus webhook can not be handled. 
 Failed test:
@@ -101,24 +114,11 @@ Panic on queue-controller-manager:
 
 As mentioned this has been already fixed.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-08T11:20:47Z
+### 2024-07-08T11:20:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2073#issuecomment-2213747032)
 
 @mszadkow thank you for the investigation. sounds great.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-08T11:20:51Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2073#issuecomment-2213747032):
-
->@mszadkow thank you for the investigation. sounds great.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-07-08T11:20:50Z · @k8s-ci-robot closed this (completed)
+- 2024-07-08T11:20:51Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2073#issuecomment-2213747135)

@@ -1,31 +1,31 @@
-# Issue #9457: Unexpected role tracker role in logs
-
-**Summary**: Unexpected role tracker role in logs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9457
-
-**Last updated**: 2026-02-24T15:27:39Z
-
+---
+kind: issue
+number: 9457
+title: "Unexpected role tracker role in logs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9457"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-02-24T15:01:15Z
+updated: 2026-02-24T15:27:39Z
+closed: 2026-02-24T15:20:31Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo", "tenzen-y"]
+mentioned: ["irvingmg", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9433]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-02-24T15:01:15Z
-- **Updated**: 2026-02-24T15:27:39Z
-- **Closed**: 2026-02-24T15:20:31Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 9
+# Issue #9457: Unexpected role tracker role in logs
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Even though the leader selection is enabled and the number of replicas are more than 1, the kueue-controller-manager logs "replica-role" indicates "leader", "follower", and "standalone.
@@ -58,21 +58,23 @@ data:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-24T15:02:35Z
+- 2026-02-24T15:01:17Z · @tenzen-y labels: added `kind/bug`
+
+### 2026-02-24T15:02:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952679697)
 
 @IrvingMg IIUC, the standalone replica is recorded only when the number of kueue-controller-manager is 1 or leader election is disabled. Is this intended role tracker behavior? Am I missing anything?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-24T15:05:22Z
+### 2026-02-24T15:05:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952711025)
 
 Can you share @tenzen-y which controller records specifically as "standalone"? Maybe we just have a bug in the controller
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-24T15:08:16Z
+### 2026-02-24T15:08:16Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952743114)
 
 Yeah, it sounds like a controller is missing the roleTracker. A similar issue was fixed here: https://github.com/kubernetes-sigs/kueue/pull/9433 for `NonTasUsageReconciler`.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-24T15:14:35Z
+### 2026-02-24T15:14:35Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952812964)
 
 > Can you share [@tenzen-y](https://github.com/tenzen-y) which controller records specifically as "standalone"? Maybe we just have a bug in the controller
 
@@ -82,7 +84,7 @@ As my analysis with level 8 log, the only `tas-non-tas-usage-controller` recorde
 
 Oh, what a time. I didn't find the PR. I believe that this issue is resolved by https://github.com/kubernetes-sigs/kueue/pull/9433.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-24T15:16:12Z
+### 2026-02-24T15:16:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952833445)
 
 @IrvingMg Could you tie this issue to your PR `Fixes` section, then close this issue?
 
@@ -91,7 +93,9 @@ Which issue(s) this PR fixes:
 Fixes #9457
 ```
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-24T15:20:24Z
+- 2026-02-24T15:19:28Z · @IrvingMg referenced in PR [#9433](https://github.com/kubernetes-sigs/kueue/pull/9433)
+
+### 2026-02-24T15:20:24Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952879252)
 
 > [@IrvingMg](https://github.com/IrvingMg) Could you tie this issue to your PR `Fixes` section, then close this issue?
 
@@ -99,25 +103,10 @@ Done :)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-24T15:20:32Z
+- 2026-02-24T15:20:31Z · @k8s-ci-robot closed this (completed)
+- 2026-02-24T15:20:32Z · @k8s-ci-robot (bot): @IrvingMg: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952880570)
 
-@IrvingMg: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952879252):
-
->> [@IrvingMg](https://github.com/IrvingMg) Could you tie this issue to your PR `Fixes` section, then close this issue?
->
->Done :) 
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-24T15:27:14Z
+### 2026-02-24T15:27:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952926419)
 
 > > [@IrvingMg](https://github.com/IrvingMg) Could you tie this issue to your PR `Fixes` section, then close this issue?
 > 
@@ -127,6 +116,8 @@ Instructions for interacting with me using PR comments are available [here](http
 
 Awesome, thank you!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-24T15:27:37Z
+### 2026-02-24T15:27:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9457#issuecomment-3952928642)
 
 /assign @IrvingMg
+
+- 2026-02-24T15:27:39Z · @k8s-ci-robot assigned @IrvingMg

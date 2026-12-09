@@ -1,27 +1,31 @@
-# Issue #1834: Copy some labels from Pods/Jobs into the Workload object
-
-**Summary**: Copy some labels from Pods/Jobs into the Workload object
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1834
-
-**Last updated**: 2024-07-10T08:41:11Z
-
+---
+kind: issue
+number: 1834
+title: "Copy some labels from Pods/Jobs into the Workload object"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1834"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-03-13T19:48:23Z
+updated: 2024-07-10T08:41:11Z
+closed: 2024-07-10T08:41:09Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["alculquicondor", "pajakd", "tenzen-y"]
+mentioned: ["alculquicondor", "pajakd", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1959]
+reactions: 1
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-03-13T19:48:23Z
-- **Updated**: 2024-07-10T08:41:11Z
-- **Closed**: 2024-07-10T08:41:09Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 16
+# Issue #1834: Copy some labels from Pods/Jobs into the Workload object
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,129 +47,81 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-12T15:11:38Z
+- 2024-03-13T19:48:23Z · @alculquicondor labels: added `kind/feature`
+- 2024-04-09T09:39:17Z · @pajakd referenced in PR [#1959](https://github.com/kubernetes-sigs/kueue/pull/1959)
+- 2024-04-12T15:04:51Z · @k8s-ci-robot closed this (completed)
+
+### 2024-04-12T15:11:38Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2051953680)
 
 It's worth having a mention of this feature in the documentation for Workload.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-15T19:03:49Z
+### 2024-04-15T19:03:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2057609974)
 
 > It's worth having a mention of this feature in the documentation for Workload.
 
 I think that opening this issue would be better to avoid forgetting docs.
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-15T19:03:54Z
+- 2024-04-15T19:03:53Z · @k8s-ci-robot reopened this
+- 2024-04-15T19:03:54Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2057610120)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2057609974):
-
->> It's worth having a mention of this feature in the documentation for Workload.
->
->I think that opening this issue would be better to avoid forgetting docs.
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-15T19:05:58Z
+### 2024-04-15T19:05:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2057613628)
 
 @pajakd can your write `/assign` in a comment?
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2024-04-16T07:20:05Z
+### 2024-04-16T07:20:05Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2058404123)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T20:54:03Z
+- 2024-04-16T07:20:06Z · @k8s-ci-robot assigned @pajakd
+
+### 2024-06-25T20:54:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2189949384)
 
 Fixed by #1959
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T20:54:07Z
+- 2024-06-25T20:54:07Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2189949467)
+- 2024-06-25T20:54:07Z · @k8s-ci-robot closed this (completed)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2189949384):
-
->Fixed by #1959
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-26T07:40:40Z
+### 2024-06-26T07:40:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2191030434)
 
 @alculquicondor @pajakd Actually, we have never seen documentation for this feature, right?
 So, could you add documentation?
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-26T07:40:45Z
+- 2024-06-26T07:40:44Z · @k8s-ci-robot reopened this
+- 2024-06-26T07:40:45Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2191030551)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2191030434):
-
->@alculquicondor @pajakd Actually, we have never seen documentation for this feature, right?
->So, could you add documentation?
->
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@pajakd](https://github.com/pajakd) — 2024-06-26T07:57:49Z
+### 2024-06-26T07:57:49Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2191059707)
 
 @tenzen-y I assumed that documentation of field `LabelKeysToCopy` here: https://pkg.go.dev/sigs.k8s.io/kueue@v0.7.0/apis/config/v1beta1#Integrations is sufficient. Should I add something more?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-26T13:42:54Z
+### 2024-06-26T13:42:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2191736681)
 
 Maybe a quick mention in the Workload page.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-08T15:03:43Z
+### 2024-07-08T15:03:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2214371519)
 
 > Maybe a quick mention in the Workload page.
 
 Yes, that is my assumption.
 @pajakd Could you open a PR?
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2024-07-09T06:59:13Z
+### 2024-07-09T06:59:13Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2216748359)
 
 Sure, sorry for the delay: https://github.com/kubernetes-sigs/kueue/pull/2558
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-10T08:41:02Z
+### 2024-07-10T08:41:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2219911573)
 
 resolved by #2558
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-10T08:41:05Z
+### 2024-07-10T08:41:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2219911684)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-10T08:41:10Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2219911684):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-07-10T08:41:09Z · @k8s-ci-robot closed this (completed)
+- 2024-07-10T08:41:10Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1834#issuecomment-2219911839)

@@ -1,30 +1,34 @@
-# Issue #766: Release v0.3.1
-
-**Summary**: Release v0.3.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/766
-
-**Last updated**: 2023-06-13T15:05:30Z
-
+---
+kind: issue
+number: 766
+title: "Release v0.3.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/766"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-05-11T17:29:16Z
+updated: 2023-06-13T15:05:30Z
+closed: 2023-05-16T19:11:38Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [774]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-05-11T17:29:16Z
-- **Updated**: 2023-06-13T15:05:30Z
-- **Closed**: 2023-05-16T19:11:38Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 3
+# Issue #766: Release v0.3.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [ ] All [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal
 - [x] Verify that the changelog in this issue and CHANGELOG (#773) is up-to-date
 - [x] An OWNER [prepares a draft release](https://github.com/kubernetes-sigs/kueue/releases)
@@ -52,8 +56,7 @@ Please do not remove items from the checklist
 - [x] Add a link to the release announcement in this issue: https://groups.google.com/g/kubernetes-sig-scheduling/c/8gYCrI-MqGU
 - [x] For a major or minor release, update `README.md`, `docs/setup/install.md`, `charts/kueue/Chart.yaml` (`appVersion`) and `chats/kueue/values.yaml` (`controllerManager.manager.image.tag`) in `main` branch: #774
 
-
-## Changelog
+#### Changelog
 
 ```
 - Fix a bug that the validation webhook doesn't validate the queue name set as a label when creating MPIJob. #711
@@ -63,17 +66,26 @@ Please do not remove items from the checklist
 - Fixed adding suspend=true job/mpijob by the default webhook. #765
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-11T17:30:18Z
+- 2023-05-11T17:29:17Z · @alculquicondor assigned @alculquicondor
+- 2023-05-11T17:29:17Z · @alculquicondor assigned @denkensk
+- 2023-05-11T17:29:17Z · @alculquicondor assigned @ArangoGutierrez
+- 2023-05-11T17:29:18Z · @alculquicondor assigned @ahg-g
+
+### 2023-05-11T17:30:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/766#issuecomment-1544406343)
 
 Waiting on an integration test for #758
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-11T17:31:00Z
+### 2023-05-11T17:31:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/766#issuecomment-1544407283)
 
 /assign
 /cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-11T17:36:13Z
+### 2023-05-11T17:36:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/766#issuecomment-1544414997)
 
 Thank you for creating this!
+
+- 2023-05-16T18:18:34Z · @alculquicondor referenced in PR [#773](https://github.com/kubernetes-sigs/kueue/pull/773)
+- 2023-05-16T19:08:56Z · @alculquicondor referenced in PR [#774](https://github.com/kubernetes-sigs/kueue/pull/774)
+- 2023-05-16T19:11:38Z · @k8s-ci-robot closed this (completed)

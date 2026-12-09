@@ -1,27 +1,31 @@
-# Issue #2835: Add a guide for deleting ClusterQueues
-
-**Summary**: Add a guide for deleting ClusterQueues
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2835
-
-**Last updated**: 2024-08-28T16:14:58Z
-
+---
+kind: issue
+number: 2835
+title: "Add a guide for deleting ClusterQueues"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2835"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-08-13T18:08:49Z
+updated: 2024-08-28T16:14:58Z
+closed: 2024-08-28T16:14:58Z
+labels: ["kind/feature", "help wanted", "kind/documentation"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2921]
+reactions: 1
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-08-13T18:08:49Z
-- **Updated**: 2024-08-28T16:14:58Z
-- **Closed**: 2024-08-28T16:14:58Z
-- **Labels**: `kind/feature`, `help wanted`, `kind/documentation`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 6
+# Issue #2835: Add a guide for deleting ClusterQueues
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,59 +47,38 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-13T18:09:05Z
+- 2024-08-13T18:08:50Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-08-13T18:09:05Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2835#issuecomment-2286834074)
 
 /kind documentation
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-08-13T18:09:07Z
+- 2024-08-13T18:09:07Z · @k8s-ci-robot (bot): @alculquicondor: This request has been marked as needing help from a contributor. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are t… · [link](https://github.com/kubernetes-sigs/kueue/issues/2835#issuecomment-2286834160)
+- 2024-08-13T18:09:08Z · @k8s-ci-robot labels: added `kind/documentation`, `help wanted`
 
-@alculquicondor: 
-	This request has been marked as needing help from a contributor.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-help` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2835):
-
->/kind documentation
->/help
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-08-27T18:17:01Z
+### 2024-08-27T18:17:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2835#issuecomment-2313221790)
 
 > Alternatives include using the kubectl kueue plugin plugin
 
 The `kubectl kueue delete` command is essentially a pass-through to `kubectl delete`. Should we add logic to force delete `ClusterQueue`? Or is it sufficient to mention that this can be done using `kueuectl`?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-27T18:43:06Z
+### 2024-08-27T18:43:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2835#issuecomment-2313265512)
 
 I'm not asking for a guide to force delete. I'm asking for an explanation of what happens when you do a delete, what we are waiting for and how to get out of the situation.
 
 Likely, you might want to do a drain before deleting the queue.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-08-27T18:48:30Z
+### 2024-08-27T18:48:30Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2835#issuecomment-2313276105)
 
 Ah, I see. Thanks for the explanation.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-08-27T19:48:01Z
+### 2024-08-27T19:48:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2835#issuecomment-2313379857)
 
 /assign
+
+- 2024-08-27T19:48:03Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-08-28T06:05:38Z · @mbobrovskyi referenced in PR [#2921](https://github.com/kubernetes-sigs/kueue/pull/2921)
+- 2024-08-28T16:14:58Z · @k8s-ci-robot closed this (completed)

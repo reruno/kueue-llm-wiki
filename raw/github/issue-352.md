@@ -1,27 +1,33 @@
-# Issue #352: Release v0.2.1
-
-**Summary**: Release v0.2.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/352
-
-**Last updated**: 2022-08-26T14:58:46Z
-
+---
+kind: issue
+number: 352
+title: "Release v0.2.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/352"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-08-24T17:16:43Z
+updated: 2022-08-26T14:58:46Z
+closed: 2022-08-26T14:58:46Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk", "kerthcet"]
+mentioned: ["kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-08-24T17:16:43Z
-- **Updated**: 2022-08-26T14:58:46Z
-- **Closed**: 2022-08-26T14:58:46Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 12
+# Issue #352: Release v0.2.1
 
 ## Description
 
-## Release Checklist
+#### Release Checklist
 
 - [x] All [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal
 - [x] Verify that the changelog in this issue is up-to-date
@@ -64,8 +70,7 @@
       This ensures that the devel builds on the `main` branch will have a meaningful version number.
 - [x] Close this issue
 
-
-## Changelog
+#### Changelog
 
 ```md
 Changes since `v0.1.0`:
@@ -102,25 +107,32 @@ Changes since `v0.1.0`:
   were not removed from the ClusterQueue when removing the corresponding Queue.
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-24T17:17:20Z
+- 2022-08-24T17:16:43Z · @alculquicondor assigned @alculquicondor
+- 2022-08-24T17:16:44Z · @alculquicondor assigned @denkensk
+- 2022-08-24T17:16:44Z · @alculquicondor assigned @ArangoGutierrez
+- 2022-08-24T17:16:44Z · @alculquicondor assigned @ahg-g
+
+### 2022-08-24T17:17:20Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1226012094)
 
 Let's start by collecting LGTMs. We are waiting on #351 to merge.
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-08-24T20:07:43Z
+- 2022-08-24T17:17:52Z · @alculquicondor referenced in issue [#222](https://github.com/kubernetes-sigs/kueue/issues/222)
+
+### 2022-08-24T20:07:43Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1226225770)
 
 /lgtm
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-24T21:26:10Z
+### 2022-08-24T21:26:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1226389670)
 
 All PRs are merged now
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-24T21:26:34Z
+### 2022-08-24T21:26:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1226390645)
 
 oh, forgot to cc @kerthcet
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-24T23:28:00Z
+### 2022-08-24T23:28:00Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1226595638)
 
 Maybe 
 - Features:
@@ -128,42 +140,42 @@ Maybe
     2. Support finalizers to clusterQueue and resourceFlavor
     3. Support internal cert management rather than introducing a third-party one like cert-manger
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-24T23:29:26Z
+### 2022-08-24T23:29:26Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1226596488)
 
 Others LGTM.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-25T14:52:08Z
+- 2022-08-25T14:50:59Z · @alculquicondor referenced in PR [#354](https://github.com/kubernetes-sigs/kueue/pull/354)
+
+### 2022-08-25T14:52:08Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1227369372)
 
 I wasn't sure if those were user-visible enough, but opened a PR nevertheless #354
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-25T19:37:59Z
+### 2022-08-25T19:37:59Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1227683790)
 
 Back to ready :)
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-08-25T20:03:08Z
+- 2022-08-25T19:49:54Z · @alculquicondor referenced in PR [#357](https://github.com/kubernetes-sigs/kueue/pull/357)
+
+### 2022-08-25T20:03:08Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1227703908)
 
 /lgtm
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2022-08-25T23:51:23Z
+- 2022-08-25T20:27:09Z · @alculquicondor referenced in kubernetes/k8s.io PR [#4142](https://github.com/kubernetes/k8s.io/pull/4142)
+- 2022-08-25T22:54:10Z · @alculquicondor referenced in kubernetes/k8s.io PR [#4144](https://github.com/kubernetes/k8s.io/pull/4144)
+- 2022-08-25T23:49:29Z · @alculquicondor referenced in kubernetes/k8s.io PR [#4147](https://github.com/kubernetes/k8s.io/pull/4147)
+
+### 2022-08-25T23:51:23Z · @denkensk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1227864703)
 
 /lgtm
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-26T14:58:35Z
+- 2022-08-26T00:02:33Z · @alculquicondor referenced in PR [#358](https://github.com/kubernetes-sigs/kueue/pull/358)
+- 2022-08-26T14:39:44Z · @alculquicondor referenced in PR [#359](https://github.com/kubernetes-sigs/kueue/pull/359)
+- 2022-08-26T14:41:07Z · @alculquicondor changed the title from "Release v0.2.0"
+
+### 2022-08-26T14:58:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1228602267)
 
 /close
 Release steps completed
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-08-26T14:58:46Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1228602267):
-
->/close
->Release steps completed
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2022-08-26T14:58:46Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/352#issuecomment-1228602451)
+- 2022-08-26T14:58:46Z · @k8s-ci-robot closed this (completed)

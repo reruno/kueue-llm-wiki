@@ -1,23 +1,29 @@
-# Issue #9281: kubectl always lists an empty cohort for `v1beta2.ClusterQueue`
-
-**Summary**: kubectl always lists an empty cohort for `v1beta2.ClusterQueue`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9281
-
-**Last updated**: 2026-02-23T13:09:36Z
-
+---
+kind: issue
+number: 9281
+title: "kubectl always lists an empty cohort for `v1beta2.ClusterQueue`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9281"
+state: closed
+state_reason: completed
+author: kshalot
+author_association: MEMBER
+created: 2026-02-16T10:51:55Z
+updated: 2026-02-23T13:09:36Z
+closed: 2026-02-23T13:09:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kshalot", "polinasand"]
+participants: ["kshalot", "polinasand"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9394]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kshalot](https://github.com/kshalot)
-- **Created**: 2026-02-16T10:51:55Z
-- **Updated**: 2026-02-23T13:09:36Z
-- **Closed**: 2026-02-23T13:09:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kshalot](https://github.com/kshalot), [@polinasand](https://github.com/polinasand)
-- **Comments**: 2
+# Issue #9281: kubectl always lists an empty cohort for `v1beta2.ClusterQueue`
 
 ## Description
 
@@ -46,14 +52,22 @@ Since `v1beta2` started being used for storage in [`v0.16.0`](https://github.com
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-02-16T10:52:55Z
+- 2026-02-16T10:51:56Z · @kshalot labels: added `kind/bug`
+
+### 2026-02-16T10:52:55Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9281#issuecomment-3907781631)
 
 /assign
 
 ^ I'll assign to myself so nobody picks it up, but this is being worked on by Polina, the new member of the MultiKueue team.
 
-### Comment by [@polinasand](https://github.com/polinasand) — 2026-02-17T15:30:23Z
+- 2026-02-16T10:52:57Z · @k8s-ci-robot assigned @kshalot
+
+### 2026-02-17T15:30:23Z · @polinasand commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9281#issuecomment-3915392307)
 
 /assign
+
+- 2026-02-17T15:30:26Z · @k8s-ci-robot assigned @polinasand
+- 2026-02-20T13:16:32Z · @polinasand referenced in PR [#9394](https://github.com/kubernetes-sigs/kueue/pull/9394)
+- 2026-02-23T13:09:37Z · @k8s-ci-robot closed this (completed)

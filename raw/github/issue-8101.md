@@ -1,31 +1,31 @@
-# Issue #8101: TAS only removing single SchedulingGate for Kubeflow TrainJob test case
-
-**Summary**: TAS only removing single SchedulingGate for Kubeflow TrainJob test case
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8101
-
-**Last updated**: 2025-12-09T14:29:27Z
-
+---
+kind: issue
+number: 8101
+title: "TAS only removing single SchedulingGate for Kubeflow TrainJob test case"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8101"
+state: closed
+state_reason: completed
+author: "bd-hhause"
+author_association: NONE
+created: 2025-12-05T17:18:42Z
+updated: 2025-12-09T14:29:27Z
+closed: 2025-12-09T13:15:45Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kaisoz"]
+participants: ["bd-hhause", "kaisoz", "mimowo"]
+mentioned: ["andreyvelich", "astefanutti", "bd-hhause", "irvingmg", "kaisoz", "mbobrovskyi", "mimowo", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8135]
+reactions: 1
+comments: 23
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@bd-hhause](https://github.com/bd-hhause)
-- **Created**: 2025-12-05T17:18:42Z
-- **Updated**: 2025-12-09T14:29:27Z
-- **Closed**: 2025-12-09T13:15:45Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kaisoz](https://github.com/kaisoz)
-- **Comments**: 23
+# Issue #8101: TAS only removing single SchedulingGate for Kubeflow TrainJob test case
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Hi @kaisoz I am trying out TAS support with a simplified TrainJob and I could use some help understanding the behavior I'm experiencing. I'm running the test on a KinD cluster to mock our production GPU environment.
@@ -202,25 +202,28 @@ The clusterqueue and localqueue are minimal for this example and the LocalQueue 
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T18:48:58Z
+- 2025-12-05T17:18:43Z · @bd-hhause labels: added `kind/bug`
+- 2025-12-05T17:25:25Z · @bd-hhause changed the title from "TAS only removing single SchedulingGate for Kubeflow Trainer test case"
+
+### 2025-12-05T18:48:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618120533)
 
 cc @kaisoz @mszadkow @IrvingMg @mbobrovskyi in case some of you have cycles to check what might be going on
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T18:50:55Z
+### 2025-12-05T18:50:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618127534)
 
 > UPDATE: It looks like the controller is looking up the index by label but the value for the completion index is an annotation. I will look into this more.
 
 Ah, maybe you have an old version of k8s? I remember the index was initially added just as an annotation, and later as a label. I don't exactly remember which version introduced it as a label
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T18:55:03Z
+### 2025-12-05T18:55:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618142949)
 
 Ok found it, this is the enhancement: https://github.com/kubernetes/enhancements/issues/4017
 
 So it should be by default from 1.28+. Make sure your control-plane (server) is running that version or higher.
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-05T18:55:15Z
+### 2025-12-05T18:55:15Z · @bd-hhause commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618144068)
 
 > > UPDATE: It looks like the controller is looking up the index by label but the value for the completion index is an annotation. I will look into this more.
 > 
@@ -247,7 +250,7 @@ Annotations:      batch.kubernetes.io/job-completion-index: 1
       JOB_COMPLETION_INDEX:   (v1:metadata.labels['batch.kubernetes.io/job-completion-index'])
 ```
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-05T18:58:13Z
+### 2025-12-05T18:58:13Z · @bd-hhause commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618156357)
 
 Also confirming my K8s version:
 
@@ -260,11 +263,11 @@ worker-03                    Ready    worker          103m   v1.30.6   172.18.0.
 
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T18:58:48Z
+### 2025-12-05T18:58:48Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618158697)
 
 interesting, can you check the workload that you have? `kubectl get workload -oyaml`
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-05T19:01:09Z
+### 2025-12-05T19:01:09Z · @bd-hhause commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618168582)
 
 @mimowo Here's the workload:
 
@@ -368,29 +371,29 @@ metadata:
   resourceVersion: ""
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:04:04Z
+### 2025-12-05T19:04:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618181456)
 
 `subGroupIndexLabel: jobset.sigs.k8s.io/job-index`, do your Pods have that label: `jobset.sigs.k8s.io/job-index`?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:06:15Z
+### 2025-12-05T19:06:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618192090)
 
 Looking at https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618144068 it does not seem they have it, wondering why this might be.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:07:07Z
+### 2025-12-05T19:07:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618197595)
 
 can you show me the jobset created `kubectl get jobset -oyaml`? and `kubectl describe jobset`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:12:47Z
+### 2025-12-05T19:12:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618222084)
 
 hmm, but the error  `label not found: no label \"batch.kubernetes.io/job-completion-index\" for Pod \"nexus/test-tas-node-0-0-dbhcx\"` is clearly thrown from https://github.com/kubernetes-sigs/kueue/blob/e83442679a42a890586398010db22c3bb1804a2b/pkg/util/pod/pod.go#L97
 
 I don't have a clue for now. Maybe others can help to repro and investigate
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:14:10Z
+### 2025-12-05T19:14:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618226702)
 
 One thing that catches my attention is `numNodes: 2` in the TrainJob spec as we don't seem to use it in our e2e tests, maybe there is a bug here.
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-05T19:14:36Z
+### 2025-12-05T19:14:36Z · @bd-hhause commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618228115)
 
 Ah I see where the label confusion is coming from. I previously had the KinD version set to 1.26. Now that it is updated to 1.30.6, there is no longer an error in the kueue controller logs regarding the label. Please disregard the label issue. I've updated my original post to include the error below. 
 
@@ -411,7 +414,7 @@ What I do see now is the following error for the pod with the SchedulingGate:
 }
 ```
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-05T19:16:28Z
+### 2025-12-05T19:16:28Z · @bd-hhause commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618233811)
 
 @mimowo Here's the jobset for the trainjob:
 
@@ -512,7 +515,7 @@ metadata:
 
 Thank you for taking a look at this. I'll keep investigating and provide any additional info that I find.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:21:31Z
+### 2025-12-05T19:21:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618249709)
 
 I suspect there is indeed a bug wrt numNodes.
 
@@ -526,7 +529,7 @@ If you need a workaround you can probably use `numNodes: 1` and move the numbers
 
 If you have fun fixing then you are more than welcome.
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-05T19:22:09Z
+### 2025-12-05T19:22:09Z · @bd-hhause commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618251956)
 
 It does look like the `podSetAssignment` is inconsistent with the TrainJob: 
 
@@ -555,15 +558,15 @@ It does look like the `podSetAssignment` is inconsistent with the TrainJob:
 
 I'd expect the count to be 2 in this case.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:22:27Z
+### 2025-12-05T19:22:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618253109)
 
 exactly
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-05T19:23:27Z
+### 2025-12-05T19:23:27Z · @bd-hhause commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618256359)
 
 That makes sense. I will try the workaround you suggested.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T19:30:13Z
+### 2025-12-05T19:30:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3618282976)
 
 I'm also curious because we mostly delegate PodSets creation to the helpers in Kubeflow: https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobs/trainjob/trainjob_controller.go#L219-L286
 
@@ -571,13 +574,16 @@ So maybe there is an issue / inconsistency in the helpers speculation for now, b
 
 cc @astefanutti @andreyvelich @tenzen-y maybe have some suggestion where the bug might be lurking
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2025-12-07T09:31:37Z
+### 2025-12-07T09:31:37Z · @kaisoz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3621857621)
 
 @bd-hhause @mimowo I'll try to have a look today 🙂
 
 /assign
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2025-12-08T16:54:53Z
+- 2025-12-07T09:31:39Z · @k8s-ci-robot assigned @kaisoz
+- 2025-12-08T16:54:11Z · @kaisoz referenced in PR [#8135](https://github.com/kubernetes-sigs/kueue/pull/8135)
+
+### 2025-12-08T16:54:53Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3628024226)
 
 I had a look at this and, indeed, this is a bug related to the `numNodes` field, as @mimowo pointed out. The `trainer.numNodes` field defines the number of training nodes that will be created for a training job. The number of pods created is determined by the ML framework being used (Torch, MPI, etc.), although in most cases it ends up matching `numNodes`.
 
@@ -586,10 +592,12 @@ Kueue uses some Kubeflow helpers to reconstruct the TrainJob’s jobset in memor
 In the meantime, I’ve opened [this PR](https://github.com/kubernetes-sigs/kueue/pull/8135), which fixes this problem by performing the assignment in the controller. If the Kubeflow maintainers agree to move this logic into a helper, we can remove this code later, and the tests are already in place.
 WDYT @mimowo?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-08T17:08:25Z
+### 2025-12-08T17:08:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3628085857)
 
 @bd-hhause would you like to test the fix?
 
-### Comment by [@bd-hhause](https://github.com/bd-hhause) — 2025-12-09T14:29:27Z
+- 2025-12-09T13:15:45Z · @k8s-ci-robot closed this (completed)
+
+### 2025-12-09T14:29:27Z · @bd-hhause commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8101#issuecomment-3632551900)
 
 Hi @kaisoz @mimowo , thanks for the quick fix! I can pull down master and test it out at some point this week.

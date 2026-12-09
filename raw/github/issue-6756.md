@@ -1,30 +1,34 @@
-# Issue #6756: Release v0.14.0
-
-**Summary**: Release v0.14.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6756
-
-**Last updated**: 2025-10-01T03:47:04Z
-
+---
+kind: issue
+number: 6756
+title: "Release v0.14.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6756"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-08T14:34:44Z
+updated: 2025-10-01T03:47:04Z
+closed: 2025-10-01T03:47:03Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-08T14:34:44Z
-- **Updated**: 2025-10-01T03:47:04Z
-- **Closed**: 2025-10-01T03:47:03Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 13
+# Issue #6756: Release v0.14.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/7096
   - [ ] Cherry-pick the pull request onto the `website` branch
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] For a major or minor release, prepare the repo for the next version:
   - [x] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -85,8 +89,7 @@ Please do not remove items from the checklist
   - [x] Drop CI Jobs for testing the out-of-support branch:
         https://github.com/kubernetes/test-infra/pull/35618
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.13.0`:
@@ -293,55 +296,71 @@ kubectl apply -f topologies.yaml
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-17T10:09:32Z
+- 2025-09-08T14:34:44Z · @mimowo assigned @mimowo
+- 2025-09-08T14:34:45Z · @mimowo assigned @tenzen-y
+
+### 2025-09-17T10:09:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3302281615)
 
 FYI, we have scheduled the tentative release date with @tenzen-y as September 25. 
 
 If we have some very important features we may shift to Sep 30, but don't count on it, and please priorize the ongoing work.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-19T12:30:04Z
+- 2025-09-17T14:57:35Z · @mimowo referenced in issue [#6891](https://github.com/kubernetes-sigs/kueue/issues/6891)
+- 2025-09-17T15:35:24Z · @mimowo referenced in PR [#6760](https://github.com/kubernetes-sigs/kueue/pull/6760)
+- 2025-09-18T09:11:56Z · @mimowo referenced in issue [#3450](https://github.com/kubernetes-sigs/kueue/issues/3450)
+
+### 2025-09-19T12:30:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3312013224)
 
 I intend to prepare a Release candidate towards the end of the day. It would be great if contributors can engage in manual testing so that we can spot issues. 
 
 I will post again when RC is ready.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-19T17:15:35Z
+- 2025-09-19T14:29:02Z · @mimowo referenced in PR [#6906](https://github.com/kubernetes-sigs/kueue/pull/6906)
+
+### 2025-09-19T17:15:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3313035317)
 
 https://github.com/kubernetes-sigs/kueue/releases/tag/v0.14.0-rc.0
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-25T16:41:49Z
+### 2025-09-25T16:41:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3335031512)
 
 FYI: we moved the release date to 30th September
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T13:48:36Z
+- 2025-09-26T14:13:32Z · @mimowo referenced in PR [#5042](https://github.com/kubernetes-sigs/kueue/pull/5042)
+
+### 2025-09-30T13:48:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3352271739)
 
 We will need to inject into release notes the upgrade procedure related to the graduation of the Topology API: https://github.com/kubernetes-sigs/kueue/issues/3450#issuecomment-3351932973
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T14:44:42Z
+- 2025-09-30T14:29:43Z · @mimowo referenced in PR [#6707](https://github.com/kubernetes-sigs/kueue/pull/6707)
+
+### 2025-09-30T14:44:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3352555755)
 
 I have updated the release notes, including the upgrade procedure
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-30T14:46:27Z
+### 2025-09-30T14:46:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3352563422)
 
 Could we replace `### 5. Install Kueue v0.14.x:` with `### 5. Install Kueue v0.14.0:`?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-30T14:46:50Z
+### 2025-09-30T14:46:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3352565275)
 
 Indeed, this release note is for v0.14.0.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T14:47:59Z
+### 2025-09-30T14:47:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3352570272)
 
 done
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-30T14:49:01Z
+### 2025-09-30T14:49:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3352574579)
 
 > done
 
 SGTM, thanks!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T16:09:34Z
+- 2025-09-30T15:14:36Z · @mimowo referenced in PR [#7091](https://github.com/kubernetes-sigs/kueue/pull/7091)
+- 2025-09-30T15:48:34Z · @mimowo referenced in kubernetes/k8s.io PR [#8579](https://github.com/kubernetes/k8s.io/pull/8579)
+
+### 2025-09-30T16:09:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3352897119)
 
 sanity checking:
 
@@ -414,26 +433,15 @@ Status: Downloaded newer image for registry.k8s.io/kueue/kueueviz-frontend:v0.14
 
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-01T03:46:58Z
+- 2025-09-30T16:14:00Z · @mimowo referenced in PR [#7096](https://github.com/kubernetes-sigs/kueue/pull/7096)
+- 2025-09-30T16:55:25Z · @mimowo referenced in kubernetes/test-infra PR [#35617](https://github.com/kubernetes/test-infra/pull/35617)
+- 2025-09-30T17:17:38Z · @mimowo referenced in kubernetes/test-infra PR [#35618](https://github.com/kubernetes/test-infra/pull/35618)
+
+### 2025-10-01T03:46:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3354611409)
 
 Closing this issue as all tasks have been completed.
 Thank you for all!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-01T03:47:04Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3354611409):
-
->Closing this issue as all tasks have been completed.
->Thank you for all!
->/close
->
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-01T03:47:03Z · @k8s-ci-robot closed this (completed)
+- 2025-10-01T03:47:04Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6756#issuecomment-3354611514)

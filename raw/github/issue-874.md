@@ -1,27 +1,31 @@
-# Issue #874: Chart misses settings for securitycontext
-
-**Summary**: Chart misses settings for securitycontext
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/874
-
-**Last updated**: 2023-07-04T11:20:56Z
-
+---
+kind: issue
+number: 874
+title: "Chart misses settings for securitycontext"
+url: "https://github.com/kubernetes-sigs/kueue/issues/874"
+state: closed
+state_reason: completed
+author: "bh-tt"
+author_association: CONTRIBUTOR
+created: 2023-06-19T10:13:13Z
+updated: 2023-07-04T11:20:56Z
+closed: 2023-07-04T11:20:56Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["bh-tt"]
+participants: ["alculquicondor", "bh-tt"]
+mentioned: ["bh-tt"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [878]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@bh-tt](https://github.com/bh-tt)
-- **Created**: 2023-06-19T10:13:13Z
-- **Updated**: 2023-07-04T11:20:56Z
-- **Closed**: 2023-07-04T11:20:56Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@bh-tt](https://github.com/bh-tt)
-- **Comments**: 6
+# Issue #874: Chart misses settings for securitycontext
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 The chart has a fixed securityContext for the manager, which only sets allowPrivilegeEscalation to false. There are several more hardening settings to apply, like running as a specific user and enforcing a readOnlyRootFilesystem.
@@ -30,41 +34,34 @@ It is best practice to harden pods as much as possible, especially when it comes
 **Completion requirements**:
 Support a `.controllerManager.manager.podSecurityContext` and `.controllerManager.manager.securityContext` field whose value is simply inserted into the pod spec. The default can stay the same as now but will be defined in the chart values instead of the template. This allows compatibility with any future additions as well.
 
-## Discussion
+## Timeline
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2023-06-19T12:02:17Z
+- 2023-06-19T10:13:13Z · @bh-tt labels: added `kind/feature`
+
+### 2023-06-19T12:02:17Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/874#issuecomment-1597059631)
 
 I'd be willing to supply a PR of course.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-19T13:06:12Z
+### 2023-06-19T13:06:12Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/874#issuecomment-1597159226)
 
 Thanks, feel free to assign it to yourself and send a PR
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2023-06-19T13:07:24Z
+### 2023-06-19T13:07:24Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/874#issuecomment-1597161681)
 
 /assign me
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-06-19T13:07:25Z
+- 2023-06-19T13:07:25Z · @k8s-ci-robot (bot): @bh-tt: GitHub didn't allow me to assign the following users: me. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issu… · [link](https://github.com/kubernetes-sigs/kueue/issues/874#issuecomment-1597161748)
 
-@bh-tt: GitHub didn't allow me to assign the following users: me.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/874#issuecomment-1597161681):
-
->/assign me
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2023-06-19T13:07:46Z
+### 2023-06-19T13:07:46Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/874#issuecomment-1597162339)
 
 /assign @bh-tt
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2023-06-20T11:55:36Z
+- 2023-06-19T13:07:47Z · @k8s-ci-robot assigned @bh-tt
+- 2023-06-20T11:55:21Z · @bh-tt referenced in PR [#878](https://github.com/kubernetes-sigs/kueue/pull/878)
+
+### 2023-06-20T11:55:36Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/874#issuecomment-1598634294)
 
 See #878
+
+- 2023-07-04T11:20:56Z · @k8s-ci-robot closed this (completed)
+- 2024-12-13T23:29:48Z · @rptaylor referenced in issue [#3850](https://github.com/kubernetes-sigs/kueue/issues/3850)

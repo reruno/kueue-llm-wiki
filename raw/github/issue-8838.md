@@ -1,31 +1,31 @@
-# Issue #8838: TAS ignores resources excluded via excludeResourcePrefixes for placement calculations
-
-**Summary**: TAS ignores resources excluded via excludeResourcePrefixes for placement calculations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8838
-
-**Last updated**: 2026-02-04T20:12:35Z
-
+---
+kind: issue
+number: 8838
+title: "TAS ignores resources excluded via excludeResourcePrefixes for placement calculations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8838"
+state: closed
+state_reason: completed
+author: sohankunkerkar
+author_association: MEMBER
+created: 2026-01-27T21:43:05Z
+updated: 2026-02-04T20:12:35Z
+closed: 2026-02-04T20:12:35Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["gabesaba", "MaysaMacedo", "mimowo", "sohankunkerkar"]
+mentioned: ["gabesaba", "maysamacedo", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8865]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Created**: 2026-01-27T21:43:05Z
-- **Updated**: 2026-02-04T20:12:35Z
-- **Closed**: 2026-02-04T20:12:35Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 6
+# Issue #8838: TAS ignores resources excluded via excludeResourcePrefixes for placement calculations
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
  TAS uses filtered pod requests from `excludeResourcePrefixes` when calculating how many pods can fit on each node. This causes TAS to           
@@ -250,32 +250,38 @@ The bug was likely introduced unintentionally when `excludeResourcePrefixes` was
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-27T21:43:14Z
+- 2026-01-27T21:43:07Z · @sohankunkerkar labels: added `kind/bug`
+
+### 2026-01-27T21:43:14Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8838#issuecomment-3807685582)
 
 /assign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-27T21:43:22Z
+- 2026-01-27T21:43:17Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2026-01-27T21:43:22Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8838#issuecomment-3807686051)
 
 cc @MaysaMacedo
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2026-01-28T01:43:32Z
+- 2026-01-27T21:44:31Z · @sohankunkerkar referenced in PR [#8396](https://github.com/kubernetes-sigs/kueue/pull/8396)
+
+### 2026-01-28T01:43:32Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8838#issuecomment-3808484994)
 
 @sohankunkerkar thanks for the investigation!
 so if I get this right, given `excludeResourcePrefixes` is meant to control resources for quota management and admission process that means it shouldn't have impacted TAS because TAS is meant for placement of resource, right?
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-28T04:29:44Z
+### 2026-01-28T04:29:44Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8838#issuecomment-3808882753)
 
 Yes, you are right. `excludeResourcePrefixes` is documented for `quota management and admission process` but it controls what resources count against `ClusterQueue` budget. TAS handles physical placement based on actual node capacity. These should be independent, but the current code path causes them to overlap incorrectly: `totalRequestsFromPodSets()` calls `dropExcludedResources()` before storing requests, and TAS uses `SinglePodRequests()` which returns these filtered requests. So TAS ignores excluded resources when calculating how many pods fit per node.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-28T12:51:42Z
+### 2026-01-28T12:51:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8838#issuecomment-3811136010)
 
 Yes, I agree with the issue. TAS should consider resources excluded by `excludeResourcePrefixes`, because this is for quota management. TAS wants to be as close as possible to kube-scheduler, just with more sophisticated algorithms for AI workloads. Ultimately, we would like to delegate scheduling to kube-scheduler when the kube-scheduler has WAS and TAS built-in. So, TAS in Kueue will produce more accurate scheduling if it takes into account resources excluded by `excludeResourcePrefixes`
 
 cc @tenzen-y @gabesaba in case you have some opinion here too
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-01-28T13:32:27Z
+### 2026-01-28T13:32:27Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8838#issuecomment-3811331808)
 
 > Yes, I agree with the issue. TAS should consider resources excluded by `excludeResourcePrefixes`, because this is for quota management. TAS wants to be as close as possible to kube-scheduler, just with more sophisticated algorithms for AI workloads. Ultimately, we would like to delegate scheduling to kube-scheduler when the kube-scheduler has WAS and TAS built-in. So, TAS in Kueue will produce more accurate scheduling if it takes into account resources excluded by `excludeResourcePrefixes`
 > 
@@ -284,3 +290,7 @@ cc @tenzen-y @gabesaba in case you have some opinion here too
 +1
 
 See related discussion here https://github.com/kubernetes-sigs/kueue/pull/8396#discussion_r2713424680 (thanks @sohankunkerkar for making the connection)
+
+- 2026-01-28T18:26:38Z · @sohankunkerkar referenced in PR [#8865](https://github.com/kubernetes-sigs/kueue/pull/8865)
+- 2026-02-04T20:12:35Z · @k8s-ci-robot closed this (completed)
+- 2026-06-09T03:22:59Z · @wafrelka referenced in issue [#12005](https://github.com/kubernetes-sigs/kueue/issues/12005)

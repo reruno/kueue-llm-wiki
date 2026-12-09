@@ -1,31 +1,31 @@
-# Issue #1015: Flaky test: Queue controller Should update status when workloads are created
-
-**Summary**: Flaky test: Queue controller Should update status when workloads are created
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1015
-
-**Last updated**: 2023-07-27T15:10:12Z
-
+---
+kind: issue
+number: 1015
+title: "Flaky test: Queue controller Should update status when workloads are created"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1015"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-07-24T11:13:15Z
+updated: 2023-07-27T15:10:12Z
+closed: 2023-07-27T15:10:12Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["BinL233", "kerthcet", "tenzen-y"]
+mentioned: ["binl233"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1018]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-07-24T11:13:15Z
-- **Updated**: 2023-07-27T15:10:12Z
-- **Closed**: 2023-07-27T15:10:12Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #1015: Flaky test: Queue controller Should update status when workloads are created
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -48,30 +48,18 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-07-25T03:28:09Z
+- 2023-07-24T11:13:15Z · @tenzen-y labels: added `kind/bug`
+- 2023-07-24T11:13:46Z · @tenzen-y referenced in PR [#1011](https://github.com/kubernetes-sigs/kueue/pull/1011)
+
+### 2023-07-25T03:28:09Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1015#issuecomment-1649003158)
 
 /assign @BinL233
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-07-25T03:28:11Z
+- 2023-07-25T03:28:11Z · @k8s-ci-robot (bot): @kerthcet: GitHub didn't allow me to assign the following users: BinL233. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on t… · [link](https://github.com/kubernetes-sigs/kueue/issues/1015#issuecomment-1649003205)
 
-@kerthcet: GitHub didn't allow me to assign the following users: BinL233.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1015#issuecomment-1649003158):
-
->/assign @BinL233 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@BinL233](https://github.com/BinL233) — 2023-07-25T11:21:10Z
+### 2023-07-25T11:21:10Z · @BinL233 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1015#issuecomment-1649642678)
 
 By comparing failed logs and success logs, here is missing the deletion of resourceFlavor. There are only update events.
 Here's the logs (line 185 - 189) you provided:
@@ -86,7 +74,7 @@ Normally delete events should trig.
 
 Maybe we can change the for loop to `gomega.Eventually` in line 69 of localqueue_controller_test.go. This should delete all resourceFlavors.
 
-### Comment by [@BinL233](https://github.com/BinL233) — 2023-07-26T06:44:34Z
+### 2023-07-26T06:44:34Z · @BinL233 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1015#issuecomment-1651074903)
 
 > By comparing failed logs and success logs, here is missing the deletion of resourceFlavor. There are only update events. Here's the logs (line 185 - 189) you provided:
 > 
@@ -119,3 +107,6 @@ Queue controller Should update status when workloads are created
   2023-07-24T09:48:03.5[200](https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1011/pull-kueue-test-integration-main/1683413143272820736#1:build-log.txt%3A200)75657Z	LEVEL(-2)	core/resourceflavor_controller.go:78	Reconciling ResourceFlavor	{"controller": "resourceflavor", "controllerGroup": "kueue.x-k8s.io", "controllerKind": "ResourceFlavor", "ResourceFlavor": {"name":"model-d"}, "namespace": "", "name": "model-d", "reconcileID": "1365d11c-cfd0-4371-b626-c0094042cfc4", "resourceFlavor": {"name":"model-d"}}
   [FAILED] in [It] - /home/prow/go/src/sigs.k8s.io/kueue/test/integration/controller/core/localqueue_controller_test.go:153 @ 07/24/23 09:48:03.584
 ```
+
+- 2023-07-27T10:14:00Z · @BinL233 referenced in PR [#1018](https://github.com/kubernetes-sigs/kueue/pull/1018)
+- 2023-07-27T15:10:12Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #2205: APIService https issue for v0.6.2 visibility api
-
-**Summary**: APIService https issue for v0.6.2 visibility api
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2205
-
-**Last updated**: 2024-05-17T21:09:43Z
-
+---
+kind: issue
+number: 2205
+title: "APIService https issue for v0.6.2 visibility api"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2205"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2024-05-15T17:25:41Z
+updated: 2024-05-17T21:09:43Z
+closed: 2024-05-17T20:53:22Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["alculquicondor", "amy", "PBundyra", "tenzen-y"]
+mentioned: ["amy", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 21
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2024-05-15T17:25:41Z
-- **Updated**: 2024-05-17T21:09:43Z
-- **Closed**: 2024-05-17T20:53:22Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 21
+# Issue #2205: APIService https issue for v0.6.2 visibility api
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 TLDR; looks like APIService is possibly ignoring `insecureSkipTLSVerify: true` field on APIService when enabling visibility api? 
@@ -79,17 +79,22 @@ Server Version: version.Info{Major:"1", Minor:"25", GitVersion:"v1.25.16", GitCo
 - Kueue version (use `git describe --tags --dirty --always`):
 v0.6.2
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-16T18:00:22Z
+- 2024-05-15T17:25:41Z · @amy labels: added `kind/bug`
+- 2024-05-15T17:25:50Z · @amy changed the title from "APIService issue for v0.6.2 visibility api"
+
+### 2024-05-16T18:00:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2115877191)
 
 /assign @PBundyra
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-05-17T10:13:11Z
+- 2024-05-16T18:00:24Z · @k8s-ci-robot assigned @PBundyra
+
+### 2024-05-17T10:13:11Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2117224251)
 
 Could you please share output of `kubectl describe pod -n kueue-system` on `kueue-controller-manager`?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T15:08:06Z
+### 2024-05-17T15:08:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2117810447)
 
 Also, can you try changing the arguments to:
 
@@ -97,7 +102,7 @@ Also, can you try changing the arguments to:
      - --feature-gates=MultiKueue=true,LendingLimit=true,VisibilityOnDemand=true,QueueVisibility=true,PartialAdmission=true
 ```
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T17:10:08Z
+### 2024-05-17T17:10:08Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118032745)
 
 - Deleted old KIND cluster, created fresh KIND Kueue cluster
 - Updated arguments to: https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2117810447
@@ -341,7 +346,7 @@ Status:
 Events:                    <none>
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T18:31:30Z
+### 2024-05-17T18:31:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118173843)
 
 @PBundyra this message is interesting `http:  server gave HTTP response to HTTPS client`
 
@@ -349,12 +354,12 @@ Shouldn't that be handled by the `kube-rbac-proxy` container?
 
 @amy any Service configuration that differs from the manifests including in the release?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T18:41:20Z
+### 2024-05-17T18:41:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118186424)
 
 Actually, can you share your KueueConfiguration? In particular, the `internalCertManagement`.
 Or do you see any log lines from this file? https://github.com/kubernetes-sigs/kueue/blob/main/pkg/visibility/server.go#L49
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T18:59:20Z
+### 2024-05-17T18:59:20Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118212047)
 
 ```
 kubectl get configmap -n kueue-system kueue-manager-config -o yaml
@@ -424,7 +429,7 @@ metadata:
   uid: 34e3aab5-8480-4e17-b45b-3b5a72addb68
 ```
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T19:05:53Z
+### 2024-05-17T19:05:53Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118219850)
 
 I don't see logs within the kueue-controller related to the visibility api. Checking the kube api server I see this:
 ```
@@ -437,11 +442,11 @@ I0517 19:03:51.700336       1 controller.go:129] OpenAPI AggregationController: 
 E0517 19:04:01.762297       1 available_controller.go:524] v1alpha1.visibility.kueue.x-k8s.io failed with: failing or missing response from https://10.96.111.146:443/apis/visibility.kueue.x-k8s.io/v1alpha1: Get "https://10.96.111.146:443/apis/visibility.kueue.x-k8s.io/v1alpha1": http: server gave HTTP response to HTTPS client
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-17T19:11:49Z
+### 2024-05-17T19:11:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118226780)
 
 Uhm, looks like the similar situation as https://github.com/kubernetes-sigs/kueue/issues/1519
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T19:24:51Z
+### 2024-05-17T19:24:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118243020)
 
 It looks like you didn't add back the feature-gates?
 
@@ -462,11 +467,11 @@ From https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-211803274
     State:          Running
 ```
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T19:25:08Z
+### 2024-05-17T19:25:08Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118243356)
 
 Weird, so it shows up in my deployment spec, but not the pod spec...
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T19:27:26Z
+### 2024-05-17T19:27:26Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118246050)
 
 ```
 Amys-MacBook-Pro-2:kueue-experiments amychen$ kubectl describe deployment -n kueue-system
@@ -532,19 +537,19 @@ Containers:
 
 This is even after deleting the pod and waiting for deployment bring up. Weird...
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T19:28:18Z
+### 2024-05-17T19:28:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118247025)
 
 can you try changing other parameters? Like the log-level?
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T19:29:45Z
+### 2024-05-17T19:29:45Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118248688)
 
 yeah log level doesn't change either
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-17T19:31:19Z
+### 2024-05-17T19:31:19Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118250437)
 
 Could you show the replicaset with the `kubectl get replicaset -n kueue-system`?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T19:33:03Z
+### 2024-05-17T19:33:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118252603)
 
 This looks suspicious:
 ```
@@ -553,11 +558,11 @@ StrategyType:           RollingUpdate
 RollingUpdateStrategy:  25% max unavailable, 25% max surge
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-17T19:35:12Z
+### 2024-05-17T19:35:12Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118255684)
 
 I guess that your updated replicaset failed to start pod somehow.
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T20:14:11Z
+### 2024-05-17T20:14:11Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118319404)
 
 okay! Got the pod to update its args. Getting new error logs in the kueue controller:
 ```
@@ -576,16 +581,19 @@ I0517 20:12:46.493666       1 serving.go:374] Generated self-signed cert (/tmp/a
 F0517 20:12:46.493924       1 config.go:681] cannot derive external address port without listening on a secure port.
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T20:46:43Z
+### 2024-05-17T20:46:43Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118362399)
 
 It looks like our default configuration recommends the same port for `pprofBindAddress: :8082` and the visibility API :)
 
 Try putting the pprof in a different address?
 
-### Comment by [@amy](https://github.com/amy) — 2024-05-17T20:53:22Z
+### 2024-05-17T20:53:22Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118370586)
 
 it works! thanks for taking a look folks
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T21:09:41Z
+- 2024-05-17T20:53:22Z · @amy closed this (completed)
+- 2024-05-17T21:00:32Z · @amy referenced in issue [#2226](https://github.com/kubernetes-sigs/kueue/issues/2226)
+
+### 2024-05-17T21:09:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2205#issuecomment-2118387167)
 
 thanks for opening the follow up issue!

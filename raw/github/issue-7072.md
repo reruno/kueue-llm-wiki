@@ -1,23 +1,29 @@
-# Issue #7072: [Flaky unit test] TestEnsureWorkloadSlices/OneWorkloadSlice_ReservedQuota_ScaleDown_MultiplePodSets
-
-**Summary**: [Flaky unit test] TestEnsureWorkloadSlices/OneWorkloadSlice_ReservedQuota_ScaleDown_MultiplePodSets
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7072
-
-**Last updated**: 2025-09-30T10:30:20Z
-
+---
+kind: issue
+number: 7072
+title: "[Flaky unit test] TestEnsureWorkloadSlices/OneWorkloadSlice_ReservedQuota_ScaleDown_MultiplePodSets"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7072"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-30T08:25:26Z
+updated: 2025-09-30T10:30:20Z
+closed: 2025-09-30T10:30:20Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["ichekrygin", "mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7073]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-30T08:25:26Z
-- **Updated**: 2025-09-30T10:30:20Z
-- **Closed**: 2025-09-30T10:30:20Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #7072: [Flaky unit test] TestEnsureWorkloadSlices/OneWorkloadSlice_ReservedQuota_ScaleDown_MultiplePodSets
 
 ## Description
 
@@ -63,13 +69,21 @@ Run #0: Failed expand_less	0s
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T08:25:51Z
+- 2025-09-30T08:25:28Z · @mimowo labels: added `kind/bug`
+
+### 2025-09-30T08:25:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7072#issuecomment-3350645218)
 
 /kind flake
 seems like clock issue, cc @ichekrygin @mbobrovskyi ptal
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-09-30T08:38:50Z
+- 2025-09-30T08:25:54Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-09-30T08:38:50Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7072#issuecomment-3350707999)
 
 /assign
+
+- 2025-09-30T08:38:53Z · @k8s-ci-robot assigned @mszadkow
+- 2025-09-30T09:25:45Z · @mszadkow referenced in PR [#7073](https://github.com/kubernetes-sigs/kueue/pull/7073)
+- 2025-09-30T10:30:20Z · @k8s-ci-robot closed this (completed)

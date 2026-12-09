@@ -1,27 +1,31 @@
-# Issue #420: Allow partial admission of jobs
-
-**Summary**: Allow partial admission of jobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/420
-
-**Last updated**: 2023-06-07T12:50:16Z
-
+---
+kind: issue
+number: 420
+title: "Allow partial admission of jobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/420"
+state: closed
+state_reason: completed
+author: "ahg-g"
+author_association: MEMBER
+created: 2022-10-18T20:26:05Z
+updated: 2023-06-07T12:50:16Z
+closed: 2023-06-07T12:50:15Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["ahaysx", "ahg-g", "alculquicondor", "kannon92", "kerthcet", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [763, 771]
+reactions: 0
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ahg-g](https://github.com/ahg-g)
-- **Created**: 2022-10-18T20:26:05Z
-- **Updated**: 2023-06-07T12:50:16Z
-- **Closed**: 2023-06-07T12:50:15Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 19
+# Issue #420: Allow partial admission of jobs
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,26 +47,29 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2023-01-03T15:33:33Z
+- 2022-10-18T20:26:05Z · @ahg-g labels: added `kind/feature`
+
+### 2023-01-03T15:33:33Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1369907464)
 
 I'm interested in tackling this feature.  If there is no object, I will assign it to me and I will attempt a design doc first.  
 
 /assign @kannon92
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2023-01-03T19:03:40Z
+- 2023-01-03T15:33:34Z · @k8s-ci-robot assigned @kannon92
+
+### 2023-01-03T19:03:40Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1370123659)
 
 > A mode of operation that allows partial admission of jobs, for example if parallelism is x and there is only quota available for y < x, then jobs should still be admitted.
 
 So I am reading this as we probably want some kueue configuration option to allow this globally?
 
-
 I know that we probably want to implement this without "hard-coding" anything on the Job API as we want Kueue to be a general solution for workloads other than the Job API.  So I am a bit confused on where this item should live?  A user will submit a Job with a CQ annotation so I don't think it should be an API field on the Job API.   
 
 Should a user opt-in into this via a CQ setting?  Or do we want a global setting in the Kueue Configuration that allows this behavior if an admin enables it?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-01-03T19:42:04Z
+### 2023-01-03T19:42:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1370156668)
 
 > So I am reading this as we probably want some kueue configuration option to allow this globally?
 
@@ -72,15 +79,17 @@ It probably needs to be an annotation for now.
 
 I think we might be able to justify a field upstream, if we offer some behavior for it. For example, you could have the job controller stop retrying pod creations if it has reached the `minParallelism` and the last pod creation failed because of lack of ResourceQuota. But I'm just thinking out-loud.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2023-01-09T17:56:04Z
+### 2023-01-09T17:56:04Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1376026498)
 
 I'm afraid I may not have the time to tackle this in the short term.  /unassign @kannon92
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-06T14:56:07Z
+- 2023-01-09T17:56:10Z · @kannon92 unassigned @kannon92
+
+### 2023-02-06T14:56:07Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1419214572)
 
 MPIJob has a parameter like this, although not properly supported kubeflow/mpi-operator#518
 
-### Comment by [@ahaysx](https://github.com/ahaysx) — 2023-02-17T03:05:45Z
+### 2023-02-17T03:05:45Z · @ahaysx commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1434032904)
 
 A few questions
 
@@ -88,7 +97,7 @@ A few questions
 2. Do you want this feature to be gated at the Kueue level? Or should the annotation always be respected?
 3. By design doc are you looking for a KEP or something more informal.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-17T04:03:51Z
+### 2023-02-17T04:03:51Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1434066216)
 
 > Should a min-parallelism annotation be hooked into the all-or-nothing scheduling feature? 
 
@@ -104,7 +113,7 @@ Yes, see https://github.com/kubernetes-sigs/kueue/tree/main/keps
 
 Some thoughts, I think we should implant the field to Workload maybe inside the PodSet, to make it awared by Kueue, one more thing is should we also record the original parallelism?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-17T13:28:29Z
+### 2023-02-17T13:28:29Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1434651885)
 
 There are two things at play here:
 - How to define and support min-parallelism in an abstract way. This usually implies changes to the Workload API and the admission logic.
@@ -114,25 +123,29 @@ There are two things at play here:
 
 Since the annotation is opt-in, I don't see why we need a gate.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-22T07:22:12Z
+- 2023-03-15T15:59:25Z · @alculquicondor referenced in issue [#636](https://github.com/kubernetes-sigs/kueue/issues/636)
+
+### 2023-03-22T07:22:12Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1479029952)
 
 Probably, we want to add this feature for the MPIJob with Elastic Training (Elastic Horovod). Also, PytorchJob has Elastic Training mode.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-22T13:52:54Z
+### 2023-03-22T13:52:54Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1479607501)
 
 This is simpler than elastic. Here we want to start a job with Y pods (where Y>=X), and keep the number at Y during the life of the job.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-22T15:55:34Z
+### 2023-03-22T15:55:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1479834242)
 
 > This is simpler than elastic. Here we want to start a job with Y pods (where Y>=X), and keep the number at Y during the life of the job.
 
 Ah, I see. Thanks for clarifying.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-05-10T08:51:27Z
+### 2023-05-10T08:51:27Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1541604995)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-05-10T09:24:10Z
+- 2023-05-10T08:51:28Z · @k8s-ci-robot assigned @trasc
+
+### 2023-05-10T09:24:10Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1541725853)
 
 Do we need a KEP for this?
 
@@ -152,43 +165,39 @@ What's still needed:
   - implement set/restore parallelism for partial admission
   - change the job vs workload equivalent function to account for partial admission
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-10T10:23:07Z
+### 2023-05-10T10:23:07Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1541881007)
 
 If we don't need to modify any APIs (adding new APIs), I'm ok with no KEP.
 @alculquicondor WDYT?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-10T12:37:22Z
+### 2023-05-10T12:37:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1542137238)
 
 We need to add new APIs. Otherwise how do users communicate that they are ok with partial admission. And how do we communicate back to the user what was the decision taken?
 
 And the implementation might not be trivial. So a KEP helps put everything in perspective. As the project grows, we might be requiring more KEPs.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-10T12:39:10Z
+### 2023-05-10T12:39:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1542139573)
 
 > And the implementation might not be trivial. So a KEP helps put everything in perspective. As the project grows, we might be requiring more KEPs.
 
 That's right.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-25T18:52:15Z
+- 2023-05-11T10:33:00Z · @trasc referenced in PR [#763](https://github.com/kubernetes-sigs/kueue/pull/763)
+- 2023-05-15T12:48:22Z · @trasc referenced in PR [#771](https://github.com/kubernetes-sigs/kueue/pull/771)
+- 2023-05-19T08:36:26Z · @trasc referenced in issue [#783](https://github.com/kubernetes-sigs/kueue/issues/783)
+- 2023-05-24T14:47:23Z · @trasc referenced in PR [#806](https://github.com/kubernetes-sigs/kueue/pull/806)
+- 2023-05-25T18:14:54Z · @k8s-ci-robot closed this (completed)
+
+### 2023-05-25T18:52:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1563363898)
 
 /reopn
 
 #763 was only the high level design
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-26T04:09:11Z
+### 2023-05-26T04:09:11Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1563784798)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-26T04:09:15Z
-
-@kerthcet: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1563784798):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-05-26T04:09:15Z · @k8s-ci-robot (bot): @kerthcet: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/420#issuecomment-1563784833)
+- 2023-05-26T04:09:15Z · @k8s-ci-robot reopened this
+- 2023-06-07T12:50:16Z · @k8s-ci-robot closed this (completed)

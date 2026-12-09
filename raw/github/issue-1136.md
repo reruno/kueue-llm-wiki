@@ -1,27 +1,31 @@
-# Issue #1136: Support Cluster-Autoscaler's ProvisioningRequest via two-stage admission
-
-**Summary**: Support Cluster-Autoscaler's ProvisioningRequest via two-stage admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1136
-
-**Last updated**: 2023-10-23T13:53:43Z
-
+---
+kind: issue
+number: 1136
+title: "Support Cluster-Autoscaler's ProvisioningRequest via two-stage admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1136"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2023-09-19T11:01:11Z
+updated: 2023-10-23T13:53:43Z
+closed: 2023-10-23T13:53:43Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mwielgus", "trasc"]
+participants: ["alculquicondor", "mwielgus", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "mwielgus", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1147, 1154]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2023-09-19T11:01:11Z
-- **Updated**: 2023-10-23T13:53:43Z
-- **Closed**: 2023-10-23T13:53:43Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mwielgus](https://github.com/mwielgus), [@trasc](https://github.com/trasc)
-- **Comments**: 7
+# Issue #1136: Support Cluster-Autoscaler's ProvisioningRequest via two-stage admission
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,28 +45,37 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-09-19T11:01:20Z
+- 2023-09-19T11:01:11Z · @trasc labels: added `kind/feature`
+
+### 2023-09-19T11:01:20Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1725283816)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-19T11:14:27Z
+- 2023-09-19T11:01:21Z · @k8s-ci-robot assigned @trasc
+- 2023-09-19T11:08:13Z · @trasc referenced in PR [#1137](https://github.com/kubernetes-sigs/kueue/pull/1137)
+
+### 2023-09-19T11:14:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1725301044)
 
 @trasc Could you update the issue description? I don't have any context as to why this feature is necessary.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-19T15:24:38Z
+- 2023-09-19T15:20:59Z · @alculquicondor changed the title from "ProvisioningRequest "
+
+### 2023-09-19T15:24:38Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1725886006)
 
 Sorry about that @tenzen-y. Updated the description.
 
 There is a KEP coming. We are thinking of using the cmd/experimental folder to avoid tying this to the release of 0.5
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-19T15:29:09Z
+### 2023-09-19T15:29:09Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1725894091)
 
 /assign @mwielgus 
 for design
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-19T16:06:46Z
+- 2023-09-19T15:29:10Z · @k8s-ci-robot assigned @mwielgus
+
+### 2023-09-19T16:06:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1725974169)
 
 > Sorry about that @tenzen-y. Updated the description.
 
@@ -72,22 +85,18 @@ for design
 
 It makes sense. IIUC, ProvisioningRequest is not yet released.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-11T06:13:32Z
+- 2023-09-21T19:37:00Z · @mwielgus referenced in PR [#1147](https://github.com/kubernetes-sigs/kueue/pull/1147)
+- 2023-10-05T10:03:17Z · @trasc referenced in PR [#1154](https://github.com/kubernetes-sigs/kueue/pull/1154)
+- 2023-10-10T23:20:48Z · @k8s-ci-robot closed this (completed)
+
+### 2023-10-11T06:13:32Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1756869791)
 
 /reopen
 To continue tracking the implementation #1154
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-10-11T06:13:36Z
-
-@trasc: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1756869791):
-
->/reopen
->To continue tracking the implementation #1154 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-10-11T06:13:35Z · @k8s-ci-robot reopened this
+- 2023-10-11T06:13:36Z · @k8s-ci-robot (bot): @trasc: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1136#issuecomment-1756869864)
+- 2023-10-16T14:41:57Z · @alculquicondor referenced in issue [#974](https://github.com/kubernetes-sigs/kueue/issues/974)
+- 2023-10-23T11:40:39Z · @trasc referenced in PR [#1242](https://github.com/kubernetes-sigs/kueue/pull/1242)
+- 2023-10-23T13:53:43Z · @k8s-ci-robot closed this (completed)
+- 2024-01-25T16:24:26Z · @alculquicondor referenced in issue [#999](https://github.com/kubernetes-sigs/kueue/issues/999)

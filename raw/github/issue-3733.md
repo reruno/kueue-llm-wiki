@@ -1,26 +1,30 @@
-# Issue #3733: TAS: cache information is not updated when RF spec (nodeTaints or tolerations) is changed
-
-**Summary**: TAS: cache information is not updated when RF spec (nodeTaints or tolerations) is changed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3733
-
-**Last updated**: 2026-12-04T11:04:12Z
-
+---
+kind: issue
+number: 3733
+title: "TAS: cache information is not updated when RF spec (nodeTaints or tolerations) is changed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3733"
+state: open
+author: mimowo
+author_association: MEMBER
+created: 2024-12-04T10:40:14Z
+updated: 2026-12-04T11:04:12Z
+closed: null
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra", "qti-haeyoon", "tenzen-y", "tomsen02", "xiongzubiao"]
+mentioned: ["mbobrovskyi", "mimowo", "mwielgus", "mwysokin", "pbundyra", "tomsen02"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 39
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-04T10:40:14Z
-- **Updated**: 2026-12-04T11:04:12Z
-- **Closed**: —
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 39
+# Issue #3733: TAS: cache information is not updated when RF spec (nodeTaints or tolerations) is changed
 
 ## Description
-
 
 **What happened**:
 
@@ -40,43 +44,32 @@ issue: the tolerations are not added to the newly admitted workloads.
 
 We had a similar decision about update to the levels and decided to block updates for now: https://github.com/kubernetes-sigs/kueue/issues/3614
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-04T10:40:29Z
+- 2024-12-04T10:40:14Z · @mimowo labels: added `kind/bug`
+
+### 2024-12-04T10:40:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-2516918052)
 
 /assign @PBundyra 
 tentatievly
 cc @mbobrovskyi
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-04T10:41:15Z
+- 2024-12-04T10:40:32Z · @k8s-ci-robot assigned @PBundyra
+- 2024-12-04T15:30:57Z · @PBundyra referenced in PR [#3738](https://github.com/kubernetes-sigs/kueue/pull/3738)
+- 2025-03-04T10:41:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-2697038847)
+- 2025-03-04T10:41:18Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-04T21:31:52Z
+### 2025-03-04T21:31:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-2698979461)
 
 /remove-lifecycle stale
 
-### Comment by [@qti-haeyoon](https://github.com/qti-haeyoon) — 2025-04-15T05:14:23Z
+- 2025-03-04T21:31:54Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-04-15T05:14:23Z · @qti-haeyoon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-2803829651)
 
 Hi @mimowo , do we have plan to make resource flavor spec mutable again? Moreover, it is currently not possible to remove `topologyName` from `ResourceFlavor` in case we want to not use TAS anymore. Is this intended behavior?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-15T05:19:49Z
+### 2025-04-15T05:19:49Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-2803837929)
 
 Hi, we want to support mutating TAS RF spec long term, we just didn't have the capacity to do it right in the early phases. 
 
@@ -84,15 +77,15 @@ So disabling mutations was a conservative move to avoid bugs. There is no timeli
 
 cc@mwielgus @mwysokin
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-15T05:34:55Z
+### 2025-04-15T05:34:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-2803859015)
 
 cc @mwielgus
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-07-03T17:52:34Z
+### 2025-07-03T17:52:34Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3033086836)
 
 Any new plan to support mutation when topologyName is specified, by any chance?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-03T18:06:57Z
+### 2025-07-03T18:06:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3033123883)
 
 It is not prioritized at the moment, but I would welcome contributions.
 
@@ -105,181 +98,36 @@ However, mutating spec.nodeLabels impacts cached TAS usage, so we need to choose
 
 I think (1.) is problematic, because it will lead to overadmission of workloads. Probably (3.) is most accurate.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-01T19:03:20Z
+- 2025-10-01T19:03:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3357742671)
+- 2025-10-01T19:03:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-10-31T19:57:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3474699630)
+- 2025-10-31T19:57:07Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-11-30T20:26:25Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3593300399)
+- 2025-11-30T20:26:30Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3593300508)
+- 2025-11-30T20:26:30Z · @k8s-ci-robot closed this (not_planned)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-31T19:57:04Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-30T20:26:25Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-30T20:26:30Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3593300399):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-01T07:30:46Z
+### 2025-12-01T07:30:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3595018985)
 
 /remove-lifecycle rotten
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-01T07:30:52Z
+- 2025-12-01T07:30:51Z · @k8s-ci-robot reopened this
+- 2025-12-01T07:30:52Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3595019687)
+- 2025-12-01T07:30:53Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-03-01T07:46:40Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3979433604)
+- 2026-03-01T07:46:42Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3595018985):
-
->/remove-lifecycle rotten
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-01T07:46:40Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-01T08:34:11Z
+### 2026-03-01T08:34:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-3979494712)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-30T09:25:45Z
+- 2026-03-01T08:34:14Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-05-30T09:25:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-4582411933)
+- 2026-05-30T09:25:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-29T09:43:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-4831074196)
+- 2026-06-29T09:43:50Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-29T09:43:48Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-07-29T06:45:39Z
+### 2026-07-29T06:45:39Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5114149647)
 
 Hi @mimowo and @PBundyra,
 
@@ -299,11 +147,11 @@ Does this scope and behavior sound reasonable? Since #3733 still has an existing
 
 AI disclosure: I used an AI assistant to help investigate the current code paths and draft this proposal. I reviewed the findings and proposed scope.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-29T07:34:32Z
+### 2026-07-29T07:34:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5114558184)
 
 Yeah, I think starting with mutability for tolerations is the safest start possible, because it does not change the set of matching workloads.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-07-29T07:40:01Z
+### 2026-07-29T07:40:01Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5114605782)
 
 Thank you, that makes sense. I will proceed with the narrowly scoped `spec.tolerations` mutability work. I will preserve the existing TAS `usage`/`wlUsage`, cover adding and removing tolerations plus pending-workload requeue behavior with integration tests, and then open a PR for review.
 
@@ -311,7 +159,11 @@ Thank you, that makes sense. I will proceed with the narrowly scoped `spec.toler
 
 AI disclosure: I used an AI assistant to help investigate the implementation paths and draft this response. I reviewed the proposed scope and will verify the implementation and test results.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-07-30T03:48:28Z
+- 2026-07-29T07:40:03Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+- 2026-07-29T08:12:29Z · @tomsen02 referenced in PR [#13622](https://github.com/kubernetes-sigs/kueue/pull/13622)
+- 2026-07-30T03:46:35Z · @tomsen02 referenced in PR [#13647](https://github.com/kubernetes-sigs/kueue/pull/13647)
+
+### 2026-07-30T03:48:28Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5126188675)
 
 Following up on the tolerations phase (#13622, merged — thanks for the reviews!): I looked into `spec.nodeTaints` next, since it is already mutable (#9427). The API update works, but updating nodeTaints does not requeue inadmissible workloads — a workload rejected for an untolerated flavor taint stays Pending indefinitely after the taint is removed, until an unrelated event happens to trigger a requeue. With `SchedulingEquivalenceHashing` (default since 0.18), even newly submitted workloads of the same shape are parked without a scheduling attempt, so resubmitting does not help either.
 
@@ -321,7 +173,11 @@ One open question: the core ResourceFlavor controller only requeues inadmissible
 
 AI disclosure: I used an AI coding tool to help with the investigation and reproduction; I reviewed the analysis and code myself.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-07-30T08:54:45Z
+- 2026-07-30T05:29:02Z · @tomsen02 referenced in PR [#13652](https://github.com/kubernetes-sigs/kueue/pull/13652)
+- 2026-07-30T05:57:03Z · @tomsen02 referenced in PR [#13656](https://github.com/kubernetes-sigs/kueue/pull/13656)
+- 2026-07-30T05:57:15Z · @tomsen02 referenced in PR [#13657](https://github.com/kubernetes-sigs/kueue/pull/13657)
+
+### 2026-07-30T08:54:45Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5128677910)
 
 Following up on the mutability work (#13622 tolerations, #13647 nodeTaints requeue + CPs): I'd like to propose tackling `spec.nodeLabels` next, and I want to align on semantics before writing any code.
 
@@ -349,7 +205,9 @@ Does this direction look right to you? If so I'll start with integration tests p
 
 AI disclosure: I used an AI coding tool to help analyze the cache/snapshot code paths and prepare this proposal; I reviewed the analysis myself.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-07-30T16:18:54Z
+- 2026-07-30T16:18:13Z · @tomsen02 referenced in PR [#13670](https://github.com/kubernetes-sigs/kueue/pull/13670)
+
+### 2026-07-30T16:18:54Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5133446221)
 
 Following up on the non-TAS `nodeTaints` open question I raised earlier: I reproduced it, and it is confirmed.
 
@@ -362,11 +220,11 @@ I opened #13670 with a narrow fix (core ResourceFlavor controller retries inadmi
 
 AI disclosure: I used an AI assistant to help investigate the code paths, build the reproduction, and draft the fix.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-07-31T01:33:14Z
+### 2026-07-31T01:33:14Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5138173105)
 
 @mimowo  (cc @PBundyra ) — gently resurfacing this in case the earlier comment was missed: I proposed a set of semantics for `spec.nodeLabels` mutability above (following your option 3 — drop only the usage that no longer matches) and would value your steer on the direction before I write any code. Happy to adjust if you'd prefer different semantics — no rush.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-31T02:08:33Z
+### 2026-07-31T02:08:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5138439930)
 
 @tomsen02 thank you for moving this forward. I read your comment https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5128677910 and looks reasonable, especially 3 and 4 points sound good already - we certainly don't want to evict workloads on node labels change.
 
@@ -380,7 +238,7 @@ Then let's clarify how we can achieve the same semantics for TAS, or if we need 
 
 This is consistent with 3 and 4 already as we don't evict workloads when quota is changed or RF nodeLabels.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-07-31T02:50:13Z
+### 2026-07-31T02:50:13Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5138682094)
 
 Thanks @mimowo. I dug into the regular-quota path to ground points 1 and 2.
 
@@ -404,7 +262,9 @@ Does this match what you had in mind, or would you prefer different handling for
 
 AI disclosure: I used an AI assistant to help investigate the code paths and draft this comment.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-08-03T07:11:14Z
+- 2026-08-03T07:10:04Z · @tomsen02 referenced in PR [#13734](https://github.com/kubernetes-sigs/kueue/pull/13734)
+
+### 2026-08-03T07:11:14Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5163366141)
 
 Following up on the open note in #13670 ("The same requeue gap likely applies to `nodeLabels` for non-TAS flavors"): I confirmed it, and it also applies to `tolerations`.
 
@@ -418,13 +278,15 @@ Opened PR #13734 with the fix (same shape as #13670: compare all three schedulin
 
 AI disclosure: I used an AI assistant to help investigate and draft this. I reviewed the analysis and verified the reproduction and fix with integration tests.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-08-03T07:43:16Z
+### 2026-08-03T07:43:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5163629011)
 
 > Does this match what you had in mind, or would you prefer different handling for the admitted-usage side?
 
 Yes, the description sounds great. Actually, I think with TAS it should work even better now- when there is a TAS workload admitted to one flavor, say A, then after extending the Flavor B definition to also cover Flavor A we should not double-count the workload originally submitted to flavor A twice
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-08-03T08:14:55Z
+- 2026-08-03T08:14:20Z · @tomsen02 referenced in PR [#13738](https://github.com/kubernetes-sigs/kueue/pull/13738)
+
+### 2026-08-03T08:14:55Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5163909645)
 
 Thanks @mimowo! Opened PR #13738 implementing the agreed semantics.
 
@@ -442,7 +304,10 @@ Plus a unit test asserting the flavor cache object is preserved in place with `u
 
 AI disclosure: I used an AI assistant to help write the tests and implementation. I reviewed the changes and verified the behavior with the tests above.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-08-04T07:27:42Z
+- 2026-08-04T06:23:54Z · @tomsen02 referenced in PR [#13790](https://github.com/kubernetes-sigs/kueue/pull/13790)
+- 2026-08-04T06:24:13Z · @tomsen02 referenced in PR [#13791](https://github.com/kubernetes-sigs/kueue/pull/13791)
+
+### 2026-08-04T07:27:42Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5175899874)
 
 @mimowo Following up on your comment in #13738 — here is a proposal for the last frozen ResourceFlavor field, `spec.topologyName`, with a note on `Topology.spec.levels` at the end (same mechanism family). *(AI tooling was used to assist the research; all code paths cited were verified manually against current `main`.)*
 
@@ -462,7 +327,7 @@ External data point: Slurm applies `topology.conf` changes to new allocations on
 
 My lean is B if mutability is worth having here, but A is defensible given how rare the operation is. WDYT? Happy to start with integration tests pinning the chosen semantics (red → green), as with the previous fields.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-08-06T06:07:10Z
+### 2026-08-06T06:07:10Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5201008365)
 
 @mimowo One more consideration for the A/B choice above — I think it simplifies the `Topology.spec.levels` half: **if B (mutable `topologyName`) is chosen, `levels` can arguably stay immutable forever.** An admin who wants a different level structure can create a *new* Topology with the desired levels and flip each flavor's `topologyName` to it one at a time — every flip going through B's controlled repair-or-evict path, with a per-flavor blast radius — instead of editing `levels` in place, which re-addresses every referencing flavor at once. A mutable pointer to immutable structures, effectively.
 
@@ -470,9 +335,9 @@ That reduces the realistic outcomes to two: "A + A — freeze both, document the
 
 (AI-assisted analysis, as before.)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-08-06T06:18:34Z
+### 2026-08-06T06:18:34Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5201095325)
 
- Good point, we don't need to provide mutability to the topology levels if we allow mutability to Topology name on RF. 
+Good point, we don't need to provide mutability to the topology levels if we allow mutability to Topology name on RF. 
 
 Otoh I have a hunch mutability of Topology.spec.levels can be easy assuming the lowest level
 
@@ -482,7 +347,7 @@ So for the next step I think we have two relaistc options, I don't have an opini
 1. Support mutating RF topology name, but not clearing or setting
 2. Mutating topology levels in Topology, but only assuming the hostname is the lowest level before and after.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-08-06T08:55:41Z
+### 2026-08-06T08:55:41Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5202516486)
 
 @mimowo Verified your hunch against the code — it holds, with three anchors:
 
@@ -504,58 +369,25 @@ If this sounds right I'm happy to take option 2 — test-first as usual (integra
 
 (AI-assisted analysis, as before.)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-08-06T09:00:20Z
+### 2026-08-06T09:00:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5202561429)
 
 > Option 1 needs the RF webhook to dereference two other objects (old and new Topology), and either can be deleted/recreated between validation and persistence — a TOCTOU gap we can't fully close
 
 Yes, this is the main reason mutating spec.topologyName on RF may be signifficantly more complex, because it opens up the possibility of changing topology drastically. With mutating just the levels we may enforce the lowest level is hostname reliably.
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-08-06T09:05:12Z
+### 2026-08-06T09:05:12Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5202608247)
 
 @mimowo Agreed — I'll take option 2 then. Starting with integration specs pinning the three behaviors (the webhook invariant "hostname stays the lowest level before and after", the requeue of pending workloads on a levels change, and the carried-over usage of admitted workloads), then the implementation behind them; will link the PR here.
 
 (AI-assisted, as before.)
 
-### Comment by [@tomsen02](https://github.com/tomsen02) — 2026-08-06T09:53:08Z
+- 2026-08-06T09:52:53Z · @tomsen02 referenced in PR [#13910](https://github.com/kubernetes-sigs/kueue/pull/13910)
+
+### 2026-08-06T09:53:08Z · @tomsen02 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-5203069398)
 
 As promised — option 2 is up: #13910 (CEL relaxation on both API versions, in-place TAS cache update preserving accumulated usage, and requeue of inadmissible workloads on a levels change; three integration specs pinning the invariant, the requeue, and the carried-over usage — the requeue spec verified load-bearing against the unfixed tree).
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-04T10:14:44Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-12-04T11:04:09Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-11-04T10:14:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-6628204315)
+- 2026-11-04T10:14:47Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-12-04T11:04:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3733#issuecomment-7409590005)
+- 2026-12-04T11:04:11Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

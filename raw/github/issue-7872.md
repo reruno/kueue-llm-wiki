@@ -1,27 +1,31 @@
-# Issue #7872: Document the PodFailureRecovery mechanism
-
-**Summary**: Document the PodFailureRecovery mechanism
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7872
-
-**Last updated**: 2025-12-09T13:35:33Z
-
+---
+kind: issue
+number: 7872
+title: "Document the PodFailureRecovery mechanism"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7872"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-25T08:19:07Z
+updated: 2025-12-09T13:35:33Z
+closed: 2025-12-09T13:35:33Z
+labels: ["kind/cleanup", "kind/documentation"]
+milestone: null
+assignees: ["kshalot"]
+participants: ["kshalot", "mimowo"]
+mentioned: ["kshalot"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8069]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-25T08:19:07Z
-- **Updated**: 2025-12-09T13:35:33Z
-- **Closed**: 2025-12-09T13:35:33Z
-- **Labels**: `kind/cleanup`, `kind/documentation`
-- **Assignees**: [@kshalot](https://github.com/kshalot)
-- **Comments**: 3
+# Issue #7872: Document the PodFailureRecovery mechanism
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 /kind documentation
 
@@ -31,31 +35,22 @@ Documentation for the new mechanism for pod failure recovery introduced in https
 
 I think the good place can be https://kueue.sigs.k8s.io/docs/tasks/manage/ maybe calling it "Setup Pod Failure Recovery" page
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-25T08:19:24Z
+- 2025-11-25T08:19:08Z · @mimowo labels: added `kind/cleanup`
+- 2025-11-25T08:19:10Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2025-11-25T08:19:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7872#issuecomment-3574294124)
 
 /assign @kshalot 
 as the feature owner
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-25T08:19:27Z
+- 2025-11-25T08:19:27Z · @k8s-ci-robot (bot): @mimowo: GitHub didn't allow me to assign the following users: kshalot. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on thi… · [link](https://github.com/kubernetes-sigs/kueue/issues/7872#issuecomment-3574294310)
 
-@mimowo: GitHub didn't allow me to assign the following users: kshalot.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7872#issuecomment-3574294124):
-
->/assign @kshalot 
->as the feature owner
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kshalot](https://github.com/kshalot) — 2025-11-25T08:43:52Z
+### 2025-11-25T08:43:52Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7872#issuecomment-3574413252)
 
 /assign
+
+- 2025-11-25T08:43:54Z · @k8s-ci-robot assigned @kshalot
+- 2025-12-04T11:43:59Z · @kshalot referenced in PR [#8069](https://github.com/kubernetes-sigs/kueue/pull/8069)
+- 2025-12-09T13:35:33Z · @k8s-ci-robot closed this (completed)

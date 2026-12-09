@@ -1,30 +1,34 @@
-# Issue #3563: Release v0.8.4
-
-**Summary**: Release v0.8.4
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3563
-
-**Last updated**: 2024-11-18T10:54:50Z
-
+---
+kind: issue
+number: 3563
+title: "Release v0.8.4"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3563"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-18T08:31:09Z
+updated: 2024-11-18T10:54:50Z
+closed: 2024-11-18T10:54:44Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-18T08:31:09Z
-- **Updated**: 2024-11-18T10:54:50Z
-- **Closed**: 2024-11-18T10:54:44Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 3
+# Issue #3563: Release v0.8.4
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -61,7 +65,7 @@ Please do not remove items from the checklist
       to production: https://github.com/kubernetes/k8s.io/pull/7529
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
-      Link: <!-- example https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0 -->
+      Link: 
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Update the `main` branch :
   - [ ] Update `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Cherry-pick the pull request onto the `website` branch: https://github.com/kubernetes-sigs/kueue/pull/3574
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [ ] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [ ] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [ ] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [ ] For a major or minor release, prepare the repo for the next version:
   - [ ] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -79,12 +83,11 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits jobs for the next patch release:
-        <!-- example https://github.com/kubernetes/test-infra/pull/33107 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.8.3`:
@@ -97,28 +100,23 @@ Changes since `v0.8.3`:
 - Determine borrowing more accurately, allowing preempting workloads which fit in nominal quota to schedule faster (#3551, @gabesaba)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-18T09:11:50Z
+- 2024-11-18T08:31:10Z · @mimowo assigned @mimowo
+- 2024-11-18T08:31:10Z · @mimowo assigned @tenzen-y
+
+### 2024-11-18T09:11:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3563#issuecomment-2482361802)
 
 +1
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T10:54:39Z
+- 2024-11-18T09:28:09Z · @mimowo referenced in PR [#3566](https://github.com/kubernetes-sigs/kueue/pull/3566)
+- 2024-11-18T10:17:25Z · @mimowo referenced in kubernetes/k8s.io PR [#7529](https://github.com/kubernetes/k8s.io/pull/7529)
+- 2024-11-18T10:38:22Z · @mimowo referenced in PR [#3572](https://github.com/kubernetes-sigs/kueue/pull/3572)
+
+### 2024-11-18T10:54:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3563#issuecomment-2482683631)
 
 /close
 I consulted with @tenzen-y we are skipping the announce since the release is followed by 0.9.1 now: https://github.com/kubernetes-sigs/kueue/issues/3521.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-18T10:54:45Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3563#issuecomment-2482683631):
-
->/close
->I consulted with @tenzen-y we are skipping the announce since the release is followed by 0.9.1 now: https://github.com/kubernetes-sigs/kueue/issues/3521.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-18T10:54:44Z · @k8s-ci-robot closed this (completed)
+- 2024-11-18T10:54:45Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3563#issuecomment-2482683850)

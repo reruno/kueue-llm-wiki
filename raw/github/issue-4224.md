@@ -1,31 +1,31 @@
-# Issue #4224: Stuck workload is not cleaned up/correctly handled
-
-**Summary**: Stuck workload is not cleaned up/correctly handled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4224
-
-**Last updated**: 2025-06-11T11:23:50Z
-
+---
+kind: issue
+number: 4224
+title: "Stuck workload is not cleaned up/correctly handled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4224"
+state: closed
+state_reason: completed
+author: "woehrl01"
+author_association: CONTRIBUTOR
+created: 2025-02-11T11:59:48Z
+updated: 2025-06-11T11:23:50Z
+closed: 2025-06-11T11:22:36Z
+labels: ["kind/bug", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["mimowo", "woehrl01"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@woehrl01](https://github.com/woehrl01)
-- **Created**: 2025-02-11T11:59:48Z
-- **Updated**: 2025-06-11T11:23:50Z
-- **Closed**: 2025-06-11T11:22:36Z
-- **Labels**: `kind/bug`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #4224: Stuck workload is not cleaned up/correctly handled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -122,7 +122,6 @@ status:
     status: "True"
     type: Admitted
 
-
 ```
 
 **Environment**:
@@ -134,53 +133,40 @@ status:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-11T12:35:00Z
+- 2025-02-11T11:59:48Z · @woehrl01 labels: added `kind/bug`
+
+### 2025-02-11T12:35:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2650694855)
 
 What does it mean that the workload is stuck? Do you mean the pods get created by cannot get scheduled? 
 
 If so then one option is to use waitForPodsReady. You can configure it to deactivate the workload after a couple of attempts. Then, you could have a small script to GC Deactivated workloads.
 
-### Comment by [@woehrl01](https://github.com/woehrl01) — 2025-02-11T12:37:10Z
+### 2025-02-11T12:37:10Z · @woehrl01 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2650700126)
 
 Stuck means that the job is not unsuspended. The workload is marked as submitted, but the job is not scheduled.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-11T12:54:26Z
+### 2025-02-11T12:54:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2650739818)
 
 weird, can you check events for the workload and the corresponding job?
 
-### Comment by [@woehrl01](https://github.com/woehrl01) — 2025-02-11T12:56:14Z
+### 2025-02-11T12:56:14Z · @woehrl01 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2650743666)
 
 Unfortunately not, in our case it is only detected if the workload is not executed for a day. Then all events are already gone. My assumption is that maybe the workload is updated, but the unsuspending of the job fails because of an api server error. Is this possible?
 
-### Comment by [@woehrl01](https://github.com/woehrl01) — 2025-03-13T10:30:57Z
+- 2025-02-12T12:20:55Z · @woehrl01 changed the title from "Stuck workload is not cleanedup/corretly handled"
+
+### 2025-03-13T10:30:57Z · @woehrl01 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2720755166)
 
 Hi,
 
 we observed the same thing again on 0.10.1. It seems that the job is still "suspended: true" but the workload is already "active". This state is not getting resolved during a controller restart.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-11T11:09:15Z
+- 2025-06-11T11:09:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2962264804)
+- 2025-06-11T11:09:18Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T11:22:31Z
+### 2025-06-11T11:22:31Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2962302284)
 
 The recommended way of dealing with such workloads in 0.12 is:
 1. configure waitForPodsReady to trigger deactivation of the workload
@@ -204,36 +190,5 @@ Posting the example config here (which you may need to tune for your needs as 1m
 /close
 As I believe the issue is solved. Feel free to re-open, or open follow up issue if there are still some gaps.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-11T11:22:36Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2962302284):
-
->The recommended way of dealing with such workloads in 0.12 is:
->1. configure waitForPodsReady to trigger deactivation of the workload
->2. configure object retention policy for deactived workloads to delete them after this issue is done: https://github.com/kubernetes-sigs/kueue/issues/4471, see more details with example in [Setup garbage-collection of workload](https://kueue.sigs.k8s.io/docs/tasks/manage/setup_object_retention_policy/#example)
->
->Posting the example config here:
->```yaml
->  objectRetentionPolicies:
->    workloads:
->      afterFinished: "1m"
->      afterDeactivatedByKueue: "1m"
->  waitForPodsReady:
->    enable: true
->    timeout: 2m
->    recoveryTimeout: 1m
->    blockAdmission: true
->    requeuingStrategy:
->      backoffLimitCount: 0
->```
->
->/close
->As I believe the issue is solved. Feel free to re-open, or open follow up issue if there are still some gaps.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-11T11:22:36Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4224#issuecomment-2962302495)
+- 2025-06-11T11:22:36Z · @k8s-ci-robot closed this (completed)

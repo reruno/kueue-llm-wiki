@@ -1,23 +1,29 @@
-# Issue #2858: Document labels/annotations that Kueue use in well-known labels/annotations
-
-**Summary**: Document labels/annotations that Kueue use in well-known labels/annotations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2858
-
-**Last updated**: 2024-10-08T16:26:47Z
-
+---
+kind: issue
+number: 2858
+title: "Document labels/annotations that Kueue use in well-known labels/annotations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2858"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2024-08-19T17:07:04Z
+updated: 2024-10-08T16:26:47Z
+closed: 2024-10-03T08:17:21Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kannon92", "mbobrovskyi", "mimowo", "sftim", "tenzen-y"]
+mentioned: ["alculquicondor", "kannon92", "mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 21
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2024-08-19T17:07:04Z
-- **Updated**: 2024-10-08T16:26:47Z
-- **Closed**: 2024-10-03T08:17:21Z
-- **Labels**: `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 21
+# Issue #2858: Document labels/annotations that Kueue use in well-known labels/annotations
 
 ## Description
 
@@ -27,23 +33,25 @@ We should document the labels/annotations that Kueue sets and publish them [here
 
 This came up during a review of our blog post for JobSet (ref: https://github.com/kubernetes/website/issues/47373).
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-19T17:13:13Z
+### 2024-08-19T17:13:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2297049916)
 
 /kind documentation
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-08-19T17:16:04Z
+- 2024-08-19T17:13:16Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2024-08-19T17:16:04Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2297054726)
 
 TBH I wanted to help with this one but I can't find labels/annotations that Kueue actually uses. Is there a single location where we have this?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-11T16:01:45Z
+### 2024-09-11T16:01:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2344072095)
 
 > TBH I wanted to help with this one but I can't find labels/annotations that Kueue actually uses. Is there a single location where we have this?
 
 Actually, we have some annotations and labels, but we did not summarize those. One things are here: https://github.com/kubernetes-sigs/kueue/blob/d4331979e09c7096f1f17426c9551476b3fe77fc/pkg/constants/constants.go
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-11T16:20:33Z
+### 2024-09-11T16:20:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2344111920)
 
 +1 on the summary / list of those.
 
@@ -51,7 +59,7 @@ Actually, we have some annotations and labels, but we did not summarize those. O
 
 This would be a good starting point. We may also add `provreq.kueue.x-k8s.io/maxRunDurationSeconds` which proves to be useful per https://github.com/kubernetes-sigs/kueue/issues/2802.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-27T12:42:57Z
+### 2024-09-27T12:42:57Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2379189568)
 
 @mimowo @tenzen-y I'm trying to summarize these, and here's what I've found:
 
@@ -79,7 +87,7 @@ https://github.com/kubernetes-sigs/kueue/blob/d4331979e09c7096f1f17426c9551476b3
 
 https://github.com/kubernetes-sigs/kueue/blob/d4331979e09c7096f1f17426c9551476b3fe77fc/pkg/controller/jobs/job/job_controller.go#L54-L56
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-30T11:23:57Z
+### 2024-09-30T11:23:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2382913510)
 
 @mbobrovskyi thanks for the summary. 
 
@@ -108,7 +116,7 @@ I think only a small subset of labels and annotations are well known here. Here 
 
 I think for upstream documentation starting with (1.) is enough. WDYT @tenzen-y @alculquicondor @kannon92 ?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-01T17:28:33Z
+### 2024-10-01T17:28:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2386572455)
 
 @mbobrovskyi Thanks for great summarization!
 
@@ -117,7 +125,7 @@ Do you know those?
 
 Or, we may want to ask SIG Docs which labels should be included in the upstream docs based on your category.
 
-### Comment by [@sftim](https://github.com/sftim) — 2024-10-01T22:16:29Z
+### 2024-10-01T22:16:29Z · @sftim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387182610)
 
 > It has came to my attention that kubernetes-sig related projects should publish their labels/annotations on the Kubernetes website.
 
@@ -128,7 +136,7 @@ This isn't quite true. Instead, you can choose an option:
 
 See https://kubernetes.io/docs/reference/labels-annotations-taints/
 
-### Comment by [@sftim](https://github.com/sftim) — 2024-10-01T22:19:02Z
+### 2024-10-01T22:19:02Z · @sftim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387185418)
 
 You might like to register `kueue.kubernetes.io/queue-name` and support that **in addition to** `kueue.x-k8s.io/queue-name` - because `x-k8s.io` is kind of unofficial and for things less finished.
 
@@ -136,13 +144,13 @@ If you do, you can promote `kueue.kubernetes.io/queue-name` and tuck the legacy 
 
 But that's entirely optional.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-10-01T22:22:29Z
+### 2024-10-01T22:22:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387189098)
 
 We intentionally used `x-k8s.io` to match our API group. We would like to use `kubernetes.io` (or `k8s.io`) once we migrate the CRDs to the `k8s.io` domain as well.
 
 This should probably happen when we target a `v1` API and a `v1.0` release.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-01T22:27:18Z
+### 2024-10-01T22:27:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387194468)
 
 > We intentionally used `x-k8s.io` to match our API group. We would like to use `kubernetes.io` (or `k8s.io`) once we migrate the CRDs to the `k8s.io` domain as well.
 > 
@@ -150,15 +158,15 @@ This should probably happen when we target a `v1` API and a `v1.0` release.
 
 Basically sgtm. The only unclear point is the meaning of the "v1" API. This just indicates graduating the API to GA in this repo, or promoting APIs to k/k. Maybe I guess that it means just GA graduation in this repo, though.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-01T22:28:31Z
+### 2024-10-01T22:28:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387195901)
 
 Anyway, we can keep parking here without any actions now.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-10-01T22:42:43Z
+### 2024-10-01T22:42:43Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387212343)
 
 It would be great to do both together. Although maybe it's even worth migrating to `k8s.io` as we migrate to v1beta2.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-01T22:55:55Z
+### 2024-10-01T22:55:55Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387225630)
 
 > It would be great to do both together. Although maybe it's even worth migrating to `k8s.io` as we migrate to v1beta2.
 
@@ -167,47 +175,39 @@ Additionally, by supporting deprecating (x-k8s.io) and new domain (k8s.io) in th
 
 If we can move any commonly conceptual API to k/k, it would be great. As far as I know, the gateway-api is progressing to contribute the ReferenceGrant API to k/k sig-auth.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-03T07:51:02Z
+### 2024-10-03T07:51:02Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2390751778)
 
 As summarized in my [comment](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2382913510) there are big differences between the usage scope of labels, so I would like to have a strategy which allows us to promote only a selected subset of "well known" labels to the k/k documentation. The reason being that we have a bunch of very low-level labels which are just to control the mechanics within Kueue. So, I think documenting such labels in k/k, even if GA, will be polluting the k8s documentation as users are not supposed to interact with them directly.
 
 I like as the idea in [comment](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2387185418) to support `kueue.kubernetes.io/queue-name` along with `kueue.x-k8s.io/queue-name`. IIUC we could do this even with API v1beta2. WDYT @alculquicondor @tenzen-y ?
 
-### Comment by [@sftim](https://github.com/sftim) — 2024-10-03T08:05:33Z
+### 2024-10-03T08:05:33Z · @sftim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2390779703)
 
 I think for now we can close this issue; there is nothing to do yet (ie `/close not-planned`)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-03T08:17:16Z
+- 2024-10-03T08:16:11Z · @mimowo referenced in issue [#768](https://github.com/kubernetes-sigs/kueue/issues/768)
+
+### 2024-10-03T08:17:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2390801763)
 
 /close 
 For now, as there is no immediate action and we need to promote the labels (or a subset of them) first to the k8s domain. I added a point to https://github.com/kubernetes-sigs/kueue/issues/768 to revisit it then as a reminder.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-03T08:17:21Z
+- 2024-10-03T08:17:21Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2390801933)
+- 2024-10-03T08:17:21Z · @k8s-ci-robot closed this (completed)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2390801763):
-
->/close 
->For now, as there is no immediate action and we need to promote the labels (or a subset of them) first to the k8s domain. I added a point to https://github.com/kubernetes-sigs/kueue/issues/768 to revisit it then as a reminder.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-08T15:57:00Z
+### 2024-10-08T15:57:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2400234931)
 
 > /close For now, as there is no immediate action and we need to promote the labels (or a subset of them) first to the k8s domain. I added a point to #768 to revisit it then as a reminder.
 
 @mimowo Could we open an issue to add those labels to our documentation page (https://kueue.sigs.k8s.io/docs/)?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-08T16:04:29Z
+### 2024-10-08T16:04:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2400251065)
 
 Sure, it is fair to start with Kueue docs. Feel free to open one.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-08T16:26:46Z
+- 2024-10-08T16:26:36Z · @tenzen-y referenced in issue [#3198](https://github.com/kubernetes-sigs/kueue/issues/3198)
+
+### 2024-10-08T16:26:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2858#issuecomment-2400325806)
 
 > Sure, it is fair to start with Kueue docs. Feel free to open one.
 

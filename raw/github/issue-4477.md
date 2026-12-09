@@ -1,30 +1,31 @@
-# Issue #4477: Flaky Test: Should run an appwrapper containing a job on worker if admitted
-
-**Summary**: Flaky Test: Should run an appwrapper containing a job on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4477
-
-**Last updated**: 2025-03-04T19:23:46Z
-
+---
+kind: issue
+number: 4477
+title: "Flaky Test: Should run an appwrapper containing a job on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4477"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-03-04T15:56:40Z
+updated: 2025-03-04T19:23:46Z
+closed: 2025-03-04T19:23:46Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["dgrove-oss", "mbobrovskyi"]
+mentioned: ["dgrove-oss"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4482]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-03-04T15:56:40Z
-- **Updated**: 2025-03-04T19:23:46Z
-- **Closed**: 2025-03-04T19:23:46Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #4477: Flaky Test: Should run an appwrapper containing a job on worker if admitted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -202,16 +203,24 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-04T15:58:06Z
+- 2025-03-04T15:56:40Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-03-04T15:56:42Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-03-04T15:58:06Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4477#issuecomment-2698136330)
 
 cc: @dgrove-oss
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-03-04T18:35:57Z
+- 2025-03-04T18:34:43Z · @dgrove-oss referenced in PR [#4481](https://github.com/kubernetes-sigs/kueue/pull/4481)
+
+### 2025-03-04T18:35:57Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4477#issuecomment-2698558599)
 
 `Expected
     <[]v1.Pod | len:265, cap:292>: [
         {
 `
 If I'm reading this correctly, there are 265 pods in the namespace.  That would seem to suggest some rapid cycling of the pods being created by the wrapped `Job` on worker 1, but I don't see direct evidence of that in the logs.   I'm going to temporarily try to add another checking stage (#4481) and see if that helps.
+
+- 2025-03-04T18:41:57Z · @dgrove-oss referenced in PR [#4482](https://github.com/kubernetes-sigs/kueue/pull/4482)
+- 2025-03-04T19:23:46Z · @k8s-ci-robot closed this (completed)

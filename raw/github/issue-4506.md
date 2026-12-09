@@ -1,31 +1,31 @@
-# Issue #4506: Flaky Test: Topology Aware Scheduling when Delete Topology when ResourceFlavor exist should not allow to delete topology
-
-**Summary**: Flaky Test: Topology Aware Scheduling when Delete Topology when ResourceFlavor exist should not allow to delete topology
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4506
-
-**Last updated**: 2025-03-07T21:23:48Z
-
+---
+kind: issue
+number: 4506
+title: "Flaky Test: Topology Aware Scheduling when Delete Topology when ResourceFlavor exist should not allow to delete topology"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4506"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-05T19:41:50Z
+updated: 2025-03-07T21:23:48Z
+closed: 2025-03-07T21:23:48Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4511]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-05T19:41:50Z
-- **Updated**: 2025-03-07T21:23:48Z
-- **Closed**: 2025-03-07T21:23:48Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #4506: Flaky Test: Topology Aware Scheduling when Delete Topology when ResourceFlavor exist should not allow to delete topology
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Failed `TopologyAwareScheduling Suite: [It] Topology Aware Scheduling when Delete Topology when ResourceFlavor exist should not allow to delete topology` in periodic CI.
@@ -110,12 +110,20 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-05T19:41:58Z
+- 2025-03-05T19:41:50Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-03-05T19:41:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4506#issuecomment-2701900440)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-06T10:11:35Z
+- 2025-03-05T19:42:00Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-03-06T09:44:34Z · @mbobrovskyi referenced in PR [#4511](https://github.com/kubernetes-sigs/kueue/pull/4511)
+
+### 2025-03-06T10:11:35Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4506#issuecomment-2703395898)
 
 /assign
+
+- 2025-03-06T10:11:37Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-03-07T21:23:48Z · @k8s-ci-robot closed this (completed)

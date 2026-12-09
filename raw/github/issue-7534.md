@@ -1,23 +1,29 @@
-# Issue #7534: Document using ManagedJobsNamespaceSelector
-
-**Summary**: Document using ManagedJobsNamespaceSelector
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7534
-
-**Last updated**: 2025-12-19T10:38:11Z
-
+---
+kind: issue
+number: 7534
+title: "Document using ManagedJobsNamespaceSelector"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7534"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-05T07:38:56Z
+updated: 2025-12-19T10:38:11Z
+closed: 2025-12-19T10:38:10Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PannagaRao"]
+mentioned: ["kannon92", "pannagarao"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-05T07:38:56Z
-- **Updated**: 2025-12-19T10:38:11Z
-- **Closed**: 2025-12-19T10:38:10Z
-- **Labels**: `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #7534: Document using ManagedJobsNamespaceSelector
 
 ## Description
 
@@ -25,33 +31,26 @@ Related to the graduation to Beta: https://github.com/kubernetes-sigs/kueue/pull
 
 As commented in https://github.com/kubernetes-sigs/kueue/pull/7493/files#r2493338429 I would like to discuss this feature. We can generalize the https://kueue.sigs.k8s.io/docs/tasks/manage/enforce_job_management/manage_jobs_without_queue_name/ page.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-05T07:39:23Z
+### 2025-11-05T07:39:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7534#issuecomment-3489761473)
 
 /kind documentation
 cc @kannon92 @PannagaRao
 
-### Comment by [@PannagaRao](https://github.com/PannagaRao) — 2025-11-24T19:48:33Z
+- 2025-11-05T07:39:25Z · @k8s-ci-robot labels: added `kind/documentation`
+- 2025-11-05T07:39:37Z · @mimowo referenced in PR [#7493](https://github.com/kubernetes-sigs/kueue/pull/7493)
+
+### 2025-11-24T19:48:33Z · @PannagaRao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7534#issuecomment-3572456367)
 
 I will work on this.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:38:05Z
+- 2025-11-25T17:06:43Z · @PannagaRao referenced in PR [#7890](https://github.com/kubernetes-sigs/kueue/pull/7890)
+
+### 2025-12-19T10:38:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7534#issuecomment-3674547613)
 
 /close
 Looks like done with https://github.com/kubernetes-sigs/kueue/pull/7890, just a type prevented robot from closing the issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-19T10:38:11Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7534#issuecomment-3674547613):
-
->/close
->Looks like done with https://github.com/kubernetes-sigs/kueue/pull/7890, just a type prevented robot from closing the issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-19T10:38:10Z · @k8s-ci-robot closed this (completed)
+- 2025-12-19T10:38:11Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7534#issuecomment-3674548060)

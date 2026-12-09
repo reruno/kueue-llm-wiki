@@ -1,27 +1,31 @@
-# Issue #576: Add docs for ClusterQueuePreemption
-
-**Summary**: Add docs for ClusterQueuePreemption
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/576
-
-**Last updated**: 2023-03-09T15:12:05Z
-
+---
+kind: issue
+number: 576
+title: "Add docs for ClusterQueuePreemption"
+url: "https://github.com/kubernetes-sigs/kueue/issues/576"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-02-16T07:54:11Z
+updated: 2023-03-09T15:12:05Z
+closed: 2023-03-09T15:12:05Z
+labels: ["kind/feature", "kind/documentation"]
+milestone: null
+assignees: []
+participants: ["tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [618]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-02-16T07:54:11Z
-- **Updated**: 2023-03-09T15:12:05Z
-- **Closed**: 2023-03-09T15:12:05Z
-- **Labels**: `kind/feature`, `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #576: Add docs for ClusterQueuePreemption
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 We should add docs for ClusterQueuePreemption.
@@ -39,12 +43,18 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-02-16T07:55:31Z
+- 2023-02-16T07:54:11Z · @tenzen-y labels: added `kind/feature`
+
+### 2023-02-16T07:55:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/576#issuecomment-1432663883)
 
 Maybe, we need to add docs to https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/ and https://kueue.sigs.k8s.io/docs/tasks/administer_cluster_resources/.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-02-16T09:15:16Z
+### 2023-02-16T09:15:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/576#issuecomment-1432762093)
 
 /kind documentation
+
+- 2023-02-16T09:15:18Z · @k8s-ci-robot labels: added `kind/documentation`
+- 2023-03-08T19:28:27Z · @tenzen-y referenced in PR [#618](https://github.com/kubernetes-sigs/kueue/pull/618)
+- 2023-03-09T15:12:06Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #5455: managedJobsNamespaceSelector fails helm upgrade
-
-**Summary**: managedJobsNamespaceSelector fails helm upgrade
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5455
-
-**Last updated**: 2025-06-05T03:10:50Z
-
+---
+kind: issue
+number: 5455
+title: "managedJobsNamespaceSelector fails helm upgrade"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5455"
+state: closed
+state_reason: completed
+author: "Yienschwen"
+author_association: NONE
+created: 2025-06-03T06:45:12Z
+updated: 2025-06-05T03:10:50Z
+closed: 2025-06-05T03:10:49Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "Yienschwen"]
+mentioned: ["yienschwen"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Yienschwen](https://github.com/Yienschwen)
-- **Created**: 2025-06-03T06:45:12Z
-- **Updated**: 2025-06-05T03:10:50Z
-- **Closed**: 2025-06-05T03:10:49Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #5455: managedJobsNamespaceSelector fails helm upgrade
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 helm upgrade failed when `managedJobsNamespaceSelector` is specified in `managerConfig.controllerManagerConfigYaml` 
@@ -105,18 +105,23 @@ Server Version: v1.32.5+rke2r1
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-03T07:01:20Z
+- 2025-06-03T06:45:13Z · @Yienschwen labels: added `kind/bug`
+- 2025-06-03T06:52:13Z · @Yienschwen marked this as a duplicate of #5455
+
+### 2025-06-03T07:01:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5455#issuecomment-2933793239)
 
 @Yienschwen thank you for reporting. I believe this is already fixed and is waiting for release in 0.12.2: https://github.com/kubernetes-sigs/kueue/pull/5396
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-03T07:02:57Z
+### 2025-06-03T07:02:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5455#issuecomment-2933798673)
 
 FYI: https://github.com/kubernetes-sigs/kueue/issues/5456
 
-### Comment by [@Yienschwen](https://github.com/Yienschwen) — 2025-06-05T03:10:49Z
+### 2025-06-05T03:10:49Z · @Yienschwen commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5455#issuecomment-2942601293)
 
 > [@Yienschwen](https://github.com/Yienschwen) thank you for reporting. I believe this is already fixed and is waiting for release in 0.12.2: [#5396](https://github.com/kubernetes-sigs/kueue/pull/5396)
 
 Thank you for your reply. I tried out the new 0.12.2 release and the issue is fixed.
+
+- 2025-06-05T03:10:49Z · @Yienschwen closed this (completed)

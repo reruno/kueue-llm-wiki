@@ -1,31 +1,31 @@
-# Issue #495: Flaky e2e: Failed calling webhook in k8s v1.23
-
-**Summary**: Flaky e2e: Failed calling webhook in k8s v1.23
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/495
-
-**Last updated**: 2022-12-22T18:59:27Z
-
+---
+kind: issue
+number: 495
+title: "Flaky e2e: Failed calling webhook in k8s v1.23"
+url: "https://github.com/kubernetes-sigs/kueue/issues/495"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2022-12-22T18:43:39Z
+updated: 2022-12-22T18:59:27Z
+closed: 2022-12-22T18:59:27Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["tenzen-y"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [496]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2022-12-22T18:43:39Z
-- **Updated**: 2022-12-22T18:59:27Z
-- **Closed**: 2022-12-22T18:59:27Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #495: Flaky e2e: Failed calling webhook in k8s v1.23
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The webhook call timed out in e2e for k8s v1.23.
@@ -53,3 +53,10 @@ Uhm.... it looks like kueue is particularly slow to start in 1.23. We have a tim
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2022-12-22T18:43:39Z · @tenzen-y labels: added `kind/bug`
+- 2022-12-22T18:44:30Z · @tenzen-y referenced in PR [#415](https://github.com/kubernetes-sigs/kueue/pull/415)
+- 2022-12-22T18:45:16Z · @tenzen-y referenced in PR [#496](https://github.com/kubernetes-sigs/kueue/pull/496)
+- 2022-12-22T18:59:28Z · @k8s-ci-robot closed this (completed)

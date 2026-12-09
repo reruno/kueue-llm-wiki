@@ -1,27 +1,31 @@
-# Issue #1087: A sample for out-of-tree integrations and a directory for experimental integrations
-
-**Summary**: A sample for out-of-tree integrations and a directory for experimental integrations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1087
-
-**Last updated**: 2024-03-27T14:40:21Z
-
+---
+kind: issue
+number: 1087
+title: "A sample for out-of-tree integrations and a directory for experimental integrations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1087"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-08-29T18:52:06Z
+updated: 2024-03-27T14:40:21Z
+closed: 2024-03-27T14:40:19Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kerthcet", "tenzen-y"]
+mentioned: ["alculquicondor", "kerthcet", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-08-29T18:52:06Z
-- **Updated**: 2024-03-27T14:40:21Z
-- **Closed**: 2024-03-27T14:40:19Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #1087: A sample for out-of-tree integrations and a directory for experimental integrations
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -36,14 +40,16 @@ This would allow:
 
 A useful sample could be pod support using taints and tolerations. This is not a good candidate for long term support, as we already have a better mechanism using scheduling gates. But otherwise, the sample could be useful for users who can't upgrade to 1.27 yet.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-29T18:52:26Z
+- 2023-08-29T18:52:06Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-08-29T18:52:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-1697965429)
 
 cc @tenzen-y @kerthcet 
 Any concerns or ideas for interesting samples?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-08-29T19:21:13Z
+### 2023-08-29T19:21:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-1698002754)
 
 Basically, this idea sounds good to me. However, I would suggest using a separate go module and establishing policies for maintenance. This means:
 
@@ -52,17 +58,19 @@ Basically, this idea sounds good to me. However, I would suggest using a separat
 
 @alculquicondor WDYT?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-29T19:38:42Z
+- 2023-08-29T19:23:46Z · @alculquicondor referenced in PR [#1088](https://github.com/kubernetes-sigs/kueue/pull/1088)
+
+### 2023-08-29T19:38:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-1698024148)
 
 That's great feedback. I included it in the README in #1088
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-08-30T03:58:31Z
+### 2023-08-30T03:58:31Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-1698451403)
 
 Make sense to me to reduce the maintenance cost, also the stability. A general question is how to determine a job is in-tree or out-of-tree then, based on the popularity? 
 
 And I think we may have to provide some test libraries for integration/e2e tests with kueue.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-30T12:32:32Z
+### 2023-08-30T12:32:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-1699082915)
 
 > A general question is how to determine a job is in-tree or out-of-tree then, based on the popularity?
 
@@ -72,132 +80,28 @@ That could be one criteria. The other could be how long the contributor that is 
 
 I think they might be able to reuse the existing packages. But overall, we could allow code in the experimental directory to merge with much less testing. Maybe we can have a README for each folder similar to https://github.com/kubernetes-sigs/scheduler-plugins/blob/master/pkg/capacityscheduling/README.md
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-27T07:43:50Z
+- 2023-08-31T19:57:00Z · @alculquicondor referenced in issue [#1092](https://github.com/kubernetes-sigs/kueue/issues/1092)
+- 2024-01-27T07:43:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-1913057353)
+- 2024-01-27T07:43:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-02-26T08:36:27Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-1963577103)
+- 2024-02-26T08:36:29Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2024-03-27T09:24:18Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022293926)
+- 2024-03-27T09:24:21Z · @k8s-ci-robot closed this (not_planned)
+- 2024-03-27T09:24:22Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022294040)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-02-26T08:36:27Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-27T09:24:18Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-27T09:24:22Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022293926):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-27T14:39:46Z
+### 2024-03-27T14:39:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022943760)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-27T14:39:49Z
+- 2024-03-27T14:39:49Z · @k8s-ci-robot (bot): @alculquicondor: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022943909)
+- 2024-03-27T14:39:49Z · @k8s-ci-robot reopened this
 
-@alculquicondor: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022943760):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-27T14:40:14Z
+### 2024-03-27T14:40:14Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022944845)
 
 We can consider this as completed by #1092.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-27T14:40:19Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022944845):
-
->We can consider this as completed by #1092.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-03-27T14:40:19Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1087#issuecomment-2022945053)
+- 2024-03-27T14:40:19Z · @k8s-ci-robot closed this (completed)
+- 2025-03-21T14:12:30Z · @tenzen-y referenced in PR [#4727](https://github.com/kubernetes-sigs/kueue/pull/4727)

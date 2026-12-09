@@ -1,30 +1,31 @@
-# Issue #2240: scalability: "Average CPU usage" flakes
-
-**Summary**: scalability: "Average CPU usage" flakes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2240
-
-**Last updated**: 2024-05-21T10:26:45Z
-
+---
+kind: issue
+number: 2240
+title: "scalability: \"Average CPU usage\" flakes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2240"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-05-20T18:10:19Z
+updated: 2024-05-21T10:26:45Z
+closed: 2024-05-21T10:26:45Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["tenzen-y", "trasc"]
+mentioned: ["mimowo", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2248]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-05-20T18:10:19Z
-- **Updated**: 2024-05-21T10:26:45Z
-- **Closed**: 2024-05-21T10:26:45Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #2240: scalability: "Average CPU usage" flakes
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 **What happened**:
@@ -54,12 +55,20 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-20T18:10:40Z
+- 2024-05-20T18:10:19Z · @tenzen-y labels: added `kind/bug`
+- 2024-05-20T18:10:21Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-05-20T18:10:31Z · @tenzen-y referenced in PR [#2235](https://github.com/kubernetes-sigs/kueue/pull/2235)
+
+### 2024-05-20T18:10:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2240#issuecomment-2120952936)
 
 cc: @trasc @mimowo
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-21T07:24:17Z
+### 2024-05-21T07:24:17Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2240#issuecomment-2121934705)
 
 /assign
+
+- 2024-05-21T07:24:19Z · @k8s-ci-robot assigned @trasc
+- 2024-05-21T09:13:59Z · @trasc referenced in PR [#2248](https://github.com/kubernetes-sigs/kueue/pull/2248)
+- 2024-05-21T10:26:45Z · @k8s-ci-robot closed this (completed)

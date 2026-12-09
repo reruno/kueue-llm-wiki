@@ -1,23 +1,29 @@
-# Issue #3051: [Flaking test] Kueue when Creating a Job With Queueing Should run with prebuilt workload
-
-**Summary**: [Flaking test] Kueue when Creating a Job With Queueing Should run with prebuilt workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3051
-
-**Last updated**: 2024-10-21T10:57:06Z
-
+---
+kind: issue
+number: 3051
+title: "[Flaking test] Kueue when Creating a Job With Queueing Should run with prebuilt workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3051"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-16T06:49:05Z
+updated: 2024-10-21T10:57:06Z
+closed: 2024-10-21T10:57:06Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["alculquicondor", "IrvingMg", "mimowo"]
+mentioned: ["alculquicondor", "mbobrovskyi", "mimowo", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3255]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-16T06:49:05Z
-- **Updated**: 2024-10-21T10:57:06Z
-- **Closed**: 2024-10-21T10:57:06Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 8
+# Issue #3051: [Flaking test] Kueue when Creating a Job With Queueing Should run with prebuilt workload
 
 ## Description
 
@@ -26,7 +32,6 @@
 The test flaked: https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-e2e-main-1-28/1834993639869124608
 
 ![image](https://github.com/user-attachments/assets/0a10249d-6d17-4f8a-8b9c-50d35a0db13f)
-
 
 **What you expected to happen**:
 
@@ -87,18 +92,24 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluster/e2e_t
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-16T06:49:26Z
+- 2024-09-16T06:49:05Z · @mimowo labels: added `kind/bug`
+
+### 2024-09-16T06:49:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2352130680)
 
 /kind flake
 /cc @mbobrovskyi @trasc
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-09-16T08:45:50Z
+- 2024-09-16T06:49:29Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-09-16T08:45:50Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2352330356)
 
 /assign
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-09-18T10:49:37Z
+- 2024-09-16T08:45:53Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2024-09-18T10:49:37Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2358142360)
 
 Digging into this issue, the cause seems to be that objects came out of order. This occurs when a Workload is created after the Job that will adopt it, as shown in the logs:
 
@@ -112,17 +123,17 @@ A fix could be to set up a retry for the retrieval of the workload. However, dur
 
 @mimowo @alculquicondor WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-18T11:36:25Z
+### 2024-09-18T11:36:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2358231163)
 
 Can you investigate if this is just a test issue or it can also affect the e22 runtime?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-18T15:15:22Z
+### 2024-09-18T15:15:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2358755459)
 
 Interesting, I would think that this could happen in any k8s version. Maybe it's just very hard to reproduce in general?
 
 In any case, it sounds like this could happen in production. The solution should be to trigger another job sync when the corresponding Workload object appears. Don't we have event handlers for that?
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-09-19T13:29:44Z
+### 2024-09-19T13:29:44Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2360993809)
 
 > Interesting, I would think that this could happen in any k8s version. Maybe it's just very hard to reproduce in general?
 > 
@@ -132,11 +143,13 @@ Yes, we have a watcher for workloads and batch jobs, and we could do the same fo
 
 Another option would be implementing the retry because we would need to modify only the job framework reconciler.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T14:04:48Z
+### 2024-09-19T14:04:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2361082966)
 
 I think we can add an indexer into the job for the prebuilt-workload name, so that it can be used to find the job for a workload when it appears.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-27T08:19:15Z
+- 2024-09-24T16:54:31Z · @IrvingMg referenced in PR [#3131](https://github.com/kubernetes-sigs/kueue/pull/3131)
+
+### 2024-09-27T08:19:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3051#issuecomment-2378719916)
 
 Sorry for getting here only now. I think this test that flaked actually doesn't reflect production situation for MultiKueue, because it creates both Job and Workload one-by-one: https://github.com/kubernetes-sigs/kueue/blob/425ece197331d6b0c9b6d2bf4cc82326420c9f0a/test/e2e/singlecluster/e2e_test.go#L171-L172
 because in MultiKueue we only create Jobs once the Workload reserved the capacity (and so needed to already exist): https://github.com/kubernetes-sigs/kueue/blob/425ece197331d6b0c9b6d2bf4cc82326420c9f0a/pkg/controller/admissionchecks/multikueue/workload.go#L351
@@ -144,3 +157,7 @@ because in MultiKueue we only create Jobs once the Workload reserved the capacit
 I don't think this is 1.28 specific, it is probably just very rare that the order of processing events is different that the creation order of objects, but may happen for objects of different type.
 
 I think we can try move forward with https://github.com/kubernetes-sigs/kueue/pull/3131, since prebuilt-workload is considered a feature on its own, but on best effort basis - if the fix becomes too complex we could resort just to adjust the test to the MK use.
+
+- 2024-10-17T14:32:25Z · @mimowo referenced in PR [#3255](https://github.com/kubernetes-sigs/kueue/pull/3255)
+- 2024-10-18T02:12:28Z · @mbobrovskyi referenced in PR [#3260](https://github.com/kubernetes-sigs/kueue/pull/3260)
+- 2024-10-21T10:57:07Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #2720: Prioritize reclamation over priority-based preemption across multiple RFs
-
-**Summary**: Prioritize reclamation over priority-based preemption across multiple RFs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2720
-
-**Last updated**: 2024-08-13T12:01:05Z
-
+---
+kind: issue
+number: 2720
+title: "Prioritize reclamation over priority-based preemption across multiple RFs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2720"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-07-30T09:14:42Z
+updated: 2024-08-13T12:01:05Z
+closed: 2024-08-13T12:01:05Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["gabesaba"]
+participants: ["gabesaba", "mimowo"]
+mentioned: ["gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2811]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-07-30T09:14:42Z
-- **Updated**: 2024-08-13T12:01:05Z
-- **Closed**: 2024-08-13T12:01:05Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba)
-- **Comments**: 1
+# Issue #2720: Prioritize reclamation over priority-based preemption across multiple RFs
 
 ## Description
 
@@ -172,8 +178,15 @@ Now:
 **Issue**
 The new workload preempts from zone-a using priority-based preemption while it could still do reclamation in zone-b.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-30T09:14:57Z
+- 2024-07-30T09:14:42Z · @mimowo labels: added `kind/bug`
+
+### 2024-07-30T09:14:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2720#issuecomment-2257871689)
 
 /assign @gabesaba
+
+- 2024-07-30T09:14:59Z · @k8s-ci-robot assigned @gabesaba
+- 2024-08-08T13:55:37Z · @gabesaba referenced in PR [#2800](https://github.com/kubernetes-sigs/kueue/pull/2800)
+- 2024-08-09T12:54:36Z · @gabesaba referenced in PR [#2811](https://github.com/kubernetes-sigs/kueue/pull/2811)
+- 2024-08-13T12:01:05Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #3582: [Multi Kueue] Client Connection Failures with removed integrations
-
-**Summary**: [Multi Kueue] Client Connection Failures with removed integrations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3582
-
-**Last updated**: 2024-11-25T10:14:58Z
-
+---
+kind: issue
+number: 3582
+title: "[Multi Kueue] Client Connection Failures with removed integrations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3582"
+state: closed
+state_reason: completed
+author: "Bobbins228"
+author_association: CONTRIBUTOR
+created: 2024-11-18T14:45:14Z
+updated: 2024-11-25T10:14:58Z
+closed: 2024-11-25T10:14:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["Bobbins228", "mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi", "mszadkow", "mwielgus", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3603]
+reactions: 5
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Bobbins228](https://github.com/Bobbins228)
-- **Created**: 2024-11-18T14:45:14Z
-- **Updated**: 2024-11-25T10:14:58Z
-- **Closed**: 2024-11-25T10:14:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 3
+# Issue #3582: [Multi Kueue] Client Connection Failures with removed integrations
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I set up Multi Kueue as per the [documentation](https://kueue.sigs.k8s.io/docs/tasks/manage/setup_multikueue/).
@@ -60,16 +60,23 @@ See this [Slack thread](https://kubernetes.slack.com/archives/C032ZE66A2X/p17316
 - MPI Operator: v0.6.0
 - KubeFlow Training Operator: v1.8.1
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T14:49:02Z
+- 2024-11-18T14:45:14Z · @Bobbins228 labels: added `kind/bug`
+
+### 2024-11-18T14:49:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3582#issuecomment-2483268612)
 
 /assign @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T14:49:16Z
+- 2024-11-18T14:49:05Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-11-18T14:49:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3582#issuecomment-2483269179)
 
 cc @mwielgus @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-18T14:49:21Z
+### 2024-11-18T14:49:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3582#issuecomment-2483269388)
 
 cc @mbobrovskyi
+
+- 2024-11-20T15:27:04Z · @mszadkow referenced in PR [#3603](https://github.com/kubernetes-sigs/kueue/pull/3603)
+- 2024-11-25T10:14:58Z · @k8s-ci-robot closed this (completed)

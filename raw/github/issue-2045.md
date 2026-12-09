@@ -1,27 +1,31 @@
-# Issue #2045: [MultiKueue] e2e test fails occassionally
-
-**Summary**: [MultiKueue] e2e test fails occassionally
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2045
-
-**Last updated**: 2024-04-24T14:43:56Z
-
+---
+kind: issue
+number: 2045
+title: "[MultiKueue] e2e test fails occassionally"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2045"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-23T15:27:47Z
+updated: 2024-04-24T14:43:56Z
+closed: 2024-04-24T14:43:56Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi", "trasc"]
+participants: ["mbobrovskyi", "mimowo", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2049]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-23T15:27:47Z
-- **Updated**: 2024-04-24T14:43:56Z
-- **Closed**: 2024-04-24T14:43:56Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi), [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #2045: [MultiKueue] e2e test fails occassionally
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 The `MultiKueue when The connection to a worker cluster is unreliable Should update the cluster status to reflect the connection state` e2e test failed on unrelated branch: https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/2044/pull-kueue-test-multikueue-e2e-main-1-29/1782781526652489728
 
@@ -100,12 +104,22 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/multikueue/e2e_test.go:
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-23T15:28:12Z
+- 2024-04-23T15:27:47Z · @mimowo labels: added `kind/cleanup`
+
+### 2024-04-23T15:28:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2045#issuecomment-2072705912)
 
 /assign @trasc
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-04-24T07:06:46Z
+- 2024-04-23T15:28:14Z · @k8s-ci-robot assigned @trasc
+- 2024-04-23T15:28:51Z · @mimowo referenced in PR [#2044](https://github.com/kubernetes-sigs/kueue/pull/2044)
+- 2024-04-24T05:48:18Z · @trasc referenced in PR [#2047](https://github.com/kubernetes-sigs/kueue/pull/2047)
+
+### 2024-04-24T07:06:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2045#issuecomment-2074225591)
 
 /assign
+
+- 2024-04-24T07:06:48Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-04-24T07:25:41Z · @mbobrovskyi referenced in PR [#2049](https://github.com/kubernetes-sigs/kueue/pull/2049)
+- 2024-04-24T14:43:56Z · @k8s-ci-robot closed this (completed)

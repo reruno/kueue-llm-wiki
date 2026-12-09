@@ -1,23 +1,29 @@
-# Issue #2667: [Flaky test] The scalability test TestScalability/WorkloadClasses/large  flakes
-
-**Summary**: [Flaky test] The scalability test TestScalability/WorkloadClasses/large  flakes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2667
-
-**Last updated**: 2024-07-22T15:39:29Z
-
+---
+kind: issue
+number: 2667
+title: "[Flaky test] The scalability test TestScalability/WorkloadClasses/large  flakes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2667"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-07-22T14:23:04Z
+updated: 2024-07-22T15:39:29Z
+closed: 2024-07-22T15:39:29Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2670]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-07-22T14:23:04Z
-- **Updated**: 2024-07-22T15:39:29Z
-- **Closed**: 2024-07-22T15:39:29Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2667: [Flaky test] The scalability test TestScalability/WorkloadClasses/large  flakes
 
 ## Description
 
@@ -29,12 +35,19 @@ The TestScalability/WorkloadClasses/large  failed on a non-related branch: https
 
 No random failures.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-22T14:23:21Z
+- 2024-07-22T14:23:04Z · @mimowo labels: added `kind/bug`
+
+### 2024-07-22T14:23:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2667#issuecomment-2243091426)
 
 /cc @trasc @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-22T15:21:28Z
+- 2024-07-22T15:20:59Z · @mbobrovskyi referenced in PR [#2670](https://github.com/kubernetes-sigs/kueue/pull/2670)
+
+### 2024-07-22T15:21:28Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2667#issuecomment-2243224426)
 
 /assign
+
+- 2024-07-22T15:21:29Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-22T15:39:29Z · @k8s-ci-robot closed this (completed)

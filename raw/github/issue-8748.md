@@ -1,26 +1,31 @@
-# Issue #8748: TAS: re-creating topology instance leads to cache corruption
-
-**Summary**: TAS: re-creating topology instance leads to cache corruption
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8748
-
-**Last updated**: 2026-01-23T13:27:33Z
-
+---
+kind: issue
+number: 8748
+title: "TAS: re-creating topology instance leads to cache corruption"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8748"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-22T14:36:51Z
+updated: 2026-01-23T13:27:33Z
+closed: 2026-01-23T13:27:33Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8755]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-22T14:36:51Z
-- **Updated**: 2026-01-23T13:27:33Z
-- **Closed**: 2026-01-23T13:27:33Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 2
+# Issue #8748: TAS: re-creating topology instance leads to cache corruption
 
 ## Description
-
 
 **What happened**:
 
@@ -53,13 +58,22 @@ The only workaround we found for the issue:
 
 This works fine, but this is not documented, and tricky to follow.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-22T14:37:13Z
+- 2026-01-22T14:36:57Z · @mimowo labels: added `kind/bug`
+
+### 2026-01-22T14:37:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8748#issuecomment-3784721793)
 
 /assign 
 Let me try to fix
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-22T14:37:21Z
+- 2026-01-22T14:37:16Z · @k8s-ci-robot assigned @mimowo
+
+### 2026-01-22T14:37:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8748#issuecomment-3784722504)
 
 /priority important-soon
+
+- 2026-01-22T14:37:24Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2026-01-23T08:07:22Z · @mimowo referenced in PR [#8755](https://github.com/kubernetes-sigs/kueue/pull/8755)
+- 2026-01-23T13:27:33Z · @k8s-ci-robot closed this (completed)
+- 2026-08-05T22:29:20Z · @luccabb referenced in issue [#13878](https://github.com/kubernetes-sigs/kueue/issues/13878)

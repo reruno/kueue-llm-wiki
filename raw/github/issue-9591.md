@@ -1,30 +1,31 @@
-# Issue #9591: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue
-
-**Summary**: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9591
-
-**Last updated**: 2026-03-02T18:52:54Z
-
+---
+kind: issue
+number: 9591
+title: "Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9591"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-27T17:06:43Z
+updated: 2026-03-02T18:52:54Z
+closed: 2026-03-02T18:52:54Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: ["gabesaba", "sebastianhayashi", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9598]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-27T17:06:43Z
-- **Updated**: 2026-03-02T18:52:54Z
-- **Closed**: 2026-03-02T18:52:54Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 2
+# Issue #9591: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
  Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue
@@ -50,12 +51,22 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/s
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-27T17:08:04Z
+- 2026-02-27T17:06:44Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-02-27T17:07:08Z · @mimowo referenced in PR [#9528](https://github.com/kubernetes-sigs/kueue/pull/9528)
+
+### 2026-02-27T17:08:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9591#issuecomment-3974054810)
 
 cc @gabesaba @sohankunkerkar @Sebastianhayashi
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-28T07:24:21Z
+- 2026-02-27T17:08:17Z · @mimowo referenced in issue [#9526](https://github.com/kubernetes-sigs/kueue/issues/9526)
+
+### 2026-02-28T07:24:21Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9591#issuecomment-3976585788)
 
 /assign
+
+- 2026-02-28T07:24:23Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-02-28T07:39:10Z · @sohankunkerkar referenced in PR [#9598](https://github.com/kubernetes-sigs/kueue/pull/9598)
+- 2026-03-02T05:36:19Z · @tenzen-y referenced in issue [#9610](https://github.com/kubernetes-sigs/kueue/issues/9610)
+- 2026-03-02T18:52:54Z · @k8s-ci-robot closed this (completed)

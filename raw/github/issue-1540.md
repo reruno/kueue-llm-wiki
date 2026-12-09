@@ -1,23 +1,29 @@
-# Issue #1540: integration test for MultiKueue is flaky
-
-**Summary**: integration test for MultiKueue is flaky
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1540
-
-**Last updated**: 2024-01-11T15:49:59Z
-
+---
+kind: issue
+number: 1540
+title: "integration test for MultiKueue is flaky"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1540"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-01-03T14:18:49Z
+updated: 2024-01-11T15:49:59Z
+closed: 2024-01-11T15:49:59Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "tenzen-y", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1569]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-01-03T14:18:49Z
-- **Updated**: 2024-01-11T15:49:59Z
-- **Closed**: 2024-01-11T15:49:59Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 4
+# Issue #1540: integration test for MultiKueue is flaky
 
 ## Description
 
@@ -124,20 +130,29 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/multikueue/mult
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-03T14:19:21Z
+- 2024-01-03T14:18:49Z · @mimowo labels: added `kind/bug`
+
+### 2024-01-03T14:19:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1540#issuecomment-1875444304)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-03T14:19:34Z
+- 2024-01-03T14:19:24Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-01-03T14:19:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1540#issuecomment-1875444618)
 
 cc @trasc
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-05T04:16:14Z
+### 2024-01-05T04:16:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1540#issuecomment-1878099808)
 
 I guess that this is similar to https://github.com/kubernetes-sigs/kueue/issues/1490.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-10T10:56:22Z
+### 2024-01-10T10:56:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1540#issuecomment-1884622552)
 
 /assign @trasc
+
+- 2024-01-10T10:56:24Z · @k8s-ci-robot assigned @trasc
+- 2024-01-10T18:30:19Z · @alculquicondor referenced in PR [#1483](https://github.com/kubernetes-sigs/kueue/pull/1483)
+- 2024-01-11T13:49:55Z · @trasc referenced in PR [#1569](https://github.com/kubernetes-sigs/kueue/pull/1569)
+- 2024-01-11T15:49:59Z · @k8s-ci-robot closed this (completed)

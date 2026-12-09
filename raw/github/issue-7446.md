@@ -1,31 +1,31 @@
-# Issue #7446: Inconsistency in finding place for leader in PodSetGrouping
-
-**Summary**: Inconsistency in finding place for leader in PodSetGrouping
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7446
-
-**Last updated**: 2026-04-20T05:46:29Z
-
+---
+kind: issue
+number: 7446
+title: "Inconsistency in finding place for leader in PodSetGrouping"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7446"
+state: closed
+state_reason: completed
+author: lchrzaszcz
+author_association: MEMBER
+created: 2025-10-30T12:00:03Z
+updated: 2026-08-03T21:17:28Z
+closed: 2026-08-03T21:17:28Z
+labels: ["kind/bug", "priority/important-soon", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["lchrzaszcz", "mimowo", "tenzen-y", "YQ-Wang"]
+mentioned: ["mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [13383]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@lchrzaszcz](https://github.com/lchrzaszcz)
-- **Created**: 2025-10-30T12:00:03Z
-- **Updated**: 2026-04-20T05:46:29Z
-- **Closed**: —
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #7446: Inconsistency in finding place for leader in PodSetGrouping
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Kueue might fail to assign topology for a PodSet when using PodSetGrouping and there are two domains that can fit leader and:
@@ -75,62 +75,44 @@ Algorithm should not end up in invalid state and properly assign leader and work
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-30T12:06:32Z
+- 2025-10-30T12:00:04Z · @lchrzaszcz labels: added `kind/bug`
+
+### 2025-10-30T12:06:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-3467678240)
 
 cc @mwysokin to consider staffing, I think it would be nice to make the logic of 2-level scheduling sound
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:39:19Z
+### 2025-12-19T10:39:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-3674551429)
 
 /priority important-longterm
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:40:01Z
+- 2025-12-19T10:39:21Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2025-12-19T10:40:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-3674553556)
 
 /priority important-soon
 /remove-priority important-longterm
 Let me actually use soon since this is a TAS-related bug
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T11:47:21Z
+- 2025-12-19T10:40:03Z · @k8s-ci-robot labels: added `priority/important-soon`; removed `priority/important-longterm`
+- 2026-03-19T11:47:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-4089571269)
+- 2026-03-19T11:47:24Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T12:16:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-4273622115)
+- 2026-04-18T12:16:58Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T12:16:54Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-20T05:46:26Z
+### 2026-04-20T05:46:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-4278168450)
 
 /remove-lifecycle rotten
+
+- 2026-04-20T05:46:29Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-04-24T21:55:03Z · @phoenix1712 referenced in issue [#10778](https://github.com/kubernetes-sigs/kueue/issues/10778)
+- 2026-07-19T06:15:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-5014672077)
+- 2026-07-19T06:15:50Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-07-23T04:43:41Z · @YQ-Wang referenced in PR [#13383](https://github.com/kubernetes-sigs/kueue/pull/13383)
+
+### 2026-07-23T05:09:58Z · @YQ-Wang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7446#issuecomment-5054705555)
+
+I opened #13383 with a proposed fix. It includes regression and bounded exhaustive tests, plus local kind A/B validation reproducing the original failure and confirming the corrected placement.
+
+- 2026-08-03T21:17:28Z · @kubernetes-prow closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #6972: Single flavor HFS does work with feature flag  FlavorFungibilityImplicitPreferenceDefault  enabled in 0.13.4
-
-**Summary**: Single flavor HFS does work with feature flag  FlavorFungibilityImplicitPreferenceDefault  enabled in 0.13.4
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6972
-
-**Last updated**: 2025-09-30T20:51:10Z
-
+---
+kind: issue
+number: 6972
+title: "Single flavor HFS does work with feature flag  FlavorFungibilityImplicitPreferenceDefault  enabled in 0.13.4"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6972"
+state: closed
+state_reason: completed
+author: "nuonuoli2009"
+author_association: NONE
+created: 2025-09-23T22:12:21Z
+updated: 2025-09-30T20:51:10Z
+closed: 2025-09-30T20:50:55Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["amy", "mimowo", "nuonuoli2009", "pajakd"]
+mentioned: ["mwysokin", "pajakd"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nuonuoli2009](https://github.com/nuonuoli2009)
-- **Created**: 2025-09-23T22:12:21Z
-- **Updated**: 2025-09-30T20:51:10Z
-- **Closed**: 2025-09-30T20:50:55Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 11
+# Issue #6972: Single flavor HFS does work with feature flag  FlavorFungibilityImplicitPreferenceDefault  enabled in 0.13.4
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Single flavor HFS does work with feature flag  FlavorFungibilityImplicitPreferenceDefault  enabled in 0.13.4
@@ -67,17 +67,19 @@ Server Version: v1.32.7-eks-b707fbb
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-23T22:13:52Z
+- 2025-09-23T22:12:22Z · @nuonuoli2009 labels: added `kind/bug`
+
+### 2025-09-23T22:13:52Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3325712366)
 
 /cc
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-24T08:03:13Z
+### 2025-09-24T08:03:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3327103001)
 
 cc @pajakd @mwysokin
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-09-24T09:36:09Z
+### 2025-09-24T09:36:09Z · @pajakd commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3327453757)
 
 I think that this is WAI. 
 
@@ -99,14 +101,14 @@ Then, project 1 would be using 33% and project 2 would be using 66%. And we don'
 
 Let me know if I'm wrong and/or this does not answer your question.
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-24T18:18:44Z
+### 2025-09-24T18:18:44Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3330131910)
 
 Sorry there was a typo in the description 
 in total 8 nodes, project 1, 2 guaranteed 
 project 1 has 6 running with priority 3 and 2 running with priority 2 (in total 8 running in project 1)
 project submit 2 tasks, but it cannot start running.
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-24T18:23:41Z
+### 2025-09-24T18:23:41Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3330150196)
 
 after we disable the FlavorFungibilityImplicitPreferenceDefault feature flag
 
@@ -116,11 +118,13 @@ in total 8 nodes, project 1, 2 guaranteed
 project 1 has 6 running with priority 3 and 2 running with priority 2 (in total 8 running in project 1)
 project submit 2 tasks, and it could trigger preemption in project 1 tasks and start running
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-09-25T05:50:53Z
+### 2025-09-25T05:50:53Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3332278755)
 
 /assign
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-09-25T08:22:44Z
+- 2025-09-25T05:50:55Z · @k8s-ci-robot assigned @pajakd
+
+### 2025-09-25T08:22:44Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3332788695)
 
 This is interesting 🤔
 
@@ -134,13 +138,13 @@ Could you please share:
 - are you using Admission Fair Sharing?
 2. kueue logs of the successful (with FlavorFungibilityImplicitPreferenceDefault disabled) and unsuccessful runs
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-25T08:43:54Z
+### 2025-09-25T08:43:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3332900237)
 
 @pajakd I haven't tried myself, but maybe there is some interplay with other feature gates, see another issue: https://github.com/kubernetes-sigs/kueue/issues/6971#issuecomment-3329624054
 
 Specifically I'm thinking about `PrioritySortingWithinCohort=false`, wdyt? Maybe worth testing if this is at play here.
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-25T16:54:36Z
+### 2025-09-25T16:54:36Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3335076417)
 
 Hi This is the feature gate 
 
@@ -154,10 +158,12 @@ fair_share_preemption_strategies: ["LessThanOrEqualToFinalShare", "LessThanIniti
 
 Let me collect the cluster queue config
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-30T20:50:29Z
+### 2025-09-30T20:50:29Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3353761663)
 
 The issue has been fixed after version 0.13.5
 
-### Comment by [@nuonuoli2009](https://github.com/nuonuoli2009) — 2025-09-30T20:51:10Z
+- 2025-09-30T20:50:55Z · @nuonuoli2009 closed this (completed)
+
+### 2025-09-30T20:51:10Z · @nuonuoli2009 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6972#issuecomment-3353763546)
 
 /close

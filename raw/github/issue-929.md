@@ -1,23 +1,29 @@
-# Issue #929: Workload yaml in documentation doesn't work
-
-**Summary**: Workload yaml in documentation doesn't work
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/929
-
-**Last updated**: 2023-06-29T15:15:39Z
-
+---
+kind: issue
+number: 929
+title: "Workload yaml in documentation doesn't work"
+url: "https://github.com/kubernetes-sigs/kueue/issues/929"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-06-29T14:42:14Z
+updated: 2023-06-29T15:15:39Z
+closed: 2023-06-29T15:15:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["stuton"]
+participants: ["alculquicondor", "stuton"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [930]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-06-29T14:42:14Z
-- **Updated**: 2023-06-29T15:15:39Z
-- **Closed**: 2023-06-29T15:15:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@stuton](https://github.com/stuton)
-- **Comments**: 1
+# Issue #929: Workload yaml in documentation doesn't work
 
 ## Description
 
@@ -48,8 +54,14 @@ When updating this, make sure the yaml passes validation
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-06-29T14:47:55Z
+- 2023-06-29T14:42:14Z · @alculquicondor labels: added `kind/bug`
+
+### 2023-06-29T14:47:55Z · @stuton commented · [link](https://github.com/kubernetes-sigs/kueue/issues/929#issuecomment-1613316342)
 
 /assign
+
+- 2023-06-29T14:47:57Z · @k8s-ci-robot assigned @stuton
+- 2023-06-29T15:11:31Z · @stuton referenced in PR [#930](https://github.com/kubernetes-sigs/kueue/pull/930)
+- 2023-06-29T15:15:39Z · @k8s-ci-robot closed this (completed)

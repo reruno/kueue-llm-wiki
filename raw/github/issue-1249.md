@@ -1,23 +1,29 @@
-# Issue #1249: Add pages with automatically generated API documentation
-
-**Summary**: Add pages with automatically generated API documentation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1249
-
-**Last updated**: 2023-10-27T14:50:33Z
-
+---
+kind: issue
+number: 1249
+title: "Add pages with automatically generated API documentation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1249"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-24T13:15:17Z
+updated: 2023-10-27T14:50:33Z
+closed: 2023-10-27T14:32:43Z
+labels: ["kind/feature", "kind/documentation"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "stuton", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1263]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-24T13:15:17Z
-- **Updated**: 2023-10-27T14:50:33Z
-- **Closed**: 2023-10-27T14:32:43Z
-- **Labels**: `kind/feature`, `kind/documentation`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 4
+# Issue #1249: Add pages with automatically generated API documentation
 
 ## Description
 
@@ -43,23 +49,36 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-24T13:17:21Z
+- 2023-10-24T13:15:17Z · @alculquicondor labels: added `kind/feature`
+- 2023-10-24T13:15:20Z · @k8s-ci-robot labels: added `kind/documentation`
+- 2023-10-24T13:15:30Z · @alculquicondor referenced in PR [#1242](https://github.com/kubernetes-sigs/kueue/pull/1242)
+
+### 2023-10-24T13:17:21Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1249#issuecomment-1777187671)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-26T08:16:13Z
+- 2023-10-24T13:17:23Z · @k8s-ci-robot assigned @trasc
+- 2023-10-26T08:06:56Z · @trasc referenced in PR [#1263](https://github.com/kubernetes-sigs/kueue/pull/1263)
+
+### 2023-10-26T08:16:13Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1249#issuecomment-1780631513)
 
 Preview link (using kubernetes-sigs/reference-docs/genref) https://deploy-preview-1263--kubernetes-sigs-kueue.netlify.app/docs/reference/kueue.v1beta1/
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-27T13:58:58Z
+### 2023-10-27T13:58:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1249#issuecomment-1782967305)
 
 /assign stuton
 Can you add links from each Concept page into the relevant Reference docs?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-27T14:50:33Z
+- 2023-10-27T13:59:00Z · @k8s-ci-robot assigned @stuton
+- 2023-10-27T14:32:43Z · @k8s-ci-robot closed this (completed)
+- 2023-10-27T14:50:06Z · @alculquicondor referenced in issue [#1281](https://github.com/kubernetes-sigs/kueue/issues/1281)
+
+### 2023-10-27T14:50:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1249#issuecomment-1783049549)
 
 /unassign stuton
 
 I opened a separate issue #1281
+
+- 2023-10-27T14:50:34Z · @k8s-ci-robot unassigned @stuton

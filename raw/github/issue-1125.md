@@ -1,23 +1,29 @@
-# Issue #1125: Missmatch compatibilities with sigs.k8s.io/controller-runtime
-
-**Summary**: Missmatch compatibilities with sigs.k8s.io/controller-runtime
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1125
-
-**Last updated**: 2023-09-16T06:42:19Z
-
+---
+kind: issue
+number: 1125
+title: "Missmatch compatibilities with sigs.k8s.io/controller-runtime"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1125"
+state: closed
+state_reason: completed
+author: raviand
+author_association: NONE
+created: 2023-09-15T17:20:07Z
+updated: 2023-09-16T06:42:19Z
+closed: 2023-09-16T06:42:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["raviand", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@raviand](https://github.com/raviand)
-- **Created**: 2023-09-15T17:20:07Z
-- **Updated**: 2023-09-16T06:42:19Z
-- **Closed**: 2023-09-16T06:42:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #1125: Missmatch compatibilities with sigs.k8s.io/controller-runtime
 
 ## Description
 
@@ -48,7 +54,6 @@ sigs.k8s.io/kueue v0.4.1
 
 **Anything else we need to know?**:
 
-
 **Environment**:
 - Kubernetes version (use `kubectl version`): local test
 - Kueue version (use `git describe --tags --dirty --always`): v0.4.1
@@ -59,9 +64,11 @@ sigs.k8s.io/kueue v0.4.1
 - Others:
 /bug
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-16T06:42:14Z
+- 2023-09-15T17:20:07Z · @raviand labels: added `kind/bug`
+
+### 2023-09-16T06:42:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1125#issuecomment-1722153979)
 
 This is not a bug. That error is caused by the breaking change in the controller-runtime v0.16.0. 
 So, if you use kueue as a library, you must use the controller-runtime v0.15.x.
@@ -72,24 +79,5 @@ However, we will upgrade the controller-runtime version to v0.16.x in a few days
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-09-16T06:42:18Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1125#issuecomment-1722153979):
-
->This is not a bug. That error is caused by the breaking change in the controller-runtime v0.16.0. 
->So, if you use kueue as a library, you must use the controller-runtime v0.15.x.
->
->https://github.com/kubernetes-sigs/controller-runtime/releases/tag/v0.16.0
->
->However, we will upgrade the controller-runtime version to v0.16.x in a few days, as I mentioned in https://github.com/kubernetes-sigs/kueue/issues/1054#issuecomment-1719824069.
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-09-16T06:42:18Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1125#issuecomment-1722153985)
+- 2023-09-16T06:42:18Z · @k8s-ci-robot closed this (completed)

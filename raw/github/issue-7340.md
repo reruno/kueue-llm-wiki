@@ -1,26 +1,31 @@
-# Issue #7340: Make sure all e2e tests use valid images
-
-**Summary**: Make sure all e2e tests use valid images
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7340
-
-**Last updated**: 2025-11-06T22:52:53Z
-
+---
+kind: issue
+number: 7340
+title: "Make sure all e2e tests use valid images"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7340"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-22T07:53:52Z
+updated: 2025-11-06T22:52:53Z
+closed: 2025-11-06T22:52:53Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi", "mykysha"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7551]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-22T07:53:52Z
-- **Updated**: 2025-11-06T22:52:53Z
-- **Closed**: 2025-11-06T22:52:53Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #7340: Make sure all e2e tests use valid images
 
 ## Description
-
 
 **What happened**:
 
@@ -39,12 +44,18 @@ Oct 21 20:10:48 kind-worker kubelet[221]: E1021 20:10:48.335118     221 kuberunt
 
 CI: https://storage.googleapis.com/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-main-1-34/1980723728153055232/artifacts/run-test-e2e-singlecluster-1.34.0/kind-worker/kubelet.log
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-22T07:54:45Z
+- 2025-10-22T07:53:53Z · @mimowo labels: added `kind/bug`
+
+### 2025-10-22T07:54:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7340#issuecomment-3430906698)
 
 cc @mykysha @mbobrovskyi
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-05T13:51:45Z
+### 2025-11-05T13:51:45Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7340#issuecomment-3491334407)
 
 /assign
+
+- 2025-11-05T13:51:47Z · @k8s-ci-robot assigned @mszadkow
+- 2025-11-06T08:58:30Z · @mszadkow referenced in PR [#7551](https://github.com/kubernetes-sigs/kueue/pull/7551)
+- 2025-11-06T22:52:53Z · @k8s-ci-robot closed this (completed)

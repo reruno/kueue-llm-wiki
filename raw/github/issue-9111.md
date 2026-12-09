@@ -1,27 +1,31 @@
-# Issue #9111: Parallel make verify produces interleaved/messy output, making failed target errors hard to find
-
-**Summary**: Parallel make verify produces interleaved/messy output, making failed target errors hard to find
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9111
-
-**Last updated**: 2026-02-12T04:30:01Z
-
+---
+kind: issue
+number: 9111
+title: "Parallel make verify produces interleaved/messy output, making failed target errors hard to find"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9111"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-11T09:52:06Z
+updated: 2026-02-12T04:30:01Z
+closed: 2026-02-12T04:30:01Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["ikchifo"]
+participants: ["ikchifo", "mbobrovskyi"]
+mentioned: ["vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9131]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-11T09:52:06Z
-- **Updated**: 2026-02-12T04:30:01Z
-- **Closed**: 2026-02-12T04:30:01Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@ikchifo](https://github.com/ikchifo)
-- **Comments**: 2
+# Issue #9111: Parallel make verify produces interleaved/messy output, making failed target errors hard to find
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -35,12 +39,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 
 Easier debugging of failures during parallel verify runs.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-11T09:52:14Z
+- 2026-02-11T09:52:07Z · @mbobrovskyi labels: added `kind/cleanup`
+
+### 2026-02-11T09:52:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9111#issuecomment-3883369418)
 
 /cc @vladikkuzn
 
-### Comment by [@ikchifo](https://github.com/ikchifo) — 2026-02-11T15:58:30Z
+### 2026-02-11T15:58:30Z · @ikchifo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9111#issuecomment-3885367697)
 
 /assign
+
+- 2026-02-11T15:58:35Z · @k8s-ci-robot assigned @ikchifo
+- 2026-02-11T16:22:50Z · @ikchifo referenced in PR [#9131](https://github.com/kubernetes-sigs/kueue/pull/9131)
+- 2026-02-12T04:30:01Z · @k8s-ci-robot closed this (completed)

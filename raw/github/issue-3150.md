@@ -1,30 +1,31 @@
-# Issue #3150: Cannot fix a broken kueue-controller-manager deplyment.
-
-**Summary**: Cannot fix a broken kueue-controller-manager deplyment.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3150
-
-**Last updated**: 2024-10-01T17:47:51Z
-
+---
+kind: issue
+number: 3150
+title: "Cannot fix a broken kueue-controller-manager deplyment."
+url: "https://github.com/kubernetes-sigs/kueue/issues/3150"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2024-09-27T09:08:54Z
+updated: 2024-10-01T17:47:51Z
+closed: 2024-10-01T17:47:51Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3165]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2024-09-27T09:08:54Z
-- **Updated**: 2024-10-01T17:47:51Z
-- **Closed**: 2024-10-01T17:47:51Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #3150: Cannot fix a broken kueue-controller-manager deplyment.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -57,8 +58,14 @@ and
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-27T09:09:06Z
+- 2024-09-27T09:08:54Z · @trasc labels: added `kind/bug`
+
+### 2024-09-27T09:09:06Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3150#issuecomment-2378815071)
 
 /assign
+
+- 2024-09-27T09:09:08Z · @k8s-ci-robot assigned @trasc
+- 2024-09-30T13:23:47Z · @trasc referenced in PR [#3165](https://github.com/kubernetes-sigs/kueue/pull/3165)
+- 2024-10-01T17:47:51Z · @k8s-ci-robot closed this (completed)

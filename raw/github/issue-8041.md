@@ -1,31 +1,31 @@
-# Issue #8041: KueuePopulator: Cleanup doesn't delete TAS, ClusterQueue, and ResourceFlavor
-
-**Summary**: KueuePopulator: Cleanup doesn't delete TAS, ClusterQueue, and ResourceFlavor
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8041
-
-**Last updated**: 2026-06-23T08:23:38Z
-
+---
+kind: issue
+number: 8041
+title: "KueuePopulator: Cleanup doesn't delete TAS, ClusterQueue, and ResourceFlavor"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8041"
+state: closed
+state_reason: completed
+author: "Edwinhr716"
+author_association: MEMBER
+created: 2025-12-02T19:27:25Z
+updated: 2026-06-23T08:23:38Z
+closed: 2026-06-23T08:23:38Z
+labels: ["kind/bug", "priority/important-longterm"]
+milestone: null
+assignees: ["kevin85421"]
+participants: ["Edwinhr716", "j-skiba", "kannon92", "kevin85421", "mimowo"]
+mentioned: ["j-skiba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [12402]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Edwinhr716](https://github.com/Edwinhr716)
-- **Created**: 2025-12-02T19:27:25Z
-- **Updated**: 2026-06-23T08:23:38Z
-- **Closed**: 2026-06-23T08:23:38Z
-- **Labels**: `kind/bug`, `priority/important-longterm`
-- **Assignees**: [@kevin85421](https://github.com/kevin85421)
-- **Comments**: 9
+# Issue #8041: KueuePopulator: Cleanup doesn't delete TAS, ClusterQueue, and ResourceFlavor
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**: I ran `helm uninstall kueue-populator --namespace kueue-system`, and later ran `kubectl get configmap -nkueue-system -oyaml` to validate that everything was deleted. However, it still shows the tas, resourceflavor, and clusterqueue yamls
 
@@ -93,7 +93,6 @@ metadata:
   resourceVersion: ""
 ```
 
-
 **What you expected to happen**: Nothing to show up
 
 **How to reproduce it (as minimally and precisely as possible)**: Install KueuePopulator, then delete it.
@@ -109,9 +108,11 @@ metadata:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-02T21:44:58Z
+- 2025-12-02T19:27:27Z · @Edwinhr716 labels: added `kind/bug`
+
+### 2025-12-02T21:44:58Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-3604096964)
 
 Helm typically does not remove CRDs and CRs upon removal of project.
 
@@ -121,7 +122,7 @@ You could delete the namespace but that would only cleanup the namespaces resour
 
 ref: https://helm.sh/docs/chart_best_practices/custom_resource_definitions/
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-03T08:12:05Z
+### 2025-12-03T08:12:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-3605586243)
 
 Hm, I think it might be more nuanced. The project does not create CRDs, just objects.
 
@@ -129,64 +130,38 @@ I suspect this the objects are not deleted on uninstall, because they are create
 
 cc @j-skiba wdyt?
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2025-12-03T08:28:51Z
+### 2025-12-03T08:28:51Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-3605640042)
 
 Yes, I agree we could take care of deleting these in the helm chart.
 We could add a new `helm.sh/hook: pre-delete` annotated hook that would delete these.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:41:44Z
+### 2025-12-19T09:41:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-3674317265)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T09:45:24Z
+- 2025-12-19T09:41:47Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T09:45:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-4088945768)
+- 2026-03-19T09:45:28Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-19T09:53:44Z
+### 2026-03-19T09:53:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-4088986296)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-17T10:13:33Z
+- 2026-03-19T09:53:47Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-06-17T10:13:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-4728641226)
+- 2026-06-17T10:13:36Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-21T06:26:07Z · @kevin85421 referenced in PR [#12402](https://github.com/kubernetes-sigs/kueue/pull/12402)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kevin85421](https://github.com/kevin85421) — 2026-06-21T07:37:52Z
+### 2026-06-21T07:37:52Z · @kevin85421 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-4761272940)
 
 /assign kevin85421
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-23T06:57:59Z
+- 2026-06-21T07:37:55Z · @kubernetes-prow assigned @kevin85421
+
+### 2026-06-23T06:57:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8041#issuecomment-4776566992)
 
 /remove-lifecycle stale
 This is being actively worked on
+
+- 2026-06-23T06:58:02Z · @kubernetes-prow labels: removed `lifecycle/stale`
+- 2026-06-23T08:23:38Z · @kubernetes-prow closed this (completed)

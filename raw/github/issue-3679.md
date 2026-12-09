@@ -1,31 +1,31 @@
-# Issue #3679: Flaky scheduler integration test
-
-**Summary**: Flaky scheduler integration test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3679
-
-**Last updated**: 2024-12-04T10:20:02Z
-
+---
+kind: issue
+number: 3679
+title: "Flaky scheduler integration test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3679"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-11-28T14:18:18Z
+updated: 2024-12-04T10:20:02Z
+closed: 2024-12-04T10:20:00Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["gabesaba", "mszadkow", "PBundyra"]
+mentioned: ["gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-11-28T14:18:18Z
-- **Updated**: 2024-12-04T10:20:02Z
-- **Closed**: 2024-12-04T10:20:00Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 4
+# Issue #3679: Flaky scheduler integration test
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Scheduler integration test failed
@@ -47,32 +47,24 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-11-28T14:18:38Z
+- 2024-11-28T14:18:18Z · @PBundyra labels: added `kind/bug`
+
+### 2024-11-28T14:18:38Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3679#issuecomment-2506231252)
 
 /cc @gabesaba
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-12-04T07:34:38Z
+### 2024-12-04T07:34:38Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3679#issuecomment-2516413001)
 
 /assign
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-12-04T10:19:55Z
+- 2024-12-04T07:34:40Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-12-04T10:19:55Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3679#issuecomment-2516859830)
 
 /close
 duplicate of #3633
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-04T10:20:01Z
-
-@gabesaba: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3679#issuecomment-2516859830):
-
->/close
->duplicate of #3633
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-12-04T10:20:01Z · @k8s-ci-robot (bot): @gabesaba: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3679#issuecomment-2516860318)
+- 2024-12-04T10:20:01Z · @k8s-ci-robot closed this (completed)

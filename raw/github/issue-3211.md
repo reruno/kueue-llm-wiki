@@ -1,27 +1,31 @@
-# Issue #3211: Admission Check controller to verify node capacity before admitting workloads
-
-**Summary**: Admission Check controller to verify node capacity before admitting workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3211
-
-**Last updated**: 2025-04-07T07:45:35Z
-
+---
+kind: issue
+number: 3211
+title: "Admission Check controller to verify node capacity before admitting workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3211"
+state: closed
+state_reason: not_planned
+author: "varshaprasad96"
+author_association: MEMBER
+created: 2024-10-10T02:14:22Z
+updated: 2025-04-07T07:45:35Z
+closed: 2025-04-06T17:39:25Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["dgrove-oss", "hy00nc", "mimowo", "tenzen-y", "varshaprasad96", "VassilisVassiliadis"]
+mentioned: ["hy00nc", "mimowo", "srikumar003", "tenzen-y", "vassilisvassiliadis"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 22
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@varshaprasad96](https://github.com/varshaprasad96)
-- **Created**: 2024-10-10T02:14:22Z
-- **Updated**: 2025-04-07T07:45:35Z
-- **Closed**: 2025-04-06T17:39:25Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 22
+# Issue #3211: Admission Check controller to verify node capacity before admitting workloads
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would like to use an Admission Check Controller which admits a job only if there is at least 1 Node with enough available resources to support the execution of the workload without oversubscribing the node. This admission check could be made optional. 
@@ -55,21 +59,23 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-10-10T02:16:14Z
+- 2024-10-10T02:14:22Z · @varshaprasad96 labels: added `kind/feature`
+
+### 2024-10-10T02:16:14Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2403777218)
 
 cc: @VassilisVassiliadis @srikumar003
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-10T05:22:52Z
+### 2024-10-10T05:22:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2404053502)
 
 This looks very similar to what we do in [Topology Aware Scheduling](https://github.com/kubernetes-sigs/kueue/issues/2724). IIUC this could be a special case for a topology with a single level corresponding to an individual pod (the hostname label). PTAL and let us know if there are some relevant differences / gaps.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2024-10-11T11:36:38Z
+### 2024-10-11T11:36:38Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2407226573)
 
 Thank you @mimowo , we'll take a look at the KEP and let you know.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-11T12:44:54Z
+### 2024-10-11T12:44:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2407339410)
 
 > This looks very similar to what we do in [Topology Aware Scheduling](https://github.com/kubernetes-sigs/kueue/issues/2724). IIUC this could be a special case for a topology with a single level corresponding to an individual pod (the hostname label). PTAL and let us know if there are some relevant differences / gaps.
 
@@ -78,7 +84,9 @@ While depending on the PodSchedulingGate, Kueue with TAS can not work with Multi
 
 So, before extending the TAS feature or beta graduation, I would like to seek another solution instead of PodSchedulingGates.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2024-11-04T12:58:17Z
+- 2024-10-16T15:53:33Z · @tenzen-y referenced in PR [#3237](https://github.com/kubernetes-sigs/kueue/pull/3237)
+
+### 2024-11-04T12:58:17Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2454651859)
 
 After going through https://github.com/kubernetes-sigs/kueue/issues/2724 and its KEP PR https://github.com/kubernetes-sigs/kueue/pull/2725 we think that Topology Aware Scheduling (TAS) could be used to offer a similar functionality to the proposed AdmissionCheck controller. There is a small difference which depending on the use case can be insignificant. My interpretation of TAS is that it aims to control where the workload pods are placed so as to improve some metric (e.g. throughput due to increased bandwidth between the pods as opposed to scheduling pods on distant nodes).
 
@@ -98,7 +106,7 @@ Another way to describe the proposed AdmissionCheck controller is that it provid
 
 So to summarize, we're proposing that we contribute the proposed AdmissionCheck controller under the experimental controllers (in path: https://github.com/kubernetes-sigs/kueue/tree/main/cmd/experimental). We're planning on architecting the solution in a way that it doesn't have any assumptions about optional cluster features and that other solutions could make use of the code we implement (e.g. TAS).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-04T21:14:49Z
+### 2024-11-04T21:14:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2455715460)
 
 It looks like you are trying to provide the functionality the same as the cluster-autoscale, but the solution is different.
 As a basic principle, we do not implement the same functionality as other core kube components as we described in the following:
@@ -111,7 +119,7 @@ TAS is accepted since the cluster-autoscaler and kube-scheduler can not decide t
 
 So, my root question is the reason why the existing components like kube-scheduler and cluster-autoscaler can not satisfy this feature.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T14:02:45Z
+### 2024-11-05T14:02:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2457262826)
 
 I see, so the new proposed AdmissionCheck is somewhere between TAS and check-capacity in CA:
 
@@ -130,7 +138,7 @@ Note that the controller seems easy at the surface, but when you need to deal wi
 
 So, I'm leaning to support @tenzen-y PoV and stick to improving the two mechanisms we have.
 
-### Comment by [@hy00nc](https://github.com/hy00nc) — 2024-11-06T04:55:55Z
+### 2024-11-06T04:55:55Z · @hy00nc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458725043)
 
 > This looks very similar to what we do in [Topology Aware Scheduling](https://github.com/kubernetes-sigs/kueue/issues/2724). IIUC this could be a special case for a topology with a single level corresponding to an individual pod (the hostname label). PTAL and let us know if there are some relevant differences / gaps.
 
@@ -138,7 +146,7 @@ Hi @mimowo , I have been following up this issue to make pods in PyTorchJob/MPIJ
 
 Is there a plan to extend TAS to handle this scenario? Thank you very much.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T05:45:37Z
+### 2024-11-06T05:45:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458771355)
 
 @hy00nc thank you for being one of the early testers or TAS. 
 
@@ -146,7 +154,7 @@ I think what is want is already achievable if you use the 'preferred' annotation
 
 Let me know if this helps or you encounter more issues, or I didn't exactly understand your use case.
 
-### Comment by [@hy00nc](https://github.com/hy00nc) — 2024-11-06T05:56:32Z
+### 2024-11-06T05:56:32Z · @hy00nc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458781985)
 
 @mimowo , thank you for the quick response!
 
@@ -160,7 +168,7 @@ I also tried this, however this also does not meet the original intention becaus
 
 Please let me know if I'm missing something.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T06:15:31Z
+### 2024-11-06T06:15:31Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458802315)
 
 "preferred" still means you need to have enough capacity, it just means that multiple nodes can be used (but their number will remain optimized). TAS operates on pod counts more than on just additive capacity, So, in your example Kueue would see 0 pods fits in Node1, and 0 pods fits in Node2, and thus it sees 0 pods can fit on Node1+Node2. So it would not admit the workload.
 
@@ -175,7 +183,7 @@ Then, the user sends the workload using `kueue.x-k8s.io/podset-preferred-topolog
 
 If this works we definitely need to improve documentation.
 
-### Comment by [@hy00nc](https://github.com/hy00nc) — 2024-11-06T07:34:59Z
+### 2024-11-06T07:34:59Z · @hy00nc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458900114)
 
 > "preferred" still means you need to have enough capacity, it just means that multiple nodes can be used (but their number will remain optimized)
 
@@ -188,13 +196,13 @@ I can't bring specific manifests for some reason, but I could see event when I d
 
 I also see some ungating bug in MPIJob integration.. It'd be good for me to create an issue but I'm afraid I can't raise specific issues in Github at the moment..
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T07:45:08Z
+### 2024-11-06T07:45:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458914659)
 
 Cool, this -3 is obviously a bug. I will try to repro and fix for 0.9.1, but in the meanwhile any additional repro steps will be very helpful for us. Is this just a bad logging or you think the workloads should get admitted?
 
 Same for the ungatibg bug. Any details you can share would be greatly useful and could shorten the time for fixes.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T08:38:12Z
+### 2024-11-06T08:38:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2459006846)
 
 > > "preferred" still means you need to have enough capacity, it just means that multiple nodes can be used (but their number will remain optimized)
 > 
@@ -208,7 +216,7 @@ Same for the ungatibg bug. Any details you can share would be greatly useful and
 
 Could you open another issue?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T13:55:25Z
+### 2024-11-06T13:55:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2459819831)
 
 +1 for opening an issue
 
@@ -219,7 +227,10 @@ I understand the full yamls might be confidential, but you could probably share 
 - log lines indicating the problem
 - anything else I didn't think about but you see as useful to repro
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2024-11-07T15:09:43Z
+- 2024-11-07T12:19:38Z · @mimowo referenced in issue [#3480](https://github.com/kubernetes-sigs/kueue/issues/3480)
+- 2024-11-07T13:02:50Z · @mimowo referenced in issue [#3482](https://github.com/kubernetes-sigs/kueue/issues/3482)
+
+### 2024-11-07T15:09:43Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2462478998)
 
 Circling back to this point by @mimowo 
 > I think that while it is a valid point that differences exist and may matter for some use cases (for example for users who are ultra sensitive about scheduling time and cannot use TAS, or cannot use CA for some reason, what would it be?), these seem edge cases not enough to justify a new controller.
@@ -228,7 +239,7 @@ As open source developers, we tend to think "just upgrade to the new version tha
 
 That leaves TAS, which may be able to fill the need even though it isn't really its intended design point.  But, features such as preemption and cohorts are also required and not yet supported by TAS.  TAS may also be overkill when the "topology" is totally flat (just nodes) and all that is desired is to prevent the churn/waste of useless admission of workloads that contain individual pods that can't possibly be scheduled because no node has the requested capacity.  Perhaps there is a simple version  where the TAS node monitoring controller is enabled, but there is a degenerate case "scheduling" that just does a capacity check on individual pods as an admission check and doesn't activate the whole pod gating machinery.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-07T15:41:41Z
+### 2024-11-07T15:41:41Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2462561948)
 
 Thank you for the summary. I totally understand the production reality where you need to support users on 1.29 whilst it is not yet supported by CA check-capacity.
 
@@ -246,98 +257,20 @@ In fact, we did it in the past for the very similar reasons we developed [Pod-in
 
 WDYT @tenzen-y ?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-02-05T16:09:03Z
+- 2024-11-08T15:58:37Z · @mimowo referenced in issue [#3494](https://github.com/kubernetes-sigs/kueue/issues/3494)
+- 2025-02-05T16:09:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2637370297)
+- 2025-02-05T16:09:06Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-03-07T17:05:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2706970767)
+- 2025-03-07T17:05:59Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-03-07T17:06:00Z · @k8s-ci-robot labels: added `lifecycle/rotten`
+- 2025-04-06T17:39:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2781527336)
+- 2025-04-06T17:39:25Z · @k8s-ci-robot closed this (not_planned)
+- 2025-04-06T17:39:26Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2781527373)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-07T17:05:57Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-06T17:39:21Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-06T17:39:26Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2781527336):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-04-07T07:45:34Z
+### 2025-04-07T07:45:34Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2782326698)
 
 We put together a prototype of this here: https://github.com/CarloGem/ACC-POConcept
 
 The functionality of the controller is there. The missing bit is about integrating it with kueue (under the experimental folder) and gating the AdmissionController behind a feature flag.
+
+- 2025-04-18T08:09:08Z · @VassilisVassiliadis referenced in PR [#5042](https://github.com/kubernetes-sigs/kueue/pull/5042)

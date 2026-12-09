@@ -1,27 +1,31 @@
-# Issue #6901: Clean up: "Previously" evicted/preempted condition message.
-
-**Summary**: Clean up: "Previously" evicted/preempted condition message.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6901
-
-**Last updated**: 2025-09-18T13:30:17Z
-
+---
+kind: issue
+number: 6901
+title: "Clean up: \"Previously\" evicted/preempted condition message."
+url: "https://github.com/kubernetes-sigs/kueue/issues/6901"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-09-17T19:17:33Z
+updated: 2025-09-18T13:30:17Z
+closed: 2025-09-18T13:30:17Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6903]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-09-17T19:17:33Z
-- **Updated**: 2025-09-18T13:30:17Z
-- **Closed**: 2025-09-18T13:30:17Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #6901: Clean up: "Previously" evicted/preempted condition message.
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 This is a follow-up issue to: 6819.
@@ -77,9 +81,11 @@ func resetActiveCondition(conds *[]metav1.Condition, gen int64, condType, reason
 **Why is this needed**:
 This approach not only prevents the repeated message prefix, it also minimizes the update patch, and correctly reflects the transition times for the Evicted and Preempted conditions.
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-17T19:27:23Z
+- 2025-09-17T19:17:35Z · @ichekrygin labels: added `kind/cleanup`
+
+### 2025-09-17T19:27:23Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3304292815)
 
 A separate note on the `clock.Clock` argument in: 
 ```go
@@ -97,13 +103,15 @@ After reviewing unit and integration tests, I do not see cases where `clock` mat
 
 UPD: To further support option 1, it appears `apimeta.SetStatusCondition` usage is already prevalent in the workload package.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-18T01:51:10Z
+- 2025-09-17T20:52:11Z · @ichekrygin referenced in PR [#6903](https://github.com/kubernetes-sigs/kueue/pull/6903)
+
+### 2025-09-18T01:51:10Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3305105211)
 
 > Stop using apimeta.SetStatusCondition(...) here, and set the condition fields explicitly using clock.Clock so all timestamps come from the same source.
 
 Please use option 2. We are trying to use clock everywhere where is it possible.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T02:04:33Z
+### 2025-09-18T02:04:33Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3305126804)
 
 > Please use option 2. We are trying to use clock everywhere where is it possible.
 
@@ -119,16 +127,16 @@ Given the scope, I propose we open a dedicated tracking issue and follow it with
 If that approach sounds good, I’ll proceed with the issue and the PR. 
 How does that sound, @mbobrovskyi?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-18T04:47:42Z
+### 2025-09-18T04:47:42Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3305412322)
 
 We already have an issue for this: https://github.com/kubernetes-sigs/kueue/issues/3380. Do you think we missed something?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T05:01:57Z
+### 2025-09-18T05:01:57Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3305437560)
 
 Yep, this could be a part of the same issue. 
 Except, the #3380 issue is already closed :/ , @mbobrovskyi
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T05:04:45Z
+### 2025-09-18T05:04:45Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3305441606)
 
 Just out of curiosity, do we have examples where we set clock to a different value than `now`? 
 I see this:
@@ -140,11 +148,11 @@ fakeClock := testingclock.NewFakeClock(testStartTime)
 ```
 Unfortunately, comment doesn't say "why" this is needed.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T05:38:48Z
+### 2025-09-18T05:38:48Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3305501500)
 
 @mbobrovskyi , I left a question in https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-3305497059  related to this discussion. PTAL, when you get a moment.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T08:16:49Z
+### 2025-09-18T08:16:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3306081185)
 
 > > Stop using apimeta.SetStatusCondition(...) here, and set the condition fields explicitly using clock.Clock so all timestamps come from the same source.
 > 
@@ -154,7 +162,7 @@ Unfortunately, comment doesn't say "why" this is needed.
 
 Testing using real clock often leads to flakes, and they are tricky to understand, so we decided to always use clocks which can be faked in unit tests.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T08:18:37Z
+### 2025-09-18T08:18:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6901#issuecomment-3306092564)
 
 > we repeatedly call SetQuotaReservation and keep “updating” already inactive Evicted or Preempted conditions.
 
@@ -163,3 +171,7 @@ yes, I think this is the more likely case
 > This approach not only prevents the repeated message prefix, it also minimizes the update patch, and correctly reflects the transition times for the Evicted and Preempted conditions.
 
 +1, it will be nice to reduce the number of calls to the API Server.
+
+- 2025-09-18T13:30:17Z · @k8s-ci-robot closed this (completed)
+- 2025-09-19T17:19:26Z · @ichekrygin referenced in PR [#6765](https://github.com/kubernetes-sigs/kueue/pull/6765)
+- 2025-10-01T08:50:26Z · @mszadkow referenced in PR [#7115](https://github.com/kubernetes-sigs/kueue/pull/7115)

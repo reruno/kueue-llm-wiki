@@ -1,23 +1,29 @@
-# Issue #1558: Flaky Provisioning Request integration test
-
-**Summary**: Flaky Provisioning Request integration test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1558
-
-**Last updated**: 2024-01-16T09:09:14Z
-
+---
+kind: issue
+number: 1558
+title: "Flaky Provisioning Request integration test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1558"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-08T20:00:11Z
+updated: 2024-01-16T09:09:14Z
+closed: 2024-01-16T09:09:14Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["alculquicondor", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1585]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-08T20:00:11Z
-- **Updated**: 2024-01-16T09:09:14Z
-- **Closed**: 2024-01-16T09:09:14Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 8
+# Issue #1558: Flaky Provisioning Request integration test
 
 ## Description
 
@@ -42,26 +48,32 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-08T20:01:39Z
+- 2024-01-08T20:00:11Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-01-08T20:01:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1881738654)
 
 /assign @mimowo
 as author of #1351
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-09T00:02:01Z
+- 2024-01-08T20:01:41Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-01-09T00:02:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1882008674)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-09T00:03:10Z
+### 2024-01-09T00:03:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1882009510)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-15T13:40:25Z
+- 2024-01-09T00:03:29Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-01-15T13:40:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1892197572)
 
 ack
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-15T14:23:34Z
+### 2024-01-15T14:23:34Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1892269563)
 
 What looks in the logs wrong is that we have `wl-ac-prov-2` created twice. 
 
@@ -79,14 +91,19 @@ Then it seems the issue is that we set the `Failed` on a different instance than
 
 One idea for fixing this would be to have in-memory state expectations to mark the ProvisioningRequest is currently under creation, we do something similar in the Job controller in k8s, but I'm not sure this is the most "neat" solution. WDYT @alculquicondor ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-15T15:08:06Z
+- 2024-01-15T14:26:06Z · @mimowo referenced in issue [#1401](https://github.com/kubernetes-sigs/kueue/issues/1401)
+
+### 2024-01-15T15:08:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1892347958)
 
 As discussed with Aldo offline, the second creation request should conflict and fail, so still some investigation is needed.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-15T15:09:53Z
+### 2024-01-15T15:09:53Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1892350879)
 
 Also, weirdly I repeated the test 380 times (with cpu stress) locally already and all passed, so it is rare...
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-15T15:21:27Z
+### 2024-01-15T15:21:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1558#issuecomment-1892369958)
 
 Ok, got it reproduced locally!
+
+- 2024-01-15T17:18:06Z · @mimowo referenced in PR [#1585](https://github.com/kubernetes-sigs/kueue/pull/1585)
+- 2024-01-16T09:09:14Z · @k8s-ci-robot closed this (completed)

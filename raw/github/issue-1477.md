@@ -1,27 +1,30 @@
-# Issue #1477: Release artifacts are not signed
-
-**Summary**: Release artifacts are not signed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1477
-
-**Last updated**: 2024-03-26T20:38:44Z
-
+---
+kind: issue
+number: 1477
+title: "Release artifacts are not signed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1477"
+state: open
+author: psschwei
+author_association: MEMBER
+created: 2023-12-16T22:46:51Z
+updated: 2024-03-26T20:38:44Z
+closed: null
+labels: ["kind/feature", "sig/release", "lifecycle/frozen"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "ArangoGutierrez", "psschwei", "tenzen-y"]
+mentioned: ["alculquicondor", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@psschwei](https://github.com/psschwei)
-- **Created**: 2023-12-16T22:46:51Z
-- **Updated**: 2024-03-26T20:38:44Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `sig/release`, `lifecycle/frozen`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #1477: Release artifacts are not signed
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 `#SecuritySlam`
 
@@ -60,49 +63,40 @@ Warn: release artifact v0.4.0 not signed: https://api.github.com/repos/kubernete
 Please see the [check documentation](https://github.com/ossf/scorecard/blob/e1d3abc7fd2bdfe8819ac19b5c82815ea20890e6/docs/checks.md#signed-releases) in the ossf/scorecard repository for more details
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@psschwei](https://github.com/psschwei) — 2023-12-16T22:49:31Z
+- 2023-12-16T22:46:51Z · @psschwei labels: added `kind/feature`
+
+### 2023-12-16T22:49:31Z · @psschwei commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1477#issuecomment-1858960250)
 
 /sig release
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2023-12-18T09:55:44Z
+- 2023-12-16T22:49:34Z · @k8s-ci-robot labels: added `sig/release`
+
+### 2023-12-18T09:55:44Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1477#issuecomment-1859972473)
 
 /retitle Release artifacts are not signed
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2023-12-18T09:56:39Z
+- 2023-12-18T09:55:46Z · @k8s-ci-robot changed the title from "Sign releases"
+
+### 2023-12-18T09:56:39Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1477#issuecomment-1859974312)
 
 This is a result report of the `#securitySlam` 
 cc @alculquicondor @tenzen-y
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-18T15:29:40Z
+### 2023-12-18T15:29:40Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1477#issuecomment-1860817925)
 
 Are there instructions on how to sign them?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-18T15:31:10Z
+### 2023-12-18T15:31:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1477#issuecomment-1860821756)
 
 Found it https://wiki.debian.org/Creating%20signed%20GitHub%20releases
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-17T15:38:59Z
+- 2024-03-17T15:38:59Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1477#issuecomment-2002512537)
+- 2024-03-17T15:39:02Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-26T20:38:42Z
+### 2024-03-26T20:38:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1477#issuecomment-2021426483)
 
 /lifecycle frozen
+
+- 2024-03-26T20:38:44Z · @k8s-ci-robot labels: added `lifecycle/frozen`; removed `lifecycle/stale`

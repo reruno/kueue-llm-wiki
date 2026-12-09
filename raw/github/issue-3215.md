@@ -1,27 +1,31 @@
-# Issue #3215: Add resource limits into ResourceGroup of ClusterQueue/Cohort
-
-**Summary**: Add resource limits into ResourceGroup of ClusterQueue/Cohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3215
-
-**Last updated**: 2025-03-13T08:14:11Z
-
+---
+kind: issue
+number: 3215
+title: "Add resource limits into ResourceGroup of ClusterQueue/Cohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3215"
+state: closed
+state_reason: not_planned
+author: "FillZpp"
+author_association: MEMBER
+created: 2024-10-12T02:59:34Z
+updated: 2025-03-13T08:14:11Z
+closed: 2025-03-13T08:14:08Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["FillZpp", "KunWuLuan", "mimowo"]
+mentioned: ["fillzpp", "kunwuluan", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@FillZpp](https://github.com/FillZpp)
-- **Created**: 2024-10-12T02:59:34Z
-- **Updated**: 2025-03-13T08:14:11Z
-- **Closed**: 2025-03-13T08:14:08Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #3215: Add resource limits into ResourceGroup of ClusterQueue/Cohort
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -74,118 +78,38 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-10-14T03:33:41Z
+- 2024-10-12T02:59:34Z · @FillZpp labels: added `kind/feature`
+
+### 2024-10-14T03:33:41Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2409877575)
 
 Hi, @FillZpp , is borrowingLimit enough for the use cases?
 
-### Comment by [@FillZpp](https://github.com/FillZpp) — 2024-10-14T04:04:47Z
+### 2024-10-14T04:04:47Z · @FillZpp commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2409901295)
 
 > Hi, @FillZpp , is borrowingLimit enough for the use cases?
 
 Unfortunately, no. Since I have multiple flavors with different borrowingLimit, I still need an overall resource limit of this ClusterQueue, which is probably less than the sumary of all flavors' nomialQuota+borrowingLimit.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-10-14T06:30:53Z
+### 2024-10-14T06:30:53Z · @KunWuLuan commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2410149405)
 
 Are limits larger than the sum of all flavors' nomialQuota?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-14T06:38:02Z
+### 2024-10-14T06:38:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2410163734)
 
 I suppose I see the use case, but in the example `resourceGroups.limits.gpu=16` is more than the total capacity of the flavors `12`. And there is no cohort, so IIUC the limit wouldn't be reached anyway. So, I'm not sure if the example is representative of your use case, is it?
 
-### Comment by [@FillZpp](https://github.com/FillZpp) — 2024-10-14T06:59:53Z
+### 2024-10-14T06:59:53Z · @FillZpp commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2410197649)
 
 @mimowo Oh, it does have a cohort and can borrow from another clusterqueue. It's just I simplified the yaml. Sorry for the confusion...
 
 @KunWuLuan Not necessarily. Let's say maybe it has a total limit, but I can't clearly split its percentage for each flavors from the start, even for the nomialQuota. So that when some of the previous flavor's nomialQuota has been borrowed by another CQ, it can use more of the next flavor as possible, instead of reclaiming the borrowed resource.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-01-12T07:17:07Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-02-11T07:48:07Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-13T08:14:02Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-13T08:14:08Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2720326722):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-01-12T07:17:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2585619113)
+- 2025-01-12T07:17:09Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-02-11T07:48:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2650042167)
+- 2025-02-11T07:48:09Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-03-13T08:14:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2720326722)
+- 2025-03-13T08:14:08Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3215#issuecomment-2720327004)
+- 2025-03-13T08:14:08Z · @k8s-ci-robot closed this (not_planned)

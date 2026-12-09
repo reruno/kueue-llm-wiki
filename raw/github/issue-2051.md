@@ -1,31 +1,31 @@
-# Issue #2051: Add the ProvisioningRequest's classname annotation to pods
-
-**Summary**: Add the ProvisioningRequest's classname annotation to pods
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2051
-
-**Last updated**: 2024-04-25T15:54:37Z
-
+---
+kind: issue
+number: 2051
+title: "Add the ProvisioningRequest's classname annotation to pods"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2051"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-04-24T09:54:42Z
+updated: 2024-04-25T15:54:37Z
+closed: 2024-04-25T15:54:37Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["alculquicondor", "PBundyra"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2052]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-04-24T09:54:42Z
-- **Updated**: 2024-04-25T15:54:37Z
-- **Closed**: 2024-04-25T15:54:37Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 4
+# Issue #2051: Add the ProvisioningRequest's classname annotation to pods
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Pods created by Kueue that use ProvisioningRequest lack the `cluster-autoscaler.kubernetes.io/provisioning-class-name` annotation
@@ -47,23 +47,31 @@ Create a Job that uses a ProvisioningRequest
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-04-24T10:05:13Z
+- 2024-04-24T09:54:42Z · @PBundyra labels: added `kind/bug`
+
+### 2024-04-24T10:05:13Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2051#issuecomment-2074584871)
 
 /assign @PBundyra
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-24T16:35:03Z
+- 2024-04-24T10:05:15Z · @k8s-ci-robot assigned @PBundyra
+- 2024-04-24T10:10:18Z · @PBundyra referenced in PR [#2052](https://github.com/kubernetes-sigs/kueue/pull/2052)
+
+### 2024-04-24T16:35:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2051#issuecomment-2075384325)
 
 Why is this necessary? Or is it just for information completeness?
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-04-25T12:24:24Z
+### 2024-04-25T12:24:24Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2051#issuecomment-2077058923)
 
 It' ll be necessary to distinguish different ProvReq classes
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-25T15:16:52Z
+### 2024-04-25T15:16:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2051#issuecomment-2077547693)
 
 From offline discussion, this is something that will be necessary as cluster-autoscaler is adding more engines
 
 /remove-kind bug
 /kind feature
+
+- 2024-04-25T15:16:54Z · @k8s-ci-robot labels: added `kind/feature`; removed `kind/bug`
+- 2024-04-25T15:54:38Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #9358: Flaky Test: Workload controller with resource retention when manager is setup with long retention period should not delete the workload before retention period elapses [slow]
-
-**Summary**: Flaky Test: Workload controller with resource retention when manager is setup with long retention period should not delete the workload before retention period elapses [slow]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9358
-
-**Last updated**: 2026-02-20T20:41:41Z
-
+---
+kind: issue
+number: 9358
+title: "Flaky Test: Workload controller with resource retention when manager is setup with long retention period should not delete the workload before retention period elapses [slow]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9358"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-19T08:45:52Z
+updated: 2026-02-20T20:41:41Z
+closed: 2026-02-20T20:41:41Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9384]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-19T08:45:52Z
-- **Updated**: 2026-02-20T20:41:41Z
-- **Closed**: 2026-02-20T20:41:41Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 1
+# Issue #9358: Flaky Test: Workload controller with resource retention when manager is setup with long retention period should not delete the workload before retention period elapses [slow]
 
 ## Description
 
@@ -46,8 +52,15 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/c
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-19T21:44:14Z
+- 2026-02-19T08:45:54Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-02-19T08:46:12Z · @mimowo referenced in issue [#8847](https://github.com/kubernetes-sigs/kueue/issues/8847)
+
+### 2026-02-19T21:44:14Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9358#issuecomment-3930292200)
 
 /assign
+
+- 2026-02-19T21:44:16Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-02-20T07:57:01Z · @sohankunkerkar referenced in PR [#9384](https://github.com/kubernetes-sigs/kueue/pull/9384)
+- 2026-02-20T20:41:41Z · @k8s-ci-robot closed this (completed)

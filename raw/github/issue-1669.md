@@ -1,23 +1,29 @@
-# Issue #1669: Panic validating existing cluster queues
-
-**Summary**: Panic validating existing cluster queues
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1669
-
-**Last updated**: 2024-01-30T13:33:47Z
-
+---
+kind: issue
+number: 1669
+title: "Panic validating existing cluster queues"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1669"
+state: closed
+state_reason: completed
+author: astefanutti
+author_association: MEMBER
+created: 2024-01-29T16:35:17Z
+updated: 2024-01-30T13:33:47Z
+closed: 2024-01-30T13:33:47Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["astefanutti"]
+participants: ["astefanutti"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1670]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@astefanutti](https://github.com/astefanutti)
-- **Created**: 2024-01-29T16:35:17Z
-- **Updated**: 2024-01-30T13:33:47Z
-- **Closed**: 2024-01-30T13:33:47Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@astefanutti](https://github.com/astefanutti)
-- **Comments**: 1
+# Issue #1669: Panic validating existing cluster queues
 
 ## Description
 
@@ -90,8 +96,14 @@ Relates to #1397.
 - Kubernetes version (use `kubectl version`): v1.25.3
 - Kueue version (use `git describe --tags --dirty --always`): v0.6.0-devel-213-gb7fc93f5-dirty
 
-## Discussion
+## Timeline
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-01-29T17:16:07Z
+- 2024-01-29T16:35:17Z · @astefanutti labels: added `kind/bug`
+- 2024-01-29T16:41:25Z · @astefanutti referenced in PR [#1670](https://github.com/kubernetes-sigs/kueue/pull/1670)
+
+### 2024-01-29T17:16:07Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1669#issuecomment-1915202927)
 
 /assign
+
+- 2024-01-29T17:16:09Z · @k8s-ci-robot assigned @astefanutti
+- 2024-01-30T13:33:47Z · @k8s-ci-robot closed this (completed)

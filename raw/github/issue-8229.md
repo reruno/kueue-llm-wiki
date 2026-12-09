@@ -1,23 +1,29 @@
-# Issue #8229: Backport RayJob autoscaling support to v0.14
-
-**Summary**: Backport RayJob autoscaling support to v0.14
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8229
-
-**Last updated**: 2025-12-16T18:34:54Z
-
+---
+kind: issue
+number: 8229
+title: "Backport RayJob autoscaling support to v0.14"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8229"
+state: closed
+state_reason: completed
+author: "ns-sundar"
+author_association: NONE
+created: 2025-12-15T06:16:03Z
+updated: 2025-12-16T18:34:54Z
+closed: 2025-12-16T18:34:53Z
+labels: []
+milestone: null
+assignees: ["ns-sundar"]
+participants: ["mimowo", "ns-sundar"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ns-sundar](https://github.com/ns-sundar)
-- **Created**: 2025-12-15T06:16:03Z
-- **Updated**: 2025-12-16T18:34:54Z
-- **Closed**: 2025-12-16T18:34:53Z
-- **Labels**: _none_
-- **Assignees**: [@ns-sundar](https://github.com/ns-sundar)
-- **Comments**: 4
+# Issue #8229: Backport RayJob autoscaling support to v0.14
 
 ## Description
 
@@ -25,36 +31,25 @@ Support for RayJob autoscaling was requested via [Issue 7605](https://github.com
 
 By default, it will be available in v0.16. This is a request to back port it to v0.14.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-15T06:45:04Z
+### 2025-12-15T06:45:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8229#issuecomment-3653744834)
 
 I'm ok with that since this does not involve any API changes. cc @tenzen-y
 
-### Comment by [@ns-sundar](https://github.com/ns-sundar) — 2025-12-15T17:41:42Z
+### 2025-12-15T17:41:42Z · @ns-sundar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8229#issuecomment-3656856205)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-16T18:34:48Z
+- 2025-12-15T17:41:44Z · @k8s-ci-robot assigned @ns-sundar
+
+### 2025-12-16T18:34:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8229#issuecomment-3661881219)
 
 /close 
 as the PR are merging:
 - 0.14: https://github.com/kubernetes-sigs/kueue/pull/8282
 - 0.15: https://github.com/kubernetes-sigs/kueue/pull/8284
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-16T18:34:54Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8229#issuecomment-3661881219):
-
->/close 
->as the PR are merging:
->- 0.14: https://github.com/kubernetes-sigs/kueue/pull/8282
->- 0.15: https://github.com/kubernetes-sigs/kueue/pull/8284
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-16T18:34:53Z · @k8s-ci-robot closed this (completed)
+- 2025-12-16T18:34:54Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8229#issuecomment-3661881547)
+- 2026-01-17T17:13:46Z · @sohankunkerkar referenced in issue [#8651](https://github.com/kubernetes-sigs/kueue/issues/8651)

@@ -1,30 +1,31 @@
-# Issue #8208: [Flaky E2E] Topology Aware Scheduling when Single TAS Resource Flavor when ProvisioningRequest is used uses exponential second-pass backoff for the workload admission
-
-**Summary**: [Flaky E2E] Topology Aware Scheduling when Single TAS Resource Flavor when ProvisioningRequest is used uses exponential second-pass backoff for the workload admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8208
-
-**Last updated**: 2025-12-22T09:04:34Z
-
+---
+kind: issue
+number: 8208
+title: "[Flaky E2E] Topology Aware Scheduling when Single TAS Resource Flavor when ProvisioningRequest is used uses exponential second-pass backoff for the workload admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8208"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-12-12T11:35:46Z
+updated: 2025-12-22T09:04:34Z
+closed: 2025-12-22T09:04:34Z
+labels: ["kind/bug", "priority/important-soon", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mbobrovskyi", "mimowo", "mykysha"]
+mentioned: ["mykysha"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8335]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-12-12T11:35:46Z
-- **Updated**: 2025-12-22T09:04:34Z
-- **Closed**: 2025-12-22T09:04:34Z
-- **Labels**: `kind/bug`, `priority/important-soon`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 7
+# Issue #8208: [Flaky E2E] Topology Aware Scheduling when Single TAS Resource Flavor when ProvisioningRequest is used uses exponential second-pass backoff for the workload admission
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -61,14 +62,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-12T12:30:57Z
+- 2025-12-12T11:35:47Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-12-12T11:35:49Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-12-12T12:29:40Z · @mimowo referenced in PR [#8206](https://github.com/kubernetes-sigs/kueue/pull/8206)
+
+### 2025-12-12T12:30:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8208#issuecomment-3646301276)
 
 cc @mykysha ptal
 iirc you worked on the test for exponential backoff
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-15T16:48:32Z
+### 2025-12-15T16:48:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8208#issuecomment-3656645583)
 
 Interesting, so looking at the logs we see that the Consistently finished immediately, we have:
 - `2025-12-12T11:12:18.129281224Z` for "ProvisioningRequest as Provisioned (start of the backoff window)"
@@ -78,26 +83,33 @@ So just 1s later. I think this is because we are using Consistently wrongly, IIU
 
 In any case, I think it is better to use Eventually here rather than consistently, wdyt @mykysha ?
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-12-16T08:53:20Z
+### 2025-12-16T08:53:20Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8208#issuecomment-3659458938)
 
 /assign
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-12-16T09:10:00Z
+- 2025-12-16T08:53:22Z · @k8s-ci-robot assigned @mykysha
+
+### 2025-12-16T09:10:00Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8208#issuecomment-3659528136)
 
 Consistently can be removed, but the test still requires that 10s wait to be relevant - if we remove the 10s wait between provisioning and make the observation of 3-5 failures with Eventually using LongTimeout, it will work both with and without the backoff. Will look into ways to make Consistently more robust, i.e. make the function return something
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-18T14:24:58Z
+### 2025-12-18T14:24:58Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8208#issuecomment-3670547366)
 
 I think I create this PR by mistake. I already reverted this changes on the PR https://github.com/kubernetes-sigs/kueue/pull/8206. And we have exactly 10 seconds which is correct. 
 
 But I would propose to add at least some comment if we are using some specific timeout duration.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-18T15:07:05Z
+### 2025-12-18T15:07:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8208#issuecomment-3670765325)
 
 > if we remove the 10s wait between provisioning and make the observation of 3-5 failures with Eventually using LongTimeout, it will work both with and without the backoff
 
 To verify we used backoff we could check additionally that the amount of time passed is >4s.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:36:11Z
+- 2025-12-18T15:49:19Z · @mykysha referenced in PR [#8335](https://github.com/kubernetes-sigs/kueue/pull/8335)
+
+### 2025-12-19T09:36:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8208#issuecomment-3674299446)
 
 /priority important-soon
+
+- 2025-12-19T09:36:14Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2025-12-22T09:04:35Z · @k8s-ci-robot closed this (completed)

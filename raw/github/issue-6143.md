@@ -1,31 +1,31 @@
-# Issue #6143: Serialized pod preemption problem for scheduler
-
-**Summary**: Serialized pod preemption problem for scheduler
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6143
-
-**Last updated**: 2026-03-26T15:06:19Z
-
+---
+kind: issue
+number: 6143
+title: "Serialized pod preemption problem for scheduler"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6143"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-07-23T00:39:20Z
+updated: 2026-03-26T15:06:19Z
+closed: 2026-03-26T15:06:19Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["amy"]
+participants: ["amy", "gabesaba", "ichekrygin", "mbobrovskyi", "mimowo", "samos123", "tenzen-y", "tskillian"]
+mentioned: ["gabesaba", "ichekrygin", "mimowo", "tenzen-y", "tskillian"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8992]
+reactions: 0
+comments: 49
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-07-23T00:39:20Z
-- **Updated**: 2026-03-26T15:06:19Z
-- **Closed**: 2026-03-26T15:06:19Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@amy](https://github.com/amy)
-- **Comments**: 49
+# Issue #6143: Serialized pod preemption problem for scheduler
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 If many tasks are launched for the same CQ, that all require preemption from the same target, it can cause significant delays in that cq's access to their nominal quota.
@@ -37,7 +37,6 @@ CQs should be able to reclaim their guarantees faster. The scope of Multiple pre
 e2e reproduction: [https://github.com/kubernetes-sigs/kueue/pull/6125](https://github.com/kubernetes-sigs/kueue/pull/6125)
 (In the e2e, you'll note that the pod workload types have `TerminationGracePeriod` and `PreStop` Lifecycle Hooks set)
 
-
 **Anything else we need to know?**:
 We encountered this issue during a cluster migration. 
 
@@ -48,15 +47,20 @@ PR: [Enable Multiple Preemptions within Cohort in a single Scheduling Cycle](htt
 Also recently discussed on slack here: [https://kubernetes.slack.com/archives/C032ZE66A2X/p1752770229994679](https://kubernetes.slack.com/archives/C032ZE66A2X/p1752770229994679)
 A different user said this: "in our setup, we have a low priority job just consuming any GPUs whenever they become available and then get preempted whenever any other cluster queue wants them, but kueue is taking too long to evict all the low-priority jobs which is causing issues for the workloads on higher priority cluster queues"
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-23T00:41:56Z
+- 2025-07-23T00:39:21Z · @amy labels: added `kind/bug`
+- 2025-07-23T00:40:38Z · @amy changed the title from "serialized preemption problem for scheduler"
+
+### 2025-07-23T00:41:56Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3105254608)
 
 (I am interested in assigning myself. But would defer to project owners if there's other preferences for assignee. Thank you!)
 
 Would also be interested in understanding any other existing context not captured in [#2596](https://github.com/kubernetes-sigs/kueue/issues/2596) and [#2641](https://github.com/kubernetes-sigs/kueue/pull/2641)
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-07-23T16:22:51Z
+- 2025-07-23T00:43:15Z · @amy changed the title from "Serialized preemption problem for scheduler"
+
+### 2025-07-23T16:22:51Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3109321892)
 
 > (I am interested in assigning myself. But would defer to project owners if there's other preferences for assignee. Thank you!)
 > 
@@ -66,7 +70,9 @@ Would also be interested in understanding any other existing context not capture
 
 Happy to have you take a stab at this :). We can discuss here, or over slack, background to the problem
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-23T16:26:14Z
+- 2025-07-23T16:22:54Z · @k8s-ci-robot assigned @amy
+
+### 2025-07-23T16:26:14Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3109331470)
 
 Adding offline discussion with @gabesaba here so context is together:
 
@@ -81,23 +87,23 @@ Adding offline discussion with @gabesaba here so context is together:
 > 
 > may run into the case where CQ that wants to be preemptions will be starved anyway, as there are no valid targets left
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-23T16:36:21Z
+### 2025-07-23T16:36:21Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3109360150)
 
 That is a good point. I think we might want to introduce Async Preemptions to improve Premeption performance which means that kueue-scheduler move to the next scheduling cycle after issuing preemptions (not waiting for completion of preemptons).
 
 In the GPU environment, detaching GPUs from Pods occasionally takes a longer time, which introduces significant preemption durations. So, I think we should improve this Preemption performance problem.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-23T17:28:54Z
+### 2025-07-23T17:28:54Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3109508844)
 
 (Will make sure this is behind a feature gate when I implement this)
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-23T18:16:14Z
+### 2025-07-23T18:16:14Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3109639128)
 
 >> We are, unfortunately, doing all of the preemption calculations independently. And many CQs are likely to pick the same workload - hence only one making progress while the preemption is ongoing
 
 One potential low-hanging fruit could be to introduce randomization among preemption candidates (wholesale or within the same "preemption-score" category). For workloads with high cardinality (like pod-integration) and high preemption rates, this could help reduce the chance that multiple scheduling candidates target the same workload for preemption.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-23T20:18:42Z
+### 2025-07-23T20:18:42Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3110019207)
 
 @ichekrygin the issue is in cases like something like migration, its a select few queues that are bursting (bc so much quota is available) and thus need to be preempted. So I don't think that randomization would solve the failure we saw in production. 
 
@@ -109,11 +115,13 @@ This is a simplification of what happened:
 
 However, I do see it as useful perhaps for other issues related to serialized preemption. So I'll make sure to consider it in implementation.
 
-### Comment by [@tskillian](https://github.com/tskillian) — 2025-07-23T21:52:25Z
+### 2025-07-23T21:52:25Z · @tskillian commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3110400598)
 
 The problem is also exacerbated by having multiple cluster queues needing preempt as well. I wrote a UT [here](https://github.com/kubernetes-sigs/kueue/pull/6165) to show that one workload preemption will also block preemptions for all other cluster queues (assuming they'd share the same target) even when other preemption targets are available.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-24T19:27:59Z
+- 2025-07-24T02:44:28Z · @amy referenced in kubernetes/org issue [#5727](https://github.com/kubernetes/org/issues/5727)
+
+### 2025-07-24T19:27:59Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3114656497)
 
 I wonder, have we considered performing flavor assignment and target nomination inline, i.e., within a single scheduling loop, rather than how it's done today in two distinct phases: nomination and scheduling?
 
@@ -121,7 +129,7 @@ If this has already been considered, what were the deterrent factors that led us
 
 + @mimowo
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-25T01:12:19Z
+### 2025-07-25T01:12:19Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3115516859)
 
 The issue, as I see it, is rather straightforward, unless I am missing something. In any case, this is not an authoritative analysis, and I defer to the maintainers for the final say.
 
@@ -143,7 +151,7 @@ As a result, each cycle proceeds as follows:
 
 ---
 
-### **Complexity Analysis**
+#### **Complexity Analysis**
 
 The current approach has a time complexity of:
 
@@ -172,7 +180,7 @@ without the need for tracking preemption collisions, since there either will be 
 
 It is also understood that switching to the "in-line" option will likely require changes to the scheduler throttling mechanism, as we currently throttle entire scheduling cycles (which can compound delay issues) rather than individual workload candidates. In my opinion, throttling at the workload level could be more efficient, similar to the controller-runtime work queue, but it would require deeper changes.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-25T02:48:34Z
+### 2025-07-25T02:48:34Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3116204339)
 
 (@ichekrygin I think... you're discussing the difference between a greedy scheduling algorithm vs. what Kueue does? Ie, making greedy admission decisions per pod, vs. nominate/schedule. So here's my naive guess, (keen on understanding the history as well): For Kueue I assume the goal isn't extremely low scheduling latency per se, its more about scheduling fairness, reducing preemption churn, and binpacking.)
 
@@ -180,23 +188,23 @@ For instance, for GPU training platform, I think we'd rather have "better" sched
 
 (This is assuming my interpretation of both the above comments, and Kueue scheduling are correct.)
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-25T03:33:08Z
+### 2025-07-25T03:33:08Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3116268955)
 
 > you're discussing the difference between a greedy scheduling algorithm vs. what Kueue does?
 
 Not exactly. I am describing the efficiency of the current Kueue workload scheduling process. In my opinion, the scheduling strategy (fairness or otherwise) could still be implemented without unnecessary performance penalties.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-25T04:18:13Z
+### 2025-07-25T04:18:13Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3116332965)
 
 I misinterpreted. You're expanding on the idea of processing preemption statefully.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-25T09:29:15Z
+### 2025-07-25T09:29:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3117066199)
 
 Hi folks, thank you for thinking about this. My gut feeling is that the issue with handling workload with overlapping preemption targets does not warrant big refactoring. I remember discussing this with @gabesaba and it was mostly "defensive" programming on our side, but most of the pieces are already there to allow for overlaps. (I might be missing something, this is based mostly on discussions and initial reading of the code).
 
 Now, proposal in https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3115516859 seems going much further than than, and require signifficant refactor of scheduler. I need to think about it, I kind of hope it is a separate enhancement. I will try to read the proposal deeper next week.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-29T16:14:56Z
+### 2025-07-29T16:14:56Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133199509)
 
 Hey folks! Quick update. Working on a PR, need to write tests, but here's the direction I'm going towards. I don't think it involves major changes. The gist is that I'm now just tracking preemption targets within the `schedule()` loop to remove from the next head's snapshot to simulate preemption without the previous head's targets. This ensures that the next head will never have overlapping preemption targets.
 
@@ -223,7 +231,7 @@ schedule() loop:
     - append CQ-B preemption targets to preempted workloads list
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T16:37:03Z
+### 2025-07-29T16:37:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133266322)
 
 I had something like this in my mind. This would eliminate the need for the 2nd workload to wait until the first one completes the preemption - the second workload could start preempting its additional targets immediately. I don't think we need to rename `getAssignments`, but this is a detail. 
 
@@ -233,7 +241,7 @@ Another important question (determining the scope of the improvement) - do we wa
 
 We may consider guarding the change behind a feature gate like `RefreshAssignmentsDuringSchedulingCycle`.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-29T16:50:07Z
+### 2025-07-29T16:50:07Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133313978)
 
 To clarify my understanding, it appears that in this context, "schedule loop" refers to a single invocation of `schedule(ctx)`, i.e., a **scheduling cycle**.
 
@@ -244,7 +252,7 @@ I’d like to draw a distinction between **"loop"** and **"cycle"**, since a sch
 
 It might be helpful to disambiguate this terminology, especially in the context of naming proposed feature gates, where “loop” could imply internal iteration, while “cycle” more accurately describes the top-level `schedule(ctx)` invocation.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-29T17:16:24Z
+### 2025-07-29T17:16:24Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133388488)
 
 > * nominate() // takes a list of candidate workloads & returns which are potentially admissible
 >
@@ -257,7 +265,7 @@ Before calling `nominate()`, we collect all "ready" workloads into [headWorkload
 
 Inside `nominate()`, we call `getAssignments()` for each individual workload in that list, as seen [here](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/scheduler.go#L431). This means the snapshot is shared across all workloads during nomination, not partitioned by ClusterQueue.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-29T17:17:41Z
+### 2025-07-29T17:17:41Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133392419)
 
 I think tracking the set of workloads "marked" as potential preemption targets is a reasonable approach. That said, I want to highlight a few considerations:
 
@@ -268,7 +276,7 @@ I think tracking the set of workloads "marked" as potential preemption targets i
 
 Overall, I think this proposal can help reduce **overlapping preemption targets** and streamline scheduling decisions. It's definitely worth considering.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-29T17:40:34Z
+### 2025-07-29T17:40:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133452801)
 
 > To clarify my understanding, it appears that in this context, "schedule loop" refers to a single invocation of `schedule(ctx)`, i.e., a **scheduling cycle**.
 > 
@@ -282,7 +290,7 @@ Overall, I think this proposal can help reduce **overlapping preemption targets*
 IIUC, the Kueue scheduling cycle indicates an entire performance against the Head workloads (including Head workloads selection).
 Couldn't we consider that each Kueue scheduling cycle has a nomination "phase" and a process "phase" instead of "loop" and "cycle" approach?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T18:23:52Z
+### 2025-07-29T18:23:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133586102)
 
 In my mental model scheduler operates in "cycles" - single invocation of "schedule()", which +/- splits into two phases: "nomination" and "processing".
 
@@ -290,7 +298,7 @@ In [my last comment](https://github.com/kubernetes-sigs/kueue/issues/6143#issuec
 
 Sorry if this caused some confusion, I'm not sure this vocab is well defined.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-29T18:27:36Z
+### 2025-07-29T18:27:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133597253)
 
 > if, for every pending workload, we:
 > 
@@ -306,7 +314,7 @@ I think that it's mostly challenging to improve the preemption performances by t
 
 The current approach tries to eliminate these potential risks by increasing the scheduling tries across multiple scheduling cycles.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-29T18:28:22Z
+### 2025-07-29T18:28:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133599162)
 
 > In my mental model scheduler operates in "cycles" - single invocation of "schedule()", which +/- splits into two phases: "nomination" and "processing".
 > 
@@ -316,7 +324,7 @@ The current approach tries to eliminate these potential risks by increasing the 
 
 That's the same understanding as mine.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-29T19:42:28Z
+### 2025-07-29T19:42:28Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3133810305)
 
 > I think that it's mostly challenging to improve preemption performance using this proposed approach, especially in GPU environments. The preempting workloads could take a long time, sometimes minutes, due to post-processing steps like detaching PVs and GPU devices. So, this might degrade performance.
 
@@ -337,13 +345,15 @@ While the **cost per workload** for flavor assignment and preemption evaluation 
 
 Please let me know if I’ve misunderstood your point or missed a subtle aspect of your comment, I’d be happy to continue the discussion.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-29T21:28:30Z
+- 2025-07-29T21:27:41Z · @amy referenced in issue [#6260](https://github.com/kubernetes-sigs/kueue/issues/6260)
+
+### 2025-07-29T21:28:30Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3134132811)
 
 ⭐️ Hey folks! Let's move the discussion of @ichekrygin's approach here, I've also added some tactical suggestions of how we should proceed PTAL: https://github.com/kubernetes-sigs/kueue/issues/6260
 
 For comments/clarifications for my proposal, will follow up 🫡
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-30T16:10:28Z
+### 2025-07-30T16:10:28Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3136973837)
 
 Offline discussions with @gabesaba (to keep context together)
 
@@ -353,7 +363,7 @@ Me: I didn’t look too closely at how we get the heads. Are they not originally
 
 Gabe: They are within CQ, but the ordering of which workload/clusterqueue within the Cohort is determined after nomination, and in the case of fair sharing, iteratively (as the DominantResourceShares may be affected by previous admissions within the cycle).
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-31T00:21:12Z
+### 2025-07-31T00:21:12Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3138204472)
 
 okay! I think I need to amend my approach based off the comments. Here's something I'm considering...
 
@@ -390,7 +400,7 @@ for iterator.hasNext() {
 
 cc/ @mimowo @tenzen-y @gabesaba @ichekrygin
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-31T19:37:49Z
+### 2025-07-31T19:37:49Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3141133733)
 
 More updates. Through testing, I think even with my proposed fix to recalculate preemption targets on preemption... we still encounter serialized preemption problems because of how we process queue heads.
 
@@ -471,7 +481,7 @@ Admit 1 workload to borrow within cohort. (This part probably needs more thought
 ⭐️ End schedule(). Start next schedule() invocation
 ```
 
-### Comment by [@tskillian](https://github.com/tskillian) — 2025-08-02T19:43:32Z
+### 2025-08-02T19:43:32Z · @tskillian commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3146690636)
 
 I'm not very familiar with the code base, so good chance this is a naive question:
 
@@ -479,7 +489,7 @@ Why are workloads already marked for eviction included as preemption targets? Wh
 
 So what would happen if we just didn't consider workloads marked for preemption as candidates?
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-03T05:29:39Z
+### 2025-08-03T05:29:39Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3146995123)
 
 Oh this is potentially another dimension. 
 So far its:
@@ -501,15 +511,17 @@ I think your proposal doesn't work with how schedule works today. Its because...
 
 We're looking for a way to make progress in the depth of a CQ. (ie to be able to move past the CQ head / the admission candidate)
 
-### Comment by [@tskillian](https://github.com/tskillian) — 2025-08-03T15:00:41Z
+### 2025-08-03T15:00:41Z · @tskillian commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3148480235)
 
 Agreed, ignoring preempted workloads as candidates would also require us to track that a given entry has already preempted the workloads it needs to schedule. So the preemptor would stay in the cluster queue but it'd be skipped if had already preempted other workloads.
 
-### Comment by [@tskillian](https://github.com/tskillian) — 2025-08-04T15:31:57Z
+- 2025-08-04T15:27:58Z · @tskillian referenced in PR [#6444](https://github.com/kubernetes-sigs/kueue/pull/6444)
+
+### 2025-08-04T15:31:57Z · @tskillian commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3151256617)
 
 [Here](https://github.com/kubernetes-sigs/kueue/pull/6444) is an example. It seems like a potentially simple way to speed up preemption
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-04T15:48:40Z
+### 2025-08-04T15:48:40Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3151307333)
 
 Interesting and simple idea! What I wonder is... if there's a reason the CQs block at the head in the first place. Especially for Pod workload type, we don't have an operator like the Job workload type to outsource completing preemption. So the blocking is maybe part of the design.
 
@@ -520,7 +532,7 @@ If its not, your approach is very clean
 
 Let's wait for project owner input.
 
-### Comment by [@tskillian](https://github.com/tskillian) — 2025-08-04T15:55:01Z
+### 2025-08-04T15:55:01Z · @tskillian commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3151327852)
 
 > What I mean is, if we just move past the head and preempted workloads without blocking, we're just trusting that the pod will complete preemption.
 
@@ -530,7 +542,7 @@ I've been trying to think of a reason this may be needed too, though I'm unable 
 
 Agreed, my confidence that it's a plausible path forward is low without someone who's much more familiar with the project.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-06T12:26:19Z
+### 2025-08-06T12:26:19Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3159958252)
 
 > Let's wait for project owner input.
 
@@ -551,7 +563,7 @@ I think to solve (1.) we can:
 
 I might be missing something. Let me know if this is the case.
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-06T17:54:04Z
+### 2025-08-06T17:54:04Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3161059095)
 
 @mimowo I think both are the problem.
 
@@ -563,7 +575,7 @@ Even if we make the horizontal change, within the scope of 1 CQ, the head worklo
 Can you offer insight to the batched `schedule()` proposal here (last section): https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3141133733
 Let me know if I should offer any clarification as well. Primarily, within 1 `schedule()` there's multiple cycles that operate on the same snapshot. Then the final admission / preemption call happens at the same time at the end.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-06T18:02:08Z
+### 2025-08-06T18:02:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3161080187)
 
 I see, thank you for clarifying. 
 
@@ -571,7 +583,7 @@ Yeah, I dont know yet how to solve the vertical so offered a proposal for horizo
 
 I agree vertical blocking remains an issue, but I need more time to think about it. I will read this in proposal in more detail tomorrow.
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-06T19:55:29Z
+### 2025-08-06T19:55:29Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3161407788)
 
 @mimowo Yeah after chatting with my team... here's what I propose tactically:
 
@@ -586,7 +598,7 @@ I agree vertical blocking remains an issue, but I need more time to think about 
 
 Thanks for your time! 🙏
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-07T06:37:06Z
+### 2025-08-07T06:37:06Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3162699319)
 
 > Yeah after chatting with my team... here's what I propose tactically:
 
@@ -613,7 +625,7 @@ It may require some more clarification on the exact issue it is aiming to solve 
 
 Sounds reasonable, but maybe a metric measuring how long a workload is Pending at the head of the queue? It is not exactly the same, but "stuck" waiting for preemption may be tricky to define as in different scheduling cycles it may actually be assigned to different flavors.
 
-### Comment by [@amy](https://github.com/amy) — 2025-08-07T12:55:27Z
+### 2025-08-07T12:55:27Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3164075962)
 
 > Why would it be so though? Hours sound like a lot, I suspect Pod misconfiguration, maybe some users set very high 
 
@@ -635,124 +647,42 @@ Ah okay,
 Cool I'll do this: `a metric measuring how long a workload is Pending at the head of the queue` -> https://github.com/kubernetes-sigs/kueue/issues/6496
 And also combine with this: https://github.com/kubernetes-sigs/kueue/issues/6122 "Metric that measures time between eviction and actual preemption " We can probably set an alert when termination has lasted for longer than say... 16min. Then correlate the 2 on our end.
 
-### Comment by [@samos123](https://github.com/samos123) — 2025-09-02T17:27:37Z
+- 2025-08-07T13:03:22Z · @amy referenced in issue [#6496](https://github.com/kubernetes-sigs/kueue/issues/6496)
+- 2025-08-07T15:39:59Z · @amy referenced in issue [#6488](https://github.com/kubernetes-sigs/kueue/issues/6488)
+- 2025-08-12T20:37:14Z · @amy referenced in issue [#6489](https://github.com/kubernetes-sigs/kueue/issues/6489)
+
+### 2025-09-02T17:27:37Z · @samos123 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3246207434)
 
 We've seen pods stuck in terminating when the node goes away suddenly (non-gracefully). Pod being stuck in terminating can last for up to an hour even if terminationGracePeriod is set to 60 seconds. This is also happening while using jobset.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-01T17:52:25Z
+- 2025-09-23T19:43:36Z · @amy referenced in issue [#6970](https://github.com/kubernetes-sigs/kueue/issues/6970)
+- 2025-12-01T17:52:25Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3598035748)
+- 2025-12-01T17:52:28Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-12-31T18:23:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3702658000)
+- 2025-12-31T18:23:12Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-01-30T19:11:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3825261359)
+- 2026-01-30T19:11:41Z · @k8s-ci-robot closed this (not_planned)
+- 2026-01-30T19:11:42Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3825262009)
+- 2026-02-04T21:48:43Z · @tskillian referenced in PR [#8992](https://github.com/kubernetes-sigs/kueue/pull/8992)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-31T18:23:09Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-30T19:11:36Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-30T19:11:42Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3825261359):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tskillian](https://github.com/tskillian) — 2026-02-04T21:49:10Z
+### 2026-02-04T21:49:10Z · @tskillian commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3849923486)
 
 The kubernetes scheduler evicts pods without waiting for them to fully terminate. Could kueue accomplish the same by having evicted workloads release quota as soon as they're evicted instead of when they are fully terminated?
 
 See https://github.com/kubernetes-sigs/kueue/pull/8992
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-05T05:24:41Z
+### 2026-02-05T05:24:41Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3851160727)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-05T05:24:46Z
+- 2026-02-05T05:24:45Z · @k8s-ci-robot reopened this
+- 2026-02-05T05:24:46Z · @k8s-ci-robot (bot): @mbobrovskyi: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3851161233)
 
-@mbobrovskyi: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3851160727):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-05T05:25:01Z
+### 2026-02-05T05:25:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6143#issuecomment-3851161925)
 
 /remove-lifecycle rotten
+
+- 2026-02-05T05:25:03Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-02-17T16:02:45Z · @tskillian referenced in PR [#9323](https://github.com/kubernetes-sigs/kueue/pull/9323)
+- 2026-03-26T15:06:20Z · @k8s-ci-robot closed this (completed)
+- 2026-07-28T00:20:51Z · @amy referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)

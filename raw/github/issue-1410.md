@@ -1,23 +1,29 @@
-# Issue #1410: Add a troubleshooting page
-
-**Summary**: Add a troubleshooting page
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1410
-
-**Last updated**: 2024-11-06T18:18:40Z
-
+---
+kind: issue
+number: 1410
+title: "Add a troubleshooting page"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1410"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-12-05T19:34:11Z
+updated: 2024-11-06T18:18:40Z
+closed: 2024-11-06T18:18:38Z
+labels: ["lifecycle/stale", "kind/documentation"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["alculquicondor", "kerthcet", "mimowo", "PBundyra", "tenzen-y"]
+mentioned: ["kerthcet", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-12-05T19:34:11Z
-- **Updated**: 2024-11-06T18:18:40Z
-- **Closed**: 2024-11-06T18:18:38Z
-- **Labels**: `lifecycle/stale`, `kind/documentation`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 16
+# Issue #1410: Add a troubleshooting page
 
 ## Description
 
@@ -36,13 +42,16 @@ I think one of this scenarios was reported in #1407.
 
 /kind documentation
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-05T19:34:41Z
+- 2023-12-05T19:34:11Z · @alculquicondor labels: added `kind/feature`
+- 2023-12-05T19:34:14Z · @k8s-ci-robot labels: added `kind/documentation`
+
+### 2023-12-05T19:34:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-1841493591)
 
 @tenzen-y @kerthcet have you seen any common user errors?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-12-06T07:06:29Z
+### 2023-12-06T07:06:29Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-1842206312)
 
 If `Workload is not admitted`, check the workload status. 
 
@@ -50,7 +59,7 @@ Also sometimes, I need to check the feature gates like kubernetes does `kubectl 
 
 The integrated component's version is also something we should consider, I used to meet our users complaining about kueue not working with kubeflow, he already installed kubeflow1.7, however, the training-operator is 1.6, but we need 1.7 specifically. Maybe we can take this as a special case.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-06T13:46:34Z
+### 2023-12-06T13:46:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-1842920362)
 
 Q1. The desired flavor isn't assigned to the Job.
 A2. The flavor in clusterQueue is evaluated from top to bottom and assigned to jobs. The highest-priority flavor need to be put on the top.
@@ -61,116 +70,61 @@ A2. Kueue will consider only quotas defined in clusterQueues, not consider actua
 Q3. In spite of enabled sequential admission, all pods can not be started, and the part of pods are started.
 A3. Kueue isn't pod's scheduler. Kueue doesn't guarantee that all pods are started at the same time.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-06T14:18:43Z
+### 2023-12-06T14:18:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-1842978401)
 
 /remove-kind feature
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-02-07T16:05:50Z
+- 2023-12-06T14:18:46Z · @k8s-ci-robot labels: removed `kind/feature`
+
+### 2024-02-07T16:05:50Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-1932373225)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-08T18:51:15Z
+- 2024-02-07T16:05:52Z · @k8s-ci-robot assigned @PBundyra
+
+### 2024-02-08T18:51:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-1934741273)
 
 A state diagram of Workload conditions would be useful. Annecdotically, I just got a question from a developer about what is QuotaReserved.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-09T21:30:42Z
+### 2024-02-09T21:30:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-1936629792)
 
 Another common user error: installing the integration (for example jobset or kuberay) after installing kueue. 
 Kueue will not monitor these jobs.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-09T22:22:29Z
+- 2024-03-21T16:05:13Z · @alculquicondor referenced in PR [#1879](https://github.com/kubernetes-sigs/kueue/pull/1879)
+- 2024-03-22T19:44:56Z · @alculquicondor referenced in PR [#1889](https://github.com/kubernetes-sigs/kueue/pull/1889)
+- 2024-05-09T22:22:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2103505085)
+- 2024-05-09T22:22:31Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-10T13:00:17Z
+### 2024-05-10T13:00:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2104568770)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-08-08T13:19:46Z
+- 2024-05-10T13:00:19Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-08-08T13:19:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2275808468)
+- 2024-08-08T13:19:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-08T15:46:09Z
+### 2024-08-08T15:46:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2276144790)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-11-06T15:51:59Z
+- 2024-08-08T15:46:11Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-11-06T15:51:59Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2460131584)
+- 2024-11-06T15:52:02Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T16:40:27Z
+### 2024-11-06T16:40:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2460269132)
 
 What is missing here before we can close? We have the base version of the guide. I believe we can improve it in follow up issues focused on specific features. WDYT @tenzen-y ?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T18:18:28Z
+### 2024-11-06T18:18:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2460472032)
 
 > What is missing here before we can close? We have the base version of the guide. I believe we can improve it in follow up issues focused on specific features. WDYT @tenzen-y ?
 
 I'm ok with closing of this. During this year, we evolved the troubleshooting guide, so let's re-organize what is missing separately.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-06T18:18:33Z
+### 2024-11-06T18:18:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2460472185)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-06T18:18:38Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2460472185):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-06T18:18:38Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1410#issuecomment-2460472799)
+- 2024-11-06T18:18:38Z · @k8s-ci-robot closed this (completed)

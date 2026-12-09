@@ -1,23 +1,28 @@
-# Issue #6334: Add native Kueue support for ReplicaSets and Deployments
-
-**Summary**: Add native Kueue support for ReplicaSets and Deployments
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6334
-
-**Last updated**: 2026-12-02T01:40:50Z
-
+---
+kind: issue
+number: 6334
+title: "Add native Kueue support for ReplicaSets and Deployments"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6334"
+state: open
+author: ichekrygin
+author_association: MEMBER
+created: 2025-07-31T16:23:50Z
+updated: 2026-12-02T01:40:50Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm"]
+milestone: null
+assignees: ["ichekrygin"]
+participants: ["ichekrygin", "mimowo", "mrajashree"]
+mentioned: ["amy", "mimowo", "mrajashree", "mwielgus", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 37
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-07-31T16:23:50Z
-- **Updated**: 2026-12-02T01:40:50Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`
-- **Assignees**: [@ichekrygin](https://github.com/ichekrygin)
-- **Comments**: 37
+# Issue #6334: Add native Kueue support for ReplicaSets and Deployments
 
 ## Description
 
@@ -49,7 +54,7 @@ Native support for `ReplicaSet` would eliminate the need for pod-level tracking 
 
 This enhancement builds on top of the `WorkloadSlices` KEP (KEP-77), and would serve as a model for adapting other built-in controllers.
 
-### Problem Statement
+#### Problem Statement
 
 Today, Deployments can be integrated with Kueue via Pod Integration (PI), where each Pod is represented as an individual Workload. While functional, this model exposes several limitations that become more pronounced at scale and in advanced use cases.
 
@@ -111,12 +116,13 @@ Given the above, the design space for Kueue-native Deployment support includes:
 
 The choice between these approaches depends on which constraints and semantics we prioritize, particularly around mutability, rollout handling, and scheduler behavior.
 
-
 /kind feature
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-31T18:28:40Z
+- 2025-07-31T16:23:53Z · @k8s-ci-robot labels: added `kind/feature`
+
+### 2025-07-31T18:28:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3140951870)
 
 Maybe I'm missing something but I'm sceptical about supporing ReplicaSets as first class citizens (workloads) in Kueue. No user requested so far having Workload or Quota management at the ReplicaSet level.
 
@@ -128,7 +134,7 @@ AI inference workloads often require collective work, but for this use case LWS 
 
 I'm open to hear there are use cases for managing Deployments as full workloads, but I prefer to clarify this use case first.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-31T22:01:06Z
+### 2025-07-31T22:01:06Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3141459965)
 
 Thank you for the thoughtful response, @mimowo!
 
@@ -155,7 +161,7 @@ I can't speak directly to inference or LWS, they're outside our current scope. F
 
 Happy to expand on our specific use cases (probably best done offline). At a high level, we want to be able to run `Deployment` and `StatefulSet` workloads outside of pod-integration so we can take full advantage of Kueue’s workload-level behavior, including quota management, admission, and preemption, in a way consistent with how other supported frameworks are treated.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T06:57:22Z
+### 2025-08-01T06:57:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3143039727)
 
 I think there are some undisputed parts to the issue and some which require more discussion or even dropping. Let me try to untangle a little bit.
 
@@ -180,7 +186,9 @@ On top of that:
 
 When maintaining a project we need each time to weigh the benefit to cost (maintenance, complexity, documentation) ratio. Thus, while remaining open about this possibility I'm flagging concerns.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-01T08:20:11Z
+- 2025-08-01T07:54:38Z · @ichekrygin changed the title from "Add native Kueue support for ReplicaSets and Deployments via WorkloadSlices"
+
+### 2025-08-01T08:20:11Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3143688870)
 
 Thanks for sharing your perspective, @mimowo.
 
@@ -192,7 +200,6 @@ That said, from my point of view, adding support for ReplicaSets in Kueue isn't 
 
 By this token, the current pod-integration support for Deployments arguably introduces even greater inconsistency with Kueue's role as a UX-layer framework, since Kueue treats Pods as first-class citizens, even though Pods are abstracted by ReplicaSets, which in turn are abstracted by Deployments. Supporting ReplicaSets would help bridge that abstraction gap and improve alignment with the actual object hierarchy Kubernetes uses to realize Deployments.
 
-
 > * we already support it \[Deployment] as second-class citizens via Pod integration if users put the queue-name label into PodTemplate.
 
 This is a fair point. In my view, supporting Deployments as a Kueue-native framework is mutually exclusive with supporting them via pod-integration. We would need a mechanism that allows users to choose one approach over the other, ideally as a global configuration in Kueue (preferred), or optionally overridden per workload, or possibly a combination of both.
@@ -203,7 +210,7 @@ Absolutely, I fully agree that we need to carefully weigh the benefit-to-cost ra
 
 That said, my intention here isn’t to increase surface area without clear justification, but rather to point out that native support for ReplicaSet (as an enabler) and Deployment could actually help reduce operational complexity. If proven to be a valuable alternative to pod-integration, this approach could eventually allow us to deprecate pod-integration for Deployments and StatefulSets, ultimately simplifying the codebase and improving maintainability in the long run.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T10:06:25Z
+### 2025-08-01T10:06:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3144000139)
 
 > That said, my intention here isn’t to increase surface area without clear justification, but rather to point out that native support for ReplicaSet (as an enabler) and Deployment could actually help reduce operational complexity. 
 
@@ -220,7 +227,7 @@ I partly agree, but there is more context to it.
 First: Pods are a universal abstraction layer which can be used for basically all frameworks (open-source and in-house) - almost any framework can be supported at the level of PodGroups, which gives as a very nice tool. Kueue is designed as a project for batch workloads, and ReplicaSets are used for Deployments which are niche use cases (especially given raise of LWS for inference), so the Pod abstraction layer is way more universal for our users.
 Second: For historical reasons we first supported Deployments only based on Pod integration enabled explicitly. Looking back at this we could enable PodIntegration for Deployments "implicitly" - without enabling them in ConfigMap. This is what we do supporting LWS. We have a reconciler for StatefulSet, even though we don't need to enable StatefulSet integration.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-01T17:55:21Z
+### 2025-08-01T17:55:21Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3145340806)
 
 > TBH, I'm not even totally sure why the ElasticJob would need to be aware of the ReplicaSet objects, I think it could just create the replacement workload to manage the quota.
 
@@ -281,7 +288,7 @@ Additionally, with the rise of elastic and burstable patterns (including LWS), w
 
 So while the *initial* Kueue scope may have been batch-focused, the growing adoption of mixed workload patterns suggests this isn’t a niche case, it’s a natural and timely evolution 🎉
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T18:28:26Z
+### 2025-08-01T18:28:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3145413631)
 
 Im not convinced, these remain my concerns:
 
@@ -295,7 +302,7 @@ Im not saying that using Deployments is niche. Mixing inference and training, or
 
 Tthe feature remains Alpha, and so Im not convinced it is good idea to already start pivoting designs in Kueue by that.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-01T20:13:32Z
+### 2025-08-01T20:13:32Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3145664019)
 
 > Deployment upgrades require the same amount of quota during the process, we just replace all pods with new. We already support upgrades for StatefulSets, even have e2e tests and this works perfectly fine. 
 
@@ -349,7 +356,7 @@ Also, I’m not 100% sure, but I don’t believe building on top of an Alpha fea
 
 Of course, if the feature doesn’t mature as expected, we can always revisit or disable the integration cleanly without disrupting the broader system.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-04T08:24:16Z
+### 2025-08-04T08:24:16Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3149613170)
 
 Let me start from end:
 
@@ -386,7 +393,7 @@ I think doing workload at the Deployment level has some advantages over ReplicaS
 3. Managing 2 workloads, per ReplicaSets, may result in the upgrade getting stuck in a weird state when the "new" ReplicaSet workload is preempted while the "old" still has quota. Using single workload makes the preemption during upgrade atomic.
 4. Does not extend the API surface to support ReplicaSets which seems unnecessary
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-04T22:13:17Z
+### 2025-08-04T22:13:17Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3152551310)
 
 > 2\. This is talking about adding new integration support (ReplicaSet) for which the graduation process is much trickier as it involves CRD changes, which are harder to graduate / withdraw later.
 
@@ -416,14 +423,13 @@ As far as I can tell (and as I mentioned above), there shouldn’t be any. This 
 
 > Now, we can make this work better with WorkloadSlices replacements by using two PodSets: "main" and "replacement". The "main" is gradually decreasing while the "replacement" is increasing. This approach would be transferable between Deployments and StatefulSet. The good thing is that when "main" and "replacement" use same "pod template shape" we could merge them resulting in much less flopping of the quota size.
 
-
 There’s a lot to unpack here, and I’m not sure I’m ready to do it justice in this format. One thing that does seem clear, though, is that there may be some misunderstandings (or misconceptions) around how native ReplicaSet/Deployment/StatefulSet support could be implemented in Kueue using ElasticJobs(via workload slices).
 
 That, in itself, is a strong indication that a more detailed design proposal is warranted, so we can avoid making assumptions or drawing premature conclusions. As far as I’m aware, there should be no need for CRD changes, nor do I expect any "quota flopping", though I’m not entirely sure what that refers to in this context.
 
 My concern is that rejecting this idea without fully understanding the technical details and the potential merits (or shortcomings) may be a bit premature. A KEP might be a good vehicle to flesh this out and allow us to evaluate it properly. What do you think?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-05T06:13:13Z
+### 2025-08-05T06:13:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3153577606)
 
 > I don’t believe this involves any CRD changes.
 
@@ -457,7 +463,7 @@ I don't want to reject idea of supporting Deployments via workloadSlices. I just
 
 Might be a KEP or even a Google Docs design doc focus just on compering both approaches.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-05T22:36:57Z
+### 2025-08-05T22:36:57Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3156838273)
 
 As the saying goes, *"a picture is worth a thousand words"*, so I decided to create a quick prototype for native Kueue `Deployment` support using ElasticJobs (WorkloadSlices) via `ReplicaSet`:
 
@@ -484,7 +490,9 @@ The reason for such a minimal change footprint is that the heavy lifting is alre
 
 https://github.com/user-attachments/assets/c7d1c4e6-b513-4175-a747-149d01532a7f
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-05T23:14:00Z
+- 2025-08-05T22:41:51Z · @ichekrygin referenced in PR [#6475](https://github.com/kubernetes-sigs/kueue/pull/6475)
+
+### 2025-08-05T23:14:00Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3156893858)
 
 > The solution can be almost directly transferred to StatefulSets
 
@@ -492,11 +500,14 @@ As suggested, I envision that adding full-spectrum native Kueue support for `Sta
 
 Moreover, with the [upcoming MultiKueue support for ElasticJobs](https://github.com/kubernetes-sigs/kueue/pull/6445), we’ll gain additional benefits, namely, native Kueue support for both `Deployments` and `StatefulSets` in the MultiKueue context.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-07T15:45:34Z
+### 2025-08-07T15:45:34Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3164778733)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-08T12:04:28Z
+- 2025-08-07T15:45:37Z · @k8s-ci-robot assigned @ichekrygin
+- 2025-08-08T07:24:32Z · @mimowo referenced in issue [#6498](https://github.com/kubernetes-sigs/kueue/issues/6498)
+
+### 2025-08-08T12:04:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3167649923)
 
 Ok, cool. I'm still not fully convinced if two workloads per ReplicaSets are better than one workload for Deployment. Mainly due to atomicity. 
 
@@ -510,7 +521,7 @@ So, since we may change plans in the future I'm ok to accept it as Alpha. Please
 
 As for now it would be much better if we could eliminate the webhooks from ReplicaSet, because it will make the upgrade process easier in the future if we decide to change the approach.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-08T15:05:59Z
+### 2025-08-08T15:05:59Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3168245874)
 
 > So, since we may change plans in the future I'm ok to accept it as Alpha.
 
@@ -520,82 +531,36 @@ Fantastic! 🎉
 
 Do you mean add this to the existing KEP-77, or should I create a new KEP?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-08T15:11:04Z
+### 2025-08-08T15:11:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3168262893)
 
 Existing
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-12T15:50:05Z
+- 2025-08-11T07:46:40Z · @mimowo referenced in issue [#6516](https://github.com/kubernetes-sigs/kueue/issues/6516)
+- 2025-08-12T15:49:13Z · @ichekrygin referenced in PR [#6564](https://github.com/kubernetes-sigs/kueue/pull/6564)
+
+### 2025-08-12T15:50:05Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3179956973)
 
 > Existing
 
 Created #6564, PTAL @mimowo + et.al.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-10T16:29:09Z
+- 2025-10-13T12:34:52Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+- 2025-11-10T16:29:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3512695490)
+- 2025-11-10T16:29:12Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-12-10T17:22:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3638159368)
+- 2025-12-10T17:22:36Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-10T17:22:33Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:24:12Z
+### 2025-12-19T08:24:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-3674068769)
 
 /priority important-longterm
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T08:44:22Z
+- 2025-12-19T08:24:14Z · @k8s-ci-robot labels: added `priority/important-longterm`; removed `lifecycle/rotten`
+- 2026-03-19T08:44:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4088641150)
+- 2026-03-19T08:44:24Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-01T09:31:22Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-04-08T16:16:30Z
+### 2026-04-08T16:16:30Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4207748266)
 
 In response to: https://github.com/kubernetes-sigs/kueue/pull/6475#issuecomment-4207445326
 
@@ -687,17 +652,15 @@ In those cases, going to 8 is not actually “better”, it is just **silently d
 So the question is not whether 8 can be better than 5, it often is.
 The question is whether the system should *always* make that choice implicitly, or allow users to express when it should not.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-04-08T18:00:46Z
+### 2026-04-08T18:00:46Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4208372563)
 
 In response to and as a follow-up discussion for: https://github.com/kubernetes-sigs/kueue/pull/6475#issuecomment-4204416072
-
 
 I think the core of this discussion is not really **workload:Deployment vs workload:ReplicaSet** as competing UX models, but rather:
 
 **what is the correct abstraction boundary that allows Kueue to support Deployment semantics given its current mutability model?**
 
-
-### 1. The real constraint: Kueue is (still) largely immutable
+#### 1. The real constraint: Kueue is (still) largely immutable
 
 Historically, Kueue workloads follow a **replace, not update** model:
 
@@ -710,8 +673,7 @@ This is still true today.
 
 The only real step forward is **ElasticJobs / WorkloadSlices (KEP-77)**, which allow controlled replacement, not general in-place mutation.
 
-
-### 2. Why Deployment suddenly works
+#### 2. Why Deployment suddenly works
 
 This PR does not succeed because Kueue gained mutability.
 
@@ -732,7 +694,7 @@ So instead of inventing new semantics, we can directly map:
 
 That is why `workload:ReplicaSet` is not arbitrary, it is the **native mutation boundary** defined by Kubernetes.
 
-### 3. Why this is actually the simplest path
+#### 3. Why this is actually the simplest path
 
 The key property that makes Deployment work here is not universally present across other integrations.
 
@@ -745,8 +707,7 @@ In contrast, **Deployment already separates mutation from scaling via ReplicaSet
 
 This is what makes Deployment uniquely well-aligned with Kueue’s current model and allows for a simpler implementation without introducing new mutation semantics or coordination logic.
 
-
-### 4. Complexity: where it actually lives
+#### 4. Complexity: where it actually lives
 
 The key difference is not the *amount* of code, but the *type* of complexity.
 
@@ -774,7 +735,7 @@ Put differently:
 
 This is also reflected in the implementation, where the functional changes are minimal and most of the behavior is reused from existing workload-slicing logic.
 
-### 5. MultiKueue concern (valid, but scoped)
+#### 5. MultiKueue concern (valid, but scoped)
 
 This is a fair concern, but it’s important to ground it in the current state.
 
@@ -804,7 +765,7 @@ The key question then becomes:
 
 Requiring that constraint implicitly forces us back into a limited mutability model, because Deployment does not expose a clean mutation boundary. In contrast, ReplicaSet already provides that boundary, which is exactly what enables a correct and minimal implementation.
 
-### 6. UX argument
+#### 6. UX argument
 
 Concern: bReplicaSet-level workloads may be confusing vs Deployment.
 
@@ -822,7 +783,7 @@ So from a UX perspective:
 * ReplicaSet-level → coherent rollout unit
 * Deployment-level → ideal, but requires mutability Kueue does not have
 
-### 7. Summary
+#### 7. Summary
 
 * Kueue does not support general mutable workloads
 
@@ -851,7 +812,7 @@ ReplicaSet is not being introduced as a UX abstraction.
 
 It is being used because it is the **only abstraction that allows full Deployment semantics within Kueue’s current architecture**, without introducing new mutability primitives or degrading behavior.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-09T07:50:25Z
+### 2026-04-09T07:50:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4212493123)
 
 > 1. The real constraint: Kueue is (still) largely immutable
 > (...)
@@ -884,13 +845,13 @@ Second, if we need gang scheduling for Deployments then I think Deployment-level
 
 Actually, given so different mental models I think this PR really needs to be first go via KEP cycle. I would also want to look for some assignee to try the Deployment-level approach. Again, I admit I might be wrong, but I think we shouldn't dismiss this option just because it wasn't prototyped yet. In my mental model it aligns with Kueue architecture much cleaner.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-04-09T16:04:09Z
+### 2026-04-09T16:04:09Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4215665292)
 
 Thanks for the thoughtful discussion, I think we’re getting closer to the core of the disagreement.
 
 Let me try to reframe the problem from a slightly different angle.
 
-### The core gap: lack of workload mutability
+#### The core gap: lack of workload mutability
 
 Today, Kueue does not have meaningful support for **workload mutability**.
 
@@ -901,7 +862,7 @@ Workloads are effectively immutable with respect to workload shape:
 
 WorkloadSlices (ElasticJobs) help with **replacement and scaling**, but they do not provide general mutability. They allow us to model *multiple workloads over time*, not to evolve a single workload in place.
 
-### Why this matters for Deployment-level Workload
+#### Why this matters for Deployment-level Workload
 
 A `Deployment → Workload` model fundamentally assumes that a single logical workload can evolve across updates.
 
@@ -923,7 +884,7 @@ Slices address replacement and scaling, but they do not solve:
 * unified accounting across versions
 * rollout coordination within a single workload
 
-### ReplicaSet-based approach as a fit for current model
+#### ReplicaSet-based approach as a fit for current model
 
 Given that constraint, the ReplicaSet-based approach works well because it aligns with the existing Kueue model:
 
@@ -934,7 +895,7 @@ Given that constraint, the ReplicaSet-based approach works well because it align
 
 This is not claiming it is perfect, it has trade-offs, but it works **within the capabilities Kueue has today**.
 
-### On complexity and coordination concerns
+#### On complexity and coordination concerns
 
 Concerns around coordination (e.g., ResourceFlavor alignment) seem to fall into **policy**, not correctness.
 
@@ -949,7 +910,7 @@ If users require consistent placement, that can be expressed via:
 
 So I don’t see this as a missing invariant that blocks the ReplicaSet-based approach.
 
-### Path forward
+#### Path forward
 
 I want to emphasize that I’m fully supportive of a `Deployment → Workload` model.
 
@@ -961,7 +922,7 @@ However, I think the correct path to get there is:
 
 Without that foundation, it’s difficult to see how Deployment-level Workload can be implemented correctly using existing primitives alone, including WorkloadSlices.
 
-### On KEP vs PR scope
+#### On KEP vs PR scope
 
 Given the different mental models, I agree that a more structured comparison could be useful.
 
@@ -977,7 +938,7 @@ In contrast, a Deployment-level Workload approach appears to depend on **workloa
 
 Introducing mutable workloads would be a broader architectural change affecting multiple integrations, and that is where I would expect a KEP (or design doc) to be the right vehicle.
 
-### Summary
+#### Summary
 
 * WorkloadSlices address replacement and scaling, not general mutability
 * Deployment-level Workload requires mutability semantics that Kueue does not yet provide
@@ -989,7 +950,7 @@ So from my perspective:
 > ReplicaSet-based Workload is the best fit for the current architecture,
 > and workload mutability is the right next step to enable Deployment-level Workload in the future.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-09T16:18:35Z
+### 2026-04-09T16:18:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4215751591)
 
 > Thanks for the thoughtful discussion, I think we’re getting closer to the core of the disagreement.
 
@@ -1007,7 +968,7 @@ The changes in the Deployment are reflected by new WorkloadSlices created by the
 
 wdyt?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-04-10T02:37:26Z
+### 2026-04-10T02:37:26Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4219654564)
 
 Thank you for the alternative design suggestion, it is interesting. Let me restate my understanding to make sure I’m following correctly.
 
@@ -1067,7 +1028,6 @@ However, overloading PodSets for rollout/version semantics does not seem like a 
 The concurrent workload admission work could be a good starting point or reference for this direction.
 Notably, the ReplicaSet-based approach already aligns well with this model.
 
-
 At any rate, I don’t see this approach resulting in a smaller or simpler change than the current PR. If anything, it introduces additional complexity across multiple areas.
 
 From my perspective:
@@ -1077,7 +1037,7 @@ From my perspective:
 
 and definitely warrants a more explicit design effort rather than being encoded via PodSets.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-13T16:22:36Z
+### 2026-04-13T16:22:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4237969898)
 
 Folks, one more thought I had recently. While we should proceed with KEP for making this integration part of the core Kueue I will be supportive to make it as an addon integration incubated under cmd/experimental. 
 
@@ -1085,27 +1045,13 @@ This would let us unblock some immediate use cases, while addressing my concerns
 
 For the technical level pointers, I imagine the closest would be [kueue-populator](https://github.com/kubernetes-sigs/kueue/tree/main/cmd/experimental/kueue-populator). Also in the past we had such addon integration for [tains&tolerations](https://github.com/kubernetes-sigs/kueue/tree/release-0.9/cmd/experimental/podtaintstolerations). This could also serve as an example to how to write an in-house integration which we currently don't have.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-13T17:19:15Z
+- 2026-05-13T17:19:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-4443566455)
+- 2026-05-13T17:19:17Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-06-04T19:29:26Z · @sohankunkerkar referenced in issue [#11952](https://github.com/kubernetes-sigs/kueue/issues/11952)
+- 2026-08-27T08:50:43Z · @furykerry referenced in openkruise/kruise issue [#2550](https://github.com/openkruise/kruise/issues/2550)
+- 2026-09-09T18:56:59Z · @mblls referenced in PR [#15354](https://github.com/kubernetes-sigs/kueue/pull/15354)
 
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mrajashree](https://github.com/mrajashree) — 2026-11-19T18:23:25Z
+### 2026-11-19T18:23:25Z · @mrajashree commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-7018085532)
 
 Hi folks, I'd like to help move this forward. Below are the use cases that come from running long-running services in shared cohorts. The Pod-based Deployment integration works well for certain cases but there are gaps around rollouts and preemption.
 
@@ -1135,29 +1081,33 @@ The scheduler considers one pending Workload per ClusterQueue per cycle, so scal
 
 I'm happy to write the KEP and prototype @mimowo @mwysokin @tenzen-y @Amy
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-19T18:31:48Z
+### 2026-11-19T18:31:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-7018284997)
 
 /remove-lifecycle rotten
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-19T18:37:16Z
+- 2026-11-19T18:31:52Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+
+### 2026-11-19T18:37:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-7018413355)
 
 @mrajashree thank you for the use cases. I think all are reasonable. I think i'm ok with you taking the prototype work. 
 
 One decision is - is the workload at the Deployment or ReplicaSet slice level. I used to advocate for Deployment which could provide more stability for the allocated quota when the rollout is changing only the image, but I'm happy to see your evaluations of the two options.
 
-### Comment by [@mrajashree](https://github.com/mrajashree) — 2026-11-19T18:45:13Z
+### 2026-11-19T18:45:13Z · @mrajashree commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-7018602122)
 
 Thank you @mimowo for such a prompt response! Yes deployment vs replicaSet level workload support would be a big decision. Should I present evaluations of the two as comments on this issue, or would a KEP work better?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-19T18:56:04Z
+### 2026-11-19T18:56:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-7018945378)
 
 i think KEP is fine. We know we need it, so KEP is good place to discuss technical details
 
-### Comment by [@mrajashree](https://github.com/mrajashree) — 2026-11-30T18:52:32Z
+### 2026-11-30T18:52:32Z · @mrajashree commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-7288498283)
 
 quick update: I was out last week, will open the KEP by tomorrow
 
-### Comment by [@mrajashree](https://github.com/mrajashree) — 2026-12-02T01:40:50Z
+- 2026-12-02T01:16:45Z · @mrajashree referenced in PR [#20211](https://github.com/kubernetes-sigs/kueue/pull/20211)
+
+### 2026-12-02T01:40:50Z · @mrajashree commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6334#issuecomment-7331980560)
 
 Opened the KEP with details and evaluations: https://github.com/kubernetes-sigs/kueue/pull/20211
 Since the main decision of deployment-level workload vs replicase-level workload will be made through KEP review and is pending right now, the sections that depend on that decision are left empty on purpose

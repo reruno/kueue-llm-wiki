@@ -1,30 +1,34 @@
-# Issue #4817: Release v0.11.2
-
-**Summary**: Release v0.11.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4817
-
-**Last updated**: 2025-03-28T19:39:47Z
-
+---
+kind: issue
+number: 4817
+title: "Release v0.11.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4817"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-28T12:48:12Z
+updated: 2025-03-28T19:39:47Z
+closed: 2025-03-28T19:29:35Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-28T12:48:12Z
-- **Updated**: 2025-03-28T19:39:47Z
-- **Closed**: 2025-03-28T19:29:35Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 4
+# Issue #4817: Release v0.11.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -61,7 +65,7 @@ Please do not remove items from the checklist
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
-      Link: <!-- example https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0 -->
+      Link: 
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] Update the `main` branch :
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [ ] Drop CI Jobs for testing the out-of-support branch:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.11.1`:
@@ -102,21 +105,28 @@ Changes since `v0.11.1`:
 - PodSetTopologyRequests are now configured only when TopologyAwareScheduling feature gate is enabled. (#4797, @mykysha)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-28T12:50:18Z
+- 2025-03-28T12:48:12Z · @mimowo assigned @mimowo
+- 2025-03-28T12:48:12Z · @mimowo assigned @tenzen-y
+
+### 2025-03-28T12:50:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4817#issuecomment-2761278843)
 
 +1
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-28T16:38:08Z
+### 2025-03-28T16:38:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4817#issuecomment-2761883401)
 
 I took this release, and @mimowo is responsible for 0.10 patch release
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-28T17:00:36Z
+### 2025-03-28T17:00:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4817#issuecomment-2761932465)
 
 LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-28T18:14:04Z
+- 2025-03-28T17:05:13Z · @tenzen-y referenced in PR [#4826](https://github.com/kubernetes-sigs/kueue/pull/4826)
+- 2025-03-28T17:54:37Z · @tenzen-y referenced in kubernetes/k8s.io PR [#7949](https://github.com/kubernetes/k8s.io/pull/7949)
+- 2025-03-28T18:00:17Z · @tenzen-y referenced in PR [#4827](https://github.com/kubernetes-sigs/kueue/pull/4827)
+
+### 2025-03-28T18:14:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4817#issuecomment-2762098943)
 
 ```shell
 $ docker run -it registry.k8s.io/kueue/kueue:v0.11.2
@@ -131,3 +141,5 @@ Pulled: registry.k8s.io/kueue/charts/kueue:0.11.2
 Digest: sha256:02c4857f5c83cdb1274c8ab9f07f7c6f5e3eb6d2041228dbcfedd27ce76f863a
         image: "registry.k8s.io/kueue/kueue:v0.11.2"
 ```
+
+- 2025-03-28T19:29:35Z · @mimowo closed this (completed)

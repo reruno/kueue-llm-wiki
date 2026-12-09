@@ -1,31 +1,31 @@
-# Issue #1790: Non-admitted workloads with QuotaReserved condition are shown as Admitted by kubectl
-
-**Summary**: Non-admitted workloads with QuotaReserved condition are shown as Admitted by kubectl
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1790
-
-**Last updated**: 2024-04-18T13:51:51Z
-
+---
+kind: issue
+number: 1790
+title: "Non-admitted workloads with QuotaReserved condition are shown as Admitted by kubectl"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1790"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-03-04T11:00:49Z
+updated: 2024-04-18T13:51:51Z
+closed: 2024-04-18T13:51:51Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "tenzen-y", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1991]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-03-04T11:00:49Z
-- **Updated**: 2024-04-18T13:51:51Z
-- **Closed**: 2024-04-18T13:51:51Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 6
+# Issue #1790: Non-admitted workloads with QuotaReserved condition are shown as Admitted by kubectl
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -78,13 +78,15 @@ Use admission check for ProvisioningRequest or MultiKueue, then the workload may
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-04T11:08:26Z
+- 2024-03-04T11:00:49Z · @mimowo labels: added `kind/bug`
+
+### 2024-03-04T11:08:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1790#issuecomment-1976335182)
 
 I guess that this unintended description was brought by this: https://github.com/kubernetes-sigs/kueue/blob/38fee15a013552af42ea51feb002734a73c0b636/apis/kueue/v1beta1/workload_types.go#L319
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-03-04T11:14:06Z
+### 2024-03-04T11:14:06Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1790#issuecomment-1976344811)
 
 > I guess that this unintended description was brought by this:
 
@@ -92,7 +94,7 @@ Yeah, not sure we can express more sophisticated checks in kubebuilder. Maybe we
 
 Then, we could have values like "Pending", "Reserving", "Admitted".
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-04T11:24:03Z
+### 2024-03-04T11:24:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1790#issuecomment-1976361978)
 
 > > I guess that this unintended description was brought by this:
 > 
@@ -106,13 +108,13 @@ According to the API design docs, introducing the `phase` field would be depreca
 
 https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-03-04T11:34:13Z
+### 2024-03-04T11:34:13Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1790#issuecomment-1976379217)
 
 I see, but in the core k8s we can define printers which output the column based on custom logic in Go -not sure this is feasible with subprojects. 
 
 As an alternative, maybe we could rename "Admitted by" with "Reserving in", then add another column "Admittted" based on the condition status, saying just true/false.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-04T11:36:35Z
+### 2024-03-04T11:36:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1790#issuecomment-1976383256)
 
 > I see, but in the core k8s we can define printers which output the column based on custom logic in Go -not sure this is feasible with subprojects.
 > 
@@ -120,6 +122,11 @@ As an alternative, maybe we could rename "Admitted by" with "Reserving in", then
 
 That makes sense. Anyway, we need some investigations.
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2024-04-17T01:21:54Z
+### 2024-04-17T01:21:54Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1790#issuecomment-2060169358)
 
 /assign
+
+- 2024-04-17T01:21:56Z · @k8s-ci-robot assigned @vladikkuzn
+- 2024-04-17T01:47:54Z · @vladikkuzn referenced in PR [#1991](https://github.com/kubernetes-sigs/kueue/pull/1991)
+- 2024-04-18T13:51:51Z · @k8s-ci-robot closed this (completed)
+- 2024-04-26T01:09:08Z · @vladikkuzn referenced in kubernetes/org issue [#4911](https://github.com/kubernetes/org/issues/4911)

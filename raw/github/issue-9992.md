@@ -1,27 +1,30 @@
-# Issue #9992: Allow TAS to ignore pods that have lower priority than workload trying to be scheduled
-
-**Summary**: Allow TAS to ignore pods that have lower priority than workload trying to be scheduled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9992
-
-**Last updated**: 2026-11-28T00:05:06Z
-
+---
+kind: issue
+number: 9992
+title: "Allow TAS to ignore pods that have lower priority than workload trying to be scheduled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9992"
+state: open
+author: "SeungjinYang"
+author_association: NONE
+created: 2026-03-19T00:48:47Z
+updated: 2026-11-28T00:05:06Z
+closed: null
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["amy", "Huang-Wei", "islewis", "mimowo", "SeungjinYang"]
+mentioned: ["amy", "huang-wei", "islewis", "jzhaojieh", "mimowo", "seungjinyang", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 18
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@SeungjinYang](https://github.com/SeungjinYang)
-- **Created**: 2026-03-19T00:48:47Z
-- **Updated**: 2026-11-28T00:05:06Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 18
+# Issue #9992: Allow TAS to ignore pods that have lower priority than workload trying to be scheduled
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -60,9 +63,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-23T07:17:33Z
+- 2026-03-19T00:48:48Z · @SeungjinYang labels: added `kind/feature`
+
+### 2026-03-23T07:17:33Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4108509243)
 
 @SeungjinYang this sounds to me like a valid approach. I think this does not even require a new API, and we could introduce it as a bugfix for the integration with the core scheduler. We didn't do that in the original implementation as we were not aware of the usage pattern, most of the time TAS is responsible for accelerators while non-TAS pods are only DaemonSets / static Pods, but this looks like a legit use case for "fixing" the support.
 
@@ -72,7 +77,7 @@ As a workaround you may try to inject TAS annotation `kueue.x-k8s.io/podset-unco
 
 cc @Huang-Wei @amy
 
-### Comment by [@Huang-Wei](https://github.com/Huang-Wei) — 2026-03-23T20:49:06Z
+### 2026-03-23T20:49:06Z · @Huang-Wei commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4113617458)
 
 > As a workaround you may try to inject TAS annotation kueue.x-k8s.io/podset-unconstrained-topology to recognize the Coreweave's pods as TAS.
 
@@ -84,11 +89,11 @@ So to work around the issue, what I did internally is to build a custom Kueue im
 
 If needed, I can rework this commit as a PR onto `main`. Overall, I think Kueue TAS to have a knob to bypass certain pods is more efficient and sustainable.
 
-### Comment by [@islewis](https://github.com/islewis) — 2026-04-28T03:11:30Z
+### 2026-04-28T03:11:30Z · @islewis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4332100000)
 
 +1 on this feature request, this would be incredibly nice to have
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-28T05:29:41Z
+### 2026-04-28T05:29:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4332592154)
 
 @Huang-Wei @islewis thank you for the proposal and bringing the issue to my attention - sorry I somehow missed the recent update / proposal notification.
 
@@ -104,11 +109,11 @@ I think:
 
 Let me know if I'm missing something. If we agree that (2.) is the best option long term, but hard to implement (maybe not so much), then I'm ok with a short-term workaround like in the proposal or (1.) here, but would I would like to make sure we are on the same page with the pros & cons.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-28T05:29:55Z
+### 2026-04-28T05:29:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4332593436)
 
 cc @tenzen-y in case you have some opinion here
 
-### Comment by [@islewis](https://github.com/islewis) — 2026-04-28T16:44:21Z
+### 2026-04-28T16:44:21Z · @islewis commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4337312277)
 
 Thanks for the quick response @mimowo  I agree with your points.
 
@@ -116,7 +121,7 @@ I do not love (1). This shifts the scheduling responsibility from the workload i
 
 (2) is a cleaner separation of concerns, as well as allowing more nuanced behavior with multiple layers of prioritization. “only account for those which have >= priority than the preempting Pod” makes sense, but this would need to also be conditional on the workloads `preemptionPolicy`- without this a workload would run the risk of being admitted but then then failing to place once at kube-scheduler if it had `preemptionPolicy: Never` and could not evict compute that Kueue ignored
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-28T17:34:36Z
+### 2026-04-28T17:34:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4337712901)
 
 @islewis  - thanks for the summary. In particular (2.) is tricky as it requires non-trivial lookup into the Pod's preemptionPolicy - I missed that detail initially. 
 
@@ -128,7 +133,7 @@ The benefits of FG rather than ConfigMap:
 1. we do not commit to maintaining the knob long term, as maybe we can implement (2.) eventually
 2. we could cherrypick the FG, but we tend not to CP APIs
 
-### Comment by [@islewis](https://github.com/islewis) — 2026-04-28T19:11:33Z
+### 2026-04-28T19:11:33Z · @islewis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4338304041)
 
 understood that the original (2) is more complicated than initially expected.
 
@@ -142,7 +147,7 @@ Unlike OP, a more generalizable solution that would allow for an ignoring anythi
 
 How much complexity would it be to make this config non-global, configured at the `ClusterQueue` level? Having multiple configs is a good workaround for not being able to check the incoming workloads `preemptionPolicy`- users could route workloads with different preemption expectations through different queues, each with its own threshold. This is not critical to my specific usecase but I could imagine this being helpful for others
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-28T19:26:51Z
+### 2026-04-28T19:26:51Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4338409474)
 
 > Unlike OP, a more generalizable solution that would allow for an ignoring anything below an arbitrary Priority level would be ideal as our PC values are non negative and non zero. I dont believe this is doable with a FG.
 
@@ -158,7 +163,9 @@ Using the global threshold makes it much simpler because then we can filter out 
 
 EDIT" At this level of complication I would be leaning to implement the fully support of the kube-scheduler's preemptionPolicy.
 
-### Comment by [@Huang-Wei](https://github.com/Huang-Wei) — 2026-04-28T21:37:40Z
+- 2026-04-28T21:23:02Z · @islewis referenced in PR [#10817](https://github.com/kubernetes-sigs/kueue/pull/10817)
+
+### 2026-04-28T21:37:40Z · @Huang-Wei commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4339269426)
 
 > Let me put forward two alternatives I see for discussion:
 > 
@@ -169,7 +176,7 @@ EDIT" At this level of complication I would be leaning to implement the fully su
 
 For (1), I have run it for a while in a prod cluster, it's straightforward and works well (a bit rigid though :))
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-29T04:32:18Z
+### 2026-04-29T04:32:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4340806788)
 
 Thank you for the input. So by (1.) do you mean still a custom commit to exclude a custom annotation? 
 
@@ -179,19 +186,19 @@ Im also thinking that there is another no-code workaround which is to add the ku
 
 If this works it would probably be my short term recommendation. For the long term seems we all agree (2.) is the way to go.
 
-### Comment by [@islewis](https://github.com/islewis) — 2026-04-29T15:52:24Z
+### 2026-04-29T15:52:24Z · @islewis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4345336889)
 
 > add the kueue.x-k8s.io/podset-topology-unconstrained annotation to the nonTas Pods ... If this works it would probably be my short term recommendation. For the long term seems we all agree (2.) is the way to go.
 
 This works well to get us unblocked, thank you both. I am going to close the linked KEP as it sounds like its no longer needed. Very much appreciate the willingness to bounce ideas around.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-29T16:13:11Z
+### 2026-04-29T16:13:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4345491583)
 
 > This works well to get us unblocked, thank you both. I am going to close the linked KEP as it sounds like its no longer needed. Very much appreciate the willingness to bounce ideas around.
 
 Awesome that the workaround works for you, this avoids any work on API we would need to maintain otherwise, even if simple.
 
-### Comment by [@Huang-Wei](https://github.com/Huang-Wei) — 2026-05-01T19:16:44Z
+### 2026-05-01T19:16:44Z · @Huang-Wei commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-4361153013)
 
 > So by (1.) do you mean still a custom commit to exclude a custom annotation?
 
@@ -203,50 +210,25 @@ Yup, I think it works - similar like the idea of "a custom annotation" in (1), b
 
 cc @jzhaojieh
 
-### Comment by [@amy](https://github.com/amy) — 2026-07-19T01:54:58Z
+- 2026-05-01T22:25:54Z · @k8s-ci-robot assigned @amy
+- 2026-07-19T01:48:59Z · @amy referenced in issue [#13148](https://github.com/kubernetes-sigs/kueue/issues/13148)
+
+### 2026-07-19T01:54:58Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-5013741674)
 
 /unassign
 
-### Comment by [@amy](https://github.com/amy) — 2026-07-30T23:11:11Z
+- 2026-07-19T01:55:00Z · @kubernetes-prow unassigned @amy
+- 2026-07-30T23:00:22Z · @amy referenced in issue [#13683](https://github.com/kubernetes-sigs/kueue/issues/13683)
+
+### 2026-07-30T23:11:11Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-5137207974)
 
 To close gap here, created this issue addressing why we needed to create this workaround in the first place: https://github.com/kubernetes-sigs/kueue/issues/13683
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-28T23:14:38Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-28T00:05:03Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-08-03T17:20:18Z · @weaverbot referenced in marin-community/marin issue [#7916](https://github.com/marin-community/marin/issues/7916)
+- 2026-08-03T17:29:32Z · @weaverbot referenced in marin-community/marin PR [#7928](https://github.com/marin-community/marin/pull/7928)
+- 2026-08-13T21:02:44Z · @mcwitt referenced in marin-community/marin issue [#8247](https://github.com/marin-community/marin/issues/8247)
+- 2026-09-04T22:30:19Z · @loom-oa-dev referenced in marin-community/marin issue [#8925](https://github.com/marin-community/marin/issues/8925)
+- 2026-10-28T23:14:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-6483164696)
+- 2026-10-28T23:14:41Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-28T00:05:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-7230633512)
+- 2026-11-28T00:05:05Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

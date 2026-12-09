@@ -1,30 +1,34 @@
-# Issue #6291: Release v0.13.1
-
-**Summary**: Release v0.13.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6291
-
-**Last updated**: 2025-08-01T18:01:05Z
-
+---
+kind: issue
+number: 6291
+title: "Release v0.13.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6291"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-07-30T14:27:47Z
+updated: 2025-08-01T18:01:05Z
+closed: 2025-08-01T18:01:05Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-07-30T14:27:47Z
-- **Updated**: 2025-08-01T18:01:05Z
-- **Closed**: 2025-08-01T18:01:05Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 3
+# Issue #6291: Release v0.13.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [ ] Drop CI Jobs for testing the out-of-support branch:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.13.0`:
@@ -124,19 +127,26 @@ Changes since `v0.13.0`:
 - TAS: Fix a bug that the node failure controller tries to re-schedule Pods on the failure node even after the Node is recovered and reappears (#6347, @pajakd)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T14:36:02Z
+- 2025-07-30T14:27:47Z · @tenzen-y assigned @mimowo
+- 2025-07-30T14:27:48Z · @tenzen-y assigned @tenzen-y
+
+### 2025-07-30T14:36:02Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6291#issuecomment-3136639662)
 
 We decided to release this patch version ~~by bypassing our patch version release policy~~ to fix the https://github.com/kubernetes-sigs/kueue/pull/6283 critical built-in AdmissionChecks rollback problem in case of Eviction.
 
 cc @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T16:07:00Z
+### 2025-08-01T16:07:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6291#issuecomment-3145071251)
 
 LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-01T17:14:27Z
+- 2025-08-01T16:08:50Z · @tenzen-y referenced in PR [#6370](https://github.com/kubernetes-sigs/kueue/pull/6370)
+- 2025-08-01T16:23:08Z · @tenzen-y referenced in PR [#6371](https://github.com/kubernetes-sigs/kueue/pull/6371)
+- 2025-08-01T16:25:21Z · @tenzen-y referenced in kubernetes/k8s.io PR [#8357](https://github.com/kubernetes/k8s.io/pull/8357)
+
+### 2025-08-01T17:14:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6291#issuecomment-3145245766)
 
 I confirmed the release images:
 
@@ -168,3 +178,5 @@ v0.13.1: Pulling from kueue/kueueviz-frontend
 Digest: sha256:114509dbf11606de789fe9b86a1a31288baa4bcbd97d70342a74e9af490c2d03
 Status: Downloaded newer image for registry.k8s.io/kueue/kueueviz-frontend:v0.13.1
 ```
+
+- 2025-08-01T18:01:05Z · @tenzen-y closed this (completed)

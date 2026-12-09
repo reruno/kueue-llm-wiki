@@ -1,31 +1,31 @@
-# Issue #8340: [TAS] TAS unnecessarily reacts on Nodes heartbeats
-
-**Summary**: [TAS] TAS unnecessarily reacts on Nodes heartbeats
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8340
-
-**Last updated**: 2025-12-19T09:06:34Z
-
+---
+kind: issue
+number: 8340
+title: "[TAS] TAS unnecessarily reacts on Nodes heartbeats"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8340"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-12-18T17:32:56Z
+updated: 2025-12-19T09:06:34Z
+closed: 2025-12-19T09:06:34Z
+labels: ["kind/bug", "priority/critical-urgent"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8342]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-12-18T17:32:56Z
-- **Updated**: 2025-12-19T09:06:34Z
-- **Closed**: 2025-12-19T09:06:34Z
-- **Labels**: `kind/bug`, `priority/critical-urgent`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #8340: [TAS] TAS unnecessarily reacts on Nodes heartbeats
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 `checkNodeSchedulingPropertiesChanged`  return `true` if the only difference is a resourceVersion.
@@ -57,8 +57,16 @@ Add UT to `pkg/controller/tas/resource_flavor_test.go`:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:29:20Z
+- 2025-12-18T17:32:57Z · @PBundyra labels: added `kind/bug`
+- 2025-12-18T21:11:55Z · @PBundyra changed the title from "[TAS] TAS unnecessarily reacts onto changes of Nodes' resourceVersion"
+- 2025-12-18T21:23:04Z · @PBundyra referenced in PR [#8342](https://github.com/kubernetes-sigs/kueue/pull/8342)
+
+### 2025-12-19T08:29:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8340#issuecomment-3674087138)
 
 /priority critical-urgent
+
+- 2025-12-19T08:29:23Z · @k8s-ci-robot labels: added `priority/critical-urgent`
+- 2025-12-19T09:06:35Z · @k8s-ci-robot closed this (completed)
+- 2026-01-07T10:20:43Z · @mimowo referenced in issue [#8400](https://github.com/kubernetes-sigs/kueue/issues/8400)

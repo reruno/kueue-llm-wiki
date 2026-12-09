@@ -1,30 +1,31 @@
-# Issue #1641: Pod Groups: when a workload representing group of pods is readmitted then pods are not created
-
-**Summary**: Pod Groups: when a workload representing group of pods is readmitted then pods are not created
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1641
-
-**Last updated**: 2024-01-26T14:32:37Z
-
+---
+kind: issue
+number: 1641
+title: "Pod Groups: when a workload representing group of pods is readmitted then pods are not created"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1641"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-01-25T10:42:53Z
+updated: 2024-01-26T14:32:37Z
+closed: 2024-01-25T13:54:29Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-01-25T10:42:53Z
-- **Updated**: 2024-01-26T14:32:37Z
-- **Closed**: 2024-01-25T13:54:29Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #1641: Pod Groups: when a workload representing group of pods is readmitted then pods are not created
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -169,13 +170,15 @@ This is the example status of the `Terminating` pods:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-25T10:43:08Z
+- 2024-01-25T10:42:53Z · @mimowo labels: added `kind/bug`
+
+### 2024-01-25T10:43:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1909890949)
 
 /cc @alculquicondor
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-25T10:54:40Z
+### 2024-01-25T10:54:40Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1909913354)
 
 IIUC, this is not a bug. This is intended behavior since the external job dispatcher should be responsible for recreating pods.
 
@@ -187,17 +190,17 @@ Also, kueue doesn't implement pod retry policies:
 
 https://github.com/kubernetes-sigs/kueue/tree/main/keps/976-plain-pods#non-goals
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-25T11:59:39Z
+### 2024-01-25T11:59:39Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910040495)
 
 I see, I'm ok to close the Issue if this is indeed the intention, just thought it is worth discussing. the non-goals section does not clarify IMO the behavior on re-admission.
 
 The way I understand "Kueue shouldn't re-implement core functionalities that are already available in the Job API."  is that the dispatcher is responsible for creating replacements of failed pods *while the job is running*. When a job is re-admitted I don't see why we treat pod creation differently than on the first admisison.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-25T12:12:05Z
+### 2024-01-25T12:12:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910081313)
 
 However, if this is the intended behavior, maybe a note in docs / KEP specifically about re-admission would be useful?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-25T13:20:06Z
+### 2024-01-25T13:20:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910208504)
 
 > When a job is re-admitted I don't see why we treat pod creation differently than on the first admission.
 
@@ -207,7 +210,7 @@ Sorry, I'm not sure what you wanted to say. You mean that the kueue should mutat
 
 SGTM. We have a similar description in the Drawbacks section. However, a note in docs / KEP non-goal is also nice to have.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-25T13:38:18Z
+### 2024-01-25T13:38:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910239188)
 
 > You mean that the kueue should mutate the schedulingGate to the evicted pods, right?
 
@@ -218,7 +221,7 @@ So, I would like to extend the non-goals note "Support for advanced Pod retry po
 
 Kueue shouldn't re-implement core functionalities that are already available in the Job API. In particular, it does not recreate failed pods while the workload is running, which also means no pods are created on workload re-admission.". WDYT?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-25T13:47:49Z
+### 2024-01-25T13:47:49Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910254738)
 
 I see. Thank you for the clarifications.
 
@@ -236,7 +239,7 @@ Does it make sense?
 
 Sure, I agree with extending the non-goals note.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-25T13:54:26Z
+### 2024-01-25T13:54:26Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910265375)
 
 > IIUC, In the first admission, the kueue doesn't create any pods.
 
@@ -246,31 +249,18 @@ Right! I sort of missed that, because on the initial run (admission) they are al
 
 EDIT: I will add a small PR to extend the note as a follow up
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-25T13:54:30Z
+- 2024-01-25T13:54:30Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910265512)
+- 2024-01-25T13:54:30Z · @k8s-ci-robot closed this (completed)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1910265375):
-
->> IIUC, In the first admission, the kueue doesn't create any pods.
->
->Right! I sort of missed that, because on the initial run they are always there :) 
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-26T12:05:24Z
+### 2024-01-26T12:05:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1911968679)
 
 > EDIT: I will add a small PR to extend the note as a follow up
 
 Or preferably we can just make sure it is mentioned in the user-facing docs. Here is another issue about "working as intended behavior": https://github.com/kubernetes-sigs/kueue/issues/1648. WDYT?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-26T14:32:36Z
+- 2024-01-26T13:20:02Z · @mimowo referenced in PR [#1653](https://github.com/kubernetes-sigs/kueue/pull/1653)
+
+### 2024-01-26T14:32:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1641#issuecomment-1912161748)
 
 > > EDIT: I will add a small PR to extend the note as a follow up
 > 

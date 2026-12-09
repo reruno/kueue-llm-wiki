@@ -1,31 +1,35 @@
-# Issue #9582: Cluster deletion for kueue populator fails occasionally
-
-**Summary**: Cluster deletion for kueue populator fails occasionally
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9582
-
-**Last updated**: 2026-04-17T16:54:17Z
-
+---
+kind: issue
+number: 9582
+title: "Cluster deletion for kueue populator fails occasionally"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9582"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-27T15:13:37Z
+updated: 2026-04-17T16:54:17Z
+closed: 2026-04-17T16:54:16Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "Sebastianhayashi"]
+mentioned: ["j-skiba", "sebastianhayashi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-27T15:13:37Z
-- **Updated**: 2026-04-17T16:54:17Z
-- **Closed**: 2026-04-17T16:54:16Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #9582: Cluster deletion for kueue populator fails occasionally
 
 ## Description
-
 
 **Which test is flaking?**:
 
 ERROR: failed to delete cluster "kueue-populator-e2e": failed to delete nodes: command "docker rm -f -v kueue-populator-e2e-control-plane" failed with error: exit status 1
-
 
 **Link to failed CI job or steps to reproduce locally**:
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/9580/pull-kueue-populator-test-e2e-main/2027397028140552192
@@ -44,15 +48,18 @@ Kueue populator does no support cluster deletion with retry in https://github.co
 
 We should reuse the cluster deletion retry mechanism, see related PR: https://github.com/kubernetes-sigs/kueue/pull/9577/changes
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-27T15:15:25Z
+- 2026-02-27T15:13:37Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-02-27T15:14:25Z · @mimowo referenced in PR [#9580](https://github.com/kubernetes-sigs/kueue/pull/9580)
+
+### 2026-02-27T15:15:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-3973482746)
 
 cc @Sebastianhayashi would you like to follow up here too? 
 
 cc @j-skiba
 
-### Comment by [@Sebastianhayashi](https://github.com/Sebastianhayashi) — 2026-02-27T15:24:11Z
+### 2026-02-27T15:24:11Z · @Sebastianhayashi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-3973531783)
 
 Thanks for the cc — I can follow up on this.
 
@@ -62,7 +69,7 @@ My current idea is to update [run-e2e.sh](app://-/index.html?hostId=local#) to u
 - treat unknown cluster as success,
 - fail only after max retries.
 
-### Comment by [@Sebastianhayashi](https://github.com/Sebastianhayashi) — 2026-02-27T15:25:51Z
+### 2026-02-27T15:25:51Z · @Sebastianhayashi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-3973539599)
 
 > cc [@Sebastianhayashi](https://github.com/Sebastianhayashi) would you like to follow up here too?
 > 
@@ -72,30 +79,24 @@ This should address the Docker exit-event race seen in the failing log.
 
 Does this scope look good, or would you prefer we factor this through a shared helper instead of implementing it locally in [run-e2e.sh](app://-/index.html?hostId=local#)?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-27T15:37:43Z
+### 2026-02-27T15:37:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-3973602092)
 
 we ceratinly need to commonize the code
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-17T09:32:57Z
+- 2026-02-27T17:10:46Z · @mimowo referenced in issue [#9352](https://github.com/kubernetes-sigs/kueue/issues/9352)
+- 2026-02-28T07:31:01Z · @Sebastianhayashi referenced in PR [#9597](https://github.com/kubernetes-sigs/kueue/pull/9597)
+- 2026-04-04T07:22:11Z · @ShaanveerS referenced in PR [#10288](https://github.com/kubernetes-sigs/kueue/pull/10288)
+
+### 2026-04-17T09:32:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-4266867816)
 
 Another occurrence: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/10556/pull-kueue-populator-test-e2e-release-0-17/2045069220688957440
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-17T16:54:10Z
+- 2026-04-17T09:33:27Z · @mimowo referenced in PR [#10556](https://github.com/kubernetes-sigs/kueue/pull/10556)
+
+### 2026-04-17T16:54:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-4269814884)
 
 /close
 This is likely fixed by https://github.com/kubernetes-sigs/kueue/pull/9597
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-17T16:54:17Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-4269814884):
-
->/close
->This is likely fixed by https://github.com/kubernetes-sigs/kueue/pull/9597
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-17T16:54:16Z · @k8s-ci-robot closed this (completed)
+- 2026-04-17T16:54:17Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9582#issuecomment-4269815839)

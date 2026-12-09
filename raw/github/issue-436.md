@@ -1,27 +1,31 @@
-# Issue #436: helm charts support in installation
-
-**Summary**: helm charts support in installation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/436
-
-**Last updated**: 2023-05-04T16:58:44Z
-
+---
+kind: issue
+number: 436
+title: "helm charts support in installation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/436"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2022-11-24T03:12:44Z
+updated: 2023-05-04T16:58:44Z
+closed: 2023-05-04T16:58:44Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["Gekko0114"]
+participants: ["alculquicondor", "Gekko0114", "kerthcet", "maaft"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [664]
+reactions: 3
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2022-11-24T03:12:44Z
-- **Updated**: 2023-05-04T16:58:44Z
-- **Closed**: 2023-05-04T16:58:44Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@Gekko0114](https://github.com/Gekko0114)
-- **Comments**: 5
+# Issue #436: helm charts support in installation
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -42,27 +46,35 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@maaft](https://github.com/maaft) — 2023-02-15T15:31:13Z
+- 2022-11-24T03:12:44Z · @kerthcet labels: added `kind/feature`
+- 2022-11-24T03:13:06Z · @kerthcet referenced in issue [#425](https://github.com/kubernetes-sigs/kueue/issues/425)
+
+### 2023-02-15T15:31:13Z · @maaft commented · [link](https://github.com/kubernetes-sigs/kueue/issues/436#issuecomment-1431553688)
 
 yes, please
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-15T16:03:41Z
+### 2023-02-15T16:03:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/436#issuecomment-1431605627)
 
 I don't think there is anyone looking at this now. Feel free to take it if you have some experience with helm.
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-03-22T13:33:42Z
+### 2023-03-22T13:33:42Z · @Gekko0114 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/436#issuecomment-1479576354)
 
 Hi @alculquicondor, 
 It seems interesting to me.
 Can I work on this issue?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-22T14:30:47Z
+### 2023-03-22T14:30:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/436#issuecomment-1479674067)
 
 For sure. Don't expect much guidance from my part, as I'm not familiar with helm.
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-03-23T12:52:26Z
+### 2023-03-23T12:52:26Z · @Gekko0114 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/436#issuecomment-1481142248)
 
 Sure. I will try it by myself. Thanks!
 /assign
+
+- 2023-03-23T12:52:27Z · @k8s-ci-robot assigned @Gekko0114
+- 2023-03-28T14:10:19Z · @Gekko0114 referenced in PR [#664](https://github.com/kubernetes-sigs/kueue/pull/664)
+- 2023-05-04T16:58:44Z · @k8s-ci-robot closed this (completed)
+- 2023-10-02T14:28:54Z · @Gekko0114 referenced in kubernetes/org issue [#4496](https://github.com/kubernetes/org/issues/4496)

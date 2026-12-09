@@ -1,23 +1,29 @@
-# Issue #3480: TAS: Add e2e test Job which will have larger strcuture (multiple blocks and racks)
-
-**Summary**: TAS: Add e2e test Job which will have larger strcuture (multiple blocks and racks)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3480
-
-**Last updated**: 2024-11-15T09:58:54Z
-
+---
+kind: issue
+number: 3480
+title: "TAS: Add e2e test Job which will have larger strcuture (multiple blocks and racks)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3480"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-07T12:19:37Z
+updated: 2024-11-15T09:58:54Z
+closed: 2024-11-15T09:58:54Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3538]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-07T12:19:37Z
-- **Updated**: 2024-11-15T09:58:54Z
-- **Closed**: 2024-11-15T09:58:54Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 3
+# Issue #3480: TAS: Add e2e test Job which will have larger strcuture (multiple blocks and racks)
 
 ## Description
 
@@ -38,19 +44,29 @@ This is particularly important as users start report issues: https://github.com/
 This is a follow up discussed under: https://github.com/kubernetes-sigs/kueue/pull/3284
 and captured in the [spreadsheet](https://docs.google.com/spreadsheets/d/1MXCjKZtAfqBTb61bJo46u7jIUqRIlu1NrYj1L8Xz-UU/edit?resourcekey=0-gr1ML2A1Axi8s6Lxr-Zhlw&gid=0#gid=0)
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-07T12:19:58Z
+- 2024-11-07T12:19:37Z · @mimowo labels: added `kind/feature`
+
+### 2024-11-07T12:19:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3480#issuecomment-2462096919)
 
 /assign @mszadkow 
 tentatively
 /cc @mbobrovskyi @tenzen-y
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-11-08T09:05:01Z
+- 2024-11-07T12:20:01Z · @k8s-ci-robot assigned @mszadkow
+- 2024-11-08T08:55:48Z · @mszadkow referenced in PR [#3489](https://github.com/kubernetes-sigs/kueue/pull/3489)
+
+### 2024-11-08T09:05:01Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3480#issuecomment-2464179991)
 
 I assume all of the nodes are part of 1 cluster.
 There other options to consider, but I don't think it's the matter of this issue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-08T09:11:15Z
+### 2024-11-08T09:11:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3480#issuecomment-2464192569)
 
 Yes, one cluster
+
+- 2024-11-14T10:38:40Z · @mszadkow referenced in kubernetes/test-infra PR [#33800](https://github.com/kubernetes/test-infra/pull/33800)
+- 2024-11-14T20:46:37Z · @mszadkow referenced in PR [#3538](https://github.com/kubernetes-sigs/kueue/pull/3538)
+- 2024-11-15T09:58:54Z · @k8s-ci-robot closed this (completed)
+- 2024-11-15T10:05:40Z · @mszadkow referenced in PR [#3542](https://github.com/kubernetes-sigs/kueue/pull/3542)

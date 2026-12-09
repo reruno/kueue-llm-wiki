@@ -1,31 +1,31 @@
-# Issue #2117: It seems like the wrong function is being used when a multiKueueCluster is created
-
-**Summary**: It seems like the wrong function is being used when a multiKueueCluster is created
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2117
-
-**Last updated**: 2024-05-08T18:48:55Z
-
+---
+kind: issue
+number: 2117
+title: "It seems like the wrong function is being used when a multiKueueCluster is created"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2117"
+state: closed
+state_reason: completed
+author: leprode
+author_association: NONE
+created: 2024-05-03T00:45:30Z
+updated: 2024-05-08T18:48:55Z
+closed: 2024-05-08T18:48:55Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["leprode", "trasc"]
+mentioned: ["leprode"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2165]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@leprode](https://github.com/leprode)
-- **Created**: 2024-05-03T00:45:30Z
-- **Updated**: 2024-05-08T18:48:55Z
-- **Closed**: 2024-05-08T18:48:55Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #2117: It seems like the wrong function is being used when a multiKueueCluster is created
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 when a multiKueueCluster is created, the function named **queueReconcileForConfigUsers** is used directly in admissioncheck.go#L270
@@ -48,10 +48,16 @@ https://github.com/kubernetes-sigs/kueue/blob/43e5eb8ee19fe69d3dd3f03c13f4ad46b7
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-08T16:40:26Z
+- 2024-05-03T00:45:30Z · @leprode labels: added `kind/bug`
+
+### 2024-05-08T16:40:26Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2117#issuecomment-2100978870)
 
 Thanks @leprode 
 
 /assign
+
+- 2024-05-08T16:40:28Z · @k8s-ci-robot assigned @trasc
+- 2024-05-08T17:02:43Z · @trasc referenced in PR [#2165](https://github.com/kubernetes-sigs/kueue/pull/2165)
+- 2024-05-08T18:48:55Z · @k8s-ci-robot closed this (completed)

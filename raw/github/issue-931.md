@@ -1,23 +1,29 @@
-# Issue #931: ResourceFlavor nodeLabels not added to .nodeSelector field on Pods
-
-**Summary**: ResourceFlavor nodeLabels not added to .nodeSelector field on Pods
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/931
-
-**Last updated**: 2023-06-29T16:55:11Z
-
+---
+kind: issue
+number: 931
+title: "ResourceFlavor nodeLabels not added to .nodeSelector field on Pods"
+url: "https://github.com/kubernetes-sigs/kueue/issues/931"
+state: closed
+state_reason: completed
+author: jtorrex
+author_association: NONE
+created: 2023-06-29T15:23:34Z
+updated: 2023-06-29T16:55:11Z
+closed: 2023-06-29T16:55:11Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "jtorrex", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@jtorrex](https://github.com/jtorrex)
-- **Created**: 2023-06-29T15:23:34Z
-- **Updated**: 2023-06-29T16:55:11Z
-- **Closed**: 2023-06-29T16:55:11Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #931: ResourceFlavor nodeLabels not added to .nodeSelector field on Pods
 
 ## Description
 
@@ -287,9 +293,11 @@ Karpenter patch to avoid interfering with other namespaces when the cluster down
 
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-29T15:32:18Z
+- 2023-06-29T15:23:34Z · @jtorrex labels: added `kind/bug`
+
+### 2023-06-29T15:32:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/931#issuecomment-1613412106)
 
 It looks like `batch/job` is dropped. Can you update controller_manager_config like this?
 
@@ -329,22 +337,10 @@ integrations:
 +   - "batch/job"
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-29T16:55:07Z
+### 2023-06-29T16:55:07Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/931#issuecomment-1613529917)
 
 /close
 user error :)
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-06-29T16:55:11Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/931#issuecomment-1613529917):
-
->/close
->user error :)
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-06-29T16:55:11Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/931#issuecomment-1613529994)
+- 2023-06-29T16:55:11Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #24: Fix  go lint warnings
-
-**Summary**: Fix  go lint warnings
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/24
-
-**Last updated**: 2022-02-18T23:54:23Z
-
+---
+kind: issue
+number: 24
+title: "Fix  go lint warnings"
+url: "https://github.com/kubernetes-sigs/kueue/issues/24"
+state: closed
+state_reason: completed
+author: "ArangoGutierrez"
+author_association: MEMBER
+created: 2022-02-18T15:47:53Z
+updated: 2022-02-18T23:54:23Z
+closed: 2022-02-18T23:54:23Z
+labels: []
+milestone: null
+assignees: ["ArangoGutierrez"]
+participants: ["ArangoGutierrez"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [32]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ArangoGutierrez](https://github.com/ArangoGutierrez)
-- **Created**: 2022-02-18T15:47:53Z
-- **Updated**: 2022-02-18T23:54:23Z
-- **Closed**: 2022-02-18T23:54:23Z
-- **Labels**: _none_
-- **Assignees**: [@ArangoGutierrez](https://github.com/ArangoGutierrez)
-- **Comments**: 1
+# Issue #24: Fix  go lint warnings
 
 ## Description
 
@@ -66,8 +72,12 @@ pkg/capacity/snapshot_test.go:292:4: SA9003: empty branch (staticcheck)
 make: *** [Makefile:73: ci-lint] Error 1
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-02-18T15:48:03Z
+### 2022-02-18T15:48:03Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/24#issuecomment-1044731098)
 
 /assign
+
+- 2022-02-18T15:48:04Z · @k8s-ci-robot assigned @ArangoGutierrez
+- 2022-02-18T23:18:37Z · @ArangoGutierrez referenced in PR [#32](https://github.com/kubernetes-sigs/kueue/pull/32)
+- 2022-02-18T23:54:23Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #7627: Balanced placement cleanup: consider injecting the code inside the stepping down loop
-
-**Summary**: Balanced placement cleanup: consider injecting the code inside the stepping down loop
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7627
-
-**Last updated**: 2025-12-19T10:35:17Z
-
+---
+kind: issue
+number: 7627
+title: "Balanced placement cleanup: consider injecting the code inside the stepping down loop"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7627"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-13T08:36:42Z
+updated: 2025-12-19T10:35:17Z
+closed: 2025-12-19T10:35:16Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["mimowo", "pajakd"]
+mentioned: ["mwysokin", "pajakd"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-13T08:36:42Z
-- **Updated**: 2025-12-19T10:35:17Z
-- **Closed**: 2025-12-19T10:35:16Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 4
+# Issue #7627: Balanced placement cleanup: consider injecting the code inside the stepping down loop
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,34 +37,27 @@ https://github.com/kubernetes-sigs/kueue/pull/6851#discussion_r2518884113
 
 Reuse of the code for the main structure of the TAS algororithms,
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T08:37:04Z
+- 2025-11-13T08:36:44Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-11-13T08:37:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7627#issuecomment-3526458392)
 
 /assign @pajakd 
 cc @mwysokin 
 tentatively
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-11-17T13:44:19Z
+- 2025-11-13T08:37:07Z · @k8s-ci-robot assigned @pajakd
+- 2025-11-17T11:32:03Z · @pajakd referenced in PR [#7700](https://github.com/kubernetes-sigs/kueue/pull/7700)
+
+### 2025-11-17T13:44:19Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7627#issuecomment-3541904360)
 
 Left https://github.com/kubernetes-sigs/kueue/pull/7700#discussion_r2533740408 for the next follow up
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:35:11Z
+### 2025-12-19T10:35:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7627#issuecomment-3674538032)
 
 /close
 Let's close for now to avoid distraction. We can do the follow up refactor when this becomes needed.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-19T10:35:17Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7627#issuecomment-3674538032):
-
->/close
->Let's close for now to avoid distraction. We can do the follow up refactor when this becomes needed.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-19T10:35:16Z · @k8s-ci-robot closed this (completed)
+- 2025-12-19T10:35:17Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7627#issuecomment-3674538407)

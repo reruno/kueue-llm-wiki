@@ -1,30 +1,31 @@
-# Issue #9608: Flaky E2E Test: End To End Suite: kindest/node:v1.32.8: [It] AppWrapper Should admit Workload for Job
-
-**Summary**: Flaky E2E Test: End To End Suite: kindest/node:v1.32.8: [It] AppWrapper Should admit Workload for Job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9608
-
-**Last updated**: 2026-03-02T10:02:15Z
-
+---
+kind: issue
+number: 9608
+title: "Flaky E2E Test: End To End Suite: kindest/node:v1.32.8: [It] AppWrapper Should admit Workload for Job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9608"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-03-02T05:29:44Z
+updated: 2026-03-02T10:02:15Z
+closed: 2026-03-02T10:02:15Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9620]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-03-02T05:29:44Z
-- **Updated**: 2026-03-02T10:02:15Z
-- **Closed**: 2026-03-02T10:02:15Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 2
+# Issue #9608: Flaky E2E Test: End To End Suite: kindest/node:v1.32.8: [It] AppWrapper Should admit Workload for Job
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -53,9 +54,11 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluster/appwr
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-02T08:51:22Z
+- 2026-03-02T05:29:45Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+
+### 2026-03-02T08:51:22Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9608#issuecomment-3982997613)
 
 The namespace was `appwrapper-e2e-bl64j` 
 
@@ -75,6 +78,10 @@ The Pod is using the `agnhost` image, using `BehaviorExitFast`, so decreasing th
 
 However, it is only using 100m CPU. I think we observed similar e2e failures in the past for agnhost. So I propose here to also bump the requests to 200m (at least).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-02T08:56:31Z
+### 2026-03-02T08:56:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9608#issuecomment-3983020619)
 
 /assign
+
+- 2026-03-02T08:56:33Z · @k8s-ci-robot assigned @mimowo
+- 2026-03-02T08:56:39Z · @mimowo referenced in PR [#9620](https://github.com/kubernetes-sigs/kueue/pull/9620)
+- 2026-03-02T10:02:15Z · @k8s-ci-robot closed this (completed)

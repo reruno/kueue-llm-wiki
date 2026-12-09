@@ -1,23 +1,29 @@
-# Issue #9287: ReplicaRole is misreported by some components or not reported at all in logs
-
-**Summary**: ReplicaRole is misreported by some components or not reported at all in logs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9287
-
-**Last updated**: 2026-02-24T10:25:38Z
-
+---
+kind: issue
+number: 9287
+title: "ReplicaRole is misreported by some components or not reported at all in logs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9287"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-16T13:32:40Z
+updated: 2026-02-24T10:25:38Z
+closed: 2026-02-24T10:25:38Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["gabesaba", "IrvingMg", "mimowo"]
+mentioned: ["irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9445]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-16T13:32:40Z
-- **Updated**: 2026-02-24T10:25:38Z
-- **Closed**: 2026-02-24T10:25:38Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 3
+# Issue #9287: ReplicaRole is misreported by some components or not reported at all in logs
 
 ## Description
 
@@ -36,16 +42,25 @@ ReplicaRole should be reported consistently for all components.
 
 In our e2e tests: https://storage.googleapis.com/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-main-1-35/2023256437978828800/artifacts/run-test-e2e-singlecluster-1.35.0/kind-worker2/pods/kueue-system_kueue-controller-manager-699d8b5d8d-hwmq2_cdc3138a-daa4-4a7c-b434-d44f3b5de854/manager/0.log
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-16T13:32:47Z
+- 2026-02-16T13:32:41Z · @mimowo labels: added `kind/bug`
+
+### 2026-02-16T13:32:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9287#issuecomment-3908526681)
 
 cc @IrvingMg
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-16T15:10:29Z
+### 2026-02-16T15:10:29Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9287#issuecomment-3908997608)
 
 /assign
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-02-17T11:08:28Z
+- 2026-02-16T15:10:31Z · @k8s-ci-robot assigned @IrvingMg
+- 2026-02-17T10:56:42Z · @mimowo referenced in issue [#9314](https://github.com/kubernetes-sigs/kueue/issues/9314)
+
+### 2026-02-17T11:08:28Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9287#issuecomment-3914024506)
 
 1 and 3 are the same, as they share the same `ctx`
+
+- 2026-02-23T17:01:31Z · @IrvingMg referenced in PR [#9429](https://github.com/kubernetes-sigs/kueue/pull/9429)
+- 2026-02-24T09:43:12Z · @IrvingMg referenced in PR [#9445](https://github.com/kubernetes-sigs/kueue/pull/9445)
+- 2026-02-24T10:25:38Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,33 @@
-# Issue #8867: chore: add sohankunkerkar as reviewer
-
-**Summary**: chore: add sohankunkerkar as reviewer
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8867
-
-**Last updated**: 2026-01-28T21:55:22Z
-
+---
+kind: issue
+number: 8867
+title: "chore: add sohankunkerkar as reviewer"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8867"
+state: closed
+state_reason: completed
+author: sohankunkerkar
+author_association: MEMBER
+created: 2026-01-28T21:53:49Z
+updated: 2026-01-28T21:55:22Z
+closed: 2026-01-28T21:55:22Z
+labels: []
+milestone: null
+assignees: []
+participants: ["sohankunkerkar"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Created**: 2026-01-28T21:53:49Z
-- **Updated**: 2026-01-28T21:55:22Z
-- **Closed**: 2026-01-28T21:55:22Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #8867: chore: add sohankunkerkar as reviewer
 
 ## Description
 
- #### What type of PR is this?                                                                                                                                              
+#### What type of PR is this?                                                                                                                                              
   /kind documentation                                                                                                                                                        
                                                                                                                                                                              
   #### What this PR does / why we need it:                                                                                                                                   
@@ -54,3 +60,7 @@
 ```release-note                                                                                                                                                            
   NONE                                                                                                                                                                       
 ```
+
+## Timeline
+
+- 2026-01-28T21:55:22Z · @sohankunkerkar closed this (completed)

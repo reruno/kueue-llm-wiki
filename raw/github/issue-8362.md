@@ -1,31 +1,31 @@
-# Issue #8362: KueuePopulator lock for helm charts complicates the release steps
-
-**Summary**: KueuePopulator lock for helm charts complicates the release steps
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8362
-
-**Last updated**: 2025-12-19T14:20:41Z
-
+---
+kind: issue
+number: 8362
+title: "KueuePopulator lock for helm charts complicates the release steps"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8362"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-19T10:53:48Z
+updated: 2025-12-19T14:20:41Z
+closed: 2025-12-19T14:20:41Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["j-skiba", "mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8369]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-19T10:53:48Z
-- **Updated**: 2025-12-19T14:20:41Z
-- **Closed**: 2025-12-19T14:20:41Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #8362: KueuePopulator lock for helm charts complicates the release steps
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -45,7 +45,6 @@ make: *** [Makefile:317: helm-chart-package] Error 1
 ```
 and I need to manually remove the Chart.lock file
 
-
 **What you expected to happen**:
 
 No need to manually remove it
@@ -54,9 +53,15 @@ No need to manually remove it
 
 Follow the release steps.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:54:03Z
+- 2025-12-19T10:53:49Z · @mimowo labels: added `kind/bug`
+
+### 2025-12-19T10:54:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8362#issuecomment-3674594474)
 
 /priority important-soon
 cc @mbobrovskyi @j-skiba
+
+- 2025-12-19T10:54:05Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2025-12-19T13:24:22Z · @mbobrovskyi referenced in PR [#8369](https://github.com/kubernetes-sigs/kueue/pull/8369)
+- 2025-12-19T14:20:42Z · @k8s-ci-robot closed this (completed)

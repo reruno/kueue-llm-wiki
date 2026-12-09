@@ -1,31 +1,31 @@
-# Issue #1663: Fleky multikueue E2E tests
-
-**Summary**: Fleky multikueue E2E tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1663
-
-**Last updated**: 2024-02-05T10:24:32Z
-
+---
+kind: issue
+number: 1663
+title: "Fleky multikueue E2E tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1663"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-01-29T10:41:43Z
+updated: 2024-02-05T10:24:32Z
+closed: 2024-02-05T10:24:30Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["tenzen-y", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-01-29T10:41:43Z
-- **Updated**: 2024-02-05T10:24:32Z
-- **Closed**: 2024-02-05T10:24:30Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #1663: Fleky multikueue E2E tests
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -62,17 +62,23 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-29T10:41:49Z
+- 2024-01-29T10:41:43Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-01-29T10:41:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1663#issuecomment-1914421691)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-29T10:42:55Z
+- 2024-01-29T10:41:52Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-01-29T10:42:55Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1663#issuecomment-1914423578)
 
 cc: @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-05T10:24:25Z
+- 2024-01-29T10:43:12Z · @tenzen-y referenced in PR [#1662](https://github.com/kubernetes-sigs/kueue/pull/1662)
+
+### 2024-02-05T10:24:25Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1663#issuecomment-1926657581)
 
 /close
 
@@ -80,20 +86,5 @@ This happened because out of the two replicas of kueue-controller-manager the on
 
 However the way we wait for kueue to be ready has changed in #1674
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-02-05T10:24:30Z
-
-@trasc: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1663#issuecomment-1926657581):
-
->/close
->
->This happened because out of the two replicas of kueue-controller-manager the one that is not the leader finished seting up the certificates and is able to perform the webhook actions (including adding RF finalizers), but the leader is still waiting for the certificate generation hence is unable to remove the RF finalizers.
->
->However the way we wait for kueue to be ready has changed in #1674
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-02-05T10:24:30Z · @k8s-ci-robot (bot): @trasc: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1663#issuecomment-1926657904)
+- 2024-02-05T10:24:30Z · @k8s-ci-robot closed this (completed)

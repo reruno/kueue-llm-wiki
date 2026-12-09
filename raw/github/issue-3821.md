@@ -1,23 +1,29 @@
-# Issue #3821: Use kueue.x-k8s.io/resource-in-use finalizer for Topology
-
-**Summary**: Use kueue.x-k8s.io/resource-in-use finalizer for Topology
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3821
-
-**Last updated**: 2024-12-13T17:30:28Z
-
+---
+kind: issue
+number: 3821
+title: "Use kueue.x-k8s.io/resource-in-use finalizer for Topology"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3821"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-12-12T08:55:47Z
+updated: 2024-12-13T17:30:28Z
+closed: 2024-12-13T17:30:28Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3824]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-12T08:55:47Z
-- **Updated**: 2024-12-13T17:30:28Z
-- **Closed**: 2024-12-13T17:30:28Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #3821: Use kueue.x-k8s.io/resource-in-use finalizer for Topology
 
 ## Description
 
@@ -39,16 +45,22 @@ Now, the Topology can be deleted.
 
 Here is the analogous code handing the finalizer for ResourceFlavors: https://github.com/kubernetes-sigs/kueue/blob/e544dc8a447abfafb471886f9390af0a303b24d5/pkg/controller/core/resourceflavor_controller.go#L83-L108
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-12T08:55:59Z
+- 2024-12-12T08:55:47Z · @mimowo labels: added `kind/bug`
+
+### 2024-12-12T08:55:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3821#issuecomment-2538250129)
 
 cc @PBundyra @mbobrovskyi @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-12T08:56:31Z
+### 2024-12-12T08:56:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3821#issuecomment-2538251301)
 
 cc @mwysokin
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-12T09:00:31Z
+### 2024-12-12T09:00:31Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3821#issuecomment-2538261035)
 
 /assign
+
+- 2024-12-12T09:00:34Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-12-12T15:47:39Z · @mbobrovskyi referenced in PR [#3824](https://github.com/kubernetes-sigs/kueue/pull/3824)
+- 2024-12-13T17:30:28Z · @k8s-ci-robot closed this (completed)

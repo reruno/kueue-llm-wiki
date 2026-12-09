@@ -1,23 +1,29 @@
-# Issue #7194: pull-kueue-test-integration-extended-main flakes with "unable to create CRD "workloadpriorityclasses.kueue.x-k8s.io"
-
-**Summary**: pull-kueue-test-integration-extended-main flakes with "unable to create CRD "workloadpriorityclasses.kueue.x-k8s.io"
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7194
-
-**Last updated**: 2026-03-19T12:50:11Z
-
+---
+kind: issue
+number: 7194
+title: "pull-kueue-test-integration-extended-main flakes with \"unable to create CRD \"workloadpriorityclasses.kueue.x-k8s.io\""
+url: "https://github.com/kubernetes-sigs/kueue/issues/7194"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-07T14:02:11Z
+updated: 2026-03-19T12:50:11Z
+closed: 2026-03-19T12:50:09Z
+labels: ["kind/bug", "lifecycle/stale", "kind/flake", "priority/important-longterm"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-07T14:02:11Z
-- **Updated**: 2026-03-19T12:50:11Z
-- **Closed**: 2026-03-19T12:50:09Z
-- **Labels**: `kind/bug`, `lifecycle/stale`, `kind/flake`, `priority/important-longterm`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #7194: pull-kueue-test-integration-extended-main flakes with "unable to create CRD "workloadpriorityclasses.kueue.x-k8s.io"
 
 ## Description
 
@@ -75,48 +81,24 @@ In [BeforeSuite] at: /home/prow/go/src/sigs.k8s.io/kueue/vendor/github.com/onsi/
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:46:57Z
+- 2025-10-07T14:02:12Z · @mimowo labels: added `kind/bug`
+- 2025-10-07T14:02:13Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-10-07T14:02:25Z · @mimowo referenced in PR [#7157](https://github.com/kubernetes-sigs/kueue/pull/7157)
+
+### 2025-12-19T10:46:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7194#issuecomment-3674574134)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T12:48:19Z
+- 2025-12-19T10:46:59Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T12:48:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7194#issuecomment-4089901360)
+- 2026-03-19T12:48:21Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-19T12:50:03Z
+### 2026-03-19T12:50:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7194#issuecomment-4089910211)
 
 /close
 Looks like weird one off. I haven't seen it repeat. The logs are already gone. Let's open a new one if this repeats.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-19T12:50:11Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7194#issuecomment-4089910211):
-
->/close
->Looks like weird one off. I haven't seen it repeat. The logs are already gone. Let's open a new one if this repeats.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-03-19T12:50:10Z · @k8s-ci-robot closed this (completed)
+- 2026-03-19T12:50:11Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7194#issuecomment-4089910815)

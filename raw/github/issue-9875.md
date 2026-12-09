@@ -1,23 +1,29 @@
-# Issue #9875: [Failing - Test]: periodic link checker is failing
-
-**Summary**: [Failing - Test]: periodic link checker is failing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9875
-
-**Last updated**: 2026-03-31T07:42:15Z
-
+---
+kind: issue
+number: 9875
+title: "[Failing - Test]: periodic link checker is failing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9875"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2026-03-14T13:47:51Z
+updated: 2026-03-31T07:42:15Z
+closed: 2026-03-31T07:42:15Z
+labels: []
+milestone: null
+assignees: ["kannon92", "my-git9"]
+participants: ["kannon92", "mimowo", "my-git9"]
+mentioned: ["kannon92", "my-git9"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9967]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2026-03-14T13:47:51Z
-- **Updated**: 2026-03-31T07:42:15Z
-- **Closed**: 2026-03-31T07:42:15Z
-- **Labels**: _none_
-- **Assignees**: [@kannon92](https://github.com/kannon92), [@my-git9](https://github.com/my-git9)
-- **Comments**: 7
+# Issue #9875: [Failing - Test]: periodic link checker is failing
 
 ## Description
 
@@ -36,17 +42,20 @@ ERROR: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is th
 make: *** [Makefile-verify.mk:231: verify-website-links] Error 1
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-16T20:53:15Z
+- 2026-03-14T13:51:46Z · @kannon92 referenced in kubernetes/test-infra PR [#36393](https://github.com/kubernetes/test-infra/pull/36393)
+- 2026-03-14T13:54:24Z · @kannon92 referenced in kubernetes/test-infra PR [#36658](https://github.com/kubernetes/test-infra/pull/36658)
+
+### 2026-03-16T20:53:15Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9875#issuecomment-4070529020)
 
 test-infra PR merged but going to wait to confirm this is fixed before close.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-17T08:24:05Z
+### 2026-03-17T08:24:05Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9875#issuecomment-4073177245)
 
 Now the analysis is running, but we have some links broken: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-verify-website-links-main/2033729906109583360
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-17T08:24:41Z
+### 2026-03-17T08:24:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9875#issuecomment-4073180302)
 
 ```
 URL        `docs/tasks/run/multikueue/statefulset'
@@ -82,15 +91,17 @@ Stopped checking at 2026-03-17 02:24:54+000 (3 minutes, 8 seconds)
 make: *** [Makefile-verify.mk:231: verify-website-links] Error 1
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-17T08:24:51Z
+### 2026-03-17T08:24:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9875#issuecomment-4073181089)
 
 @kannon92 would you like to fix those?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-17T20:06:45Z
+### 2026-03-17T20:06:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9875#issuecomment-4077695115)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-17T20:20:51Z
+- 2026-03-17T20:06:47Z · @k8s-ci-robot assigned @kannon92
+
+### 2026-03-17T20:20:51Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9875#issuecomment-4077768205)
 
 Looking at this, I'm not sure the answer is that easy to fix.
 
@@ -98,6 +109,10 @@ I don't see a translated doc for leaderworkerset or statefulset.
 
 cc @my-git9
 
-### Comment by [@my-git9](https://github.com/my-git9) — 2026-03-18T01:49:40Z
+### 2026-03-18T01:49:40Z · @my-git9 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9875#issuecomment-4079092435)
 
 /assign
+
+- 2026-03-18T01:49:44Z · @k8s-ci-robot assigned @my-git9
+- 2026-03-18T01:53:46Z · @my-git9 referenced in PR [#9967](https://github.com/kubernetes-sigs/kueue/pull/9967)
+- 2026-03-31T07:42:15Z · @k8s-ci-robot closed this (completed)

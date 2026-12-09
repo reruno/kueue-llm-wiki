@@ -1,23 +1,29 @@
-# Issue #5477: Investigate and fix if there is a bug when workload is evicted in CQ using AdmissionCheckStrategy
-
-**Summary**: Investigate and fix if there is a bug when workload is evicted in CQ using AdmissionCheckStrategy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5477
-
-**Last updated**: 2025-10-03T16:47:48Z
-
+---
+kind: issue
+number: 5477
+title: "Investigate and fix if there is a bug when workload is evicted in CQ using AdmissionCheckStrategy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5477"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-03T13:48:23Z
+updated: 2025-10-03T16:47:48Z
+closed: 2025-10-03T16:47:47Z
+labels: []
+milestone: null
+assignees: ["olekzabl"]
+participants: ["mbobrovskyi", "mimowo", "olekzabl", "PBundyra"]
+mentioned: ["mbobrovskyi", "mimowo", "olekzabl", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 22
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-03T13:48:23Z
-- **Updated**: 2025-10-03T16:47:48Z
-- **Closed**: 2025-10-03T16:47:47Z
-- **Labels**: _none_
-- **Assignees**: [@olekzabl](https://github.com/olekzabl)
-- **Comments**: 22
+# Issue #5477: Investigate and fix if there is a bug when workload is evicted in CQ using AdmissionCheckStrategy
 
 ## Description
 
@@ -35,9 +41,12 @@ However, if "wl1" is finished in the meanwhile, then "wl2" will be requeued and 
 
 Part of the task is to repro the scenario on a real cluster on in integration tests. If this is confirmed, then probably the best way of fixing is to reset the entire `status.admissionChecks` on eviction. To be determined.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-03T13:50:17Z
+- 2025-06-03T13:48:31Z · @mimowo changed the title from "Investigate if there is an issue when workload is evicted in CQ using AdmissionCheckStrategy"
+- 2025-06-03T13:48:39Z · @mimowo changed the title from "Investigate and fix if there is an issue when workload is evicted in CQ using AdmissionCheckStrategy"
+
+### 2025-06-03T13:50:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-2935352451)
 
 This might be affecting in particular users using the setup for TAS as fixed in https://github.com/kubernetes-sigs/kueue/pull/5426.
 
@@ -45,54 +54,44 @@ However, the issue seems to be outside of TAS scope, and more related to Admissi
 
 cc @mbobrovskyi @PBundyra
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-03T14:38:06Z
+### 2025-06-03T14:38:06Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-2935636480)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-01T14:41:34Z
+- 2025-06-03T14:38:07Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-09-01T14:41:34Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3242618374)
+- 2025-09-01T14:41:36Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-02T12:33:41Z
+### 2025-09-02T12:33:41Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3245134052)
 
 /remove-lifecycle stale
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-09T10:54:38Z
+- 2025-09-02T12:33:44Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-09-09T10:54:38Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3270135731)
 
 @mbobrovskyi Are you (or have you been) working on this? Would it be fine for you if I took it?
 
 (I'm in a group onboarding into Kueue, and we got a list of "suitable starting tasks", including this one on the condition that it's ok for you to hand it over - that's why I'm asking).
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-09T11:28:50Z
+### 2025-09-09T11:28:50Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3270261047)
 
 Yes, please, take a look at it.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-09T11:29:13Z
+### 2025-09-09T11:29:13Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3270262406)
 
 /unassign
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-09T13:59:09Z
+- 2025-09-09T11:29:15Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2025-09-09T13:59:09Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3270876064)
 
 Thank you!
 /assign
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-18T11:30:52Z
+- 2025-09-09T13:59:11Z · @k8s-ci-robot assigned @olekzabl
+
+### 2025-09-18T11:30:52Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3306955131)
 
 Status update:
 
@@ -128,7 +127,7 @@ Initial findings:
 
     I'm mentioning this here in case someone could know right away what this may be about.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-19T22:27:46Z
+### 2025-09-19T22:27:46Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3314024289)
 
 Updates on the issue described in point 2 in my previous comment:
 
@@ -153,7 +152,7 @@ Updates on the issue described in point 2 in my previous comment:
 At this point, it seems like an issue with Kueue (unless it can be attributed to some "deeper" K8s component).
 So I am planning to file it separately - though first I'd like to try to better identify the "minimal repro scenario".
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-22T09:42:33Z
+### 2025-09-22T09:42:33Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3317859242)
 
 Quick update on the observed validation error:
 
@@ -169,7 +168,7 @@ My next planned steps:
 - Do _not_ attempt to debug this any further.
 - File a new issue describing what I know, and what are the obstacles in debugging this.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-22T11:01:22Z
+### 2025-09-22T11:01:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3318254103)
 
 @olekzabl thank you for investigating the issue wrt the error handling of ACs. 
 
@@ -181,7 +180,7 @@ From the investigation points you raised:
 
 cc @PBundyra who is also pretty familiar with ACs
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-22T12:36:16Z
+### 2025-09-22T12:36:16Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3318751305)
 
 Thank you for your reponse. Some comments:
 
@@ -205,7 +204,7 @@ Today, I updated my branch with specific checks "where it fails if it does", and
 In other words, from the user's perspective, it's a **deadlock** - wl2 never gets scheduled, and wl1 has its original Pods killed but the new Pods also never get scheduled on the new flavor. \
 And that is also what I observed on a real cluster.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-22T15:37:53Z
+### 2025-09-22T15:37:53Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3319792470)
 
 An improved collection of test cases: [link](https://github.com/olekzabl/kueue/blob/38eef366ed6a3e6b64b08ab8c9800abc20d5cca3/test/integration/singlecluster/controller/admissionchecks/provisioning/provisioning_test.go#L1848-L1977).
 
@@ -214,18 +213,20 @@ Detaching AdmissionChecks from the scenario seems to remove the error.
 
 Next step: file a new issue, documenting this test, real repro steps, and where I ended up debugging.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-23T10:28:03Z
+### 2025-09-23T10:28:03Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3323389095)
 
 Hi @olekzabl, thanks for the tremendous work. Do you have any findings on why removing AdmissionChecks from the scenario seems to remove the error? I think this is crucial to find out what are the next steps
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-24T21:56:26Z
+- 2025-09-24T21:55:59Z · @olekzabl referenced in issue [#6966](https://github.com/kubernetes-sigs/kueue/issues/6966)
+
+### 2025-09-24T21:56:26Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3330838752)
 
 The "spin-off" issue (validation error) discussed in a few comments above has been reported separately, as issue #6966.
 I propose to continue all discussions on it there (it already has more context).
 
 (In particular, @PBundyra I'm assuming your question just above is about this, so I [replied](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3330837643) to it there).
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-24T22:40:03Z
+### 2025-09-24T22:40:03Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3330929574)
 
 Coming back to the original topic of this issue:
 
@@ -272,7 +273,7 @@ My answer is that:
   will return `nil, true`. 
   This means we'll enter the `if` in line 491 and clear `Status.AdmissionChecks` in line 493.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-24T22:51:36Z
+### 2025-09-24T22:51:36Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3330951743)
 
 Summing up - the _ultimate outcome_ is as intended, but an inconsistent state may exist _temporarily_. \
 I don't have a good understanding how bad that could be.
@@ -288,30 +289,21 @@ FTR, from a conversation with @mimowo and @PBundyra I understood that, once my i
 So my next step is to send the integration test PR. \
 (And then, I may need advice on how to further handle this ticket).
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-25T08:52:14Z
+### 2025-09-25T08:52:14Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3332942837)
 
 Thank you @olekzabl, this is an excellent investigation and the analysis here: https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3330929574 makes perfect sense to me
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-25T15:13:56Z
+- 2025-09-25T14:35:13Z · @olekzabl referenced in PR [#7010](https://github.com/kubernetes-sigs/kueue/pull/7010)
+
+### 2025-09-25T15:13:56Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3334672489)
 
 Update: the integration test has been sent out for review (as #7010 ).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-03T16:47:42Z
+### 2025-10-03T16:47:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3366423001)
 
 /close
 This can be already close as the PR with the test is merged. It turned out all good but uncovered another related problem https://github.com/kubernetes-sigs/kueue/issues/6966
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-03T16:47:48Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3366423001):
-
->/close
->This can be already close as the PR with the test is merged. It turned out all good but uncovered another related problem https://github.com/kubernetes-sigs/kueue/issues/6966 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-03T16:47:47Z · @k8s-ci-robot closed this (completed)
+- 2025-10-03T16:47:48Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5477#issuecomment-3366423240)
+- 2025-11-12T23:57:40Z · @olekzabl referenced in kubernetes/org issue [#5977](https://github.com/kubernetes/org/issues/5977)

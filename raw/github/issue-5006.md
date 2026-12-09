@@ -1,23 +1,29 @@
-# Issue #5006: Document Cohorts
-
-**Summary**: Document Cohorts
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5006
-
-**Last updated**: 2025-08-04T08:17:26Z
-
+---
+kind: issue
+number: 5006
+title: "Document Cohorts"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5006"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-04-16T12:32:31Z
+updated: 2025-08-04T08:17:26Z
+closed: 2025-08-04T08:17:25Z
+labels: ["lifecycle/stale", "kind/cleanup"]
+milestone: null
+assignees: ["gabesaba"]
+participants: ["gabesaba", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-04-16T12:32:31Z
-- **Updated**: 2025-08-04T08:17:26Z
-- **Closed**: 2025-08-04T08:17:25Z
-- **Labels**: `lifecycle/stale`, `kind/cleanup`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba)
-- **Comments**: 4
+# Issue #5006: Document Cohorts
 
 ## Description
 
@@ -26,49 +32,23 @@
 - [x] Describe Hierarchical Cohorts
 - [x] Describe FairSharing within Hierarchical Cohorts
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-04-16T12:32:36Z
+- 2025-04-16T12:32:31Z · @gabesaba labels: added `kind/cleanup`
+
+### 2025-04-16T12:32:36Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5006#issuecomment-2809441565)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-03T08:55:34Z
+- 2025-04-16T12:32:38Z · @k8s-ci-robot assigned @gabesaba
+- 2025-04-17T09:09:51Z · @gabesaba referenced in PR [#5033](https://github.com/kubernetes-sigs/kueue/pull/5033)
+- 2025-08-03T08:55:34Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5006#issuecomment-3148266444)
+- 2025-08-03T08:55:36Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-04T08:17:21Z
+### 2025-08-04T08:17:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5006#issuecomment-3149591980)
 
 Done: https://kueue.sigs.k8s.io/docs/concepts/cohort/#hierarchical-cohorts
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-04T08:17:26Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5006#issuecomment-3149591980):
-
->Done: https://kueue.sigs.k8s.io/docs/concepts/cohort/#hierarchical-cohorts
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-04T08:17:25Z · @k8s-ci-robot closed this (completed)
+- 2025-08-04T08:17:26Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5006#issuecomment-3149592239)

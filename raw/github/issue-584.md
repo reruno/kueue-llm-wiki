@@ -1,23 +1,29 @@
-# Issue #584: Use logo in website
-
-**Summary**: Use logo in website
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/584
-
-**Last updated**: 2023-05-08T14:27:29Z
-
+---
+kind: issue
+number: 584
+title: "Use logo in website"
+url: "https://github.com/kubernetes-sigs/kueue/issues/584"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-02-17T18:34:42Z
+updated: 2023-05-08T14:27:29Z
+closed: 2023-05-08T14:27:28Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-02-17T18:34:42Z
-- **Updated**: 2023-05-08T14:27:29Z
-- **Closed**: 2023-05-08T14:27:28Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #584: Use logo in website
 
 ## Description
 
@@ -29,78 +35,46 @@ https://github.com/kubernetes/steering/issues/264
 
 Voting form: https://forms.gle/dXMjtJB37VaBwDeb8 (join https://groups.google.com/a/kubernetes.io/g/wg-batch to be able to vote)
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-19T14:51:02Z
+- 2023-02-17T18:34:42Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-02-19T14:51:02Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1436008847)
 
 Voted +1
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-03T08:41:38Z
+### 2023-05-03T08:41:38Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1532654151)
 
 We do have a logo now.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-03T08:41:43Z
+- 2023-05-03T08:41:42Z · @k8s-ci-robot closed this (completed)
+- 2023-05-03T08:41:43Z · @k8s-ci-robot (bot): @kerthcet: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1532654245)
 
-@kerthcet: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1532654151):
-
->We do have a logo now.
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-03T08:43:03Z
+### 2023-05-03T08:43:03Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1532655788)
 
 /reopen
 We should update it to the website.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-03T08:43:07Z
+- 2023-05-03T08:43:07Z · @k8s-ci-robot (bot): @kerthcet: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1532655859)
+- 2023-05-03T08:43:07Z · @k8s-ci-robot reopened this
 
-@kerthcet: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1532655788):
-
->/reopen
->We should update it to the website.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-03T12:14:14Z
+### 2023-05-03T12:14:14Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1532920475)
 
 I'm waiting for a csv from CNCF
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-03T13:10:17Z
+### 2023-05-03T13:10:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1533006101)
 
 it's there https://github.com/cncf/artwork/blob/master/projects/kueue/icon/color/kueue-icon-color.svg
 
 /retitle Use logo in website
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-08T14:27:24Z
+- 2023-05-03T13:10:18Z · @k8s-ci-robot changed the title from "Choose a logo"
+
+### 2023-05-08T14:27:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1538455874)
 
 /close
 in favor of #747
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-08T14:27:28Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1538455874):
-
->/close
->in favor of #747
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-05-08T14:27:28Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/584#issuecomment-1538455977)
+- 2023-05-08T14:27:28Z · @k8s-ci-robot closed this (completed)

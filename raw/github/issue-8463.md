@@ -1,30 +1,31 @@
-# Issue #8463: integration multikueue tests suite is flaking
-
-**Summary**: integration multikueue tests suite is flaking
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8463
-
-**Last updated**: 2026-05-11T07:25:57Z
-
+---
+kind: issue
+number: 8463
+title: "integration multikueue tests suite is flaking"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8463"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-08T08:09:16Z
+updated: 2026-05-11T07:25:57Z
+closed: 2026-05-11T07:25:56Z
+labels: ["kind/bug", "priority/important-soon", "kind/flake", "lifecycle/rotten"]
+milestone: null
+assignees: ["skools-here"]
+participants: ["mbobrovskyi", "mimowo", "mszadkow", "skools-here"]
+mentioned: ["mbobrovskyi", "mszadkow", "mykysha", "skools-here"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-08T08:09:16Z
-- **Updated**: 2026-05-11T07:25:57Z
-- **Closed**: 2026-05-11T07:25:56Z
-- **Labels**: `kind/bug`, `priority/important-soon`, `kind/flake`, `lifecycle/rotten`
-- **Assignees**: [@skools-here](https://github.com/skools-here)
-- **Comments**: 12
+# Issue #8463: integration multikueue tests suite is flaking
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 don't know
@@ -59,102 +60,63 @@ make: *** [Makefile-test.mk:90: test-multikueue-integration] Error 1
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T08:09:57Z
+- 2026-01-08T08:09:17Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-01-08T08:09:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3722672002)
 
 cc @mszadkow @mbobrovskyi who may have investigated similar issues with the integration tests in the past (no test errors, but suite failing)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T08:12:22Z
+### 2026-01-08T08:12:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3722693834)
 
 /priority important-soon
 
-### Comment by [@skools-here](https://github.com/skools-here) — 2026-01-08T14:27:40Z
+- 2026-01-08T08:12:24Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-08T14:27:40Z · @skools-here commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3724125237)
 
 I’ve looked into this and the flakiness seems to come from aggressive shared timeouts in the multikueue integration test utilities. In CI, controller startup and cross-cluster reconciliation can exceed the current limits. I’m planning to propose a fix by increasing the common test timeouts to make the suite deterministic. I’ll open a PR shortly.
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T14:42:27Z
+- 2026-01-08T14:27:42Z · @k8s-ci-robot assigned @skools-here
+
+### 2026-01-08T14:42:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3724187549)
 
 @skools-here this looks promising. If this is indeed due to aggressive timeout, then we should be able to confirm the hypothesis by lowering the timeout and seeing if we can trigger the failure more reliably, wdyt?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-09T07:17:22Z
+- 2026-01-08T14:44:23Z · @skools-here referenced in PR [#8470](https://github.com/kubernetes-sigs/kueue/pull/8470)
+
+### 2026-01-09T07:17:22Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3727516193)
 
 I think this is a race condition. We already hit the same issue with @mykysha and @mszadkow  (https://github.com/kubernetes-sigs/kueue/issues/8070). The problem is that `--output-interceptor-mode=none` doesn’t allow us to see race condition logs.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-09T07:18:52Z
+### 2026-01-09T07:18:52Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3727519810)
 
 > I’ve looked into this and the flakiness seems to come from aggressive shared timeouts in the multikueue integration test utilities. In CI, controller startup and cross-cluster reconciliation can exceed the current limits. I’m planning to propose a fix by increasing the common test timeouts to make the suite deterministic. I’ll open a PR shortly.
 
 I don’t think this is the problem. Timeout issues should show us the exact error in the test case.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-09T07:30:17Z
+### 2026-01-09T07:30:17Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3727546043)
 
 /cc @mszadkow
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-09T07:46:43Z
+### 2026-01-09T07:46:43Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-3727589431)
 
 Yes, I do think so too.
 Unfortunately there is no good solution for that, we can either pass `--output-interceptor-mode=none` or not and both are not optimal.
 Related to https://github.com/kubernetes-sigs/kueue/issues/8070
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-09T08:16:22Z
+- 2026-04-09T08:16:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-4212670024)
+- 2026-04-09T08:16:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-09T09:12:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-4412127650)
+- 2026-05-09T09:12:46Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-09T09:12:44Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-11T07:25:50Z
+### 2026-05-11T07:25:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-4418412850)
 
 /close
 Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-11T07:25:57Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-4418412850):
-
->/close
->Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-11T07:25:56Z · @k8s-ci-robot closed this (completed)
+- 2026-05-11T07:25:57Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8463#issuecomment-4418413610)

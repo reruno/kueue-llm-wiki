@@ -1,23 +1,29 @@
-# Issue #5424: Flavor Fungibility Prefers Fit over NoBorrow
-
-**Summary**: Flavor Fungibility Prefers Fit over NoBorrow
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5424
-
-**Last updated**: 2025-07-24T14:44:29Z
-
+---
+kind: issue
+number: 5424
+title: "Flavor Fungibility Prefers Fit over NoBorrow"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5424"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-05-30T13:27:51Z
+updated: 2025-07-24T14:44:29Z
+closed: 2025-07-24T14:44:29Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["gabesaba", "mimowo", "pajakd", "tenzen-y"]
+mentioned: ["gabesaba", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6132]
+reactions: 2
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-05-30T13:27:51Z
-- **Updated**: 2025-07-24T14:44:29Z
-- **Closed**: 2025-07-24T14:44:29Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 6
+# Issue #5424: Flavor Fungibility Prefers Fit over NoBorrow
 
 ## Description
 
@@ -52,14 +58,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-30T16:00:45Z
+- 2025-05-30T13:27:53Z · @gabesaba labels: added `kind/feature`
+- 2025-05-30T13:28:07Z · @gabesaba changed the title from "Flavor Fungibility Prefers Mode over Borrowing"
+
+### 2025-05-30T16:00:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5424#issuecomment-2922780650)
 
 @gabesaba Do you assume the flavor assigner prioritizes the `whenCanPreempt` rather than `whenCanBorrow`?
  In that case, do you expect adding a new API to specify which mode (`whenCanPreempt`) and (`whenCanborrow`) should be evaluated first?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-30T17:17:13Z
+### 2025-05-30T17:17:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5424#issuecomment-2922934306)
 
 > The user might expect that, during step 2, the high-priority workload preempts the low-priority workload, so that it can run within nominal quota and be safe from preemptions in the future.
 
@@ -71,7 +80,7 @@ flavorFungibility:
 ```
 or it works, but there are other drawbacks?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-06-02T09:12:06Z
+### 2025-06-02T09:12:06Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5424#issuecomment-2929593831)
 
 > > The user might expect that, during step 2, the high-priority workload preempts the low-priority workload, so that it can run within nominal quota and be safe from preemptions in the future.
 > 
@@ -84,13 +93,13 @@ or it works, but there are other drawbacks?
 
 With the current API, no. It tries the 2nd flavor, and even if the 2nd flavor doesn't require borrowing, it decides 1st flavor is better since it `Fit`, while the 2nd flavor is `Preempt`. Hence the issue description: Flavor assigner implicitly prefers (Fit, Borrow) over (Preempt, NoBorrow)
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-06-02T09:15:07Z
+### 2025-06-02T09:15:07Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5424#issuecomment-2929605834)
 
 > [@gabesaba](https://github.com/gabesaba) Do you assume the flavor assigner prioritizes the `whenCanPreempt` rather than `whenCanBorrow`? In that case, do you expect adding a new API to specify which mode (`whenCanPreempt`) and (`whenCanborrow`) should be evaluated first?
 
 As stated in my response to @mimowo's comment: even if only whenCanBorrow=TryNextFlavor, we implicitly prefer `Fit` over `Preempt`, regardless of borrowing status. I think that the issue is a little more general than just the order of evaluation
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-05T14:48:47Z
+### 2025-06-05T14:48:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5424#issuecomment-2944863803)
 
 > > [@gabesaba](https://github.com/gabesaba) Do you assume the flavor assigner prioritizes the `whenCanPreempt` rather than `whenCanBorrow`? In that case, do you expect adding a new API to specify which mode (`whenCanPreempt`) and (`whenCanborrow`) should be evaluated first?
 > 
@@ -98,6 +107,13 @@ As stated in my response to @mimowo's comment: even if only whenCanBorrow=TryNex
 
 Thank you for describing that. So, I guess that we might need to support new flavor fungibility (preference selection ways).
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-07-03T08:02:11Z
+- 2025-06-23T09:37:35Z · @mimowo referenced in issue [#5713](https://github.com/kubernetes-sigs/kueue/issues/5713)
+
+### 2025-07-03T08:02:11Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5424#issuecomment-3031282858)
 
 /assign
+
+- 2025-07-03T08:02:15Z · @k8s-ci-robot assigned @pajakd
+- 2025-07-22T09:20:47Z · @pajakd referenced in PR [#6132](https://github.com/kubernetes-sigs/kueue/pull/6132)
+- 2025-07-23T15:36:31Z · @pajakd referenced in PR [#6133](https://github.com/kubernetes-sigs/kueue/pull/6133)
+- 2025-07-24T14:44:29Z · @k8s-ci-robot closed this (completed)

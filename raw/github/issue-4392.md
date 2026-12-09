@@ -1,23 +1,29 @@
-# Issue #4392: Misleading error message when cohort has no parent and have borrowingLimit
-
-**Summary**: Misleading error message when cohort has no parent and have borrowingLimit
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4392
-
-**Last updated**: 2025-04-08T14:30:43Z
-
+---
+kind: issue
+number: 4392
+title: "Misleading error message when cohort has no parent and have borrowingLimit"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4392"
+state: closed
+state_reason: completed
+author: nasedil
+author_association: CONTRIBUTOR
+created: 2025-02-25T10:44:47Z
+updated: 2025-04-08T14:30:43Z
+closed: 2025-04-08T14:30:42Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["nasedil"]
+participants: ["nasedil"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4473]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nasedil](https://github.com/nasedil)
-- **Created**: 2025-02-25T10:44:47Z
-- **Updated**: 2025-04-08T14:30:43Z
-- **Closed**: 2025-04-08T14:30:42Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@nasedil](https://github.com/nasedil)
-- **Comments**: 1
+# Issue #4392: Misleading error message when cohort has no parent and have borrowingLimit
 
 ## Description
 
@@ -66,8 +72,14 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-02-25T10:45:52Z
+- 2025-02-25T10:44:47Z · @nasedil labels: added `kind/bug`
+
+### 2025-02-25T10:45:52Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4392#issuecomment-2681541377)
 
 /assign
+
+- 2025-02-25T10:45:54Z · @k8s-ci-robot assigned @nasedil
+- 2025-03-04T09:34:07Z · @nasedil referenced in PR [#4473](https://github.com/kubernetes-sigs/kueue/pull/4473)
+- 2025-04-08T14:30:43Z · @k8s-ci-robot closed this (completed)

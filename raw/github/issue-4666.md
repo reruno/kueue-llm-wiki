@@ -1,27 +1,31 @@
-# Issue #4666: Ignore krew release for RC version
-
-**Summary**: Ignore krew release for RC version
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4666
-
-**Last updated**: 2025-03-18T16:47:51Z
-
+---
+kind: issue
+number: 4666
+title: "Ignore krew release for RC version"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4666"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-18T08:28:00Z
+updated: 2025-03-18T16:47:51Z
+closed: 2025-03-18T16:47:51Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4678]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-18T08:28:00Z
-- **Updated**: 2025-03-18T16:47:51Z
-- **Closed**: 2025-03-18T16:47:51Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #4666: Ignore krew release for RC version
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 We want to add publish condition to ignore the publishing krew lib when the release is RC version
@@ -34,12 +38,18 @@ No need to release krew lib in case of RC version
 
 cc @mimowo
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T08:37:54Z
+- 2025-03-18T08:28:00Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-03-18T08:37:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4666#issuecomment-2732120542)
 
 Thanks!
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-18T16:30:56Z
+### 2025-03-18T16:30:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4666#issuecomment-2733928677)
 
 /assign
+
+- 2025-03-18T16:30:59Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-03-18T16:41:21Z · @mbobrovskyi referenced in PR [#4678](https://github.com/kubernetes-sigs/kueue/pull/4678)
+- 2025-03-18T16:47:51Z · @k8s-ci-robot closed this (completed)

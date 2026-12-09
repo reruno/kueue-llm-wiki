@@ -1,30 +1,31 @@
-# Issue #8970: Flaky test: AppWrapper E2E tests fail
-
-**Summary**: Flaky test: AppWrapper E2E tests fail
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8970
-
-**Last updated**: 2026-02-09T07:30:36Z
-
+---
+kind: issue
+number: 8970
+title: "Flaky test: AppWrapper E2E tests fail"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8970"
+state: closed
+state_reason: completed
+author: sohankunkerkar
+author_association: MEMBER
+created: 2026-02-03T19:59:51Z
+updated: 2026-02-09T07:30:36Z
+closed: 2026-02-09T07:30:35Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["dgrove-oss", "mimowo", "sohankunkerkar"]
+mentioned: ["pannagarao", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Created**: 2026-02-03T19:59:51Z
-- **Updated**: 2026-02-09T07:30:36Z
-- **Closed**: 2026-02-09T07:30:35Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #8970: Flaky test: AppWrapper E2E tests fail
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
   - AppWrapper [It] Should admit Workload for Job                                                                                                                            
@@ -176,36 +177,24 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/appwrappe
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-04T16:40:36Z
+- 2026-02-03T19:59:52Z · @sohankunkerkar labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-04T16:40:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3848517117)
 
 @sohankunkerkar it seems you already investigated a bit the issue: https://github.com/kubernetes-sigs/kueue/pull/8865#issuecomment-3843312743
 
 Could you please maybe open an issue in the AppWrapper to track it there too
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-04T21:00:38Z
+### 2026-02-04T21:00:38Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3849718379)
 
 /assign @PannagaRao
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-04T21:00:41Z
+- 2026-02-04T21:00:41Z · @k8s-ci-robot (bot): @sohankunkerkar: GitHub didn't allow me to assign the following users: PannagaRao. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have comme… · [link](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3849718543)
+- 2026-02-06T10:50:47Z · @mimowo referenced in project-codeflare/appwrapper issue [#384](https://github.com/project-codeflare/appwrapper/issues/384)
 
-@sohankunkerkar: GitHub didn't allow me to assign the following users: PannagaRao.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3849718379):
-
->/assign @PannagaRao 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T10:52:10Z
+### 2026-02-06T10:52:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3859675946)
 
 Ok I checked the logs too, and can confirm that AppWrapper was crashing on startup. 
 
@@ -1717,26 +1706,16 @@ from [logs](https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kuber
 ```
 Opened the issue there: https://github.com/project-codeflare/appwrapper/issues/384
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2026-02-08T18:51:36Z
+- 2026-02-07T18:58:42Z · @dgrove-oss referenced in PR [#9049](https://github.com/kubernetes-sigs/kueue/pull/9049)
+
+### 2026-02-08T18:51:36Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3867951477)
 
 Should be fixed by #9049
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-09T07:30:30Z
+### 2026-02-09T07:30:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3869840328)
 
 /close
 Thank you 👍
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-09T07:30:36Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3869840328):
-
->/close
->Thank you 👍 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-09T07:30:35Z · @k8s-ci-robot closed this (completed)
+- 2026-02-09T07:30:36Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8970#issuecomment-3869840681)

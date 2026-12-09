@@ -1,23 +1,29 @@
-# Issue #4848: Handling of resources not defined in the list of coveredResource
-
-**Summary**: Handling of resources not defined in the list of coveredResource
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4848
-
-**Last updated**: 2025-04-01T09:11:03Z
-
+---
+kind: issue
+number: 4848
+title: "Handling of resources not defined in the list of coveredResource"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4848"
+state: closed
+state_reason: completed
+author: atosatto
+author_association: CONTRIBUTOR
+created: 2025-03-31T22:22:15Z
+updated: 2025-04-01T09:11:03Z
+closed: 2025-04-01T09:11:02Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["atosatto"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@atosatto](https://github.com/atosatto)
-- **Created**: 2025-03-31T22:22:15Z
-- **Updated**: 2025-04-01T09:11:03Z
-- **Closed**: 2025-04-01T09:11:02Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #4848: Handling of resources not defined in the list of coveredResource
 
 ## Description
 
@@ -159,8 +165,13 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@atosatto](https://github.com/atosatto) — 2025-04-01T09:11:02Z
+- 2025-03-31T22:22:15Z · @atosatto labels: added `kind/feature`
+- 2025-04-01T08:54:41Z · @atosatto changed the title from "Handling of resources not define in the list of coveredResource"
+
+### 2025-04-01T09:11:02Z · @atosatto commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4848#issuecomment-2768702269)
 
 Just closing this since I've noticed that adding `ephemeral-storage` to the list of [`excludeResourcePrefixes`](https://kueue.sigs.k8s.io/docs/reference/kueue-config.v1beta1/#Resources) in the Kueue configuration produces the intended behaviour.
+
+- 2025-04-01T09:11:02Z · @atosatto closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #9005: Metrics TLS secret not hot-reloaded
-
-**Summary**: Metrics TLS secret not hot-reloaded
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9005
-
-**Last updated**: 2026-02-10T17:06:05Z
-
+---
+kind: issue
+number: 9005
+title: "Metrics TLS secret not hot-reloaded"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9005"
+state: closed
+state_reason: completed
+author: gbenhaim
+author_association: NONE
+created: 2026-02-05T12:09:02Z
+updated: 2026-02-10T17:06:05Z
+closed: 2026-02-10T17:06:05Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["MaysaMacedo"]
+participants: ["gbenhaim", "MaysaMacedo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9071]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gbenhaim](https://github.com/gbenhaim)
-- **Created**: 2026-02-05T12:09:02Z
-- **Updated**: 2026-02-10T17:06:05Z
-- **Closed**: 2026-02-10T17:06:05Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@MaysaMacedo](https://github.com/MaysaMacedo)
-- **Comments**: 1
+# Issue #9005: Metrics TLS secret not hot-reloaded
 
 ## Description
 
@@ -49,8 +55,16 @@ Restarting the kueue-controller-manager pod fixes the issue.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2026-02-05T12:24:23Z
+- 2026-02-05T12:09:03Z · @gbenhaim labels: added `kind/bug`
+
+### 2026-02-05T12:24:23Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9005#issuecomment-3853321277)
 
 /assign
+
+- 2026-02-05T12:24:26Z · @k8s-ci-robot assigned @MaysaMacedo
+- 2026-02-05T16:24:49Z · @sohankunkerkar referenced in issue [#9009](https://github.com/kubernetes-sigs/kueue/issues/9009)
+- 2026-02-09T19:29:47Z · @MaysaMacedo referenced in PR [#9071](https://github.com/kubernetes-sigs/kueue/pull/9071)
+- 2026-02-10T01:45:06Z · @kannon92 referenced in PR [#9076](https://github.com/kubernetes-sigs/kueue/pull/9076)
+- 2026-02-10T17:06:06Z · @k8s-ci-robot closed this (completed)

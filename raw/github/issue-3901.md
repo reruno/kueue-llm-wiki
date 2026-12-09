@@ -1,31 +1,31 @@
-# Issue #3901: Flaky Test: TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering
-
-**Summary**: Flaky Test: TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3901
-
-**Last updated**: 2025-01-30T15:39:48Z
-
+---
+kind: issue
+number: 3901
+title: "Flaky Test: TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3901"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-12-23T07:07:23Z
+updated: 2025-01-30T15:39:48Z
+closed: 2025-01-30T15:39:46Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-12-23T07:07:23Z
-- **Updated**: 2025-01-30T15:39:48Z
-- **Closed**: 2025-01-30T15:39:46Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 6
+# Issue #3901: Flaky Test: TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Failed on "End To End TAS Suite: kindest/node:v1.31.1: [It] TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering".
@@ -69,17 +69,23 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-tas-e2e-
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-23T07:07:30Z
+- 2024-12-23T07:07:23Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-12-23T07:07:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2559042219)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-01-02T16:36:12Z
+- 2024-12-23T07:07:32Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-01-02T16:36:12Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2568052142)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-29T12:19:01Z
+- 2025-01-02T16:36:14Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-01-29T12:19:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2621488743)
 
 This looks very similar as https://github.com/kubernetes-sigs/kueue/issues/4056
 
@@ -123,7 +129,9 @@ So I believe what could help also here:
 2. wait for the Pods to be gone if AfterEach for the PyTorch tests (or any other e2e test in the suite) to improve debuggability
 3. increase timeout to VeryLongTimeout (especially as STS needs to schedule 3 pods one by one)
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-01-29T13:09:07Z
+- 2025-01-29T12:19:42Z · @mimowo referenced in issue [#4056](https://github.com/kubernetes-sigs/kueue/issues/4056)
+
+### 2025-01-29T13:09:07Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2621610123)
 
 I also found on the logs [ here](https://storage.googleapis.com/kubernetes-ci-logs/logs/periodic-kueue-test-tas-e2e-main/1869966151665061888/artifacts/run-test-tas-e2e-1.31.1/kind-worker4/pods/kueue-system_kueue-controller-manager-df7869fdb-ps5t7_74372daf-de53-428e-81b0-805b864cc151/manager/0.log):
 
@@ -141,7 +149,7 @@ This error should be resolved in https://github.com/kubernetes-sigs/kueue/pull/3
 
 UPDATED: But I think it is not related to this issue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-30T15:39:43Z
+### 2025-01-30T15:39:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2624843962)
 
 /close 
 As in https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2624842571
@@ -150,21 +158,5 @@ There is a good chance https://github.com/kubernetes-sigs/kueue/pull/4094 fixes 
 
 In the meanwhile we can track the effort of increasing the log level in a dedicated issue, opened: https://github.com/kubernetes-sigs/kueue/issues/4111
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-01-30T15:39:47Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2624843962):
-
->/close 
->As in https://github.com/kubernetes-sigs/kueue/issues/4056#issuecomment-2624842571
->
->There is a good chance https://github.com/kubernetes-sigs/kueue/pull/4094 fixes the issue already.  Let's re-open when it occurs again. 
->
->In the meanwhile we can track the effort of increasing the log level in a dedicated issue, opened: https://github.com/kubernetes-sigs/kueue/issues/4111
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-01-30T15:39:46Z · @k8s-ci-robot closed this (completed)
+- 2025-01-30T15:39:47Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3901#issuecomment-2624844178)

@@ -1,23 +1,29 @@
-# Issue #2012: [WaitForPodsReady] There is no event for eviction on the workload
-
-**Summary**: [WaitForPodsReady] There is no event for eviction on the workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2012
-
-**Last updated**: 2024-06-11T14:51:52Z
-
+---
+kind: issue
+number: 2012
+title: "[WaitForPodsReady] There is no event for eviction on the workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2012"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-18T16:59:49Z
+updated: 2024-06-11T14:51:52Z
+closed: 2024-06-11T14:41:16Z
+labels: ["kind/bug", "kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2376]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-18T16:59:49Z
-- **Updated**: 2024-06-11T14:51:52Z
-- **Closed**: 2024-06-11T14:41:16Z
-- **Labels**: `kind/bug`, `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2012: [WaitForPodsReady] There is no event for eviction on the workload
 
 ## Description
 
@@ -134,12 +140,20 @@ For comparison, for priority-based evictions we get events also for workloads, e
   Normal  QuotaReserved  10m                kueue-admission  Quota reserved in ClusterQueue cluster-queue, wait time since queued was 15s
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-07T07:04:22Z
+- 2024-04-18T16:59:49Z · @mimowo labels: added `kind/bug`
+
+### 2024-06-07T07:04:22Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2012#issuecomment-2154221774)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-11T14:51:49Z
+- 2024-06-07T07:04:23Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-06-07T07:09:35Z · @mbobrovskyi referenced in PR [#2376](https://github.com/kubernetes-sigs/kueue/pull/2376)
+- 2024-06-11T14:41:16Z · @k8s-ci-robot closed this (completed)
+
+### 2024-06-11T14:51:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2012#issuecomment-2160966481)
 
 /kind feature
+
+- 2024-06-11T14:51:52Z · @k8s-ci-robot labels: added `kind/feature`

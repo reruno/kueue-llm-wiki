@@ -1,23 +1,29 @@
-# Issue #9713: Pod groups when Single CQ Failed Pod can be replaced in group
-
-**Summary**: Pod groups when Single CQ Failed Pod can be replaced in group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9713
-
-**Last updated**: 2026-03-12T07:05:40Z
-
+---
+kind: issue
+number: 9713
+title: "Pod groups when Single CQ Failed Pod can be replaced in group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9713"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-06T12:46:16Z
+updated: 2026-03-12T07:05:40Z
+closed: 2026-03-12T07:05:40Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9811]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-06T12:46:16Z
-- **Updated**: 2026-03-12T07:05:40Z
-- **Closed**: 2026-03-12T07:05:40Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 13
+# Issue #9713: Pod groups when Single CQ Failed Pod can be replaced in group
 
 ## Description
 
@@ -52,19 +58,24 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluster/pod_t
 
 Same build as https://github.com/kubernetes-sigs/kueue/issues/9714
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-06T20:53:51Z
+- 2026-03-06T12:46:18Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-03-06T12:47:02Z · @mimowo referenced in issue [#9714](https://github.com/kubernetes-sigs/kueue/issues/9714)
+
+### 2026-03-06T20:53:51Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4014091670)
 
 /assign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-09T06:15:30Z
+- 2026-03-06T20:53:54Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2026-03-09T06:15:30Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4021406578)
 
 I traced through the kubelet and containerd logs from the failed build. The container process exits within 20ms of receiving SIGTERM  (exitCode=2), but containerd gets stuck retrying task deletion with "context deadline exceeded" errors. The kubelet won't  transition the pod phase to Failed until containerd finishes cleanup, so the 45-second `LongTimeout` expires while the pod is still showing Running.                                                                                                                                        
 
 This is the same root cause as #2729, #2885, and #4669 (containerd task cleanup latency in kind/DinD). Each previous fix bumped timeouts, but the problem keeps recurring because CI node pressure can push containerd delays beyond any reasonable timeout. I think we should remove the pod phase assertion entirely. The test's purpose is to verify Kueue's replacement logic, not containerd's  termination lifecycle. Instead of waiting for `pod.Status.Phase == Failed`, it should wait for Kueue's `WaitingForReplacementPods` condition. This decouples the test from containerd timing.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-09T06:44:18Z
+### 2026-03-09T06:44:18Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4021511257)
 
 @sohankunkerkar thank you for the analysis. Can we tell from the kubelet logs how long the termination took overall? 
 
@@ -81,13 +92,13 @@ All of those could have justified another bump we didn't do.
 
 Now, I'm not a fan of removing the assert for `pod.Status.Phase == Failed` and only relying on `WaitingForReplacementPods`, because: we are already checking `WaitingForReplacementPods` in the follow up assert with just 10s delay. Now we would need to increase the timeout here to say 1min. By decoupling the containerd assert and Kueue's logic assert we can currently have short assert on Kueue. Decoupling removes Kueue from suspects for failures like these. Assume we did that and the timeout was 1min. Now you need to analyze both containerd and Kueue logic which one is at fault.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-09T12:08:50Z
+### 2026-03-09T12:08:50Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4023301877)
 
 Good point! From the kubelet logs, the container exited at 06:08:22 (20ms after SIGTERM) but the pod phase didn't reach Failed until 06:09:29 - a 67-seconds gap. The kubelet was logging `Delaying pod deletion as the phase is non-terminal` during that window, waiting for sandbox container cleanup.
 
 How about bumping the timeout for the pod phase assertion to 90 seconds?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-09T12:16:35Z
+### 2026-03-09T12:16:35Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4023344713)
 
 sgtm, the question how we name the new timeout. 
 I'm thinking about:
@@ -97,11 +108,11 @@ I'm thinking about:
 - StartupTimeout stays
 I think it is rare when we would need actually 3min, maybe never
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-09T14:41:01Z
+### 2026-03-09T14:41:01Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4024270673)
 
 I think the existing `VeryLongTimeout` callers are mostly KubeRay tests waiting for Ray image pulls (2GB+) and cluster startup. Dropping to 90s would likely break those. I'd suggest keeping VeryLongTimeout at 5min and adding a new constant instead like `PodLifecycleTimeout = 90 * time.Second`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-09T15:00:14Z
+### 2026-03-09T15:00:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4024399376)
 
 Hm
 
@@ -121,19 +132,19 @@ VeryLongTimeout=5min
 
 would it be too many changes?
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-10T15:24:37Z
+### 2026-03-10T15:24:37Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4032265267)
 
 It's a big diff but zero risk since it's just constant renames.
 
 Re: mini ray image - yes, most kuberay tests already use the mini image (ray:2.9.0-py310 ~300MB). The VeryLongTimeout usages there are for RayCluster startup (head + workers + Redis) rather than image pulls, which still takes time.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-10T15:28:07Z
+### 2026-03-10T15:28:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4032294785)
 
 > It's a big diff but zero risk since it's just constant renames.
 
 That is my thinking. I'm ok with big renames totally. Let me also check this with @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-10T16:03:23Z
+### 2026-03-10T16:03:23Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4032626968)
 
 Timeout = 10s (no changes)
 
@@ -144,16 +155,20 @@ Rename:
 
 WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-10T16:07:25Z
+### 2026-03-10T16:07:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4032653588)
 
 I think this is great, the 90s will be enough I think. this would also allow us to reduce some of the 5min timeouts currently (but as a follow up)
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-11T09:02:45Z
+### 2026-03-11T09:02:45Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4037593689)
 
 @sohankunkerkar do you want to create PR, or should I do it?
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-11T15:18:03Z
+### 2026-03-11T15:18:03Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9713#issuecomment-4039962196)
 
 >@sohankunkerkar do you want to create PR, or should I do it?
 
 working on it, will post the link here shortly.
+
+- 2026-03-11T16:49:46Z · @sohankunkerkar referenced in PR [#9811](https://github.com/kubernetes-sigs/kueue/pull/9811)
+- 2026-03-12T07:03:22Z · @mbobrovskyi referenced in PR [#9812](https://github.com/kubernetes-sigs/kueue/pull/9812)
+- 2026-03-12T07:05:41Z · @k8s-ci-robot closed this (completed)

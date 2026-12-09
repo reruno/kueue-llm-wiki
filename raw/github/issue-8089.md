@@ -1,26 +1,31 @@
-# Issue #8089: MultiKueue: Kueue admission gets stuck when ProvisioningRequests keeps failing
-
-**Summary**: MultiKueue: Kueue admission gets stuck when ProvisioningRequests keeps failing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8089
-
-**Last updated**: 2026-01-22T09:19:27Z
-
+---
+kind: issue
+number: 8089
+title: "MultiKueue: Kueue admission gets stuck when ProvisioningRequests keeps failing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8089"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-05T09:32:51Z
+updated: 2026-01-22T09:19:27Z
+closed: 2026-01-22T09:19:26Z
+labels: ["kind/bug", "priority/important-soon", "area/multikueue"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "mwielgus"]
+mentioned: ["mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-05T09:32:51Z
-- **Updated**: 2026-01-22T09:19:27Z
-- **Closed**: 2026-01-22T09:19:26Z
-- **Labels**: `kind/bug`, `priority/important-soon`, `area/multikueue`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 10
+# Issue #8089: MultiKueue: Kueue admission gets stuck when ProvisioningRequests keeps failing
 
 ## Description
-
 
 **What happened**:
 
@@ -42,34 +47,44 @@ This looks related to the preemption issue https://github.com/kubernetes-sigs/ku
 
 For start I think we could handle both cases by just restarting admission at the manager level when that happens.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-17T13:24:16Z
+- 2025-12-05T09:32:52Z · @mimowo labels: added `kind/bug`
+- 2025-12-09T12:35:56Z · @IrvingMg referenced in issue [#8143](https://github.com/kubernetes-sigs/kueue/issues/8143)
+
+### 2025-12-17T13:24:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3665348479)
 
 As I synced with @mwielgus we could start with the simple fix where any eviction (lost of quota) at the worker results in returning the control to the manager cluster. This will largely mitigate the issue with AdmissionChecks, and preemption.
 
-### Comment by [@mwielgus](https://github.com/mwielgus) — 2025-12-17T13:33:18Z
+### 2025-12-17T13:33:18Z · @mwielgus commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3665382689)
 
 Yes, the default behavior for preempted MK workloads should be getting back to square one and to admission on the management cluster level. Then if individual worker cluster has issues (for whatever reasons - failing checks, preemptions, etc) other may pick up the workload.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:19:43Z
+- 2025-12-17T13:51:36Z · @mwielgus referenced in issue [#8302](https://github.com/kubernetes-sigs/kueue/issues/8302)
+
+### 2025-12-19T08:19:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3674054220)
 
 /area multikueue
 /priority important-soon
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-19T12:06:05Z
+- 2025-12-19T08:19:46Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-soon`
+- 2026-01-13T12:54:26Z · @mimowo referenced in PR [#8477](https://github.com/kubernetes-sigs/kueue/pull/8477)
+
+### 2026-01-19T12:06:05Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3768004208)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-19T12:17:25Z
+- 2026-01-19T12:06:08Z · @k8s-ci-robot assigned @mszadkow
+
+### 2026-01-19T12:17:25Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3768051206)
 
 Running tests after merge of https://github.com/kubernetes-sigs/kueue/pull/8477.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T12:19:20Z
+### 2026-01-19T12:19:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3768058762)
 
 Thank you! I think assuming the recent changes : re do admission in case of failure, and waiting for admission rather than reservation this should be covered. So we could close
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-21T09:08:51Z
+### 2026-01-21T09:08:51Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3776975303)
 
 I have tested 2 scenarios:
 
@@ -124,26 +139,15 @@ status:
 ```
 WIth the mentioned fix we no longer rely on the `QuotaReserved` rather on `Admitted`
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-22T09:17:24Z
+### 2026-01-22T09:17:24Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3783355058)
 
 My conclusion is that we can close the ticket
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-22T09:19:19Z
+### 2026-01-22T09:19:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3783362879)
 
 /close
 Thank you for testing and confirming it works in the foreseen cases. We will open dedicated issues if users encounter some specific problems.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-22T09:19:27Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3783362879):
-
->/close
->Thank you for testing and confirming it works in the foreseen cases. We will open dedicated issues if users encounter some specific problems.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-22T09:19:26Z · @k8s-ci-robot closed this (completed)
+- 2026-01-22T09:19:27Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8089#issuecomment-3783363358)
+- 2026-11-18T16:34:55Z · @MichalZylinski referenced in issue [#19072](https://github.com/kubernetes-sigs/kueue/issues/19072)

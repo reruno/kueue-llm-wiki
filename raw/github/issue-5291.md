@@ -1,23 +1,29 @@
-# Issue #5291: Scheduling Cycle not Filtering Workloads with nil-CQ
-
-**Summary**: Scheduling Cycle not Filtering Workloads with nil-CQ
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5291
-
-**Last updated**: 2025-05-20T12:37:17Z
-
+---
+kind: issue
+number: 5291
+title: "Scheduling Cycle not Filtering Workloads with nil-CQ"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5291"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-05-20T10:31:37Z
+updated: 2025-05-20T12:37:17Z
+closed: 2025-05-20T12:37:17Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["gabesaba", "PBundyra"]
+participants: ["gabesaba", "mimowo", "PBundyra"]
+mentioned: ["gabesaba", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5292]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-05-20T10:31:37Z
-- **Updated**: 2025-05-20T12:37:17Z
-- **Closed**: 2025-05-20T12:37:17Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba), [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 4
+# Issue #5291: Scheduling Cycle not Filtering Workloads with nil-CQ
 
 ## Description
 
@@ -46,17 +52,22 @@ https://github.com/kubernetes-sigs/kueue/blob/7da8e0a2ea64c026ed3daf28aec63d711c
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-20T10:32:18Z
+- 2025-05-20T10:31:38Z · @gabesaba labels: added `kind/bug`
+- 2025-05-20T10:31:52Z · @gabesaba referenced in issue [#4959](https://github.com/kubernetes-sigs/kueue/issues/4959)
+
+### 2025-05-20T10:32:18Z · @gabesaba commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5291#issuecomment-2893847184)
 
 Also see https://github.com/kubernetes-sigs/kueue/pull/5287#issuecomment-2893436998
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-20T10:32:39Z
+### 2025-05-20T10:32:39Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5291#issuecomment-2893848062)
 
 /assign @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-20T10:38:08Z
+- 2025-05-20T10:32:41Z · @k8s-ci-robot assigned @PBundyra
+
+### 2025-05-20T10:38:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5291#issuecomment-2893862353)
 
 @gabesaba can you please untangle the issue. I have a feeling it mixes a nil-pointer exception bug in case of fair sharing (needs minimal fix + test and cherry-picking) with the readability cleanups (can be ambitious, but no cherry-picks). My view on this:
 
@@ -72,6 +83,13 @@ This is a bug which should be fixed with minimal diff and cherry-picked.
 
 This seems like a cleanup. I would prefer not to need to cherry-pick this.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-20T12:03:49Z
+- 2025-05-20T11:58:31Z · @gabesaba referenced in PR [#5292](https://github.com/kubernetes-sigs/kueue/pull/5292)
+
+### 2025-05-20T12:03:49Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5291#issuecomment-2894155769)
 
 /assign
+
+- 2025-05-20T12:03:52Z · @k8s-ci-robot assigned @gabesaba
+- 2025-05-20T12:37:17Z · @k8s-ci-robot closed this (completed)
+- 2025-05-20T12:49:34Z · @gabesaba referenced in PR [#5295](https://github.com/kubernetes-sigs/kueue/pull/5295)
+- 2025-05-20T12:49:36Z · @gabesaba referenced in PR [#5296](https://github.com/kubernetes-sigs/kueue/pull/5296)

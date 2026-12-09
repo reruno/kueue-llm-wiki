@@ -1,30 +1,31 @@
-# Issue #1651: ClusterQueue admitted a workload after set stopPolicy to Hold
-
-**Summary**: ClusterQueue admitted a workload after set stopPolicy to Hold
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1651
-
-**Last updated**: 2024-02-07T03:52:19Z
-
+---
+kind: issue
+number: 1651
+title: "ClusterQueue admitted a workload after set stopPolicy to Hold"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1651"
+state: closed
+state_reason: completed
+author: "B1F030"
+author_association: MEMBER
+created: 2024-01-26T10:20:13Z
+updated: 2024-02-07T03:52:19Z
+closed: 2024-02-07T03:52:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "B1F030", "mimowo", "trasc"]
+mentioned: ["b1f030", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@B1F030](https://github.com/B1F030)
-- **Created**: 2024-01-26T10:20:13Z
-- **Updated**: 2024-02-07T03:52:19Z
-- **Closed**: 2024-02-07T03:52:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 5
+# Issue #1651: ClusterQueue admitted a workload after set stopPolicy to Hold
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 I submitted 3 jobs first: 1 `Running`, 1 `Pending`, 1 `Not Admitted`.
@@ -62,7 +63,6 @@ job-sample-job-p9tb6-5ef3f   team-a-queue   team-a-cq     73s
 job-sample-job-rxgl6-e6970   team-a-queue   team-a-cq     75s
 ```
 
-
 **What you expected to happen**:
 I just wonder, if this is a bug, or it is so designed?
 Because it is described like this in the KEP:
@@ -94,18 +94,24 @@ I'm not sure if `Reserving workloads will cancel the reservation` means that `No
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-30T10:10:19Z
+- 2024-01-26T10:20:13Z · @B1F030 labels: added `kind/bug`
+
+### 2024-01-30T10:10:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1651#issuecomment-1916500367)
 
 /cc @trasc 
 To take a look as the author of https://github.com/kubernetes-sigs/kueue/commit/4d7f990ca30c831ccd43f7d9e15be481f184d304
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-05T14:49:55Z
+- 2024-02-04T03:20:19Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)
+
+### 2024-02-05T14:49:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1651#issuecomment-1927173995)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-02-06T15:53:52Z
+- 2024-02-05T14:49:57Z · @k8s-ci-robot assigned @trasc
+
+### 2024-02-06T15:53:52Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1651#issuecomment-1930103453)
 
 @B1F030 I'm unable to reproduce the described scenario described, can you try using the unmodified example files and :
 
@@ -116,7 +122,7 @@ To take a look as the author of https://github.com/kubernetes-sigs/kueue/commit/
 
 Thanks.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-06T16:06:27Z
+### 2024-02-06T16:06:27Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1651#issuecomment-1930154425)
 
 > and the third job also went from Not Admitted to Pending, then Running, at last Completed;
 
@@ -124,7 +130,7 @@ this doesn't sound like working as intended.
 
 `Hold` means that no more jobs should be admitted. The "pending" job is already admitted, so it should run to completion.
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2024-02-07T03:52:18Z
+### 2024-02-07T03:52:18Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1651#issuecomment-1931232090)
 
 Oh, in my environment, I set the nominalQuota bigger than actual quota, so that feels wrong.
 After I change the quota to actual limit, that works as expected:
@@ -185,3 +191,5 @@ clusterqueue.kueue.x-k8s.io/team-b-cq patched
 ```
 As expected, the workload `Not Admitted` will not be admitted after the `stopPolicy` set to `Hold`.
 Thanks for the explanation! I'll close this issue as resolved, sorry for my mistake.
+
+- 2024-02-07T03:52:18Z · @B1F030 closed this (completed)

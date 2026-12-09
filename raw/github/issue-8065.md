@@ -1,31 +1,31 @@
-# Issue #8065: AccumulatedPastExecutionTimeSeconds keeps being counted even after workload is complete
-
-**Summary**: AccumulatedPastExecutionTimeSeconds keeps being counted even after workload is complete
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8065
-
-**Last updated**: 2025-12-05T19:52:24Z
-
+---
+kind: issue
+number: 8065
+title: "AccumulatedPastExecutionTimeSeconds keeps being counted even after workload is complete"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8065"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-12-03T21:43:49Z
+updated: 2025-12-05T19:52:24Z
+closed: 2025-12-05T19:52:24Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-12-03T21:43:49Z
-- **Updated**: 2025-12-05T19:52:24Z
-- **Closed**: 2025-12-05T19:52:24Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #8065: AccumulatedPastExecutionTimeSeconds keeps being counted even after workload is complete
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -49,10 +49,14 @@ Run a workload and see that the field keeps incrementing
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-03T21:45:10Z
+- 2025-12-03T21:43:50Z · @kannon92 labels: added `kind/bug`
+
+### 2025-12-03T21:45:10Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8065#issuecomment-3608972609)
 
 I have a dirty branch so it may be a bug I introduced.
 
 But filling it here as its fresh in my head.
+
+- 2025-12-05T19:52:24Z · @kannon92 closed this (completed)

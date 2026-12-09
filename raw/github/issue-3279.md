@@ -1,23 +1,29 @@
-# Issue #3279: MVP support for arbitrary resizing a StatefulSet (investigate if feasible)
-
-**Summary**: MVP support for arbitrary resizing a StatefulSet (investigate if feasible)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3279
-
-**Last updated**: 2025-06-03T08:17:37Z
-
+---
+kind: issue
+number: 3279
+title: "MVP support for arbitrary resizing a StatefulSet (investigate if feasible)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3279"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-10-21T14:44:21Z
+updated: 2025-06-03T08:17:37Z
+closed: 2025-06-03T08:17:35Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mbobrovskyi", "mwielgus", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-10-21T14:44:21Z
-- **Updated**: 2025-06-03T08:17:37Z
-- **Closed**: 2025-06-03T08:17:35Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 10
+# Issue #3279: MVP support for arbitrary resizing a StatefulSet (investigate if feasible)
 
 ## Description
 
@@ -35,73 +41,53 @@ Long-term we may want to support smooth resizes, but it probably will require ht
 
 To support use-cases for resizing StatefulSets.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-21T14:45:23Z
+- 2024-10-21T14:44:21Z · @mimowo labels: added `kind/feature`
+
+### 2024-10-21T14:45:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2426898927)
 
 /cc @mwielgus @vladikkuzn @mbobrovskyi @alculquicondor
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-06T18:03:37Z
+- 2024-11-06T08:01:04Z · @mimowo referenced in issue [#3352](https://github.com/kubernetes-sigs/kueue/issues/3352)
+
+### 2024-11-06T18:03:37Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2460444249)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-15T11:07:43Z
+- 2024-11-06T18:03:40Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-11-07T19:31:28Z · @mbobrovskyi referenced in PR [#3487](https://github.com/kubernetes-sigs/kueue/pull/3487)
+
+### 2024-11-15T11:07:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2478576763)
 
 The very MVP of scaling-down and up via 0 is covered already with https://github.com/kubernetes-sigs/kueue/pull/3487. Keeping this open to investigate arbitrary scaling x->y, where x<y or x>y.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-15T11:08:21Z
+### 2024-11-15T11:08:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2478577840)
 
 /retitle MVP support for arbitrary resizing a StatefulSet (investigate if feasible)
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-30T15:34:57Z
+- 2024-11-15T11:08:23Z · @k8s-ci-robot changed the title from "MVP support for resizing a StatefulSet (investigate if feasible)"
+- 2024-11-28T14:12:49Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2024-12-30T15:34:57Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2565632357)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-30T16:27:15Z
+- 2024-12-30T15:34:58Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-12-30T15:35:18Z · @mbobrovskyi referenced in PR [#3520](https://github.com/kubernetes-sigs/kueue/pull/3520)
+- 2025-01-09T14:12:49Z · @mbobrovskyi referenced in PR [#3951](https://github.com/kubernetes-sigs/kueue/pull/3951)
+- 2025-03-30T16:27:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2764635718)
+- 2025-03-30T16:27:17Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-04-29T17:06:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2839615027)
+- 2025-04-29T17:06:50Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-29T17:06:47Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T06:50:21Z
+### 2025-05-01T06:50:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2844213746)
 
 /remove-lifecycle rotten
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-03T08:17:30Z
+- 2025-05-01T06:50:23Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2025-06-03T08:17:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2934074953)
 
 At the moment of opening the issue I didn't have  any use-cases, but thought it might be an nice addition. However, I think making it work is complex.
 
@@ -111,23 +97,8 @@ For now closing to avoid distractions.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-03T08:17:36Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2934074953):
-
->At the moment of opening the issue I didn't have  any use-cases, but thought it might be an nice addition. However, I think making it work is complex.
->
->We can re-open if there is some interest in the community, let us know in that case.
->
->For now closing to avoid distractions.
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-03T08:17:35Z · @k8s-ci-robot closed this (completed)
+- 2025-06-03T08:17:36Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2934075236)
+- 2026-07-29T19:18:54Z · @Vaishnav88sk referenced in issue [#13641](https://github.com/kubernetes-sigs/kueue/issues/13641)
+- 2026-09-17T21:10:31Z · @KR-Ravindra referenced in PR [#15698](https://github.com/kubernetes-sigs/kueue/pull/15698)
+- 2026-12-05T17:45:50Z · @henry3260 referenced in issue [#20452](https://github.com/kubernetes-sigs/kueue/issues/20452)

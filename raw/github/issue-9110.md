@@ -1,27 +1,31 @@
-# Issue #9110: Provide example config map for RayJob autoscaling
-
-**Summary**: Provide example config map for RayJob autoscaling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9110
-
-**Last updated**: 2026-02-23T09:15:49Z
-
+---
+kind: issue
+number: 9110
+title: "Provide example config map for RayJob autoscaling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9110"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-11T09:30:18Z
+updated: 2026-02-23T09:15:49Z
+closed: 2026-02-23T09:15:49Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: ["nerdeveloper"]
+participants: ["mimowo", "nerdeveloper"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9410]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-11T09:30:18Z
-- **Updated**: 2026-02-23T09:15:49Z
-- **Closed**: 2026-02-23T09:15:49Z
-- **Labels**: `kind/documentation`
-- **Assignees**: [@nerdeveloper](https://github.com/nerdeveloper)
-- **Comments**: 1
+# Issue #9110: Provide example config map for RayJob autoscaling
 
 ## Description
-
-<!-- Please use this template for documentation-related issues -->
 
 **What would you like to be documented or improved**:
 
@@ -58,8 +62,14 @@ data:
 https://kueue.sigs.k8s.io/docs/tasks/run/rayjobs/#example-rayjob-with-autoscaling
 **Location** (URL, file path, or section if applicable):
 
-## Discussion
+## Timeline
 
-### Comment by [@nerdeveloper](https://github.com/nerdeveloper) — 2026-02-16T03:36:14Z
+- 2026-02-11T09:30:20Z · @mimowo labels: added `kind/documentation`
+
+### 2026-02-16T03:36:14Z · @nerdeveloper commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9110#issuecomment-3906265141)
 
 /assign
+
+- 2026-02-16T03:36:16Z · @k8s-ci-robot assigned @nerdeveloper
+- 2026-02-22T21:18:45Z · @nerdeveloper referenced in PR [#9410](https://github.com/kubernetes-sigs/kueue/pull/9410)
+- 2026-02-23T09:15:49Z · @k8s-ci-robot closed this (completed)

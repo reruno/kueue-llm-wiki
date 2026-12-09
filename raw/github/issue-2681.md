@@ -1,23 +1,29 @@
-# Issue #2681: Job preemption across cluster queue doesn't work for apiVersion v1beta1
-
-**Summary**: Job preemption across cluster queue doesn't work for apiVersion v1beta1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2681
-
-**Last updated**: 2024-08-01T20:04:36Z
-
+---
+kind: issue
+number: 2681
+title: "Job preemption across cluster queue doesn't work for apiVersion v1beta1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2681"
+state: closed
+state_reason: completed
+author: "Zhenshan-Jin"
+author_association: NONE
+created: 2024-07-23T15:20:51Z
+updated: 2024-08-01T20:04:36Z
+closed: 2024-08-01T20:04:36Z
+labels: ["needs-kind", "kind/documentation"]
+milestone: null
+assignees: ["trasc"]
+participants: ["trasc", "Zhenshan-Jin"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2704]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Zhenshan-Jin](https://github.com/Zhenshan-Jin)
-- **Created**: 2024-07-23T15:20:51Z
-- **Updated**: 2024-08-01T20:04:36Z
-- **Closed**: 2024-08-01T20:04:36Z
-- **Labels**: `needs-kind`, `kind/documentation`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 6
+# Issue #2681: Job preemption across cluster queue doesn't work for apiVersion v1beta1
 
 ## Description
 
@@ -207,17 +213,21 @@ Server Version: v1.30.2-eks-db838b0
 - Install tools: see https://kueue.sigs.k8s.io/docs/installation/#install-a-released-version
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@Zhenshan-Jin](https://github.com/Zhenshan-Jin) — 2024-07-24T17:07:00Z
+- 2024-07-23T15:20:51Z · @Zhenshan-Jin labels: added `kind/bug`
+
+### 2024-07-24T17:07:00Z · @Zhenshan-Jin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2681#issuecomment-2248510888)
 
 @trasc could you help to check if this is indeed a bug ? Thank you!
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-25T05:33:37Z
+### 2024-07-25T05:33:37Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2681#issuecomment-2249497608)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-25T16:55:36Z
+- 2024-07-25T05:33:39Z · @k8s-ci-robot assigned @trasc
+
+### 2024-07-25T16:55:36Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2681#issuecomment-2250978822)
 
 In short, the low priority job is consider for eviction because the cluster queue in which it runs is not borrowing. 
 
@@ -278,18 +288,22 @@ spec:
       restartPolicy: Never
 ```
 
-
 Please let me know which section of the documentation we can improve to make this behavior a bit more clear.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-25T17:11:45Z
+### 2024-07-25T17:11:45Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2681#issuecomment-2251007823)
 
 /remove-kind bug
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-25T17:12:09Z
+- 2024-07-25T17:11:47Z · @k8s-ci-robot labels: added `needs-kind`; removed `kind/bug`
+
+### 2024-07-25T17:12:09Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2681#issuecomment-2251008554)
 
 /kind documentation
 
-### Comment by [@Zhenshan-Jin](https://github.com/Zhenshan-Jin) — 2024-08-01T20:04:08Z
+- 2024-07-25T17:12:12Z · @k8s-ci-robot labels: added `kind/documentation`
+- 2024-07-26T07:40:51Z · @trasc referenced in PR [#2704](https://github.com/kubernetes-sigs/kueue/pull/2704)
+
+### 2024-08-01T20:04:08Z · @Zhenshan-Jin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2681#issuecomment-2263882735)
 
 @trasc Thank you for your instruction. I tried your example and it works. 
 
@@ -299,3 +313,5 @@ I think it would be good to mention clearly about the preemption in Kueue is gua
 which doesn't clearly express the actual behavior. 
 
 I will close the issue
+
+- 2024-08-01T20:04:36Z · @Zhenshan-Jin closed this (completed)

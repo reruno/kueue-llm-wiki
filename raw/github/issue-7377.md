@@ -1,26 +1,31 @@
-# Issue #7377: [flaky test] Should update the cluster status to reflect the connection state
-
-**Summary**: [flaky test] Should update the cluster status to reflect the connection state
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7377
-
-**Last updated**: 2025-11-12T07:53:35Z
-
+---
+kind: issue
+number: 7377
+title: "[flaky test] Should update the cluster status to reflect the connection state"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7377"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-24T08:32:50Z
+updated: 2025-11-12T07:53:35Z
+closed: 2025-11-12T07:53:34Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-24T08:32:50Z
-- **Updated**: 2025-11-12T07:53:35Z
-- **Closed**: 2025-11-12T07:53:34Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #7377: [flaky test] Should update the cluster status to reflect the connection state
 
 ## Description
-
 
 **What happened**:
 
@@ -45,29 +50,18 @@ In [AfterEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/multikueue/e2e_t
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-07T11:52:21Z
+- 2025-10-24T08:32:51Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-07T11:52:21Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7377#issuecomment-3502123241)
 
 Is it duplicate of https://github.com/kubernetes-sigs/kueue/issues/6573?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-12T07:53:28Z
+### 2025-11-12T07:53:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7377#issuecomment-3520517764)
 
 Looks like so by the error, let me close:
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-12T07:53:35Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7377#issuecomment-3520517764):
-
->Looks like so by the error, let me close:
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-12T07:53:34Z · @k8s-ci-robot closed this (completed)
+- 2025-11-12T07:53:35Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7377#issuecomment-3520518009)

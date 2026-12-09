@@ -1,31 +1,31 @@
-# Issue #5588: [release-0.12] Flaky Integration Test: Scheduler when Scheduling workloads on clusterQueues Should admit workloads with admission checks
-
-**Summary**: [release-0.12] Flaky Integration Test: Scheduler when Scheduling workloads on clusterQueues Should admit workloads with admission checks
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5588
-
-**Last updated**: 2025-06-17T11:49:01Z
-
+---
+kind: issue
+number: 5588
+title: "[release-0.12] Flaky Integration Test: Scheduler when Scheduling workloads on clusterQueues Should admit workloads with admission checks"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5588"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-06-09T14:30:36Z
+updated: 2025-06-17T11:49:01Z
+closed: 2025-06-17T11:49:01Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5671]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-06-09T14:30:36Z
-- **Updated**: 2025-06-17T11:49:01Z
-- **Closed**: 2025-06-17T11:49:01Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #5588: [release-0.12] Flaky Integration Test: Scheduler when Scheduling workloads on clusterQueues Should admit workloads with admission checks
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 ```
@@ -84,12 +84,23 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-09T14:30:43Z
+- 2025-06-09T14:30:37Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2025-06-09T14:30:43Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5588#issuecomment-2955972977)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-17T11:23:40Z
+- 2025-06-09T14:30:47Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-06-09T14:31:10Z · @mbobrovskyi referenced in PR [#5586](https://github.com/kubernetes-sigs/kueue/pull/5586)
+- 2025-06-17T11:02:43Z · @mbobrovskyi changed the title from "[Flaky Integration test]: Scheduler when Scheduling workloads on clusterQueues Should admit workloads with admission checks"
+- 2025-06-17T11:09:28Z · @mbobrovskyi changed the title from "[release-0-12] Flaky Integration Test: Scheduler when Scheduling workloads on clusterQueues Should admit workloads with admission checks"
+
+### 2025-06-17T11:23:40Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5588#issuecomment-2979977792)
 
 /assign
+
+- 2025-06-17T11:23:42Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-06-17T11:25:28Z · @mbobrovskyi referenced in PR [#5671](https://github.com/kubernetes-sigs/kueue/pull/5671)
+- 2025-06-17T11:49:01Z · @k8s-ci-robot closed this (completed)

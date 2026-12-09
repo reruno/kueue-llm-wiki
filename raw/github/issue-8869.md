@@ -1,27 +1,32 @@
-# Issue #8869: DRAFT: Temporary Nominal Quota Reassignment via ResourceQuotaLease (Alternative to Uber ClusterQueue)
-
-**Summary**: DRAFT: Temporary Nominal Quota Reassignment via ResourceQuotaLease (Alternative to Uber ClusterQueue)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8869
-
-**Last updated**: 2026-11-18T19:28:02Z
-
+---
+kind: issue
+number: 8869
+title: "DRAFT: Temporary Nominal Quota Reassignment via ResourceQuotaLease (Alternative to Uber ClusterQueue)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8869"
+state: open
+author: ichekrygin
+author_association: MEMBER
+created: 2026-01-29T01:55:29Z
+updated: 2026-11-18T19:28:02Z
+closed: null
+labels: ["lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mimowo", "mwielgus", "saza-ku", "sohankunkerkar"]
+mentioned: ["mimowo", "mwielgus", "saza-ku"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 15
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2026-01-29T01:55:29Z
-- **Updated**: 2026-11-18T19:28:02Z
-- **Closed**: —
-- **Labels**: `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 15
+# Issue #8869: DRAFT: Temporary Nominal Quota Reassignment via ResourceQuotaLease (Alternative to Uber ClusterQueue)
 
 ## Description
 
-### Background
+#### Background
 
 The current [KEP-8826](https://github.com/kubernetes-sigs/kueue/pull/8864) proposes introducing a special type of ClusterQueue (UberQueue) that is allowed to preempt workloads across a cohort subtree, including workloads running within other ClusterQueues’ nominal (guaranteed) quota.
 
@@ -31,7 +36,7 @@ While the motivating use case is valid, this approach is problematic because it:
 * Introduces a precedent for privileged preemption semantics (“hero / uber queues”), with a risk of escalation (hero-hero, uber-uber).
 * Makes “wartime” behavior implicit and less transparent to ClusterQueue owners.
 
-### Alternative Approach
+#### Alternative Approach
 
 Instead of introducing a special preemption mode driven by a special type of ClusterQueue, this proposal explores a different direction:
 
@@ -39,13 +44,13 @@ Instead of introducing a special preemption mode driven by a special type of Clu
 
 This preserves existing scheduling and preemption semantics by changing *quota ownership*, not *preemption rules*.
 
-### High-Level Idea
+#### High-Level Idea
 
 * Nominal quota remains the protection boundary.
 * “Wartime” is modeled as a **temporary transfer of nominal quota**, not an override of guarantees.
 * Existing Kueue reclaim and preemption logic remains unchanged.
 
-### Example
+#### Example
 
 **Peacetime**
 
@@ -69,7 +74,7 @@ Resulting state:
 * CQ-B: nominal 0
 * CQ-C: nominal 200
 
-### Behavior of Already-Admitted Workloads
+#### Behavior of Already-Admitted Workloads
 
 * No immediate evictions occur when the lease is created.
 * Workloads in CQ-A and CQ-B that now exceed their reduced nominal are considered **over nominal**.
@@ -83,7 +88,7 @@ Resulting state:
 
 No `Hold` or `HoldAndDrain` semantics are required.
 
-### Behavior of New Workloads
+#### Behavior of New Workloads
 
 * **New workloads submitted to donor ClusterQueues (for example, CQ-A or CQ-B)** are subject to their reduced nominal quota while the lease is active.
 
@@ -103,7 +108,7 @@ No `Hold` or `HoldAndDrain` semantics are required.
 
 This ensures that new workloads behave consistently with the adjusted quota ownership, without introducing a separate “wartime” admission mode or special-case logic.
 
-### Why This Is Preferable
+#### Why This Is Preferable
 
 * Preserves the meaning of nominal quota as a hard guarantee.
 * Avoids introducing a privileged “Uber” preemption mode.
@@ -112,26 +117,28 @@ This ensures that new workloads behave consistently with the adjusted quota owne
 * Keeps scheduling behavior explainable using existing Kueue primitives.
 * Improves transparency: reduced nominal capacity on donor ClusterQueues is an explicit and observable result of an active lease, captured in both the `ResourceQuotaLease` object and reflected in affected ClusterQueues’ status conditions.
 
-### Open Design Questions
+#### Open Design Questions
 
 * Lease lifecycle and rollback semantics (TTL, early termination, cooldown).
 * Validation requirements (for example, ensuring the lease holder CQ has appropriate reclaim settings).
 * Interaction with fair sharing and borrowing limits.
 * Scope constraints (for example, at most one active lease per cohort subtree).
 
-### Goal of This Issue
+#### Goal of This Issue
 
 The goal is not to block the original KEP, but to discuss whether **temporary nominal quota reassignment** provides a safer and more transparent alternative that achieves the same operational goals without weakening Kueue’s core guarantees.
 
 Feedback welcome.
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-29T03:55:27Z
+- 2026-01-29T02:02:05Z · @ichekrygin referenced in issue [#8826](https://github.com/kubernetes-sigs/kueue/issues/8826)
+
+### 2026-01-29T03:55:27Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3815340743)
 
 Below is a **gross oversimplification** of both concepts — **UberQueue** and **ResourceQuotaLease** — but it should help convey the core idea and the semantic difference between the two.
 
-### UberQueue (KEP-8826)
+#### UberQueue (KEP-8826)
 
 In this model, nominal ownership does **not** change. Instead, a special ClusterQueue is allowed to **preempt workloads in other ClusterQueues even when they are running within their nominal quota**.
 
@@ -146,7 +153,7 @@ Key properties:
 
 ---
 
-### ResourceQuotaLease (Alternative)
+#### ResourceQuotaLease (Alternative)
 
 In this model, nominal quota is **temporarily reassigned** from donor ClusterQueues to a target ClusterQueue via an explicit, admin-owned lease object. Existing reclaim semantics are reused.
 
@@ -169,7 +176,7 @@ The intent here is not to provide an exact behavioral model, but to highlight th
 
 Both can satisfy the same operational goal, but they do so with very different tradeoffs in terms of guarantees, transparency, and precedent.
 
-### Comment by [@mwielgus](https://github.com/mwielgus) — 2026-01-29T08:58:47Z
+### 2026-01-29T08:58:47Z · @mwielgus commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3816362403)
 
 Thank you for posting that, that's a very interesting idea!
 
@@ -181,7 +188,7 @@ The idea of modifying nominal quota doesn't differ much from what I'm proposing.
 
 How can we meet somewhere in the middle?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-29T10:08:25Z
+### 2026-01-29T10:08:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3816675810)
 
 Interesting idea indeed.
 
@@ -197,7 +204,9 @@ Right, indeed in the custom CRD model researchers need to "wait" for the admin t
 
 I think we could somehow achieve it in the `ResourceQuotaLease` model. Maybe there is room to combine the two ideas: UberCQ configuration can say "Create ResourceQuotaLease when there is a workload pending in the CQ".
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-29T16:50:53Z
+- 2026-01-29T15:27:05Z · @Ladicle referenced in issue [#8654](https://github.com/kubernetes-sigs/kueue/issues/8654)
+
+### 2026-01-29T16:50:53Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3818943754)
 
 > The idea of modifying nominal quota doesn't differ much from what I'm proposing. In the KEP [#8826](https://github.com/kubernetes-sigs/kueue/issues/8826) there is accessible quota and increase of borrowing limit (if present), however only in memory, without persisting it in the spec.
 
@@ -209,7 +218,7 @@ In KEP-8826, the mechanism is an implicit, in-memory override: nominal ownership
 
 In contrast, the lease-based approach makes the cause explicit and user-facing. Nominal quota is temporarily reassigned, and that reduced capacity is directly observable on the affected ClusterQueues and attributable to a specific lease. From a CQ owner’s point of view, preemption or failed admission is an expected and explainable consequence of temporarily reduced nominal capacity, not a hidden scheduling override. This distinction matters because the ClusterQueue is itself a user-facing API and a contract.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-29T16:55:34Z
+### 2026-01-29T16:55:34Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3818965256)
 
 > TBH, i would rather prefer this to be automatic so that all interaction of researchers with K8S cluster do not require Kueue administrator specific knowledge.
 
@@ -219,7 +228,7 @@ For example, one could imagine something like a `LeaseWatch` policy, where admit
 
 This is by no means a fully thought-through design, but I wanted to acknowledge that automation and explicit semantics don’t have to be mutually exclusive. We could preserve a clear, user-visible explanation for why capacity changed, while still avoiding manual intervention in the common case.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-29T17:01:24Z
+### 2026-01-29T17:01:24Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3818997886)
 
 > If I understand correctly the cluster administrator is responsible for the whole lifecycle of the Lease CRD object - creating it in a proper size, deleting after all workloads are done, etc.
 
@@ -229,11 +238,11 @@ In practice, I don’t think a lease would have to be all-or-nothing. The lease 
 
 The key point for me is less about the exact shape of the lease API and more about preserving explicit, user-visible quota semantics, even if the mechanism itself evolves.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-29T17:03:55Z
+### 2026-01-29T17:03:55Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3819013806)
 
 Thank you, @mwielgus and @mimowo,  for taking the time to review and discuss this alternative, I really appreciate the thoughtful engagement. A key takeaway for me is the value of focusing the discussion on **resource quota rebalancing** rather than on introducing a special dominance hierarchy between ClusterQueues with custom preemption rules. The former feels more naturally aligned with existing quota semantics and ownership, while the latter introduces a new axis of behavior that may be harder to reason about over time.
 
-### Comment by [@saza-ku](https://github.com/saza-ku) — 2026-02-03T17:40:59Z
+### 2026-02-03T17:40:59Z · @saza-ku commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3842713997)
 
 This feature has the potential to meet our use case requirements (#8654)
 
@@ -246,7 +255,7 @@ If ResourceQuotaLease could meet the following requirements, we believe it would
 - Automation through explicit specification of ResourceQuotaLease validity periods
 - A design where administrators, not researchers, operate ResourceQuotaLease
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-03T18:54:21Z
+### 2026-02-03T18:54:21Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3843076703)
 
 > In contrast, our scenario involves ClusterQueues holding some portion of the cluster's resources, with the remainder managed by their parent cohort. Our current challenge is to automate the process of temporarily assigning these excess resources to specific ClusterQueues.
 
@@ -267,7 +276,7 @@ Assuming the former (that is, shifting nominal quota from the Cohort down to CQ-
 
 Would that behavior address your use case, or is there a specific requirement that reclaim-based preemption does not satisfy?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-02-03T19:10:25Z
+### 2026-02-03T19:10:25Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3843148774)
 
 @saza-ku 
 
@@ -283,72 +292,24 @@ This proposal introduces **ResourceQuotaLease** as a mechanism to address that g
 
 By contrast, the original KEP proposes a different model: introducing a special type of ClusterQueue whose workloads can override and supersede other workloads in the cohort, including workloads running within other ClusterQueues’ nominal quota. This achieves a similar outcome, but via privileged workload handling rather than explicit quota ownership changes.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-04T20:22:18Z
+- 2026-02-04T13:00:24Z · @mimowo referenced in PR [#8864](https://github.com/kubernetes-sigs/kueue/pull/8864)
+
+### 2026-02-04T20:22:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-3849561915)
 
 > A key takeaway for me is the value of focusing the discussion on resource quota rebalancing
 
 Indeed I think one of the strengths of the UberClusterQueue KEP currently is that the quota taken by the "UberClusterQueue" is balanced among the other ClusterQueues in the cohort, but it is not necessarily binary, just lowers the "nominal quotas" to "effective nominal quotas" uniformly. I'm confident it can be achieved here too.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-05T20:22:43Z
+- 2026-05-05T20:22:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-4382730957)
+- 2026-05-05T20:22:45Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-06-03T18:59:33Z
+### 2026-06-03T18:59:33Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-4615781329)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-19T18:41:18Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-18T19:27:57Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-06-03T18:59:36Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-08-04T13:54:39Z · @OhDuck47 referenced in issue [#13396](https://github.com/kubernetes-sigs/kueue/issues/13396)
+- 2026-10-19T18:41:18Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-6274576334)
+- 2026-10-19T18:41:20Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-18T19:27:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-6989216757)
+- 2026-11-18T19:28:01Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

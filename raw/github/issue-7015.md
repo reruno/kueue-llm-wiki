@@ -1,31 +1,31 @@
-# Issue #7015: Workloads unable to use cohort guarantees (hierarchical cohorts, fair sharing, multiple flavors.)
-
-**Summary**: Workloads unable to use cohort guarantees (hierarchical cohorts, fair sharing, multiple flavors.)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7015
-
-**Last updated**: 2025-09-30T14:01:08Z
-
+---
+kind: issue
+number: 7015
+title: "Workloads unable to use cohort guarantees (hierarchical cohorts, fair sharing, multiple flavors.)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7015"
+state: closed
+state_reason: completed
+author: varunsyal
+author_association: CONTRIBUTOR
+created: 2025-09-25T17:57:57Z
+updated: 2025-09-30T14:01:08Z
+closed: 2025-09-30T14:01:08Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["amy", "gabesaba", "ichekrygin", "pajakd", "varunsyal"]
+mentioned: ["gabesaba", "pajakd", "varunsyal"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7077]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@varunsyal](https://github.com/varunsyal)
-- **Created**: 2025-09-25T17:57:57Z
-- **Updated**: 2025-09-30T14:01:08Z
-- **Closed**: 2025-09-30T14:01:08Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #7015: Workloads unable to use cohort guarantees (hierarchical cohorts, fair sharing, multiple flavors.)
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -33,7 +33,6 @@ Kueue version = 0.13.4
 Featuregate: FlavorFungibilityImplicitPreferenceDefault=True
 
 When hierarchical cohorts are used with multiple flavors, a workload is unable to schedule in a flavor where its parent cohort has guarantees (i.e. another clusterqueue in the same subtree has unused nominal quota), when capacity in the flavor is fully occupied through borrowing by another cohort.
-
 
 **What you expected to happen**:
 
@@ -73,17 +72,19 @@ Flavor Fungibility:
 - Kueue version (use `git describe --tags --dirty --always`): 0.13.4
 - Feature Flag enabled: **FlavorFungibilityImplicitPreferenceDefault=True**
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-25T18:37:19Z
+- 2025-09-25T17:57:58Z · @varunsyal labels: added `kind/bug`
+
+### 2025-09-25T18:37:19Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7015#issuecomment-3335486796)
 
 /cc
 
-### Comment by [@varunsyal](https://github.com/varunsyal) — 2025-09-25T23:32:24Z
+### 2025-09-25T23:32:24Z · @varunsyal commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7015#issuecomment-3336234723)
 
 I encounter this issue when hierarchical cohorts are involved and fairsharing enabled. Also do note that I use the feature gate: `"FlavorFungibilityImplicitPreferenceDefault"`. I've not seen this in a flat cohort system.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-26T05:13:43Z
+### 2025-09-26T05:13:43Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7015#issuecomment-3336804766)
 
 I think I understand what do you mean.
 
@@ -121,7 +122,7 @@ The same behavior carries over for hierarchy.
 
 I think the current behavior is aligned with my understanding of how it should work, but I completely see your concern.
 
-### Comment by [@varunsyal](https://github.com/varunsyal) — 2025-09-26T07:11:14Z
+### 2025-09-26T07:11:14Z · @varunsyal commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7015#issuecomment-3337084080)
 
 I'm not very sure if that is the solution (it could be). But this is more concerning if we look at the cohort. Since, with Fair Sharing, a cohort has guaranteed access to the sum of all the nominal quota in its subtree through reclamation preemption (introduced first in the [Fair Sharing KEP](https://github.com/kubernetes-sigs/kueue/tree/main/keps/1714-fair-sharing)), it is sub-optimal if the cohort starts borrowing from other cohorts before exhausting its own subtree's nominal quota, as that makes it prone to preemption. This however points to the other issue I have opened - https://github.com/kubernetes-sigs/kueue/issues/7016
 
@@ -130,17 +131,20 @@ In the example in description, the cohort-B is not even able to reclaim its subt
 A related PR is https://github.com/kubernetes-sigs/kueue/pull/6132 where the new feature flag was introduced. (However, I have not yet tested with the same example without the feature flag so not really sure if its related)
 cc @pajakd @gabesaba who may have more context regarding this.
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-09-26T13:02:20Z
+### 2025-09-26T13:02:20Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7015#issuecomment-3338632883)
 
 @varunsyal I cannot reproduce the issue based on the description. I'm seeing preemptions happen as expected and the workloads getting admitted to `cq-p4`. There has to be something different in my setup. Could you please share some logs of the `kueue-system` pods?
 
 We have some idea how to fix #7016 but this one looks like something that should never happen.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-26T13:50:51Z
+### 2025-09-26T13:50:51Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7015#issuecomment-3338829187)
 
 @varunsyal I wrote a base test scenario. Can you see if you can repro using this base, and share the (failing) test?
 https://github.com/gabesaba/kueue/commit/bf69be3b7087576cc63c438f57312df6bfef527e
 
-### Comment by [@varunsyal](https://github.com/varunsyal) — 2025-09-26T17:38:58Z
+### 2025-09-26T17:38:58Z · @varunsyal commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7015#issuecomment-3339810995)
 
 So sorry, I think I messed up the clusterqueue name in the issue description. The submission of 2 workloads need to be for "cq-p5" instead, which does not have any nominal quota for the clusterqueue itself, but should still get access to the nominal quota in parentCohort's subtree, over any other cohort's workloads. Updated the description now.
+
+- 2025-09-30T12:45:05Z · @gabesaba referenced in PR [#7077](https://github.com/kubernetes-sigs/kueue/pull/7077)
+- 2025-09-30T14:01:08Z · @k8s-ci-robot closed this (completed)

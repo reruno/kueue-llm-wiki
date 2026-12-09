@@ -1,23 +1,29 @@
-# Issue #3140: [PartialAdmission] Job remains suspended when admitted using partial-admission
-
-**Summary**: [PartialAdmission] Job remains suspended when admitted using partial-admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3140
-
-**Last updated**: 2024-09-30T08:12:04Z
-
+---
+kind: issue
+number: 3140
+title: "[PartialAdmission] Job remains suspended when admitted using partial-admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3140"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-26T09:04:15Z
+updated: 2024-09-30T08:12:04Z
+closed: 2024-09-30T08:12:04Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo", "trasc"]
+participants: ["mimowo", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3152]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-26T09:04:15Z
-- **Updated**: 2024-09-30T08:12:04Z
-- **Closed**: 2024-09-30T08:12:04Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #3140: [PartialAdmission] Job remains suspended when admitted using partial-admission
 
 ## Description
 
@@ -112,13 +118,22 @@ There are webhook errors:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-26T10:29:40Z
+- 2024-09-26T09:04:15Z · @mimowo labels: added `kind/bug`
+- 2024-09-26T09:04:43Z · @mimowo changed the title from "[PartialAdmission] Job remains suspended if admitted when using partial-admission"
+
+### 2024-09-26T10:29:40Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3140#issuecomment-2376562995)
 
 /assign
 Assigning initially to myself, feel free to ping me on slack if you are interested to take it
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-27T10:08:59Z
+- 2024-09-26T10:29:41Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-09-27T10:08:59Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3140#issuecomment-2378926385)
 
 /assign
+
+- 2024-09-27T10:09:01Z · @k8s-ci-robot assigned @trasc
+- 2024-09-27T13:02:13Z · @trasc referenced in PR [#3152](https://github.com/kubernetes-sigs/kueue/pull/3152)
+- 2024-09-30T08:12:04Z · @k8s-ci-robot closed this (completed)

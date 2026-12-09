@@ -1,26 +1,31 @@
-# Issue #7803: [flaky unit tests] TestReconciler/when_workload_is_admitted_and_PodSetUpdates_conflict_between_admission_checks_on_annotations,_the_workload_is_finished_with_failure_WorkloadRequestUseMergePatch_enabled:_false
-
-**Summary**: [flaky unit tests] TestReconciler/when_workload_is_admitted_and_PodSetUpdates_conflict_between_admission_checks_on_annotations,_the_workload_is_finished_with_failure_WorkloadRequestUseMergePatch_enabled:_false
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7803
-
-**Last updated**: 2025-11-21T09:58:35Z
-
+---
+kind: issue
+number: 7803
+title: "[flaky unit tests] TestReconciler/when_workload_is_admitted_and_PodSetUpdates_conflict_between_admission_checks_on_annotations,_the_workload_is_finished_with_failure_WorkloadRequestUseMergePatch_enabled:_false"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7803"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-21T08:17:09Z
+updated: 2025-11-21T09:58:35Z
+closed: 2025-11-21T09:58:35Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7804]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-21T08:17:09Z
-- **Updated**: 2025-11-21T09:58:35Z
-- **Closed**: 2025-11-21T09:58:35Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #7803: [flaky unit tests] TestReconciler/when_workload_is_admitted_and_PodSetUpdates_conflict_between_admission_checks_on_annotations,_the_workload_is_finished_with_failure_WorkloadRequestUseMergePatch_enabled:_false
 
 ## Description
-
 
 **What happened**:
 
@@ -45,16 +50,25 @@ sigs.k8s.io/kueue/pkg/controller/jobs/job: TestReconciler/when_workload_is_admit
 sigs.k8s.io/kueue/pkg/controller/jobs/job: TestReconciler expand_more
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-21T08:17:21Z
+- 2025-11-21T08:17:10Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-21T08:17:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7803#issuecomment-3561919902)
 
 cc @mbobrovskyi any ideas?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-21T08:18:06Z
+### 2025-11-21T08:18:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7803#issuecomment-3561922132)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-21T08:32:22Z
+- 2025-11-21T08:18:08Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-11-21T08:32:22Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7803#issuecomment-3561967834)
 
 /assign
+
+- 2025-11-21T08:32:24Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-11-21T09:10:43Z · @mbobrovskyi referenced in PR [#7804](https://github.com/kubernetes-sigs/kueue/pull/7804)
+- 2025-11-21T09:58:36Z · @k8s-ci-robot closed this (completed)
+- 2025-11-21T12:02:31Z · @mbobrovskyi referenced in issue [#7809](https://github.com/kubernetes-sigs/kueue/issues/7809)

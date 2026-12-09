@@ -1,26 +1,31 @@
-# Issue #7650: [flaky test] MultiKueue with TopologyAwareScheduling when Creating a Job with TAS requirements Should admit a Job and assign topology in the worker cluster
-
-**Summary**: [flaky test] MultiKueue with TopologyAwareScheduling when Creating a Job with TAS requirements Should admit a Job and assign topology in the worker cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7650
-
-**Last updated**: 2025-12-10T08:58:51Z
-
+---
+kind: issue
+number: 7650
+title: "[flaky test] MultiKueue with TopologyAwareScheduling when Creating a Job with TAS requirements Should admit a Job and assign topology in the worker cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7650"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-13T19:06:46Z
+updated: 2025-12-10T08:58:51Z
+closed: 2025-12-10T08:58:50Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-13T19:06:46Z
-- **Updated**: 2025-12-10T08:58:51Z
-- **Closed**: 2025-12-10T08:58:50Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #7650: [flaky test] MultiKueue with TopologyAwareScheduling when Creating a Job with TAS requirements Should admit a Job and assign topology in the worker cluster
 
 ## Description
-
 
 **What happened**:
 
@@ -99,24 +104,15 @@ In [BeforeEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/multikueue/tas_
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T08:58:45Z
+- 2025-11-13T19:06:46Z · @mimowo labels: added `kind/bug`
+- 2025-11-13T19:07:17Z · @mimowo referenced in PR [#7316](https://github.com/kubernetes-sigs/kueue/pull/7316)
+
+### 2025-12-10T08:58:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7650#issuecomment-3636038974)
 
 /close
 Since this failed test was triggered after "The connection to a worker cluster is unreliable", and we have recently improved stability of testing after that disruptive test: https://github.com/kubernetes-sigs/kueue/pull/7666
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-10T08:58:51Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7650#issuecomment-3636038974):
-
->/close
->Since this failed test was triggered after "The connection to a worker cluster is unreliable", and we have recently improved stability of testing after that disruptive test: https://github.com/kubernetes-sigs/kueue/pull/7666
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-10T08:58:50Z · @k8s-ci-robot closed this (completed)
+- 2025-12-10T08:58:51Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7650#issuecomment-3636039291)

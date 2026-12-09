@@ -1,31 +1,31 @@
-# Issue #4948: Flaky Test: Provisioning when A workload is using a provision admission check Should ignore the change if Workload is Admitted and the ProvisioningRequest's condition is set to BookingExpired
-
-**Summary**: Flaky Test: Provisioning when A workload is using a provision admission check Should ignore the change if Workload is Admitted and the ProvisioningRequest's condition is set to BookingExpired
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4948
-
-**Last updated**: 2025-05-07T15:09:16Z
-
+---
+kind: issue
+number: 4948
+title: "Flaky Test: Provisioning when A workload is using a provision admission check Should ignore the change if Workload is Admitted and the ProvisioningRequest's condition is set to BookingExpired"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4948"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-04-14T06:11:41Z
+updated: 2025-05-07T15:09:16Z
+closed: 2025-05-07T15:09:16Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra", "tenzen-y"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5183]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-04-14T06:11:41Z
-- **Updated**: 2025-05-07T15:09:16Z
-- **Closed**: 2025-05-07T15:09:16Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 10
+# Issue #4948: Flaky Test: Provisioning when A workload is using a provision admission check Should ignore the change if Workload is Admitted and the ProvisioningRequest's condition is set to BookingExpired
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -172,27 +172,31 @@ No errors.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-14T06:11:48Z
+- 2025-04-14T06:11:41Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-04-14T06:11:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2800574073)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-14T06:24:26Z
+- 2025-04-14T06:11:51Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-04-14T06:24:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2800594544)
 
 cc @PBundyra do you know if this is just a test failure, or indication of some prod code issues?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-14T06:24:29Z
+### 2025-04-14T06:24:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2800594608)
 
 This also happened at release-0.11 branch as well: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-release-0-11/1911037713113419776
 
 <img width="1145" alt="Image" src="https://github.com/user-attachments/assets/ed3e238a-11d2-4277-8058-ab2f43faaa7c" />
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-14T06:39:25Z
+### 2025-04-14T06:39:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2800622026)
 
 Interestingly, it used to be stable - no failures between March 7 (for another reason) and Apr 12. OTOH I don't see a PR which could be attributed to the recent failures. So it seems like an old issue, but very rare.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-14T06:56:56Z
+### 2025-04-14T06:56:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2800654886)
 
 I looked at the code of the test and it seems there is a flake possible indeed:
 ```golang
@@ -289,7 +293,7 @@ This is possible, because the Admitted condition is set by another controller (w
 
 Since BookingExpired in practice is added after 10min I don't think this is a practical problem, but we should think how to plumb it in tests too.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-04-14T09:45:37Z
+### 2025-04-14T09:45:37Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2801119779)
 
 > This is possible, because the Admitted condition is set by another controller (workload_controller), and there might be a delay before the provisioning controller knows about the Admitted.
 
@@ -299,18 +303,22 @@ Yes, I suspect this is the cause
 
 Agree, not sure about the solution yet though, besides some hardcoded delay in tests to give the provisioning controller some time
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-14T12:23:46Z
+### 2025-04-14T12:23:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2801539641)
 
 Yeah, just waiting for 100ms or so  (since Admitted.LastTransitionTime) might be the pragmatic solution.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-06T18:35:24Z
+### 2025-05-06T18:35:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2855552754)
 
 This failure happend again at release-0.11 branch periodic job: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-release-0-11/1919736208716468224
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-05-07T09:08:47Z
+### 2025-05-07T09:08:47Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2857782221)
 
 Seems like we never coded the solution we agreed on, will do it today
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-05-07T09:13:04Z
+- 2025-05-07T09:12:17Z · @PBundyra referenced in PR [#5183](https://github.com/kubernetes-sigs/kueue/pull/5183)
+
+### 2025-05-07T09:13:04Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4948#issuecomment-2857794399)
 
 PTAL: https://github.com/kubernetes-sigs/kueue/pull/5183
+
+- 2025-05-07T15:09:16Z · @k8s-ci-robot closed this (completed)

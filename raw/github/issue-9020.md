@@ -1,31 +1,35 @@
-# Issue #9020: New  pull-kueue-test-tas-scheduling-perf-release-0-15 is failing
-
-**Summary**: New  pull-kueue-test-tas-scheduling-perf-release-0-15 is failing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9020
-
-**Last updated**: 2026-02-09T11:07:33Z
-
+---
+kind: issue
+number: 9020
+title: "New  pull-kueue-test-tas-scheduling-perf-release-0-15 is failing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9020"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-06T08:05:53Z
+updated: 2026-02-09T11:07:33Z
+closed: 2026-02-09T11:07:32Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["ASverdlov", "mimowo"]
+mentioned: ["asverdlov", "ikchifo", "mbobrovskyi", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-06T08:05:53Z
-- **Updated**: 2026-02-09T11:07:33Z
-- **Closed**: 2026-02-09T11:07:32Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #9020: New  pull-kueue-test-tas-scheduling-perf-release-0-15 is failing
 
 ## Description
 
 **Which test is flaking?**:
 
-
 pull-kueue-test-tas-scheduling-perf-release-0-15
-
 
 **Link to failed CI job or steps to reproduce locally**:
 
@@ -71,12 +75,13 @@ runtime.main
 
 Follow up to https://github.com/kubernetes-sigs/kueue/issues/9007
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T08:11:38Z
+- 2026-02-06T08:05:55Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-06T08:11:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3858711636)
 
 cc @ikchifo @ASverdlov @mbobrovskyi @sohankunkerkar 
-
 
 Look at that `"namespace": "cq-0-0-cohort-0", "name": "small-required-rack-0-12-0", "reconcileID": "c6e93abe-a2c7-4696-9cec-06a6263bffb3", "error": "Workload.kueue.x-k8s.io \"small-required-rack-0-12-0\" is invalid: status.admission.podSetAssignments[0].topologyAssignment: Invalid value: \"object\": no such key: slices evaluating rule: valuesPerLevel must have the same length as the number of levels in this TopologyAssignment"}`
 
@@ -86,48 +91,44 @@ So I think we need to disable the perf tests on 0.15 or send a PR to adjust the 
 
 Btw: `2026-02-05T20:08:40.833138092Z	ERROR	Start recorder	runner/main.go:392	Recorder run	{"error": "context deadline exceeded"} main.startRecorder.func1` could probably be silenced as we did in the scraper.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T09:13:46Z
+- 2026-02-06T09:08:27Z · @mimowo referenced in PR [#9014](https://github.com/kubernetes-sigs/kueue/pull/9014)
+
+### 2026-02-06T09:13:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3858975022)
 
 Yeah, I think the cherrypicked test code assumes Workload v1beta2 is available, but the performance runner does not install conversion webhooks. So, the server Workload is in v1beta1. 
 
 It is not a regression. Let me open a PR to disable the testing for 0.15.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T09:17:41Z
+- 2026-02-06T09:17:30Z · @mimowo referenced in kubernetes/test-infra PR [#36394](https://github.com/kubernetes/test-infra/pull/36394)
+
+### 2026-02-06T09:17:41Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3858992407)
 
 Opened: https://github.com/kubernetes/test-infra/pull/36394
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-06T12:22:26Z
+### 2026-02-06T12:22:26Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3860132028)
 
 Shoot, sorry, let me fix that!
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T12:52:07Z
+- 2026-02-06T12:22:28Z · @k8s-ci-robot assigned @ASverdlov
+
+### 2026-02-06T12:52:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3860283607)
 
 FYI: if you want then sure, but from my perspective fixing 0.15 wrt to the test is just nice to have. This is a historical branch which will go out of support in 2 months. However if this is useful for you, then feel free
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-02-06T13:04:39Z
+### 2026-02-06T13:04:39Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3860340088)
 
 Yeah, I checked it briefly, and it looks like it's a lot of work for something that won't be supported in 2 months anymore. I will focus on something more productive.
 
 /unassign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-09T11:07:26Z
+- 2026-02-06T13:04:41Z · @k8s-ci-robot unassigned @ASverdlov
+
+### 2026-02-09T11:07:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3871068315)
 
 /close
 Thank you 👍
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-09T11:07:33Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3871068315):
-
->/close
->Thank you 👍 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-09T11:07:32Z · @k8s-ci-robot closed this (completed)
+- 2026-02-09T11:07:33Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9020#issuecomment-3871068887)

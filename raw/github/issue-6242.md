@@ -1,27 +1,31 @@
-# Issue #6242: Add validation for PodSet Grouping
-
-**Summary**: Add validation for PodSet Grouping
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6242
-
-**Last updated**: 2025-10-15T07:37:03Z
-
+---
+kind: issue
+number: 6242
+title: "Add validation for PodSet Grouping"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6242"
+state: closed
+state_reason: completed
+author: lchrzaszcz
+author_association: MEMBER
+created: 2025-07-29T12:57:34Z
+updated: 2025-10-15T07:37:03Z
+closed: 2025-10-14T13:21:37Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["kshalot"]
+participants: ["kannon92", "kshalot", "lchrzaszcz", "mbobrovskyi", "mimowo"]
+mentioned: ["kshalot", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7061]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@lchrzaszcz](https://github.com/lchrzaszcz)
-- **Created**: 2025-07-29T12:57:34Z
-- **Updated**: 2025-10-15T07:37:03Z
-- **Closed**: 2025-10-14T13:21:37Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@kshalot](https://github.com/kshalot)
-- **Comments**: 7
+# Issue #6242: Add validation for PodSet Grouping
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 In https://github.com/kubernetes-sigs/kueue/pull/5845 we have added a possibility to schedule leader with workers. A new annotation "podset-group-name" has been introduced, but without explicit user-friendly validation. The goal of this issue is to have proper validation in place:
@@ -44,27 +48,36 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2025-08-28T10:18:29Z
+- 2025-07-29T12:57:36Z · @lchrzaszcz labels: added `kind/feature`
+- 2025-07-29T12:58:13Z · @lchrzaszcz referenced in PR [#5878](https://github.com/kubernetes-sigs/kueue/pull/5878)
+- 2025-07-29T13:01:12Z · @lchrzaszcz referenced in PR [#6150](https://github.com/kubernetes-sigs/kueue/pull/6150)
+
+### 2025-08-28T10:18:29Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6242#issuecomment-3232888264)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-02T17:06:56Z
+- 2025-08-28T10:18:32Z · @k8s-ci-robot assigned @kshalot
+- 2025-09-02T15:32:37Z · @kshalot referenced in PR [#6708](https://github.com/kubernetes-sigs/kueue/pull/6708)
+
+### 2025-09-02T17:06:56Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6242#issuecomment-3246137395)
 
 If we want validation, should we make it a proper API rather than an annotation/label?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-02T17:51:31Z
+### 2025-09-02T17:51:31Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6242#issuecomment-3246277302)
 
 This is a Pod annotation. We cannot add it to the API.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-02T23:36:10Z
+### 2025-09-02T23:36:10Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6242#issuecomment-3247143329)
 
 > This is a Pod annotation. We cannot add it to the API.
 
 Ah I see.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T15:50:53Z
+- 2025-09-29T12:56:36Z · @kshalot referenced in PR [#7051](https://github.com/kubernetes-sigs/kueue/pull/7051)
+
+### 2025-09-29T15:50:53Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6242#issuecomment-3347788246)
 
 @kshalot @PBundyra where are we with the status, it this accurate?
 
@@ -74,7 +87,7 @@ Ah I see.
 - [ ] Make sure that at least one of the PodSets has only 1 Pod
 - [x] PodSet Slices cannot be requested with PodSet Grouping
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2025-09-29T15:57:09Z
+### 2025-09-29T15:57:09Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6242#issuecomment-3347810223)
 
 What you posted is accurate.
 
@@ -83,7 +96,10 @@ What you posted is accurate.
 
 The rest is WIP, likely covered in a single PR, hopefully by EOD/tomorrow morning.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-15T07:37:03Z
+- 2025-09-29T17:01:53Z · @kshalot referenced in PR [#7061](https://github.com/kubernetes-sigs/kueue/pull/7061)
+- 2025-10-14T13:21:38Z · @k8s-ci-robot closed this (completed)
+
+### 2025-10-15T07:37:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6242#issuecomment-3404991095)
 
 After the picture looks complete: https://github.com/kubernetes-sigs/kueue/pull/7061
 
@@ -92,3 +108,6 @@ After the picture looks complete: https://github.com/kubernetes-sigs/kueue/pull/
 - [x] The annotations "podset-required-topology"/"podset-preferred-topology" and value of them have to match in both grouped PodSets. In other words - both have to use the same required or preferred annotation and the requested topology in both has to match.
 - [x] Make sure that at least one of the PodSets has only 1 Pod
 - [x] PodSet Slices cannot be requested with PodSet Grouping
+
+- 2026-06-05T00:02:57Z · @phoenix1712 referenced in issue [#11953](https://github.com/kubernetes-sigs/kueue/issues/11953)
+- 2026-09-03T12:24:09Z · @pajakd referenced in PR [#15111](https://github.com/kubernetes-sigs/kueue/pull/15111)

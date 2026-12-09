@@ -1,27 +1,31 @@
-# Issue #287: Missing detail logs in integration tests
-
-**Summary**: Missing detail logs in integration tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/287
-
-**Last updated**: 2022-07-04T14:15:25Z
-
+---
+kind: issue
+number: 287
+title: "Missing detail logs in integration tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/287"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2022-06-27T14:04:46Z
+updated: 2022-07-04T14:15:25Z
+closed: 2022-07-04T14:15:25Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kerthcet"]
+mentioned: ["cmssczy"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [288]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2022-06-27T14:04:46Z
-- **Updated**: 2022-07-04T14:15:25Z
-- **Closed**: 2022-07-04T14:15:25Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #287: Missing detail logs in integration tests
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -51,13 +55,19 @@ eue": {"name":"cluster-queue"}}
 
 but now we can't see the details. This will help in troubleshooting.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-27T14:05:18Z
+- 2022-06-27T14:04:46Z · @kerthcet labels: added `kind/feature`
+
+### 2022-06-27T14:05:18Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/287#issuecomment-1167396783)
 
 cc @cmssczy as the PR author.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-27T14:08:25Z
+### 2022-06-27T14:08:25Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/287#issuecomment-1167400957)
 
 /remove-kind feature
 /kind bug
+
+- 2022-06-27T14:08:43Z · @k8s-ci-robot labels: added `kind/bug`; removed `kind/feature`
+- 2022-06-28T11:18:10Z · @kerthcet referenced in PR [#288](https://github.com/kubernetes-sigs/kueue/pull/288)
+- 2022-07-04T14:15:25Z · @k8s-ci-robot closed this (completed)

@@ -1,36 +1,37 @@
-# Issue #9043: MultiKueue v1/Job scale-up sync issue exposed by `MultiKueueBatchJobWithManagedBy` graduation
-
-**Summary**: MultiKueue v1/Job scale-up sync issue exposed by `MultiKueueBatchJobWithManagedBy` graduation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9043
-
-**Last updated**: 2026-02-09T10:59:24Z
-
+---
+kind: issue
+number: 9043
+title: "MultiKueue v1/Job scale-up sync issue exposed by `MultiKueueBatchJobWithManagedBy` graduation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9043"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2026-02-06T22:41:03Z
+updated: 2026-02-09T10:59:24Z
+closed: 2026-02-09T10:59:24Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["ichekrygin"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9044]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2026-02-06T22:41:03Z
-- **Updated**: 2026-02-09T10:59:24Z
-- **Closed**: 2026-02-09T10:59:24Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #9043: MultiKueue v1/Job scale-up sync issue exposed by `MultiKueueBatchJobWithManagedBy` graduation
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 ElasticJob v1/Job scale-up is broken - scale-up changes in MK job are not propagated to the worker cluster.
 
 An issue in MultiKueue v1/Job synchronization for ElasticJobs was surfaced as part of promoting `features.MultiKueueBatchJobWithManagedBy` to beta in PR #7341.
 
 The underlying behavior existed prior to that change, but the graduation of the feature gate changed execution paths in a way that made the issue observable in integration tests.
-
 
 **What happened**: 
 Remote Job is not scaled up.
@@ -87,7 +88,6 @@ When an ElasticJob is scaled on the manager, the corresponding worker Job should
 
 * #7341
 
-
 **Environment**:
 - Kubernetes version (use `kubectl version`):
 - Kueue version (use `git describe --tags --dirty --always`):
@@ -96,3 +96,11 @@ When an ElasticJob is scaled on the manager, the corresponding worker Job should
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2026-02-06T22:41:04Z · @ichekrygin labels: added `kind/bug`
+- 2026-02-06T23:43:20Z · @ichekrygin referenced in PR [#9044](https://github.com/kubernetes-sigs/kueue/pull/9044)
+- 2026-02-07T03:47:13Z · @kannon92 referenced in PR [#8877](https://github.com/kubernetes-sigs/kueue/pull/8877)
+- 2026-02-09T10:59:24Z · @k8s-ci-robot closed this (completed)
+- 2026-02-09T16:53:37Z · @ichekrygin referenced in PR [#9066](https://github.com/kubernetes-sigs/kueue/pull/9066)

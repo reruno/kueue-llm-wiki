@@ -1,31 +1,31 @@
-# Issue #724: Error in run the `sample-job.yaml` in Readme
-
-**Summary**: Error in run the `sample-job.yaml` in Readme
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/724
-
-**Last updated**: 2023-04-26T17:01:19Z
-
+---
+kind: issue
+number: 724
+title: "Error in run the `sample-job.yaml` in Readme"
+url: "https://github.com/kubernetes-sigs/kueue/issues/724"
+state: closed
+state_reason: completed
+author: yankay
+author_association: MEMBER
+created: 2023-04-26T07:51:11Z
+updated: 2023-04-26T17:01:19Z
+closed: 2023-04-26T07:54:19Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "yankay"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@yankay](https://github.com/yankay)
-- **Created**: 2023-04-26T07:51:11Z
-- **Updated**: 2023-04-26T17:01:19Z
-- **Closed**: 2023-04-26T07:54:19Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #724: Error in run the `sample-job.yaml` in Readme
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -58,12 +58,16 @@ Server Version: version.Info{Major:"1", Minor:"26", GitVersion:"v1.26.3", GitCom
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@yankay](https://github.com/yankay) — 2023-04-26T07:54:19Z
+- 2023-04-26T07:51:11Z · @yankay labels: added `kind/bug`
+
+### 2023-04-26T07:54:19Z · @yankay commented · [link](https://github.com/kubernetes-sigs/kueue/issues/724#issuecomment-1522950479)
 
 The `kubectl create -f sample-job.yaml` instead of the `kubectl apply -f sample-job.yaml` should be used.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-26T17:01:01Z
+- 2023-04-26T07:54:19Z · @yankay closed this (completed)
+
+### 2023-04-26T17:01:01Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/724#issuecomment-1523763009)
 
 The documentation is accurate, but maybe we should clarify that `apply` wouldn't work? Up to you, if you want to send a PR with such a note.

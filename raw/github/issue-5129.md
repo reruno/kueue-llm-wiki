@@ -1,30 +1,32 @@
-# Issue #5129: GKE; The workload backoff was finished; The workload has failed admission checks; Max nodepool size reached
-
-**Summary**: GKE; The workload backoff was finished; The workload has failed admission checks; Max nodepool size reached
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5129
-
-**Last updated**: 2025-07-31T11:26:22Z
-
+---
+kind: issue
+number: 5129
+title: "GKE; The workload backoff was finished; The workload has failed admission checks; Max nodepool size reached"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5129"
+state: closed
+state_reason: completed
+author: "Smuger"
+author_association: CONTRIBUTOR
+created: 2025-04-25T20:03:57Z
+updated: 2025-07-31T11:26:22Z
+closed: 2025-07-31T11:26:22Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["jaash7zohz", "kannon92", "mimowo", "pajakd", "rlia", "SC-Turner", "Smuger"]
+mentioned: ["jaash7zohz", "kannon92", "mimowo", "mwielgus", "pbundyra", "smuger"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6283]
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Smuger](https://github.com/Smuger)
-- **Created**: 2025-04-25T20:03:57Z
-- **Updated**: 2025-07-31T11:26:22Z
-- **Closed**: 2025-07-31T11:26:22Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 16
+# Issue #5129: GKE; The workload backoff was finished; The workload has failed admission checks; Max nodepool size reached
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 **Possibly the same issue**
 https://github.com/kubernetes-sigs/kueue/issues/3258
 
@@ -105,7 +107,6 @@ e.g.
 `If I have a quota of [1] A100 I should set my autoscaling on my nodepool to 2`
 
 `If I have a quota of [4] A100 and my favor needs four GPUs per box I need to set autoscaling on my nodepool to 8`
-
 
 **Environment**:
 - Kubernetes version (use `kubectl version`):
@@ -192,15 +193,17 @@ I was also seeing errors like this one for the jobs that were failing
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-26T14:09:04Z
+- 2025-04-25T20:03:57Z · @Smuger labels: added `kind/bug`
+
+### 2025-04-26T14:09:04Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-2832230743)
 
 cc @mimowo @mwielgus 
 
 I'm not sure if this is really an upstream issue as this seems to be a GKE specific problem with the DWS admission checks.
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-04-28T09:21:41Z
+### 2025-04-28T09:21:41Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-2834575555)
 
 @kannon92 
 
@@ -210,7 +213,7 @@ I've reached out to Google about this and will share their response here in case
 
 Please correct me if I'm wrong, but I believe the admission check should still re-run even if "dws-prov" is not right?
 
-### Comment by [@rlia](https://github.com/rlia) — 2025-04-30T11:36:36Z
+### 2025-04-30T11:36:36Z · @rlia commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-2841697279)
 
 I often use GKE Autopilot for Kueue experimenting and regularly encounter problems.
 
@@ -223,7 +226,6 @@ $ kubectl describe provisioningrequest
 Also, the procedure for using DWS without Kueue could be used to see if there is a problem with GKE's DWS itself.
 https://cloud.google.com/kubernetes-engine/docs/how-to/provisioningrequest#create-provisioningrequest
 
-
 ---
 PS
 (Just a thought) 
@@ -235,7 +237,7 @@ If you follow the procedure, it would look like this
 ```
 https://cloud.google.com/kubernetes-engine/docs/how-to/provisioningrequest#create-node-pool
 
-### Comment by [@jaash7zohz](https://github.com/jaash7zohz) — 2025-06-12T16:05:48Z
+### 2025-06-12T16:05:48Z · @jaash7zohz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-2967427092)
 
 Hello @Smuger !
 
@@ -246,13 +248,13 @@ Hello @Smuger !
 Have you got any news from Google please (or any solution) ?
 Thank you !
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-06-18T09:04:42Z
+### 2025-06-18T09:04:42Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-2983327718)
 
 @jaash7zohz 
 
 Google is looking into this. It doesn’t appear to be a misconfiguration on the user’s side.
 
-### Comment by [@SC-Turner](https://github.com/SC-Turner) — 2025-07-09T10:10:34Z
+### 2025-07-09T10:10:34Z · @SC-Turner commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3052011491)
 
 I'm having this exact problem also. Occurs on both Kueue v0.7.0 and v0.12.3. 
 
@@ -260,7 +262,7 @@ Notably, deleting the workload manually will retrigger an admissionCheck for the
 
 Any work arounds or solutions would be much appreciated.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T09:29:25Z
+### 2025-07-28T09:29:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3126358664)
 
 So, there are two things at play here, IIUC:
 1. why GKE does not provision successfully the ProvisioningRequest sometimes when using `queued-provisioning.gke.io` - I would leave this issue to the GKE support team
@@ -306,17 +308,17 @@ To help us understand the issue:
 - does it trigger re-admission if you manually flip workload.Status.AdmissionChecks.State to pending? eg. using `kubectl edit wl/<wl-name> --subresource=status`
 - can you provide full kueue logs, grepped by the workload name at the level of V(3)?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T09:30:33Z
+### 2025-07-28T09:30:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3126362975)
 
 cc @PBundyra who also worked on AdmissionChecks at some point and may have some idea on why the workload wasn't retried by Kueue
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T09:37:25Z
+### 2025-07-28T09:37:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3126387734)
 
 Actually, the reported status in Kueue looks very much like created using Kueue before this fix: https://github.com/kubernetes-sigs/kueue/pull/3323 .
 
 Can you please confirm you observe the analogous status with the latest Kueue?
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-07-28T13:30:09Z
+### 2025-07-28T13:30:09Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3127256511)
 
 I'm not sure if this is a correct idea but I looked at the error `clearing admission: Operation cannot be fulfilled on workloads.kueue.x-k8s.io ...` The only place such error is raised is in `job_controller`, where it tries to clear the admission status of a workload:
 https://github.com/kubernetes-sigs/kueue/blob/df666615ec258c583c07cd472a182f9664fb322c/pkg/controller/jobframework/reconciler.go#L544
@@ -326,7 +328,7 @@ Could it happen that due to a race condition, the reconcile in `job_controller` 
 
 Because soon after that I see the repeated logs `The workload has failed admission checks` for days...
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T18:44:24Z
+### 2025-07-29T18:44:24Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3133645962)
 
 I think I understand the issue (for now only based on static code and logs analysis). It requires interaction between 3 components: job_controller, workload_controller, provisioning_controller. 
 
@@ -342,7 +344,11 @@ This scenario is unlikely because it requires a narrow timing sequence: 1->2->3.
 So, one way of fixing is to just use the strict mode for the provisioning controller. I will try to have a repro integration test with the fix. 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T11:46:40Z
+- 2025-07-29T18:44:26Z · @k8s-ci-robot assigned @mimowo
+- 2025-07-30T06:59:01Z · @mimowo referenced in issue [#5573](https://github.com/kubernetes-sigs/kueue/issues/5573)
+- 2025-07-30T06:59:08Z · @mimowo referenced in issue [#5480](https://github.com/kubernetes-sigs/kueue/issues/5480)
+
+### 2025-07-30T11:46:40Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3135933948)
 
 Since the nature of the issue is very racy it is a bit tricky to reliably repro. The two existing tests repro the issue but the failure rate is very low. The most reliable repro I got is with:
 
@@ -404,27 +410,20 @@ Using the strict mode for admission checks I was able to make the test pass for 
 
 EDIT: the tests completed, all 1000 runs passed.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-31T11:23:47Z
+- 2025-07-30T12:37:34Z · @mimowo referenced in PR [#6283](https://github.com/kubernetes-sigs/kueue/pull/6283)
+- 2025-07-30T13:13:32Z · @mimowo referenced in PR [#6285](https://github.com/kubernetes-sigs/kueue/pull/6285)
+- 2025-07-30T13:13:43Z · @mimowo referenced in PR [#6284](https://github.com/kubernetes-sigs/kueue/pull/6284)
+- 2025-07-30T16:52:28Z · @k8s-ci-robot closed this (completed)
+
+### 2025-07-31T11:23:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3139545957)
 
 /reopen 
 There is a follow up issue that the ProvisioningRequests don't get create after second eviction, see repro by @PBundyra  https://github.com/kubernetes-sigs/kueue/pull/6322
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-31T11:23:52Z
+- 2025-07-31T11:23:51Z · @k8s-ci-robot reopened this
+- 2025-07-31T11:23:52Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3139546151)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3139545957):
-
->/reopen 
->There is a follow up issue that the ProvisioningRequests don't get create after second eviction, see repro by @PBundyra  https://github.com/kubernetes-sigs/kueue/pull/6322
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-31T11:26:17Z
+### 2025-07-31T11:26:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3139559062)
 
 It is now tracked here: https://github.com/kubernetes-sigs/kueue/issues/6323
 /close
@@ -446,34 +445,5 @@ Status:
     Last Transition Time:  2025-04-25T16:10:23Z
 ```
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-31T11:26:22Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3139559062):
-
->It is now tracked here: https://github.com/kubernetes-sigs/kueue/issues/6323
->/close
->
->Let me close this one as it specifically mentions the state which should be not possible after the first fix:
->```
->Status:
->  Admission Checks:
->    Last Transition Time:  2025-04-25T16:06:34Z
->    Message:               Retrying after failure: Max nodepool size reached, affected nodepools: dws-a100-40gb-4x-node-pool
->    Name:                  dws-prov
->    State:                 Retry
->  Conditions:
->    Message:               At least one admission check is false
->    Observed Generation:   1
->    Reason:                AdmissionCheck
->    Status:                True
->    Type:                  Evicted
->    Last Transition Time:  2025-04-25T16:10:23Z
->```
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-31T11:26:22Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5129#issuecomment-3139559313)
+- 2025-07-31T11:26:22Z · @k8s-ci-robot closed this (completed)

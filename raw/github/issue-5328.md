@@ -1,23 +1,29 @@
-# Issue #5328: [Flaky test] Should be stuck in termination until admitted workloads finished running
-
-**Summary**: [Flaky test] Should be stuck in termination until admitted workloads finished running
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5328
-
-**Last updated**: 2025-06-20T07:18:53Z
-
+---
+kind: issue
+number: 5328
+title: "[Flaky test] Should be stuck in termination until admitted workloads finished running"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5328"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-23T15:57:17Z
+updated: 2025-06-20T07:18:53Z
+closed: 2025-06-20T07:18:53Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mimowo", "mykysha"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5669]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-23T15:57:17Z
-- **Updated**: 2025-06-20T07:18:53Z
-- **Closed**: 2025-06-20T07:18:53Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 1
+# Issue #5328: [Flaky test] Should be stuck in termination until admitted workloads finished running
 
 ## Description
 
@@ -37,7 +43,6 @@ ci
 
 **Anything else we need to know?**:
 
-
 ```
 {Timed out after 10.001s.
 The function passed to Eventually failed at /home/prow/go/src/sigs.k8s.io/kueue/test/util/util.go:539 with:
@@ -56,8 +61,15 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/c
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-05-27T08:49:30Z
+- 2025-05-23T15:57:18Z · @mimowo labels: added `kind/bug`
+- 2025-05-23T15:57:19Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-05-27T08:49:30Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5328#issuecomment-2911707901)
 
 /assign
+
+- 2025-05-27T08:49:33Z · @k8s-ci-robot assigned @mykysha
+- 2025-06-17T07:41:28Z · @mykysha referenced in PR [#5669](https://github.com/kubernetes-sigs/kueue/pull/5669)
+- 2025-06-20T07:18:53Z · @k8s-ci-robot closed this (completed)

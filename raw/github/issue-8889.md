@@ -1,27 +1,30 @@
-# Issue #8889: Visualize makefile
-
-**Summary**: Visualize makefile
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8889
-
-**Last updated**: 2026-11-16T16:06:02Z
-
+---
+kind: issue
+number: 8889
+title: "Visualize makefile"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8889"
+state: open
+author: vladikkuzn
+author_association: MEMBER
+created: 2026-01-30T09:31:15Z
+updated: 2026-11-16T16:06:02Z
+closed: null
+labels: ["kind/cleanup", "lifecycle/rotten"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["tenzen-y", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Created**: 2026-01-30T09:31:15Z
-- **Updated**: 2026-11-16T16:06:02Z
-- **Closed**: —
-- **Labels**: `kind/cleanup`, `lifecycle/rotten`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 5
+# Issue #8889: Visualize makefile
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 Create visualization of makefile and add it to contribution guidelines so that it's easier to understand
@@ -31,72 +34,25 @@ For better understanding of makefiles
 
 Follow-up of https://github.com/kubernetes-sigs/kueue/pull/8731#issuecomment-3815212803
 
-## Discussion
+## Timeline
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2026-01-30T09:31:22Z
+- 2026-01-30T09:31:17Z · @vladikkuzn labels: added `kind/cleanup`
+
+### 2026-01-30T09:31:22Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8889#issuecomment-3822746316)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-30T10:11:36Z
+- 2026-01-30T09:31:24Z · @k8s-ci-robot assigned @vladikkuzn
+- 2026-02-05T22:07:50Z · @vladikkuzn referenced in PR [#9016](https://github.com/kubernetes-sigs/kueue/pull/9016)
+- 2026-04-30T10:11:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8889#issuecomment-4351572143)
+- 2026-04-30T10:11:39Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-05-05T07:54:32Z
+### 2026-05-05T07:54:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8889#issuecomment-4377454148)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T15:25:16Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-16T16:05:57Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-05-05T07:54:34Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-10-17T15:25:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8889#issuecomment-6235720674)
+- 2026-10-17T15:25:19Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-16T16:05:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8889#issuecomment-6921758919)
+- 2026-11-16T16:06:01Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

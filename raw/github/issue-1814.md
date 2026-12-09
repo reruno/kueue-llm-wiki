@@ -1,30 +1,31 @@
-# Issue #1814: [MultiKueue] in around 30min intervals error message is logged during normal operation
-
-**Summary**: [MultiKueue] in around 30min intervals error message is logged during normal operation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1814
-
-**Last updated**: 2024-03-13T08:00:12Z
-
+---
+kind: issue
+number: 1814
+title: "[MultiKueue] in around 30min intervals error message is logged during normal operation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1814"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-03-08T10:08:20Z
+updated: 2024-03-13T08:00:12Z
+closed: 2024-03-13T08:00:12Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1823]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-03-08T10:08:20Z
-- **Updated**: 2024-03-13T08:00:12Z
-- **Closed**: 2024-03-13T08:00:12Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #1814: [MultiKueue] in around 30min intervals error message is logged during normal operation
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -55,9 +56,16 @@ This is a follow up to https://github.com/kubernetes-sigs/kueue/issues/1787
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-03-08T10:09:40Z
+- 2024-03-08T10:08:20Z · @mimowo labels: added `kind/bug`
+
+### 2024-03-08T10:09:40Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1814#issuecomment-1985412699)
 
 /assign trasc
 we discussed this already and planned as a follow up, reporting for visibility
+
+- 2024-03-08T10:09:42Z · @k8s-ci-robot assigned @trasc
+- 2024-03-12T08:13:49Z · @trasc referenced in PR [#1823](https://github.com/kubernetes-sigs/kueue/pull/1823)
+- 2024-03-13T08:00:12Z · @k8s-ci-robot closed this (completed)
+- 2024-03-13T08:32:30Z · @trasc referenced in PR [#1827](https://github.com/kubernetes-sigs/kueue/pull/1827)

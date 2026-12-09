@@ -1,27 +1,31 @@
-# Issue #8830: Graduate LocalQueue metrics to Beta
-
-**Summary**: Graduate LocalQueue metrics to Beta
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8830
-
-**Last updated**: 2026-04-01T09:30:12Z
-
+---
+kind: issue
+number: 8830
+title: "Graduate LocalQueue metrics to Beta"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8830"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-27T16:10:34Z
+updated: 2026-04-01T09:30:12Z
+closed: 2026-04-01T09:30:11Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mbobrovskyi", "mimowo", "mykysha"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-27T16:10:34Z
-- **Updated**: 2026-04-01T09:30:12Z
-- **Closed**: 2026-04-01T09:30:11Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 4
+# Issue #8830: Graduate LocalQueue metrics to Beta
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,35 +47,35 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2026-01-29T08:46:26Z
+- 2026-01-27T16:10:36Z · @mimowo labels: added `kind/feature`
+- 2026-01-27T16:11:01Z · @mimowo referenced in issue [#8829](https://github.com/kubernetes-sigs/kueue/issues/8829)
+
+### 2026-01-29T08:46:26Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8830#issuecomment-3816305461)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-18T12:27:20Z
+- 2026-01-29T08:46:29Z · @k8s-ci-robot assigned @mykysha
+- 2026-02-19T13:23:07Z · @mykysha referenced in PR [#9370](https://github.com/kubernetes-sigs/kueue/pull/9370)
+- 2026-02-19T13:24:24Z · @mykysha referenced in PR [#9371](https://github.com/kubernetes-sigs/kueue/pull/9371)
+- 2026-03-06T09:20:22Z · @mykysha referenced in PR [#9700](https://github.com/kubernetes-sigs/kueue/pull/9700)
+- 2026-03-17T08:50:04Z · @mykysha referenced in PR [#9935](https://github.com/kubernetes-sigs/kueue/pull/9935)
+- 2026-03-17T13:19:48Z · @mykysha referenced in PR [#9943](https://github.com/kubernetes-sigs/kueue/pull/9943)
+
+### 2026-03-18T12:27:20Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8830#issuecomment-4082150114)
 
 - [x] https://github.com/kubernetes-sigs/kueue/pull/9370
 - [ ] https://github.com/kubernetes-sigs/kueue/pull/9943
 - [ ] https://github.com/kubernetes-sigs/kueue/pull/9371
 - [ ] https://github.com/kubernetes-sigs/kueue/pull/9700
+- 2026-03-25T12:12:36Z · @mykysha referenced in PR [#10097](https://github.com/kubernetes-sigs/kueue/pull/10097)
+- 2026-03-27T10:06:08Z · @mykysha referenced in PR [#10142](https://github.com/kubernetes-sigs/kueue/pull/10142)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-01T09:30:04Z
+### 2026-04-01T09:30:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8830#issuecomment-4168773313)
 
 /close
 As this is already done, https://github.com/kubernetes-sigs/kueue/pull/9943 is a nice-to-have follow up.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-01T09:30:12Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8830#issuecomment-4168773313):
-
->/close
->As this is already done, https://github.com/kubernetes-sigs/kueue/pull/9943 is a nice-to-have follow up.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-01T09:30:11Z · @k8s-ci-robot closed this (completed)
+- 2026-04-01T09:30:12Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8830#issuecomment-4168774004)

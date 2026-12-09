@@ -1,30 +1,34 @@
-# Issue #4706: Release v0.11.1
-
-**Summary**: Release v0.11.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4706
-
-**Last updated**: 2025-03-21T07:48:39Z
-
+---
+kind: issue
+number: 4706
+title: "Release v0.11.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4706"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-20T10:33:34Z
+updated: 2025-03-21T07:48:39Z
+closed: 2025-03-21T07:48:38Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-20T10:33:34Z
-- **Updated**: 2025-03-21T07:48:39Z
-- **Closed**: 2025-03-21T07:48:38Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 5
+# Issue #4706: Release v0.11.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/4736
   - [x] Cherry-pick the pull request onto the `website` branch
 - [ ] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [ ] For a major or minor release, prepare the repo for the next version:
   - [ ] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -79,13 +83,12 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example presubmit: https://github.com/kubernetes/test-infra/pull/33107 -->
-        <!-- example periodic: https://github.com/kubernetes/test-infra/pull/33833 -->
+        
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.11.0`:
@@ -98,18 +101,25 @@ Changes since `v0.11.0`:
 - Fixed bug that doesn't allow to use WorkloadPriorityClass on LeaderWorkerSet. (#4725, @mbobrovskyi)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-20T10:35:15Z
+- 2025-03-20T10:33:34Z · @tenzen-y assigned @mimowo
+- 2025-03-20T10:33:34Z · @tenzen-y assigned @tenzen-y
+
+### 2025-03-20T10:35:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4706#issuecomment-2739900864)
 
 We found the deployment bug for Cohort API: https://github.com/kubernetes-sigs/kueue/pull/4703
 So, we will release this patch only for this bug fix.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-21T05:34:47Z
+### 2025-03-21T05:34:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4706#issuecomment-2742337304)
 
 LGTM, thanks
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T06:44:11Z
+- 2025-03-21T05:37:17Z · @mimowo referenced in PR [#4730](https://github.com/kubernetes-sigs/kueue/pull/4730)
+- 2025-03-21T06:26:40Z · @mimowo referenced in kubernetes/k8s.io PR [#7908](https://github.com/kubernetes/k8s.io/pull/7908)
+- 2025-03-21T06:36:59Z · @mimowo referenced in PR [#4736](https://github.com/kubernetes-sigs/kueue/pull/4736)
+
+### 2025-03-21T06:44:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4706#issuecomment-2742486968)
 
 ```
 > docker run -it registry.k8s.io/kueue/kueue:v0.11.1
@@ -123,22 +133,10 @@ Charts:
 
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T07:48:34Z
+### 2025-03-21T07:48:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4706#issuecomment-2742594803)
 
 /close
 we are all done
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-21T07:48:39Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4706#issuecomment-2742594803):
-
->/close
->we are all done
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-21T07:48:38Z · @k8s-ci-robot closed this (completed)
+- 2025-03-21T07:48:39Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4706#issuecomment-2742594915)

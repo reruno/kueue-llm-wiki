@@ -1,23 +1,29 @@
-# Issue #2066: Scalability test is flaky
-
-**Summary**: Scalability test is flaky
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2066
-
-**Last updated**: 2024-04-26T15:03:39Z
-
+---
+kind: issue
+number: 2066
+title: "Scalability test is flaky"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2066"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-25T14:58:01Z
+updated: 2024-04-26T15:03:39Z
+closed: 2024-04-26T15:03:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2067]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-25T14:58:01Z
-- **Updated**: 2024-04-26T15:03:39Z
-- **Closed**: 2024-04-26T15:03:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 5
+# Issue #2066: Scalability test is flaky
 
 ## Description
 
@@ -37,23 +43,29 @@ Repeat the build on CI
 
 The asserts were only recently added so they may need tuning: https://github.com/kubernetes-sigs/kueue/pull/2043
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-25T14:58:08Z
+- 2024-04-25T14:58:01Z · @mimowo labels: added `kind/bug`
+
+### 2024-04-25T14:58:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2066#issuecomment-2077460401)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-04-25T15:07:55Z
+- 2024-04-25T14:58:11Z · @k8s-ci-robot assigned @trasc
+
+### 2024-04-25T15:07:55Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2066#issuecomment-2077499450)
 
 I'll relax the asserts tomorrow.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-25T15:35:44Z
+### 2024-04-25T15:35:44Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2066#issuecomment-2077592505)
 
 I'm wondering on the methodology though. I think if we have a dozen of runs we could fit the normal distribution per stat and set the threshold to the tail of the distribution where the expected ratio of failures is below 1/1000.
 
 EDIT: or another constant ratio, but 1/100 seems too common.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-04-25T16:07:04Z
+- 2024-04-25T16:03:28Z · @trasc referenced in PR [#2067](https://github.com/kubernetes-sigs/kueue/pull/2067)
+
+### 2024-04-25T16:07:04Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2066#issuecomment-2077655028)
 
 let's try $2067
 
@@ -61,7 +73,7 @@ let's try $2067
 
 There ware used 5 test runs to to propose the values and additional runs ware done (very likely close to 12, at different times of day) .
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-26T10:01:45Z
+### 2024-04-26T10:01:45Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2066#issuecomment-2079053502)
 
 Based  on the flake I tried manually the approach for determining the threshold as 99.999 percentile of a fit normal distribution, based on 10 last successful builds from https://prow.k8s.io/job-history/gs/kubernetes-jenkins/pr-logs/directory/pull-kueue-test-scheduling-perf-main. For fitting the distribution I used manually https://agrimetsoft.com/distributions-calculator/normal-distribution-fitting, and for percentile: https://www.wolframalpha.com/widgets/gallery/view.jsp?id=67817f2e01eecd366e6d73ac7a71bcd1.
 
@@ -159,3 +171,7 @@ Standard Deviation = σ: 2276.107
 99.999-percentile: 226000, current value: 227000
 
 Note that, the sample size was small, because it was done manually, but it already proved useful to surface thresholds which are too low. If we automate it we can use all available successful main builds.
+
+- 2024-04-26T10:06:52Z · @mimowo referenced in issue [#2077](https://github.com/kubernetes-sigs/kueue/issues/2077)
+- 2024-04-26T15:03:39Z · @k8s-ci-robot closed this (completed)
+- 2024-05-06T09:42:53Z · @mimowo referenced in issue [#2140](https://github.com/kubernetes-sigs/kueue/issues/2140)

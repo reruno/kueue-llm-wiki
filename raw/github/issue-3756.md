@@ -1,23 +1,29 @@
-# Issue #3756: TAS: optimize the algorithm to minimize fragmentation
-
-**Summary**: TAS: optimize the algorithm to minimize fragmentation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3756
-
-**Last updated**: 2025-02-14T11:02:23Z
-
+---
+kind: issue
+number: 3756
+title: "TAS: optimize the algorithm to minimize fragmentation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3756"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-12-06T15:07:15Z
+updated: 2025-02-14T11:02:23Z
+closed: 2025-02-14T11:02:23Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4228]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-06T15:07:15Z
-- **Updated**: 2025-02-14T11:02:23Z
-- **Closed**: 2025-02-14T11:02:23Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 1
+# Issue #3756: TAS: optimize the algorithm to minimize fragmentation
 
 ## Description
 
@@ -41,8 +47,14 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-01-21T13:13:10Z
+- 2024-12-06T15:07:15Z · @mimowo labels: added `kind/feature`
+
+### 2025-01-21T13:13:10Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3756#issuecomment-2604701504)
 
 /assign
+
+- 2025-01-21T13:13:12Z · @k8s-ci-robot assigned @PBundyra
+- 2025-02-11T14:07:10Z · @PBundyra referenced in PR [#4228](https://github.com/kubernetes-sigs/kueue/pull/4228)
+- 2025-02-14T11:02:23Z · @k8s-ci-robot closed this (completed)

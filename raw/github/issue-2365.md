@@ -1,23 +1,29 @@
-# Issue #2365: [MultiKueue] integration tests fail occasionally
-
-**Summary**: [MultiKueue] integration tests fail occasionally
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2365
-
-**Last updated**: 2024-06-06T11:11:33Z
-
+---
+kind: issue
+number: 2365
+title: "[MultiKueue] integration tests fail occasionally"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2365"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-06-05T12:16:04Z
+updated: 2024-06-06T11:11:33Z
+closed: 2024-06-06T11:11:33Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2369]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-06-05T12:16:04Z
-- **Updated**: 2024-06-06T11:11:33Z
-- **Closed**: 2024-06-06T11:11:33Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #2365: [MultiKueue] integration tests fail occasionally
 
 ## Description
 
@@ -69,12 +75,19 @@ Test Suite Failed
 make: *** [Makefile-test.mk:68: test-integration] Error 1
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-05T12:16:27Z
+- 2024-06-05T12:16:04Z · @mimowo labels: added `kind/bug`
+- 2024-06-05T12:16:06Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-06-05T12:16:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2365#issuecomment-2149688533)
 
 /cc @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-05T12:25:57Z
+### 2024-06-05T12:25:57Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2365#issuecomment-2149707013)
 
 /assign
+
+- 2024-06-05T12:25:59Z · @k8s-ci-robot assigned @trasc
+- 2024-06-06T06:25:43Z · @trasc referenced in PR [#2369](https://github.com/kubernetes-sigs/kueue/pull/2369)
+- 2024-06-06T11:11:34Z · @k8s-ci-robot closed this (completed)

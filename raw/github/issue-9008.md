@@ -1,30 +1,34 @@
-# Issue #9008: Release v0.15.4
-
-**Summary**: Release v0.15.4
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9008
-
-**Last updated**: 2026-02-11T11:42:05Z
-
+---
+kind: issue
+number: 9008
+title: "Release v0.15.4"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9008"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-05T15:03:47Z
+updated: 2026-02-11T11:42:05Z
+closed: 2026-02-11T11:42:03Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-05T15:03:47Z
-- **Updated**: 2026-02-11T11:42:05Z
-- **Closed**: 2026-02-11T11:42:03Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 7
+# Issue #9008: Release v0.15.4
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -38,7 +42,7 @@ Please do not remove items from the checklist
 - [x] Update the release branch:
   - [x] Update `RELEASE_BRANCH` and `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Update the `CHANGELOG`
-  - [x] Submit a pull request with the changes: #9106 <!-- example #211 #214 -->
+  - [x] Submit a pull request with the changes: #9106 
 - [x] An OWNER creates a signed tag running
      `git tag -s $VERSION`
       and inserts the changelog into the tag description.
@@ -57,7 +61,7 @@ Please do not remove items from the checklist
       via UI or `gh release --repo kubernetes-sigs/kueue upload $VERSION artifacts/*`.
 - [x] Submit a PR against [k8s.io](https://github.com/kubernetes/k8s.io) to
       [promote the container images and Helm Chart](https://github.com/kubernetes/k8s.io/tree/main/registry.k8s.io#image-promoter)
-      to production: <!-- K8S_IO_PULL --> https://github.com/kubernetes/k8s.io/pull/9103
+      to production:  https://github.com/kubernetes/k8s.io/pull/9103
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
-  - [ ] Create the presubmits and the periodic jobs for the next patch release: <!-- CI_PULL -->
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
-  - [ ] Drop CI Jobs for testing the out-of-support branch: <!-- CI_PULL -->
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
+  - [ ] Create the presubmits and the periodic jobs for the next patch release: 
+        
+  - [ ] Drop CI Jobs for testing the out-of-support branch: 
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.15.3`:
@@ -124,13 +127,16 @@ Changes since `v0.15.3`:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-10T07:10:42Z
+- 2026-02-05T15:03:47Z · @mimowo assigned @mimowo
+- 2026-02-05T15:03:47Z · @mimowo assigned @tenzen-y
+
+### 2026-02-10T07:10:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3875767455)
 
 Given the number of changes to the RayJob support for ElasticWorklaods is would be good to do manual testing before the release: https://github.com/kubernetes-sigs/kueue/pull/9068#issuecomment-3875764059
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-10T19:26:06Z
+### 2026-02-10T19:26:06Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3880242607)
 
 @tenzen-y I have conducted testing of the upgrade from 0.15.3 to release-0.15 images twice.
 
@@ -140,7 +146,7 @@ So, yes, the Elastic RayJob may fail on Kueue upgrade, but I think it is ok sinc
 
 I also tested manually scaling of the batch/Job and didn't spot issues.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-11T08:14:00Z
+### 2026-02-11T08:14:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3882947523)
 
 > [@tenzen-y](https://github.com/tenzen-y) I have conducted testing of the upgrade from 0.15.3 to release-0.15 images twice.
 > 
@@ -153,11 +159,15 @@ I also tested manually scaling of the batch/Job and didn't spot issues.
 Thank you for carefully verifying the upgrade behavior. Yes, that is our expectation as we discussed in the cherry-pick PR.
 As we discussed offline, we just had a break in the release note (NOT action required) since ElasticJobsViaWorkloadSlices is still in an alpha stage.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-11T08:14:09Z
+### 2026-02-11T08:14:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3882948101)
 
 release and release note LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-11T10:29:09Z
+- 2026-02-11T08:20:38Z · @tenzen-y referenced in PR [#9106](https://github.com/kubernetes-sigs/kueue/pull/9106)
+- 2026-02-11T09:35:43Z · @tenzen-y referenced in kubernetes/k8s.io PR [#9103](https://github.com/kubernetes/k8s.io/pull/9103)
+- 2026-02-11T10:22:22Z · @tenzen-y referenced in PR [#9113](https://github.com/kubernetes-sigs/kueue/pull/9113)
+
+### 2026-02-11T10:29:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3883551262)
 
 I verified the published images:
 
@@ -181,23 +191,10 @@ helm template oci://registry.k8s.io/kueue/charts/kueue-populator --version 0.15.
 Digest: sha256:d36803535379a64296da18da2f41f71b4ec6bff9b239415e9cbc3b33f36e4896
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-11T11:41:58Z
+### 2026-02-11T11:41:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3883904082)
 
 done.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-11T11:42:04Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3883904082):
-
->done.
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-11T11:42:03Z · @k8s-ci-robot closed this (completed)
+- 2026-02-11T11:42:04Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9008#issuecomment-3883904685)

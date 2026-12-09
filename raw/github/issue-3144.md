@@ -1,33 +1,33 @@
-# Issue #3144: [Flaky integration test] RayCluster controller Should reconcile RayClusters
-
-**Summary**: [Flaky integration test] RayCluster controller Should reconcile RayClusters
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3144
-
-**Last updated**: 2024-09-30T07:32:04Z
-
+---
+kind: issue
+number: 3144
+title: "[Flaky integration test] RayCluster controller Should reconcile RayClusters"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3144"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-09-26T12:32:01Z
+updated: 2024-09-30T07:32:04Z
+closed: 2024-09-30T07:32:04Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mbobrovskyi", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3145]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-09-26T12:32:01Z
-- **Updated**: 2024-09-30T07:32:04Z
-- **Closed**: 2024-09-30T07:32:04Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 3
+# Issue #3144: [Flaky integration test] RayCluster controller Should reconcile RayClusters
 
 ## Description
 
 /kind flake
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Flaky test on pull-kueue-test-integration-main:
@@ -63,16 +63,30 @@ Repeat the build: https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/ku
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-26T12:54:28Z
+- 2024-09-26T12:32:01Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-09-26T12:32:04Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-09-26T12:32:28Z · @mbobrovskyi referenced in PR [#3143](https://github.com/kubernetes-sigs/kueue/pull/3143)
+
+### 2024-09-26T12:54:28Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3144#issuecomment-2376873821)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-26T13:02:39Z
+- 2024-09-26T12:54:30Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-09-26T12:58:33Z · @mbobrovskyi referenced in PR [#3145](https://github.com/kubernetes-sigs/kueue/pull/3145)
+
+### 2024-09-26T13:02:39Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3144#issuecomment-2376893450)
 
 /unassign
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-26T13:29:20Z
+- 2024-09-26T13:02:41Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2024-09-26T13:29:20Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3144#issuecomment-2376982217)
 
 /assign
+
+- 2024-09-26T13:29:23Z · @k8s-ci-robot assigned @trasc
+- 2024-09-27T17:15:41Z · @tenzen-y referenced in PR [#3132](https://github.com/kubernetes-sigs/kueue/pull/3132)
+- 2024-09-27T17:17:12Z · @mimowo referenced in issue [#3154](https://github.com/kubernetes-sigs/kueue/issues/3154)
+- 2024-09-30T07:32:04Z · @k8s-ci-robot closed this (completed)

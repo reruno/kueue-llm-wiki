@@ -1,27 +1,31 @@
-# Issue #8651: Path to Beta for ElasticJobsViaWorkloadSlices - Ray Autoscaling
-
-**Summary**: Path to Beta for ElasticJobsViaWorkloadSlices - Ray Autoscaling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8651
-
-**Last updated**: 2026-05-26T05:55:17Z
-
+---
+kind: issue
+number: 8651
+title: "Path to Beta for ElasticJobsViaWorkloadSlices - Ray Autoscaling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8651"
+state: closed
+state_reason: completed
+author: sohankunkerkar
+author_association: MEMBER
+created: 2026-01-17T17:13:45Z
+updated: 2026-05-26T05:55:17Z
+closed: 2026-05-26T05:55:17Z
+labels: ["kind/feature", "priority/important-soon"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["hiboyang", "ichekrygin", "kannon92", "MaysaMacedo", "mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: ["hiboyang", "ichekrygin", "kannon92", "mimowo", "ns-sundar", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11242, 11547]
+reactions: 6
+comments: 25
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Created**: 2026-01-17T17:13:45Z
-- **Updated**: 2026-05-26T05:55:17Z
-- **Closed**: 2026-05-26T05:55:17Z
-- **Labels**: `kind/feature`, `priority/important-soon`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 25
+# Issue #8651: Path to Beta for ElasticJobsViaWorkloadSlices - Ray Autoscaling
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 A path to graduate the ElasticJobsViaWorkloadSlices feature gate to beta for Ray (RayCluster/RayJob) autoscaling support.
@@ -55,21 +59,25 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-18T01:04:31Z
+- 2026-01-17T17:13:46Z · @sohankunkerkar labels: added `kind/feature`
+
+### 2026-01-18T01:04:31Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-3764554310)
 
 cc @tenzen-y @kannon92
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-18T01:39:48Z
+### 2026-01-18T01:39:48Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-3764597130)
 
 cc @ichekrygin
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:24:26Z
+### 2026-01-19T16:24:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-3769200417)
 
 /priority important-soon
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T17:56:39Z
+- 2026-01-19T16:24:29Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-19T17:56:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-3769558533)
 
 I'm wondering what the right way is to establish supporting ElasticJobs. (WorkloadSlice vs [WorkloadResize](https://github.com/kubernetes-sigs/kueue/issues/5897))
 
@@ -77,42 +85,47 @@ The WorkloadSlice is a slightly non-declarative approach (no API schema safe), a
 
 I can understand that the WorkloadSlice approach could be easily shipped because basic implementations have already been completed, but I'd like to revisit if this is truly the right direction.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-20T16:38:38Z
+### 2026-01-20T16:38:38Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-3773866737)
 
 > The WorkloadSlice is a slightly non-declarative approach (no API schema safe), and I'm worried about potential debt in the future.
 
 Could you please elaborate a bit more on "non-declarative" part?
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-30T17:05:05Z
+- 2026-02-05T22:11:29Z · @mukund-wayve referenced in issue [#975](https://github.com/kubernetes-sigs/kueue/issues/975)
+
+### 2026-03-30T17:05:05Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4156649203)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-04-06T15:12:17Z
+- 2026-03-30T17:05:09Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-04-01T10:56:48Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
+
+### 2026-04-06T15:12:17Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4193010550)
 
 I followed up with Sohan and I'm not sure he will get to this this month. Going to unassign for now.
 
 /unassign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-04-06T15:14:33Z
+### 2026-04-06T15:14:33Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4193021600)
 
 @hiboyang
 Would you be interested in taking this work?
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-04-06T16:10:06Z
+### 2026-04-06T16:10:06Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4193386608)
 
 I can take this work as a side project (I am working on other projects at the same time). Agree to add scoped feature gates (e.g., ElasticJobsViaWorkloadSlicesForTAS). Also we need to add more E2E testing to prevent future regression. I am working on RayService autoscaling e2e test right now, get some weird issue that there is not RayService pod, still debugging.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-04-06T16:12:37Z
+### 2026-04-06T16:12:37Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4193398450)
 
 At the same time, there is a lot of discussion in https://github.com/kubernetes-sigs/kueue/issues/9015, are we open to other alternatives for elastic job?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-04-06T18:17:06Z
+### 2026-04-06T18:17:06Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4194119139)
 
 Thank you @hiboyang!
 
 I'm not really sure on other alternatives. Is there a lot of issues with Elastic jobs and Ray?
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-04-06T22:17:08Z
+### 2026-04-06T22:17:08Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4195312026)
 
 There are several issues with Elastic jobs for Ray. We fixed some issue, like workload slice name conflicting. There is another open PR (https://github.com/kubernetes-sigs/kueue/pull/10272) which @sohankunkerkar is working on.
 
@@ -120,15 +133,15 @@ Current two workload slice design did bring a lot of discussion in https://githu
 
 Maybe we can have have some community meeting to discuss this, or discuss it in next wg-batch meeting?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-04-06T23:27:35Z
+### 2026-04-06T23:27:35Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4195555260)
 
 Yea this sounds like a good item for a community call.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-04-09T17:03:04Z
+### 2026-04-09T17:03:04Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4216043196)
 
 We had some discussion regarding https://github.com/kubernetes-sigs/kueue/issues/9015, feel the right solution is to solve the resource usage/quota counting inconsistency when there are two workloads triggered by autoscaling. @ichekrygin will check what it takes to bring that solution. Thanks @ichekrygin!
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-04-10T20:43:41Z
+### 2026-04-10T20:43:41Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4226620464)
 
 cc @mimowo @tenzen-y @ichekrygin 
 
@@ -138,7 +151,7 @@ It seems there are concerns about the stability of this feature and we are not y
 
 We have some customers asking for this but I'm leaning towards saying this feature is stable enough yet.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-13T08:37:27Z
+### 2026-04-13T08:37:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4235004219)
 
 > I'm having a hard time following if ElasticJobsViaWorkloadSlices for Ray should be promoted to beta or we should keep this functionality in alpha.
 
@@ -155,13 +168,13 @@ The open issues I know about:
 
 I think @hiboyang or @ns-sundar may share some more info about the real usage stability already.
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-04-14T16:56:00Z
+### 2026-04-14T16:56:00Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4245699514)
 
 I think ElasticJobsViaWorkloadSlices for RayJob is stable now after recent few fixes.
 
 ElasticJobsViaWorkloadSlices for RayService still has critical issue with KubeRay 1.6.0, see https://github.com/ray-project/kuberay/issues/4686 . This is a very basic scenario (running a RayService with autoscaling), and reproducable with my this Kueue PR (https://github.com/kubernetes-sigs/kueue/pull/10252). I am also trying to see whether there is work around inside Kueue, but so far, did not find good options.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-04-14T16:57:50Z
+### 2026-04-14T16:57:50Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4245709649)
 
 > ElasticJobsViaWorkloadSlices for RayService still has critical issue with KubeRay 1.6.0, see https://github.com/ray-project/kuberay/issues/4686 . This is a very basic scenario (running a RayService with autoscaling), and reproducable with my this Kueue PR (https://github.com/kubernetes-sigs/kueue/pull/10252). I am also trying to see whether there is work around inside Kueue, but so far, did not find good options.
 
@@ -169,7 +182,7 @@ Do you think it would be to odd to promote this feature to beta for RayJob/RayCl
 
 Seems hard to explain so should we wait for this bug to be fixed?
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-04-14T17:06:03Z
+### 2026-04-14T17:06:03Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4245758499)
 
 > > ElasticJobsViaWorkloadSlices for RayService still has critical issue with KubeRay 1.6.0, see [ray-project/kuberay#4686](https://github.com/ray-project/kuberay/issues/4686) . This is a very basic scenario (running a RayService with autoscaling), and reproducable with my this Kueue PR ([#10252](https://github.com/kubernetes-sigs/kueue/pull/10252)). I am also trying to see whether there is work around inside Kueue, but so far, did not find good options.
 > 
@@ -179,11 +192,11 @@ Seems hard to explain so should we wait for this bug to be fixed?
 
 Yes, would suggest to wait for this bug to be fixed. This bug is blocking people to user RayService autoscaling right now. Also better to package workload slicing feature together for RayJob/RaySerivce/RayCluster to avoid fragement.
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2026-04-30T13:25:18Z
+### 2026-04-30T13:25:18Z · @MaysaMacedo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4352832973)
 
 @kannon92 @hiboyang Given the mentioned bug related to RayService was fixed, do you know if there is anything else preventing the feature `ElasticJobsViaWorkloadSlices` from moving to beta?
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-05-05T03:02:05Z
+### 2026-05-05T03:02:05Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4376246933)
 
 I went through the [beta graduation criteria](https://github.com/kubernetes-sigs/kueue/blob/main/keps/77-dynamically-sized-jobs/README.md#beta) and here is where things stand.
 
@@ -223,7 +236,7 @@ Beta is realistic if we re-scope the KEP:
 3. Add missing validation, metrics/events, and docs.
 4. Update the KEP and document [#9015](https://github.com/kubernetes-sigs/kueue/issues/9015) as a known limitation.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-05T14:28:23Z
+### 2026-05-05T14:28:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4380241502)
 
 **Needs work:**
 
@@ -270,24 +283,20 @@ sgtm. I consider validation the most relevant here. The metrics and events we ma
 
 sgtm
 
-### Comment by [@hiboyang](https://github.com/hiboyang) — 2026-05-05T16:13:31Z
+### 2026-05-05T16:13:31Z · @hiboyang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4381025605)
 
 So far, we tested RayJob/RayService autoscaling in a light to moderate load, it is working. There may be still some race condition as mentioned in https://github.com/kubernetes-sigs/kueue/issues/9015. It would be better to add some stress test to tigger autoscaling heavily/frequently and evaluate the result.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-05-22T17:23:23Z
+- 2026-05-15T15:08:03Z · @sohankunkerkar referenced in PR [#11242](https://github.com/kubernetes-sigs/kueue/pull/11242)
+- 2026-05-18T21:48:02Z · @sohankunkerkar referenced in PR [#11300](https://github.com/kubernetes-sigs/kueue/pull/11300)
+- 2026-05-22T17:14:47Z · @k8s-ci-robot closed this (completed)
+
+### 2026-05-22T17:23:23Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4521129619)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-22T17:23:29Z
-
-@sohankunkerkar: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4521129619):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-22T17:23:28Z · @k8s-ci-robot reopened this
+- 2026-05-22T17:23:29Z · @k8s-ci-robot (bot): @sohankunkerkar: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8651#issuecomment-4521130835)
+- 2026-05-22T19:47:29Z · @sohankunkerkar referenced in PR [#11547](https://github.com/kubernetes-sigs/kueue/pull/11547)
+- 2026-05-26T05:55:17Z · @k8s-ci-robot closed this (completed)
+- 2026-07-21T00:03:39Z · @kevin85421 referenced in issue [#13243](https://github.com/kubernetes-sigs/kueue/issues/13243)

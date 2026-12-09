@@ -1,130 +1,54 @@
-# Issue #5128: Kueue batch admin/user roles do not reflect reality that Kueue is more than batch workloads
-
-**Summary**: Kueue batch admin/user roles do not reflect reality that Kueue is more than batch workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5128
-
-**Last updated**: 2025-09-22T19:51:56Z
-
+---
+kind: issue
+number: 5128
+title: "Kueue batch admin/user roles do not reflect reality that Kueue is more than batch workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5128"
+state: closed
+state_reason: not_planned
+author: "kannon92"
+author_association: MEMBER
+created: 2025-04-25T19:12:11Z
+updated: 2025-09-22T19:51:56Z
+closed: 2025-09-22T19:51:55Z
+labels: ["lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kannon92", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-04-25T19:12:11Z
-- **Updated**: 2025-09-22T19:51:56Z
-- **Closed**: 2025-09-22T19:51:55Z
-- **Labels**: `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #5128: Kueue batch admin/user roles do not reflect reality that Kueue is more than batch workloads
 
 ## Description
 
 Can we rename these roles to kueue-admin or kueue-user? And avoid using batch for kueue?
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-25T19:15:59Z
+### 2025-04-25T19:15:59Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-2831234601)
 
 For reference I am referring to https://github.com/kubernetes-sigs/kueue/blob/main/config/components/rbac/batch_admin_role.yaml and https://github.com/kubernetes-sigs/kueue/blob/main/config/components/rbac/batch_user_role.yaml.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-25T19:16:50Z
+### 2025-04-25T19:16:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-2831236007)
 
 Also https://kueue.sigs.k8s.io/docs/tasks/manage/rbac/.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-25T19:19:27Z
+### 2025-04-25T19:19:27Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-2831240979)
 
 We want to handle this as part of https://github.com/kubernetes-sigs/kueue/issues/4286 since `batch admin` concept depends on the concept for `kueue is Job queueing system`.
 
 I think we should change `Job` term, before.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-24T19:19:49Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-23T19:40:59Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-22T19:51:50Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-22T19:51:56Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-3321204559):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-24T19:19:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-3114613831)
+- 2025-07-24T19:19:51Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-08-23T19:40:59Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-3217289200)
+- 2025-08-23T19:41:01Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-09-22T19:51:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-3321204559)
+- 2025-09-22T19:51:55Z · @k8s-ci-robot closed this (not_planned)
+- 2025-09-22T19:51:56Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/5128#issuecomment-3321205147)

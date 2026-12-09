@@ -1,30 +1,34 @@
-# Issue #2305: Release v0.7.0
-
-**Summary**: Release v0.7.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2305
-
-**Last updated**: 2024-06-13T20:42:06Z
-
+---
+kind: issue
+number: 2305
+title: "Release v0.7.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2305"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-28T19:02:58Z
+updated: 2024-06-13T20:42:06Z
+closed: 2024-06-13T20:42:04Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "mimowo", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "mimowo", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-28T19:02:58Z
-- **Updated**: 2024-06-13T20:42:06Z
-- **Closed**: 2024-06-13T20:42:04Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 6
+# Issue #2305: Release v0.7.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -63,7 +67,7 @@ Please do not remove items from the checklist
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] Update the below files with respective values in `main` branch : https://github.com/kubernetes-sigs/kueue/pull/2336
   - Latest version in `README.md`
   - Release notes in the `CHANGELOG`
@@ -79,8 +83,7 @@ Please do not remove items from the checklist
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
         https://github.com/kubernetes/test-infra/pull/32700
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.6.0`:
@@ -245,9 +248,13 @@ Changes since `v0.6.0`:
 - [ ] https://github.com/kubernetes-sigs/kueue/pull/2328
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-28T19:05:17Z
+- 2024-05-28T19:02:59Z · @alculquicondor assigned @alculquicondor
+- 2024-05-28T19:02:59Z · @alculquicondor assigned @ahg-g
+- 2024-05-28T19:02:59Z · @alculquicondor assigned @tenzen-y
+
+### 2024-05-28T19:05:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2305#issuecomment-2135927115)
 
 @tenzen-y @trasc @mimowo
 I think we have all the implementation PRs we need. Am I missing something?
@@ -257,7 +264,7 @@ Also #2196 has some complications.
 
 OTOH, I'm still yet to submit a PR for fair sharing documentation.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-29T05:24:50Z
+### 2024-05-29T05:24:50Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2305#issuecomment-2136537376)
 
 > @tenzen-y @trasc @mimowo I think we have all the implementation PRs we need. Am I missing something?
 > 
@@ -268,7 +275,7 @@ OTOH, I'm still yet to submit a PR for fair sharing documentation.
 @alculquicondor I don't have any blocker. Postponing those features sounds good to me.
 But, it would be better to include #2309 and #2310 in v0.7.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-29T06:03:45Z
+### 2024-05-29T06:03:45Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2305#issuecomment-2136581789)
 
 > @tenzen-y @trasc @mimowo I think we have all the implementation PRs we need. Am I missing something?
 > 
@@ -278,24 +285,18 @@ But, it would be better to include #2309 and #2310 in v0.7.
 
 SGTM
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-29T07:02:41Z
+### 2024-05-29T07:02:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2305#issuecomment-2136682011)
 
 sgtm, I don't have any blockers, https://github.com/kubernetes-sigs/kueue/pull/2268/ is a nice-to-have.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-13T20:42:00Z
+- 2024-05-29T19:19:12Z · @alculquicondor referenced in issue [#2324](https://github.com/kubernetes-sigs/kueue/issues/2324)
+- 2024-05-30T14:50:20Z · @alculquicondor referenced in PR [#2332](https://github.com/kubernetes-sigs/kueue/pull/2332)
+- 2024-05-31T19:24:31Z · @alculquicondor referenced in PR [#2336](https://github.com/kubernetes-sigs/kueue/pull/2336)
+- 2024-06-03T17:43:46Z · @alculquicondor referenced in kubernetes/test-infra PR [#32701](https://github.com/kubernetes/test-infra/pull/32701)
+
+### 2024-06-13T20:42:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2305#issuecomment-2166733141)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-13T20:42:05Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2305#issuecomment-2166733141):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-13T20:42:04Z · @k8s-ci-robot closed this (completed)
+- 2024-06-13T20:42:05Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2305#issuecomment-2166733341)

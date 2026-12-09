@@ -1,27 +1,31 @@
-# Issue #6366: WorkloadSlices: add integration test or consider if we need WorkloadFinishedReasonOutOfSync
-
-**Summary**: WorkloadSlices: add integration test or consider if we need WorkloadFinishedReasonOutOfSync
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6366
-
-**Last updated**: 2025-08-11T16:27:08Z
-
+---
+kind: issue
+number: 6366
+title: "WorkloadSlices: add integration test or consider if we need WorkloadFinishedReasonOutOfSync"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6366"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-08-01T15:22:30Z
+updated: 2025-08-11T16:27:08Z
+closed: 2025-08-11T16:27:08Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["ichekrygin"]
+participants: ["ichekrygin", "mimowo"]
+mentioned: ["ichekrygin", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6478]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-08-01T15:22:30Z
-- **Updated**: 2025-08-11T16:27:08Z
-- **Closed**: 2025-08-11T16:27:08Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@ichekrygin](https://github.com/ichekrygin)
-- **Comments**: 7
+# Issue #6366: WorkloadSlices: add integration test or consider if we need WorkloadFinishedReasonOutOfSync
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -41,13 +45,15 @@ I believe this code should be proven useful by integration tests to prevent futu
 
 I discussed some alternatives with @ichekrygin, like finishing on eviction, so maybe we don't need it after all.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T15:23:34Z
+- 2025-08-01T15:22:31Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-08-01T15:23:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6366#issuecomment-3144946464)
 
 cc @ichekrygin I think it will be great for the maintainability of Kueue and the feature to resolve this issue (either by integration test or revisiting the need for the code.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-01T16:41:26Z
+### 2025-08-01T16:41:26Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6366#issuecomment-3145160233)
 
 Hello @mimowo, thank you for raising this question.
 
@@ -91,7 +97,7 @@ The regression in question affected the broader logic responsible for identifyin
 
 That said, we do currently have integration tests that validate the handling of multiple workloads, including scenarios with two coexisting ones. I believe the concern being raised is that we lack coverage for the specific case of *two not-admitted* workloads. That’s a fair point, and I agree this is an area where we can strengthen our test coverage.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T16:58:54Z
+### 2025-08-01T16:58:54Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6366#issuecomment-3145199940)
 
 ~My point is that we don;t have an integration test that would exercise this logic. Comments in code will never be a full replacement to integration testing :). All layers of the coding are important, comments, unit tests, integration tests. None of the layers is replacement to another fully.~
 
@@ -101,20 +107,26 @@ Regarding job reconciler vs workload controller, fair, you are probably right.
 
 Still we could consider moving this code to the code which handles eviction, wdyt?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T17:05:32Z
+### 2025-08-01T17:05:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6366#issuecomment-3145216210)
 
 I believe the test will also play a great documenting role for the scenario. The scenario involves a couple of steps and requires non-trivial reasoning
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-06T04:44:32Z
+### 2025-08-06T04:44:32Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6366#issuecomment-3157386118)
 
 > Still we could consider moving this code to the code which handles eviction, wdyt?
 
 Just to get some clarity about "code", do we mean the "Finish" function or something else?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-06T05:54:09Z
+### 2025-08-06T05:54:09Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6366#issuecomment-3157497704)
 
 I want to test the scenario reflecting the intention for adding this code. IIUC this code is added to prevent re- admission of two slices at the same time. It does not work ideally because the race condition is still possible, but we could test that it prevents readmission of both slices at the same time provided that we waited long enough - this could be checked by the interim step of checking one of the received the Finished condition.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-07T15:44:37Z
+- 2025-08-06T06:37:50Z · @ichekrygin referenced in PR [#6478](https://github.com/kubernetes-sigs/kueue/pull/6478)
+- 2025-08-07T04:56:57Z · @ichekrygin referenced in issue [#6491](https://github.com/kubernetes-sigs/kueue/issues/6491)
+
+### 2025-08-07T15:44:37Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6366#issuecomment-3164774585)
 
 /assign
+
+- 2025-08-07T15:44:40Z · @k8s-ci-robot assigned @ichekrygin
+- 2025-08-11T16:27:08Z · @k8s-ci-robot closed this (completed)

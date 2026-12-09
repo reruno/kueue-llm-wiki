@@ -1,23 +1,28 @@
-# Issue #3141: [PartialAdmission] Job does not reclaim free resources properly if partially admitted
-
-**Summary**: [PartialAdmission] Job does not reclaim free resources properly if partially admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3141
-
-**Last updated**: 2026-11-27T14:10:58Z
-
+---
+kind: issue
+number: 3141
+title: "[PartialAdmission] Job does not reclaim free resources properly if partially admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3141"
+state: open
+author: mimowo
+author_association: MEMBER
+created: 2024-09-26T09:13:11Z
+updated: 2026-11-27T14:10:58Z
+closed: null
+labels: ["kind/bug"]
+milestone: null
+assignees: ["yuluo-yx"]
+participants: ["cheng-ml", "mimowo", "mszadkow", "tenzen-y", "trasc", "yuluo-yx"]
+mentioned: ["mimowo", "mszadkow", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [19958]
+reactions: 0
+comments: 21
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-26T09:13:11Z
-- **Updated**: 2026-11-27T14:10:58Z
-- **Closed**: —
-- **Labels**: `kind/bug`
-- **Assignees**: [@yuluo-yx](https://github.com/yuluo-yx)
-- **Comments**: 21
+# Issue #3141: [PartialAdmission] Job does not reclaim free resources properly if partially admitted
 
 ## Description
 
@@ -143,14 +148,18 @@ Notably, the drop of usage (7->3) in the last two lines corresponds to just one 
 I tested a fix for the scenario locally by changing this line: https://github.com/kubernetes-sigs/kueue/blob/23dec6d1d1f1a0e8fa51bb63349af84f6f52d9dd/pkg/controller/jobs/job/job_controller.go#L229 to 
 `Count: j.Status.Succeeded`. I believe this makes sense as a fix. It would also be consistent with formulas for other job CRDs, like JobSet.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-26T10:29:55Z
+- 2024-09-26T09:13:11Z · @mimowo labels: added `kind/bug`
+
+### 2024-09-26T10:29:55Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2376563497)
 
 /assign
 Assigning initially to myself, feel free to ping me on slack if you are interested to take it
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-01T13:37:38Z
+- 2024-09-26T10:29:58Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-10-01T13:37:38Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2385926912)
 
 > tested a fix for the scenario locally by changing this line:
 >  Count: parallelism - remaining, 
@@ -161,17 +170,17 @@ I don't think this works if the completions ( and eventually j.Status.Succeeded)
 
 What might work (without involving any API change) is to reset the reclaimable pods count of the workload after it gets readmitted.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-17T18:33:06Z
+### 2024-10-17T18:33:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2420264678)
 
 @mimowo What is the status of this? I believe that this should be fixed before the next release.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-24T05:37:01Z
+### 2024-10-24T05:37:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2434343599)
 
 I can see why my initially approach does not work as in the @trasc comment, when completions >parallelism, and I can think the idea to clear the reclaimable pods will probably work, but it will probably require a KEP update.
 
 In any case the issue does not seem high priority because the only known impact is the reclaimablePods lagging behind the actual amount of free resources when partial admission is used. Also, I don't know about any user raising this so I assume it is safe to fix it in 0.10.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-28T17:32:12Z
+### 2024-10-28T17:32:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2442211476)
 
 > In any case the issue does not seem high priority because the only known impact is the reclaimablePods lagging behind the actual amount of free resources when partial admission is used.
 
@@ -181,35 +190,24 @@ So, this should be fixed.
 But, we do not have enough bandwidth for this now.
 Hence, I agree with updating the KEP and fixing this issue in the 0.10. We might want to cherry-pick the change to release-0.9 branch, though.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-01-26T17:56:47Z
+- 2025-01-26T17:56:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2614528148)
+- 2025-01-26T17:56:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-27T06:25:44Z
+### 2025-01-27T06:25:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2614936389)
 
 /remove-lifecycle stale
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-02-27T12:19:00Z
+- 2025-01-27T06:25:45Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-02-12T09:15:05Z · @mimowo referenced in issue [#4236](https://github.com/kubernetes-sigs/kueue/issues/4236)
+- 2025-02-12T09:27:32Z · @mimowo referenced in issue [#4237](https://github.com/kubernetes-sigs/kueue/issues/4237)
+
+### 2025-02-27T12:19:00Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2687797516)
 
 /assign
 
-### Comment by [@cheng-ml](https://github.com/cheng-ml) — 2025-04-01T00:32:40Z
+- 2025-02-27T12:19:01Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-04-01T00:32:40Z · @cheng-ml commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-2767721754)
 
 Hi I have workloads (Job) admitted with partial admission,  even the reclaimable  pods are non zero, but newly submitted job won't get admitted and it doesn't decrease the counts, any suggestions? Thank you!
 
@@ -242,134 +240,61 @@ Status:
     Count:  454
     Name:   main
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-30T00:57:52Z
+- 2025-06-30T00:57:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-3017388720)
+- 2025-06-30T00:57:55Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-30T12:08:19Z
+### 2025-06-30T12:08:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-3018907656)
 
 /remove-lifecycle stale
 
 @mszadkow What about progressing?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-28T12:34:56Z
+- 2025-06-30T12:08:21Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-09-28T12:34:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-3343155801)
+- 2025-09-28T12:34:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T06:47:24Z
+### 2025-10-02T06:47:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-3359413377)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-31T07:23:08Z
+- 2025-10-02T06:47:27Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-12-31T07:23:08Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-3701617765)
+- 2025-12-31T07:23:10Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-30T07:24:35Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-3822261677)
+- 2026-01-30T07:24:38Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-30T07:24:35Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-30T07:26:19Z
+### 2026-01-30T07:26:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-3822266769)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-30T08:09:36Z
+- 2026-01-30T07:26:22Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-04-30T08:09:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-4350739722)
+- 2026-04-30T08:09:38Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-30T08:25:32Z
+### 2026-04-30T08:25:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-4350849608)
 
 /remove-lifecycle stale
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-09-29T12:36:14Z
+- 2026-04-30T08:25:35Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-07-24T18:16:16Z · @garg02 referenced in issue [#13482](https://github.com/kubernetes-sigs/kueue/issues/13482)
+
+### 2026-09-29T12:36:14Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-5890434807)
 
 /unassign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-24T17:10:28Z
+- 2026-09-29T12:36:16Z · @kubernetes-prow unassigned @mszadkow
+
+### 2026-11-24T17:10:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-7138797013)
 
 /unassign
 
-### Comment by [@yuluo-yx](https://github.com/yuluo-yx) — 2026-11-27T14:10:55Z
+- 2026-11-24T17:10:35Z · @kubernetes-prow unassigned @mimowo
+
+### 2026-11-27T14:10:55Z · @yuluo-yx commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3141#issuecomment-7220451737)
 
 /assign
 
 This looks like an interesting problem—I’d like to give it a try. Please assign it to me for now; I’ll take a look.
+
+- 2026-11-27T14:10:57Z · @kubernetes-prow assigned @yuluo-yx
+- 2026-11-29T12:08:28Z · @yuluo-yx referenced in PR [#19958](https://github.com/kubernetes-sigs/kueue/pull/19958)

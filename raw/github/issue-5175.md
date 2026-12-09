@@ -1,27 +1,31 @@
-# Issue #5175: Use replacements instead of vars
-
-**Summary**: Use replacements instead of vars
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5175
-
-**Last updated**: 2026-02-09T09:35:26Z
-
+---
+kind: issue
+number: 5175
+title: "Use replacements instead of vars"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5175"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-05-06T14:25:31Z
+updated: 2026-02-09T09:35:26Z
+closed: 2026-02-09T09:35:26Z
+labels: ["good first issue", "help wanted", "kind/cleanup"]
+milestone: null
+assignees: ["TapanManu"]
+participants: ["mbobrovskyi", "TapanManu"]
+mentioned: ["mbobrovskyi", "tapanmanu"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9047]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-05-06T14:25:31Z
-- **Updated**: 2026-02-09T09:35:26Z
-- **Closed**: 2026-02-09T09:35:26Z
-- **Labels**: `good first issue`, `help wanted`, `kind/cleanup`
-- **Assignees**: [@TapanManu](https://github.com/TapanManu)
-- **Comments**: 11
+# Issue #5175: Use replacements instead of vars
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -44,118 +48,48 @@ make kustomize
 ./bin/kustomize build ./test/e2e/config/certmanager
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-04T15:04:39Z
+- 2025-05-06T14:25:32Z · @mbobrovskyi labels: added `kind/cleanup`
+- 2025-05-06T14:26:03Z · @mbobrovskyi changed the title from "Use replacements instead of vars in"
+- 2025-08-04T15:04:39Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3151160631)
+- 2025-08-04T15:04:41Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-08-04T15:05:39Z
+### 2025-08-04T15:05:39Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3151165088)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-02T16:02:06Z
+- 2025-08-04T15:05:42Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-11-02T16:02:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3478068579)
+- 2025-11-02T16:02:07Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-02T17:07:10Z
+### 2025-11-02T17:07:10Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3478112744)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-31T17:42:37Z
+- 2025-11-02T17:07:13Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-01-31T17:42:37Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3828897676)
+- 2026-01-31T17:42:39Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-31T23:39:38Z
+### 2026-01-31T23:39:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3829624659)
 
 /remove-lifecycle stale
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-31T23:40:03Z
+- 2026-01-31T23:39:41Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-01-31T23:40:03Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3829626097)
 
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-31T23:40:05Z
+- 2026-01-31T23:40:05Z · @k8s-ci-robot (bot): @mbobrovskyi: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there… · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3829626239)
+- 2026-01-31T23:40:06Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@mbobrovskyi: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://www.kubernetes.dev/docs/guide/help-wanted/#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5175):
-
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-02-01T09:47:00Z
+### 2026-02-01T09:47:00Z · @TapanManu commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3830740275)
 
 Hi, I would like to work on this issue, can someone assign this issue to me ?
 @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-01T11:21:38Z
+### 2026-02-01T11:21:38Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3830904628)
 
 > Hi, I would like to work on this issue, can someone assign this issue to me ?
 @mbobrovskyi
@@ -164,6 +98,11 @@ Thank you 🙏
 
 /assign @TapanManu
 
-### Comment by [@TapanManu](https://github.com/TapanManu) — 2026-02-07T09:52:41Z
+- 2026-02-01T11:21:40Z · @k8s-ci-robot assigned @TapanManu
+- 2026-02-07T09:47:55Z · @TapanManu referenced in PR [#9047](https://github.com/kubernetes-sigs/kueue/pull/9047)
+
+### 2026-02-07T09:52:41Z · @TapanManu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5175#issuecomment-3864057606)
 
 @mbobrovskyi I have opened the [PR](https://github.com/kubernetes-sigs/kueue/pull/9047) as a fix for the same issue, could you please have a look when you are available ? Feel free to provide any feedback.
+
+- 2026-02-09T09:35:26Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #5294: Create a util function for evicting a Workload
-
-**Summary**: Create a util function for evicting a Workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5294
-
-**Last updated**: 2025-08-12T12:11:32Z
-
+---
+kind: issue
+number: 5294
+title: "Create a util function for evicting a Workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5294"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-05-20T12:18:34Z
+updated: 2025-08-12T12:11:32Z
+closed: 2025-08-12T12:11:31Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-05-20T12:18:34Z
-- **Updated**: 2025-08-12T12:11:32Z
-- **Closed**: 2025-08-12T12:11:31Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #5294: Create a util function for evicting a Workload
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 Across the codebase similar code is called a few times so I think it would be useful to have a separate function that evicts the workload, to not repeat it multiple times
@@ -32,24 +36,16 @@ Example:
 
 **Why is this needed**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-12T12:11:26Z
+- 2025-05-20T12:18:35Z · @PBundyra labels: added `kind/cleanup`
+- 2025-05-23T09:43:14Z · @a-buck referenced in PR [#5318](https://github.com/kubernetes-sigs/kueue/pull/5318)
+- 2025-05-23T10:23:07Z · @PBundyra referenced in PR [#5317](https://github.com/kubernetes-sigs/kueue/pull/5317)
+
+### 2025-08-12T12:11:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5294#issuecomment-3179059441)
 
 /close
 we already have it: https://github.com/kubernetes-sigs/kueue/blame/main/pkg/workload/workload.go#L1083C6-L1102
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-12T12:11:32Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5294#issuecomment-3179059441):
-
->/close
->we already have it: https://github.com/kubernetes-sigs/kueue/blame/main/pkg/workload/workload.go#L1083C6-L1102
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-12T12:11:31Z · @k8s-ci-robot closed this (completed)
+- 2025-08-12T12:11:32Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5294#issuecomment-3179059790)

@@ -1,27 +1,31 @@
-# Issue #5118: Improve Rolling Updates
-
-**Summary**: Improve Rolling Updates
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5118
-
-**Last updated**: 2025-04-25T23:18:02Z
-
+---
+kind: issue
+number: 5118
+title: "Improve Rolling Updates"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5118"
+state: closed
+state_reason: completed
+author: "Gab-Menezes"
+author_association: NONE
+created: 2025-04-25T05:36:33Z
+updated: 2025-04-25T23:18:02Z
+closed: 2025-04-25T23:18:01Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["Gab-Menezes", "kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Gab-Menezes](https://github.com/Gab-Menezes)
-- **Created**: 2025-04-25T05:36:33Z
-- **Updated**: 2025-04-25T23:18:02Z
-- **Closed**: 2025-04-25T23:18:01Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #5118: Improve Rolling Updates
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**: Rolling Updates on resource constrained environments to not disturb other workloads.
 
@@ -157,15 +161,18 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-25T19:49:06Z
+- 2025-04-25T05:36:33Z · @Gab-Menezes labels: added `kind/feature`
 
+### 2025-04-25T19:49:06Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5118#issuecomment-2831307415)
 
 > If instead we somehow only admit a new pod after the old one is completely delete this would avoid the problem. Or maybe allow for rolling update to slightly exceed the nominal quota, because in this case the new pod would get to a ready state avoiding disturbing other pods.
 
 https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3973-consider-terminating-pods-deployment
 
-### Comment by [@Gab-Menezes](https://github.com/Gab-Menezes) — 2025-04-25T23:18:01Z
+### 2025-04-25T23:18:01Z · @Gab-Menezes commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5118#issuecomment-2831591070)
 
 Fair, closing the issue
+
+- 2025-04-25T23:18:01Z · @Gab-Menezes closed this (completed)

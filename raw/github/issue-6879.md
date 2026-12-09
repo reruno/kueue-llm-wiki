@@ -1,33 +1,33 @@
-# Issue #6879: Flaky E2E Test: deployments.apps "mpi-operator" not found
-
-**Summary**: Flaky E2E Test: deployments.apps "mpi-operator" not found
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6879
-
-**Last updated**: 2025-09-18T10:47:27Z
-
+---
+kind: issue
+number: 6879
+title: "Flaky E2E Test: deployments.apps \"mpi-operator\" not found"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6879"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-09-17T07:37:10Z
+updated: 2025-09-18T10:47:27Z
+closed: 2025-09-18T10:47:26Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-09-17T07:37:10Z
-- **Updated**: 2025-09-18T10:47:27Z
-- **Closed**: 2025-09-18T10:47:26Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #6879: Flaky E2E Test: deployments.apps "mpi-operator" not found
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 /kind flake
-
 
 **What happened**:
 End To End MultiKueue Suite: kindest/node:v1.34.0: [BeforeSuite]  deployments.apps "mpi-operator" not found
@@ -95,24 +95,19 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T10:47:21Z
+- 2025-09-17T07:37:12Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-09-17T07:37:13Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-09-17T07:37:27Z · @mbobrovskyi referenced in PR [#6876](https://github.com/kubernetes-sigs/kueue/pull/6876)
+- 2025-09-17T13:31:27Z · @mbobrovskyi referenced in issue [#6889](https://github.com/kubernetes-sigs/kueue/issues/6889)
+- 2025-09-17T14:04:10Z · @mimowo referenced in PR [#6872](https://github.com/kubernetes-sigs/kueue/pull/6872)
+- 2025-09-18T10:15:46Z · @mbobrovskyi referenced in PR [#6908](https://github.com/kubernetes-sigs/kueue/pull/6908)
+
+### 2025-09-18T10:47:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6879#issuecomment-3306773460)
 
 /close
 Looks like it should be addressed with https://github.com/kubernetes-sigs/kueue/issues/6889
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-18T10:47:27Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6879#issuecomment-3306773460):
-
->/close
->Looks like it should be addressed with https://github.com/kubernetes-sigs/kueue/issues/6889
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-18T10:47:26Z · @k8s-ci-robot closed this (completed)
+- 2025-09-18T10:47:27Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6879#issuecomment-3306773840)

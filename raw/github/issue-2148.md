@@ -1,23 +1,29 @@
-# Issue #2148: Kueue integration tests are marked failed consistently in the testgrid
-
-**Summary**: Kueue integration tests are marked failed consistently in the testgrid
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2148
-
-**Last updated**: 2024-05-07T11:22:07Z
-
+---
+kind: issue
+number: 2148
+title: "Kueue integration tests are marked failed consistently in the testgrid"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2148"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-05-07T10:04:43Z
+updated: 2024-05-07T11:22:07Z
+closed: 2024-05-07T11:21:44Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["gabesaba", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "gabesaba", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-05-07T10:04:43Z
-- **Updated**: 2024-05-07T11:22:07Z
-- **Closed**: 2024-05-07T11:21:44Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #2148: Kueue integration tests are marked failed consistently in the testgrid
 
 ## Description
 
@@ -39,17 +45,21 @@ Even though all tests are reported as succeeded inside.
 
 The tests are reported as successful (green)
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-07T10:04:54Z
+- 2024-05-07T10:04:43Z · @mimowo labels: added `kind/bug`
+
+### 2024-05-07T10:04:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2148#issuecomment-2097929065)
 
 /cc @tenzen-y @alculquicondor
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-05-07T11:14:42Z
+### 2024-05-07T11:14:42Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2148#issuecomment-2098161504)
 
 duplicate of https://github.com/kubernetes-sigs/kueue/issues/2097
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-07T11:21:52Z
+- 2024-05-07T11:21:44Z · @mimowo closed this (completed)
+
+### 2024-05-07T11:21:52Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2148#issuecomment-2098173601)
 
 @gabesaba Great call.
 @mimowo Let us keep track of this issue in #2097

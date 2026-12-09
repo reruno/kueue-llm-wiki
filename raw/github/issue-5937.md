@@ -1,31 +1,31 @@
-# Issue #5937: Incorrect admission due to wrong borrowable resource when a cluster queue in cohort is deleted
-
-**Summary**: Incorrect admission due to wrong borrowable resource when a cluster queue in cohort is deleted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5937
-
-**Last updated**: 2025-07-18T15:34:28Z
-
+---
+kind: issue
+number: 5937
+title: "Incorrect admission due to wrong borrowable resource when a cluster queue in cohort is deleted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5937"
+state: closed
+state_reason: completed
+author: "qti-haeyoon"
+author_association: CONTRIBUTOR
+created: 2025-07-11T05:18:57Z
+updated: 2025-07-18T15:34:28Z
+closed: 2025-07-18T15:34:28Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["amy"]
+participants: ["amy", "mimowo", "qti-haeyoon"]
+mentioned: ["gabesaba", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5985]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@qti-haeyoon](https://github.com/qti-haeyoon)
-- **Created**: 2025-07-11T05:18:57Z
-- **Updated**: 2025-07-18T15:34:28Z
-- **Closed**: 2025-07-18T15:34:28Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@amy](https://github.com/amy)
-- **Comments**: 10
+# Issue #5937: Incorrect admission due to wrong borrowable resource when a cluster queue in cohort is deleted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 ClusterQueue can admit a workload incorrectly through borrowing even when a ClusterQueue in the same cohort is deleted and no borrowable resource is present.
@@ -127,20 +127,23 @@ However since there could be an incorrect admission until we take this remediati
 - Kubernetes version (use `kubectl version`): v1.29.4
 - Kueue version (use `git describe --tags --dirty --always`): v0.12.4 (latest) and v0.11.6
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-11T05:40:50Z
+- 2025-07-11T05:18:58Z · @qti-haeyoon labels: added `kind/bug`
+- 2025-07-11T05:19:09Z · @qti-haeyoon changed the title from "Incorrect admission due to wrong borrowable resource when a luster queue in cohort is deleted"
+
+### 2025-07-11T05:40:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3060649935)
 
 cc @gabesaba
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-13T23:40:35Z
+### 2025-07-13T23:40:35Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3067397275)
 
 I am able to replicate this issue locally. I'm going to...
 1. Take a look at whether a ClusterQueue deletion triggers an event for LocalQueue
 2. Take a look at when the cache representation of the tree gets synced after a ClusterQueue deletion
 3. If the cache does get synced after a ClusterQueue deletion, what it looks like
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-15T04:08:11Z
+### 2025-07-15T04:08:11Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3071819429)
 
 Adding findings here so folks can follow along / correct me as I debug:
 
@@ -150,17 +153,17 @@ I added a log here to print the values for cqName and cqOk, I get:
 
 https://github.pie.apple.com/kubernetes-sigs/kueue/blob/main/pkg/controller/core/workload_controller.go#L298
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-15T05:32:11Z
+### 2025-07-15T05:32:11Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3072031270)
 
 I think I found a fix! The issue is within `cache.DeleteClusterQueue` function. We need to add ` updateCohortTreeResources(parent)` after clusterqueue deletion. 
 
 I see the pod with `SchedulingGated` locally. Will send up a PR in the upcoming days! (need a second to get approvals with my employer)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-15T07:19:04Z
+### 2025-07-15T07:19:04Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3072367944)
 
 Awesome, this sounds quite reasonable! I think ideally the fix is accompanied by an integration test.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-15T16:40:17Z
+### 2025-07-15T16:40:17Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3074377736)
 
 For curiosity purposes, is this an issue? https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3071819429
 
@@ -180,7 +183,9 @@ I would expect my fix (that updates `cache` resource tree) to resolve 2. But als
 
 @mimowo ^
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-16T08:50:30Z
+- 2025-07-15T17:11:56Z · @amy referenced in PR [#5985](https://github.com/kubernetes-sigs/kueue/pull/5985)
+
+### 2025-07-16T08:50:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3077597464)
 
 Maybe @gabesaba can answer in more detail, but AFAIK deleting the CQ from `queues` sounds like a proper fix, here are more details:
 
@@ -196,7 +201,7 @@ Is the workload targeting the deleted CQ, or the other one in the cohort?
 - if the other CQ (local-queue-2, as in the Issue description), then it is perfectly ok. 
 - if the workload is targeting local-queue-1, then indeed the internal functions may get confused, because the `local-queue-1` is remembered at the [QueueName status field](https://github.com/kubernetes-sigs/kueue/blob/f4a78e032c0d116860d7dff15d445952a65e6904/apis/kueue/v1beta1/workload_types.go#L42). So, if `local-queue-1` exists, while `cluster-queue-1` is deleted, then it might be confusing, but we generally prevent it with finalizers. Let me know if you want to explore these scenarios more.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-16T16:06:23Z
+### 2025-07-16T16:06:23Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3079292081)
 
 ah ok nevermind. Yeah the workload is targeting `cluster-queue-2`, so not the deleted one. Alrighty! I'll go ahead with my original suggestion: updating `cache.DeleteClusterQueue` function.
 
@@ -204,7 +209,7 @@ This is interesting. I didn't realize when borrowing, that a workload borrows fr
 
 @mimowo Re: running overcommitted, yeah... I think eventual consistency may actually be preferable here (ie not preempting in the scenario you described). So for instance, if we're running migrations with cohorts (moving quota around), it'd be nice for already running workloads to have a somewhat graceful end & finish using their granted reservation, then just block on admission.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-16T17:09:54Z
+### 2025-07-16T17:09:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3079510786)
 
 > This is interesting. I didn't realize when borrowing, that a workload borrows from a specific clusterQueue. I falsely assumed that the cohort aggregates unallocated guarantees. And that when a clusterQueue needs to borrow, that it borrows from an aggregated pool. (😂 assumption made from not reading the code)
 
@@ -212,6 +217,10 @@ Actually, we are borrowing from the aggregated pool rather than a specific CQ. I
 
 More precisely tbis is an aggregated pool of lendable resources. If lendingLimit is used then it might be less than nominalQuota.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-16T22:04:13Z
+### 2025-07-16T22:04:13Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5937#issuecomment-3081300263)
 
 /assign
+
+- 2025-07-16T22:04:15Z · @k8s-ci-robot assigned @amy
+- 2025-07-18T15:34:28Z · @k8s-ci-robot closed this (completed)
+- 2025-07-24T02:44:28Z · @amy referenced in kubernetes/org issue [#5727](https://github.com/kubernetes/org/issues/5727)

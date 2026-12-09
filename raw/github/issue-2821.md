@@ -1,23 +1,29 @@
-# Issue #2821: Infinite preemption loop is possible when PrioritySortingWithinCohort=false is used with borrowWithinCohort
-
-**Summary**: Infinite preemption loop is possible when PrioritySortingWithinCohort=false is used with borrowWithinCohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2821
-
-**Last updated**: 2024-08-22T18:43:53Z
-
+---
+kind: issue
+number: 2821
+title: "Infinite preemption loop is possible when PrioritySortingWithinCohort=false is used with borrowWithinCohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2821"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-08-12T10:17:05Z
+updated: 2024-08-22T18:43:53Z
+closed: 2024-08-13T13:14:13Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2807]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-08-12T10:17:05Z
-- **Updated**: 2024-08-22T18:43:53Z
-- **Closed**: 2024-08-13T13:14:13Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 2
+# Issue #2821: Infinite preemption loop is possible when PrioritySortingWithinCohort=false is used with borrowWithinCohort
 
 ## Description
 
@@ -203,12 +209,20 @@ spec:
 ```
 **Issue:** workload-a will go through infinite cycle of preemptions and admissions.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-12T10:20:58Z
+- 2024-08-12T10:17:05Z · @mimowo labels: added `kind/bug`
+
+### 2024-08-12T10:20:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2821#issuecomment-2283593962)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-22T18:43:51Z
+- 2024-08-12T10:20:59Z · @k8s-ci-robot assigned @mimowo
+- 2024-08-12T10:21:14Z · @mimowo referenced in PR [#2807](https://github.com/kubernetes-sigs/kueue/pull/2807)
+- 2024-08-13T13:14:13Z · @k8s-ci-robot closed this (completed)
+
+### 2024-08-22T18:43:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2821#issuecomment-2305412347)
 
 /retitle Infinite preemption loop is possible when PrioritySortingWithinCohort=false is used with borrowWithinCohort
+
+- 2024-08-22T18:43:53Z · @k8s-ci-robot changed the title from "Infinite preemption loop is possible when PrioritySortingWithingCohort=false is used with borrowWithinCohort"

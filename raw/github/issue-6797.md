@@ -1,31 +1,31 @@
-# Issue #6797: controller-manager is stuck in a CrashLoopBackOff state when a different release name is used.
-
-**Summary**: controller-manager is stuck in a CrashLoopBackOff state when a different release name is used.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6797
-
-**Last updated**: 2025-09-12T07:34:10Z
-
+---
+kind: issue
+number: 6797
+title: "controller-manager is stuck in a CrashLoopBackOff state when a different release name is used."
+url: "https://github.com/kubernetes-sigs/kueue/issues/6797"
+state: closed
+state_reason: completed
+author: buraksekili
+author_association: CONTRIBUTOR
+created: 2025-09-11T14:26:19Z
+updated: 2025-09-12T07:34:10Z
+closed: 2025-09-12T07:34:10Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["buraksekili", "mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6799]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@buraksekili](https://github.com/buraksekili)
-- **Created**: 2025-09-11T14:26:19Z
-- **Updated**: 2025-09-12T07:34:10Z
-- **Closed**: 2025-09-12T07:34:10Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 5
+# Issue #6797: controller-manager is stuck in a CrashLoopBackOff state when a different release name is used.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -65,8 +65,6 @@ NAME                                        READY   STATUS    RESTARTS   AGE
 kueue-controller-manager-864ddb8d8b-22ssk   1/1     Running   0          6m13s
 
 ```
-
-
 
 **Anything else we need to know?**:
 
@@ -119,29 +117,37 @@ W0911 14:20:53.051911       1 requestheader_controller.go:204] Unable to get con
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-11T15:03:04Z
+- 2025-09-11T14:26:21Z · @buraksekili labels: added `kind/bug`
+
+### 2025-09-11T15:03:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6797#issuecomment-3281278916)
 
 /assign
 
-### Comment by [@buraksekili](https://github.com/buraksekili) — 2025-09-12T06:35:00Z
+- 2025-09-11T15:03:06Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-09-12T03:48:11Z · @mbobrovskyi referenced in PR [#6799](https://github.com/kubernetes-sigs/kueue/pull/6799)
+
+### 2025-09-12T06:35:00Z · @buraksekili commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6797#issuecomment-3283913635)
 
 @mbobrovskyi thank you for your quick action! Is it possible to mitigate this issue until the fix is released?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-12T06:42:33Z
+### 2025-09-12T06:42:33Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6797#issuecomment-3283954598)
 
 > Is it possible to mitigate this issue until the fix is released?
 
 Yeah, I think we should include this changes on the next release. 
 @mimowo WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T06:44:53Z
+### 2025-09-12T06:44:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6797#issuecomment-3283967933)
 
 We are planning to release today, hope the fix can be merged then. I will review today
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T07:02:45Z
+### 2025-09-12T07:02:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6797#issuecomment-3284017953)
 
 cc @tenzen-y it looks like another case where we cannot verify without e2e tests, because the yaml itself is correct.
 
 x-ref: https://github.com/kubernetes-sigs/kueue/issues/5145
+
+- 2025-09-12T07:03:26Z · @mimowo referenced in issue [#5145](https://github.com/kubernetes-sigs/kueue/issues/5145)
+- 2025-09-12T07:34:10Z · @k8s-ci-robot closed this (completed)

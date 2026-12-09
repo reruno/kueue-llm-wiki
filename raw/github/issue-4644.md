@@ -1,23 +1,29 @@
-# Issue #4644: Consider PathToRoot(ClusterQueue) iter.Seq[Cohort]
-
-**Summary**: Consider PathToRoot(ClusterQueue) iter.Seq[Cohort]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4644
-
-**Last updated**: 2025-04-14T09:16:56Z
-
+---
+kind: issue
+number: 4644
+title: "Consider PathToRoot(ClusterQueue) iter.Seq[Cohort]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4644"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-03-17T10:15:56Z
+updated: 2025-04-14T09:16:56Z
+closed: 2025-04-14T09:16:56Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["KPostOffice"]
+participants: ["gabesaba", "KPostOffice"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4801]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-03-17T10:15:56Z
-- **Updated**: 2025-04-14T09:16:56Z
-- **Closed**: 2025-04-14T09:16:56Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@KPostOffice](https://github.com/KPostOffice)
-- **Comments**: 1
+# Issue #4644: Consider PathToRoot(ClusterQueue) iter.Seq[Cohort]
 
 ## Description
 
@@ -33,8 +39,17 @@ Known usages:
 
 **Why is this needed**:
 
-## Discussion
+## Timeline
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2025-03-25T18:51:12Z
+- 2025-03-17T10:15:56Z · @gabesaba labels: added `kind/cleanup`
+- 2025-03-17T10:16:49Z · @gabesaba referenced in PR [#4572](https://github.com/kubernetes-sigs/kueue/pull/4572)
+- 2025-03-17T10:23:54Z · @mimowo referenced in issue [#4645](https://github.com/kubernetes-sigs/kueue/issues/4645)
+- 2025-03-17T12:09:09Z · @mimowo referenced in PR [#4561](https://github.com/kubernetes-sigs/kueue/pull/4561)
+
+### 2025-03-25T18:51:12Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4644#issuecomment-2752229422)
 
 /assign
+
+- 2025-03-25T18:51:14Z · @k8s-ci-robot assigned @KPostOffice
+- 2025-03-26T15:44:12Z · @KPostOffice referenced in PR [#4801](https://github.com/kubernetes-sigs/kueue/pull/4801)
+- 2025-04-14T09:16:56Z · @k8s-ci-robot closed this (completed)

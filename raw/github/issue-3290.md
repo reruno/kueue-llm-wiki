@@ -1,23 +1,29 @@
-# Issue #3290: Jobs flake on fetching dependencies during building image
-
-**Summary**: Jobs flake on fetching dependencies during building image
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3290
-
-**Last updated**: 2025-03-23T08:38:15Z
-
+---
+kind: issue
+number: 3290
+title: "Jobs flake on fetching dependencies during building image"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3290"
+state: closed
+state_reason: not_planned
+author: mimowo
+author_association: MEMBER
+created: 2024-10-23T07:20:14Z
+updated: 2025-03-23T08:38:15Z
+closed: 2025-03-23T08:38:13Z
+labels: ["kind/bug", "kind/flake", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mbobrovskyi", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-10-23T07:20:14Z
-- **Updated**: 2025-03-23T08:38:15Z
-- **Closed**: 2025-03-23T08:38:13Z
-- **Labels**: `kind/bug`, `kind/flake`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #3290: Jobs flake on fetching dependencies during building image
 
 ## Description
 
@@ -58,15 +64,19 @@ go: gotest.tools/gotestsum@v1.1[2](https://prow.k8s.io/view/gs/kubernetes-ci-log
 make: *** [Makefile-deps.mk:70: gotestsum] Error 1
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-23T07:21:56Z
+- 2024-10-23T07:20:14Z · @mimowo labels: added `kind/bug`
+
+### 2024-10-23T07:21:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2431127590)
 
 /kind flake
 /cc @trasc @mbobrovskyi @alculquicondor 
 I know this is not in test code but it looks like infra, still opened the issue as it seemingly only happens for e2e multikueue jobs. Maybe the job is bigger and resource constrained? In that case we could bump the resources in test-infra. Or maybe it is just bad "luck" - I don't know. Opening to hear some ideas.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-23T13:49:03Z
+- 2024-10-23T07:21:59Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-10-23T13:49:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2432267591)
 
 Actually, I spotted the similar failure today for unit tests: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/3292/pull-kueue-test-unit-main/1849084700195295232
 ```
@@ -76,110 +86,31 @@ make: *** [Makefile-deps.mk:70: gotestsum] Error 1
 ```
 so, probably it affects all jobs :( not sure if there is anything we could do about it. cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-23T22:36:59Z
+### 2024-10-23T22:36:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2433632124)
 
 > /kind flake /cc @trasc @mbobrovskyi @alculquicondor I know this is not in test code but it looks like infra, still opened the issue as it seemingly only happens for e2e multikueue jobs. Maybe the job is bigger and resource constrained? In that case we could bump the resources in test-infra. Or maybe it is just bad "luck" - I don't know. Opening to hear some ideas.
 
 It seems that resource usage for the multikueue e2e Jobs sometimes overload: https://monitoring-eks.prow.k8s.io/d/96Q8oOOZk/builds?orgId=1&from=now-7d&to=now&var-org=kubernetes-sigs&var-repo=kueue&var-job=pull-kueue-test-multikueue-e2e-main&var-build=All&refresh=30s
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-24T06:56:51Z
+- 2024-10-24T06:54:51Z · @mimowo changed the title from "The multikueue Jobs flake on building image"
+
+### 2024-10-24T06:56:51Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2434452217)
 
 I've updated the title to reflect this is not just multikueue, even though it seems the most common there.
 
 EDIT: also started a thread on k8s-infra: https://kubernetes.slack.com/archives/CCK68P2Q2/p1729753129367449
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-24T07:26:59Z
+### 2024-10-24T07:26:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2434503177)
 
 > I've updated the title to reflect this is not just multikueue, even though it seems the most common there.
 
 Thanks.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-01-22T07:27:12Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-02-21T08:07:12Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-23T08:38:09Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-23T08:38:13Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2746092326):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-01-22T07:27:12Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2606480653)
+- 2025-01-22T07:27:13Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-02-21T08:07:12Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2673856200)
+- 2025-02-21T08:07:15Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-03-23T08:38:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2746092326)
+- 2025-03-23T08:38:13Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3290#issuecomment-2746092361)
+- 2025-03-23T08:38:13Z · @k8s-ci-robot closed this (not_planned)
+- 2026-09-08T11:20:47Z · @ivnovakov referenced in PR [#15285](https://github.com/kubernetes-sigs/kueue/pull/15285)

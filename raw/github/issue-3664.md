@@ -1,31 +1,31 @@
-# Issue #3664: [Multikueue] Fail e2e-test due to expected empty strings on Creating a multikueue admission check Should run a job on worker if admitted
-
-**Summary**: [Multikueue] Fail e2e-test due to expected empty strings on Creating a multikueue admission check Should run a job on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3664
-
-**Last updated**: 2024-11-27T13:30:06Z
-
+---
+kind: issue
+number: 3664
+title: "[Multikueue] Fail e2e-test due to expected empty strings on Creating a multikueue admission check Should run a job on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3664"
+state: closed
+state_reason: completed
+author: "IrvingMg"
+author_association: MEMBER
+created: 2024-11-27T09:32:04Z
+updated: 2024-11-27T13:30:06Z
+closed: 2024-11-27T09:48:57Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["IrvingMg", "mimowo", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3665]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@IrvingMg](https://github.com/IrvingMg)
-- **Created**: 2024-11-27T09:32:04Z
-- **Updated**: 2024-11-27T13:30:06Z
-- **Closed**: 2024-11-27T09:48:57Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3664: [Multikueue] Fail e2e-test due to expected empty strings on Creating a multikueue admission check Should run a job on worker if admitted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -115,19 +115,22 @@ Not to happen
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-27T09:36:56Z
+- 2024-11-27T09:32:04Z · @IrvingMg labels: added `kind/bug`
+- 2024-11-27T09:33:22Z · @IrvingMg referenced in PR [#3665](https://github.com/kubernetes-sigs/kueue/pull/3665)
+
+### 2024-11-27T09:36:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3664#issuecomment-2503383978)
 
 You say the test fails every time, but the board is green recently: https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-multikueue-e2e-main. Ah, I see, the `SuccessCriteriaMet` condition is added by k8s 1.31+, while we run the periodic tests on 1.30. I think we could update the test to only check the presence of the `Complete` condition.
 
 EDIT: ah we already use ContainElement to check only the Complete condition, the issue is that the "Reason" is changed between the versions.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-27T09:40:55Z
+### 2024-11-27T09:40:55Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3664#issuecomment-2503393320)
 
 cc @tenzen-y as the reason is changed after the SuccessPolicy graduated to Beta in 1.31. I think it is safe to ignore the reason from asserts as the purpose of the test is to check MultiKueue integration (the job completes) rather than k8s reason.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-11-27T09:43:16Z
+### 2024-11-27T09:43:16Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3664#issuecomment-2503398582)
 
 > You say the test fails every time, but the board is green recently: https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-multikueue-e2e-main. Ah, I see, the `SuccessCriteriaMet` condition is added by k8s 1.31+, while we run the periodic tests on 1.30. I think we could update the test to only check the presence of the `Complete` condition.
 > 
@@ -135,12 +138,17 @@ cc @tenzen-y as the reason is changed after the SuccessPolicy graduated to Beta 
 
 Yes, I'm also planning to open a PR in kubernetes/test-infra to use 1.31 on tests.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-27T13:29:56Z
+- 2024-11-27T09:48:57Z · @k8s-ci-robot closed this (completed)
+
+### 2024-11-27T13:29:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3664#issuecomment-2503883963)
 
 > cc @tenzen-y as the reason is changed after the SuccessPolicy graduated to Beta in 1.31. I think it is safe to ignore the reason from asserts as the purpose of the test is to check MultiKueue integration (the job completes) rather than k8s reason.
 
 +1 on this. Here the Complete reason is not what we really want to verify in the testings.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-27T13:30:03Z
+### 2024-11-27T13:30:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3664#issuecomment-2503884195)
 
 /kind flake
+
+- 2024-11-27T13:30:06Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-12-05T09:55:09Z · @mbobrovskyi referenced in issue [#3741](https://github.com/kubernetes-sigs/kueue/issues/3741)

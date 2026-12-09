@@ -1,27 +1,31 @@
-# Issue #1982: Include a Failed condition in Workloads
-
-**Summary**: Include a Failed condition in Workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1982
-
-**Last updated**: 2024-04-26T15:03:33Z
-
+---
+kind: issue
+number: 1982
+title: "Include a Failed condition in Workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1982"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-04-15T19:15:34Z
+updated: 2024-04-26T15:03:33Z
+closed: 2024-04-26T15:03:33Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["alculquicondor", "astefanutti", "mimowo", "tenzen-y", "trasc", "vladikkuzn"]
+mentioned: ["alculquicondor", "astefanutti", "mimowo", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2026]
+reactions: 2
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-04-15T19:15:34Z
-- **Updated**: 2024-04-26T15:03:33Z
-- **Closed**: 2024-04-26T15:03:33Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 15
+# Issue #1982: Include a Failed condition in Workloads
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,13 +47,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-15T19:15:51Z
+- 2024-04-15T19:15:34Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-04-15T19:15:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2057629244)
 
 I remember I discussed this with someone in the past. Was it you @astefanutti ?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-04-16T09:30:39Z
+### 2024-04-16T09:30:39Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2058652770)
 
 @alculquicondor that is likely me :) I've also touched on this with @mimowo a little while.
 
@@ -59,7 +65,7 @@ There is already the `Finished` condition that's set when the workload has compl
 
 It seems that logic could be encapsulated into the framework integrations, and increase the added-value of the Workload API even more.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-16T12:22:30Z
+### 2024-04-16T12:22:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2058961343)
 
 Everyone ok with using a Reason to indicate failure?
 
@@ -67,24 +73,26 @@ Adding an additional condition could also be an option, but the current reason i
 
 cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-16T13:54:04Z
+### 2024-04-16T13:54:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059155618)
 
 Actually, this discussion happened at the KubeCon Paris 2024 with @mimowo, @astefanutti, and me :)
 Also, I agree with this idea.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-16T14:32:16Z
+### 2024-04-16T14:32:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059242509)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-04-16T14:35:37Z
+- 2024-04-16T14:32:18Z · @k8s-ci-robot assigned @trasc
+
+### 2024-04-16T14:35:37Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059250332)
 
 The reason and message of the finished condition should already provide this, Am I missing something?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-04-16T14:40:24Z
+### 2024-04-16T14:40:24Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059260957)
 
 The purpose of this is to have the reason be "fixed", like `Failed`, computed by each framework integration, similarly to how `GenericJob.Finished` is implemented.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-16T15:00:52Z
+### 2024-04-16T15:00:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059307976)
 
 In the case of Job, we have reason `JobFinished` regardless of whether the job finished successfully or not:
 
@@ -94,11 +102,11 @@ So the question is whether we want to change all implementations of `Finished` t
 
 A separate condition could give us a standard condition plus additional granularity for failure reasons.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-16T15:01:46Z
+### 2024-04-16T15:01:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059309909)
 
 Still, it might be worth it to start just with a standard `Failed` reason in the existing `Finished` condition.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-04-16T15:17:54Z
+### 2024-04-16T15:17:54Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059344933)
 
 Right, as you said previously, the current reason is just a placeholder, so this can probably be changed.
 
@@ -108,7 +116,7 @@ JobFailed JobConditionType = "Failed"
 ```
 I don't know what drove that design decision, but if that was for "good" reasons, we could be consistent with it.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-16T15:24:22Z
+### 2024-04-16T15:24:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059358997)
 
 > Right, as you said previously, the current reason is just a placeholder, so this can probably be changed.
 > 
@@ -123,18 +131,24 @@ I don't know what drove that design decision, but if that was for "good" reasons
 As far as I understand, the Job API was provided before the standardized metav1.Conditions including `reason`.
 So, currently, I'm curious about whether we can use the `Reason` field as @alculquicondor mentioned above.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-16T15:31:37Z
+### 2024-04-16T15:31:37Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059375570)
 
 I think we should just start simple. The current reason `JobFinished` is not helpful at all.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-04-16T15:38:13Z
+### 2024-04-16T15:38:13Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2059389632)
 
 That sounds good to me.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-18T07:36:37Z
+### 2024-04-18T07:36:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2063221139)
 
 I like this idea of starting simple and using reason in the `Finished` condition. Instead of the generic reason `JobFinished` we would have two: `Failed` and `Succeeded`.
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2024-04-18T19:30:48Z
+### 2024-04-18T19:30:48Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1982#issuecomment-2065068396)
 
 /assign
+
+- 2024-04-18T19:30:50Z · @k8s-ci-robot assigned @vladikkuzn
+- 2024-04-21T17:27:03Z · @vladikkuzn referenced in PR [#2026](https://github.com/kubernetes-sigs/kueue/pull/2026)
+- 2024-04-25T14:56:13Z · @trasc unassigned @trasc
+- 2024-04-26T01:09:08Z · @vladikkuzn referenced in kubernetes/org issue [#4911](https://github.com/kubernetes/org/issues/4911)
+- 2024-04-26T15:03:33Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #8687: Create statefulsets with generatedName always produce the same workload name `statefulset--d7705`
-
-**Summary**: Create statefulsets with generatedName always produce the same workload name `statefulset--d7705`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8687
-
-**Last updated**: 2026-03-05T14:30:24Z
-
+---
+kind: issue
+number: 8687
+title: "Create statefulsets with generatedName always produce the same workload name `statefulset--d7705`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8687"
+state: closed
+state_reason: completed
+author: lasyard
+author_association: NONE
+created: 2026-01-20T10:35:35Z
+updated: 2026-03-05T14:30:24Z
+closed: 2026-03-05T14:30:24Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["DavideRutigliano"]
+participants: ["DavideRutigliano", "IrvingMg", "lasyard", "mbobrovskyi"]
+mentioned: ["daviderutigliano"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9091]
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@lasyard](https://github.com/lasyard)
-- **Created**: 2026-01-20T10:35:35Z
-- **Updated**: 2026-03-05T14:30:24Z
-- **Closed**: 2026-03-05T14:30:24Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@DavideRutigliano](https://github.com/DavideRutigliano)
-- **Comments**: 5
+# Issue #8687: Create statefulsets with generatedName always produce the same workload name `statefulset--d7705`
 
 ## Description
 
@@ -128,19 +134,25 @@ No.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-01-20T11:22:33Z
+- 2026-01-20T10:35:36Z · @lasyard labels: added `kind/bug`
+
+### 2026-01-20T11:22:33Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8687#issuecomment-3772381196)
 
 Thanks for reporting the issue! I’ve been able to reproduce it locally and will look into it to find a fix.
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-20T11:32:37Z
+- 2026-01-20T11:22:35Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2026-01-20T11:32:37Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8687#issuecomment-3772419900)
 
 I think we should change our logic and use PrebuiltWorkload, as we do in LWS. Otherwise, we won’t be able to find a unique name for the workload this way.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-01-20T16:27:31Z
+- 2026-01-20T13:33:55Z · @DavideRutigliano referenced in PR [#8696](https://github.com/kubernetes-sigs/kueue/pull/8696)
+
+### 2026-01-20T16:27:31Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8687#issuecomment-3773814082)
 
 /assign @DavideRutigliano 
 
@@ -148,27 +160,14 @@ Since he’s already working on it.
 
 /unassign
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-20T16:27:35Z
+- 2026-01-20T16:27:33Z · @k8s-ci-robot unassigned @IrvingMg
+- 2026-01-20T16:27:35Z · @k8s-ci-robot (bot): @IrvingMg: GitHub didn't allow me to assign the following users: DavideRutigliano. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have comme… · [link](https://github.com/kubernetes-sigs/kueue/issues/8687#issuecomment-3773814364)
 
-@IrvingMg: GitHub didn't allow me to assign the following users: DavideRutigliano.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8687#issuecomment-3773814082):
-
->/assign @DavideRutigliano 
->
->Since he’s already working on it.
->
->/unassign
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@DavideRutigliano](https://github.com/DavideRutigliano) — 2026-01-20T16:49:30Z
+### 2026-01-20T16:49:30Z · @DavideRutigliano commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8687#issuecomment-3773915271)
 
 /assign
+
+- 2026-01-20T16:49:33Z · @k8s-ci-robot assigned @DavideRutigliano
+- 2026-02-10T12:03:20Z · @IrvingMg referenced in PR [#9091](https://github.com/kubernetes-sigs/kueue/pull/9091)
+- 2026-02-16T09:10:54Z · @IrvingMg referenced in PR [#9274](https://github.com/kubernetes-sigs/kueue/pull/9274)
+- 2026-03-05T14:30:24Z · @k8s-ci-robot closed this (completed)

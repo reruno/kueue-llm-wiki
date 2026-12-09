@@ -1,26 +1,31 @@
-# Issue #3721: Resource flavor tolerations are not considered during scheduling
-
-**Summary**: Resource flavor tolerations are not considered during scheduling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3721
-
-**Last updated**: 2024-12-03T14:23:01Z
-
+---
+kind: issue
+number: 3721
+title: "Resource flavor tolerations are not considered during scheduling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3721"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-12-03T13:27:34Z
+updated: 2024-12-03T14:23:01Z
+closed: 2024-12-03T14:23:01Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra"]
+mentioned: ["mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3722]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-03T13:27:34Z
-- **Updated**: 2024-12-03T14:23:01Z
-- **Closed**: 2024-12-03T14:23:01Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 1
+# Issue #3721: Resource flavor tolerations are not considered during scheduling
 
 ## Description
-
 
 **What happened**:
 
@@ -111,9 +116,15 @@ Issue: the workload does not get scheduled, even though the tolerations would be
 
 This is a sibling issue to https://github.com/kubernetes-sigs/kueue/issues/3720
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-03T13:27:56Z
+- 2024-12-03T13:27:34Z · @mimowo labels: added `kind/bug`
+
+### 2024-12-03T13:27:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3721#issuecomment-2514558337)
 
 /assign @PBundyra 
 /cc @tenzen-y @mwysokin
+
+- 2024-12-03T13:27:59Z · @k8s-ci-robot assigned @PBundyra
+- 2024-12-03T14:08:08Z · @PBundyra referenced in PR [#3722](https://github.com/kubernetes-sigs/kueue/pull/3722)
+- 2024-12-03T14:23:02Z · @k8s-ci-robot closed this (completed)

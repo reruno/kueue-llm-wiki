@@ -1,31 +1,31 @@
-# Issue #392: kueue manager does not work on clusters with OwnerReferencesPermissionEnforcement admission control validation enabled
-
-**Summary**: kueue manager does not work on clusters with OwnerReferencesPermissionEnforcement admission control validation enabled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/392
-
-**Last updated**: 2022-09-15T15:25:24Z
-
+---
+kind: issue
+number: 392
+title: "kueue manager does not work on clusters with OwnerReferencesPermissionEnforcement admission control validation enabled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/392"
+state: closed
+state_reason: completed
+author: kincl
+author_association: CONTRIBUTOR
+created: 2022-09-15T01:02:44Z
+updated: 2022-09-15T15:25:24Z
+closed: 2022-09-15T15:25:24Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kincl"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [393]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kincl](https://github.com/kincl)
-- **Created**: 2022-09-15T01:02:44Z
-- **Updated**: 2022-09-15T15:25:24Z
-- **Closed**: 2022-09-15T15:25:24Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #392: kueue manager does not work on clusters with OwnerReferencesPermissionEnforcement admission control validation enabled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -57,3 +57,10 @@ Upon creating a Job, the controller-manager correctly creates a Workload object 
 - Kubernetes version (use `kubectl version`): v1.24.0+b62823b
 - Kueue version (use `git describe --tags --dirty --always`): v0.2.1
 - OS (e.g: `cat /etc/os-release`): OpenShift 4.11.2
+
+## Timeline
+
+- 2022-09-15T01:02:44Z · @kincl labels: added `kind/bug`
+- 2022-09-15T01:02:53Z · @kincl referenced in PR [#393](https://github.com/kubernetes-sigs/kueue/pull/393)
+- 2022-09-15T15:25:24Z · @k8s-ci-robot closed this (completed)
+- 2026-11-24T17:22:03Z · @Vedant-Deshpande referenced in openshift/kueue-operator issue [#3099](https://github.com/openshift/kueue-operator/issues/3099)

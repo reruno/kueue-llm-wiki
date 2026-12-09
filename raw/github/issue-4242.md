@@ -1,23 +1,29 @@
-# Issue #4242: Introduce PodSetReference type for better static code analysis
-
-**Summary**: Introduce PodSetReference type for better static code analysis
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4242
-
-**Last updated**: 2025-02-28T16:46:57Z
-
+---
+kind: issue
+number: 4242
+title: "Introduce PodSetReference type for better static code analysis"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4242"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-02-12T09:56:17Z
+updated: 2025-02-28T16:46:57Z
+closed: 2025-02-28T16:46:57Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "tenzen-y", "vladikkuzn"]
+mentioned: ["pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4417]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-02-12T09:56:17Z
-- **Updated**: 2025-02-28T16:46:57Z
-- **Closed**: 2025-02-28T16:46:57Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 3
+# Issue #4242: Introduce PodSetReference type for better static code analysis
 
 ## Description
 
@@ -31,15 +37,19 @@ I would like to use PodSetReference when refering to pod set name, as we do for 
 
 To introduce additional compile-time checking for the types. This way we know the key represented as "string" is PodSet name, not a random string.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-12T09:56:48Z
+- 2025-02-12T09:56:17Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-02-12T09:56:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4242#issuecomment-2653196438)
 
 cc @PBundyra @tenzen-y 
 
 As an idea out of the comments in https://github.com/kubernetes-sigs/kueue/pull/4200/files#r1950641428
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-12T13:08:08Z
+- 2025-02-12T09:57:14Z · @mimowo referenced in PR [#4200](https://github.com/kubernetes-sigs/kueue/pull/4200)
+
+### 2025-02-12T13:08:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4242#issuecomment-2653665717)
 
 > cc [@PBundyra](https://github.com/PBundyra) [@tenzen-y](https://github.com/tenzen-y)
 > 
@@ -47,6 +57,10 @@ As an idea out of the comments in https://github.com/kubernetes-sigs/kueue/pull/
 
 SGTM
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-02-26T12:29:42Z
+### 2025-02-26T12:29:42Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4242#issuecomment-2684823199)
 
 /assign
+
+- 2025-02-26T12:29:43Z · @k8s-ci-robot assigned @vladikkuzn
+- 2025-02-26T15:12:14Z · @vladikkuzn referenced in PR [#4417](https://github.com/kubernetes-sigs/kueue/pull/4417)
+- 2025-02-28T16:46:57Z · @k8s-ci-robot closed this (completed)

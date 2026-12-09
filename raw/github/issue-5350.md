@@ -1,23 +1,29 @@
-# Issue #5350: [flaky test] Creating a Job With Queueing Should allow to schedule Jobs via CronJob
-
-**Summary**: [flaky test] Creating a Job With Queueing Should allow to schedule Jobs via CronJob
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5350
-
-**Last updated**: 2025-06-11T09:37:19Z
-
+---
+kind: issue
+number: 5350
+title: "[flaky test] Creating a Job With Queueing Should allow to schedule Jobs via CronJob"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5350"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-26T10:35:09Z
+updated: 2025-06-11T09:37:19Z
+closed: 2025-06-11T09:37:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5378]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-26T10:35:09Z
-- **Updated**: 2025-06-11T09:37:19Z
-- **Closed**: 2025-06-11T09:37:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 5
+# Issue #5350: [flaky test] Creating a Job With Queueing Should allow to schedule Jobs via CronJob
 
 ## Description
 
@@ -43,50 +49,33 @@ In [AfterEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/e2
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-27T15:06:26Z
+- 2025-05-26T10:35:10Z · @mimowo labels: added `kind/bug`
+- 2025-05-26T10:35:28Z · @mimowo referenced in PR [#5327](https://github.com/kubernetes-sigs/kueue/pull/5327)
+
+### 2025-05-27T15:06:26Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5350#issuecomment-2912905892)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T08:18:33Z
+- 2025-05-27T15:06:28Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-05-27T15:06:40Z · @mbobrovskyi referenced in PR [#5378](https://github.com/kubernetes-sigs/kueue/pull/5378)
+- 2025-05-27T15:30:19Z · @k8s-ci-robot closed this (completed)
+
+### 2025-06-11T08:18:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5350#issuecomment-2961682683)
 
 /reopen 
 as this occurred on 0.11 branch: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-release-0-11-1-31/1932601473795887104
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-11T08:18:38Z
+- 2025-06-11T08:18:38Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5350#issuecomment-2961682925)
+- 2025-06-11T08:18:38Z · @k8s-ci-robot reopened this
+- 2025-06-11T09:06:24Z · @mbobrovskyi referenced in PR [#5619](https://github.com/kubernetes-sigs/kueue/pull/5619)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5350#issuecomment-2961682683):
-
->/reopen 
->as this occurred on 0.11 branch: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-release-0-11-1-31/1932601473795887104
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-11T09:37:13Z
+### 2025-06-11T09:37:13Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5350#issuecomment-2961945457)
 
 /close
 
 Due to fixed on https://github.com/kubernetes-sigs/kueue/pull/5619.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-11T09:37:19Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5350#issuecomment-2961945457):
-
->/close
->
->Due to fixed on https://github.com/kubernetes-sigs/kueue/pull/5619.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-11T09:37:18Z · @k8s-ci-robot closed this (completed)
+- 2025-06-11T09:37:19Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5350#issuecomment-2961945732)

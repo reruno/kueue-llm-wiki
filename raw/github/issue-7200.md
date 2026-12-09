@@ -1,23 +1,29 @@
-# Issue #7200: Improve running time of e2e and integration tests
-
-**Summary**: Improve running time of e2e and integration tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7200
-
-**Last updated**: 2026-01-09T14:00:03Z
-
+---
+kind: issue
+number: 7200
+title: "Improve running time of e2e and integration tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7200"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-08T07:06:40Z
+updated: 2026-01-09T14:00:03Z
+closed: 2026-01-09T14:00:02Z
+labels: ["priority/important-soon", "kind/cleanup"]
+milestone: null
+assignees: ["j-skiba"]
+participants: ["j-skiba", "mimowo", "tenzen-y"]
+mentioned: ["gabesaba", "j-skiba", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-08T07:06:40Z
-- **Updated**: 2026-01-09T14:00:03Z
-- **Closed**: 2026-01-09T14:00:02Z
-- **Labels**: `priority/important-soon`, `kind/cleanup`
-- **Assignees**: [@j-skiba](https://github.com/j-skiba)
-- **Comments**: 9
+# Issue #7200: Improve running time of e2e and integration tests
 
 ## Description
 
@@ -42,29 +48,37 @@ On top of both we should also revisit increasing CPU & memory for the test suite
 
 Certainly more ideas are welcome.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-08T07:06:49Z
+### 2025-10-08T07:06:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3380053636)
 
 cc @tenzen-y @gabesaba
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-08T07:06:55Z
+### 2025-10-08T07:06:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3380053978)
 
 cc @mwysokin
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2025-10-22T06:53:09Z
+- 2025-10-09T06:56:09Z · @mimowo changed the title from "Investigate how and improve running time of e2e and integration tests"
+
+### 2025-10-22T06:53:09Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3430737438)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-27T13:50:05Z
+- 2025-10-22T06:53:11Z · @k8s-ci-robot assigned @j-skiba
+
+### 2025-11-27T13:50:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3585971969)
 
 /kind cleanup
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:46:48Z
+- 2025-11-27T13:50:08Z · @k8s-ci-robot labels: added `kind/cleanup`
+
+### 2025-12-19T10:46:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3674573704)
 
 /priority important-soon
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-09T13:42:36Z
+- 2025-12-19T10:46:51Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-09T13:42:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3728964512)
 
 @j-skiba what is yet missing here? 
 
@@ -72,30 +86,16 @@ When adding a new PR please always reference the issue, it improves finding the 
 - https://github.com/kubernetes-sigs/kueue/pull/8255
 - https://github.com/kubernetes-sigs/kueue/pull/8327
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2026-01-09T13:46:35Z
+### 2026-01-09T13:46:35Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3728977679)
 
 It's done, it can be closed. I don't have permission to close it manually
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-09T13:59:57Z
+### 2026-01-09T13:59:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3729024728)
 
 /close 
 Nice gain especially for the e2e tests, thank you 👍  
 
 Still, keeping the build time under control needs to be an ongoing effort, so if need ideas pop up never hesitate to open the PR or Issue towards that goal.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-09T14:00:03Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3729024728):
-
->/close 
->Nice gain especially for the e2e tests, thank you 👍  
->
->Still, keeping the build time under control needs to be an ongoing effort, so if need ideas pop up never hesitate to open the PR or Issue towards that goal.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-09T14:00:02Z · @k8s-ci-robot closed this (completed)
+- 2026-01-09T14:00:03Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7200#issuecomment-3729025117)

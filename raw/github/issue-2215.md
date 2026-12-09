@@ -1,23 +1,29 @@
-# Issue #2215: Make backoffBaseSeconds default consistent with timeout in waitForPodsReady
-
-**Summary**: Make backoffBaseSeconds default consistent with timeout in waitForPodsReady
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2215
-
-**Last updated**: 2024-05-21T20:24:17Z
-
+---
+kind: issue
+number: 2215
+title: "Make backoffBaseSeconds default consistent with timeout in waitForPodsReady"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2215"
+state: closed
+state_reason: completed
+author: mwielgus
+author_association: MEMBER
+created: 2024-05-17T11:57:48Z
+updated: 2024-05-21T20:24:17Z
+closed: 2024-05-21T20:24:17Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi", "mimowo", "mwielgus", "tenzen-y"]
+mentioned: ["mimowo", "mwielgus", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2251]
+reactions: 2
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwielgus](https://github.com/mwielgus)
-- **Created**: 2024-05-17T11:57:48Z
-- **Updated**: 2024-05-21T20:24:17Z
-- **Closed**: 2024-05-21T20:24:17Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 7
+# Issue #2215: Make backoffBaseSeconds default consistent with timeout in waitForPodsReady
 
 ## Description
 
@@ -31,36 +37,42 @@ Currently Kueue retries to run a workload almost immediately after it failed to 
 
 cc: @tenzen-y @mimowo
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-17T13:52:52Z
+- 2024-05-17T11:57:48Z · @mwielgus labels: added `kind/cleanup`
+
+### 2024-05-17T13:52:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2215#issuecomment-2117660561)
 
 SGTM
 @mwielgus I'm not familiar with ClusterAutoscaler, so could you tell me about how many minutes does cluster-autoscaler prepare a new Node generally take?
 
-### Comment by [@mwielgus](https://github.com/mwielgus) — 2024-05-17T18:44:18Z
+### 2024-05-17T18:44:18Z · @mwielgus commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2215#issuecomment-2118190100)
 
 This depends on the cloud provider. Usually somewhere between 1-3 minutes. Within 5 minutes the nodes should be up and pods running unless there is limited availability of the requested resources.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T18:47:39Z
+### 2024-05-17T18:47:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2215#issuecomment-2118194139)
 
 I would put it to 1 minute and only for v0.7, where it's configurable.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-20T08:36:42Z
+### 2024-05-20T08:36:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2215#issuecomment-2119955496)
 
 I agree with both suggestions. 
 * 0.6: yes, it is not configurable so keeping a lower base (10s as currently) might be more universal
 * 0.7+: I think 1min might be more practical for users and admins who want to observe the timeout in action, say after config change, as waiting 5min in that case might be tedious.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-20T13:57:10Z
+### 2024-05-20T13:57:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2215#issuecomment-2120517619)
 
 /trasc
 EDIT: mistake :)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-20T13:57:16Z
+### 2024-05-20T13:57:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2215#issuecomment-2120517791)
 
 @trasc
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-21T07:24:11Z
+### 2024-05-21T07:24:11Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2215#issuecomment-2121934528)
 
 /assign
+
+- 2024-05-21T07:24:13Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-05-21T13:17:12Z · @mbobrovskyi referenced in PR [#2251](https://github.com/kubernetes-sigs/kueue/pull/2251)
+- 2024-05-21T20:24:17Z · @k8s-ci-robot closed this (completed)

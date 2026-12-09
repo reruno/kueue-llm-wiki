@@ -1,23 +1,29 @@
-# Issue #3533: TAS: support rank-ordering for Pods for built-in integrations
-
-**Summary**: TAS: support rank-ordering for Pods for built-in integrations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3533
-
-**Last updated**: 2024-11-28T09:08:58Z
-
+---
+kind: issue
+number: 3533
+title: "TAS: support rank-ordering for Pods for built-in integrations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3533"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-14T10:19:57Z
+updated: 2024-11-28T09:08:58Z
+closed: 2024-11-28T09:08:58Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mimowo", "mbobrovskyi", "PBundyra"]
+participants: ["mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: ["mbobrovskyi", "mwielgus", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3649]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-14T10:19:57Z
-- **Updated**: 2024-11-28T09:08:58Z
-- **Closed**: 2024-11-28T09:08:58Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@mbobrovskyi](https://github.com/mbobrovskyi), [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 6
+# Issue #3533: TAS: support rank-ordering for Pods for built-in integrations
 
 ## Description
 
@@ -38,17 +44,27 @@ For improved performance of network communication between pods. This is especial
 
 It is part of https://github.com/kubernetes-sigs/kueue/issues/3450
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-14T10:20:04Z
+- 2024-11-14T10:19:57Z · @mimowo labels: added `kind/feature`
+
+### 2024-11-14T10:20:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3533#issuecomment-2475957544)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-14T10:20:20Z
+- 2024-11-14T10:20:06Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-11-14T10:20:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3533#issuecomment-2475958152)
 
 cc @PBundyra @mwysokin @mwielgus @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-20T09:44:13Z
+- 2024-11-14T10:20:53Z · @mimowo referenced in PR [#3532](https://github.com/kubernetes-sigs/kueue/pull/3532)
+- 2024-11-15T07:16:12Z · @mimowo referenced in PR [#3539](https://github.com/kubernetes-sigs/kueue/pull/3539)
+- 2024-11-18T15:36:43Z · @mimowo referenced in PR [#3584](https://github.com/kubernetes-sigs/kueue/pull/3584)
+- 2024-11-19T09:01:52Z · @mimowo referenced in PR [#3591](https://github.com/kubernetes-sigs/kueue/pull/3591)
+- 2024-11-20T08:12:49Z · @mimowo referenced in issue [#3599](https://github.com/kubernetes-sigs/kueue/issues/3599)
+
+### 2024-11-20T09:44:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3533#issuecomment-2488092129)
 
 An extension of this we hear would be useful for our users is to support PodGroups which are managed and indexed by an external controller. 
 
@@ -60,17 +76,27 @@ We need a TAS KEP extension for that, and @PBundyra agreed tentatively to work o
 
 cc @tenzen-y @mwysokin @mwielgus
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-20T09:57:52Z
+### 2024-11-20T09:57:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3533#issuecomment-2488122649)
 
 /assign @PBundyra 
 for the pod groups support and the generalized API
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-20T10:00:43Z
+- 2024-11-20T09:57:55Z · @k8s-ci-robot assigned @PBundyra
+
+### 2024-11-20T10:00:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3533#issuecomment-2488129507)
 
 /assign @mbobrovskyi 
 for the Kubeflow indexes support. For now just lookup the [pod index label](https://github.com/kubeflow/training-operator/blob/8c2e8f8fe3360dfd73cdd9d7c30c52faba8dbae9/pkg/apis/kubeflow.org/v1/common_types.go#L25) in the TopologyUngater around [here](https://github.com/kubernetes-sigs/kueue/pull/3591/files#diff-afb64db58a684de4be406c79f3fa8fbd619e1304676f9bf4709b3e4706e755cfR432). It will be later generalized by the new API + e2e test for kubeflow indexing.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-27T08:54:59Z
+- 2024-11-20T10:00:45Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-11-20T17:14:43Z · @mimowo referenced in issue [#3450](https://github.com/kubernetes-sigs/kueue/issues/3450)
+- 2024-11-20T18:04:13Z · @mbobrovskyi referenced in PR [#3604](https://github.com/kubernetes-sigs/kueue/pull/3604)
+- 2024-11-26T09:57:52Z · @PBundyra referenced in PR [#3649](https://github.com/kubernetes-sigs/kueue/pull/3649)
+
+### 2024-11-27T08:54:59Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3533#issuecomment-2503282618)
 
 I have opened dedicated https://github.com/kubernetes-sigs/kueue/issues/3663 to address the comment in https://github.com/kubernetes-sigs/kueue/issues/3533#issuecomment-2488092129.
 Then we can close this issue when we complete https://github.com/kubernetes-sigs/kueue/pull/3649
+
+- 2024-11-27T08:55:43Z · @mimowo changed the title from "TAS: support rank-ordering for Pods "
+- 2024-11-28T09:08:59Z · @k8s-ci-robot closed this (completed)

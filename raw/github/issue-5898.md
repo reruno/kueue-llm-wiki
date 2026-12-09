@@ -1,23 +1,29 @@
-# Issue #5898: [flaky test] AFS integration test makes Kueue panic / crash
-
-**Summary**: [flaky test] AFS integration test makes Kueue panic / crash
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5898
-
-**Last updated**: 2025-07-10T13:05:30Z
-
+---
+kind: issue
+number: 5898
+title: "[flaky test] AFS integration test makes Kueue panic / crash"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5898"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-08T08:01:43Z
+updated: 2025-07-10T13:05:30Z
+closed: 2025-07-10T13:05:30Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mbobrovskyi", "mimowo", "vladikkuzn"]
+mentioned: ["mbobrovskyi", "mwysokin", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5910]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-08T08:01:43Z
-- **Updated**: 2025-07-10T13:05:30Z
-- **Closed**: 2025-07-10T13:05:30Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 3
+# Issue #5898: [flaky test] AFS integration test makes Kueue panic / crash
 
 ## Description
 
@@ -111,16 +117,29 @@ run on CI
   	/home/prow/go/src/kubernetes-sigs/kueue/pkg/scheduler/scheduler.go:148 +0x234
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-08T08:04:37Z
+- 2025-07-08T08:01:45Z · @mimowo labels: added `kind/bug`
+- 2025-07-08T08:01:47Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-07-08T08:02:07Z · @mimowo changed the title from "[integration test] AFS integration test panics"
+
+### 2025-07-08T08:04:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5898#issuecomment-3047808483)
 
 cc @mbobrovskyi @mwysokin
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-07-08T14:43:14Z
+- 2025-07-08T08:06:34Z · @mimowo changed the title from "[integration test] New AdmissionFairSharing integration test makes Kueue panic"
+- 2025-07-08T08:06:47Z · @mimowo changed the title from "[integration test] AFS integration test makes Kueue panic / crash"
+
+### 2025-07-08T14:43:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5898#issuecomment-3049247365)
 
 /assign @vladikkuzn
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-10T11:47:38Z
+- 2025-07-08T14:43:16Z · @k8s-ci-robot assigned @vladikkuzn
+- 2025-07-09T12:32:54Z · @vladikkuzn referenced in PR [#5910](https://github.com/kubernetes-sigs/kueue/pull/5910)
+
+### 2025-07-10T11:47:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5898#issuecomment-3057113051)
 
 the panic repeated here: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-main/1943016480144625664
+
+- 2025-07-10T13:05:31Z · @k8s-ci-robot closed this (completed)
+- 2025-07-24T19:49:47Z · @vladikkuzn referenced in kubernetes/org issue [#5731](https://github.com/kubernetes/org/issues/5731)

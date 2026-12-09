@@ -1,30 +1,31 @@
-# Issue #8773: [Flaky] Scheduler Fair Sharing Suite.[It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits
-
-**Summary**: [Flaky] Scheduler Fair Sharing Suite.[It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8773
-
-**Last updated**: 2026-01-26T06:31:09Z
-
+---
+kind: issue
+number: 8773
+title: "[Flaky] Scheduler Fair Sharing Suite.[It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8773"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-24T02:32:54Z
+updated: 2026-01-26T06:31:09Z
+closed: 2026-01-26T06:31:09Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "sohankunkerkar"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8776]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-24T02:32:54Z
-- **Updated**: 2026-01-26T06:31:09Z
-- **Closed**: 2026-01-26T06:31:09Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 2
+# Issue #8773: [Flaky] Scheduler Fair Sharing Suite.[It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -67,13 +68,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-25T04:42:50Z
+- 2026-01-24T02:32:55Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-01-24T02:32:58Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2026-01-25T04:42:50Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8773#issuecomment-3795962223)
 
 /assign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-25T18:04:09Z
+- 2026-01-25T04:42:52Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2026-01-25T18:04:09Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8773#issuecomment-3797026411)
 
 Hmm... I went through that test it looks like after preemption completes, the 2-CPU workload (priority 9) gets admitted to cq1. Since cq1 is configured as a borrower-only queue with zero local quota, it ends up borrowing the full 2 CPU from cohort-a. So, cohort-a’s capacity is reduced to 2 CPU and that becomes the total lendable amount.
 
@@ -84,3 +90,6 @@ I'm surprised that it didn't get caught so far. What I imagined would have happe
 In passing runs, the test's first poll catches the stale value of 0 from before admission, before the CQ controller has a chance to reconcile. Since 0 matches the (incorrect) expectation, the test passes immediately. In failing runs, the controller reconciles fast enough to update the metric to 1000 before the first poll, so the test keeps polling and eventually times out because 1000 never matches the expected. Although the logs I checked are from v0.15, I expect the same behavior to apply on main as well.
 
 @mbobrovskyi thoughts?
+
+- 2026-01-25T18:06:17Z · @sohankunkerkar referenced in PR [#8776](https://github.com/kubernetes-sigs/kueue/pull/8776)
+- 2026-01-26T06:31:09Z · @k8s-ci-robot closed this (completed)

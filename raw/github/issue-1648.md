@@ -1,31 +1,31 @@
-# Issue #1648: Unexplained behavior with plain pods + waitForPodsReady
-
-**Summary**: Unexplained behavior with plain pods + waitForPodsReady
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1648
-
-**Last updated**: 2024-02-02T19:46:06Z
-
+---
+kind: issue
+number: 1648
+title: "Unexplained behavior with plain pods + waitForPodsReady"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1648"
+state: closed
+state_reason: completed
+author: shrinandj
+author_association: NONE
+created: 2024-01-26T06:53:20Z
+updated: 2024-02-02T19:46:06Z
+closed: 2024-02-02T19:46:06Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mimowo", "shrinandj", "tenzen-y"]
+mentioned: ["alculquicondor", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@shrinandj](https://github.com/shrinandj)
-- **Created**: 2024-01-26T06:53:20Z
-- **Updated**: 2024-02-02T19:46:06Z
-- **Closed**: 2024-02-02T19:46:06Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #1648: Unexplained behavior with plain pods + waitForPodsReady
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 A plain pod managed by Kueue was not being able to be deleted. Kueue places a finalizer on the pod and that cause the pod deletion to hang.
@@ -42,7 +42,6 @@ It should be possible delete/terminate pod even when they are managed by kueue.
 - Ensure that the pod is in running state
 - Delete the pod
 
-
 **Environment**:
 - Kubernetes version (use `kubectl version`): v1.28.3
 - Kueue version (use `git describe --tags --dirty --always`): v0.6.0-rc.1
@@ -52,9 +51,11 @@ It should be possible delete/terminate pod even when they are managed by kueue.
 - Install tools: NA
 - Others: NA
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-26T10:13:10Z
+- 2024-01-26T06:53:20Z · @shrinandj labels: added `kind/bug`
+
+### 2024-01-26T10:13:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1648#issuecomment-1911798074)
 
 I don't think this is specific to `waitForPodsReady`, same happens for priority-based preemption, or manual deletion of pods.
 
@@ -64,11 +65,11 @@ Kueue uses the pod to indicate that the associated workload object is still in u
 
 I think questions like this warrant a documentation page about pod groups.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-26T10:13:21Z
+### 2024-01-26T10:13:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1648#issuecomment-1911798270)
 
 /cc @tenzen-y @alculquicondor
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-26T10:24:35Z
+### 2024-01-26T10:24:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1648#issuecomment-1911813039)
 
 > I don't think this is specific to `waitForPodsReady`, same happens for priority-based preemption, or manual deletion of pods.
 > 
@@ -82,7 +83,9 @@ Yes, this is an intended behavior. We would suggest not manually deleting the po
 
 I agree with you.
 
-### Comment by [@shrinandj](https://github.com/shrinandj) — 2024-01-26T15:39:18Z
+- 2024-01-26T12:05:25Z · @mimowo referenced in issue [#1641](https://github.com/kubernetes-sigs/kueue/issues/1641)
+
+### 2024-01-26T15:39:18Z · @shrinandj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1648#issuecomment-1912268061)
 
 > Yes, this is an intended behavior. We would suggest not manually deleting the pods. It means that the starting and termination of pods should be fully managed by kueue.
 
@@ -90,7 +93,7 @@ This part is a bit tricky, right? As a user, I started the pods (in this case si
 
 The kueue controller on noticing a pod delete should delete any other dependent resources it has created and eventually remove the finalizer so that the pod deletion can proceed as expected.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-26T16:17:47Z
+### 2024-01-26T16:17:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1648#issuecomment-1912324575)
 
 When you submit a single plain pod (no pod-group label), the user intention is indeed obvious. In this case, we allow the Pod to be cleaned up.
 
@@ -100,8 +103,10 @@ Hence, if you don't want to retry, we expect the user to give us extra evidence.
 
 Unfortunately, that's as far as we can get with plain pods. We highly recommend Jobs or CRDs for more intuitive experience.
 
-### Comment by [@shrinandj](https://github.com/shrinandj) — 2024-02-02T19:46:06Z
+### 2024-02-02T19:46:06Z · @shrinandj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1648#issuecomment-1924573611)
 
 Good to know about the annotation. 
 
 I'll close this for now.
+
+- 2024-02-02T19:46:06Z · @shrinandj closed this (completed)

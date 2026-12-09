@@ -1,23 +1,29 @@
-# Issue #9229: Rename packages that conflict with Go standard library package names
-
-**Summary**: Rename packages that conflict with Go standard library package names
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9229
-
-**Last updated**: 2026-02-15T10:26:01Z
-
+---
+kind: issue
+number: 9229
+title: "Rename packages that conflict with Go standard library package names"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9229"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2026-02-13T17:02:44Z
+updated: 2026-02-15T10:26:01Z
+closed: 2026-02-15T10:26:01Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["kannon92", "tenzen-y"]
+mentioned: ["mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9244]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2026-02-13T17:02:44Z
-- **Updated**: 2026-02-15T10:26:01Z
-- **Closed**: 2026-02-15T10:26:01Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #9229: Rename packages that conflict with Go standard library package names
 
 ## Description
 
@@ -54,29 +60,33 @@ Affected packages fall into three categories:
 - Removes 13 linter exclusion rules from `.golangci.yaml` that were added as a workaround during the golangci-lint v2.9.0 upgrade.
 - Category 2 packages (testingjobs subdirs) are the simplest to fix — they just need their package declaration changed to match their directory name. Category 1 may require more thought on naming. Category 3 may or may not warrant renaming depending on the effort/disruption tradeoff.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-13T17:06:50Z
+- 2026-02-13T17:03:20Z · @kannon92 referenced in PR [#9199](https://github.com/kubernetes-sigs/kueue/pull/9199)
+
+### 2026-02-13T17:06:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3898296625)
 
 cc @tenzen-y @mbobrovskyi
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-13T17:10:45Z
+### 2026-02-13T17:10:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3898314146)
 
 Thank you for opening this tracking issue.
 I want to evaluate if it would be worth replacing all those package names before proceeding.
 Because I believe that some of those seem still well-named-scope.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-13T18:40:26Z
+### 2026-02-13T18:40:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3898751088)
 
 /kind cleanup
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-13T18:44:06Z
+- 2026-02-13T18:40:29Z · @k8s-ci-robot labels: added `kind/cleanup`
+
+### 2026-02-13T18:44:06Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3898770319)
 
 > Thank you for opening this tracking issue. I want to evaluate if it would be worth replacing all those package names before proceeding. Because I believe that some of those seem still well-named-scope.
 
 Have we also checked if any of the utlities could be replaced by golang std lib?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-13T18:50:50Z
+### 2026-02-13T18:50:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3898806319)
 
 > > Thank you for opening this tracking issue. I want to evaluate if it would be worth replacing all those package names before proceeding. Because I believe that some of those seem still well-named-scope.
 > 
@@ -84,11 +94,15 @@ Have we also checked if any of the utlities could be replaced by golang std lib?
 
 Yes, we have.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-13T19:06:30Z
+- 2026-02-13T18:55:47Z · @kannon92 referenced in PR [#9236](https://github.com/kubernetes-sigs/kueue/pull/9236)
+
+### 2026-02-13T19:06:30Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3898886269)
 
 I opened up a PR to address 2. https://github.com/kubernetes-sigs/kueue/pull/9236
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-14T18:30:26Z
+- 2026-02-13T19:09:24Z · @kannon92 referenced in PR [#9237](https://github.com/kubernetes-sigs/kueue/pull/9237)
+
+### 2026-02-14T18:30:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3902325983)
 
 I don't think that those changes are valuable. Indeed, we make an alias (`utilXYZ`) if it is the same std package name like `slices`. So, I would propose disabling this detection at all.
 
@@ -108,7 +122,7 @@ linters:
 
 https://revive.run/r#var-naming
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-14T19:17:16Z
+### 2026-02-14T19:17:16Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3902377735)
 
 Yea I was trying to address it and it seems to be difficult and not much value.
 
@@ -116,7 +130,7 @@ We already exclude this rule by adding exceptions where the failure occur. I thi
 
 But I think maybe we should just close this issue as most of these I don't think are worth fixing.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-14T19:39:14Z
+### 2026-02-14T19:39:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3902401210)
 
 > Yea I was trying to address it and it seems to be difficult and not much value.
 > 
@@ -131,7 +145,7 @@ Indeed, enabling the stdlib collision check by default is still a topic of discu
 https://github.com/mgechev/revive/issues/1637
 https://github.com/mgechev/revive/issues/1602
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-14T19:42:53Z
+### 2026-02-14T19:42:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3902405379)
 
 Let me clarify my proposal:
 
@@ -152,6 +166,11 @@ linters:
            - - skip-package-name-collision-with-go-std: true
 ```
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-15T03:44:33Z
+- 2026-02-15T03:40:32Z · @kannon92 referenced in PR [#9244](https://github.com/kubernetes-sigs/kueue/pull/9244)
+
+### 2026-02-15T03:44:33Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9229#issuecomment-3903173042)
 
 @tenzen-y opened up https://github.com/kubernetes-sigs/kueue/pull/9244.
+
+- 2026-02-15T10:26:01Z · @k8s-ci-robot closed this (completed)
+- 2026-03-04T19:45:55Z · @ringods referenced in pulumi/ci-mgmt issue [#2100](https://github.com/pulumi/ci-mgmt/issues/2100)

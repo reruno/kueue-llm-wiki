@@ -1,30 +1,34 @@
-# Issue #7186: Release v0.14.1
-
-**Summary**: Release v0.14.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7186
-
-**Last updated**: 2025-10-08T11:36:20Z
-
+---
+kind: issue
+number: 7186
+title: "Release v0.14.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7186"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-07T09:36:19Z
+updated: 2025-10-08T11:36:20Z
+closed: 2025-10-08T11:36:19Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["amy", "gabesaba", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-07T09:36:19Z
-- **Updated**: 2025-10-08T11:36:20Z
-- **Closed**: 2025-10-08T11:36:19Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 5
+# Issue #7186: Release v0.14.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -38,7 +42,7 @@ Please do not remove items from the checklist
 - [x] Update the release branch:
   - [x] Update `RELEASE_BRANCH` and `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Update the `CHANGELOG`
-  - [x] Submit a pull request with the changes: #7204 <!-- example #211 #214 -->
+  - [x] Submit a pull request with the changes: #7204 
 - [x] An OWNER creates a signed tag running
      `git tag -s $VERSION`
       and inserts the changelog into the tag description.
@@ -61,7 +65,7 @@ Please do not remove items from the checklist
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
-      Link: <!-- example https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0 -->
+      Link: 
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] Update the `main` branch :
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
-  - [ ] Create the presubmits and the periodic jobs for the next patch release: <!-- CI_PULL -->
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
-  - [ ] Drop CI Jobs for testing the out-of-support branch: <!-- CI_PULL -->
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
+  - [ ] Create the presubmits and the periodic jobs for the next patch release: 
+        
+  - [ ] Drop CI Jobs for testing the out-of-support branch: 
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.14.0`:
@@ -105,19 +108,26 @@ Changes since `v0.14.0`:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-07T09:54:07Z
+- 2025-10-07T09:36:19Z · @mimowo assigned @mimowo
+- 2025-10-07T09:36:20Z · @mimowo assigned @tenzen-y
+
+### 2025-10-07T09:54:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7186#issuecomment-3376071113)
 
 I have prepared the release issue, but we are yet waiting for https://github.com/kubernetes-sigs/kueue/pull/7157
 
 cc @tenzen-y @gabesaba @amy @mwysokin
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-07T12:14:55Z
+### 2025-10-07T12:14:55Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7186#issuecomment-3376621854)
 
 +1
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-08T10:26:24Z
+- 2025-10-08T09:01:05Z · @mimowo referenced in PR [#7204](https://github.com/kubernetes-sigs/kueue/pull/7204)
+- 2025-10-08T09:01:22Z · @mimowo referenced in PR [#7205](https://github.com/kubernetes-sigs/kueue/pull/7205)
+- 2025-10-08T09:44:51Z · @tenzen-y referenced in kubernetes/k8s.io PR [#8614](https://github.com/kubernetes/k8s.io/pull/8614)
+
+### 2025-10-08T10:26:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7186#issuecomment-3380850912)
 
 I confirmed the promoted image works well.
 
@@ -150,23 +160,10 @@ Status: Downloaded newer image for registry.k8s.io/kueue/kueueviz-frontend:v0.14
 
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-08T11:36:14Z
+### 2025-10-08T11:36:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7186#issuecomment-3381107708)
 
 DONE
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-08T11:36:20Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7186#issuecomment-3381107708):
-
->DONE
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-08T11:36:19Z · @k8s-ci-robot closed this (completed)
+- 2025-10-08T11:36:20Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7186#issuecomment-3381108065)

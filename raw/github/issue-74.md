@@ -1,23 +1,28 @@
-# Issue #74: Support Argo/Tekton workflows
-
-**Summary**: Support Argo/Tekton workflows
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/74
-
-**Last updated**: 2026-11-16T03:01:56Z
-
+---
+kind: issue
+number: 74
+title: "Support Argo/Tekton workflows"
+url: "https://github.com/kubernetes-sigs/kueue/issues/74"
+state: open
+author: "ahg-g"
+author_association: MEMBER
+created: 2022-02-25T21:09:20Z
+updated: 2026-11-16T03:01:56Z
+closed: null
+labels: ["kind/feature", "size/L", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["ahg-g", "alculquicondor", "gbenhaim", "kannon92", "kerthcet", "kfox1111", "KunWuLuan", "lbernick", "lukasmrtvy", "mimowo", "sam-leitch-oxb", "tenzen-y", "terrytangyuan"]
+mentioned: ["ahg-g", "alculquicondor", "kerthcet", "kunwuluan", "tenzen-y", "terrytangyuan", "zhuzhenghao"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 15
+comments: 72
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ahg-g](https://github.com/ahg-g)
-- **Created**: 2022-02-25T21:09:20Z
-- **Updated**: 2026-11-16T03:01:56Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `size/L`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 72
+# Issue #74: Support Argo/Tekton workflows
 
 ## Description
 
@@ -27,9 +32,11 @@ Argo supports the suspend flag, the tricky part is that suspend is for the whole
 
 Ideally Argo should create jobs per sequential step, and then resource reservation happens one step at a time.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-02-25T21:30:01Z
+- 2022-02-25T21:09:20Z · @ahg-g labels: added `kind/feature`, `size/L`, `priority/important-longterm`
+
+### 2022-02-25T21:30:01Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1051285404)
 
 FYI @terrytangyuan
 
@@ -39,108 +46,63 @@ Also, extracted from a comment in https://bit.ly/kueue-apis (can't find the pers
 
 The idea is to allow for a dependent job to jump to the head of the queue when the dependencies are met.
 
-### Comment by [@kfox1111](https://github.com/kfox1111) — 2022-02-25T22:09:26Z
+### 2022-02-25T22:09:26Z · @kfox1111 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1051310969)
 
 Yes, but it essentially only jumps to the head of the line if it already was at the head of the line.
 
-### Comment by [@terrytangyuan](https://github.com/terrytangyuan) — 2022-03-01T17:56:37Z
+### 2022-03-01T17:56:37Z · @terrytangyuan commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1055704997)
 
 I guess I'll have to read through the design doc for queue APIs in order to understand the use case better here. Any thoughts on what the integration looks like and how the two interoperate with each other?
 
-### Comment by [@kfox1111](https://github.com/kfox1111) — 2022-03-02T19:32:20Z
+### 2022-03-02T19:32:20Z · @kfox1111 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1057301824)
 
 Consider there to be two components. a queue, and a scheduler.
 The queue is where jobs wait in line. A scheduler picks entries to work on at the head of the line.
 
 Sometimes in the real world, its a family waiting in line. One member goes off to use the bathroom. If they are not back by the time its their turn, they usually say, "let the next folks go, we're not ready yet". The scheduler in this case just ignores that entry and goes to the next entry in the queue. The option to allow jobs to be "not ready yet, don't schedule me, but still queue me" could be interesting to various workflow managers.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2022-06-15T15:19:10Z
+- 2022-03-16T12:55:28Z · @ahg-g referenced in issue [#113](https://github.com/kubernetes-sigs/kueue/issues/113)
+- 2022-03-17T14:53:59Z · @alculquicondor changed the title from "Support Argo workflows"
+- 2022-06-15T15:19:10Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs. This bot triages issues and PRs according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d o… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1156607205)
+- 2022-06-15T15:19:11Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.
-
-This bot triages issues and PRs according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue or PR as fresh with `/remove-lifecycle stale`
-- Mark this issue or PR as rotten with `/lifecycle rotten`
-- Close this issue or PR with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-16T02:01:42Z
+### 2022-06-16T02:01:42Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1157148679)
 
 /remove-lifecycle stale
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2022-09-04T16:16:10Z
+- 2022-06-16T02:01:44Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2022-09-04T16:16:10Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1236372514)
 
 Would a similar integration like Argo and Volcano work in this case?
 
 https://github.com/volcano-sh/volcano/blob/master/example/integrations/argo/20-job-DAG.yaml
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-09-06T14:49:29Z
+### 2022-09-06T14:49:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1238259517)
 
 Not really. That seems to be creating a different job for each step of the workflow. Then, each job enters the queues only after the previous step has finished. This can already be accomplished with Kueue and batch/v1.Job.
 
 We would like to enhance the experience roughly as described here: https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1051285404
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2022-12-05T15:15:59Z
+- 2022-12-05T15:15:59Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs. This bot triages issues and PRs according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d o… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1337556054)
+- 2022-12-05T15:16:01Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.
-
-This bot triages issues and PRs according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue or PR as fresh with `/remove-lifecycle stale`
-- Mark this issue or PR as rotten with `/lifecycle rotten`
-- Close this issue or PR with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-12-06T01:54:03Z
+### 2022-12-06T01:54:03Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1338616168)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2023-03-06T02:24:46Z
+- 2022-12-06T01:54:04Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2023-03-06T02:24:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1455333913)
+- 2023-03-06T02:24:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-03-06T02:26:07Z
+### 2023-03-06T02:26:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1455334999)
 
 /remove-lifecycle stale
 
-### Comment by [@lbernick](https://github.com/lbernick) — 2023-04-12T13:18:49Z
+- 2023-03-06T02:26:09Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2023-03-15T15:59:25Z · @alculquicondor referenced in issue [#636](https://github.com/kubernetes-sigs/kueue/issues/636)
+
+### 2023-04-12T13:18:49Z · @lbernick commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1505264656)
 
 Hi, I am trying to figure out if I could use Kueue for queueing Tekton PipelineRuns (more info on tekton at [tekton.dev/docs](http://tekton.dev/docs)). From reading [bit.ly/kueue-apis](http://bit.ly/kueue-apis), it seems like Kueue is going to have separate controllers that create Workload objects for different types of workloads (although I'm not sure if that's the case yet).
 
@@ -150,7 +112,7 @@ I'm also curious if it's possible to create a queue that is just based on count 
 
 More details on what I'm trying to do: https://github.com/tektoncd/community/blob/main/teps/0132-queueing-concurrent-runs.md
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-12T16:04:13Z
+### 2023-04-12T16:04:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1505543992)
 
 > it seems like Kueue is going to have separate controllers that create Workload objects for different types of workloads (although I'm not sure if that's the case yet).
 
@@ -174,7 +136,7 @@ I'll comment more when I finish reading the doc above. Thanks for sharing :)
 
 cc @kerthcet
 
-### Comment by [@lbernick](https://github.com/lbernick) — 2023-04-12T17:01:05Z
+### 2023-04-12T17:01:05Z · @lbernick commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1505618117)
 
 Thanks for your response!
 
@@ -188,7 +150,9 @@ Tekton uses PipelineRuns, which are DAGs of TaskRuns, and each TaskRun correspon
 
 We also have some use cases that would probably need to be met in Tekton with a wrapper API (e.g. "I want to have only 5 PipelineRuns at a time of X Pipeline that communicates with a rate-limited service"; "I want to have only one deployment PipelineRun running at a time", etc). If we could use Kueue to create a queue of at most X TaskRuns, we'd be in good shape to design something in Tekton meeting these needs.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-12T17:20:11Z
+- 2023-04-12T17:12:11Z · @lbernick referenced in tektoncd/community issue [#951](https://github.com/tektoncd/community/issues/951)
+
+### 2023-04-12T17:20:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1505644572)
 
 > Since TaskRuns correspond to pods, queueing based on pod count would solve the TaskRun use case at least.
 
@@ -196,35 +160,37 @@ Yes, the pod count would help. But I would encourage users to also add pod reque
 
 I agree that it wouldn't make sense to queue at a lower level than TaskRuns.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-27T18:39:36Z
+### 2023-04-27T18:39:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1526153651)
 
 You are welcome to add a topic to our WG Batch meetings if you want to show your design proposals for queuing workflows.
 
 https://docs.google.com/document/d/1XOeUN-K0aKmJJNq7H07r74n-mGgSFyiEDQ3ecwsGhec/edit
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-04-28T03:31:25Z
+### 2023-04-28T03:31:25Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1526934840)
 
 One feedback for this is we have Tekton+ArgoCD as our CICD pipelines, for cost effectiveness, we deploy tekton together with other application services(non-productive), what will happen is we will run into insufficient resources when there're a lot of CI runs. So we have to isolate them.  Queueing is important for tekton as well I think.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-04-28T04:01:36Z
+### 2023-04-28T04:01:36Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1526952413)
 
 We have waitForPodsReady which will wait until the previous job has enough pods running, I think we can expand this to like pendingForTargetQuantity, for job, it will still return the pod number, but for tekton, it will wait for target number of pipelineRuns/taskRuns, but we need to implement the suspend in pipelineRun/taskRun. 
 
 I think resource management is great for tekton, but if no, we can also make it out by watching the pipelineRun/taskRun amount. But this needs a refactor to kueue for now resources are required. Just for brainstorming.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-04-28T04:04:10Z
+### 2023-04-28T04:04:10Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1526954763)
 
 Another concern is about preemption, I think it will be dangerous for tekton in some cases. Like deploying applications.
 
-### Comment by [@terrytangyuan](https://github.com/terrytangyuan) — 2023-12-15T01:16:45Z
+- 2023-12-15T01:15:37Z · @terrytangyuan referenced in argoproj/argo-workflows issue [#12363](https://github.com/argoproj/argo-workflows/issues/12363)
+
+### 2023-12-15T01:16:45Z · @terrytangyuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1857116714)
 
 @alculquicondor @ahg-g I added https://github.com/argoproj/argo-workflows/issues/12363 to track and hopefully would attract more contributors to work on this.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T08:15:08Z
+### 2023-12-15T08:15:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1857459229)
 
 @terrytangyuan FYI: we're working on https://github.com/kubernetes/kubernetes/issues/121681 for workflow support.
 
-### Comment by [@sam-leitch-oxb](https://github.com/sam-leitch-oxb) — 2024-01-03T11:30:58Z
+### 2024-01-03T11:30:58Z · @sam-leitch-oxb commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1875223781)
 
 It is possible to use pod-level integration using the [Plain Pods](https://kueue.sigs.k8s.io/docs/tasks/run_plain_pods/) approach.
 
@@ -253,7 +219,7 @@ We use this config snippet (from [kueue-manager-config](https://kueue.sigs.k8s.i
 
 This configuration adds a scheduling gate to each Argo Workflows pod and will only release it once there is quota available.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-03T11:41:56Z
+### 2024-01-03T11:41:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1875241186)
 
 > It is possible to use pod-level integration using the [Plain Pods](https://kueue.sigs.k8s.io/docs/tasks/run_plain_pods/) approach.
 > 
@@ -289,7 +255,7 @@ However, the plain pod integration doesn't support all kueue features, such as p
 
 Regarding the features not supported in the plain pod integration, please see for more details: https://github.com/kubernetes-sigs/kueue/tree/main/keps/976-plain-pods#non-goals
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-03T16:51:04Z
+### 2024-01-03T16:51:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1875671449)
 
 Oh that's cool. How do you set up the queue-name in the Pods?
 
@@ -299,7 +265,9 @@ Another thing to note is that behavior you are getting is that Pods are created 
 
 It's probably acceptable for some users. Would you be willing to write a tutorial for the kueue website?
 
-### Comment by [@sam-leitch-oxb](https://github.com/sam-leitch-oxb) — 2024-01-03T22:21:04Z
+- 2024-01-03T22:10:44Z · @sam-leitch-oxb referenced in PR [#1545](https://github.com/kubernetes-sigs/kueue/pull/1545)
+
+### 2024-01-03T22:21:04Z · @sam-leitch-oxb commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-1876046560)
 
 > Oh that's cool. How do you set up the queue-name in the Pods?
 
@@ -320,88 +288,59 @@ Most of the use cases revolve around ETL nodes followed by process nodes and vic
 
 Sure.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-02T22:40:06Z
+- 2024-01-17T17:45:17Z · @tenzen-y referenced in issue [#1602](https://github.com/kubernetes-sigs/kueue/issues/1602)
+- 2024-04-02T22:40:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2033223369)
+- 2024-04-02T22:40:08Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-03T07:00:07Z
+### 2024-04-03T07:00:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2033704952)
 
 /remove-lifecycle stale
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-04-25T07:10:11Z
+- 2024-04-03T07:00:09Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-04-25T07:10:11Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2076518410)
 
 Is there any progress for supporting argo/tekon workflows?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-25T13:52:10Z
+### 2024-04-25T13:52:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2077248077)
 
 I don't think anyone has followed through with it. Would you like to propose something?
 I think we might require changes in both projects, but at least the Argo community is in favor of doing something: https://github.com/argoproj/argo-workflows/issues/12363
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-04-25T14:05:12Z
+### 2024-04-25T14:05:12Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2077283098)
 
 @alculquicondor I'm confused. Isn't it possible to support argo-workflows indirectly through pod integration?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-25T16:03:29Z
+### 2024-04-25T16:03:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2077647892)
 
 It is indeed possible. But a tighter integration, with atomic admission, would be beneficial.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-04-26T01:53:57Z
+- 2024-04-25T18:15:27Z · @terrytangyuan referenced in kubernetes/org issue [#4904](https://github.com/kubernetes/org/issues/4904)
+
+### 2024-04-26T01:53:57Z · @KunWuLuan commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2078490552)
 
 If the user want to run the step which contains multi pods only when all pods can run, we may need some methods to know which pods should be in the same workload. So only pod integration may not enough.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-06-03T02:45:56Z
+### 2024-06-03T02:45:56Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2144179624)
 
 cc @Zhuzhenghao Discussion about integrating Kueue with tekton.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-09-01T03:26:27Z
+- 2024-09-01T03:26:27Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2323145734)
+- 2024-09-01T03:26:30Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
+### 2024-09-01T03:47:02Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2323150785)
 
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
+/remove-lifecycle stale
 
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-01T03:47:02Z
-
- /remove-lifecycle stale
-
-### Comment by [@terrytangyuan](https://github.com/terrytangyuan) — 2024-09-01T03:48:54Z
+### 2024-09-01T03:48:54Z · @terrytangyuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2323151114)
 
 https://github.com/argoproj/argo-workflows/issues/12363 has 22 upvotes. We just need someone to drive this.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-09-02T01:37:54Z
+### 2024-09-02T01:37:54Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2323613020)
 
 @terrytangyuan Hi, is there any conclusion about what exactly to suspend (the entire workflow or the layer)?
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-09-02T01:47:42Z
+### 2024-09-02T01:47:42Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2323620254)
 
 We developed two different ways to help the queuing of workflows in our environment.
 1. Users can define the max resources on the entire workflow. During the execution of workflow, the total resources can not exceed the admission.
@@ -411,11 +350,11 @@ And the plain pods suspend is also an available method.
 I can write a simple KEP to tell the advantages and disadvantages for each method and track the discussion.
 @alculquicondor @tenzen-y Hi, is there anyone working on this?
 
-### Comment by [@lukasmrtvy](https://github.com/lukasmrtvy) — 2024-09-02T09:47:06Z
+### 2024-09-02T09:47:06Z · @lukasmrtvy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2324302010)
 
 @KunWuLuan is the mentioned controller opensourced?  Thanks :)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-03T06:36:43Z
+### 2024-09-03T06:36:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2325711860)
 
 > We developed two different ways to help the queuing of workflows in our environment.
 > 
@@ -424,14 +363,13 @@ I can write a simple KEP to tell the advantages and disadvantages for each metho
 > 
 > And the plain pods suspend is also an available method. I can write a simple KEP to tell the advantages and disadvantages for each method and track the discussion. @alculquicondor @tenzen-y Hi, is there anyone working on this?
 
-
 @KunWuLuan Thank you for tackling this issue.
 1. Does this indicate a new API object or field? or Reusing existing API objects or fields?
 2. Does this indicate a part of Job integration controller implemented `GenericJob` interface similar to batch/v1 Job and other Jobs.
 
 As a first step, it would be a great improvement if you could provide documents and examples for Plain Pod Integration + ArgoWorkflows.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-09-03T09:54:19Z
+### 2024-09-03T09:54:19Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2326097560)
 
 What's the layer means here? One step?
 
@@ -441,17 +379,19 @@ However, how can we distinguish with the injected `suspend` vs used configured `
 
 I think the approach 1) can be a simple start. Anyway, glad to see the KEP.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-03T15:52:25Z
+### 2024-09-03T15:52:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2326872600)
 
 Note that someone started a PR to document how to use the plain pods integration with argo https://github.com/kubernetes-sigs/kueue/pull/1545, but they abandoned it.
 
 Regardless, I would be interested in a more robust support at the layer level. See this comment for my high level proposal https://github.com/argoproj/argo-workflows/issues/12363#issuecomment-1870421459
 
-### Comment by [@kfox1111](https://github.com/kfox1111) — 2024-09-03T17:07:30Z
+### 2024-09-03T17:07:30Z · @kfox1111 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2327029005)
 
 plain pod.... could that work with gitlab runner jobs too? the lack of scheduling there has been a pain.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-09-06T03:34:50Z
+- 2024-09-04T09:33:44Z · @KunWuLuan referenced in PR [#2976](https://github.com/kubernetes-sigs/kueue/pull/2976)
+
+### 2024-09-06T03:34:50Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2333171389)
 
 > @KunWuLuan is the mentioned controller opensourced? Thanks :)
 
@@ -475,7 +415,7 @@ Yes we deployed a Job integration controller which contains a controller to crea
 
 On problem, working on it. : )
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-06T12:09:46Z
+### 2024-09-06T12:09:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2333915670)
 
 > Yes we deployed a Job integration controller which contains a controller to create CR like workload and a controller to inject suspend template to original workflow.
 
@@ -483,7 +423,7 @@ That seems useful, but annotations are not a sustainable API. Argo folks were in
 
 But again, something at the layer level is probably better.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-06T14:58:19Z
+### 2024-09-06T14:58:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2334247678)
 
 > > Yes we deployed a Job integration controller which contains a controller to create CR like workload and a controller to inject suspend template to original workflow.
 > 
@@ -495,253 +435,106 @@ I think that we want to support the creation of Workload at the layer level as w
  
 But, I think that we can evaluate the layer-level approach during the KEP (https://github.com/kubernetes-sigs/kueue/pull/2976).
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-09-10T08:53:15Z
+### 2024-09-10T08:53:15Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2340061048)
 
 @alculquicondor @tenzen-y 
 Introduced a KEP to discuss the advantages and constraints of three different granularity levels for supporting workflows , and three approaches for supported workflows at the layer level are also proposed.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-09-10T09:07:07Z
+### 2024-09-10T09:07:07Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2340096719)
 
 @terrytangyuan If you have time, please also have a look, thanks very much.
 
-### Comment by [@terrytangyuan](https://github.com/terrytangyuan) — 2024-09-10T16:21:11Z
+### 2024-09-10T16:21:11Z · @terrytangyuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2341413390)
 
 Awesome! I'll share the proposal around the Argo Workflows community as well.
 
-### Comment by [@terrytangyuan](https://github.com/terrytangyuan) — 2024-09-10T16:23:32Z
+### 2024-09-10T16:23:32Z · @terrytangyuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2341418921)
 
 Can someone remove "Tekton" from the title of this issue?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-10T17:25:01Z
+### 2024-09-10T17:25:01Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2341547336)
 
 Ideally, the mechanism should be extensible to Tekton and any other workflow manager. But certainly, we can start with just Argo.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-09-11T09:46:29Z
+### 2024-09-11T09:46:29Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2343163407)
 
 > Ideally, the mechanism should be extensible to Tekton and any other workflow manager. But certainly, we can start with just Argo.
 
 +1 this should be aligned with other workflow tools as well, from kueue side.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-09-11T12:01:53Z
+### 2024-09-11T12:01:53Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2343476059)
 
 > Ideally, the mechanism should be extensible to Tekton and any other workflow manager. But certainly, we can start with just Argo.
 
 I understand. In that case, this component should aim to minimize its dependencies on modifications to other workflow managers.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-11T17:45:24Z
+### 2024-09-11T17:45:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2344311052)
 
 Not necessarily. But it should aim at modification that could be feasible in other projects. Just like we did the `suspend` field for Job that could be replicated in projects such as kubeflow and kuberay.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-10-11T18:26:25Z
+- 2024-10-11T18:26:25Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2407927448)
+- 2024-10-11T18:26:27Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-10-12T08:40:14Z
+### 2024-10-12T08:40:14Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2408460347)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-01-10T09:03:07Z
+- 2024-10-12T08:40:16Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2025-01-10T09:03:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2582111973)
+- 2025-01-10T09:03:10Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-17T04:32:17Z
+### 2025-01-17T04:32:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2597414919)
 
 /remove-lifecycle rotten
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-29T15:46:53Z
+### 2025-01-29T15:46:53Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2622016666)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-29T16:19:47Z
+- 2025-01-29T15:46:57Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-02-06T20:10:01Z · @adambkaplan referenced in issue [#4167](https://github.com/kubernetes-sigs/kueue/issues/4167)
+- 2025-04-29T16:19:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2839501628)
+- 2025-04-29T16:19:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-29T18:10:06Z
+### 2025-04-29T18:10:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2839767128)
 
 /remove-lifecycle stale
 
-### Comment by [@gbenhaim](https://github.com/gbenhaim) — 2025-05-29T07:09:14Z
+- 2025-04-29T18:10:08Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-05-29T07:09:14Z · @gbenhaim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2918524642)
 
 For Tekton we ([Konflux](https://konflux-ci.dev/)) developed an external framework for supporting PipelineRuns - https://github.com/konflux-ci/tekton-kueue
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-29T14:08:11Z
+### 2025-05-29T14:08:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-2919526494)
 
 > https://github.com/konflux-ci/tekton-kueue
 
 Thank you for letting us know. That would be really helpful to understand what is needed for us.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-27T14:52:28Z
+- 2025-08-27T14:52:28Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-3228537457)
+- 2025-08-27T14:52:31Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-09-26T15:34:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-3339212185)
+- 2025-09-26T15:34:56Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-26T15:34:54Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-26T15:36:21Z
+### 2025-09-26T15:36:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-3339220322)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-24T19:59:23Z
+- 2025-09-26T15:36:24Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2025-12-04T20:59:42Z · @andreyvelich referenced in kubernetes/enhancements PR [#5711](https://github.com/kubernetes/enhancements/pull/5711)
+- 2026-03-24T19:59:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-4120992025)
+- 2026-03-24T19:59:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-23T20:35:37Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-4307829811)
+- 2026-04-23T20:35:39Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-23T20:35:37Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-24T13:53:20Z
+### 2026-04-24T13:53:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-4313712260)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T02:19:03Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-16T03:01:53Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-04-24T13:53:22Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-05-07T16:11:43Z · @kannon92 referenced in issue [#11024](https://github.com/kubernetes-sigs/kueue/issues/11024)
+- 2026-10-17T02:19:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-6228418607)
+- 2026-10-17T02:19:06Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-16T03:01:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/74#issuecomment-6906081199)
+- 2026-11-16T03:01:55Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

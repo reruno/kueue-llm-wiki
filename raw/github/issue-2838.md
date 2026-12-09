@@ -1,23 +1,29 @@
-# Issue #2838: [Flaky] when Creating a multikueue admission check Should run a kubeflow XGBoostJob
-
-**Summary**: [Flaky] when Creating a multikueue admission check Should run a kubeflow XGBoostJob
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2838
-
-**Last updated**: 2024-11-05T12:31:04Z
-
+---
+kind: issue
+number: 2838
+title: "[Flaky] when Creating a multikueue admission check Should run a kubeflow XGBoostJob"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2838"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-08-15T13:04:57Z
+updated: 2024-11-05T12:31:04Z
+closed: 2024-11-05T12:31:02Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["alculquicondor", "mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-08-15T13:04:57Z
-- **Updated**: 2024-11-05T12:31:04Z
-- **Closed**: 2024-11-05T12:31:02Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 9
+# Issue #2838: [Flaky] when Creating a multikueue admission check Should run a kubeflow XGBoostJob
 
 ## Description
 
@@ -71,34 +77,40 @@ Test to pass
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-15T13:05:21Z
+- 2024-08-15T13:04:57Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-08-15T13:05:21Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2291232497)
 
 /assign @mszadkow
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-15T13:09:05Z
+- 2024-08-15T13:05:23Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-08-15T13:09:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2291238303)
 
 /kind flake
 
 The XGBoostJob has some state transition bugs. So, maybe we need to remove the test case from Kueue or fix the root bug in the training-operator.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-15T13:25:54Z
+- 2024-08-15T13:09:08Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-08-15T13:25:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2291265867)
 
 I see, thanks for the context.
 
 @mszadkow any chance you can take a look in the training-operator code?
 In the meantime, let's disable this test by calling `ginkgo.Skip()` with an accompanying comment.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-08-16T11:30:09Z
+### 2024-08-16T11:30:09Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2293335875)
 
 @tenzen-y Can you explain more about the transition bug, is it known one?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-08-16T12:07:13Z
+### 2024-08-16T12:07:13Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2293388781)
 
 Yes, sure I can have a look there but like you said will skip it for now.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-16T14:24:17Z
+### 2024-08-16T14:24:17Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2293608000)
 
 > @tenzen-y Can you explain more about the transition bug, is it known one?
 
@@ -107,28 +119,18 @@ So, we do not have a dedicated issue for specific transitions.
 
 But, we explained the transition issue a little bit here: https://github.com/kubeflow/training-operator/issues/1711
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-11-05T12:12:48Z
+- 2024-08-20T07:35:14Z · @mszadkow referenced in PR [#2861](https://github.com/kubernetes-sigs/kueue/pull/2861)
+
+### 2024-11-05T12:12:48Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2457011510)
 
 The test for XGBoost was removed completely, only PyTorch test case is left as mostly used option.
 Should we consider this ticket closed?
 @tenzen-y @alculquicondor @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T12:30:58Z
+### 2024-11-05T12:30:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2457047195)
 
 Since the test is removed I suggest closing it as obsolete.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-05T12:31:03Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2457047195):
-
->Since the test is removed I suggest closing it as obsolete.
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-05T12:31:02Z · @k8s-ci-robot closed this (completed)
+- 2024-11-05T12:31:03Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2838#issuecomment-2457047353)

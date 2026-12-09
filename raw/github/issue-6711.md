@@ -1,23 +1,29 @@
-# Issue #6711: Inactive workloads are occasionally admitted
-
-**Summary**: Inactive workloads are occasionally admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6711
-
-**Last updated**: 2025-11-26T17:02:45Z
-
+---
+kind: issue
+number: 6711
+title: "Inactive workloads are occasionally admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6711"
+state: closed
+state_reason: completed
+author: "dhenkel92"
+author_association: CONTRIBUTOR
+created: 2025-09-03T08:51:03Z
+updated: 2025-11-26T17:02:45Z
+closed: 2025-11-26T17:02:45Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["olekzabl"]
+participants: ["dhenkel92", "jyotilakra92", "mimowo", "olekzabl", "Singularity23x0"]
+mentioned: ["dhenkel92", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7913]
+reactions: 3
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@dhenkel92](https://github.com/dhenkel92)
-- **Created**: 2025-09-03T08:51:03Z
-- **Updated**: 2025-11-26T17:02:45Z
-- **Closed**: 2025-11-26T17:02:45Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@olekzabl](https://github.com/olekzabl)
-- **Comments**: 7
+# Issue #6711: Inactive workloads are occasionally admitted
 
 ## Description
 
@@ -118,21 +124,27 @@ spec:
 - Kubernetes version (use `kubectl version`): v1.31.6
 - Kueue version (use `git describe --tags --dirty --always`): 0.13.0
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-03T10:06:26Z
+- 2025-09-03T08:51:04Z · @dhenkel92 labels: added `kind/bug`
+
+### 2025-09-03T10:06:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6711#issuecomment-3248584138)
 
 Thank you for reporting!
 
-### Comment by [@jyotilakra92](https://github.com/jyotilakra92) — 2025-09-06T23:50:22Z
+### 2025-09-06T23:50:22Z · @jyotilakra92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6711#issuecomment-3263290982)
 
 Hey, I am new to this open source community and would love to pick this up as my first task.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-24T23:32:42Z
+- 2025-09-07T03:20:09Z · @jyotilakra92 referenced in PR [#6737](https://github.com/kubernetes-sigs/kueue/pull/6737)
+
+### 2025-11-24T23:32:42Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6711#issuecomment-3573156725)
 
 /assign
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-25T15:13:32Z
+- 2025-11-24T23:32:44Z · @k8s-ci-robot assigned @olekzabl
+
+### 2025-11-25T15:13:32Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6711#issuecomment-3576166232)
 
 Hello. I've looked at #6737, in particular at [this review comment](https://github.com/kubernetes-sigs/kueue/pull/6737#issuecomment-3270625707) and I'm thinking how to address that generally.
 Let me share my findings & thoughts.
@@ -185,7 +197,7 @@ Does it make sense?
 
 @mimowo @dhenkel92
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-25T15:23:52Z
+### 2025-11-25T15:23:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6711#issuecomment-3576223723)
 
 > Summing up, I'd do just B. 
 
@@ -199,7 +211,7 @@ Yes, I would even start here with the TDD approach, even if the test is flaky (s
 
 yes
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-26T10:17:26Z
+### 2025-11-26T10:17:26Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6711#issuecomment-3580610739)
 
 Update: my speculation about **A** being incorrect turned out _false_.
 
@@ -215,10 +227,14 @@ https://github.com/kubernetes-sigs/kueue/blob/b47e06e493eb0325434150f159234dcac6
 
 So, at this point, my preference goes back to solution **A**.
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2025-11-26T11:43:34Z
+### 2025-11-26T11:43:34Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6711#issuecomment-3580930978)
 
 > However, now I'm thinking B may be more correct - in that, if a Workload just got updated by switching its Spec.Active from true (or empty) to false, and if it was present in r.queues so far, B will result in removing it from there, while A would just make no action.
 
 From the perspective of #5310 this would complicate moving the logic to the Reconciler due to increasing the amount of places which rely on the past state of the workload.
 
 Based on that I recommend going with option A.
+
+- 2025-11-26T13:53:53Z · @olekzabl referenced in PR [#7913](https://github.com/kubernetes-sigs/kueue/pull/7913)
+- 2025-11-26T17:02:45Z · @k8s-ci-robot closed this (completed)
+- 2025-12-10T12:20:21Z · @mimowo referenced in issue [#6719](https://github.com/kubernetes-sigs/kueue/issues/6719)

@@ -1,23 +1,29 @@
-# Issue #7462: [flaky test] Should run an ElasticJob on worker if admitted
-
-**Summary**: [flaky test] Should run an ElasticJob on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7462
-
-**Last updated**: 2026-05-29T05:12:57Z
-
+---
+kind: issue
+number: 7462
+title: "[flaky test] Should run an ElasticJob on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7462"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-30T17:14:18Z
+updated: 2026-05-29T05:12:57Z
+closed: 2026-05-29T05:12:57Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "olekzabl"]
+mentioned: ["ichekrygin", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7523, 11769]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-30T17:14:18Z
-- **Updated**: 2026-05-29T05:12:57Z
-- **Closed**: 2026-05-29T05:12:57Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 5
+# Issue #7462: [flaky test] Should run an ElasticJob on worker if admitted
 
 ## Description
 
@@ -56,17 +62,25 @@ ci
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-30T17:14:34Z
+- 2025-10-30T17:14:19Z · @mimowo labels: added `kind/bug`
+- 2025-10-30T17:14:21Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-10-30T17:14:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7462#issuecomment-3469115055)
 
 cc @mszadkow @ichekrygin
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-03T15:38:07Z
+- 2025-10-31T07:31:46Z · @mimowo referenced in PR [#7411](https://github.com/kubernetes-sigs/kueue/pull/7411)
+- 2025-10-31T08:02:33Z · @mimowo referenced in issue [#7471](https://github.com/kubernetes-sigs/kueue/issues/7471)
+
+### 2025-11-03T15:38:07Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7462#issuecomment-3481166902)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-11-04T13:09:38Z
+- 2025-11-03T15:38:09Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-11-04T13:09:38Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7462#issuecomment-3485935648)
 
 In my opinion in the test we lack Eventually wrapper on the:
 ```
@@ -87,7 +101,11 @@ and do a verification just once at `09:46:41.114` (9 milliseconds):
 
 I would start with the wrapper on crucial places like this.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-05-28T23:06:17Z
+- 2025-11-04T13:15:59Z · @mszadkow referenced in PR [#7523](https://github.com/kubernetes-sigs/kueue/pull/7523)
+- 2025-11-04T13:40:59Z · @mszadkow referenced in PR [#7526](https://github.com/kubernetes-sigs/kueue/pull/7526)
+- 2025-11-04T14:00:13Z · @k8s-ci-robot closed this (completed)
+
+### 2026-05-28T23:06:17Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7462#issuecomment-4569050873)
 
 /reopen
 
@@ -105,30 +123,8 @@ so once we're unlucky enough to `getJob` in an outdated version, every subsequen
 
 The fix is to repeat `Get` in every attempt: #11769
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-28T23:06:23Z
-
-@olekzabl: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7462#issuecomment-4569050873):
-
->/reopen
->
->This flaked again, [here](https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/11763/pull-kueue-test-integration-multikueue-release-0-16/2060125094218305536).
->
->```
->Operation cannot be fulfilled on jobs.batch "job": the object has been modified; please apply your changes to the latest version and try again
->```
->
->I think I see why. The improved test does this:
->
->https://github.com/kubernetes-sigs/kueue/blob/1a88745244f31d920ef3c7f60f3f5b584ac9c7ef/test/integration/multikueue/jobs_test.go#L1792-L1796
->
->so once we're unlucky enough to `getJob` in an outdated version, every subsequent attempt to update will fail the same way, no matter how long we wait.
->
->The fix is to repeat `Get` in every attempt.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-28T23:06:22Z · @k8s-ci-robot reopened this
+- 2026-05-28T23:06:23Z · @k8s-ci-robot (bot): @olekzabl: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7462#issuecomment-4569051439)
+- 2026-05-28T23:07:14Z · @olekzabl referenced in PR [#11763](https://github.com/kubernetes-sigs/kueue/pull/11763)
+- 2026-05-28T23:08:33Z · @olekzabl referenced in PR [#11769](https://github.com/kubernetes-sigs/kueue/pull/11769)
+- 2026-05-29T05:12:57Z · @k8s-ci-robot closed this (completed)

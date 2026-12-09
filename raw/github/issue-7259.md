@@ -1,23 +1,29 @@
-# Issue #7259: Missing validation for AdmissionCheckStrategy.OnFlavors
-
-**Summary**: Missing validation for AdmissionCheckStrategy.OnFlavors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7259
-
-**Last updated**: 2026-04-10T09:30:29Z
-
+---
+kind: issue
+number: 7259
+title: "Missing validation for AdmissionCheckStrategy.OnFlavors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7259"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-14T08:41:55Z
+updated: 2026-04-10T09:30:29Z
+closed: 2026-04-10T09:30:29Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "ShaanveerS"]
+mentioned: ["ganczak-commits", "pbundyra", "shaanveers"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [10336]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-14T08:41:55Z
-- **Updated**: 2026-04-10T09:30:29Z
-- **Closed**: 2026-04-10T09:30:29Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #7259: Missing validation for AdmissionCheckStrategy.OnFlavors
 
 ## Description
 
@@ -41,41 +47,33 @@ I would expect such CQ configuration to fail fast.
 
 Create a CQ without flavors, but with AC specifiying some flavor in admissionCheckStrategy.OnFlavors.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-14T08:42:05Z
+- 2025-10-14T08:41:56Z · @mimowo labels: added `kind/bug`
+
+### 2025-10-14T08:42:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7259#issuecomment-3400747432)
 
 cc @PBundyra @ganczak-commits
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-12T08:51:21Z
+- 2025-10-14T08:42:20Z · @mimowo referenced in PR [#6785](https://github.com/kubernetes-sigs/kueue/pull/6785)
+- 2026-01-12T08:51:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7259#issuecomment-3737454331)
+- 2026-01-12T08:51:23Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-12T08:57:35Z
+### 2026-01-12T08:57:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7259#issuecomment-3737475897)
 
 /remove-lifecycle stale
 
-### Comment by [@ShaanveerS](https://github.com/ShaanveerS) — 2026-04-08T07:20:21Z
+- 2026-01-12T08:57:37Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-04-08T07:20:21Z · @ShaanveerS commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7259#issuecomment-4204503579)
 
 While working on this I ran into one compatibility question.
 For preexisting ClusterQueues, do we want to reject any update if they contain any invalid onFlavors refs, or only updates that change those refs?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-08T07:41:01Z
+### 2026-04-08T07:41:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7259#issuecomment-4204611294)
 
 @ShaanveerS good question. Ideally, if there is a pre-existing CLusterQueue with the invalid onFlavors, then we still allow updates to the unrelated fields. This is the common practice in the core k8s to allow graceful handling of some environments.
+
+- 2026-04-08T14:02:22Z · @ShaanveerS referenced in PR [#10336](https://github.com/kubernetes-sigs/kueue/pull/10336)
+- 2026-04-10T09:30:29Z · @k8s-ci-robot closed this (completed)
+- 2026-04-27T09:10:06Z · @ShaanveerS referenced in kubernetes/org issue [#6326](https://github.com/kubernetes/org/issues/6326)

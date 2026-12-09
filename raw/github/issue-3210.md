@@ -1,31 +1,31 @@
-# Issue #3210: Unexpected preemption between ClusterQueues within a Cohort
-
-**Summary**: Unexpected preemption between ClusterQueues within a Cohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3210
-
-**Last updated**: 2024-10-14T11:09:26Z
-
+---
+kind: issue
+number: 3210
+title: "Unexpected preemption between ClusterQueues within a Cohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3210"
+state: closed
+state_reason: completed
+author: ghost
+author_association: NONE
+created: 2024-10-09T22:31:40Z
+updated: 2024-10-14T11:09:26Z
+closed: 2024-10-14T07:38:32Z
+labels: ["kind/support"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y", "trasc"]
+mentioned: ["mbobrovskyi", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@octotocat](https://github.com/octotocat)
-- **Created**: 2024-10-09T22:31:40Z
-- **Updated**: 2024-10-14T11:09:26Z
-- **Closed**: 2024-10-14T07:38:32Z
-- **Labels**: `kind/support`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 12
+# Issue #3210: Unexpected preemption between ClusterQueues within a Cohort
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 In a setup where three ClusterQueues (Q1, Q2, and Q3) are part of the same cohort, we observed that a high-priority workload (WL3) from Q3 preempted a low-priority workload (WL1) from Q1, despite preemption policies being configured to prevent this. Specifically:
@@ -303,18 +303,22 @@ Integrated with "pod" in Values.integrations.frameworks.
 Enabled "waitForPodsReady" with "blockAdmission". 
 Did not enable fairSharing.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-10T05:17:00Z
+- 2024-10-09T22:31:40Z · @ghost labels: added `kind/bug`
+
+### 2024-10-10T05:17:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2404046911)
 
 /cc @mbobrovskyi @trasc 
 PTAL
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-10T07:20:47Z
+### 2024-10-10T07:20:47Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2404261658)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-10T08:23:59Z
+- 2024-10-10T07:20:49Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-10-10T08:23:59Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2404431655)
 
 In your example `test.yaml` you have three different ClusterQueues with `nvidia.com/gpu=4` on each of them and all of Workloads running on separate ClusterQueues which is correct because each Pod have requests `nvidia.com/gpu=4`. 
 
@@ -328,25 +332,25 @@ dac-resv-3   pod-dac-resv3-deployment-54b4f969cb-rhgm7-83a91   dac-resv-lq-3   d
 
 So it doesn't preempt from another ClusterQueue.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-10T14:14:33Z
+### 2024-10-10T14:14:33Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2405215605)
 
 > Assign 8 GPUs in total to the cluster.
 
 I think that the confusion is here. Kueue is not aware of the cluster's actual resources. Instead, it uses `nominalQuota` from the `ClusterQueue` to understand how many resources it has.
 
-### Comment by [@octotocat](https://github.com/octotocat) — 2024-10-10T19:16:40Z
+### 2024-10-10T19:16:40Z · @ghost commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2405860502)
 
 Thank you for investigating this issue.
 This situation arises when the cluster has insufficient resources. Are you suggesting that this behavior is expected as long as Kueue allows the workload to be admitted? 
 I have some concerns about scenarios where GPU utilization in the cluster is high. There may be potential race conditions that could allow a workload to be admitted despite insufficient resources, which could pose a significant risk.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-11T07:35:31Z
+### 2024-10-11T07:35:31Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2406731983)
 
 > Are you suggesting that this behavior is expected as long as Kueue allows the workload to be admitted?
 
 Yes, Kueue is not checking if the resources described in the ClusterQueue's definition are meet by the cluster's overall resources or if such resources are currently in use by  workloads that are not managed by Kueue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-11T09:01:34Z
+### 2024-10-11T09:01:34Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2406961420)
 
 I see, if you specify more quota than the actual resources, then you may be observing preemptions at the level of Pods by kube-scheduler, rather than Kueue.
 
@@ -354,7 +358,7 @@ To mitigate that I saw some users assign a bit more cluster capacity than actual
 
 Alternatively use ProvisioningRequest with check-capacity from ClusterAutoscaler. In this setup the CA simulates if the Job could run, and gives green light to Kueue via the AdmissionCheck mechanism (see [here](https://kueue.sigs.k8s.io/docs/admission-check-controllers/provisioning/#provisioningrequest-configuration)).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-11T13:03:04Z
+### 2024-10-11T13:03:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2407371741)
 
 > I see, if you specify more quota than the actual resources, then you may be observing preemptions at the level of Pods by kube-scheduler, rather than Kueue.
 
@@ -362,35 +366,24 @@ In that case, I would recommend using the WorkloadPriorityClass instead of core 
 
 This can mitigate the race condition between Kueue and kube-scheduler. This WorkloadPriorityClass is used for preempting and ordering only inside Kueue, never used by kube-scheduler.
 
-### Comment by [@octotocat](https://github.com/octotocat) — 2024-10-12T00:05:50Z
+### 2024-10-12T00:05:50Z · @ghost commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2408253361)
 
 > In that case, I would recommend using the WorkloadPriorityClass instead of core kube PriorityClass: https://kueue.sigs.k8s.io/docs/concepts/workload_priority_class/
 
 Thanks, this works.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-14T07:38:29Z
+### 2024-10-14T07:38:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2410296747)
 
 Excellent! Closing as the behavior is WAI from Kueue PoV, and we have a workaround for the kube-scheduler initiated preemptions.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-14T07:38:33Z
+- 2024-10-14T07:38:33Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2410296862)
+- 2024-10-14T07:38:33Z · @k8s-ci-robot closed this (completed)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2410296747):
-
->Excellent! Closing as the behavior is WAI from Kueue PoV, and we have a workaround for the kube-scheduler initiated preemptions.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-14T11:09:23Z
+### 2024-10-14T11:09:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3210#issuecomment-2410887333)
 
 /remove-kind bug
 /kind support
+
+- 2024-10-14T11:09:25Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`

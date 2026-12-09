@@ -1,27 +1,31 @@
-# Issue #9021: Eliminate the global state from TrainJob reconciler
-
-**Summary**: Eliminate the global state from TrainJob reconciler
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9021
-
-**Last updated**: 2026-05-19T07:01:07Z
-
+---
+kind: issue
+number: 9021
+title: "Eliminate the global state from TrainJob reconciler"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9021"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-06T08:40:24Z
+updated: 2026-05-19T07:01:07Z
+closed: 2026-05-19T07:01:07Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["kaisoz"]
+participants: ["kaisoz", "mimowo"]
+mentioned: ["hiboyang", "kaisoz", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11310]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-06T08:40:24Z
-- **Updated**: 2026-05-19T07:01:07Z
-- **Closed**: 2026-05-19T07:01:07Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@kaisoz](https://github.com/kaisoz)
-- **Comments**: 6
+# Issue #9021: Eliminate the global state from TrainJob reconciler
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -31,13 +35,18 @@ I would like to eliminate the global state from the TrainJob reconciler https://
 
 This is causing non-obvious problems in the MultiKueue integration tests, as we encountered in the PR: https://github.com/kubernetes-sigs/kueue/pull/8341/changes#r2766310790
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T08:42:29Z
+- 2026-02-06T08:40:25Z · @mimowo labels: added `kind/cleanup`
+
+### 2026-02-06T08:42:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9021#issuecomment-3858837210)
 
 cc @kaisoz @sohankunkerkar @hiboyang
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2026-02-12T11:19:13Z
+- 2026-02-06T08:44:37Z · @mimowo referenced in issue [#9022](https://github.com/kubernetes-sigs/kueue/issues/9022)
+- 2026-02-06T08:45:13Z · @mimowo referenced in PR [#8341](https://github.com/kubernetes-sigs/kueue/pull/8341)
+
+### 2026-02-12T11:19:13Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9021#issuecomment-3890305455)
 
 This global state was a way to bypass a bug in one of the Trainer helper functions
 
@@ -51,40 +60,28 @@ and you can only register the same index key for the same object type, so the se
 
 I remember having a conversation about this with the maintainers, they said that there was a fix on the way but I can see the code is still there. Let me look for a bug issue and if not I'll create it
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-12T11:22:36Z
+### 2026-02-12T11:22:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9021#issuecomment-3890323183)
 
 > I remember having a conversation about this with the maintainers, they said that there was a fix on the way but I can see the code is still there. Let me look for a bug issue and if not I'll create it
 
 Thank you for driving that 👍
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2026-02-16T22:48:45Z
+### 2026-02-16T22:48:45Z · @kaisoz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9021#issuecomment-3910823289)
 
 /assign
 
 since I'm on top of this
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-17T23:27:59Z
+- 2026-02-16T22:48:47Z · @k8s-ci-robot assigned @kaisoz
+- 2026-05-17T23:27:59Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9021#issuecomment-4472840214)
+- 2026-05-17T23:28:01Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2026-05-18T14:57:37Z
+### 2026-05-18T14:57:37Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9021#issuecomment-4478915534)
 
 /remove-lifecycle stale
 
 will have a PR shortly 👍🏻
+
+- 2026-05-18T14:57:39Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-05-19T05:18:25Z · @kaisoz referenced in PR [#11310](https://github.com/kubernetes-sigs/kueue/pull/11310)
+- 2026-05-19T07:01:07Z · @k8s-ci-robot closed this (completed)

@@ -1,30 +1,34 @@
-# Issue #2985: Release v0.8.1
-
-**Summary**: Release v0.8.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2985
-
-**Last updated**: 2024-09-06T15:13:29Z
-
+---
+kind: issue
+number: 2985
+title: "Release v0.8.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2985"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-04T17:49:51Z
+updated: 2024-09-06T15:13:29Z
+closed: 2024-09-06T15:13:26Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "k8s-infra-cherrypick-robot", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-04T17:49:51Z
-- **Updated**: 2024-09-06T15:13:29Z
-- **Closed**: 2024-09-06T15:13:26Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 7
+# Issue #2985: Release v0.8.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -63,7 +67,7 @@ Please do not remove items from the checklist
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] Update the below files with respective values in `main` branch :
   - Latest version in `README.md`
   - Latest version in `cmd/experimental/kjobctl/docs/installation.md`
@@ -78,12 +82,11 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [x] Create the presubmits jobs for the next patch release:
-        <!-- example https://github.com/kubernetes/test-infra/pull/33107 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.8.0`:
@@ -107,48 +110,47 @@ Changes since `v0.8.0`:
 - Update Flavor selection logic to prefer Flavors which allow reclamation of lent nominal quota, over Flavors which require preempting workloads within the ClusterQueue. This matches the behavior in the single Flavor case. (#2829, @gabesaba)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-04T18:17:44Z
+- 2024-09-04T17:49:51Z · @mimowo assigned @alculquicondor
+- 2024-09-04T17:49:51Z · @mimowo assigned @ahg-g
+- 2024-09-04T17:49:51Z · @mimowo assigned @tenzen-y
+
+### 2024-09-04T18:17:44Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2329701647)
 
 Replace @k8s-infra-cherrypick-robot for the original authors.
 
 Other than that, LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-04T19:32:19Z
+### 2024-09-04T19:32:19Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2329822577)
 
 LGTM
 
 Remaining TODO: https://github.com/kubernetes-sigs/kueue/pull/2574
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-05T15:05:34Z
+### 2024-09-05T15:05:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2331960314)
 
 @tenzen-y @alculquicondor I have updated the release notes after https://github.com/kubernetes-sigs/kueue/pull/2574 got merged, PTAL
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-05T16:22:42Z
+- 2024-09-05T15:14:12Z · @mimowo referenced in PR [#2997](https://github.com/kubernetes-sigs/kueue/pull/2997)
+- 2024-09-05T15:55:01Z · @mimowo referenced in kubernetes/release issue [#3746](https://github.com/kubernetes/release/issues/3746)
+
+### 2024-09-05T16:22:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2332158610)
 
 LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-05T19:03:41Z
+### 2024-09-05T19:03:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2332443707)
 
 LGTM
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-06T15:13:22Z
+- 2024-09-06T09:23:15Z · @mimowo referenced in kubernetes/k8s.io PR [#7267](https://github.com/kubernetes/k8s.io/pull/7267)
+- 2024-09-06T11:37:35Z · @mimowo referenced in PR [#3004](https://github.com/kubernetes-sigs/kueue/pull/3004)
+- 2024-09-06T13:31:24Z · @mimowo referenced in PR [#3007](https://github.com/kubernetes-sigs/kueue/pull/3007)
+
+### 2024-09-06T15:13:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2334277098)
 
 /close
 @tenzen-y @alculquicondor Thank you for giving me the opportunity to do the release, and guiding me in the process!
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-09-06T15:13:27Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2334277098):
-
->/close
->@tenzen-y @alculquicondor Thank you for giving me the opportunity to do the release, and guiding me in the process!
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-09-06T15:13:26Z · @k8s-ci-robot closed this (completed)
+- 2024-09-06T15:13:27Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2985#issuecomment-2334277231)

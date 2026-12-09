@@ -1,27 +1,31 @@
-# Issue #3380: Replace `time.Now()` code with `clock.Clock.Now()`
-
-**Summary**: Replace `time.Now()` code with `clock.Clock.Now()`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3380
-
-**Last updated**: 2025-09-18T14:55:33Z
-
+---
+kind: issue
+number: 3380
+title: "Replace `time.Now()` code with `clock.Clock.Now()`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3380"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-10-30T13:45:21Z
+updated: 2025-09-18T14:55:33Z
+closed: 2025-02-04T21:13:00Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["TusharMohapatra07"]
+participants: ["ichekrygin", "mbobrovskyi", "mimowo", "PBundyra", "TusharMohapatra07"]
+mentioned: ["mbobrovskyi", "mimowo", "pbundyra", "tusharmohapatra07"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3421, 3775]
+reactions: 1
+comments: 27
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-10-30T13:45:21Z
-- **Updated**: 2025-09-18T14:55:33Z
-- **Closed**: 2025-02-04T21:13:00Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@TusharMohapatra07](https://github.com/TusharMohapatra07)
-- **Comments**: 27
+# Issue #3380: Replace `time.Now()` code with `clock.Clock.Now()`
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 There are packages like e.g. `pkg/scheduler` that use `time.Now()`. As a result this code is hard to test and prone to flakiness as we are not able to directly control the time during tests. It should be replaced with `clock.Clock.Now()` as it is  in WorkloadController
@@ -34,77 +38,73 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-10-30T13:51:26Z
+- 2024-10-30T13:45:21Z · @PBundyra labels: added `kind/feature`
+
+### 2024-10-30T13:51:26Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2447230195)
 
 /cc @mbobrovskyi
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-04T06:12:40Z
+### 2024-11-04T06:12:40Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453893101)
 
 can i work on this issue ? @PBundyra @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-04T06:16:53Z
+### 2024-11-04T06:16:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453898581)
 
 > can i work on this issue ? @PBundyra @mbobrovskyi
 
 Sure, please take it.
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-04T06:18:55Z
+### 2024-11-04T06:18:55Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453900480)
 
 @mbobrovskyi thanks! i'm on it
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-04T06:25:33Z
+### 2024-11-04T06:25:33Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453906984)
 
 /assign @TusharMohapatra07
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-04T06:35:14Z
+- 2024-11-04T06:25:35Z · @k8s-ci-robot assigned @TusharMohapatra07
+
+### 2024-11-04T06:35:14Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453917563)
 
 @mbobrovskyi am i supposed to change the time.Now() instance everywhere inside the project or just those instances which are present inside pkg folder ??
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-04T06:47:57Z
+### 2024-11-04T06:47:57Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453930514)
 
 Let's focus on `pkg/scheduler`. This is an example https://github.com/kubernetes-sigs/kueue/blob/74286b4e96d513de1f3455a5509cdd31b489c253/pkg/controller/core/workload_controller.go#L108.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-04T06:56:08Z
+### 2024-11-04T06:56:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453939218)
 
 I would say the end goal is to use it everywhere, but starting with scheduler  might be a good idea to see if there are any obstacles, then feel free to follow up in the next PR.
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-04T07:05:45Z
+### 2024-11-04T07:05:45Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2453951400)
 
 @mimowo understood
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-06T15:38:09Z
+- 2024-11-04T09:33:07Z · @TusharMohapatra07 referenced in PR [#3421](https://github.com/kubernetes-sigs/kueue/pull/3421)
+- 2024-11-06T12:43:31Z · @k8s-ci-robot closed this (completed)
+
+### 2024-11-06T15:38:09Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2460097762)
 
 /reopen
 
 To fix it in other places.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-06T15:38:14Z
+- 2024-11-06T15:38:14Z · @k8s-ci-robot (bot): @mbobrovskyi: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2460097969)
+- 2024-11-06T15:38:14Z · @k8s-ci-robot reopened this
 
-@mbobrovskyi: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2460097762):
-
->/reopen
->
->To fix it in other places.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-06T15:40:03Z
+### 2024-11-06T15:40:03Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2460102094)
 
 @mbobrovskyi yes, i'm on it
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-08T15:11:57Z
+- 2024-11-06T19:10:16Z · @TusharMohapatra07 referenced in PR [#3478](https://github.com/kubernetes-sigs/kueue/pull/3478)
+
+### 2024-11-08T15:11:57Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2465002281)
 
 @mbobrovskyi I don't see any significant place to replace time.Now in `pkg/workload`. Please confirm !
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-08T16:15:18Z
+### 2024-11-08T16:15:18Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2465157896)
 
 What about this one https://github.com/kubernetes-sigs/kueue/blob/0f54466b991a7d198eeca306dc75f2aee518c482/pkg/workload/admissionchecks.go#L96?
 
@@ -116,11 +116,11 @@ This is an example
 
 https://github.com/kubernetes-sigs/kueue/blob/0f54466b991a7d198eeca306dc75f2aee518c482/pkg/workload/admissionchecks.go#L32
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-08T16:33:06Z
+### 2024-11-08T16:33:06Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2465223173)
 
 @mbobrovskyi Actually, LastTransitionTime takes metav1.Time, so time.Time won't work ig. We could probably pass in the clock.Clock interface inside the function to proceed with this..
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-08T16:35:16Z
+### 2024-11-08T16:35:16Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2465227860)
 
 > @mbobrovskyi Actually, LastTransitionTime takes metav1.Time, so time.Time won't work ig. We could probably pass in the clock.Clock interface inside the function to proceed with this..
 
@@ -128,25 +128,29 @@ Why we can't use like this `LastTransitionTime: metav1.NewTime(clock.Now())` or 
 
 I think just propagation to function is enough for it. Also `time.Time` is enough.
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-08T16:55:22Z
+### 2024-11-08T16:55:22Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2465273957)
 
 @mbobrovskyi so, if we propogate it in the function, we have to pass it whenever we're calling the function ?
 For ex:-
 https://github.com/kubernetes-sigs/kueue/blob/0f54466b991a7d198eeca306dc75f2aee518c482/pkg/scheduler/preemption/preemption.go#L225
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-08T16:57:00Z
+### 2024-11-08T16:57:00Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2465278246)
 
 Exactly and Preemptor should have clock? If not please add to Preemptor as well.
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-08T16:57:53Z
+### 2024-11-08T16:57:53Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2465280117)
 
 @mbobrovskyi understood
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-16T15:42:33Z
+- 2024-11-09T03:18:06Z · @TusharMohapatra07 referenced in PR [#3498](https://github.com/kubernetes-sigs/kueue/pull/3498)
+
+### 2024-11-16T15:42:33Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2480622910)
 
 Hey @mbobrovskyi, sorry for being late but i'm a bit busy with some commitments. I'll restart working on this in a day or two.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-09T14:24:08Z
+- 2024-12-09T13:03:46Z · @TusharMohapatra07 referenced in PR [#3773](https://github.com/kubernetes-sigs/kueue/pull/3773)
+
+### 2024-12-09T14:24:08Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-2528103335)
 
 - [x] https://github.com/kubernetes-sigs/kueue/pull/3421
 - [x] https://github.com/kubernetes-sigs/kueue/pull/3478
@@ -155,8 +159,13 @@ Hey @mbobrovskyi, sorry for being late but i'm a bit busy with some commitments.
 - [x] https://github.com/kubernetes-sigs/kueue/pull/3775
 - [x] https://github.com/kubernetes-sigs/kueue/blob/main/pkg/workload/admissionchecks.go
 - [x] https://github.com/kubernetes-sigs/kueue/pull/3870
+- 2024-12-09T15:37:40Z · @TusharMohapatra07 referenced in PR [#3775](https://github.com/kubernetes-sigs/kueue/pull/3775)
+- 2024-12-16T16:31:34Z · @TusharMohapatra07 referenced in PR [#3870](https://github.com/kubernetes-sigs/kueue/pull/3870)
+- 2024-12-23T05:35:58Z · @TusharMohapatra07 referenced in PR [#3900](https://github.com/kubernetes-sigs/kueue/pull/3900)
+- 2025-02-04T21:13:00Z · @k8s-ci-robot closed this (completed)
+- 2025-09-18T04:47:43Z · @mbobrovskyi referenced in issue [#6901](https://github.com/kubernetes-sigs/kueue/issues/6901)
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T05:36:28Z
+### 2025-09-18T05:36:28Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-3305497059)
 
 Out of curiosity, what is the advantage of using `clock.Now()` instead of `time.Now()`?
  I didn’t perform an exhaustive search, but it appears that in tests we use either:
@@ -168,23 +177,23 @@ I understand that `ApproxTime` is not "exactly" the same as truncated seconds, a
 
 I also understand there are more advanced clock-usage patterns, such as stepping, sleeping, or setting a specific time, but I couldn’t find any of those in the Kueue code either. Am I missing something here?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-18T05:43:04Z
+### 2025-09-18T05:43:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-3305509344)
 
 We are using clock.Now() to avoid flakiness in unit and integration tests.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-18T05:46:46Z
+### 2025-09-18T05:46:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-3305516746)
 
 > B) testingclock.NewFakeClock(time.Now().Truncate(time.Second)).
 
 LastTransitionTime is truncated to seconds. To simplify comparisons, we truncate it to seconds here as well.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-18T05:48:34Z
+### 2025-09-18T05:48:34Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-3305520000)
 
 > If so, cmpopts.EquateApproxTime(time.Second) would achieve the same outcome without changing production code.
 
 This isn’t entirely correct. Sometimes one second isn’t enough to run all tests, which causes flakes. To avoid flakiness, it’s better and more clear to use clock.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T05:55:02Z
+### 2025-09-18T05:55:02Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-3305531952)
 
 Catching up on multiple replies here :) 
 
@@ -202,7 +211,7 @@ I am not questioning the usefulness of an injected clock. My point is that `test
 
 I agree, so instead of "guessing" and/or "bumping" `ApproxTime` value (1s, 5s, 10s, ....) we opting for clock. It makes sense, although, would love to see an example (or two) where switching to `clock` helped to reduce flakiness, if you have one of the top.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T14:55:33Z
+### 2025-09-18T14:55:33Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3380#issuecomment-3307951259)
 
 After looking more closely at `clock.FakeClock`, I now understand the source of my confusion.
 

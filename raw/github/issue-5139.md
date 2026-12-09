@@ -1,37 +1,36 @@
-# Issue #5139: [Dashboard] Kueue-Viz showing Unknown Status for Workloads
-
-**Summary**: [Dashboard] Kueue-Viz showing Unknown Status for Workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5139
-
-**Last updated**: 2025-05-23T16:52:37Z
-
+---
+kind: issue
+number: 5139
+title: "[Dashboard] Kueue-Viz showing Unknown Status for Workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5139"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-04-28T20:03:09Z
+updated: 2025-05-23T16:52:37Z
+closed: 2025-05-23T16:52:37Z
+labels: ["kind/bug", "area/dashboard"]
+milestone: null
+assignees: []
+participants: ["kannon92"]
+mentioned: ["akram", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5330]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-04-28T20:03:09Z
-- **Updated**: 2025-05-23T16:52:37Z
-- **Closed**: 2025-05-23T16:52:37Z
-- **Labels**: `kind/bug`, `area/dashboard`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #5139: [Dashboard] Kueue-Viz showing Unknown Status for Workloads
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I ran the default examples with KueueViz and the panel for workloads display status unknown for the workloads.
 
 ![Image](https://github.com/user-attachments/assets/38de9400-45b0-4b51-a327-3888ed5db780)
-
 
 **What you expected to happen**:
 Workloads should say their status (admitted)
@@ -242,23 +241,27 @@ v0.12.0-devel-170-ge3ba696fa-dirty
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-29T03:01:11Z
+- 2025-04-28T20:03:09Z · @kannon92 labels: added `kind/bug`
+
+### 2025-04-29T03:01:11Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5139#issuecomment-2837311996)
 
 /kind dashboard
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-09T15:54:22Z
+- 2025-04-29T03:01:13Z · @k8s-ci-robot labels: added `area/dashboard`
+
+### 2025-05-09T15:54:22Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5139#issuecomment-2867076390)
 
 cc @akram @mimowo
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-20T18:41:13Z
+### 2025-05-20T18:41:13Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5139#issuecomment-2895459603)
 
 I did a test and I still see this problem for 0.12 rc.
 
 @akram any ideas on cause?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-23T16:15:19Z
+### 2025-05-23T16:15:19Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5139#issuecomment-2904997970)
 
 I think I figured out the issue.
 
@@ -266,3 +269,6 @@ I think I figured out the issue.
                     <TableCell>{workload.status?.state || "Unknown"}</TableCell>
 ```
 I don't see anything around state in the workload API so I think this column could just be dropped from the front end.
+
+- 2025-05-23T16:29:54Z · @kannon92 referenced in PR [#5330](https://github.com/kubernetes-sigs/kueue/pull/5330)
+- 2025-05-23T16:52:37Z · @k8s-ci-robot closed this (completed)

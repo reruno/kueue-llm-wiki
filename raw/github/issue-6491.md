@@ -1,23 +1,29 @@
-# Issue #6491: ElasticJobs: evicted workload slice does not always reset status.
-
-**Summary**: ElasticJobs: evicted workload slice does not always reset status.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6491
-
-**Last updated**: 2025-08-11T16:27:08Z
-
+---
+kind: issue
+number: 6491
+title: "ElasticJobs: evicted workload slice does not always reset status."
+url: "https://github.com/kubernetes-sigs/kueue/issues/6491"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-08-07T04:56:56Z
+updated: 2025-08-11T16:27:08Z
+closed: 2025-08-11T16:27:08Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["ichekrygin"]
+participants: ["ichekrygin"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6478]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-08-07T04:56:56Z
-- **Updated**: 2025-08-11T16:27:08Z
-- **Closed**: 2025-08-11T16:27:08Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@ichekrygin](https://github.com/ichekrygin)
-- **Comments**: 1
+# Issue #6491: ElasticJobs: evicted workload slice does not always reset status.
 
 ## Description
 
@@ -49,8 +55,15 @@ The status of a preempted workload should be reset, clearing admission and quota
 
 Related to (and discovered by): #6366 and #6478
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-07T15:45:11Z
+- 2025-08-07T04:56:57Z · @ichekrygin labels: added `kind/bug`
+- 2025-08-07T04:57:19Z · @ichekrygin changed the title from "Evicted ElasticJob workload slice does not reset status."
+- 2025-08-07T05:00:53Z · @ichekrygin referenced in PR [#6478](https://github.com/kubernetes-sigs/kueue/pull/6478)
+
+### 2025-08-07T15:45:11Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6491#issuecomment-3164776949)
 
 /assign
+
+- 2025-08-07T15:45:13Z · @k8s-ci-robot assigned @ichekrygin
+- 2025-08-11T16:27:08Z · @k8s-ci-robot closed this (completed)

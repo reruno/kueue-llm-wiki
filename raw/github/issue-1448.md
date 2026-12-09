@@ -1,23 +1,29 @@
-# Issue #1448: Increase the number of reconcilers for the Pod integration
-
-**Summary**: Increase the number of reconcilers for the Pod integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1448
-
-**Last updated**: 2024-03-11T22:18:37Z
-
+---
+kind: issue
+number: 1448
+title: "Increase the number of reconcilers for the Pod integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1448"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-12-12T20:59:47Z
+updated: 2024-03-11T22:18:37Z
+closed: 2024-03-11T22:18:36Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["achernevskii"]
+participants: ["achernevskii", "alculquicondor", "tenzen-y"]
+mentioned: ["achernevskii"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1589]
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-12-12T20:59:47Z
-- **Updated**: 2024-03-11T22:18:37Z
-- **Closed**: 2024-03-11T22:18:36Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@achernevskii](https://github.com/achernevskii)
-- **Comments**: 5
+# Issue #1448: Increase the number of reconcilers for the Pod integration
 
 ## Description
 
@@ -43,54 +49,30 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-12T20:59:55Z
+- 2023-12-12T20:59:47Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-12-12T20:59:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1448#issuecomment-1852803614)
 
 /assign @achernevskii
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-11T21:24:11Z
+- 2023-12-12T20:59:57Z · @k8s-ci-robot assigned @achernevskii
+- 2024-03-11T21:24:11Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1448#issuecomment-1989470831)
+- 2024-03-11T21:24:14Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-11T22:00:04Z
+### 2024-03-11T22:00:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1448#issuecomment-1989520219)
 
 /remove-lifecycle stale
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-11T22:18:32Z
+- 2024-03-11T22:00:06Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-03-11T22:18:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1448#issuecomment-1989544168)
 
 Fixed in #1502 and #1589
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-11T22:18:36Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1448#issuecomment-1989544168):
-
->Fixed in #1502 and #1589
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-03-11T22:18:36Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1448#issuecomment-1989544250)
+- 2024-03-11T22:18:36Z · @k8s-ci-robot closed this (completed)
+- 2024-03-11T22:18:47Z · @alculquicondor referenced in PR [#1589](https://github.com/kubernetes-sigs/kueue/pull/1589)

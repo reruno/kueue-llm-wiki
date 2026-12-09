@@ -1,31 +1,31 @@
-# Issue #1450: High churn cluster with pod only causing stuck queue and overcommitment
-
-**Summary**: High churn cluster with pod only causing stuck queue and overcommitment
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1450
-
-**Last updated**: 2024-01-11T21:04:08Z
-
+---
+kind: issue
+number: 1450
+title: "High churn cluster with pod only causing stuck queue and overcommitment"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1450"
+state: closed
+state_reason: completed
+author: "woehrl01"
+author_association: CONTRIBUTOR
+created: 2023-12-13T19:06:02Z
+updated: 2024-01-11T21:04:08Z
+closed: 2024-01-11T21:04:08Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["achernevskii"]
+participants: ["achernevskii", "alculquicondor", "kchopra456", "tenzen-y", "trasc", "woehrl01"]
+mentioned: ["achernevskii", "alculquicondor", "woehrl01"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1512, 1523]
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@woehrl01](https://github.com/woehrl01)
-- **Created**: 2023-12-13T19:06:02Z
-- **Updated**: 2024-01-11T21:04:08Z
-- **Closed**: 2024-01-11T21:04:08Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@achernevskii](https://github.com/achernevskii)
-- **Comments**: 15
+# Issue #1450: High churn cluster with pod only causing stuck queue and overcommitment
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -53,11 +53,7 @@ looks like that is not finialized, even though the "JobFinished" condition is tr
 
 ![Bildschirmfoto 2023-12-14 um 08 08 31](https://github.com/kubernetes-sigs/kueue/assets/2535856/ecc56e6a-066b-40ae-996f-aaed31ecdb95)
 
-
-
-
 Deleting the finalizer, causes the admitted "workload" resources to get cleaned up. Restarting the controller didn't resolve the error.
-
 
 **Environment**:
 - Kubernetes version (use `kubectl version`): 1.28.3-eks
@@ -68,9 +64,12 @@ Deleting the finalizer, causes the admitted "workload" resources to get cleaned 
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@woehrl01](https://github.com/woehrl01) — 2023-12-14T07:33:31Z
+- 2023-12-13T19:06:02Z · @woehrl01 labels: added `kind/bug`
+- 2023-12-13T19:07:42Z · @woehrl01 changed the title from "High churn cluster with pod onlys causing stucked queue and overcommitment"
+
+### 2023-12-14T07:33:31Z · @woehrl01 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1855321368)
 
 I think one of the issue is here:
 
@@ -78,13 +77,15 @@ https://github.com/kubernetes-sigs/kueue/blob/615dc8e42d160174962f379dd8767e9529
 
 We have to remove the finalizer as well if the call to `stopJob` returns an error. (line 261)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-14T16:20:31Z
+- 2023-12-14T07:56:30Z · @woehrl01 referenced in PR [#1454](https://github.com/kubernetes-sigs/kueue/pull/1454)
+
+### 2023-12-14T16:20:31Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1856148578)
 
 > We have to remove the finalizer as well if the call to stopJob returns an error. (line 261)
 
 I agree. The solution should be to return the error, so that the reconciler as a whole is retried. Right now, there are no retries.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-12-19T06:10:06Z
+### 2023-12-19T06:10:06Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1862181734)
 
 > > We have to remove the finalizer as well if the call to stopJob returns an error. (line 261)
 > 
@@ -111,11 +112,13 @@ if wl != nil && !wl.DeletionTimestamp.IsZero() {
 
 But the behavior is the same.
 
-### Comment by [@achernevskii](https://github.com/achernevskii) — 2023-12-22T02:06:49Z
+### 2023-12-22T02:06:49Z · @achernevskii commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1867141043)
 
 /assign
 
-### Comment by [@achernevskii](https://github.com/achernevskii) — 2023-12-22T19:04:40Z
+- 2023-12-22T02:06:52Z · @k8s-ci-robot assigned @achernevskii
+
+### 2023-12-22T19:04:40Z · @achernevskii commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1867996870)
 
 If wl has a FinishedCondition set, both job and workload should be finalized here:
 https://github.com/kubernetes-sigs/kueue/blob/bb69906b810c13c4c49d1386d4c2341f713738e3/pkg/controller/jobframework/reconciler.go#L242-L251
@@ -124,11 +127,13 @@ I'm assuming that something else finalized and deleted the pods while they were 
 
 Exact steps to reproduce and the integration used might be useful.
 
-### Comment by [@woehrl01](https://github.com/woehrl01) — 2023-12-22T19:11:35Z
+### 2023-12-22T19:11:35Z · @woehrl01 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1868001460)
 
 @achernevskii The integration facing this issue is the pure Pod integration. I use Argo Workflow which spins up the pod with the kueue label. The Argo Workflow is configured to remove the pod as soon the the pod is finished. https://github.com/argoproj/argo-workflows/blob/main/examples%2Fpod-gc-strategy.yaml
 
-### Comment by [@achernevskii](https://github.com/achernevskii) — 2023-12-22T21:27:18Z
+- 2023-12-22T21:15:36Z · @achernevskii referenced in PR [#1512](https://github.com/kubernetes-sigs/kueue/pull/1512)
+
+### 2023-12-22T21:27:18Z · @achernevskii commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1868079378)
 
 To summarize, there are two parts of code which should've finalized the workload in this case:
 
@@ -142,36 +147,29 @@ To summarize, there are two parts of code which should've finalized the workload
 
 Raised a PR with a fix: #1512. @woehrl01, @alculquicondor, please take a look if you'll have the time.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-27T14:08:41Z
+### 2023-12-27T14:08:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1870340125)
 
 > The Argo Workflow is configured to remove the pod as soon the the pod is finished.
 
 Does this mean that Argo is removing any finalizers that it didn't set?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-27T14:20:59Z
+### 2023-12-27T14:20:59Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1870350195)
 
 Another question:
 What was the metadata of the Workload object once the Pods were deleted? In particular, were the ownerReferences empty?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-04T09:11:20Z
+- 2023-12-27T17:57:14Z · @achernevskii referenced in PR [#1523](https://github.com/kubernetes-sigs/kueue/pull/1523)
+- 2023-12-27T18:42:42Z · @k8s-ci-robot closed this (completed)
+- 2023-12-27T22:31:11Z · @achernevskii referenced in PR [#1524](https://github.com/kubernetes-sigs/kueue/pull/1524)
+
+### 2024-01-04T09:11:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1876749609)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-04T09:11:25Z
+- 2024-01-04T09:11:24Z · @k8s-ci-robot reopened this
+- 2024-01-04T09:11:25Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1876749709)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1876749609):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kchopra456](https://github.com/kchopra456) — 2024-01-11T14:29:52Z
+### 2024-01-11T14:29:52Z · @kchopra456 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1887308576)
 
 We have a similar problem for Jobs, where a completed job's correspoding workload when deleted, requeues the workload at times and leads to overcommitment of resources, this happens intermittent.
 
@@ -216,16 +214,21 @@ Steps to reproduce
 4. Check localqueue, it will admit finished workload
 Note: to reset the behavior, delete the affected workload and that clears out localqueue admitted state, but it would reappear once the controller is restarted.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-11T15:49:07Z
+### 2024-01-11T15:49:07Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1887455232)
 
 Can you confirm the kueue version?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-11T16:11:14Z
+### 2024-01-11T16:11:14Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1887496334)
 
 It looks like this won't be a problem in 0.6 https://github.com/kubernetes-sigs/kueue/pull/1383
 
 Although it is possible that it was a bug in 0.5. I'll continue investigating.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-11T17:07:52Z
+- 2024-01-11T16:51:01Z · @alculquicondor referenced in PR [#1572](https://github.com/kubernetes-sigs/kueue/pull/1572)
+
+### 2024-01-11T17:07:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1450#issuecomment-1887596000)
 
 I created a cherry-pick #1572
+
+- 2024-01-11T21:04:08Z · @k8s-ci-robot closed this (completed)
+- 2024-01-26T14:17:01Z · @kchopra456 referenced in issue [#1654](https://github.com/kubernetes-sigs/kueue/issues/1654)

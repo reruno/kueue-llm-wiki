@@ -1,23 +1,29 @@
-# Issue #4028: Preemption doesn't happened for guaranteed resource
-
-**Summary**: Preemption doesn't happened for guaranteed resource
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4028
-
-**Last updated**: 2025-06-25T04:05:55Z
-
+---
+kind: issue
+number: 4028
+title: "Preemption doesn't happened for guaranteed resource"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4028"
+state: closed
+state_reason: not_planned
+author: "and-1"
+author_association: NONE
+created: 2025-01-21T08:52:11Z
+updated: 2025-06-25T04:05:55Z
+closed: 2025-06-25T04:05:54Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["and-1", "mimowo"]
+mentioned: ["gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@and-1](https://github.com/and-1)
-- **Created**: 2025-01-21T08:52:11Z
-- **Updated**: 2025-06-25T04:05:55Z
-- **Closed**: 2025-06-25T04:05:54Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #4028: Preemption doesn't happened for guaranteed resource
 
 ## Description
 
@@ -208,22 +214,24 @@ spec:
 - OS (e.g: `cat /etc/os-release`): Debian 11
 - Kernel (e.g. `uname -a`): 6.1.0-0.deb11.17-amd64
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-21T09:32:39Z
+- 2025-01-21T08:52:11Z · @and-1 labels: added `kind/bug`
+
+### 2025-01-21T09:32:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-2604160239)
 
 I haven't run the experiment, but my first thought is that job1 needs to also borrow (cpu, because it requests 2 cpu, but it is not provided by nominal quota of CQ1), and preemption while borrowing is not enabled (preemption.borrowWithinCohort), so seem WAI.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-21T09:33:01Z
+### 2025-01-21T09:33:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-2604161042)
 
 cc @gabesaba as related to scheduling
 
-### Comment by [@and-1](https://github.com/and-1) — 2025-01-21T10:10:44Z
+### 2025-01-21T10:10:44Z · @and-1 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-2604253637)
 
 It's a little bit confuse, job without any guaranteed resources cann't be preempted by job with guaranteed resource. It's expected, for example, in case when CQ2 has cpu guarantee, CQ1 - nvidia.com/gpu and scheduler could not decide which one win without any resource priority algorithm.
 Also i thought that my case managed by preemption.reclaimWithinCohort parameter
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-22T13:21:56Z
+### 2025-01-22T13:21:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-2607237913)
 
 > guaranteed resources cann't be preempted by job with guaranteed resource.
 
@@ -233,7 +241,7 @@ What do you mean "job with guaranteed resource"? job1 requires "cpu" which is no
 
 Due to the need to borrow "cpu" the `job1` needs to borrow, and as such it cannot preempt, even reclaim, unless the `preemption.borrowWIthinCohort` is enabled.
 
-### Comment by [@and-1](https://github.com/and-1) — 2025-01-25T10:53:21Z
+### 2025-01-25T10:53:21Z · @and-1 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-2613925935)
 
 > What do you mean "job with guaranteed resource"? job1 requires "cpu" which is not provided by nominal quota of CQ1.
 
@@ -243,92 +251,10 @@ Gpu provided by CQ1, cpu/ram - not, I expect that kueue provides gpu for job1 in
 
 if it should be handled by borrowWIthinCohort parameter - ok, but now supported only borrow based on workload priority, not based on quota conditions
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-25T11:44:14Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-25T11:45:54Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-25T04:05:49Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-25T04:05:55Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-3002997098):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-25T11:44:14Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-2830194381)
+- 2025-04-25T11:44:16Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-05-25T11:45:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-2907776756)
+- 2025-05-25T11:45:57Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-06-25T04:05:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-3002997098)
+- 2025-06-25T04:05:54Z · @k8s-ci-robot closed this (not_planned)
+- 2025-06-25T04:05:55Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4028#issuecomment-3002997229)

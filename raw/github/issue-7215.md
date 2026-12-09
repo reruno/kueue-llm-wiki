@@ -1,27 +1,31 @@
-# Issue #7215: Add validation to make release process more robust
-
-**Summary**: Add validation to make release process more robust
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7215
-
-**Last updated**: 2026-06-17T13:16:35Z
-
+---
+kind: issue
+number: 7215
+title: "Add validation to make release process more robust"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7215"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-09T09:02:24Z
+updated: 2026-08-04T18:56:31Z
+closed: 2026-08-04T18:56:31Z
+labels: ["kind/feature", "priority/important-longterm", "area/release"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["gabesaba", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [13786]
+reactions: 3
+comments: 9
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-09T09:02:24Z
-- **Updated**: 2026-06-17T13:16:35Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/stale`, `priority/important-longterm`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #7215: Add validation to make release process more robust
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -31,56 +35,51 @@ Validation on the format of the GIT_TAG during the release process. In particula
 
 To fail early on typos that cause: https://github.com/kubernetes-sigs/kueue/issues/7210
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-09T09:02:59Z
+- 2025-10-09T09:02:25Z · @mimowo labels: added `kind/feature`
+
+### 2025-10-09T09:02:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-3384876131)
 
 cc @gabesaba @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:46:38Z
+- 2025-10-09T09:03:24Z · @mimowo referenced in issue [#7210](https://github.com/kubernetes-sigs/kueue/issues/7210)
+- 2025-10-10T07:26:34Z · @usernameisnull referenced in PR [#7221](https://github.com/kubernetes-sigs/kueue/pull/7221)
+
+### 2025-12-19T10:46:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-3674573219)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T11:47:23Z
+- 2025-12-19T10:46:41Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T11:47:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-4089571429)
+- 2026-03-19T11:47:27Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-19T12:40:16Z
+### 2026-03-19T12:40:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-4089859840)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-17T13:16:32Z
+- 2026-03-19T12:40:20Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-06-17T13:16:32Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-4730606909)
+- 2026-06-17T13:16:35Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-07-17T13:35:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-5003833072)
+- 2026-07-17T13:35:50Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
+### 2026-07-19T06:51:29Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-5014762964)
 
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
+/remove-lifecycle rotten
 
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
+- 2026-07-19T06:51:32Z · @kubernetes-prow labels: removed `lifecycle/rotten`
 
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
+### 2026-07-29T01:25:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-5111662825)
 
-/lifecycle stale
+/area release
 
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-07-29T01:25:40Z · @kubernetes-prow labels: added `area/release`
+
+### 2026-07-29T01:25:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7215#issuecomment-5111663580)
+
+/remove-lifecycle rotten
+
+- 2026-07-29T01:26:23Z · @mimowo referenced in issue [#12763](https://github.com/kubernetes-sigs/kueue/issues/12763)
+- 2026-08-04T04:33:41Z · @YQ-Wang referenced in PR [#13786](https://github.com/kubernetes-sigs/kueue/pull/13786)
+- 2026-08-04T18:56:31Z · @kubernetes-prow closed this (completed)

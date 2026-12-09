@@ -1,31 +1,31 @@
-# Issue #3683: Pod stuck on Suspend state after recreation on Pod Group.
-
-**Summary**: Pod stuck on Suspend state after recreation on Pod Group.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3683
-
-**Last updated**: 2024-11-29T13:46:55Z
-
+---
+kind: issue
+number: 3683
+title: "Pod stuck on Suspend state after recreation on Pod Group."
+url: "https://github.com/kubernetes-sigs/kueue/issues/3683"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-11-28T16:58:26Z
+updated: 2024-11-29T13:46:55Z
+closed: 2024-11-29T13:46:53Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-11-28T16:58:26Z
-- **Updated**: 2024-11-29T13:46:55Z
-- **Closed**: 2024-11-29T13:46:53Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 4
+# Issue #3683: Pod stuck on Suspend state after recreation on Pod Group.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -106,7 +106,6 @@ spec:
 
 ```
 
-
 ```
 NAME            READY   STATUS    RESTARTS   AGE
 sample-leader   1/1     Running   0          1s
@@ -124,7 +123,6 @@ kubectl delete pod sample-worker
 NAME            READY   STATUS    RESTARTS   AGE
 sample-leader   1/1     Running   0          24s
 ```
-
 
 4. Create pod again.
 
@@ -149,17 +147,22 @@ sample-worker   0/1     SchedulingGated   0          3s
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-28T16:58:35Z
+- 2024-11-28T16:58:26Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2024-11-28T16:58:35Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3683#issuecomment-2506517416)
 
 cc: @mimowo
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-28T17:54:35Z
+### 2024-11-28T17:54:35Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3683#issuecomment-2506592328)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-29T13:46:48Z
+- 2024-11-28T17:54:37Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-11-28T19:40:55Z · @mbobrovskyi referenced in PR [#3686](https://github.com/kubernetes-sigs/kueue/pull/3686)
+
+### 2024-11-29T13:46:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3683#issuecomment-2507854821)
 
 Actually, the fact that the replacement for a succeeded pods is suspended and gated is expected, for batch Jobs. We don't need to run a replacement if the previous task succeeded. 
 
@@ -172,25 +175,5 @@ So, I believe we can close this issue and focus on https://github.com/kubernetes
 cc @mbobrovskyi @tenzen-y 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-29T13:46:54Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3683#issuecomment-2507854821):
-
->Actually, the fact that the replacement for a succeeded pods is suspended and gated is expected, for batch Jobs. We don't need to run a replacement if the previous task succeeded. 
->
->I synced with @mbobrovskyi and this issue was originally motivated by the broken support for STS, but this is only a problem for "serving" workloads. For serving workloads we need to run the replacement pod even for succeeded pods. I created a dedicated issue https://github.com/kubernetes-sigs/kueue/issues/3690 to better reflect the problem.
->
->Since the PodGroups were originally introduced for batch workloads we should not change the behavior and I proposed to introduce the "serving" annotation for PodGroups, implemented in https://github.com/kubernetes-sigs/kueue/pull/3686, so that we don't change the baseline behavior.
->
->So, I believe we can close this issue and focus on https://github.com/kubernetes-sigs/kueue/issues/3690. I agree the error message could be better, but I think this is a separate issue. I think the  user-observable behavior is correct for batch workloads based on PodGroups.
->
->cc @mbobrovskyi @tenzen-y 
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-29T13:46:53Z · @k8s-ci-robot closed this (completed)
+- 2024-11-29T13:46:54Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3683#issuecomment-2507854991)

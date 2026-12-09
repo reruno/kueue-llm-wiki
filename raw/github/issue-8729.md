@@ -1,34 +1,37 @@
-# Issue #8729: Workload Scheduling Constraints (Workload-Level) and Preference-Aware MultiKueue Dispatching
-
-**Summary**: Workload Scheduling Constraints (Workload-Level) and Preference-Aware MultiKueue Dispatching
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8729
-
-**Last updated**: 2026-06-08T17:03:57Z
-
+---
+kind: issue
+number: 8729
+title: "Workload Scheduling Constraints (Workload-Level) and Preference-Aware MultiKueue Dispatching"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8729"
+state: closed
+state_reason: not_planned
+author: ichekrygin
+author_association: MEMBER
+created: 2026-01-22T03:24:02Z
+updated: 2026-07-08T17:13:05Z
+closed: 2026-07-08T17:13:04Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: ["ichekrygin"]
+participants: ["hentt30", "ichekrygin", "kannon92", "mimowo", "olekzabl", "tenzen-y"]
+mentioned: ["amy", "gabesaba", "hentt30", "ichekrygin", "kannon92", "mimowo", "mwielgus", "olekzabl", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 21
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2026-01-22T03:24:02Z
-- **Updated**: 2026-06-08T17:03:57Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: [@ichekrygin](https://github.com/ichekrygin)
-- **Comments**: 19
+# Issue #8729: Workload Scheduling Constraints (Workload-Level) and Preference-Aware MultiKueue Dispatching
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
 Kueue today supports preference-based placement via flavor fungibility, but these preferences are **soft-only** and cannot be expressed as **hard scheduling constraints**. In addition, MultiKueue dispatching strategies (`AllAtOnce`, `Incremental`) are **race-based**, meaning the first worker cluster that admits a workload wins, regardless of whether that placement is optimal.
 
 This issue proposes extending Kueue with **workload-level scheduling constraints** and updating MultiKueue dispatching to be **preference-aware** rather than timing-driven.
-
 
 **Scheduling constraints must be specified per workload, at the workload level.**
 
@@ -39,9 +42,9 @@ This mirrors Kubernetes design patterns, where constraints are typically attache
 
 **Why is this needed**:
 
-## Problem
+#### Problem
 
-### Single-cluster limitations
+#### Single-cluster limitations
 
 Currently, users cannot express strict workload-specific guarantees such as:
 
@@ -60,7 +63,7 @@ This limits Kueue’s usefulness for:
 * Budget- or quota-bound workloads
 * Mixed workloads sharing the same ClusterQueue
 
-### MultiKueue limitations
+#### MultiKueue limitations
 
 MultiKueue dispatching modes (`AllAtOnce`, `Incremental`) are fundamentally race-based:
 
@@ -77,7 +80,7 @@ This can result in:
 
 These semantics break the flavor fungibility mental model across clusters.
 
-### Example
+#### Example
 
 Assume a workload with **no borrowing, no preemption** constraints is dispatched to three clusters:
 
@@ -96,9 +99,9 @@ Desired behavior:
 * The workload should only be admitted on **A**
 * If A is unavailable, the workload should remain pending
 
-## Proposed Direction
+#### Proposed Direction
 
-### 1. Add workload-level constraint-aware scheduling to Kueue
+#### 1. Add workload-level constraint-aware scheduling to Kueue
 
 Extend the Workload API to support **hard placement constraints**, evaluated per workload.
 
@@ -126,7 +129,7 @@ Key properties:
 * Constraints override queue-wide capabilities
 * If constraints are not satisfied, the workload remains pending
 
-### 2. Surface reasoned admission rejections
+#### 2. Surface reasoned admission rejections
 
 Instead of only reporting admitted / not admitted, Kueue should surface structured rejection reasons: "Unsatisfied Admission Constraint due to:"
 * Requires borrowing
@@ -134,7 +137,7 @@ Instead of only reporting admitted / not admitted, Kueue should surface structur
 
 This enables higher-level scheduling logic and MultiKueue dispatching to reason about failures.
 
-### 3. Make MultiKueue dispatching preference-aware
+#### 3. Make MultiKueue dispatching preference-aware
 
 Once workload-level constraints exist, MultiKueue dispatching can move away from races.
 
@@ -152,7 +155,7 @@ Preference tiers are derived from **workload-level constraints**, not queue defa
 
 This preserves flavor fungibility semantics across clusters while respecting per-workload guarantees.
 
-## Benefits
+#### Benefits
 
 * Enables **per-workload** hard scheduling guarantees
 * Allows heterogeneous workloads to safely share ClusterQueues
@@ -162,7 +165,7 @@ This preserves flavor fungibility semantics across clusters while respecting per
 * Avoids unnecessary borrowing and preemption
 * Keeps a clean separation between single-cluster admission and multi-cluster dispatching
 
-## Conclusion
+#### Conclusion
 
 This issue proposes introducing a missing scheduling primitive in Kueue: **workload-level hard scheduling constraints**, and extending MultiKueue to be **preference-aware** instead of race-based.
 
@@ -180,19 +183,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-22T15:58:39Z
+- 2026-01-22T03:24:03Z · @ichekrygin labels: added `kind/feature`
+
+### 2026-01-22T15:58:39Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3785196477)
 
 This does feel like maybe we should think through how this would eventually overlap with Workload Aware Scheduling in Kubernetes.
 
 cc @mimowo @tenzen-y @mwielgus
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-22T16:03:07Z
+### 2026-01-22T16:03:07Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3785218436)
 
 My main issue is that we don't really have a great way to put workload level scheduling policies on workloads like Jobs, JobSet, LWS. We could define annotations but I expect that eventually these ideas would be part of https://github.com/kubernetes/kubernetes/issues/132192
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-22T18:32:26Z
+### 2026-01-22T18:32:26Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3786040480)
 
 @kannon92 thank you,  for taking a look and for the feedback.
 
@@ -204,7 +209,7 @@ That said, this mismatch already exists today, and Kueue has generally handled i
 
 From that perspective, expressing admission or scheduling constraints in a similar way would be consistent with existing Kueue practices, rather than introducing a fundamentally new model. Of course, if there’s a longer-term plan to make these concepts first-class in upstream APIs, that would be even better, but until then, this seems like a pragmatic and aligned approach.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T12:36:19Z
+### 2026-01-26T12:36:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3799393627)
 
 IMO this proposal runs very deep, and AFAIK against the principles of role separation in Kueue. 
 
@@ -216,7 +221,7 @@ Such architectural changes need discussion at the wg-batch, so I would propose t
 
 In the meanwhile cc @tenzen-y @gabesaba @mwielgus who may have some views here.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-26T19:37:09Z
+### 2026-01-26T19:37:09Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3801379223)
 
 Thank you, @mimowo, for taking a look and for the thoughtful feedback.
 
@@ -250,7 +255,7 @@ Once a workload is admitted, it is subject to exactly the same quota accounting,
 
 If there are concrete scenarios where this could interfere with reclaiming quota or fair-sharing guarantees, I would appreciate clarification so we can reason about those cases explicitly.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T09:00:45Z
+### 2026-01-27T09:00:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3803968207)
 
 I see, thank you for explaining! 
 
@@ -260,12 +265,13 @@ However, if this is just about saying "I cannot preempt during admission", and "
 
 I guess we could use some Job annotations like `kueue.x-k8s.io/no-preemption` or `kueue.x-k8s.io/no-borrowing`. Alternatively something more generic like `kueue.x-k8s.io/preemption-mode` like NoReclaim, etc.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-27T16:27:17Z
+- 2026-01-27T16:02:19Z · @mimowo referenced in issue [#8829](https://github.com/kubernetes-sigs/kueue/issues/8829)
+
+### 2026-01-27T16:27:17Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3806171125)
 
 >I was a bit confused about the title thinking the scope goes beyond that. For example I somehow assumed it would also give users the power to say "don't preempt me".
 
 No worries at all, I can totally see how the title could be read that way. That confusion is on me, the wording didn’t clearly convey that the scope is limited to admission-time constraints.
-
 
 > I guess we could use some Job annotations like `kueue.x-k8s.io/no-preemption` or `kueue.x-k8s.io/no-borrowing`. Alternatively something more generic like `kueue.x-k8s.io/preemption-mode` like NoReclaim, etc.
 
@@ -296,13 +302,13 @@ annotations:
 
 This feels more self-descriptive, avoids encoding semantics into a string, and leaves room to extend admission-time constraints incrementally without redefining a combined schema.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-27T16:37:44Z
+### 2026-01-27T16:37:44Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3806228620)
 
 @mimowo, If there are no objections from other maintainers, what would you see as the best way forward?
 
 Do you think this could be addressed as part of this issue alone, or do you see a strong reason why it would need to be followed by a KEP?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T16:45:38Z
+### 2026-01-27T16:45:38Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3806278795)
 
 > @mimowo, If there are no objections from other maintainers, what would you see as the best way forward?
 
@@ -320,13 +326,13 @@ I would prefer to start with a KEP, because this is API surface for users.
 
 This looks reasonable, but let's discuss the details in the KEP. I'm still wondering about "enum"-like annotations to open for the future variants, but I don't have a strong view here.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-27T16:57:47Z
+### 2026-01-27T16:57:47Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3806352854)
 
 > This looks reasonable, but let's discuss the details in the KEP. I'm still wondering about "enum"-like annotations to open for the future variants, but I don't have a strong view here.
 
 Sounds good. I’ll move forward with drafting a KEP and we can use that to discuss the details, including whether an enum-like annotation makes sense for future extensibility.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-27T18:48:02Z
+### 2026-01-27T18:48:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3806894743)
 
 I understand the described user stories, and I agree with moving to the KEP phase.
 
@@ -341,7 +347,7 @@ So, the label approach might be better.
 
 Anyway, I'm happy with discussing in KEP!
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-27T20:08:13Z
+### 2026-01-27T20:08:13Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3807295986)
 
 Thanks, @tenzen-y, for the thoughtful suggestions. I’m drafting a KEP and will include extending `WorkloadPriorityClass` (WPC) as a possible alternative.
 
@@ -351,7 +357,9 @@ As a result, using a very low priority to avoid preempting others also makes the
 
 I’ll cover this distinction and the trade-offs between WAC and WPC in more detail in the KEP.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-28T06:49:31Z
+- 2026-01-28T06:26:49Z · @ichekrygin referenced in PR [#8844](https://github.com/kubernetes-sigs/kueue/pull/8844)
+
+### 2026-01-28T06:49:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3809321889)
 
 > As a result, using a very low priority to avoid preempting others also makes the workload more likely to be preempted itself, which is not always the intended behavior. WAC allows expressing this intent more precisely.
 
@@ -360,51 +368,18 @@ Yes, that is a discussion point about (a) WPC vs (b) Job annotations. I assume t
 But I think both (a) and (b) can be introduced. 
 If your story is only (b), I'm ok with treating (a) as a separate enhancement.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-28T18:37:22Z
+### 2026-01-28T18:37:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-3813124264)
 
 /assign @ichekrygin
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-28T18:45:36Z
+- 2026-01-28T18:37:24Z · @k8s-ci-robot assigned @ichekrygin
+- 2026-04-01T09:31:22Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
+- 2026-04-28T18:45:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-4338145468)
+- 2026-04-28T18:45:39Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-28T18:51:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-4567244611)
+- 2026-05-28T18:51:47Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-28T18:51:44Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@hentt30](https://github.com/hentt30) — 2026-05-29T15:02:40Z
+### 2026-05-29T15:02:40Z · @hentt30 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-4576632730)
 
 Hello @ichekrygin  @mimowo @tenzen-y :) 
 This issue bundles three things:
@@ -417,7 +392,12 @@ Item 1 is useful on its own (SLA / budget-bound jobs on shared CQs) and mirrors 
 
 I'd like to help here and already have a working prototype on my fork. What's the best way to move this along: a small KEP at that path covering only item 1 (alpha feature gate, items 2 and 3 left for later), or open a separate narrower issue first?
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-06-05T08:04:00Z
+- 2026-05-29T16:03:17Z · @mimowo referenced in issue [#11833](https://github.com/kubernetes-sigs/kueue/issues/11833)
+- 2026-06-02T20:32:33Z · @hentt30 referenced in PR [#11901](https://github.com/kubernetes-sigs/kueue/pull/11901)
+- 2026-06-03T19:39:55Z · @k8s-ci-robot labels: added `area/multikueue`
+- 2026-06-04T11:36:17Z · @k8s-ci-robot labels: removed `area/multikueue`
+
+### 2026-06-05T08:04:00Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-4629440818)
 
 @ichekrygin 
 
@@ -456,10 +436,14 @@ While I understand your "hard constraints" proposal (in particular, I've lgtm-ed
    However, these suboptimalities feel minor; the main gain of "no harmful race" seems achieved.
    WDYT?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-06-08T17:03:57Z
+### 2026-06-08T17:03:57Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-4651418111)
 
 @olekzabl + @hentt30, there is an (outdated) https://github.com/kubernetes-sigs/kueue/pull/8844 which should be a better place to continue discussing this issue.
 
 Granted, I have somewhat lost interest in pursuing this KEP and moved on to other tasks, so I'll leave it up to you to either pick up where I left off or close it altogether.
 
 + @mimowo + @tenzen-y  + @amy (for visibility)
+
+- 2026-07-08T17:12:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-4917334968)
+- 2026-07-08T17:13:04Z · @kubernetes-prow closed this (not_planned)
+- 2026-07-08T17:13:05Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/8729#issuecomment-4917336018)

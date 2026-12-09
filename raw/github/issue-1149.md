@@ -1,31 +1,30 @@
-# Issue #1149: Reclaim consumed resources once quit from cohort
-
-**Summary**: Reclaim consumed resources once quit from cohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1149
-
-**Last updated**: 2024-04-18T09:11:16Z
-
+---
+kind: issue
+number: 1149
+title: "Reclaim consumed resources once quit from cohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1149"
+state: open
+author: kerthcet
+author_association: MEMBER
+created: 2023-09-22T03:38:08Z
+updated: 2024-04-18T09:11:16Z
+closed: null
+labels: ["kind/feature", "lifecycle/frozen"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kerthcet", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-09-22T03:38:08Z
-- **Updated**: 2024-04-18T09:11:16Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/frozen`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #1149: Reclaim consumed resources once quit from cohort
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -38,8 +37,6 @@ When clusterQueue quits from the cohort, the resources consumed will not be recl
 3. resources(rayjob-high) + resources(rayjob-low) > capacity(cluster-queue-1)
 4. then remove the cohort from cluster-queue-1
 5. rayjob-high and rayjob-low will keep running
-
-
 
 **What you expected to happen**:
 
@@ -60,47 +57,39 @@ The process described above.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-27T18:17:01Z
+- 2023-09-22T03:38:08Z · @kerthcet labels: added `kind/bug`
+
+### 2023-09-27T18:17:01Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1149#issuecomment-1737869671)
 
 This is somewhat analogous to scheduler vs descheduler. We don't have a process that checks that the decisions taken before still hold.
 So far, the effect is that no new workloads would be admitted in this scenario.
 I would label this a feature request instead.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-12-21T09:30:23Z
+- 2023-12-21T08:57:37Z · @panpan0000 referenced in issue [#1503](https://github.com/kubernetes-sigs/kueue/issues/1503)
+
+### 2023-12-21T09:30:23Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1149#issuecomment-1865934987)
 
 Agree, more like a feature.
 /remove-kind bug
 /kind feature
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-28T22:19:01Z
+- 2023-12-21T09:30:25Z · @k8s-ci-robot labels: added `kind/feature`; removed `kind/bug`
+
+### 2023-12-28T22:19:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1149#issuecomment-1871554257)
 
 I think that this feature request isn't only for RayJob.
 
 /retitle Reclaim consumed resources once quit from cohort
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-27T22:33:00Z
+- 2023-12-28T22:19:02Z · @k8s-ci-robot changed the title from "[RayJob] Quit from cohort will not reclaim consumed resources"
+- 2024-03-27T22:33:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1149#issuecomment-2024099008)
+- 2024-03-27T22:33:02Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-04-18T09:11:13Z
+### 2024-04-18T09:11:13Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1149#issuecomment-2063398863)
 
 /lifecycle frozen
 Wait for more feedbacks.
+
+- 2024-04-18T09:11:15Z · @k8s-ci-robot labels: added `lifecycle/frozen`; removed `lifecycle/stale`

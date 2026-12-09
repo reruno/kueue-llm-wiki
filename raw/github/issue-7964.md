@@ -1,23 +1,29 @@
-# Issue #7964: [flaky test]  Pod groups when Single CQ should admit group that fits
-
-**Summary**: [flaky test]  Pod groups when Single CQ should admit group that fits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7964
-
-**Last updated**: 2025-11-28T02:08:21Z
-
+---
+kind: issue
+number: 7964
+title: "[flaky test]  Pod groups when Single CQ should admit group that fits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7964"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-27T15:22:23Z
+updated: 2025-11-28T02:08:21Z
+closed: 2025-11-28T02:08:21Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: ["sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7969]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-27T15:22:23Z
-- **Updated**: 2025-11-28T02:08:21Z
-- **Closed**: 2025-11-28T02:08:21Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 3
+# Issue #7964: [flaky test]  Pod groups when Single CQ should admit group that fits
 
 ## Description
 
@@ -50,16 +56,26 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/pod_test.
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T15:22:46Z
+- 2025-11-27T15:22:24Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-27T15:22:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7964#issuecomment-3586431053)
 
 cc @sohankunkerkar
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-11-27T15:57:14Z
+- 2025-11-27T15:28:56Z · @IrvingMg referenced in PR [#7938](https://github.com/kubernetes-sigs/kueue/pull/7938)
+
+### 2025-11-27T15:57:14Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7964#issuecomment-3586571475)
 
 /assign @sohankunkerkar
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-27T17:23:19Z
+- 2025-11-27T15:57:16Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-11-27T16:45:34Z · @sohankunkerkar referenced in PR [#7969](https://github.com/kubernetes-sigs/kueue/pull/7969)
+
+### 2025-11-27T17:23:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7964#issuecomment-3586860235)
 
 /kind flake
+
+- 2025-11-27T17:23:22Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-11-28T02:08:21Z · @k8s-ci-robot closed this (completed)

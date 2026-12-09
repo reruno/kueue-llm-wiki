@@ -1,33 +1,33 @@
-# Issue #8523: [Release-0.14 Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created with WorkloadPriorityClass should allow to update the workload priority in LeaderWorkerSet
-
-**Summary**: [Release-0.14 Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created with WorkloadPriorityClass should allow to update the workload priority in LeaderWorkerSet
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8523
-
-**Last updated**: 2026-01-12T19:35:44Z
-
+---
+kind: issue
+number: 8523
+title: "[Release-0.14 Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created with WorkloadPriorityClass should allow to update the workload priority in LeaderWorkerSet"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8523"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-10T15:41:06Z
+updated: 2026-01-12T19:35:44Z
+closed: 2026-01-12T19:35:43Z
+labels: ["kind/bug", "kind/failing-test"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: ["sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-10T15:41:06Z
-- **Updated**: 2026-01-12T19:35:44Z
-- **Closed**: 2026-01-12T19:35:43Z
-- **Labels**: `kind/bug`, `kind/failing-test`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 5
+# Issue #8523: [Release-0.14 Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created with WorkloadPriorityClass should allow to update the workload priority in LeaderWorkerSet
 
 ## Description
 
 /kind flake
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -66,38 +66,36 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-11T09:24:02Z
+- 2026-01-10T15:41:07Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-01-10T15:41:08Z · @k8s-ci-robot labels: added `kind/flake`
+- 2026-01-10T15:41:28Z · @mbobrovskyi referenced in PR [#8520](https://github.com/kubernetes-sigs/kueue/pull/8520)
+
+### 2026-01-11T09:24:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8523#issuecomment-3734294237)
 
 We are tracking and investigating the root casue in https://github.com/kubernetes-sigs/kueue/pull/8516
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-11T09:24:18Z
+### 2026-01-11T09:24:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8523#issuecomment-3734294434)
 
 /assign @sohankunkerkar
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-12T12:45:34Z
+- 2026-01-11T09:24:20Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-01-12T08:46:37Z · @mimowo referenced in PR [#8531](https://github.com/kubernetes-sigs/kueue/pull/8531)
+
+### 2026-01-12T12:45:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8523#issuecomment-3738384361)
 
 /remove-kind flake
 /kind failing-test
 As it fails consistently
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-12T19:35:38Z
+- 2026-01-12T12:45:37Z · @k8s-ci-robot labels: added `kind/failing-test`; removed `kind/flake`
+- 2026-01-12T12:51:28Z · @mimowo referenced in PR [#8541](https://github.com/kubernetes-sigs/kueue/pull/8541)
+
+### 2026-01-12T19:35:38Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8523#issuecomment-3740179987)
 
 /close
 as this is fixed in https://github.com/kubernetes-sigs/kueue/pull/8541
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-12T19:35:44Z
-
-@sohankunkerkar: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8523#issuecomment-3740179987):
-
->/close
->as this is fixed in https://github.com/kubernetes-sigs/kueue/pull/8541
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-12T19:35:43Z · @k8s-ci-robot closed this (completed)
+- 2026-01-12T19:35:44Z · @k8s-ci-robot (bot): @sohankunkerkar: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8523#issuecomment-3740180271)

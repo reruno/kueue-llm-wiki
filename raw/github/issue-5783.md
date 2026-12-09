@@ -1,23 +1,29 @@
-# Issue #5783: Add support for CronJob resources in Kueue Manifests
-
-**Summary**: Add support for CronJob resources in Kueue Manifests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5783
-
-**Last updated**: 2025-08-24T19:39:52Z
-
+---
+kind: issue
+number: 5783
+title: "Add support for CronJob resources in Kueue Manifests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5783"
+state: closed
+state_reason: completed
+author: "ighosh98"
+author_association: NONE
+created: 2025-06-26T18:56:32Z
+updated: 2025-08-24T19:39:52Z
+closed: 2025-08-24T19:39:52Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["ighosh98", "ishitachail", "kannon92", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ighosh98](https://github.com/ighosh98)
-- **Created**: 2025-06-26T18:56:32Z
-- **Updated**: 2025-08-24T19:39:52Z
-- **Closed**: 2025-08-24T19:39:52Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #5783: Add support for CronJob resources in Kueue Manifests
 
 ## Description
 
@@ -38,9 +44,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@ishitachail](https://github.com/ishitachail) — 2025-06-27T05:07:00Z
+- 2025-06-26T18:56:33Z · @ighosh98 labels: added `kind/feature`
+
+### 2025-06-27T05:07:00Z · @ishitachail commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5783#issuecomment-3011686281)
 
 While deploying the cronjob we were getting this error
  `Warning  FailedCreate  6s (x8 over 77s)  cronjob-controller  Error creating job: Internal error occurred: failed calling webhook "mjob.kb.io": failed to call webhook: Post "https://kueue-webhook-service.kueue-system.svc:443/mutate-batch-v1-job?timeout=10s": context deadline exceeded`
@@ -83,32 +91,19 @@ rules:
 ```
  _The kueue-manager-role needs get, list, and watch permissions on CronJobs within the batch API group._
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-27T06:16:40Z
+### 2025-06-27T06:16:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5783#issuecomment-3011808838)
 
 This looks like the issue https://github.com/kubernetes-sigs/kueue/issues/5235, it was already fixed and cherry-picked into [0.11.5](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.11.5 ), so please upgrade and verify. The fix is also part of the 0.12 release line.
 
-### Comment by [@ighosh98](https://github.com/ighosh98) — 2025-06-27T13:29:10Z
+### 2025-06-27T13:29:10Z · @ighosh98 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5783#issuecomment-3013097797)
 
 Thanks. We will try this out and update the thread
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-24T19:39:47Z
+### 2025-08-24T19:39:47Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5783#issuecomment-3218328593)
 
 I believe this is no longer relevant.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-24T19:39:52Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5783#issuecomment-3218328593):
-
->I believe this is no longer relevant.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-24T19:39:52Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5783#issuecomment-3218328645)
+- 2025-08-24T19:39:52Z · @k8s-ci-robot closed this (completed)

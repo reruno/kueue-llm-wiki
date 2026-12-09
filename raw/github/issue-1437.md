@@ -1,23 +1,29 @@
-# Issue #1437: Implement cache dump via signals
-
-**Summary**: Implement cache dump via signals
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1437
-
-**Last updated**: 2024-01-03T18:52:11Z
-
+---
+kind: issue
+number: 1437
+title: "Implement cache dump via signals"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1437"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-12-11T21:39:11Z
+updated: 2024-01-03T18:52:11Z
+closed: 2024-01-03T18:52:10Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["alculquicondor"]
+participants: ["alculquicondor", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1541]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-12-11T21:39:11Z
-- **Updated**: 2024-01-03T18:52:11Z
-- **Closed**: 2024-01-03T18:52:10Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor)
-- **Comments**: 4
+# Issue #1437: Implement cache dump via signals
 
 ## Description
 
@@ -41,28 +47,36 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-11T21:41:45Z
+- 2023-12-11T21:39:11Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-12-11T21:41:45Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1437#issuecomment-1850934447)
 
 Or we could maybe use the apiserver extension?
 But I'm not too eager to use this mechanism for debugging purposes, only for things that end-users might care about visualizing.
 
 wdyt @mimowo?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-12-12T11:04:41Z
+### 2023-12-12T11:04:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1437#issuecomment-1851819334)
 
 > Or we could maybe use the apiserver extension?
 > But I'm not too eager to use this mechanism for debugging purposes, only for things that end-users might care about visualizing.
 
 Yes, I prefer signals, at least as the first iteration. If we add the endpoint we commit to secure and maintain the endpoint, so substantially more work.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-12-13T08:52:21Z
+### 2023-12-13T08:52:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1437#issuecomment-1853501702)
 
 > Yes, I prefer signals, at least as the first iteration. If we add the endpoint we commit to secure and maintain the endpoint, so substantially more work.
 
 OTOH, the endpoint might be useful when there is no direct access to the VM running Kueue, so I don't hold a strong view.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-28T22:12:23Z
+- 2023-12-28T20:01:38Z · @alculquicondor referenced in PR [#1528](https://github.com/kubernetes-sigs/kueue/pull/1528)
+
+### 2023-12-28T22:12:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1437#issuecomment-1871534543)
 
 /assign @alculquicondor
+
+- 2023-12-28T22:12:25Z · @k8s-ci-robot assigned @alculquicondor
+- 2024-01-03T16:21:09Z · @alculquicondor referenced in PR [#1541](https://github.com/kubernetes-sigs/kueue/pull/1541)
+- 2024-01-03T18:52:11Z · @k8s-ci-robot closed this (completed)

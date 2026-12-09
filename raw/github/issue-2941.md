@@ -1,27 +1,31 @@
-# Issue #2941: Support Structured Parameters (DRA) in Kueue
-
-**Summary**: Support Structured Parameters (DRA) in Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2941
-
-**Last updated**: 2026-04-09T20:56:58Z
-
+---
+kind: issue
+number: 2941
+title: "Support Structured Parameters (DRA) in Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2941"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2024-08-30T13:51:42Z
+updated: 2026-04-09T20:56:58Z
+closed: 2026-04-09T20:56:57Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["kannon92", "alaypatel07"]
+participants: ["alaypatel07", "alculquicondor", "johnbelamaric", "kannon92", "tenzen-y"]
+mentioned: ["alaypatel07", "alculquicondor", "johnbelamaric", "kannon92", "pohly", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5873]
+reactions: 2
+comments: 31
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2024-08-30T13:51:42Z
-- **Updated**: 2026-04-09T20:56:58Z
-- **Closed**: 2026-04-09T20:56:57Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@kannon92](https://github.com/kannon92), [@alaypatel07](https://github.com/alaypatel07)
-- **Comments**: 31
+# Issue #2941: Support Structured Parameters (DRA) in Kueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Workloads should be able to use Resource Claims in their specs and Kueue should be aware of this when doing quota management.
@@ -37,9 +41,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-08-30T14:04:26Z
+- 2024-08-30T13:51:42Z · @kannon92 labels: added `kind/feature`
+
+### 2024-08-30T14:04:26Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2321370120)
 
 Hoping to maybe discuss first what has been done with DRA. I can help with a KEP once we have a path forward.
 
@@ -74,33 +80,35 @@ spec:
 
 Containers would now have a claim and the resourceClaimTemplate would dictate exactly what is being requested. It seems that there may be some indirection Kueue would need to take to support this.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-30T14:26:36Z
+### 2024-08-30T14:26:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2321434394)
 
 Nothing has been done for DRA :)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-30T14:26:58Z
+### 2024-08-30T14:26:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2321435627)
 
 The only other related issue is #1538
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-08-30T14:41:18Z
+### 2024-08-30T14:41:18Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2321476592)
 
 Okay. I'm going to spend some cycles thinking about this then.
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-30T16:43:02Z
+- 2024-08-30T14:41:20Z · @k8s-ci-robot assigned @kannon92
+
+### 2024-08-30T16:43:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2321943346)
 
 This looks great! 
 @kannon92 Which will you take the DRA? Classic DRA? or DRA with structured parameters?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-30T17:08:58Z
+### 2024-08-30T17:08:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322000012)
 
 Classic DRA is likely getting removed in the next few versions, so I wouldn't like to invest on it in Kueue.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-08-30T17:09:12Z
+### 2024-08-30T17:09:12Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322000300)
 
 Hey @tenzen-y. From the source (https://github.com/kubernetes/enhancements/issues/3063#issuecomment-2302065085), Classic DRA may be dropped in 1.32 so I will go with structured parameters
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-30T17:15:51Z
+### 2024-08-30T17:15:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322009645)
 
 I agree with you.
 In that case, we can somehow take the exact resource amount from the ResourceSlice object.
@@ -109,15 +117,17 @@ Although, we maybe want to tackle to handle ResourceSlice object as the separate
 It would be great if you could consider the future ResourceSlice collaboration in this design.
 In other words, I don't want to block the possibility of collaborating with Kueue and ResourceSlice with this ResourceClaim feature.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-08-30T17:17:13Z
+### 2024-08-30T17:17:13Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322011472)
 
 /retitle Support Structured Parameters (DRA) in Kueue
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-08-30T17:17:56Z
+- 2024-08-30T17:17:15Z · @k8s-ci-robot changed the title from "Support Resource Claims in Kueue"
+
+### 2024-08-30T17:17:56Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322012674)
 
 I think the API I use is what I need to research. Going to retitle as I don't have a clear direction yet.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-08-30T17:22:40Z
+### 2024-08-30T17:22:40Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322021196)
 
 So @tenzen-y you are saying that something like:
 
@@ -169,16 +179,16 @@ In this case, if a resourceClaimTemplate is using an allocationMode of ExactCoun
 
 @alculquicondor @tenzen-y I'm open to suggestions on how you want to tackle DRA support in Kueue. We could piece by piece it or we create a KEP walking through the different options?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-30T17:29:06Z
+### 2024-08-30T17:29:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322029271)
 
 cc @johnbelamaric @pohly
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-30T17:39:19Z
+### 2024-08-30T17:39:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2322043245)
 
 @kannon92 I'm not sure which approaches we should take here. I guess that DRA support is a big project, and we need to support all features step by step.
 So, we want to evaluate in the KEP which features are supported in which iteration.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-03T13:21:20Z
+### 2024-09-03T13:21:20Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2326513599)
 
 So I am not exactly sure what how we want to limit DRA claims in a ClusterQueue. I was thinking that we could add a counts to the claims but ResourceClaims are namespace scoped.
 
@@ -186,7 +196,9 @@ We could require that ResoureClaims that Kueue needs to be aware of in ClusterQu
 
 It does look like ResourceSlices are cluster scoped so that could be an option.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-24T15:35:06Z
+- 2024-09-16T20:30:37Z · @kannon92 referenced in PR [#3071](https://github.com/kubernetes-sigs/kueue/pull/3071)
+
+### 2024-09-24T15:35:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2371652658)
 
 > So I am not exactly sure what how we want to limit DRA claims in a ClusterQueue. I was thinking that we could add a counts to the claims but ResourceClaims are namespace scoped.
 > 
@@ -196,59 +208,28 @@ It does look like ResourceSlices are cluster scoped so that could be an option.
 
 That makes sense. Let's discuss it in the KEP.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-24T15:50:32Z
+### 2024-09-24T15:50:32Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2371688160)
 
 @tenzen-y I drafted the main idea I have in the KEP. We can defer those discussions to there for now on.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-23T16:02:54Z
+- 2024-12-23T16:02:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2559954042)
+- 2024-12-23T16:02:57Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-28T19:45:00Z
+### 2024-12-28T19:45:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2564416448)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-28T20:14:14Z
+- 2024-12-28T19:45:02Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-03-28T20:14:14Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2762353701)
+- 2025-03-28T20:14:16Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@johnbelamaric](https://github.com/johnbelamaric) — 2025-03-28T21:16:05Z
+### 2025-03-28T21:16:05Z · @johnbelamaric commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2762540241)
 
 /remove-lifecycle stale
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-10T16:23:23Z
+- 2025-03-28T21:16:12Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-04-10T16:23:23Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2794428774)
 
 /assign @alaypatel07 
 
@@ -256,98 +237,45 @@ I don't have much cycles to focus on this anymore but @alaypatel07 has volunteer
 
 Thank you @alaypatel07!
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-10T16:23:27Z
+- 2025-04-10T16:23:27Z · @k8s-ci-robot (bot): @kannon92: GitHub didn't allow me to assign the following users: alaypatel07. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented… · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2794428927)
 
-@kannon92: GitHub didn't allow me to assign the following users: alaypatel07.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2794428774):
-
->/assign @alaypatel07 
->
->I don't have much cycles to focus on this anymore but @alaypatel07 has volunteered to take this work on. 
->
->Thank you @alaypatel07!
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alaypatel07](https://github.com/alaypatel07) — 2025-04-11T21:44:04Z
+### 2025-04-11T21:44:04Z · @alaypatel07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-2798061544)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-10T21:45:47Z
+- 2025-04-11T21:44:06Z · @k8s-ci-robot assigned @alaypatel07
+- 2025-04-26T15:44:34Z · @kannon92 referenced in kubernetes/enhancements issue [#5291](https://github.com/kubernetes/enhancements/issues/5291)
+- 2025-05-02T19:55:54Z · @alaypatel07 referenced in PR [#5149](https://github.com/kubernetes-sigs/kueue/pull/5149)
+- 2025-05-02T20:22:37Z · @alaypatel07 referenced in PR [#5151](https://github.com/kubernetes-sigs/kueue/pull/5151)
+- 2025-06-23T09:37:35Z · @mimowo referenced in issue [#5713](https://github.com/kubernetes-sigs/kueue/issues/5713)
+- 2025-07-10T21:45:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-3059203916)
+- 2025-07-10T21:45:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-11T14:02:50Z
+### 2025-07-11T14:02:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-3062462909)
 
 /remove-lifecycle stale
 
-### Comment by [@alaypatel07](https://github.com/alaypatel07) — 2025-11-09T21:41:03Z
+- 2025-07-11T14:02:53Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-07T21:08:21Z · @kannon92 referenced in issue [#6498](https://github.com/kubernetes-sigs/kueue/issues/6498)
+- 2025-08-11T17:07:59Z · @alaypatel07 referenced in PR [#5873](https://github.com/kubernetes-sigs/kueue/pull/5873)
+- 2025-09-17T09:36:15Z · @k8s-ci-robot closed this (completed)
+
+### 2025-11-09T21:41:03Z · @alaypatel07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-3508862140)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-09T21:41:08Z
+- 2025-11-09T21:41:08Z · @k8s-ci-robot (bot): @alaypatel07: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-3508862191)
+- 2025-11-09T21:41:08Z · @k8s-ci-robot reopened this
+- 2026-02-07T22:18:18Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-3865635796)
+- 2026-02-07T22:18:21Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-@alaypatel07: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-3508862140):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-02-07T22:18:18Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-11T12:18:48Z
+### 2026-02-11T12:18:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-3884072580)
 
 /remove-lifecycle stale
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-04-09T20:56:50Z
+- 2026-02-11T12:18:50Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-04-09T20:56:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-4217426144)
 
 I don't know if we need to track this issue anymore.
 
@@ -355,20 +283,5 @@ DRA is in Kueue and work is ongoing to get this more stable.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-09T20:56:58Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-4217426144):
-
->I don't know if we need to track this issue anymore.
->
->DRA is in Kueue and work is ongoing to get this more stable.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-09T20:56:57Z · @k8s-ci-robot closed this (completed)
+- 2026-04-09T20:56:58Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2941#issuecomment-4217426738)

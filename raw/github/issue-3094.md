@@ -1,23 +1,29 @@
-# Issue #3094: [MultiKueue] AdmissionCheck conditions are confusing
-
-**Summary**: [MultiKueue] AdmissionCheck conditions are confusing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3094
-
-**Last updated**: 2024-10-22T15:54:53Z
-
+---
+kind: issue
+number: 3094
+title: "[MultiKueue] AdmissionCheck conditions are confusing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3094"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-19T12:45:37Z
+updated: 2024-10-22T15:54:53Z
+closed: 2024-10-22T15:54:53Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["alculquicondor", "mimowo", "mszadkow", "mwielgus", "mwysokin", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "mimowo", "mwielgus", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3254]
+reactions: 0
+comments: 36
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-19T12:45:37Z
-- **Updated**: 2024-10-22T15:54:53Z
-- **Closed**: 2024-10-22T15:54:53Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 36
+# Issue #3094: [MultiKueue] AdmissionCheck conditions are confusing
 
 ## Description
 
@@ -56,13 +62,17 @@ I propose to:
 - drop the conditions, and hard-code dependencies between built-in Admission checks, as suggested in the [comment](https://github.com/kubernetes-sigs/kueue/pull/1635#discussion_r1466659290). This approach will also let us easily implement https://github.com/kubernetes-sigs/kueue/issues/2021
 - move the user-facing configuration as part of the support for external Admission Checks (I can open a follow up issue for this)
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T12:46:04Z
+- 2024-09-19T12:45:37Z · @mimowo labels: added `kind/bug`
+
+### 2024-09-19T12:46:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2360891686)
 
 /cc @alculquicondor @tenzen-y @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T13:21:18Z
+- 2024-09-19T12:51:29Z · @mimowo referenced in issue [#3095](https://github.com/kubernetes-sigs/kueue/issues/3095)
+
+### 2024-09-19T13:21:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2360972013)
 
 Unfortunately, at this point, the conditions are not just about MK, there could be any (external) admission check that uses them.
 
@@ -70,7 +80,7 @@ Granted, the current messages read as if there is a problem, when there is none.
 
 Another question comes to mind: what if there is one admission check that is ok with flavor independence and one that is not? Wouldn't both try to change the condition, rendering it unusable?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T13:27:46Z
+### 2024-09-19T13:27:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2360989139)
 
 > Unfortunately, at this point, the conditions are not just about MK, there could be any (external) admission check that uses them.
 
@@ -80,13 +90,13 @@ Could we deprecate them, and drop as we move the API to Beta? I think it is ok a
 
 Exactly, this is what the user was concerned about -was searching if the CQ configuration is wrong being confused by the status, while the issue was with Kueue not restarted after JobSet install (another issue).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T13:29:01Z
+### 2024-09-19T13:29:01Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2360992163)
 
 > Another question comes to mind: what if there is one admission check that is ok with flavor independence and one that is not? Wouldn't both try to change the condition, rendering it unusable?
 
 Probably yes, but I haven't checked yet, can check, but kinda hoping we can drop them all together.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T13:29:40Z
+### 2024-09-19T13:29:40Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2360993674)
 
 > Could we deprecate them, and drop as we move the API to Beta? I think it is ok as Alpha API doesn't guarantee backwards compatibility.
 
@@ -94,7 +104,7 @@ The constants are in the beta API package though.
 
 Forgetting about backwards compatibility for a second: @trasc, could we move the conditions to the AdmissionCheckStatus instead?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T13:34:18Z
+### 2024-09-19T13:34:18Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361005564)
 
 > The constants are in the beta API package though.
 
@@ -104,7 +114,7 @@ Right, but even Beta does not need to be backwards-compatible if we have a justi
 
 On top of that, I highly doubt any users would want to use them outside of MultiKueue, and MK is still alpha as a feature.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-19T13:50:26Z
+### 2024-09-19T13:50:26Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361046555)
 
 > > Could we deprecate them, and drop as we move the API to Beta? I think it is ok as Alpha API doesn't guarantee backwards compatibility.
 > 
@@ -116,11 +126,11 @@ The intention with them (at least for SingleInstance) was to allow the cluster q
 
  (depending on when we do the AdmissionCheckStatus update we can also end up putting extra pressure on the scheduler to reserve quota just to be given back ).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T14:05:47Z
+### 2024-09-19T14:05:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361085501)
 
 /cc @mwielgus
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T14:20:56Z
+### 2024-09-19T14:20:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361132404)
 
 > Forgetting about backwards compatibility for a second: @trasc, could we move the conditions to the AdmissionCheckStatus instead?
 
@@ -130,11 +140,11 @@ It would relieve the confusion a bit, so +1 if we need to keep them in some form
 
 When the CQ is mis-configured already convey this information via the ClusterQueue "Active=False" condition reason (which is determined [here](https://github.com/kubernetes-sigs/kueue/blob/82b62260d6e12d4cd1dddbdc79af711da1b1dc73/pkg/cache/clusterqueue.go#L234), and currently redundant in case of mis-configuration. It would be nice to expand the human-readable message though [here](https://github.com/kubernetes-sigs/kueue/blob/82b62260d6e12d4cd1dddbdc79af711da1b1dc73/pkg/cache/clusterqueue.go#L259).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T14:25:54Z
+### 2024-09-19T14:25:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361148224)
 
 Opened https://github.com/kubernetes-sigs/kueue/issues/3099 to follow up on the discussion and improve debuggability.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T14:49:51Z
+### 2024-09-19T14:49:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361227695)
 
 > The intention with them (at least for SingleInstance) was to allow the cluster queue to detect the miss configuration and mark it'self as Inactive. We could in theory do it but I belive it's harder for the user to understand what is actually happening. The queue will look healthy but none of it's workload get admitted and need to check at least one workload to get the reason.
 
@@ -142,7 +152,7 @@ Just to make sure we are in the same page, I'm talking about https://kueue.sigs.
 
 The way I'm thinking about is that the AdmissionCheckStatus would have the `SingleInstanceInClusterQueue` and/or `FlavorIndependent`. Then, the ClusterQueues that use these admission checks could flip their "Active" condition based on them. So, there will still be a failure in the ClusterQueue status, but in the form of the Active condition being false.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-19T15:18:48Z
+### 2024-09-19T15:18:48Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361321446)
 
 > > The intention with them (at least for SingleInstance) was to allow the cluster queue to detect the miss configuration and mark it'self as Inactive. We could in theory do it but I belive it's harder for the user to understand what is actually happening. The queue will look healthy but none of it's workload get admitted and need to check at least one workload to get the reason.
 > 
@@ -152,26 +162,28 @@ The way I'm thinking about is that the AdmissionCheckStatus would have the `Sing
 
 Status not State :), they should be there, I think the description of the issue is wrong.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T15:35:39Z
+### 2024-09-19T15:35:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361361031)
 
 That is possible, I got the snippet from a confused user asking if this is indication of a problem and I assumed it is in CQ. I will double check and update the description
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T15:37:36Z
+### 2024-09-19T15:37:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361365503)
 
 I see, in that case, maybe the solution is simpler: instead of making it a "condition", they can be dedicated fields, maybe called "properties" or something along those lines.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-19T15:58:04Z
+### 2024-09-19T15:58:04Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361411755)
 
 Custom field was one of the proposals back then, but we chose the condition to avoid API changes.
 
 However if we have concensus, it sure can be done.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T16:08:36Z
+### 2024-09-19T16:08:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361436478)
 
 True, I remember some details.
 In any case, given customer feedback, I think it's valuable to transition to dedicated fields so that we can remove the confusing messages and have dedicated messages in the Active condition as https://github.com/kubernetes-sigs/kueue/issues/3099 suggests
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T16:25:14Z
+- 2024-09-19T16:19:57Z · @mimowo changed the title from "[MultiKueue] ClusterQueue conditions are confusing"
+
+### 2024-09-19T16:25:14Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361472758)
 
 Updated, these are AdmissionCheck status conditions. 
 
@@ -183,7 +195,7 @@ if we want to have the dependencies configurable I think we need some form of AP
 
 EDIT: conceptually, I think, the declarative API, would rather be on AdmissionCheck type (like MultiKueue) rather than on a concrete instance of AdmissionCheck. One place we could express this is a global configuration. Maybe there we could have some "properties" like `singleInstaceAdmissionCheckTypes []string`, or `flavorIndependentAdmissionCheckTypes []string` (names TBD).
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-19T16:34:10Z
+### 2024-09-19T16:34:10Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361515312)
 
 > I'm not sure the user wants to see the properties too. I think this was just redherring as it looks suspicious in the current form. IIRC they were introduced to provide a mechanism to express "don't set two instances of MultiKueue AC in a single CQ".
 
@@ -193,29 +205,29 @@ It was added to say "don't set two instances of  ACs managed by the same control
 
 It should be about the AC controller and we should add an API object containing this, it was also proposed and rejected one of the reason being the need of user configuration.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-19T16:39:46Z
+### 2024-09-19T16:39:46Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361543636)
 
 > It was added to say "don't set two instances of ACs managed by the same controller in a single CQ" and lately we have "don't set this AC at flavor level".
 
 Right, assuming we need to support the validation rule for custom admission checks. My suggestion is that we could start with support for built-in ACs, and support custom ones in the future KEP, where we plan it properly.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T16:57:29Z
+### 2024-09-19T16:57:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361652524)
 
 +1 on @mimowo as a lower effort solution (from a process' perspective)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-19T18:58:28Z
+### 2024-09-19T18:58:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361945012)
 
 > Right, assuming we need to support the validation rule for custom admission checks. My suggestion is that we could start with support for built-in ACs, and support custom ones in the future KEP, where we plan it properly.
 
 This evolving features step-by-step sound good to me. Anyway, explaining the step and planning in the KEP would be worth it.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-20T05:15:41Z
+### 2024-09-20T05:15:41Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2362842952)
 
 > Right, assuming we need to support the validation rule for custom admission checks. My suggestion is that we could start with support for built-in ACs, and support custom ones in the future KEP, where we plan it properly.
 
 In my opinion restricting the usage for a hard-coded list of built-in ACCs is a step back, I'd prefer to start a discussion around a list of  "proprieties" as mentioned here: https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2361365503 .
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-20T13:01:58Z
+### 2024-09-20T13:01:58Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2363687648)
 
 I believe we should proceed with deleting them for now, especially since, we remove them anyway in the ideal solution (replacing with the declarative API).
 
@@ -225,19 +237,21 @@ Therefore, I don't think we should block the graduation of MultiKueue on this. W
 
 Opened: https://github.com/kubernetes-sigs/kueue/issues/3106
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-20T13:51:56Z
+- 2024-09-20T13:17:13Z · @mimowo referenced in issue [#3106](https://github.com/kubernetes-sigs/kueue/issues/3106)
+
+### 2024-09-20T13:51:56Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2363793675)
 
 > I'm happy to open a dedicated issue to support some declarative API to drive validation rules for external controllers.
 
 Why should we have distinctive approaches for internal and external ACCs?
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-20T13:54:35Z
+### 2024-09-20T13:54:35Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2363799722)
 
 > Therefore, I don't think we should block the graduation of MultiKueue on this.
 
 This is not a MultiKueue problem is an AdmissionCheck one. (we should probably retitle the issue).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-20T14:09:05Z
+### 2024-09-20T14:09:05Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2363831102)
 
 > Why should we have distinctive approaches for internal and external ACCs?
 
@@ -249,11 +263,13 @@ Another differentiating factor is priority based on user feedback / requirements
 
 Is is only MultiKueue which uses them. The users reported the issue when experimenting with MultiKueue, I think it is fair to stay this way.
 
-### Comment by [@mwielgus](https://github.com/mwielgus) — 2024-09-23T12:01:21Z
+### 2024-09-23T12:01:21Z · @mwielgus commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2368010090)
 
 Today @mimowo spent 20 minutes explaining this thing too me. I finally got what was the point of the conditions, but i'm afraid the end user will have even bigger problems to understand them. Given that, I would suggest deprecation and removal of these conditions.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-26T06:38:31Z
+- 2024-09-26T06:23:35Z · @mimowo referenced in PR [#3127](https://github.com/kubernetes-sigs/kueue/pull/3127)
+
+### 2024-09-26T06:38:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2376059009)
 
 Another motivation to drop the condition noticed while working on the messages in https://github.com/kubernetes-sigs/kueue/pull/3127#discussion_r1775164411. I find it **very hard** to construct good, informative messages, with the current mechanism.
 
@@ -263,11 +279,11 @@ To move forward for dropping them I see two possibilities:
 
 While (2.) is backwards compatible, I’m leaning towards option (1.) because I believe it is highly unlikely anyone would use them by now. Second, they only support validation, so the happy path isn’t affected.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2024-09-27T09:02:09Z
+### 2024-09-27T09:02:09Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2378801627)
 
 @trasc I don't have a huge expertise in these area but both @mwielgus and @mimowo explained it to me and @alculquicondor seems to also be on-board so if my voice has any weight at all I'm +1 for what @mimowo's proposing.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-27T09:41:17Z
+### 2024-09-27T09:41:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2378875483)
 
 @mimowo I would recommend introducing the feature gate for those conditions. As the K8s deprecation guide, we need to provide the proper migration ways, and the AdmissionCheck API is assumed to be used by third-party AdmissionCheck controllers.
 
@@ -275,7 +291,7 @@ So, my recommendation to mitigate the painful points for the existing users is t
 
 For example, we keep the feature gate for a while like a year, or bump AdmissionCheck API version to v1beta2.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-27T09:51:34Z
+### 2024-09-27T09:51:34Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2378893882)
 
 @tenzen-y IIUC the approach (3.) you are suggesting is to introduce a feature gate which controls the logic for the conditions: adding them and supporting, disabled by default and deprecated.  I think we could drop the feature gate regardless of moving to v1beta2, because the conditions don't impact the schema, so we could say "drop the feature gate in 0.10 or 0.11, or so).
 
@@ -283,7 +299,7 @@ EDIT: the release note could say: "ACTION REQUIRED: the Admission check status c
 
 This sounds very reasonable to me, for me this is equally preferred as (1.). Let's hear what others think.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-09-27T09:57:03Z
+### 2024-09-27T09:57:03Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2378903813)
 
 If the rephrase of the conditions messages it not sufficient we could:
 
@@ -296,21 +312,26 @@ In a follow-up:
 2. Deprecate the conditions based approach.
 3. Migrate MultiKueue to the new approach and drop the hard-coded MultiKueue part from cache.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-27T10:55:08Z
+### 2024-09-27T10:55:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2379004887)
 
 > @tenzen-y IIUC the approach (3.) you are suggesting is to introduce a feature gate which controls the logic for the conditions: adding them and supporting, disabled by default and deprecated. I think we could drop the feature gate regardless of moving to v1beta2, because the conditions don't impact the schema, so we could say "drop the feature gate in 0.10 or 0.11, or so).
 
 Yes, that is what I wanted to say. Thank you for expanding. It might be better to deprecate and disable it by default in v0.9 and then completely remove it in v0.10.0. Considering planning to release v0.9 in October, we can give them a reprieve for 5 or 6 months (about half a year). WDYT?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-27T10:57:11Z
+### 2024-09-27T10:57:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2379008240)
 
 If we decide to release v0.10 more early, we want to postpone the removal of the feature to v0.11.0 so that we can give them a reprieve for half a year.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-27T11:00:52Z
+### 2024-09-27T11:00:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2379014353)
 
 sgtm
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-10-11T10:34:30Z
+- 2024-10-07T07:34:33Z · @mimowo referenced in issue [#3192](https://github.com/kubernetes-sigs/kueue/issues/3192)
 
+### 2024-10-11T10:34:30Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3094#issuecomment-2407126380)
 
 /assign
+
+- 2024-10-11T10:34:32Z · @k8s-ci-robot assigned @mszadkow
+- 2024-10-18T10:36:15Z · @mszadkow referenced in PR [#3254](https://github.com/kubernetes-sigs/kueue/pull/3254)
+- 2024-10-22T15:54:53Z · @k8s-ci-robot closed this (completed)

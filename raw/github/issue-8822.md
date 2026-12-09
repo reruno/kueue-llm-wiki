@@ -1,23 +1,29 @@
-# Issue #8822: [flaky test] Scheduler when ClusterQueue head has inadmissible workload workload which fits behind ClusterQueue head is able to admit
-
-**Summary**: [flaky test] Scheduler when ClusterQueue head has inadmissible workload workload which fits behind ClusterQueue head is able to admit
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8822
-
-**Last updated**: 2026-01-27T16:29:55Z
-
+---
+kind: issue
+number: 8822
+title: "[flaky test] Scheduler when ClusterQueue head has inadmissible workload workload which fits behind ClusterQueue head is able to admit"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8822"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-27T14:32:01Z
+updated: 2026-01-27T16:29:55Z
+closed: 2026-01-27T16:29:55Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "mimowo", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8825]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-27T14:32:01Z
-- **Updated**: 2026-01-27T16:29:55Z
-- **Closed**: 2026-01-27T16:29:55Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 3
+# Issue #8822: [flaky test] Scheduler when ClusterQueue head has inadmissible workload workload which fits behind ClusterQueue head is able to admit
 
 ## Description
 
@@ -47,16 +53,22 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T14:32:26Z
+- 2026-01-27T14:32:02Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-01-27T14:32:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8822#issuecomment-3805557932)
 
 cc @sohankunkerkar @mbobrovskyi  it looks similar to the recenly fixed bug
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-27T15:07:35Z
+### 2026-01-27T15:07:35Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8822#issuecomment-3805745582)
 
 @mimowo Yup, we need a similar fix for that test too.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-27T15:07:40Z
+### 2026-01-27T15:07:40Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8822#issuecomment-3805746029)
 
 /assign
+
+- 2026-01-27T15:07:42Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-01-27T16:10:37Z · @sohankunkerkar referenced in PR [#8825](https://github.com/kubernetes-sigs/kueue/pull/8825)
+- 2026-01-27T16:29:55Z · @k8s-ci-robot closed this (completed)

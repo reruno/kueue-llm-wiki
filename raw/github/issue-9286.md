@@ -1,31 +1,31 @@
-# Issue #9286: test-tas-e2e command doesn't work well
-
-**Summary**: test-tas-e2e command doesn't work well
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9286
-
-**Last updated**: 2026-02-16T15:22:37Z
-
+---
+kind: issue
+number: 9286
+title: "test-tas-e2e command doesn't work well"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9286"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-02-16T13:32:14Z
+updated: 2026-02-16T15:22:37Z
+closed: 2026-02-16T15:22:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-02-16T13:32:14Z
-- **Updated**: 2026-02-16T15:22:37Z
-- **Closed**: 2026-02-16T15:22:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #9286: test-tas-e2e command doesn't work well
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I executed `make kind-image-build test-tas-e2e`, but no valid kueue-controller-manager started.
@@ -118,24 +118,26 @@ metadata:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-16T13:33:33Z
+- 2026-02-16T13:32:16Z · @tenzen-y labels: added `kind/bug`
+
+### 2026-02-16T13:33:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9286#issuecomment-3908529999)
 
 @mbobrovskyi @vladikkuzn Have you seen recently if `test-tas-e2e` works correctly?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-16T13:41:20Z
+### 2026-02-16T13:41:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9286#issuecomment-3908564894)
 
 Hm, this worked well for me something like 10 days ago, not sure if broke recently.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-16T13:49:37Z
+### 2026-02-16T13:49:37Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9286#issuecomment-3908600434)
 
 > Hm, this worked well for me something like 10 days ago, not sure if broke recently.
 
 I'm not sure if this problem is a platform (MacOS) specific one.
 IIRC, your development platform is Linux-based.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-16T15:22:25Z
+### 2026-02-16T15:22:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9286#issuecomment-3909057277)
 
 I found the root cause.
 My Docker Desktop VM volume is almost occupied, then failed to load the latest kueue-controller-manager image, then the outdated version is used during tests.
@@ -145,21 +147,9 @@ The curious thing is the reason why loading errors don't happen.
 
 Anyway, let's close this issue. Thank you for taking care of this.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-16T15:22:31Z
+### 2026-02-16T15:22:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9286#issuecomment-3909057790)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-16T15:22:37Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9286#issuecomment-3909057790):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-16T15:22:36Z · @k8s-ci-robot closed this (completed)
+- 2026-02-16T15:22:37Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9286#issuecomment-3909058293)

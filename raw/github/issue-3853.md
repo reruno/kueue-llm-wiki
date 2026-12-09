@@ -1,27 +1,31 @@
-# Issue #3853: Add kueue-viz templates in helm charts
-
-**Summary**: Add kueue-viz templates in helm charts
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3853
-
-**Last updated**: 2025-02-25T12:44:31Z
-
+---
+kind: issue
+number: 3853
+title: "Add kueue-viz templates in helm charts"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3853"
+state: closed
+state_reason: completed
+author: akram
+author_association: MEMBER
+created: 2024-12-16T08:25:03Z
+updated: 2025-02-25T12:44:31Z
+closed: 2025-02-25T12:44:31Z
+labels: ["kind/feature", "area/dashboard"]
+milestone: null
+assignees: []
+participants: ["akram", "mimowo"]
+mentioned: ["akram", "mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3852]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@akram](https://github.com/akram)
-- **Created**: 2024-12-16T08:25:03Z
-- **Updated**: 2025-02-25T12:44:31Z
-- **Closed**: 2025-02-25T12:44:31Z
-- **Labels**: `kind/feature`, `area/dashboard`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #3853: Add kueue-viz templates in helm charts
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Installation of kueue-viz dashboard using kueue
@@ -43,9 +47,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@akram](https://github.com/akram) — 2024-12-16T08:27:07Z
+- 2024-12-16T08:25:03Z · @akram labels: added `kind/feature`
+
+### 2024-12-16T08:27:07Z · @akram commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3853#issuecomment-2544904260)
 
 Hi @mimowo and @mbobrovskyi 
 
@@ -56,14 +62,14 @@ Also I wanted to discuss the location of the charts: should it be placed under `
 
 wdyt ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-16T08:44:47Z
+### 2024-12-16T08:44:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3853#issuecomment-2544948693)
 
 Thanks @akram . 
 1. is the dashboard to be running as a separate Pod or a container in Kueue? What are the pros and cons?
 2. I would like to see the kueue-viz config [here](https://github.com/kubernetes-sigs/kueue/tree/main/config) first, then derive the helm charts based on the configs (this is the approach we do for prometheus or visibility API)
 3. I'm fine either dedicated charts or opt-in under kueue - we are going to move the project eventually out of experimental anyway, so the question is how it is easier to develop. We can say in the charts that the opt-in flag enables an experimental feature.
 
-### Comment by [@akram](https://github.com/akram) — 2024-12-16T17:33:31Z
+### 2024-12-16T17:33:31Z · @akram commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3853#issuecomment-2546238335)
 
 @mimowo 
 
@@ -71,7 +77,9 @@ Thanks @akram .
 2. ok, noted; I didn't see it; I will follow that path then to have the same approach as for prometheus.
 3. let's keep it here then and have an opt-in flag.
 
-### Comment by [@akram](https://github.com/akram) — 2024-12-18T12:47:14Z
+- 2024-12-18T10:41:29Z · @akram referenced in PR [#3852](https://github.com/kubernetes-sigs/kueue/pull/3852)
+
+### 2024-12-18T12:47:14Z · @akram commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3853#issuecomment-2551237717)
 
 > @mimowo
 > 
@@ -85,12 +93,15 @@ When community adoption gets better, I think, we can work in rationalising the p
 
 Regarding some other pros/cons: having them in the same pod may tighten coupling of the dashboard and core kueue. At some points, this is a pro, but in the early stages of the component, that could reduce velocity.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-18T12:58:57Z
+### 2024-12-18T12:58:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3853#issuecomment-2551261549)
 
 @akram thank you for the deep responses!
 
 I'm perfectly ok with separate pods for frontent and backend - separate from the main Kueue. All the argumentation sgtm.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-24T11:34:36Z
+### 2025-01-24T11:34:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3853#issuecomment-2612309436)
 
 /kind dashboard
+
+- 2025-01-24T11:34:38Z · @k8s-ci-robot labels: added `area/dashboard`
+- 2025-02-25T12:44:31Z · @k8s-ci-robot closed this (completed)

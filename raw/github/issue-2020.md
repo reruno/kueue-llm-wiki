@@ -1,23 +1,29 @@
-# Issue #2020: [Flaky] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads
-
-**Summary**: [Flaky] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2020
-
-**Last updated**: 2024-04-26T10:11:30Z
-
+---
+kind: issue
+number: 2020
+title: "[Flaky] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2020"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-04-19T13:28:05Z
+updated: 2024-04-26T10:11:30Z
+closed: 2024-04-26T10:11:30Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["alculquicondor", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2061]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-04-19T13:28:05Z
-- **Updated**: 2024-04-26T10:11:30Z
-- **Closed**: 2024-04-26T10:11:30Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 1
+# Issue #2020: [Flaky] Preemption In a cohort with StrictFIFO Should reclaim from cohort even if another CQ has pending workloads
 
 ## Description
 
@@ -62,9 +68,16 @@ I think I saw it again in a different PR as well.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-25T07:28:13Z
+- 2024-04-19T13:28:05Z · @alculquicondor labels: added `kind/bug`
+- 2024-04-19T14:37:38Z · @alculquicondor referenced in PR [#2002](https://github.com/kubernetes-sigs/kueue/pull/2002)
+
+### 2024-04-25T07:28:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2020#issuecomment-2076546405)
 
 /assign
 I have a local repro. It seems only a test issue.
+
+- 2024-04-25T07:28:16Z · @k8s-ci-robot assigned @mimowo
+- 2024-04-25T07:58:32Z · @mimowo referenced in PR [#2061](https://github.com/kubernetes-sigs/kueue/pull/2061)
+- 2024-04-26T10:11:30Z · @k8s-ci-robot closed this (completed)

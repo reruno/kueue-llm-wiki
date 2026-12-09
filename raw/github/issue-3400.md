@@ -1,23 +1,29 @@
-# Issue #3400: POD NodeSelector is not always consistent with their MPIJob node selector
-
-**Summary**: POD NodeSelector is not always consistent with their MPIJob node selector
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3400
-
-**Last updated**: 2026-02-17T12:34:40Z
-
+---
+kind: issue
+number: 3400
+title: "POD NodeSelector is not always consistent with their MPIJob node selector"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3400"
+state: closed
+state_reason: completed
+author: "GonzaloSaez"
+author_association: NONE
+created: 2024-10-31T12:47:32Z
+updated: 2026-02-17T12:34:40Z
+closed: 2026-02-17T12:34:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["GonzaloSaez", "mimowo", "tenzen-y"]
+mentioned: ["gonzalosaez", "mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 21
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@GonzaloSaez](https://github.com/GonzaloSaez)
-- **Created**: 2024-10-31T12:47:32Z
-- **Updated**: 2026-02-17T12:34:40Z
-- **Closed**: 2026-02-17T12:34:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 21
+# Issue #3400: POD NodeSelector is not always consistent with their MPIJob node selector
 
 ## Description
 
@@ -160,177 +166,72 @@ spec:
                   memory: 3Gi
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@GonzaloSaez](https://github.com/GonzaloSaez) — 2024-10-31T16:31:11Z
+- 2024-10-31T12:47:32Z · @GonzaloSaez labels: added `kind/bug`
+
+### 2024-10-31T16:31:11Z · @GonzaloSaez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2450314736)
 
 I think this happens because the launcher job does not get the nodeselector that kueue is adding to the podset. So only the worker replicas get the correct NodeSelector
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-04T07:45:35Z
+### 2024-11-04T07:45:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2454014975)
 
 @GonzaloSaez thank you for the report - this clearly looks like a bug, does it only happen if you use AdmissionChecks, or is independent of that? Let us also know if you suspect where is the bug, and feel free to propose a fix.
 
 cc @tenzen-y @mbobrovskyi 
 who also may have some familiarity / insights where is the issue.
 
-### Comment by [@GonzaloSaez](https://github.com/GonzaloSaez) — 2024-11-04T08:24:49Z
+### 2024-11-04T08:24:49Z · @GonzaloSaez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2454076582)
 
 @mimowo I think https://github.com/kubeflow/mpi-operator/pull/670 sould fix it. That said, there are more open questions regarding NodeSelectors changing after a job is suspended (i.e. the need to change more internals of the MPIOperator launcher job in case the NodeSelector or other details change). Given that this seems related more to mpi-operator than kueue, should we consider closing this?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-04T08:32:58Z
+### 2024-11-04T08:32:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2454092367)
 
 I see, thanks for explaining and driving the fix. I think we may actually consider e2e tests for mpi-job in Kueue to cover such critical aspects of the integration. WDYT @tenzen-y ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-08T11:43:53Z
+### 2024-11-08T11:43:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2464516432)
 
 FYI for some more context this also has slack discussion: https://kubernetes.slack.com/archives/C032ZE66A2X/p1730369507818399
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-02-06T12:17:04Z
+- 2024-11-08T11:44:35Z · @mimowo referenced in kubeflow/mpi-operator PR [#670](https://github.com/kubeflow/mpi-operator/pull/670)
+- 2025-02-06T12:17:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2639667795)
+- 2025-02-06T12:17:07Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-06T12:23:24Z
+### 2025-02-06T12:23:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2639682039)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-07T12:29:19Z
+- 2025-02-06T12:23:26Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-05-07T12:29:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2858397401)
+- 2025-05-07T12:29:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-06-06T13:19:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-2949253273)
+- 2025-06-06T13:19:08Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-07-06T14:00:42Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3041688406)
+- 2025-07-06T14:00:47Z · @k8s-ci-robot closed this (not_planned)
+- 2025-07-06T14:00:48Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3041688743)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-06T13:19:06Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-06T14:00:42Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-06T14:00:48Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3041688406):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-08T16:42:44Z
+### 2026-01-08T16:42:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3724722922)
 
 /reopen
 
 Recently, I have still seeing this problem. Even when the Kueue flavor assigner assigns nodeSelector to MPIJob, those scheduling directives occasionally are not propagated to the Launcher Job.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-08T16:42:49Z
+- 2026-01-08T16:42:48Z · @k8s-ci-robot reopened this
+- 2026-01-08T16:42:49Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3724723226)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3724722922):
-
->/reopen
->
->Recently, I have still seeing this problem. Even when the Kueue flavor assigner assigns nodeSelector to MPIJob, those scheduling directives occasionally are not propagated to the Launcher Job.
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-08T16:43:12Z
+### 2026-01-08T16:43:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3724724633)
 
 /remove-lifecycle rotten
 
-### Comment by [@GonzaloSaez](https://github.com/GonzaloSaez) — 2026-01-09T07:59:09Z
+- 2026-01-08T16:43:14Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2026-01-09T07:59:09Z · @GonzaloSaez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3727622039)
 
 @tenzen-y are you okay with https://github.com/kubeflow/mpi-operator/pull/670 to fix this issue? It won't fix the issue entirely if the job gets rescheduled in a different node after preemption or node failure but I don't know if we fully care about that scenario?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-14T22:36:28Z
+- 2026-02-14T22:01:47Z · @tenzen-y referenced in issue [#8635](https://github.com/kubernetes-sigs/kueue/issues/8635)
+
+### 2026-02-14T22:36:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3902699201)
 
 > [@tenzen-y](https://github.com/tenzen-y) are you okay with [kubeflow/mpi-operator#670](https://github.com/kubeflow/mpi-operator/pull/670) to fix this issue? It won't fix the issue entirely if the job gets rescheduled in a different node after preemption or node failure but I don't know if we fully care about that scenario?
 
@@ -344,7 +245,7 @@ Let me summarize what happened when I intersected with Kueue at that time.
 4. MPI Operator: Just resume the Launcher batch/v1 Job and ignore PodSpec update as I described in https://github.com/kubeflow/mpi-operator/issues/770
 5. Created Launcher Pods via batch/v1 Job has an inaccurate PodSpec.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-14T22:41:35Z
+### 2026-02-14T22:41:35Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3902711922)
 
 OTOH, your approach (https://github.com/kubernetes-sigs/kueue/issues/3400) is just postponing the Launcher batch/v1 Job creation to after resume.
 
@@ -358,29 +259,19 @@ My approach could avoid breaking changes and keep consistency between JobSet and
 
 Otherwise, I can handle that and fix it as soon as possible.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-16T15:47:54Z
+### 2026-02-16T15:47:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3909194481)
 
 @GonzaloSaez took https://github.com/kubeflow/mpi-operator/issues/770, then is working on https://github.com/kubeflow/mpi-operator/pull/772 (thank you!)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-17T12:34:29Z
+### 2026-02-17T12:34:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3914468490)
 
 This issue is fixed by https://github.com/kubeflow/mpi-operator/pull/772.
 @GonzaloSaez Thank you for working this harder. If you see additional issues, please let us know even mpi-operator or kueue side.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-17T12:34:34Z
+### 2026-02-17T12:34:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3914468840)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-17T12:34:40Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3914468840):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-17T12:34:39Z · @k8s-ci-robot closed this (completed)
+- 2026-02-17T12:34:40Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3400#issuecomment-3914469271)
+- 2026-02-17T19:57:49Z · @tenzen-y referenced in PR [#9330](https://github.com/kubernetes-sigs/kueue/pull/9330)

@@ -1,23 +1,29 @@
-# Issue #2260: MPIJobs can't run with ProvisioningRequest with DWS
-
-**Summary**: MPIJobs can't run with ProvisioningRequest with DWS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2260
-
-**Last updated**: 2024-05-27T06:52:34Z
-
+---
+kind: issue
+number: 2260
+title: "MPIJobs can't run with ProvisioningRequest with DWS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2260"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-22T17:20:59Z
+updated: 2024-05-27T06:52:34Z
+closed: 2024-05-27T06:52:34Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "tenzen-y", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2265]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-22T17:20:59Z
-- **Updated**: 2024-05-27T06:52:34Z
-- **Closed**: 2024-05-27T06:52:34Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 5
+# Issue #2260: MPIJobs can't run with ProvisioningRequest with DWS
 
 ## Description
 
@@ -60,26 +66,36 @@ Validation should pass for cases where `podSetUpdates` has less elements than `.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-22T17:21:06Z
+- 2024-05-22T17:20:59Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-05-22T17:21:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2260#issuecomment-2125371401)
 
 /assign @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-22T17:47:03Z
+- 2024-05-22T17:21:08Z · @k8s-ci-robot assigned @trasc
+
+### 2024-05-22T17:47:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2260#issuecomment-2125414898)
 
 /priority important-soon
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-24T18:38:35Z
+- 2024-05-22T17:47:05Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2024-05-23T10:38:09Z · @trasc referenced in PR [#2265](https://github.com/kubernetes-sigs/kueue/pull/2265)
+- 2024-05-24T17:57:58Z · @alculquicondor referenced in issue [#2231](https://github.com/kubernetes-sigs/kueue/issues/2231)
+
+### 2024-05-24T18:38:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2260#issuecomment-2130149077)
 
 If you get this issue from your customers, I think you can tell them `runLauncherAsWorker` as a temporary fix.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-24T19:47:37Z
+### 2024-05-24T19:47:37Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2260#issuecomment-2130254877)
 
 That won't work either. Currently ProvisioningRequest only supports one podset.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-24T19:50:49Z
+### 2024-05-24T19:50:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2260#issuecomment-2130258153)
 
 > That won't work either. Currently ProvisioningRequest only supports one podset.
 
 Oh, I see...
+
+- 2024-05-27T06:52:34Z · @k8s-ci-robot closed this (completed)

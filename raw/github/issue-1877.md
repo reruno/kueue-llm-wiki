@@ -1,27 +1,31 @@
-# Issue #1877: I'm confused. Why can't we switch from StrictFifo to BestEffortFiFo, or from BestEffortFiFo to StrictFifo for a clusterQueue that's in use?
-
-**Summary**: I'm confused. Why can't we switch from StrictFifo to BestEffortFiFo, or from BestEffortFiFo to StrictFifo for a clusterQueue that's in use?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1877
-
-**Last updated**: 2024-03-21T13:12:23Z
-
+---
+kind: issue
+number: 1877
+title: "I'm confused. Why can't we switch from StrictFifo to BestEffortFiFo, or from BestEffortFiFo to StrictFifo for a clusterQueue that's in use?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1877"
+state: closed
+state_reason: completed
+author: fjding
+author_association: CONTRIBUTOR
+created: 2024-03-21T12:48:44Z
+updated: 2024-03-21T13:12:23Z
+closed: 2024-03-21T13:12:21Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "fjding"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@fjding](https://github.com/fjding)
-- **Created**: 2024-03-21T12:48:44Z
-- **Updated**: 2024-03-21T13:12:23Z
-- **Closed**: 2024-03-21T13:12:21Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #1877: I'm confused. Why can't we switch from StrictFifo to BestEffortFiFo, or from BestEffortFiFo to StrictFifo for a clusterQueue that's in use?
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -37,26 +41,16 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-21T13:12:18Z
+- 2024-03-21T12:48:44Z · @fjding labels: added `kind/feature`
+- 2024-03-21T12:49:05Z · @fjding changed the title from "I'm a bit confused. Why can't we switch from StrictFifo to BestEffortFiFo, or from BestEffortFiFo to StrictFifo for a clusterQueue that's in use?"
+
+### 2024-03-21T13:12:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1877#issuecomment-2012260630)
 
 /close
 
 Duplicate of #1873
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-21T13:12:22Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1877#issuecomment-2012260630):
-
->/close
->
->Duplicate of #1873
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-03-21T13:12:21Z · @k8s-ci-robot closed this (completed)
+- 2024-03-21T13:12:22Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1877#issuecomment-2012260766)

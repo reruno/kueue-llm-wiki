@@ -1,27 +1,31 @@
-# Issue #4403: Execution was mistyped as Exexcution
-
-**Summary**: Execution was mistyped as Exexcution
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4403
-
-**Last updated**: 2025-02-27T17:27:24Z
-
+---
+kind: issue
+number: 4403
+title: "Execution was mistyped as Exexcution"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4403"
+state: closed
+state_reason: completed
+author: arueth
+author_association: NONE
+created: 2025-02-25T20:44:19Z
+updated: 2025-02-27T17:27:24Z
+closed: 2025-02-25T20:48:15Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["arueth", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@arueth](https://github.com/arueth)
-- **Created**: 2025-02-25T20:44:19Z
-- **Updated**: 2025-02-27T17:27:24Z
-- **Closed**: 2025-02-25T20:48:15Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #4403: Execution was mistyped as Exexcution
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -32,38 +36,28 @@ https://github.com/search?q=repo%3Akubernetes-sigs%2Fkueue%20Exexcution&type=cod
 
 It breaks spell checkers.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-25T20:48:05Z
+- 2025-02-25T20:44:19Z · @arueth labels: added `kind/cleanup`
+
+### 2025-02-25T20:48:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4403#issuecomment-2683250036)
 
 Yeah we observed that, but we can not fix it since fixing typo break backward compatibility, which means existing Workloads are broken in the cluster.
 
 https://github.com/kubernetes-sigs/kueue/pull/4297
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-25T20:48:11Z
+### 2025-02-25T20:48:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4403#issuecomment-2683250228)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-02-25T20:48:16Z
+- 2025-02-25T20:48:15Z · @k8s-ci-robot closed this (completed)
+- 2025-02-25T20:48:16Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4403#issuecomment-2683250367)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4403#issuecomment-2683250228):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@arueth](https://github.com/arueth) — 2025-02-27T17:14:00Z
+### 2025-02-27T17:14:00Z · @arueth commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4403#issuecomment-2688601996)
 
 It might be worth implementing a spell check action to prevent this in the future. I've noticed there are a number of misspellings throughout the repo.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-27T17:27:22Z
+### 2025-02-27T17:27:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4403#issuecomment-2688632962)
 
 > It might be worth implementing a spell check action to prevent this in the future. I've noticed there are a number of misspellings throughout the repo.
 

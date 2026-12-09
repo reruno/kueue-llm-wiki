@@ -1,27 +1,31 @@
-# Issue #611: Resync  the workload resource values upon  LimitRange changes
-
-**Summary**: Resync  the workload resource values upon  LimitRange changes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/611
-
-**Last updated**: 2023-03-23T16:02:34Z
-
+---
+kind: issue
+number: 611
+title: "Resync  the workload resource values upon  LimitRange changes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/611"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2023-03-07T07:39:43Z
+updated: 2023-03-23T16:02:34Z
+closed: 2023-03-23T16:02:34Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kerthcet", "mimowo", "trasc"]
+mentioned: ["alculquicondor", "kerthcet", "mimowo", "mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [653]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2023-03-07T07:39:43Z
-- **Updated**: 2023-03-23T16:02:34Z
-- **Closed**: 2023-03-23T16:02:34Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #611: Resync  the workload resource values upon  LimitRange changes
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 This is a  followup of #541 with the purpose of  deciding on a way to recompute the resource values of a workload in case the cluster/namespaces LimitRanges change during the waiting time of a workload.
@@ -57,9 +61,12 @@ The artifacts should be linked in subsequent comments.
 
 cc: @alculquicondor , @mwielgus
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-07T14:43:08Z
+- 2023-03-07T07:39:43Z · @trasc labels: added `kind/feature`
+- 2023-03-07T07:42:19Z · @trasc referenced in PR [#600](https://github.com/kubernetes-sigs/kueue/pull/600)
+
+### 2023-03-07T14:43:08Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1458295397)
 
 1. I like the idea of having a permanent record of the initial requests. We can keep the initial requests in the PodTemplate untouched and add a field that summarizes the total requests for all the containers in a PodSet. Then the workload controller can monitor changes in the LimitRanges, while the Job controllers can monitor changes in the PodTemplate with a simple equality check. The summary could also simplify live debugging, instead of SREs having to manually add up all requests to understand what's going on.
 2. This is the least desirable idea of the three.
@@ -67,18 +74,18 @@ cc: @alculquicondor , @mwielgus
 
 cc @kerthcet @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-03-09T13:41:09Z
+### 2023-03-09T13:41:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1462089902)
 
 I prefer 1. Two thougts:
 - IIUC, it will also make the logic around workload - job equivalence simpler, which was a source of existing bugs: https://github.com/kubernetes-sigs/kueue/pull/597. 
 - I wouldn't consider the API change an important **Con** since the workload's API is generally a technical detail hidden from users.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-09T15:28:40Z
+### 2023-03-09T15:28:40Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1462253366)
 
 +1
 I wonder if we can store the calculated usage in `.status`. I am not sure if we can mutate the status from a webhook for the spec. If we can't, I don't think it's too bad to store it in the spec.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-03-10T04:29:37Z
+### 2023-03-10T04:29:37Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1463236862)
 
 Considering created pods will not be affected with LimitRange, prefer to handle this simply unless we get more feedbacks or requirements:
 - when workloads admitted, we'll ignore the update with LimitRange
@@ -88,7 +95,7 @@ A special case is that when workloads admitted but the job pending to be unsuspe
 
 Treat this as opt-4?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-10T13:40:25Z
+### 2023-03-10T13:40:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1463819081)
 
 Yes, in general we need to ignore changes in LimitRange after the workload is admitted. We might still get cases where the pods don't match the calculated requests, but we can ignore that for now assuming LimitRanges aren't supposed to change often.
 
@@ -96,18 +103,22 @@ Yes, in general we need to ignore changes in LimitRange after the workload is ad
 
 Yes, that is the point of the proposal. The question is how do we detect the changes without having to look at the original object (Job, MPIJob). If we have to look at the original object, every job-controller implementation has to implement watching LimitRanges. If, instead, we just store the original requests in Workload, we only need to do the checks for LimitRanges in one place: the workload-controller. The rest of the controllers just have to do a simple semantic equality check.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-03-15T09:44:56Z
+### 2023-03-15T09:44:56Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1469678693)
 
 > The rest of the controllers just have to do a simple semantic equality check.
 
 Yes, this is what came to my mind first.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-15T13:39:28Z
+### 2023-03-15T13:39:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1470029495)
 
 awesome, we are all in agreement.
 
 When you have a chance, PTAL at the WIP https://github.com/kubernetes-sigs/kueue/pull/600
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-03-18T06:34:27Z
+### 2023-03-18T06:34:27Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/611#issuecomment-1474748693)
 
 /asign
+
+- 2023-03-18T06:43:21Z · @trasc referenced in issue [#541](https://github.com/kubernetes-sigs/kueue/issues/541)
+- 2023-03-20T13:16:39Z · @trasc referenced in PR [#653](https://github.com/kubernetes-sigs/kueue/pull/653)
+- 2023-03-23T16:02:35Z · @k8s-ci-robot closed this (completed)

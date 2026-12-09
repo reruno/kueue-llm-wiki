@@ -1,27 +1,31 @@
-# Issue #7610: Automate default LocalQueue creation based on ClusterQueue namespaceSelector
-
-**Summary**: Automate default LocalQueue creation based on ClusterQueue namespaceSelector
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7610
-
-**Last updated**: 2025-11-20T12:56:02Z
-
+---
+kind: issue
+number: 7610
+title: "Automate default LocalQueue creation based on ClusterQueue namespaceSelector"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7610"
+state: closed
+state_reason: completed
+author: "j-skiba"
+author_association: MEMBER
+created: 2025-11-12T10:33:47Z
+updated: 2025-11-20T12:56:02Z
+closed: 2025-11-20T12:56:02Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["j-skiba"]
+participants: ["Edwinhr716", "j-skiba", "kannon92"]
+mentioned: ["ahg-g", "edwinhr716"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7611, 7655]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@j-skiba](https://github.com/j-skiba)
-- **Created**: 2025-11-12T10:33:47Z
-- **Updated**: 2025-11-20T12:56:02Z
-- **Closed**: 2025-11-20T12:56:02Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@j-skiba](https://github.com/j-skiba)
-- **Comments**: 3
+# Issue #7610: Automate default LocalQueue creation based on ClusterQueue namespaceSelector
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,16 +47,29 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2025-11-12T10:33:55Z
+- 2025-11-12T10:33:48Z · @j-skiba labels: added `kind/feature`
+
+### 2025-11-12T10:33:55Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7610#issuecomment-3521237867)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-12T16:40:31Z
+- 2025-11-12T10:33:57Z · @k8s-ci-robot assigned @j-skiba
+- 2025-11-12T10:48:19Z · @j-skiba referenced in PR [#7611](https://github.com/kubernetes-sigs/kueue/pull/7611)
+
+### 2025-11-12T16:40:31Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7610#issuecomment-3522857455)
 
 @Edwinhr716 wdyt of this? Would this satisfy your use case for AutoKueue?
 
-### Comment by [@Edwinhr716](https://github.com/Edwinhr716) — 2025-11-12T16:55:54Z
+- 2025-11-12T16:41:26Z · @kannon92 referenced in issue [#7347](https://github.com/kubernetes-sigs/kueue/issues/7347)
+
+### 2025-11-12T16:55:54Z · @Edwinhr716 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7610#issuecomment-3522942229)
 
 Yes, this satisfies it. cc @ahg-g
+
+- 2025-11-14T08:44:26Z · @j-skiba referenced in PR [#7655](https://github.com/kubernetes-sigs/kueue/pull/7655)
+- 2025-11-17T11:02:16Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+- 2025-11-20T12:56:02Z · @k8s-ci-robot closed this (completed)
+- 2026-03-06T10:50:47Z · @j-skiba referenced in kubernetes/org issue [#6187](https://github.com/kubernetes/org/issues/6187)
+- 2026-03-06T10:56:55Z · @j-skiba referenced in kubernetes/org issue [#6188](https://github.com/kubernetes/org/issues/6188)

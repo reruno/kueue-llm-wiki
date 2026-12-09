@@ -1,23 +1,29 @@
-# Issue #8113: Kueue's workload will conflict with in-tree Workload object
-
-**Summary**: Kueue's workload will conflict with in-tree Workload object
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8113
-
-**Last updated**: 2026-01-07T17:09:42Z
-
+---
+kind: issue
+number: 8113
+title: "Kueue's workload will conflict with in-tree Workload object"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8113"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-12-07T21:18:05Z
+updated: 2026-01-07T17:09:42Z
+closed: 2026-01-07T17:09:42Z
+labels: ["kind/feature", "priority/important-soon"]
+milestone: null
+assignees: ["kannon92"]
+participants: ["kannon92", "mbobrovskyi", "mimowo", "sanposhiho", "tenzen-y", "wojtek-t"]
+mentioned: ["dom4ha", "mbobrovskyi", "mimowo", "sanposhiho", "tenzen-y", "wojtek-t"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8379]
+reactions: 2
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-12-07T21:18:05Z
-- **Updated**: 2026-01-07T17:09:42Z
-- **Closed**: 2026-01-07T17:09:42Z
-- **Labels**: `kind/feature`, `priority/important-soon`
-- **Assignees**: [@kannon92](https://github.com/kannon92)
-- **Comments**: 14
+# Issue #8113: Kueue's workload will conflict with in-tree Workload object
 
 ## Description
 
@@ -42,13 +48,13 @@ I just wanted to document this as I was playing around with gang scheduling in t
 
 cc @tenzen-y @mimowo
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-08T07:17:57Z
+### 2025-12-08T07:17:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3625352170)
 
 Yes this is unfortunate, not sure if k8s would be willing to look for an alternative name still. We could ask about that.
 
-### Comment by [@sanposhiho](https://github.com/sanposhiho) — 2025-12-09T03:33:46Z
+### 2025-12-09T03:33:46Z · @sanposhiho commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3630089319)
 
 > k8s would be willing to look for an alternative name still
 
@@ -56,42 +62,47 @@ I don't think k/k will rename "workload" from now.. Rather I even think there is
 
 cc @dom4ha @wojtek-t
 
-### Comment by [@wojtek-t](https://github.com/wojtek-t) — 2025-12-09T07:39:43Z
+### 2025-12-09T07:39:43Z · @wojtek-t commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3630810120)
 
 +1 to @sanposhiho
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-09T13:43:48Z
+### 2025-12-09T13:43:48Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3632343752)
 
 I guess for short name we could maybe add kwl (Kueue workload).
 
 I'm not sure the best approach for workloads and Kueue though. I think renaming is a breaking change for us now
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:39:40Z
+### 2025-12-19T09:39:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3674311140)
 
 /priority important-soon
 +1 on introducing kwl as short name in Kueue.
 
 I'm also thinking core k8s could maybe consider "wo" instead, by analogy to "po" and "no" for pods and nodes, wdyt @sanposhiho @wojtek-t ?
 
-### Comment by [@wojtek-t](https://github.com/wojtek-t) — 2025-12-19T11:18:25Z
+- 2025-12-19T09:39:43Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2025-12-19T11:18:25Z · @wojtek-t commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3674676359)
 
 I think that is probably ok.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-21T18:26:32Z
+### 2025-12-21T18:26:32Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3679270740)
 
 /assign
 
 I'll update Kueue to use kwl.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-12-21T18:29:02Z
+- 2025-12-21T18:26:34Z · @k8s-ci-robot assigned @kannon92
+- 2025-12-21T18:28:54Z · @kannon92 referenced in PR [#8379](https://github.com/kubernetes-sigs/kueue/pull/8379)
+
+### 2025-12-21T18:29:02Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3679272959)
 
 https://github.com/kubernetes-sigs/kueue/pull/8379
 
-### Comment by [@sanposhiho](https://github.com/sanposhiho) — 2025-12-29T10:04:29Z
+### 2025-12-29T10:04:29Z · @sanposhiho commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3696048354)
 
 I know it'd be hard to fully rename Kueue's `workload` to something else from now, but I just wondered what if we add `kueueworkload` as an alias too? And, on the doc, encourage people just to use `kueueworkload` not `workload` to let the community get used to `kueueworkload and a shorter name `kwl`?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T09:48:12Z
+### 2026-01-07T09:48:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3718072355)
 
 > I know it'd be hard to fully rename Kueue's workload to something else from now, but I just wondered what if we add kueueworkload as an alias too? 
 
@@ -99,22 +110,27 @@ We can have an arbitrary number of aliases so +1 to use both "kwl" and "kueuewor
 
 Having said that I think we should strive in Kueue to propagate all the useful information from the Workload object to the Job (true Workload) object. Ideally the Workload object is only used internally by Kueue or by advanced users.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-07T09:59:11Z
+### 2026-01-07T09:59:11Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3718110658)
 
 Should we also add aliases to `kueuectl`?
 
 https://github.com/kubernetes-sigs/kueue/blob/72d70ff68a0cfb2cbe2a99d468e82215efcaaf82/cmd/kueuectl/app/list/list_workload.go#L103
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T10:10:00Z
+### 2026-01-07T10:10:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3718168793)
 
 I think so
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-07T14:51:43Z
+### 2026-01-07T14:51:43Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3719233475)
 
 @mbobrovskyi nice find!
 
 I'll update with what I found for kueuectl and add an additional shortName for "kueueworkload".
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-07T16:27:50Z
+- 2026-01-07T16:22:34Z · @kannon92 referenced in issue [#8455](https://github.com/kubernetes-sigs/kueue/issues/8455)
+
+### 2026-01-07T16:27:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8113#issuecomment-3719694310)
 
 /kind feature
+
+- 2026-01-07T16:27:53Z · @k8s-ci-robot labels: added `kind/feature`
+- 2026-01-07T17:09:42Z · @k8s-ci-robot closed this (completed)

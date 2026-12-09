@@ -1,27 +1,31 @@
-# Issue #8826: Support for running hero workloads
-
-**Summary**: Support for running hero workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8826
-
-**Last updated**: 2026-06-19T13:42:13Z
-
+---
+kind: issue
+number: 8826
+title: "Support for running hero workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8826"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-27T15:22:41Z
+updated: 2026-08-19T20:51:46Z
+closed: 2026-08-19T20:51:46Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mwielgus"]
+participants: ["ichekrygin", "kannon92", "mimowo", "mwielgus", "tenzen-y"]
+mentioned: ["gabesaba", "kannon92", "mwielgus", "mwysokin", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 10
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-27T15:22:41Z
-- **Updated**: 2026-06-19T13:42:13Z
-- **Closed**: —
-- **Labels**: `kind/feature`
-- **Assignees**: [@mwielgus](https://github.com/mwielgus)
-- **Comments**: 8
+# Issue #8826: Support for running hero workloads
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,19 +51,28 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T15:23:29Z
+- 2026-01-27T15:22:42Z · @mimowo labels: added `kind/feature`
+
+### 2026-01-27T15:23:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-3805835131)
 
 /assign @mwielgus 
 who I think is currently cooking some design
 cc @tenzen-y @gabesaba  @sohankunkerkar @kannon92  @mwysokin
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T16:32:54Z
+- 2026-01-27T15:23:33Z · @k8s-ci-robot assigned @mwielgus
+- 2026-01-27T15:27:18Z · @mimowo referenced in issue [#8654](https://github.com/kubernetes-sigs/kueue/issues/8654)
+- 2026-01-27T15:56:48Z · @mimowo referenced in issue [#8829](https://github.com/kubernetes-sigs/kueue/issues/8829)
+
+### 2026-01-27T16:32:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-3806200359)
 
 Note that it might be considered an alternative design for: https://github.com/kubernetes-sigs/kueue/pull/6141 (at least with strong overlap for use-cases). I tentatively think this approach per CQ is more aligned with the principles of Kueue, but let's re-evaluate both designs when posted.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-27T18:03:20Z
+- 2026-01-27T16:33:41Z · @mimowo referenced in PR [#6141](https://github.com/kubernetes-sigs/kueue/pull/6141)
+- 2026-01-27T16:34:46Z · @mimowo changed the title from "Native support for running hero workloads"
+
+### 2026-01-27T18:03:20Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-3806676883)
 
 > Note that it might be considered an alternative design for: [#6141](https://github.com/kubernetes-sigs/kueue/pull/6141) (at least with strong overlap for use-cases). I tentatively think this approach per CQ is more aligned with the principles of Kueue, but let's re-evaluate both designs when posted.
 
@@ -69,38 +82,46 @@ So, I think this request could be considered another one, and totally agree with
 
 [EDIT] I left the above comment assuming #8654. I think that this could replace #6141, surely. Let's see which (#6141 vs this) can cover the almost stories.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-29T02:02:04Z
+- 2026-01-28T16:15:38Z · @mwielgus referenced in PR [#8864](https://github.com/kubernetes-sigs/kueue/pull/8864)
+
+### 2026-01-29T02:02:04Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-3814936816)
 
 Alternative approach (very-very rough draft): #8869
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-30T14:15:36Z
+- 2026-01-29T08:58:48Z · @mwielgus referenced in issue [#8869](https://github.com/kubernetes-sigs/kueue/issues/8869)
+- 2026-01-30T13:26:51Z · @mimowo changed the title from "Hero ClusterQueue - native support for running hero workloads"
+- 2026-04-01T09:31:22Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
+- 2026-04-30T14:15:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-4353201298)
+- 2026-04-30T14:15:38Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-30T14:18:22Z
+### 2026-04-30T14:18:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-4353222666)
 
 /remove-lifecycle stale
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-30T14:29:41Z
+- 2026-04-30T14:18:25Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-04-30T14:29:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-4353311667)
 
 We are planning to target v0.19 for this enhancement "for now".
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-19T13:42:13Z
+- 2026-05-29T16:03:17Z · @mimowo referenced in issue [#11833](https://github.com/kubernetes-sigs/kueue/issues/11833)
+- 2026-06-04T19:29:26Z · @sohankunkerkar referenced in issue [#11952](https://github.com/kubernetes-sigs/kueue/issues/11952)
+- 2026-06-18T14:57:50Z · @mimowo referenced in issue [#12046](https://github.com/kubernetes-sigs/kueue/issues/12046)
+- 2026-06-19T13:38:39Z · @mimowo referenced in issue [#12382](https://github.com/kubernetes-sigs/kueue/issues/12382)
+
+### 2026-06-19T13:42:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-4752078355)
 
 This touches the more generic problem of an API which will work across multiple use cases. I opened the umbrella issue to come up with a consistent API: https://github.com/kubernetes-sigs/kueue/issues/12382
+
+- 2026-07-20T08:55:10Z · @mimowo referenced in issue [#13209](https://github.com/kubernetes-sigs/kueue/issues/13209)
+- 2026-07-23T10:36:11Z · @dkaluza referenced in issue [#13396](https://github.com/kubernetes-sigs/kueue/issues/13396)
+- 2026-08-17T11:36:22Z · @dkaluza referenced in PR [#14554](https://github.com/kubernetes-sigs/kueue/pull/14554)
+
+### 2026-08-19T20:51:40Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-5347850695)
+
+/close
+
+Seems this issue is being implemented by https://github.com/kubernetes-sigs/kueue/issues/13396 and hero workloads is a byproduct of that.
+
+- 2026-08-19T20:51:46Z · @kubernetes-prow (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8826#issuecomment-5347851759)
+- 2026-08-19T20:51:46Z · @kubernetes-prow closed this (completed)

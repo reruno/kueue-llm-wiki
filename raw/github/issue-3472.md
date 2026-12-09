@@ -1,27 +1,31 @@
-# Issue #3472: Add wrapper for ProvisioningRequestConfig to `util/testing` package
-
-**Summary**: Add wrapper for ProvisioningRequestConfig to `util/testing` package
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3472
-
-**Last updated**: 2024-12-02T09:37:01Z
-
+---
+kind: issue
+number: 3472
+title: "Add wrapper for ProvisioningRequestConfig to `util/testing` package"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3472"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-11-06T10:01:19Z
+updated: 2024-12-02T09:37:01Z
+closed: 2024-12-02T09:37:01Z
+labels: ["kind/feature", "kind/cleanup"]
+milestone: null
+assignees: ["TusharMohapatra07"]
+participants: ["mimowo", "PBundyra", "TusharMohapatra07"]
+mentioned: ["mbobrovskyi", "mszadkow", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3560]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-11-06T10:01:19Z
-- **Updated**: 2024-12-02T09:37:01Z
-- **Closed**: 2024-12-02T09:37:01Z
-- **Labels**: `kind/feature`, `kind/cleanup`
-- **Assignees**: [@TusharMohapatra07](https://github.com/TusharMohapatra07)
-- **Comments**: 5
+# Issue #3472: Add wrapper for ProvisioningRequestConfig to `util/testing` package
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Wrapper for ProvisioningRequestConfig similarly to e.g. [PriorityClassWrapper](https://github.com/kubernetes-sigs/kueue/blob/main/pkg/util/testing/wrappers.go#L38-L61). Besides fundamental methods to create wrapper and actual object we also need methods to set:
@@ -44,24 +48,32 @@ Improve code quality
 
 **Completion requirements**:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-11-06T10:02:35Z
+- 2024-11-06T10:01:19Z · @PBundyra labels: added `kind/feature`
+
+### 2024-11-06T10:02:35Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3472#issuecomment-2459184579)
 
 /kind cleanup
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T10:12:48Z
+- 2024-11-06T10:02:37Z · @k8s-ci-robot labels: added `kind/cleanup`
+
+### 2024-11-06T10:12:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3472#issuecomment-2459206895)
 
 cc @mbobrovskyi @vladikkuzn @mszadkow
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-06T15:34:12Z
+### 2024-11-06T15:34:12Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3472#issuecomment-2460088105)
 
 Can i work on this issue ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-06T15:39:01Z
+### 2024-11-06T15:39:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3472#issuecomment-2460099843)
 
 Sure, please use '/assign' in that case
 
-### Comment by [@TusharMohapatra07](https://github.com/TusharMohapatra07) — 2024-11-06T15:39:47Z
+### 2024-11-06T15:39:47Z · @TusharMohapatra07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3472#issuecomment-2460101497)
 
 /assign
+
+- 2024-11-06T15:39:50Z · @k8s-ci-robot assigned @TusharMohapatra07
+- 2024-11-16T16:23:35Z · @TusharMohapatra07 referenced in PR [#3560](https://github.com/kubernetes-sigs/kueue/pull/3560)
+- 2024-12-02T09:37:01Z · @k8s-ci-robot closed this (completed)

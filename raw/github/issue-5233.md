@@ -1,30 +1,34 @@
-# Issue #5233: Release v0.11.5
-
-**Summary**: Release v0.11.5
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5233
-
-**Last updated**: 2025-05-26T17:35:29Z
-
+---
+kind: issue
+number: 5233
+title: "Release v0.11.5"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5233"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-05-12T14:33:40Z
+updated: 2025-05-26T17:35:29Z
+closed: 2025-05-26T16:51:44Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-05-12T14:33:40Z
-- **Updated**: 2025-05-26T17:35:29Z
-- **Closed**: 2025-05-26T16:51:44Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 3
+# Issue #5233: Release v0.11.5
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/5362
   - [x] Cherry-pick the pull request onto the `website` branch: https://github.com/kubernetes-sigs/kueue/pull/5364
 - [ ] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [ ] For a major or minor release, prepare the repo for the next version:
   - [ ] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [ ] Drop CI Jobs for testing the out-of-support branch:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.11.4`:
@@ -107,17 +110,25 @@ Changes since `v0.11.4`:
 - TAS: fix issues with the initialization of TAS cache in case of errors in event handlers. (#5351, @mimowo)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-12T14:33:50Z
+- 2025-05-12T14:33:41Z · @tenzen-y assigned @mimowo
+- 2025-05-12T14:33:41Z · @tenzen-y assigned @tenzen-y
+
+### 2025-05-12T14:33:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5233#issuecomment-2872827856)
 
 We (@tenzen-y and @mimowo) are going to release this patch in the early next week.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-19T14:08:02Z
+### 2025-05-19T14:08:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5233#issuecomment-2891174850)
 
 We decided to postpone the patch release for tomorrow.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-26T16:50:57Z
+- 2025-05-19T17:57:25Z · @kannon92 referenced in issue [#5288](https://github.com/kubernetes-sigs/kueue/issues/5288)
+- 2025-05-26T14:59:16Z · @mimowo referenced in PR [#5354](https://github.com/kubernetes-sigs/kueue/pull/5354)
+- 2025-05-26T15:39:34Z · @mimowo referenced in kubernetes/k8s.io PR [#8132](https://github.com/kubernetes/k8s.io/pull/8132)
+- 2025-05-26T16:14:21Z · @mimowo referenced in PR [#5362](https://github.com/kubernetes-sigs/kueue/pull/5362)
+
+### 2025-05-26T16:50:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5233#issuecomment-2910261279)
 
 sanity checks:
 ```
@@ -133,3 +144,5 @@ Pulled: registry.k8s.io/kueue/charts/kueue:0.11.5
         image: "registry.k8s.io/kueue/kueue:v0.11.5"
 
 ```
+
+- 2025-05-26T16:51:44Z · @mimowo closed this (completed)

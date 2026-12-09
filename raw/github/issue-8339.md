@@ -1,31 +1,31 @@
-# Issue #8339: [TAS] Kueue tries to move inadmissible workloads to heap too many times upon a node change
-
-**Summary**: [TAS] Kueue tries to move inadmissible workloads to heap too many times upon a node change
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8339
-
-**Last updated**: 2026-01-09T18:53:58Z
-
+---
+kind: issue
+number: 8339
+title: "[TAS] Kueue tries to move inadmissible workloads to heap too many times upon a node change"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8339"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-12-18T16:53:00Z
+updated: 2026-01-09T18:53:58Z
+closed: 2026-01-09T18:53:58Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "PBundyra", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8441]
+reactions: 3
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-12-18T16:53:00Z
-- **Updated**: 2026-01-09T18:53:58Z
-- **Closed**: 2026-01-09T18:53:58Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 2
+# Issue #8339: [TAS] Kueue tries to move inadmissible workloads to heap too many times upon a node change
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 There's a mechanism in TAS that moves inadmissible workloads back to heap if there's some change to a node.
@@ -128,12 +128,21 @@ Try to change anything about a node e.g. value of some label and observe that fo
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:29:33Z
+- 2025-12-18T16:53:01Z · @PBundyra labels: added `kind/bug`
+
+### 2025-12-19T08:29:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8339#issuecomment-3674087944)
 
 /priority important-soon
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-05T20:54:06Z
+- 2025-12-19T08:29:36Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2025-12-24T01:24:45Z · @Ladicle referenced in issue [#8400](https://github.com/kubernetes-sigs/kueue/issues/8400)
+- 2026-01-05T20:43:20Z · @sohankunkerkar referenced in PR [#8441](https://github.com/kubernetes-sigs/kueue/pull/8441)
+
+### 2026-01-05T20:54:06Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8339#issuecomment-3712049490)
 
 /assign
+
+- 2026-01-05T20:54:08Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-01-09T18:53:58Z · @k8s-ci-robot closed this (completed)

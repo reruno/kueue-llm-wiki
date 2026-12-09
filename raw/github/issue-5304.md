@@ -1,23 +1,29 @@
-# Issue #5304: [flaky multikueue integration tests]  Ginkgo timed out waiting for all parallel procs to report back
-
-**Summary**: [flaky multikueue integration tests]  Ginkgo timed out waiting for all parallel procs to report back
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5304
-
-**Last updated**: 2025-05-28T08:27:36Z
-
+---
+kind: issue
+number: 5304
+title: "[flaky multikueue integration tests]  Ginkgo timed out waiting for all parallel procs to report back"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5304"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-20T15:48:28Z
+updated: 2025-05-28T08:27:36Z
+closed: 2025-05-28T08:27:34Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mszadkow"]
+mentioned: ["irvingmg", "mszadkow", "mykysha", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-20T15:48:28Z
-- **Updated**: 2025-05-28T08:27:36Z
-- **Closed**: 2025-05-28T08:27:34Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #5304: [flaky multikueue integration tests]  Ginkgo timed out waiting for all parallel procs to report back
 
 ## Description
 
@@ -60,46 +66,41 @@ open /logs/artifacts/test_integration_multikueue_multikueue-junit.xml: no such f
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-20T15:48:34Z
+- 2025-05-20T15:48:30Z · @mimowo labels: added `kind/bug`
+
+### 2025-05-20T15:48:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2894960714)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-23T08:09:57Z
+- 2025-05-20T15:48:37Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-05-23T08:07:14Z · @mimowo referenced in issue [#5315](https://github.com/kubernetes-sigs/kueue/issues/5315)
+
+### 2025-05-23T08:09:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2903633267)
 
 I think what is likely is that there is a rare panic, but it does not get printed due to the bug: https://github.com/kubernetes-sigs/kueue/issues/5315
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-23T08:10:21Z
+### 2025-05-23T08:10:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2903634288)
 
 cc @mszadkow @IrvingMg @mykysha @vladikkuzn
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-26T14:42:57Z
+- 2025-05-26T06:42:45Z · @mimowo referenced in PR [#5327](https://github.com/kubernetes-sigs/kueue/pull/5327)
+
+### 2025-05-26T14:42:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2909978326)
 
 another recent occurence: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-multikueue-main/1926917691281510400
 
 pity before we merged https://github.com/kubernetes-sigs/kueue/pull/5327
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-05-28T08:11:15Z
+### 2025-05-28T08:11:15Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2915386935)
 
 I think we could close this one, cuz it will be hard to link it to anything that will show up later as flaky.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-28T08:27:30Z
+### 2025-05-28T08:27:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2915433322)
 
 /close
 Yes, let's reopen with more details when this re-occurs.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-28T08:27:35Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2915433322):
-
->/close
->Yes, let's reopen with more details when this re-occurs.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-28T08:27:34Z · @k8s-ci-robot closed this (completed)
+- 2025-05-28T08:27:35Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5304#issuecomment-2915433542)

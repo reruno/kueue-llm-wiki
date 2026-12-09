@@ -1,31 +1,30 @@
-# Issue #7222: The controller metrics (e.g., `workqueue_depth`) are not exposed as manager matrics server endpoint
-
-**Summary**: The controller metrics (e.g., `workqueue_depth`) are not exposed as manager matrics server endpoint
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7222
-
-**Last updated**: 2026-11-25T01:40:52Z
-
+---
+kind: issue
+number: 7222
+title: "The controller metrics (e.g., `workqueue_depth`) are not exposed as manager matrics server endpoint"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7222"
+state: open
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-10-10T11:04:16Z
+updated: 2026-11-25T01:40:52Z
+closed: null
+labels: ["kind/bug", "priority/important-longterm"]
+milestone: null
+assignees: ["lkhun9311"]
+participants: ["gabesaba", "lkhun9311", "mimowo", "tenzen-y", "zouyee"]
+mentioned: ["mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [19913]
+reactions: 0
+comments: 19
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-10-10T11:04:16Z
-- **Updated**: 2026-11-25T01:40:52Z
-- **Closed**: —
-- **Labels**: `kind/bug`, `priority/important-longterm`
-- **Assignees**: [@lkhun9311](https://github.com/lkhun9311)
-- **Comments**: 19
+# Issue #7222: The controller metrics (e.g., `workqueue_depth`) are not exposed as manager matrics server endpoint
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -126,15 +125,18 @@ workqueue_depth{name="workload_controller"} 0
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T11:14:56Z
+- 2025-10-10T11:04:18Z · @tenzen-y labels: added `kind/bug`
+- 2025-10-10T11:05:26Z · @tenzen-y changed the title from "The controller metrics (e.g., `workqueue_depth`) are not exposed as manager matrics server"
+
+### 2025-10-10T11:14:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3389442936)
 
 Is this a recent regresstion or were the metrics also missing on previous versions?
 
 Maybe they stopped being exposed after controller runtime update?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-10T11:31:20Z
+### 2025-10-10T11:31:20Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3389536873)
 
 > Is this a recent regresstion or were the metrics also missing on previous versions?
 > 
@@ -145,7 +147,7 @@ But, yes, I can check the previous Kueue version.
 
 I will let you know after I check some previous Kueue version
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-10T11:49:33Z
+### 2025-10-10T11:49:33Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3389673636)
 
 As I checked the following Kueue version in KinD cluster by reproducing the step described in the issue description, I faced the same situation where the manager does not expose controller metrics, but the visibility server exposes those.
 
@@ -157,13 +159,13 @@ Confirmed Kueue versions:
 - v0.10.6
 - v0.9.5
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T11:53:24Z
+### 2025-10-10T11:53:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3389689570)
 
 Thank you for the archeology, in that case maybe it was always blocked?
 
 We could also check something before the visibility server, 0.5 probably?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-10T12:01:25Z
+### 2025-10-10T12:01:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3389718958)
 
 > Thank you for the archeology, in that case maybe it was always blocked?
 > 
@@ -177,17 +179,17 @@ Uhm that sounds good point. I checked the below 2 patterns.
 The opt (1. could work well which means manager metrics server exposed the proper controller metrics
 The opt (2. could NOT work well which is the same situations as I reported in this issue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T12:07:08Z
+### 2025-10-10T12:07:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3389741372)
 
 I see, I think it is possible that binary search is our best option here. I think it may also be related to controller runtime upgrade at some point
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-10T12:19:33Z
+### 2025-10-10T12:19:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3389791102)
 
 > I see, I think it is possible that binary search is our best option here. I think it may also be related to controller runtime upgrade at some point
 
 As I see the metrics documentation (https://book.kubebuilder.io/reference/metrics-reference.html), those controller metrics are still supported. So, I'm suspecting the visibility server go modules (`import` directives) interrupt the metrics registration via `func init()` function something else.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-10T13:24:50Z
+### 2025-10-10T13:24:50Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3390091905)
 
 As I debug something more, I found the problems which has races between kubernetes libraries and controller-runtime about metric provider registration:
 
@@ -200,90 +202,41 @@ As I debug something more, I found the problems which has races between kubernet
   - https://github.com/kubernetes-sigs/controller-runtime/issues/2957
   - https://github.com/kubernetes-sigs/controller-runtime/issues/2238
 
-### Comment by [@zouyee](https://github.com/zouyee) — 2025-12-17T04:09:51Z
+### 2025-12-17T04:09:51Z · @zouyee commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3663551395)
 
 The client-go metrics are also not exposed in the metrics endpoint.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:22:59Z
+### 2025-12-19T08:22:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3674064980)
 
 /priority important-longterm
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-02-26T15:01:40Z
+- 2025-12-19T08:23:01Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2026-02-26T15:01:40Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-3967184754)
 
 I ran into this issue on 2024-03-27. Copying a comment of mine to an internal bug (NOTE: I'm by no means recommending this as a solution, just trying to point to the source of the issue). Perhaps it is still the same issue?
 
 comment from 2024-03-27:
 [controller-runtime/metrics/workqueue.go](https://github.com/kubernetes-sigs/controller-runtime/blob/v0.17.2/pkg/metrics/workqueue.go#L99) transitively calls [client-go/util/workqueue/metrics.go](https://github.com/kubernetes/client-go/blob/v0.29.3/util/workqueue/metrics.go#L223-L227), which is also transitively called by [component-base/metrics/prometheus/workqueue/metrics.go](https://github.com/kubernetes/component-base/blob/release-1.29/metrics/prometheus/workqueue/metrics.go#L108). Component base is imported by apiserver twice ([loc1](https://github.com/kubernetes/apiserver/blob/release-1.29/pkg/storageversion/manager.go#L30), [loc2](https://github.com/kubernetes/apiserver/blob/release-1.29/pkg/endpoints/filters/storageversion.go#L32)), which triggers the init call. Kueue depends on apiserver. If I comment out those two lines in apiserver, workqueue metrics start flowing for kueue.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-27T15:44:43Z
+- 2026-05-27T15:44:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-4556144686)
+- 2026-05-27T15:44:46Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-26T15:46:32Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-4811122584)
+- 2026-06-26T15:46:34Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-26T15:46:32Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-08-08T15:01:42Z
+### 2026-08-08T15:01:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-5226664813)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-06T15:35:45Z
+- 2026-08-08T15:01:44Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+- 2026-11-06T15:35:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-6688666533)
+- 2026-11-06T15:35:48Z · @kubernetes-prow labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
+### 2026-11-11T02:03:59Z · @zouyee commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-6784835830)
 
 /lifecycle stale
 
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@zouyee](https://github.com/zouyee) — 2026-11-11T02:03:59Z
-
-/lifecycle stale
-
-### Comment by [@lkhun9311](https://github.com/lkhun9311) — 2026-11-16T07:01:12Z
+### 2026-11-16T07:01:12Z · @lkhun9311 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-6909738015)
 
 /remove-lifecycle stale
 
@@ -295,10 +248,16 @@ I'd propose removing that import, opting in to controller-runtime's REST client 
 
 Would it be OK if I take this?
 
-### Comment by [@lkhun9311](https://github.com/lkhun9311) — 2026-11-25T01:24:46Z
+- 2026-11-16T07:01:14Z · @kubernetes-prow labels: removed `lifecycle/stale`
+
+### 2026-11-25T01:24:46Z · @lkhun9311 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-7149518762)
 
 /assign
 
-### Comment by [@lkhun9311](https://github.com/lkhun9311) — 2026-11-25T01:40:52Z
+- 2026-11-25T01:24:51Z · @kubernetes-prow assigned @lkhun9311
+
+### 2026-11-25T01:40:52Z · @lkhun9311 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7222#issuecomment-7149831259)
 
 @tenzen-y @mimowo I assigned myself for the remaining `rest_client_*` part described above, since the controller `workqueue_*` metrics already show up on the manager endpoint on current main. Before I open the PR: is it fine to drop those `rest_client_*` families from the visibility server's endpoint, or should they stay there as well?
+
+- 2026-11-28T05:52:06Z · @lkhun9311 referenced in PR [#19913](https://github.com/kubernetes-sigs/kueue/pull/19913)

@@ -1,23 +1,29 @@
-# Issue #665: Error messages when MPIJob CRD is not installed
-
-**Summary**: Error messages when MPIJob CRD is not installed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/665
-
-**Last updated**: 2023-04-04T15:51:55Z
-
+---
+kind: issue
+number: 665
+title: "Error messages when MPIJob CRD is not installed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/665"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-03-29T17:44:11Z
+updated: 2023-04-04T15:51:55Z
+closed: 2023-04-04T15:51:55Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mwielgus"]
+participants: ["alculquicondor", "mimowo", "mwielgus"]
+mentioned: ["mimowo", "mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [668]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-03-29T17:44:11Z
-- **Updated**: 2023-04-04T15:51:55Z
-- **Closed**: 2023-04-04T15:51:55Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mwielgus](https://github.com/mwielgus)
-- **Comments**: 3
+# Issue #665: Error messages when MPIJob CRD is not installed
 
 ## Description
 
@@ -52,13 +58,17 @@ I wouldn't do this through the configuration API, as we plan to eventually move 
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-29T17:44:18Z
+- 2023-03-29T17:44:11Z · @alculquicondor labels: added `kind/bug`
+
+### 2023-03-29T17:44:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/665#issuecomment-1489037789)
 
 /assign @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-03-30T08:06:01Z
+- 2023-03-29T17:44:20Z · @k8s-ci-robot assigned @mimowo
+
+### 2023-03-30T08:06:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/665#issuecomment-1489872614)
 
 > I wouldn't do this through the configuration API, as we plan to eventually move integrations into their own binaries.
 
@@ -68,7 +78,12 @@ Do you think we should be solving this short-term? If we are going to a short te
 
 cc @mwielgus
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-30T13:56:22Z
+### 2023-03-30T13:56:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/665#issuecomment-1490350964)
 
 /unassign @mimowo 
 /assign @mwielgus
+
+- 2023-03-30T13:56:24Z · @k8s-ci-robot unassigned @mimowo
+- 2023-03-30T13:56:25Z · @k8s-ci-robot assigned @mwielgus
+- 2023-04-03T09:02:27Z · @mwielgus referenced in PR [#668](https://github.com/kubernetes-sigs/kueue/pull/668)
+- 2023-04-04T15:51:55Z · @k8s-ci-robot closed this (completed)

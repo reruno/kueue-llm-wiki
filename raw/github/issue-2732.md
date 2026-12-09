@@ -1,23 +1,29 @@
-# Issue #2732: Extend waitForPodsReady to evict a workload if a replacement pod cannot schedule
-
-**Summary**: Extend waitForPodsReady to evict a workload if a replacement pod cannot schedule
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2732
-
-**Last updated**: 2025-05-28T09:48:01Z
-
+---
+kind: issue
+number: 2732
+title: "Extend waitForPodsReady to evict a workload if a replacement pod cannot schedule"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2732"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-07-31T10:32:19Z
+updated: 2025-05-28T09:48:01Z
+closed: 2025-05-28T09:47:59Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra", "tenzen-y", "yaroslava-serdiuk"]
+mentioned: ["pbundyra", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4301]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-07-31T10:32:19Z
-- **Updated**: 2025-05-28T09:48:01Z
-- **Closed**: 2025-05-28T09:47:59Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 9
+# Issue #2732: Extend waitForPodsReady to evict a workload if a replacement pod cannot schedule
 
 ## Description
 
@@ -39,102 +45,53 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-31T10:32:29Z
+- 2024-07-31T10:32:19Z · @mimowo labels: added `kind/feature`
+
+### 2024-07-31T10:32:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2260197945)
 
 /assign @PBundyra
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-10-29T10:45:52Z
+- 2024-07-31T10:32:31Z · @k8s-ci-robot assigned @PBundyra
+- 2024-08-01T08:32:55Z · @PBundyra referenced in PR [#2737](https://github.com/kubernetes-sigs/kueue/pull/2737)
+- 2024-10-29T10:45:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2443867630)
+- 2024-10-29T10:45:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-29T10:49:37Z
+### 2024-10-29T10:49:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2443875418)
 
 /remove-lifecycle stale
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2024-12-18T09:31:45Z
+- 2024-10-29T10:49:39Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-12-18T09:31:45Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2550825326)
 
 cc: @yaroslava-serdiuk
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-26T16:36:32Z
+- 2024-12-19T11:26:41Z · @yaroslava-serdiuk referenced in PR [#3894](https://github.com/kubernetes-sigs/kueue/pull/3894)
+- 2025-02-12T15:14:03Z · @mimowo referenced in issue [#4249](https://github.com/kubernetes-sigs/kueue/issues/4249)
+- 2025-02-17T20:24:38Z · @PBundyra referenced in PR [#4294](https://github.com/kubernetes-sigs/kueue/pull/4294)
+- 2025-02-18T16:44:17Z · @PBundyra referenced in PR [#4301](https://github.com/kubernetes-sigs/kueue/pull/4301)
+- 2025-02-18T16:47:23Z · @PBundyra referenced in PR [#4302](https://github.com/kubernetes-sigs/kueue/pull/4302)
+- 2025-02-26T16:33:05Z · @PBundyra referenced in PR [#4419](https://github.com/kubernetes-sigs/kueue/pull/4419)
+- 2025-02-26T16:34:38Z · @k8s-ci-robot closed this (completed)
+
+### 2025-02-26T16:36:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2685594259)
 
 /reopen
 
 @PBundyra could you extend documentation in https://kueue.sigs.k8s.io/docs/tasks/manage/setup_wait_for_pods_ready/?
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-02-26T16:36:38Z
+- 2025-02-26T16:36:37Z · @k8s-ci-robot reopened this
+- 2025-02-26T16:36:38Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2685594507)
+- 2025-05-27T17:09:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2913333296)
+- 2025-05-27T17:10:00Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2685594259):
-
->/reopen
->
->@PBundyra could you extend documentation in https://kueue.sigs.k8s.io/docs/tasks/manage/setup_wait_for_pods_ready/?
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-27T17:09:57Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-05-28T09:47:55Z
+### 2025-05-28T09:47:55Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2915689037)
 
 The field has been documented a while ago with this PR https://github.com/kubernetes-sigs/kueue/pull/4964
 I believe we can close this issue as it was addressed
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-28T09:48:00Z
-
-@PBundyra: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2915689037):
-
->The field has been documented a while ago with this PR https://github.com/kubernetes-sigs/kueue/pull/4964
->I believe we can close this issue as it was addressed
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-28T09:47:59Z · @k8s-ci-robot closed this (completed)
+- 2025-05-28T09:48:00Z · @k8s-ci-robot (bot): @PBundyra: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2732#issuecomment-2915689349)

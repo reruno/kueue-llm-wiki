@@ -1,31 +1,31 @@
-# Issue #9109: Releasing the promote_pull.sh fails
-
-**Summary**: Releasing the promote_pull.sh fails
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9109
-
-**Last updated**: 2026-03-02T09:28:14Z
-
+---
+kind: issue
+number: 9109
+title: "Releasing the promote_pull.sh fails"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9109"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-11T09:10:23Z
+updated: 2026-03-02T09:28:14Z
+closed: 2026-03-02T09:28:14Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: ["gabesaba", "mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9617]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-11T09:10:23Z
-- **Updated**: 2026-03-02T09:28:14Z
-- **Closed**: 2026-03-02T09:28:14Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 2
+# Issue #9109: Releasing the promote_pull.sh fails
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Doing 0.16.1 patch release
@@ -57,18 +57,23 @@ GraphQL: Could not resolve to a Repository with the name 'kubernetes/k8s'. (repo
 !!! Deleting branch kueue-promote-0.16-1770800919.
 ```
 
-
 **What you expected to happen**:
 no failure
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-11T09:11:10Z
+- 2026-02-11T09:10:24Z · @mimowo labels: added `kind/bug`
+
+### 2026-02-11T09:11:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9109#issuecomment-3883176285)
 
 I thik this part looks wrong, probably some regex is wrong: `'kubernetes/k8s'. (repository)`, it should be `kubernetes/k8s.io`.
 
 cc @mbobrovskyi @gabesaba @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-02T08:11:41Z
+### 2026-03-02T08:11:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9109#issuecomment-3982814436)
 
 /assign
+
+- 2026-03-02T08:11:43Z · @k8s-ci-robot assigned @mimowo
+- 2026-03-02T08:14:13Z · @mimowo referenced in PR [#9617](https://github.com/kubernetes-sigs/kueue/pull/9617)
+- 2026-03-02T09:28:14Z · @k8s-ci-robot closed this (completed)

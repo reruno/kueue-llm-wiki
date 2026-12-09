@@ -1,30 +1,31 @@
-# Issue #9609: [release-0.16] Flaky MPIJob E2E Test Job controller for workloads when only jobs with queue are managed Should suspend a job if the parent's workload does not exist or is not admitted
-
-**Summary**: [release-0.16] Flaky MPIJob E2E Test Job controller for workloads when only jobs with queue are managed Should suspend a job if the parent's workload does not exist or is not admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9609
-
-**Last updated**: 2026-03-03T15:41:34Z
-
+---
+kind: issue
+number: 9609
+title: "[release-0.16] Flaky MPIJob E2E Test Job controller for workloads when only jobs with queue are managed Should suspend a job if the parent's workload does not exist or is not admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9609"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-03-02T05:32:36Z
+updated: 2026-03-03T15:41:34Z
+closed: 2026-03-03T15:41:33Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["falconlee236"]
+participants: ["falconlee236", "mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-03-02T05:32:36Z
-- **Updated**: 2026-03-03T15:41:34Z
-- **Closed**: 2026-03-03T15:41:33Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@falconlee236](https://github.com/falconlee236)
-- **Comments**: 6
+# Issue #9609: [release-0.16] Flaky MPIJob E2E Test Job controller for workloads when only jobs with queue are managed Should suspend a job if the parent's workload does not exist or is not admitted
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -93,45 +94,40 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@falconlee236](https://github.com/falconlee236) — 2026-03-02T09:49:38Z
+- 2026-03-02T05:32:37Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+
+### 2026-03-02T09:49:38Z · @falconlee236 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9609#issuecomment-3983288211)
 
 Hi, I'm interested in this flaky test. 
 I've been studying MPIJob and Kueue, and I'd like to investigate the cause.
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-02T10:18:01Z
+- 2026-03-02T09:49:40Z · @k8s-ci-robot assigned @falconlee236
+
+### 2026-03-02T10:18:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9609#issuecomment-3983439916)
 
 I think this is very similar to https://github.com/kubernetes-sigs/kueue/issues/9504, and the fix could be similar as in https://github.com/kubernetes-sigs/kueue/pull/9571
 
-### Comment by [@falconlee236](https://github.com/falconlee236) — 2026-03-02T10:24:53Z
+- 2026-03-02T10:20:03Z · @mimowo referenced in PR [#9571](https://github.com/kubernetes-sigs/kueue/pull/9571)
+
+### 2026-03-02T10:24:53Z · @falconlee236 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9609#issuecomment-3983473182)
 
 Thanks for the hints, @mimowo
  
 I'll take a look at #9571 and #9504, and try to refactor it using util.MustCreateWithRetry as suggested.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-02T13:46:48Z
+### 2026-03-02T13:46:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9609#issuecomment-3984511248)
 
 sgtm
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-03T15:41:27Z
+- 2026-03-03T13:21:30Z · @falconlee236 referenced in PR [#9653](https://github.com/kubernetes-sigs/kueue/pull/9653)
+
+### 2026-03-03T15:41:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9609#issuecomment-3991888150)
 
 /close
 as the fix pr is merged
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-03T15:41:34Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9609#issuecomment-3991888150):
-
->/close
->as the fix pr is merged
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-03-03T15:41:33Z · @k8s-ci-robot closed this (completed)
+- 2026-03-03T15:41:34Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9609#issuecomment-3991888957)

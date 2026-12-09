@@ -1,23 +1,29 @@
-# Issue #8019: ☂️ Release 0.16 Plan
-
-**Summary**: ☂️ Release 0.16 Plan
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8019
-
-**Last updated**: 2026-01-23T07:16:53Z
-
+---
+kind: issue
+number: 8019
+title: "☂️ Release 0.16 Plan"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8019"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-01T12:19:23Z
+updated: 2026-01-23T07:16:53Z
+closed: 2026-01-23T07:16:52Z
+labels: []
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 4
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-01T12:19:23Z
-- **Updated**: 2026-01-23T07:16:53Z
-- **Closed**: 2026-01-23T07:16:52Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #8019: ☂️ Release 0.16 Plan
 
 ## Description
 
@@ -34,24 +40,18 @@ Tentative plan:
 - https://github.com/kubernetes-sigs/kueue/pull/6141
 - https://github.com/kubernetes-sigs/kueue/issues/8190
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-23T07:16:47Z
+- 2025-12-05T17:10:13Z · @mimowo referenced in PR [#6141](https://github.com/kubernetes-sigs/kueue/pull/6141)
+- 2025-12-12T02:20:01Z · @Future-Outlier referenced in kuberay-project/kuberay issue [#4265](https://github.com/kuberay-project/kuberay/issues/4265)
+- 2025-12-16T07:52:13Z · @mimowo referenced in issue [#8190](https://github.com/kubernetes-sigs/kueue/issues/8190)
+- 2025-12-24T12:17:21Z · @400Ping referenced in ray-project/ray PR [#59648](https://github.com/ray-project/ray/pull/59648)
+- 2026-01-08T08:04:31Z · @mimowo referenced in issue [#8462](https://github.com/kubernetes-sigs/kueue/issues/8462)
+
+### 2026-01-23T07:16:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8019#issuecomment-3788721032)
 
 /close
 Let's continue dicussion under https://github.com/kubernetes-sigs/kueue/issues/8462
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-23T07:16:53Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8019#issuecomment-3788721032):
-
->/close
->Let's continue dicussion under https://github.com/kubernetes-sigs/kueue/issues/8462
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-23T07:16:53Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8019#issuecomment-3788721341)
+- 2026-01-23T07:16:53Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #9830: Kueue cannot handle queue label changes on StatefulSets created with replica=0
-
-**Summary**: Kueue cannot handle queue label changes on StatefulSets created with replica=0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9830
-
-**Last updated**: 2026-03-18T09:24:33Z
-
+---
+kind: issue
+number: 9830
+title: "Kueue cannot handle queue label changes on StatefulSets created with replica=0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9830"
+state: closed
+state_reason: completed
+author: lburgazzoli
+author_association: NONE
+created: 2026-03-12T12:32:31Z
+updated: 2026-03-18T09:24:33Z
+closed: 2026-03-18T09:24:33Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["MaysaMacedo"]
+participants: ["kannon92", "lburgazzoli", "MaysaMacedo", "mimowo"]
+mentioned: ["lburgazzoli", "mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9910]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@lburgazzoli](https://github.com/lburgazzoli)
-- **Created**: 2026-03-12T12:32:31Z
-- **Updated**: 2026-03-18T09:24:33Z
-- **Closed**: 2026-03-18T09:24:33Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@MaysaMacedo](https://github.com/MaysaMacedo)
-- **Comments**: 5
+# Issue #9830: Kueue cannot handle queue label changes on StatefulSets created with replica=0
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
                                                                                                                                                                                                                                                            
@@ -107,27 +107,35 @@ kubectl get workloads.kueue.x-k8s.io -o custom-columns='QUEUE:.spec.queueName'
 - Kueue version: 0.14 
 - Cloud provider or hardware configuration: OpenShift
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-12T13:03:36Z
+- 2026-03-12T12:32:32Z · @lburgazzoli labels: added `kind/bug`
+
+### 2026-03-12T13:03:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9830#issuecomment-4046598256)
 
 @lburgazzoli thank you for the report, would you be able to check if the issue persists on 0.16.2? Asking because we fixed multiple issues for StatefulSets recently
 cc @mbobrovskyi
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2026-03-12T13:28:41Z
+### 2026-03-12T13:28:41Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9830#issuecomment-4046778577)
 
 I would like to help with this issue, if fine by everyone.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-12T13:35:22Z
+### 2026-03-12T13:35:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9830#issuecomment-4046827054)
 
 sure
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2026-03-12T13:43:46Z
+### 2026-03-12T13:43:46Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9830#issuecomment-4046884739)
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-16T19:51:40Z
+- 2026-03-12T13:43:49Z · @k8s-ci-robot assigned @MaysaMacedo
+- 2026-03-13T18:04:13Z · @kannon92 referenced in openshift/kueue-operator PR [#1579](https://github.com/openshift/kueue-operator/pull/1579)
+- 2026-03-16T18:47:55Z · @kannon92 referenced in PR [#9910](https://github.com/kubernetes-sigs/kueue/pull/9910)
+
+### 2026-03-16T19:51:40Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9830#issuecomment-4070205816)
 
 https://github.com/kubernetes-sigs/kueue/pull/9910
 I drafted a test case and it looks like it is fixed on main.
 @lburgazzoli also confirmed internally that we did not see this problem on latest kueue or latest 0.16.
+
+- 2026-03-18T09:24:34Z · @k8s-ci-robot closed this (completed)

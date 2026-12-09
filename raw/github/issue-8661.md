@@ -1,31 +1,31 @@
-# Issue #8661: TAS without Group: TopologyUngator can not recognize rank-based ordering for LWS multi templates instance
-
-**Summary**: TAS without Group: TopologyUngator can not recognize rank-based ordering for LWS multi templates instance
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8661
-
-**Last updated**: 2026-02-19T13:17:39Z
-
+---
+kind: issue
+number: 8661
+title: "TAS without Group: TopologyUngator can not recognize rank-based ordering for LWS multi templates instance"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8661"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-01-19T12:44:39Z
+updated: 2026-02-19T13:17:39Z
+closed: 2026-02-19T13:17:39Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8685]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-01-19T12:44:39Z
-- **Updated**: 2026-02-19T13:17:39Z
-- **Closed**: 2026-02-19T13:17:39Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 5
+# Issue #8661: TAS without Group: TopologyUngator can not recognize rank-based ordering for LWS multi templates instance
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -160,26 +160,37 @@ This is a sibling issue as https://github.com/kubernetes-sigs/kueue/issues/8471
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T12:45:14Z
+- 2026-01-19T12:44:40Z · @tenzen-y labels: added `kind/bug`
+- 2026-01-19T12:44:58Z · @tenzen-y referenced in issue [#8471](https://github.com/kubernetes-sigs/kueue/issues/8471)
+- 2026-01-19T12:45:11Z · @tenzen-y referenced in PR [#8618](https://github.com/kubernetes-sigs/kueue/pull/8618)
+
+### 2026-01-19T12:45:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8661#issuecomment-3768163783)
 
 cc @mimowo
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T12:48:17Z
+### 2026-01-19T12:48:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8661#issuecomment-3768175974)
 
 The root reason why we keep missing this problem is https://github.com/kubernetes-sigs/kueue/issues/8634.
 Once we refined the above UTs, we can keep tracking if these mechanisms (TAS without Group with rank-ordering) work well.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T12:50:46Z
+### 2026-01-19T12:50:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8661#issuecomment-3768188109)
 
 Great point, it would be great to adjust the unit tests so that we have a reliable validation before e2e tests.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:23:47Z
+### 2026-01-19T16:23:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8661#issuecomment-3769197019)
 
 /priority important-soon
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-19T19:58:21Z
+- 2026-01-19T16:23:50Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-19T19:58:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8661#issuecomment-3769923070)
 
 Indeed, I'm working on this.
 /assign
+
+- 2026-01-19T19:58:23Z · @k8s-ci-robot assigned @tenzen-y
+- 2026-01-20T09:56:56Z · @tenzen-y referenced in PR [#8685](https://github.com/kubernetes-sigs/kueue/pull/8685)
+- 2026-02-19T13:17:40Z · @k8s-ci-robot closed this (completed)
+- 2026-08-14T15:15:02Z · @thc1006 referenced in issue [#14475](https://github.com/kubernetes-sigs/kueue/issues/14475)

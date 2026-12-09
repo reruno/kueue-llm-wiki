@@ -1,30 +1,31 @@
-# Issue #1787: [multikueue] Jobs created on manager cluster remain "stuck" suspended
-
-**Summary**: [multikueue] Jobs created on manager cluster remain "stuck" suspended
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1787
-
-**Last updated**: 2024-03-06T15:56:59Z
-
+---
+kind: issue
+number: 1787
+title: "[multikueue] Jobs created on manager cluster remain \"stuck\" suspended"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1787"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-03-04T10:22:53Z
+updated: 2024-03-06T15:56:59Z
+closed: 2024-03-06T15:56:59Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1806]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-03-04T10:22:53Z
-- **Updated**: 2024-03-06T15:56:59Z
-- **Closed**: 2024-03-06T15:56:59Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #1787: [multikueue] Jobs created on manager cluster remain "stuck" suspended
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /king bug
 
@@ -313,12 +314,22 @@ This clusters were created a couple of days ago, and it used to work. Then I tes
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-03-04T10:23:44Z
+- 2024-03-04T10:22:53Z · @mimowo labels: added `kind/bug`
+
+### 2024-03-04T10:23:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1787#issuecomment-1976249847)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-03-05T15:19:07Z
+- 2024-03-04T10:23:46Z · @k8s-ci-robot assigned @trasc
+- 2024-03-04T10:24:19Z · @mimowo changed the title from "[multikueue] JobSets created on manager cluster renain \"stuck\" suspended"
+- 2024-03-04T10:24:27Z · @mimowo changed the title from "[multikueue] JobSets created on manager cluster remain \"stuck\" suspended"
+
+### 2024-03-05T15:19:07Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1787#issuecomment-1979014059)
 
 #1806 add the connection monitoring and reconnect part of MultiKueue
+
+- 2024-03-06T08:37:39Z · @mimowo referenced in PR [#1806](https://github.com/kubernetes-sigs/kueue/pull/1806)
+- 2024-03-06T15:57:00Z · @k8s-ci-robot closed this (completed)
+- 2024-03-08T10:08:20Z · @mimowo referenced in issue [#1814](https://github.com/kubernetes-sigs/kueue/issues/1814)

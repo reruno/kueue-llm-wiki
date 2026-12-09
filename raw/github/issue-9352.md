@@ -1,30 +1,31 @@
-# Issue #9352: [Flaky E2E] Error pulling image configuration
-
-**Summary**: [Flaky E2E] Error pulling image configuration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9352
-
-**Last updated**: 2026-02-27T17:10:51Z
-
+---
+kind: issue
+number: 9352
+title: "[Flaky E2E] Error pulling image configuration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9352"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-19T01:40:37Z
+updated: 2026-02-27T17:10:51Z
+closed: 2026-02-27T17:10:50Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-19T01:40:37Z
-- **Updated**: 2026-02-27T17:10:51Z
-- **Closed**: 2026-02-27T17:10:50Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #9352: [Flaky E2E] Error pulling image configuration
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 Error pulling image configuration: download failed after attempts=6: received unexpected HTTP status: 500 Internal Server Error
@@ -55,32 +56,24 @@ make: *** [Makefile-test.mk:180: run-test-e2e-singlecluster-1.34.3] Error 1
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-19T07:39:57Z
+- 2026-02-19T01:40:38Z · @mbobrovskyi labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-19T07:39:57Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9352#issuecomment-3925184387)
 
 `ERROR: unknown cluster "kind"` nice, in that case it means the cluster is deleted (just with some delay) so we were retrying.
 
 In that case we should stop retrying to delete the cluster, just detect the situation (either by exit code, if dedicated), or message matching
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-27T17:10:45Z
+- 2026-02-27T14:21:55Z · @Sebastianhayashi referenced in PR [#9577](https://github.com/kubernetes-sigs/kueue/pull/9577)
+
+### 2026-02-27T17:10:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9352#issuecomment-3974067038)
 
 /close
 adderessed by https://github.com/kubernetes-sigs/kueue/pull/9577
 We have a sibling issue for the populator: https://github.com/kubernetes-sigs/kueue/issues/9582
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-27T17:10:51Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9352#issuecomment-3974067038):
-
->/close
->adderessed by https://github.com/kubernetes-sigs/kueue/pull/9577
->We have a sibling issue for the populator: https://github.com/kubernetes-sigs/kueue/issues/9582
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-27T17:10:50Z · @k8s-ci-robot closed this (completed)
+- 2026-02-27T17:10:51Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9352#issuecomment-3974067445)
+- 2026-09-08T11:20:47Z · @ivnovakov referenced in PR [#15285](https://github.com/kubernetes-sigs/kueue/pull/15285)

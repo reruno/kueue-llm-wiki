@@ -1,23 +1,29 @@
-# Issue #6658: Graduate MultiKueueBatchJobWithManagedBy to beta
-
-**Summary**: Graduate MultiKueueBatchJobWithManagedBy to beta
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6658
-
-**Last updated**: 2025-10-29T18:22:06Z
-
+---
+kind: issue
+number: 6658
+title: "Graduate MultiKueueBatchJobWithManagedBy to beta"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6658"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-08-24T16:02:13Z
+updated: 2025-10-29T18:22:06Z
+closed: 2025-10-29T18:22:06Z
+labels: []
+milestone: null
+assignees: ["kannon92"]
+participants: ["kannon92", "mimowo", "tenzen-y"]
+mentioned: ["gabesaba", "kannon92", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7341]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-08-24T16:02:13Z
-- **Updated**: 2025-10-29T18:22:06Z
-- **Closed**: 2025-10-29T18:22:06Z
-- **Labels**: _none_
-- **Assignees**: [@kannon92](https://github.com/kannon92)
-- **Comments**: 4
+# Issue #6658: Graduate MultiKueueBatchJobWithManagedBy to beta
 
 ## Description
 
@@ -35,22 +41,29 @@ Looking at [ManagedBy KEP](https://github.com/kubernetes/enhancements/issues/436
 
 WDYT @tenzen-y @gabesaba?
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T09:05:38Z
+### 2025-08-26T09:05:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6658#issuecomment-3223285345)
 
 > Looking at https://github.com/kubernetes/enhancements/issues/4368, I think we can promote this to beta when 1.31 is out of support. Looking at the Kubernetes release scheduler, that should be around the 0.15 timeframe of Kueue.
 
 Yes, we can work on that in the v0.15 release cycle.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-22T11:05:20Z
+### 2025-10-22T11:05:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6658#issuecomment-3431828961)
 
 This is ready to be taken in 0.15 I think
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-22T11:06:30Z
+- 2025-10-22T11:05:44Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+
+### 2025-10-22T11:06:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6658#issuecomment-3431834445)
 
 @kannon92 would you like to work on it?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-10-23T11:43:47Z
+- 2025-10-22T13:48:39Z · @kannon92 referenced in PR [#7341](https://github.com/kubernetes-sigs/kueue/pull/7341)
+
+### 2025-10-23T11:43:47Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6658#issuecomment-3436496034)
 
 /assign
+
+- 2025-10-23T11:43:49Z · @k8s-ci-robot assigned @kannon92
+- 2025-10-29T18:22:06Z · @k8s-ci-robot closed this (completed)

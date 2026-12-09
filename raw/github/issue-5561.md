@@ -1,23 +1,29 @@
-# Issue #5561: Don't trigger second scheduling pass for Finished or Evicted workloads
-
-**Summary**: Don't trigger second scheduling pass for Finished or Evicted workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5561
-
-**Last updated**: 2025-06-10T05:59:12Z
-
+---
+kind: issue
+number: 5561
+title: "Don't trigger second scheduling pass for Finished or Evicted workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5561"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-09T09:12:20Z
+updated: 2025-06-10T05:59:12Z
+closed: 2025-06-10T05:59:10Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-09T09:12:20Z
-- **Updated**: 2025-06-10T05:59:12Z
-- **Closed**: 2025-06-10T05:59:10Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 6
+# Issue #5561: Don't trigger second scheduling pass for Finished or Evicted workloads
 
 ## Description
 
@@ -35,25 +41,30 @@ There is no easy repro, but running the test in https://github.com/kubernetes-si
 
 This would not be happening if the annotation was replaced by status field as described here: https://github.com/kubernetes-sigs/kueue/issues/5560
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T09:12:36Z
+- 2025-06-09T09:12:21Z · @mimowo labels: added `kind/bug`
+
+### 2025-06-09T09:12:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5561#issuecomment-2955172315)
 
 cc @PBundyra 
 /assign 
 tentatively
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-09T10:33:05Z
+- 2025-06-09T09:12:39Z · @k8s-ci-robot assigned @mimowo
+- 2025-06-09T09:22:16Z · @mimowo referenced in issue [#5511](https://github.com/kubernetes-sigs/kueue/issues/5511)
+
+### 2025-06-09T10:33:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5561#issuecomment-2955392358)
 
 What does `second scheduling pass` mean?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T11:37:08Z
+### 2025-06-09T11:37:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5561#issuecomment-2955535680)
 
 It means that the scheduler makes another pass on the workload to adjust the "admission". Currently we have 2 use cases:
 - TAS after new infra nodes are created after ProvisioiningRequest
 - node replacement for TAS for failed nodes
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-10T05:52:28Z
+### 2025-06-10T05:52:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5561#issuecomment-2957764582)
 
 > It means that the scheduler makes another pass on the workload to adjust the "admission". Currently we have 2 use cases:
 > 
@@ -62,22 +73,10 @@ It means that the scheduler makes another pass on the workload to adjust the "ad
 
 Ah, I see. That makes sense. Thank you.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T05:59:06Z
+### 2025-06-10T05:59:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5561#issuecomment-2957775162)
 
 /close 
 as https://github.com/kubernetes-sigs/kueue/pull/5585 is merged. I forgot to add the issue to PR description.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-10T05:59:11Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5561#issuecomment-2957775162):
-
->/close 
->as https://github.com/kubernetes-sigs/kueue/pull/5585 is merged. I forgot to add the issue to PR description.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-10T05:59:10Z · @k8s-ci-robot closed this (completed)
+- 2025-06-10T05:59:11Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5561#issuecomment-2957775305)

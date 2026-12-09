@@ -1,27 +1,31 @@
-# Issue #2297: Enable randomization in the queuing strategy
-
-**Summary**: Enable randomization in the queuing strategy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2297
-
-**Last updated**: 2024-06-25T21:19:22Z
-
+---
+kind: issue
+number: 2297
+title: "Enable randomization in the queuing strategy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2297"
+state: closed
+state_reason: completed
+author: "shaowei-su"
+author_association: NONE
+created: 2024-05-28T17:49:40Z
+updated: 2024-06-25T21:19:22Z
+closed: 2024-06-25T21:19:21Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mimowo", "shaowei-su"]
+mentioned: ["alculquicondor", "mimowo", "mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@shaowei-su](https://github.com/shaowei-su)
-- **Created**: 2024-05-28T17:49:40Z
-- **Updated**: 2024-06-25T21:19:22Z
-- **Closed**: 2024-06-25T21:19:21Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #2297: Enable randomization in the queuing strategy
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Aside from `StrictFIFO` and `BestEffortFIFO `, allow randomized admission of queued workloads.
@@ -39,9 +43,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-29T06:37:54Z
+- 2024-05-28T17:49:40Z · @shaowei-su labels: added `kind/feature`
+
+### 2024-05-29T06:37:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2297#issuecomment-2136646715)
 
 > Today, we encourage users to submit as many workloads as possible to saturate the queue resources. However, this could lead to imbalanced admission of workloads based on FIFO for preemptible workloads.
 
@@ -53,11 +59,11 @@ Resolving this type of imbalances is one of the objectives of the [Fair Sharing]
 
 I would also like to know if you have generally short- or long-running jobs? Do you use same priority for all of them?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-29T06:38:02Z
+### 2024-05-29T06:38:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2297#issuecomment-2136646895)
 
 /cc @mwielgus @alculquicondor
 
-### Comment by [@shaowei-su](https://github.com/shaowei-su) — 2024-05-29T15:54:48Z
+### 2024-05-29T15:54:48Z · @shaowei-su commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2297#issuecomment-2137750832)
 
 > Do you mean that userA is faster to send the jobs than userB and they block the queue of userB for a prolonged time? If so, is it because userA and userB are in different time-zones?
 
@@ -69,14 +75,14 @@ Jobs tend to be long running ~ 10 hr, and currently we set the same priority for
 
 Thanks @mimowo , could you point me to the PRs for this feature? I can test it out on our end as well.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-29T15:59:33Z
+### 2024-05-29T15:59:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2297#issuecomment-2137760483)
 
 > Thanks @mimowo , could you point me to the PRs for this feature? I can test it out on our end as well.
 
 I think a good entry point might be the API PR: https://github.com/kubernetes-sigs/kueue/pull/2070.
 AFAIK @alculquicondor is working on some docs for 0.7.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T21:19:16Z
+### 2024-06-25T21:19:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2297#issuecomment-2189988461)
 
 Fair sharing is documented here https://kueue.sigs.k8s.io/docs/concepts/preemption/#fair-sharing
 
@@ -86,22 +92,5 @@ Please reopen with more details if you disagree.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T21:19:21Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2297#issuecomment-2189988461):
-
->Fair sharing is documented here https://kueue.sigs.k8s.io/docs/concepts/preemption/#fair-sharing
->
->I suppose that, with that, this feature request is no longer needed.
->
->Please reopen with more details if you disagree.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-25T21:19:21Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2297#issuecomment-2189988545)
+- 2024-06-25T21:19:21Z · @k8s-ci-robot closed this (completed)

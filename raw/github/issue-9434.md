@@ -1,23 +1,29 @@
-# Issue #9434: kueueviz: Add ability to edit workload priority from the dashboard
-
-**Summary**: kueueviz: Add ability to edit workload priority from the dashboard
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9434
-
-**Last updated**: 2026-06-23T19:40:18Z
-
+---
+kind: issue
+number: 9434
+title: "kueueviz: Add ability to edit workload priority from the dashboard"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9434"
+state: closed
+state_reason: not_planned
+author: "david-gang"
+author_association: CONTRIBUTOR
+created: 2026-02-23T18:28:09Z
+updated: 2026-07-23T20:04:15Z
+closed: 2026-07-23T20:04:14Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["david-gang"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@david-gang](https://github.com/david-gang)
-- **Created**: 2026-02-23T18:28:09Z
-- **Updated**: 2026-06-23T19:40:18Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #9434: kueueviz: Add ability to edit workload priority from the dashboard
 
 ## Description
 
@@ -34,7 +40,7 @@ The Workload API already supports runtime priority changes, but the behavior dif
 across the workload lifecycle, and there are some subtleties I'd like the maintainers'
 input on.
 
-### Background: Two lifecycle phases
+#### Background: Two lifecycle phases
 
 **Phase 1 — Before admission (pending workloads)**
 
@@ -51,7 +57,7 @@ validation on the CRD). However, `spec.priority` (the numeric value) remains alw
 mutable. The scheduler reads it live at each cycle, so changes affect preemption
 decisions immediately.
 
-### Open question: WorkloadPriorityClass override
+#### Open question: WorkloadPriorityClass override
 
 The `WorkloadPriorityClassReconciler` watches for changes to `WorkloadPriorityClass`
 objects and syncs the class's `.value` into `spec.priority` for all referencing workloads
@@ -79,7 +85,7 @@ This raises some design questions I'd appreciate guidance on:
    a `WorkloadPriorityClass`?** For example, should the reconciler be made aware of
    manual overrides, or is this intentionally not supported?
 
-### Proposed scope (pending feedback)
+#### Proposed scope (pending feedback)
 
 Regardless of the approach chosen for the above, the implementation would involve:
 - A new `PATCH` endpoint in the kueueviz backend (first mutation endpoint)
@@ -108,44 +114,13 @@ This enhancement requires the following artifacts:
 Note: No Kueue CRD changes are needed. "API change" here would only be a new kueueviz
 REST endpoint. The design decisions above should be resolved before implementation.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-24T19:11:43Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-23T19:40:15Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-02-23T18:28:11Z · @david-gang labels: added `kind/feature`
+- 2026-05-24T19:11:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9434#issuecomment-4529707418)
+- 2026-05-24T19:11:46Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-23T19:40:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9434#issuecomment-4782819669)
+- 2026-06-23T19:40:18Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-23T20:04:09Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9434#issuecomment-5062823850)
+- 2026-07-23T20:04:14Z · @kubernetes-prow closed this (not_planned)
+- 2026-07-23T20:04:15Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9434#issuecomment-5062825111)

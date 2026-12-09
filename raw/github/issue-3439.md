@@ -1,27 +1,31 @@
-# Issue #3439: Raise an event when a WorkloadPriorityClass.kueue.x-k8s.io is not found
-
-**Summary**: Raise an event when a WorkloadPriorityClass.kueue.x-k8s.io is not found
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3439
-
-**Last updated**: 2025-08-28T01:26:03Z
-
+---
+kind: issue
+number: 3439
+title: "Raise an event when a WorkloadPriorityClass.kueue.x-k8s.io is not found"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3439"
+state: closed
+state_reason: completed
+author: akram
+author_association: MEMBER
+created: 2024-11-04T18:59:38Z
+updated: 2026-08-19T22:33:10Z
+closed: 2026-08-19T22:33:10Z
+labels: ["kind/feature", "good first issue", "help wanted"]
+milestone: null
+assignees: ["j4ckstraw"]
+participants: ["akram", "j4ckstraw", "kannon92", "mimowo", "tenzen-y", "thc1006", "wryyyds7"]
+mentioned: ["akram", "j4ckstraw", "mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6688, 13645, 13775]
+reactions: 0
+comments: 25
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@akram](https://github.com/akram)
-- **Created**: 2024-11-04T18:59:38Z
-- **Updated**: 2025-08-28T01:26:03Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `good first issue`, `help wanted`
-- **Assignees**: [@j4ckstraw](https://github.com/j4ckstraw)
-- **Comments**: 22
+# Issue #3439: Raise an event when a WorkloadPriorityClass.kueue.x-k8s.io is not found
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 When a job is created with a specified  `kueue.x-k8s.io/priority-class` that does not exist ; then an event should be raised with a `Warning` level in the `namespace` of the `job` and with the job as the `involvedObject.name`
@@ -50,25 +54,27 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T08:26:04Z
+- 2024-11-04T18:59:38Z · @akram labels: added `kind/feature`
+
+### 2024-11-05T08:26:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2456527025)
 
 +1, 
 I'm also wondering if we should consider deactivating such a workload as it will not get scheduled until some manual intervention. WDYT @tenzen-y ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T09:09:40Z
+### 2024-11-05T09:09:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2456620164)
 
 OTOH, maybe deactivating can be considered as a breaking change for some flows when the priority class is created after the workload or in parallel. So, I'm fine for just an event now.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T09:24:54Z
+### 2024-11-05T09:24:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2456655293)
 
 > OTOH, maybe deactivating can be considered as a breaking change for some flows when the priority class is created after the workload or in parallel. So, I'm fine for just an event now.
 
 I think that we should implement the validation webhook to verify if the specified PriorityClass exists in the cluster.
 That is the same specifications as the core API PriorityClass.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T09:51:16Z
+### 2024-11-05T09:51:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2456715725)
 
 > I think that we should implement the validation webhook to verify if the specified PriorityClass exists in the cluster.
 
@@ -82,7 +88,7 @@ Warning  FailedCreate  4s (x5 over 19s)  job-controller  Error creating: pods "s
 ```
 So, on vanilla k8s the Job creation isn't blocked, and we get an event on the Job object. I think reproducing this is reasonable.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T09:54:31Z
+### 2024-11-05T09:54:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2456722958)
 
 > So, on vanilla k8s the Job creation isn't blocked, and we get an event on the Job object. I think reproducing this is reasonable.
 
@@ -106,35 +112,39 @@ spec:
 Error from server (Forbidden): error when creating "STDIN": pods "high-priority-pod" is forbidden: no PriorityClass with name high-priority was found
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T10:00:30Z
+### 2024-11-05T10:00:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2456736695)
 
 I see, but IIUC `WorkloadPriorityClass` does not translate to Pods, so we wouldn't be able to capture that in pod webhook.
 
-### Comment by [@akram](https://github.com/akram) — 2024-11-05T12:32:44Z
+### 2024-11-05T12:32:44Z · @akram commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2457050635)
 
 An additional 2cts: The admission controller should not protect from a later deletion of `WorkloadPriorityClass` .
 One can create the workload with the existing `WorkloadPriorityClass` and then delete the `WorkloadPriorityClass` impacting already existing `Workloads`.
 
 In any case, I think that transparency improves user experience. Even if the Workload is disabled, that would be great to log the event; or to have information in the status.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T12:39:19Z
+### 2024-11-05T12:39:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2457063399)
 
 Yes, we definitely want the event, the only thing is that if we deactivate then we already have a mechanism to propagate the event to the Job object, so the solution will be shorter by reusing this path, and the information will be reflected both in event and status. wdyt @tenzen-y ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-24T11:34:48Z
+### 2025-01-24T11:34:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2612309769)
 
 /kind dashboard
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-24T11:35:24Z
+- 2025-01-24T11:34:51Z · @k8s-ci-robot labels: added `area/dashboard`
+
+### 2025-01-24T11:35:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2612310777)
 
 sorry, I think this is not directly related to dashboard
 /kind-remove dashboard
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-24T11:35:48Z
+### 2025-01-24T11:35:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2612311473)
 
 /remove-kind dashboard
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-09T22:17:23Z
+- 2025-01-24T11:35:51Z · @k8s-ci-robot labels: removed `area/dashboard`
+
+### 2025-02-09T22:17:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2646625227)
 
 > Yes, we definitely want the event, the only thing is that if we deactivate then we already have a mechanism to propagate the event to the Job object, so the solution will be shorter by reusing this path, and the information will be reflected both in event and status. wdyt [@tenzen-y](https://github.com/tenzen-y) ?
 
@@ -144,104 +154,84 @@ Batch user PoV, if we do not deactivate the Workload, and it is never admitted, 
 
 Cluster Admin PoV, they do not want to handle the Workload with non-existence WoriloadPriorityClass as default Priority (1) since it potentially could break priority design in the cluster.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-10T22:58:21Z
+- 2025-05-10T22:58:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2869188081)
+- 2025-05-10T22:58:24Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-12T12:55:27Z
+### 2025-05-12T12:55:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-2872454578)
 
 This looks like a still valid request.
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-10T13:50:47Z
+- 2025-05-12T12:55:29Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-10T13:50:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3172647241)
+- 2025-08-10T13:50:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-11T08:41:34Z
+### 2025-08-11T08:41:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3173781038)
 
 /remove-lifecycle stale
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-24T16:21:53Z
+- 2025-08-11T08:41:36Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-08-24T16:21:53Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3218217547)
 
 /help
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-24T16:21:55Z
+- 2025-08-24T16:21:55Z · @k8s-ci-robot (bot): @kannon92: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any… · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3218217558)
+- 2025-08-24T16:21:56Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@kannon92: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://www.kubernetes.dev/docs/guide/help-wanted/#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3439):
-
->/help
->/good-first-issue
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T11:14:26Z
+### 2025-08-26T11:14:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3223730482)
 
 I'm not sure if this is a good first issue since the contributor must implement the Workload deactivation mechanism.
 
-### Comment by [@j4ckstraw](https://github.com/j4ckstraw) — 2025-08-27T08:10:43Z
+### 2025-08-27T08:10:43Z · @j4ckstraw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3227227861)
 
 I'd like to do some work.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-27T14:53:33Z
+### 2025-08-27T14:53:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3228542232)
 
 > I'd like to do some work.
 
 @j4ckstraw Thank you for your interest in this issue. Feel free to take this one with `/assign` comment.
 
-### Comment by [@j4ckstraw](https://github.com/j4ckstraw) — 2025-08-28T01:26:01Z
+### 2025-08-28T01:26:01Z · @j4ckstraw commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-3230890795)
 
 /assign
+
+- 2025-08-28T01:26:03Z · @k8s-ci-robot assigned @j4ckstraw
+- 2025-08-28T13:16:55Z · @j4ckstraw referenced in PR [#6688](https://github.com/kubernetes-sigs/kueue/pull/6688)
+- 2026-07-30T02:31:56Z · @thc1006 referenced in PR [#13645](https://github.com/kubernetes-sigs/kueue/pull/13645)
+- 2026-08-03T19:23:18Z · @kubernetes-prow closed this (completed)
+
+### 2026-08-03T20:12:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-5171207708)
+
+/reopen
+https://github.com/kubernetes-sigs/kueue/pull/13645 didn't intend to close the issue
+
+- 2026-08-03T20:12:01Z · @mimowo reopened this
+- 2026-08-03T22:19:03Z · @thc1006 referenced in PR [#13775](https://github.com/kubernetes-sigs/kueue/pull/13775)
+
+### 2026-08-04T01:14:38Z · @thc1006 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-5173461982)
+
+Two PRs point at this issue now, so a short map in case it saves anyone time.
+
+#6688 is @j4ckstraw's original and covers the event together with admission-time rejection. #13775 is the event-only split @mbobrovskyi asked for, written against current `main`, with unit and integration coverage.
+
+Neither proposes anything new here. @mimowo landed on wanting the event in this thread back in 2024, and @akram's point that admission cannot protect against a `WorkloadPriorityClass` being deleted afterwards is why it reports rather than rejects.
+
+@j4ckstraw, I have not asked for the assignment and am not asking now. If you would rather carry the event part yourself, say so and I will close mine.
+
+Written with AI assistance.
+
+- 2026-08-10T14:56:08Z · @tenzen-y referenced in PR [#14125](https://github.com/kubernetes-sigs/kueue/pull/14125)
+
+### 2026-08-12T09:37:39Z · @wryyyds7 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3439#issuecomment-5264981688)
+
+I'm working on this. The plan is to emit a Warning Event on the Job object when the referenced WorkloadPriorityClass is not found, so users can diagnose the issue via `kubectl get events` without needing access to controller logs.
+
+The change targets two call sites in `pkg/controller/jobframework/reconciler.go` where `prepareWorkload` returns a NotFound error: `handleJobWithNoWorkload` (workload creation) and `updateWorkloadToMatchJob` (workload update). Both will now emit a `PriorityClassNotFound` Warning Event before returning the error.
+
+- 2026-08-12T09:37:53Z · @wryyyds7 referenced in PR [#14288](https://github.com/kubernetes-sigs/kueue/pull/14288)
+- 2026-08-19T22:33:10Z · @kubernetes-prow closed this (completed)
+- 2026-09-04T07:39:45Z · @thc1006 referenced in issue [#15171](https://github.com/kubernetes-sigs/kueue/issues/15171)
+- 2026-11-28T20:27:28Z · @YevheniiOrlovEngineering referenced in issue [#19946](https://github.com/kubernetes-sigs/kueue/issues/19946)

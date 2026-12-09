@@ -1,23 +1,29 @@
-# Issue #4136: Fair sharing mechanism without preemptions
-
-**Summary**: Fair sharing mechanism without preemptions
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4136
-
-**Last updated**: 2025-05-15T17:31:39Z
-
+---
+kind: issue
+number: 4136
+title: "Fair sharing mechanism without preemptions"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4136"
+state: closed
+state_reason: completed
+author: mwielgus
+author_association: MEMBER
+created: 2025-02-03T14:24:38Z
+updated: 2025-05-15T17:31:39Z
+closed: 2025-05-15T17:31:37Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mwielgus", "tenzen-y"]
+mentioned: ["mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4252, 4687]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwielgus](https://github.com/mwielgus)
-- **Created**: 2025-02-03T14:24:38Z
-- **Updated**: 2025-05-15T17:31:39Z
-- **Closed**: 2025-05-15T17:31:37Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #4136: Fair sharing mechanism without preemptions
 
 ## Description
 
@@ -44,68 +50,40 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-05T08:16:18Z
+- 2025-02-03T14:24:38Z · @mwielgus labels: added `kind/feature`
+
+### 2025-02-05T08:16:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2636032812)
 
 @mwielgus What is this expectation instead of preemption? Do we want to scale out cluster to have fair sharing instead of preemption? Or do we want to restrict Job admission based on the fair share policy even if the cluster has unused resources?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-24T11:14:49Z
+- 2025-02-12T23:35:50Z · @mwielgus referenced in PR [#4252](https://github.com/kubernetes-sigs/kueue/pull/4252)
+- 2025-03-19T12:51:47Z · @PBundyra referenced in PR [#4687](https://github.com/kubernetes-sigs/kueue/pull/4687)
+- 2025-04-16T11:55:08Z · @mimowo referenced in issue [#5002](https://github.com/kubernetes-sigs/kueue/issues/5002)
+- 2025-04-24T11:12:33Z · @k8s-ci-robot closed this (completed)
+
+### 2025-04-24T11:14:49Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2827237684)
 
 /reopen 
 This was closed by the robot, based on the tag in KEP PR, we still need implementation and docs 🙂
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-24T11:14:54Z
+- 2025-04-24T11:14:53Z · @k8s-ci-robot reopened this
+- 2025-04-24T11:14:54Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2827237873)
+- 2025-05-07T17:47:28Z · @k8s-ci-robot closed this (completed)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2827237684):
-
->/reopen 
->This was closed by the robot, based on the tag in KEP PR, we still need implementation 🙂 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-07T17:51:19Z
+### 2025-05-07T17:51:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2859606844)
 
 Reopening to keep track about the docs update.
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-07T17:51:24Z
+- 2025-05-07T17:51:24Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2859607083)
+- 2025-05-07T17:51:24Z · @k8s-ci-robot reopened this
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2859606844):
-
->Reopening to keep track about the docs update.
->/reopen 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T17:31:31Z
+### 2025-05-15T17:31:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2884574235)
 
 /close
 I opened the follow up issue for documentation: https://github.com/kubernetes-sigs/kueue/issues/5262
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-15T17:31:38Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2884574235):
-
->/close
->I opened the follow up issue for documentation: https://github.com/kubernetes-sigs/kueue/issues/5262
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-15T17:31:37Z · @k8s-ci-robot closed this (completed)
+- 2025-05-15T17:31:38Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4136#issuecomment-2884574493)

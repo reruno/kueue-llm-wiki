@@ -1,23 +1,29 @@
-# Issue #2423: ClientConnection.QPS applies to individual API types
-
-**Summary**: ClientConnection.QPS applies to individual API types
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2423
-
-**Last updated**: 2024-06-25T15:09:39Z
-
+---
+kind: issue
+number: 2423
+title: "ClientConnection.QPS applies to individual API types"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2423"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2024-06-17T11:34:10Z
+updated: 2024-06-25T15:09:39Z
+closed: 2024-06-25T15:09:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["gabesaba", "trasc"]
+mentioned: ["gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2462]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2024-06-17T11:34:10Z
-- **Updated**: 2024-06-25T15:09:39Z
-- **Closed**: 2024-06-25T15:09:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 6
+# Issue #2423: ClientConnection.QPS applies to individual API types
 
 ## Description
 
@@ -30,19 +36,23 @@ This should be a global limit. Otherwise, it is hard for administrators to know 
 **How to reproduce it (as minimally and precisely as possible)**:
 Set to a very low limit (e.g. 1), with burst set to same as the limit. Observe that Kueue is making more than 1 call per second to the API Server.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-17T13:35:14Z
+- 2024-06-17T11:34:10Z · @gabesaba labels: added `kind/bug`
+
+### 2024-06-17T13:35:14Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2423#issuecomment-2173415984)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-20T10:40:23Z
+- 2024-06-17T13:35:16Z · @k8s-ci-robot assigned @trasc
+
+### 2024-06-20T10:40:23Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2423#issuecomment-2180363889)
 
 > Set to a very low limit (e.g. 1), with burst set to same as the limit. Observe that Kueue is making more than 1 call per second to the API Server.
 
 @gabesaba How many calls do you observe?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-06-20T11:27:21Z
+### 2024-06-20T11:27:21Z · @gabesaba commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2423#issuecomment-2180444133)
 
 > > Set to a very low limit (e.g. 1), with burst set to same as the limit. Observe that Kueue is making more than 1 call per second to the API Server.
 > 
@@ -50,7 +60,7 @@ Set to a very low limit (e.g. 1), with burst set to same as the limit. Observe t
 
 it should be on the O(#API types). I didn't check if this was multiplied by namespaces, for namespaced types. So in the case of 1qps, at least CQ, LQ, Workload, Pod, Event (and others I may be missing) = 5qps.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-20T11:41:49Z
+### 2024-06-20T11:41:49Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2423#issuecomment-2180467855)
 
 > > > Set to a very low limit (e.g. 1), with burst set to same as the limit. Observe that Kueue is making more than 1 call per second to the API Server.
 > > 
@@ -61,7 +71,7 @@ it should be on the O(#API types). I didn't check if this was multiplied by name
 
 How do you "mesure" this?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-06-20T12:14:42Z
+### 2024-06-20T12:14:42Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2423#issuecomment-2180523866)
 
 I'm not sure what development environment you're using, but generally: 
 
@@ -71,6 +81,12 @@ I'm not sure what development environment you're using, but generally:
 - group by time observe that in a given window (e.g. 60 seconds), there are more than 60 calls (if qps=1)
 - additionally, group by API type (Workload/Pod/CQ) - observe that qps is at most the limit you set
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-21T11:12:35Z
+- 2024-06-21T11:06:18Z · @trasc referenced in PR [#2462](https://github.com/kubernetes-sigs/kueue/pull/2462)
+
+### 2024-06-21T11:12:35Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2423#issuecomment-2182546553)
 
 @gabesaba It took some time but I found the cause, #2462 should fix it, please let me know if you can confirm the fix on your side as well.
+
+- 2024-06-25T15:09:40Z · @k8s-ci-robot closed this (completed)
+- 2025-07-29T16:16:35Z · @tenzen-y referenced in issue [#6256](https://github.com/kubernetes-sigs/kueue/issues/6256)
+- 2026-09-14T05:42:11Z · @KR-Ravindra referenced in issue [#15537](https://github.com/kubernetes-sigs/kueue/issues/15537)

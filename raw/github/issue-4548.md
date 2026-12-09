@@ -1,23 +1,29 @@
-# Issue #4548: TAS: add unit tests for error branches in tas_flavor_assigner
-
-**Summary**: TAS: add unit tests for error branches in tas_flavor_assigner
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4548
-
-**Last updated**: 2025-07-22T12:38:29Z
-
+---
+kind: issue
+number: 4548
+title: "TAS: add unit tests for error branches in tas_flavor_assigner"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4548"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-11T07:35:08Z
+updated: 2025-07-22T12:38:29Z
+closed: 2025-07-22T12:38:29Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["Horiodino"]
+participants: ["Horiodino", "mimowo", "tenzen-y"]
+mentioned: ["pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6008]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-11T07:35:08Z
-- **Updated**: 2025-07-22T12:38:29Z
-- **Closed**: 2025-07-22T12:38:29Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@Horiodino](https://github.com/Horiodino)
-- **Comments**: 4
+# Issue #4548: TAS: add unit tests for error branches in tas_flavor_assigner
 
 ## Description
 
@@ -35,36 +41,26 @@ These could be new test cases for `WorkloadsTopologyRequests`.
 
 To cover the code with tests, this was suggested in comments  https://github.com/kubernetes-sigs/kueue/pull/4200#discussion_r1951691235 and https://github.com/kubernetes-sigs/kueue/pull/4200#discussion_r1952616625 .
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-11T07:35:19Z
+- 2025-03-11T07:35:08Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-03-11T07:35:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4548#issuecomment-2712987566)
 
 cc @tenzen-y @PBundyra
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-04-11T16:48:49Z
+### 2025-04-11T16:48:49Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4548#issuecomment-2797469470)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-10T17:45:47Z
+- 2025-04-11T16:48:51Z · @k8s-ci-robot assigned @Horiodino
+- 2025-07-10T17:45:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4548#issuecomment-3058370581)
+- 2025-07-10T17:45:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-10T17:49:44Z
+### 2025-07-10T17:49:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4548#issuecomment-3058380173)
 
 /remove-lifecycle stale
+
+- 2025-07-10T17:49:46Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-07-17T17:09:36Z · @Horiodino referenced in PR [#6008](https://github.com/kubernetes-sigs/kueue/pull/6008)
+- 2025-07-22T12:38:29Z · @k8s-ci-robot closed this (completed)

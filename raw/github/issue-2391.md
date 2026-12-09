@@ -1,31 +1,31 @@
-# Issue #2391: Workloads are not admitted when there are 3 or more Workloads in ClusterQueue
-
-**Summary**: Workloads are not admitted when there are 3 or more Workloads in ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2391
-
-**Last updated**: 2024-06-20T10:37:14Z
-
+---
+kind: issue
+number: 2391
+title: "Workloads are not admitted when there are 3 or more Workloads in ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2391"
+state: closed
+state_reason: completed
+author: xmolitann
+author_association: NONE
+created: 2024-06-10T14:29:33Z
+updated: 2024-06-20T10:37:14Z
+closed: 2024-06-19T08:18:43Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "gabesaba", "KunWuLuan", "trasc", "xmolitann"]
+mentioned: ["alculquicondor", "astefanutti", "gabesaba", "kunwuluan", "trasc", "xmolitann"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2407]
+reactions: 0
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@xmolitann](https://github.com/xmolitann)
-- **Created**: 2024-06-10T14:29:33Z
-- **Updated**: 2024-06-20T10:37:14Z
-- **Closed**: 2024-06-19T08:18:43Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 19
+# Issue #2391: Workloads are not admitted when there are 3 or more Workloads in ClusterQueue
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -701,44 +701,46 @@ It was also happening on versions v0.6.0/1/2/3.
 - Install tools: ArgoCD
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-10T14:57:13Z
+- 2024-06-10T14:29:33Z · @xmolitann labels: added `kind/bug`
+
+### 2024-06-10T14:57:13Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2158592741)
 
 Someone reported the same behavior in slack: https://kubernetes.slack.com/archives/C032ZE66A2X/p1716324774624269
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-11T09:11:01Z
+### 2024-06-11T09:11:01Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2160198338)
 
 Tagging @gabesaba 
 ![image](https://github.com/kubernetes-sigs/kueue/assets/43967691/268c30a7-322d-4a9d-b247-126afe15ce67)
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-06-11T12:54:16Z
+### 2024-06-11T12:54:16Z · @gabesaba commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2160694797)
 
 ~~Since you're not seeing [this log line](https://github.com/kubernetes-sigs/kueue/blob/v0.7.0/pkg/controller/core/workload_controller.go#L431-L434), I suppose we are hitting [this branch](https://github.com/kubernetes-sigs/kueue/blob/v0.7.0/pkg/controller/core/workload_controller.go#L163-L170). I don't know how to reconcile that with your workloads having no status, however.. perhaps we are seeing an inconsistent state?~~ I noticed that your controller manager is configured with `controllerManager.replicas: 3`. Would it be possible for you to try running that with 1?
 
 For reference, the controller-runtime code which is producing the logs above: https://github.com/kubernetes-sigs/controller-runtime/blob/v0.17.3/pkg/internal/controller/controller.go#L330-L338
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-06-11T13:09:16Z
+### 2024-06-11T13:09:16Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2160726982)
 
 may be a leader election issue. I found the 15 seconds you're seeing in log lines. Curious to see if the issue goes away with `replicas: 1`
 
 https://github.com/kubernetes-sigs/kueue/blob/v0.7.0/apis/config/v1beta1/defaults.go#L38
 https://github.com/kubernetes-sigs/kueue/blob/v0.7.0/pkg/controller/core/leader_aware_reconciler.go#L87
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-06-11T13:17:44Z
+### 2024-06-11T13:17:44Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2160745392)
 
 cc @astefanutti
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-11T14:04:18Z
+### 2024-06-11T14:04:18Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2160853928)
 
 I decreased replicas to 1, will let you know if my described problem appears again.
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-11T14:36:54Z
+### 2024-06-11T14:36:54Z · @xmolitann commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2160931518)
 
 Ok, so I scaled the replica to 1 and restarted the deployment. The workloads are still stuck in the queue with no status. However, the logs changed (no more reconciling after 15s) and then stopped (there are no more logs for this workload since the last time stamp which was ~31 minutes ago). Attaching `Explore-logs-2024-06-11 16_34_57.json`
 [Explore-logs-2024-06-11 16_34_57.json](https://github.com/user-attachments/files/15789608/Explore-logs-2024-06-11.16_34_57.json)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-11T18:28:53Z
+### 2024-06-11T18:28:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2161371365)
 
 Did you filter out the logs?
 
@@ -748,12 +750,12 @@ Additionally, the Workload reconciler should only have the need to reconcile a p
 
 There is another case where we use RequeueAfter for Workloads, but that's only if you use the waitForPodsReady feature, which I can see that you are not using.
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-12T13:09:31Z
+### 2024-06-12T13:09:31Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2162971653)
 
 Yes, it's filtered for that particular workload. Here are logs matching `"logger": "scheduler"`, but it's only a minute time, since I'm hitting our Loki processing limit. Let me know if it's enough, or I will try to come up with bigger time frame
 [Explore-logs-2024-06-12 15_08_34.json](https://github.com/user-attachments/files/15805576/Explore-logs-2024-06-12.15_08_34.json)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-12T16:18:39Z
+### 2024-06-12T16:18:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2163442393)
 
 From those logs, we can see that the scheduler is repeatedly trying to schedule a different Workload: `job-ml-job-face-recognition-t131-4gpu-newton-0a3c5`, which doesn't fit.
 
@@ -784,20 +786,19 @@ at which point `wInfo.LastAssignment.PendingFlavors()` should evaluate to false,
 
 Maybe we need to log a few more fields that could tell us what's causing the retry.
 
-
 Importantly, you have 5 flavors, yet the `LastTriedFlavorIdx` doesn't quite go past 2. Although it looks like this Workload doesn't match some flavors' node labels.
 
 @KunWuLuan  have you seen any problem like this before?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-12T16:56:39Z
+### 2024-06-12T16:56:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2163507723)
 
 @trasc can you have a look? At the very least, maybe see which log lines we can add to narrow down this problem.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-06-13T07:39:56Z
+### 2024-06-13T07:39:56Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2164860846)
 
 @alculquicondor I didn't see problems like this before. I will try to figure out what happened these days.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-06-13T08:12:26Z
+### 2024-06-13T08:12:26Z · @KunWuLuan commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2164948401)
 
 I saw Mode is 1 for resources in log. This means the scheduler try to preempt for the workload in flavor "newton". But it can not find any workload to preempt.
 ```
@@ -818,7 +819,7 @@ I saw Mode is 1 for resources in log. This means the scheduler try to preempt fo
   },
 ```
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-06-13T08:34:17Z
+### 2024-06-13T08:34:17Z · @KunWuLuan commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2164998737)
 
 So for the workload `job-ml-job-face-recognition-t131-4gpu-newton-0a3c5`. Every time when kueue try to admit it, kueue cannot find resource in "newton", which is the 3rd flavor in cluster queue, and try to preempt in newton.
 The reason why lastFlavorIdx is always 2 is we only set the idx after the flavor pass the check for taints and nodeselector.
@@ -829,26 +830,35 @@ https://github.com/kubernetes-sigs/kueue/blob/8c93b9c32d4c0b41870c75f8a8cb81adf9
 
 @alculquicondor I think we have figured out what happened in this case. Maybe we should put `assignedFlavorIdx = idx` at the beginning of the function.
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-13T09:49:11Z
+- 2024-06-13T08:55:37Z · @KunWuLuan referenced in PR [#2407](https://github.com/kubernetes-sigs/kueue/pull/2407)
+
+### 2024-06-13T09:49:11Z · @xmolitann commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2165162374)
 
 Could you send me a dev image so I can try it after the PR is merged?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-17T12:25:15Z
+### 2024-06-17T12:25:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2173260934)
 
 Once the PR merges, there will be a staging image that you can try. For now, we are waiting for the author of the PR to add unit tests for this.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-19T08:34:22Z
+- 2024-06-19T08:18:43Z · @k8s-ci-robot closed this (completed)
+
+### 2024-06-19T08:34:22Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2178089594)
 
 @xmolitann `gcr.io/k8s-staging-kueue/kueue:v20240619-v0.8.0-devel-54-g81ad017a` is the first staging image containing the fix.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-19T15:17:46Z
+### 2024-06-19T15:17:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2178960123)
 
 Or `gcr.io/k8s-staging-kueue/kueue:v20240619-v0.7.0-8-gaa682c90`.
 
 Please let us know how it goes.
 
-### Comment by [@xmolitann](https://github.com/xmolitann) — 2024-06-20T10:37:12Z
+### 2024-06-20T10:37:12Z · @xmolitann commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2391#issuecomment-2180358571)
 
 > @xmolitann `gcr.io/k8s-staging-kueue/kueue:v20240619-v0.8.0-devel-54-g81ad017a` is the first staging image containing the fix.
 
 Running on this image, so far it seems the problem is fixed (we had 10+ jobs in queue with proper status filled). I will let you know in a few days if it's 100% fixed.
+
+- 2024-06-24T13:15:55Z · @xmolitann referenced in issue [#2473](https://github.com/kubernetes-sigs/kueue/issues/2473)
+- 2024-06-25T21:22:45Z · @alculquicondor referenced in issue [#2270](https://github.com/kubernetes-sigs/kueue/issues/2270)
+- 2025-03-18T09:56:02Z · @gabesaba referenced in issue [#4663](https://github.com/kubernetes-sigs/kueue/issues/4663)
+- 2025-03-25T16:38:14Z · @Horiodino referenced in PR [#4789](https://github.com/kubernetes-sigs/kueue/pull/4789)

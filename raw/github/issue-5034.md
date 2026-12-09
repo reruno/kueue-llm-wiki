@@ -1,33 +1,33 @@
-# Issue #5034: Flaky E2E Test: TopologyAwareScheduling when Creating a Job requesting TAS should admit a Job via TAS
-
-**Summary**: Flaky E2E Test: TopologyAwareScheduling when Creating a Job requesting TAS should admit a Job via TAS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5034
-
-**Last updated**: 2025-08-07T08:36:35Z
-
+---
+kind: issue
+number: 5034
+title: "Flaky E2E Test: TopologyAwareScheduling when Creating a Job requesting TAS should admit a Job via TAS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5034"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-04-17T09:35:44Z
+updated: 2025-08-07T08:36:35Z
+closed: 2025-08-07T08:36:34Z
+labels: ["kind/bug", "lifecycle/stale", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-04-17T09:35:44Z
-- **Updated**: 2025-08-07T08:36:35Z
-- **Closed**: 2025-08-07T08:36:34Z
-- **Labels**: `kind/bug`, `lifecycle/stale`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #5034: Flaky E2E Test: TopologyAwareScheduling when Creating a Job requesting TAS should admit a Job via TAS
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 /kind flake
-
 
 **What happened**:
 
@@ -110,50 +110,23 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-16T09:44:43Z
+- 2025-04-17T09:35:44Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-04-17T09:35:48Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-04-17T09:36:28Z · @mbobrovskyi referenced in PR [#5031](https://github.com/kubernetes-sigs/kueue/pull/5031)
+- 2025-07-16T09:44:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5034#issuecomment-3077791848)
+- 2025-07-16T09:44:45Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-17T05:38:06Z
+### 2025-07-17T05:38:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5034#issuecomment-3082612745)
 
 /remove-lifecycle
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-07T08:36:30Z
+### 2025-08-07T08:36:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5034#issuecomment-3163104141)
 
 /close
 We no longer have logs to investigate, and also there were multiple fixes to TAS since reported.
 I suggest to reopen if this re-occurs.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-07T08:36:35Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5034#issuecomment-3163104141):
-
->/close
->We no longer have logs to investigate, and also there were multiple fixes to TAS since reported.
->I suggest to reopen if this re-occurs.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-07T08:36:35Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5034#issuecomment-3163104433)
+- 2025-08-07T08:36:35Z · @k8s-ci-robot closed this (completed)

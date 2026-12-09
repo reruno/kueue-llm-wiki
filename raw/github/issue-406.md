@@ -1,23 +1,29 @@
-# Issue #406: Kueue workloads admitted but jobs remain suspended
-
-**Summary**: Kueue workloads admitted but jobs remain suspended
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/406
-
-**Last updated**: 2022-10-04T14:32:14Z
-
+---
+kind: issue
+number: 406
+title: "Kueue workloads admitted but jobs remain suspended"
+url: "https://github.com/kubernetes-sigs/kueue/issues/406"
+state: closed
+state_reason: completed
+author: eskaug
+author_association: NONE
+created: 2022-09-30T16:00:33Z
+updated: 2022-10-04T14:32:14Z
+closed: 2022-10-03T18:42:16Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "eskaug", "kirk-glenn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [409]
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@eskaug](https://github.com/eskaug)
-- **Created**: 2022-09-30T16:00:33Z
-- **Updated**: 2022-10-04T14:32:14Z
-- **Closed**: 2022-10-03T18:42:16Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #406: Kueue workloads admitted but jobs remain suspended
 
 ## Description
 
@@ -154,9 +160,11 @@ I don't have direct access to the host machines, but if more details are relevan
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@eskaug](https://github.com/eskaug) — 2022-09-30T16:07:56Z
+- 2022-09-30T16:00:33Z · @eskaug labels: added `kind/bug`
+
+### 2022-09-30T16:07:56Z · @eskaug commented · [link](https://github.com/kubernetes-sigs/kueue/issues/406#issuecomment-1263758903)
 
 Apologies, I forgot to include my log findings in the original report!  I'm a little new at this, obviously.
 
@@ -187,7 +195,7 @@ core.PodTemplateSpec{<<full spec definition removed for brevity>>}: field is imm
 "stacktrace":"sigs.k8s.io/kueue/pkg/controller/workload/job.(*JobReconciler).Reconcile\n\t/workspace/pkg/controller/workload/job/job_controller.go:191\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.12.3/pkg/internal/controller/controller.go:121\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.12.3/pkg/internal/controller/controller.go:320\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.12.3/pkg/internal/controller/controller.go:273\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.12.3/pkg/internal/controller/controller.go:234"}
 ```
 
-### Comment by [@kirk-glenn](https://github.com/kirk-glenn) — 2022-09-30T16:54:02Z
+### 2022-09-30T16:54:02Z · @kirk-glenn commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/406#issuecomment-1263802994)
 
 - Kernel (e.g. uname -a):
 
@@ -195,7 +203,7 @@ core.PodTemplateSpec{<<full spec definition removed for brevity>>}: field is imm
 > Linux apcvlp02399 3.10.0-1160.31.1.el7.x86_64 1 SMP Thu Jun 10 13:32:12 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux
 > [kglenn@apcvlp02399 ~]$
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-10-03T09:27:01Z
+### 2022-10-03T09:27:01Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/406#issuecomment-1265172000)
 
 > Next the workload is re-queued, followed by "Workload successfully admitted and assigned flavors".
 
@@ -203,6 +211,10 @@ It looks like the first problem is transitory. Still, I think it shouldn't happe
 
 The second problem seems to be because the feature `JobMutableNodeSchedulingDirectives` is disabled. This is expected in a 1.22 cluster, where the feature is alpha. Either upgrade to 1.23 or enable `JobMutableNodeSchedulingDirectives`.
 
-### Comment by [@eskaug](https://github.com/eskaug) — 2022-10-04T14:32:13Z
+- 2022-10-03T09:40:44Z · @alculquicondor referenced in PR [#408](https://github.com/kubernetes-sigs/kueue/pull/408)
+- 2022-10-03T10:56:14Z · @alculquicondor referenced in PR [#409](https://github.com/kubernetes-sigs/kueue/pull/409)
+- 2022-10-03T18:42:16Z · @k8s-ci-robot closed this (completed)
+
+### 2022-10-04T14:32:13Z · @eskaug commented · [link](https://github.com/kubernetes-sigs/kueue/issues/406#issuecomment-1267100642)
 
 Thank you for your attention on this.  An update to k8s 1.23 appears to have resolved the issue in our testing.

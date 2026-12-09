@@ -1,31 +1,31 @@
-# Issue #6256: The clientConnection.qps can not disable client side rate limiter
-
-**Summary**: The clientConnection.qps can not disable client side rate limiter
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6256
-
-**Last updated**: 2025-07-30T17:56:28Z
-
+---
+kind: issue
+number: 6256
+title: "The clientConnection.qps can not disable client side rate limiter"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6256"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-07-29T15:00:24Z
+updated: 2025-07-30T17:56:28Z
+closed: 2025-07-30T17:56:28Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["gabesaba", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6300]
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-07-29T15:00:24Z
-- **Updated**: 2025-07-30T17:56:28Z
-- **Closed**: 2025-07-30T17:56:28Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 15
+# Issue #6256: The clientConnection.qps can not disable client side rate limiter
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -84,14 +84,18 @@ So, I would like to use the `kubeConfig.QPS = -1` instead of `kubeConfig.RateLim
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-29T15:05:13Z
+- 2025-07-29T15:00:25Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-07-29T15:05:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3132959803)
 
 In my cluster, all API requests are fully controlled by API Priority and Fairness features (a.k.a. Server Side Rate Limiter), dynamically.
 So, I would like to disable the client-side rate limiter and avoid managing the static qps and burst parameters.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-29T16:16:34Z
+- 2025-07-29T15:06:36Z · @tenzen-y changed the title from "The clientConnection.qps can not be disabled client side rate limiter"
+
+### 2025-07-29T16:16:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3133205032)
 
 As I went through the previous issues, I found https://github.com/kubernetes-sigs/kueue/issues/2423.
 And the #2433 was a valid issue only when the controller-runtime is <= 0.20: https://github.com/kubernetes-sigs/controller-runtime/blob/v0.20.2/pkg/client/config/config.go#L95-L120
@@ -100,17 +104,17 @@ Since 0.21, the controller-runtime stop to override the QPS and Burst: https://g
 
 So, we could migrate from RateLimiter to QPS and Burst in our config setup at main.go.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-29T16:16:40Z
+### 2025-07-29T16:16:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3133205333)
 
 cc @gabesaba @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T15:41:59Z
+### 2025-07-30T15:41:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3136883146)
 
 @tenzen-y I understand the proposal to enable disabling the rate limited (main issue objective), but I don't understand how this is related to making the rate limiter per type vs global (last comment), can you clarify / rephrase?
 
 In particular IIUC https://github.com/kubernetes-sigs/kueue/pull/2462 introduced single rate limitter across all types. Do you intend to change that, or keep?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T15:58:44Z
+### 2025-07-30T15:58:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3136936818)
 
 Before controller-runtime v0.20 (<= 0.20), the qps and burst are overwritten with static values by controller-runtime (https://github.com/kubernetes-sigs/controller-runtime/blob/v0.20.2/pkg/client/config/config.go#L95-L120).
 
@@ -144,11 +148,11 @@ if cfg.ClientConnection.QPS != nil || cfg.ClientConnection.Burst != nil {
 
 https://github.com/kubernetes-sigs/kueue/blob/3263c4fbf52a4132893ee8b6f4bb738f380addb5/apis/config/v1beta1/defaults.go#L94-L95
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T16:00:23Z
+### 2025-07-30T16:00:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3136941530)
 
 We can select (a. or (b. approach.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T16:21:28Z
+### 2025-07-30T16:21:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137014154)
 
 I see, so IIUC there are essentially 2 options:
 1. keep the defaulting, but assume QPS=-1 means disable rate limiter
@@ -156,7 +160,7 @@ I see, so IIUC there are essentially 2 options:
 
 I think long term might be desired, but (1.) seems safer for existing environments. We can always follow up with dropping of the defaults later.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T16:30:51Z
+### 2025-07-30T16:30:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137051803)
 
 > I see, so IIUC there are essentially 2 options:
 > 
@@ -181,7 +185,7 @@ if *cfg.ClientConnection.QPS == -1 {
 
 @mimowo is this acceptable for you?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T16:34:01Z
+### 2025-07-30T16:34:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137065427)
 
 > @mimowo is this acceptable for you?
 
@@ -189,7 +193,7 @@ yes, but should also update comments to the QPS config indicating that -1 means 
 
 IIUC in the past the behaviour was "undefined" as we relied on controller-runtime defaulting rather than specified the semantic in Kueue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T16:36:33Z
+### 2025-07-30T16:36:33Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137076688)
 
 > > [@mimowo](https://github.com/mimowo) is this acceptable for you?
 > 
@@ -201,13 +205,13 @@ Yes, we should update the API comment.
 
 If users do not specify clientConnection, Kueue mutates default values to those: https://github.com/kubernetes-sigs/kueue/blob/3263c4fbf52a4132893ee8b6f4bb738f380addb5/apis/config/v1beta1/defaults.go#L94-L95
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T16:39:29Z
+### 2025-07-30T16:39:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137090859)
 
 > If users do not specify clientConnection, Kueue mutates default values to those:
 
 Yes, I meant if the user specifies to -1.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T16:42:06Z
+### 2025-07-30T16:42:06Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137099557)
 
 > > If users do not specify clientConnection, Kueue mutates default values to those:
 > 
@@ -223,16 +227,22 @@ E0729 14:48:33.970789       1 leaderelection.go:436] error retrieving resource l
 E0729 14:48:35.971351       1 leaderelection.go:429] Failed to update lock optimistically: client rate limiter Wait returned an error: rate: Wait(n=1) would exceed context deadline, falling back to slow path
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T16:43:49Z
+### 2025-07-30T16:43:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137105008)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T16:44:25Z
+- 2025-07-30T16:43:51Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2025-07-30T16:44:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137106988)
 
 Cool, in that case I think we can handle this even as a small cherrypickable feature or bug, because the change of semantics for -1 would not work anyway
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T16:45:44Z
+### 2025-07-30T16:45:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6256#issuecomment-3137112183)
 
 > Cool, in that case I think we can handle this even as a small cherrypickable feature or bug, because the change of semantics for -1 would not work anyway
 
 Yes, that's why I reported this as a bug.
+
+- 2025-07-30T17:01:41Z · @tenzen-y referenced in PR [#6300](https://github.com/kubernetes-sigs/kueue/pull/6300)
+- 2025-07-30T17:56:28Z · @k8s-ci-robot closed this (completed)
+- 2026-09-14T05:42:11Z · @KR-Ravindra referenced in issue [#15537](https://github.com/kubernetes-sigs/kueue/issues/15537)

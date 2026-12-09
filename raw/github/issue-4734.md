@@ -1,28 +1,33 @@
-# Issue #4734: Flaky e2e test: Pod groups when Single CQ should allow to preempt the lower priority group
-
-**Summary**: Flaky e2e test: Pod groups when Single CQ should allow to preempt the lower priority group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4734
-
-**Last updated**: 2025-03-21T06:04:01Z
-
+---
+kind: issue
+number: 4734
+title: "Flaky e2e test: Pod groups when Single CQ should allow to preempt the lower priority group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4734"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-21T05:59:30Z
+updated: 2025-03-21T06:04:01Z
+closed: 2025-03-21T06:03:33Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-21T05:59:30Z
-- **Updated**: 2025-03-21T06:04:01Z
-- **Closed**: 2025-03-21T06:03:33Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #4734: Flaky e2e test: Pod groups when Single CQ should allow to preempt the lower priority group
 
 ## Description
 
 /kind flake
-
 
 **What happened**:
 
@@ -57,37 +62,28 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/pod_test.
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T05:59:45Z
+- 2025-03-21T05:59:30Z · @mimowo labels: added `kind/bug`
+- 2025-03-21T05:59:33Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-03-21T05:59:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4734#issuecomment-2742396687)
 
 cc @mbobrovskyi @mszadkow PTAL
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T06:01:42Z
+### 2025-03-21T06:01:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4734#issuecomment-2742401727)
 
 Apparently BehaviorWaitForDeletionFailOnExit does not work as we thought since the Pod terminated in Succeeded.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T06:03:29Z
+### 2025-03-21T06:03:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4734#issuecomment-2742405810)
 
 /close 
 as a duplicate of https://github.com/kubernetes-sigs/kueue/issues/4733
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-21T06:03:34Z
+- 2025-03-21T06:03:33Z · @k8s-ci-robot closed this (completed)
+- 2025-03-21T06:03:34Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4734#issuecomment-2742406502)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4734#issuecomment-2742405810):
-
->/close 
->as a duplicate of https://github.com/kubernetes-sigs/kueue/issues/4733
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-21T06:04:00Z
+### 2025-03-21T06:04:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4734#issuecomment-2742407925)
 
 > /close as a duplicate of [#4733](https://github.com/kubernetes-sigs/kueue/issues/4733)
 

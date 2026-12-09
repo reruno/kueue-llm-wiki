@@ -1,30 +1,34 @@
-# Issue #1368: Release v0.5.1
-
-**Summary**: Release v0.5.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1368
-
-**Last updated**: 2023-11-29T15:40:19Z
-
+---
+kind: issue
+number: 1368
+title: "Release v0.5.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1368"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-11-27T10:51:32Z
+updated: 2023-11-29T15:40:19Z
+closed: 2023-11-29T01:27:49Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "tenzen-y"]
+participants: ["alculquicondor", "tenzen-y"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-11-27T10:51:32Z
-- **Updated**: 2023-11-29T15:40:19Z
-- **Closed**: 2023-11-29T01:27:49Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 6
+# Issue #1368: Release v0.5.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -67,10 +71,9 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.5.0`:
@@ -83,41 +86,35 @@ Changes since `v0.5.0`:
 - Fix fungibility policy `Preempt` where it was not able to utilize the next flavor if preemption was not possible. (#1366, @alculquicondor, @KunWuLuan)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-27T10:51:44Z
+- 2023-11-27T10:51:32Z · @tenzen-y assigned @alculquicondor
+- 2023-11-27T10:51:33Z · @tenzen-y assigned @tenzen-y
+
+### 2023-11-27T10:51:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1368#issuecomment-1827596540)
 
 cc: @alculquicondor
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-27T11:01:16Z
+### 2023-11-27T11:01:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1368#issuecomment-1827611522)
 
 We need to wait to cut a patch release until https://github.com/kubernetes-sigs/kueue/pull/1366 is merged.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-28T15:23:40Z
+### 2023-11-28T15:23:40Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1368#issuecomment-1830066793)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-29T01:27:45Z
+- 2023-11-28T18:12:57Z · @alculquicondor referenced in PR [#1374](https://github.com/kubernetes-sigs/kueue/pull/1374)
+- 2023-11-28T19:28:56Z · @alculquicondor referenced in kubernetes/k8s.io PR [#6131](https://github.com/kubernetes/k8s.io/pull/6131)
+- 2023-11-28T20:08:36Z · @alculquicondor referenced in PR [#1375](https://github.com/kubernetes-sigs/kueue/pull/1375)
+
+### 2023-11-29T01:27:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1368#issuecomment-1831046712)
 
 Thanks @alculquicondor!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-11-29T01:27:50Z
+- 2023-11-29T01:27:49Z · @k8s-ci-robot closed this (completed)
+- 2023-11-29T01:27:50Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1368#issuecomment-1831046776)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1368#issuecomment-1831046712):
-
->Thanks @alculquicondor!
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-29T15:40:18Z
+### 2023-11-29T15:40:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1368#issuecomment-1832157657)
 
 /close

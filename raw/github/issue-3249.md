@@ -1,52 +1,51 @@
-# Issue #3249: Questions on creating external AC controller for Kueue
-
-**Summary**: Questions on creating external AC controller for Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3249
-
-**Last updated**: 2024-10-25T21:39:11Z
-
+---
+kind: issue
+number: 3249
+title: "Questions on creating external AC controller for Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3249"
+state: closed
+state_reason: completed
+author: leipanhz
+author_association: NONE
+created: 2024-10-17T01:09:12Z
+updated: 2024-10-25T21:39:11Z
+closed: 2024-10-25T21:39:11Z
+labels: ["kind/support"]
+milestone: null
+assignees: ["trasc"]
+participants: ["leipanhz", "trasc"]
+mentioned: ["leipanhz", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@leipanhz](https://github.com/leipanhz)
-- **Created**: 2024-10-17T01:09:12Z
-- **Updated**: 2024-10-25T21:39:11Z
-- **Closed**: 2024-10-25T21:39:11Z
-- **Labels**: `kind/support`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 19
+# Issue #3249: Questions on creating external AC controller for Kueue
 
 ## Description
 
-<!--
-STOP -- PLEASE READ!
-
-GitHub is not the right place for support requests.
-
-If you're looking for help, check the [troubleshooting guide](https://kubernetes.io/docs/tasks/debug-application-cluster/troubleshooting/)
-or our [Mailing list](https://groups.google.com/forum/#!forum/kubernetes-sig-scheduling)
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/.
--->
-
 In the doc and repo, there is an example for additional AdmissionCheck: ProvisioningRequest, but it's part of Kueue source code. It seems the implementation of admissin check controller has high dependencies with Kueue. Are there examples and documentations for a separate external AdmissionCheck controller that works with Kueue
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-17T12:32:43Z
+- 2024-10-17T01:09:12Z · @leipanhz labels: added `kind/support`
+
+### 2024-10-17T12:32:43Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2419418147)
 
 Hi @leipanhz,
 
 The dependencies ,I think, you are referring to are just built-time dependencies, meaning the admission check controllers are using some public packages of Kueue as utilities (e.g.  ` !workload.HasQuotaReservation(wl)` to check if the given workload has quota reservation instead of checking the workload's `status.conditions` for the presence and Status of `kueue.WorkloadQuotaReserved` ), but there is no dependencies at runtime, the ACCs can run in a different controller-manager deployment with no functional differences.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-17T12:55:36Z
+### 2024-10-17T12:55:36Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2419472226)
 
 /assign
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-17T16:37:51Z
+- 2024-10-17T12:55:39Z · @k8s-ci-robot assigned @trasc
+
+### 2024-10-17T16:37:51Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2420014286)
 
 @trasc I am new to Kubernetes, I have some detailed questions: 
 
@@ -56,7 +55,9 @@ The dependencies ,I think, you are referring to are just built-time dependencies
 
 If you can explain steps needed for implementing  external admission check to integrate with Kueue, that will be very helpful. Thank you.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-18T13:21:16Z
+- 2024-10-18T13:14:26Z · @trasc referenced in PR [#3265](https://github.com/kubernetes-sigs/kueue/pull/3265)
+
+### 2024-10-18T13:21:16Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2422466007)
 
 @leipanhz 
 
@@ -65,7 +66,7 @@ If you can explain steps needed for implementing  external admission check to in
 
 I am working a simplified `demo-acc` #3265, It's still work in progress but feel free to have an early look. (cmd/experimental/demo-acc/STEP-BY-STEP.md describes the steps I took to develop and test it).
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-19T03:28:16Z
+### 2024-10-19T03:28:16Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2423545747)
 
 > @leipanhz
 > 
@@ -80,11 +81,11 @@ I am working a simplified `demo-acc` #3265, It's still work in progress but feel
 make: *** [vet] Error 1`
 FYI, the controller is on a separate repo with different domain and group names.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-19T15:55:14Z
+### 2024-10-19T15:55:14Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2424000472)
 
 `featuregatetesting.SetFeatureGateDuringTest` was changed lately in `k8s.io/component-base`, please try to use an older component-base or a newer kueue version
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-19T22:53:40Z
+### 2024-10-19T22:53:40Z · @leipanhz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2424264409)
 
 > `featuregatetesting.SetFeatureGateDuringTest` was changed lately in `k8s.io/component-base`, please try to use an older component-base or a newer kueue version
 
@@ -105,7 +106,7 @@ The v0.8.1 version I used seems to be the latest stable release: https://github.
 
 If I need to downgrade k8s.io/component-base, can you please recommend a version number?
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-20T05:53:10Z
+### 2024-10-20T05:53:10Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2424617424)
 
 > If I need to downgrade k8s.io/component-base, can you please recommend a version number?
 
@@ -113,7 +114,7 @@ Check the version kueue 0.8.1 is using (in kueue's go.mod)
 
 You can also use kueue@main, temporarily, we will release v0.9.0 shortly.
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-21T05:15:42Z
+### 2024-10-21T05:15:42Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2425607931)
 
 > > If I need to downgrade k8s.io/component-base, can you please recommend a version number?
 > 
@@ -136,7 +137,7 @@ Then in the kueu repo, I pulled demo-acc, built and deployed for comparison. The
 Do you have any suggestions for me to move forward? Happy to schedule an online troubleshooting session at your convenient time if that works for you. Btw, attached is the go.mod file used in my controller. Thank you for your time. 
 [gomod.txt](https://github.com/user-attachments/files/17455179/gomod.txt)
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-21T05:55:01Z
+### 2024-10-21T05:55:01Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2425655028)
 
 Hi, 
 
@@ -165,14 +166,13 @@ I likely because the Kueue's API is not registered in the scheme, you'll need to
 ```
 I  your controller's `main.go`
 
-
 The second part:
 
 > Then in the kueu repo, I pulled demo-acc, built and deployed for comparison. The kueue controller manager crashes too, but for a different error (I don't have this issue with mainline code before 9/6):.......
 
 It's likely because the manifests in your cluster are out of sync with the kueue's controller-manager. Not long ago, we've moved the MultiKueue APIs from `v1alpha1` to `v1beta1`. This should not happen if you run `make install` and `make deploy`, for Kueue, from the same source tree (and version).
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-21T22:42:51Z
+### 2024-10-21T22:42:51Z · @leipanhz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2427870403)
 
 @trasc, I followed your comments and was able to resolve most issues, thank you! For the multikueue issue: after removing some previously defined CRDs related to multikueue,  and recompile with all cache cleaned, the error is gone. 
 
@@ -181,7 +181,7 @@ Note that, there are other errors related to webhook when running "make deploy",
 
 For the first part (with my external controller), there is a mistakes in imports. After fixing that, the admission check registration issue was resolved. I encountered different errors, but that is probably related to my system setup and implementation. I am looking into them, and will reach out if I have additional questions about Kueue integration. Appreciate your knowledge sharing.
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-23T21:47:02Z
+### 2024-10-23T21:47:02Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2433525718)
 
 @trasc I noticed there is always an error message when an Admissioncheck is created, from kueue/vendor/k8s.io/apiserver/pkg/registry/generic/registry/store.go, and the log information is not printed in the controller log,  although admissioncheck is up running:
 
@@ -198,17 +198,17 @@ sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.
 
 Is this related to the package version or something else? I am using kueue v0.8.1 image.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-24T12:39:40Z
+### 2024-10-24T12:39:40Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2435185285)
 
 No, this happens because there are two controllers trying to update the same  resource at the same time, one of them will get the conflict, however, when this happens controller-runtime will queue another reconcile request for that object and eventually will succeed.
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-24T13:58:23Z
+### 2024-10-24T13:58:23Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2435374819)
 
 > No, this happens because there are two controllers trying to update the same resource at the same time, one of them will get the conflict, however, when this happens controller-runtime will queue another reconcile request for that object and eventually will succeed.
 
 I don't see any logs from the other reconciler (the custom controller) after the error. Do you have any suggestions?
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-24T14:51:47Z
+### 2024-10-24T14:51:47Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2435520344)
 
 > > No, this happens because there are two controllers trying to update the same resource at the same time, one of them will get the conflict, however, when this happens controller-runtime will queue another reconcile request for that object and eventually will succeed.
 > 
@@ -228,7 +228,7 @@ kubectl get admissionchecks.kueue.x-k8s.io demo-ac -o=jsonpath='{.status.conditi
 
 Checks if that in fact happening.
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-24T15:38:06Z
+### 2024-10-24T15:38:06Z · @leipanhz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2435631803)
 
 > No error is an indication that nothing went wrong :). 
 
@@ -238,16 +238,20 @@ Sorry, I meant the info level logs added in the reconcile code didn't show as ex
 
 Yes this works
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-25T01:55:40Z
+### 2024-10-25T01:55:40Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2436650384)
 
 > Sorry, I meant the info level logs added in the reconcile code didn't show as expected, after the above error message was printed. 
 
 I realized this is related to log level setting. I thought V(2) would enable printing logs by default, but it isn't. Feel free to resolve the issue. Thanks!
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-25T07:20:49Z
+### 2024-10-25T07:20:49Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2437076605)
 
 You can add `--zap-log-level=2` in the managers args, to increase its log level.
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-25T21:39:11Z
+- 2024-10-25T21:38:18Z · @leipanhz changed the title from "Create external AdmissionCheck controller for Kueue"
+
+### 2024-10-25T21:39:11Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3249#issuecomment-2438917812)
 
 Thanks for your support @trasc
+
+- 2024-10-25T21:39:11Z · @leipanhz closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #8202: [flaky test] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload
-
-**Summary**: [flaky test] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8202
-
-**Last updated**: 2025-12-12T18:19:46Z
-
+---
+kind: issue
+number: 8202
+title: "[flaky test] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8202"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-12T10:30:14Z
+updated: 2025-12-12T18:19:46Z
+closed: 2025-12-12T18:19:46Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: ["mykysha", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8220]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-12T10:30:14Z
-- **Updated**: 2025-12-12T18:19:46Z
-- **Closed**: 2025-12-12T18:19:46Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 2
+# Issue #8202: [flaky test] ObjectRetentionPolicies with TinyTimeout when workload has finished should delete the Workload
 
 ## Description
 
@@ -98,12 +104,21 @@ In [BeforeEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/o
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-12T10:30:31Z
+- 2025-12-12T10:30:16Z · @mimowo labels: added `kind/bug`
+- 2025-12-12T10:30:17Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-12-12T10:30:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8202#issuecomment-3645898765)
 
 cc @sohankunkerkar @mykysha ptal
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-12T13:51:17Z
+- 2025-12-12T10:43:03Z · @mimowo referenced in PR [#8198](https://github.com/kubernetes-sigs/kueue/pull/8198)
+
+### 2025-12-12T13:51:17Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8202#issuecomment-3646566137)
 
 /assign @sohankunkerkar
+
+- 2025-12-12T13:51:19Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-12-12T15:12:05Z · @sohankunkerkar referenced in PR [#8220](https://github.com/kubernetes-sigs/kueue/pull/8220)
+- 2025-12-12T18:19:46Z · @k8s-ci-robot closed this (completed)

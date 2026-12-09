@@ -1,23 +1,29 @@
-# Issue #3259: Cannot find CA bundle to use for Prometheus scraper with TLS verification enabled.
-
-**Summary**: Cannot find CA bundle to use for Prometheus scraper with TLS verification enabled.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3259
-
-**Last updated**: 2025-05-09T10:58:41Z
-
+---
+kind: issue
+number: 3259
+title: "Cannot find CA bundle to use for Prometheus scraper with TLS verification enabled."
+url: "https://github.com/kubernetes-sigs/kueue/issues/3259"
+state: closed
+state_reason: completed
+author: "rvasahu-amazon"
+author_association: NONE
+created: 2024-10-17T21:11:47Z
+updated: 2025-05-09T10:58:41Z
+closed: 2025-05-09T10:58:29Z
+labels: ["kind/support", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mimowo", "rvasahu-amazon", "sky333999", "tenzen-y"]
+mentioned: ["alculquicondor", "kannon92", "mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@rvasahu-amazon](https://github.com/rvasahu-amazon)
-- **Created**: 2024-10-17T21:11:47Z
-- **Updated**: 2025-05-09T10:58:41Z
-- **Closed**: 2025-05-09T10:58:29Z
-- **Labels**: `kind/support`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 16
+# Issue #3259: Cannot find CA bundle to use for Prometheus scraper with TLS verification enabled.
 
 ## Description
 
@@ -69,9 +75,11 @@ spec:
 
 I would appreciate your insight. Thanks in advance for your help, much appreciated.
 
-## Discussion
+## Timeline
 
-### Comment by [@rvasahu-amazon](https://github.com/rvasahu-amazon) — 2024-10-17T21:29:02Z
+- 2024-10-17T21:11:47Z · @rvasahu-amazon labels: added `kind/support`
+
+### 2024-10-17T21:29:02Z · @rvasahu-amazon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2420606633)
 
 I wanted to add some details about what I've done to look into this so far without cluttering the main body of the issue.
 
@@ -129,7 +137,7 @@ curl: (60) SSL: no alternative certificate subject name matches target host name
 
 I surmise that there must be a CA bundle that was issued by the same CA, and this bundle would have a cert for `kueue-controller-manager-metrics-service.kueue-system.svc.cluster.local`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-18T06:52:40Z
+### 2024-10-18T06:52:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2421575463)
 
 Thank you for the summary. It will be very useful for investigation. 
 
@@ -138,18 +146,18 @@ I'm not yet familiar with this, and it might be chellanging given we are two wee
 Also, as a pointer you may check how Kueue is setup with Prometheus in this project which is our go to setup: https://github.com/GoogleCloudPlatform/ai-on-gke, the best-practices section. Maybe it solves the issue you mention, but I'm not sure..
 cc @mbobrovskyi
 
-### Comment by [@sky333999](https://github.com/sky333999) — 2024-10-18T07:00:26Z
+### 2024-10-18T07:00:26Z · @sky333999 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2421590996)
 
 Looks like even the referenced project uses `insecureSkipVerify: true` as per [this](https://github.com/GoogleCloudPlatform/ai-on-gke/blob/0400243c87aff3dd71ab614920e6c87318738eee/best-practices/gke-batch-refarch/02_platform/monitoring/kueue-service-monitoring.yaml#L15).
 
 I see there's an opt-in for cert-manager with the webhook server but the visibility server seems to only use self signed certs with no configuration exposed - any reason for the diff in approaches?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-10-18T12:23:15Z
+### 2024-10-18T12:23:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2422352948)
 
 We have mainly tested self-signed certificates. The reason for this was simplicity of the deployment and lack of user demand.
 If you manage to get it working, we would be happy to review guides and changes, for example, to support cert-manager in the visibility API.
 
-### Comment by [@rvasahu-amazon](https://github.com/rvasahu-amazon) — 2024-10-21T15:57:03Z
+### 2024-10-21T15:57:03Z · @rvasahu-amazon commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2427085982)
 
 Hi @alculquicondor @mimowo,
 
@@ -159,21 +167,23 @@ If it isn't too much trouble, I have one more question. How easy would it be for
 
 Thanks once again.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-10-21T16:06:55Z
+### 2024-10-21T16:06:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2427109296)
 
 We haven't conducted such testing.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-16T08:30:43Z
+### 2024-12-16T08:30:43Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2544911369)
 
 IIUC this PR will open the possibility of using cert-manager for metrics: https://github.com/kubernetes-sigs/kueue/pull/3760, looking at the example project in kubebuilder using the new controller-runtime mechanism: https://github.com/kubernetes-sigs/kubebuilder/blob/e07823e33190b4d3b9339a8273183187b9b50535/testdata/project-v4/cmd/main.go#L129-L133. I think we would need to set the parameters based on some Kueue configuration. Added also a comment to x-ref the discussions: https://github.com/kubernetes-sigs/kueue/pull/3760#discussion_r1886374650
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-03T19:30:54Z
+- 2024-12-16T08:32:17Z · @mimowo referenced in PR [#3760](https://github.com/kubernetes-sigs/kueue/pull/3760)
+
+### 2025-01-03T19:30:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2569716353)
 
 > IIUC this PR will open the possibility of using cert-manager for metrics: #3760, looking at the example project in kubebuilder using the new controller-runtime mechanism: https://github.com/kubernetes-sigs/kubebuilder/blob/e07823e33190b4d3b9339a8273183187b9b50535/testdata/project-v4/cmd/main.go#L129-L133. I think we would need to set the parameters based on some Kueue configuration. Added also a comment to x-ref the discussions: [#3760 (comment)](https://github.com/kubernetes-sigs/kueue/pull/3760#discussion_r1886374650)
 
 Could we open a dedicated issue, and setting the [`metricsServer` options](https://github.com/kubernetes-sigs/kubebuilder/blob/e07823e33190b4d3b9339a8273183187b9b50535/testdata/project-v4/cmd/main.go#L129-L133) based on the [`internalCertManagement.enable`](https://github.com/kubernetes-sigs/kueue/blob/604f460a059f3e0ba8e1854feb78ca594e15228e/config/components/manager/controller_manager_config.yaml#L39-L40) parameter?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-07T10:25:27Z
+### 2025-01-07T10:25:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2574925822)
 
 > Could we open a dedicated issue, and setting the metricsServer options based on the internalCertManagement.enable parameter?
 
@@ -181,7 +191,7 @@ Sounds reasonable, so we would extend the `internalCertManagement` with the `met
 
 Any particular reason for a dedicated issue rather than reusing this one? I'm fine either way.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-08T20:57:56Z
+### 2025-01-08T20:57:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2578652710)
 
 > Sounds reasonable, so we would extend the internalCertManagement with the metricsServer field which would contain configuration for the metricsServer options?
 
@@ -193,7 +203,7 @@ https://github.com/kubernetes-sigs/kubebuilder/blob/e07823e33190b4d3b9339a827318
 
 I do not have a stronger opinion of that. So, I'm ok with either issue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-09T08:51:00Z
+### 2025-01-09T08:51:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2579479002)
 
 > I imagined that we specify following metrics server options when the internalCertManagement.enable: false. So, I did not indicate the Kueue Config API. WDYT?
 
@@ -204,70 +214,25 @@ This could work, but I would like to first understand the following:
 2. Do you know if we currently support external certs for webhooks when `internalCertManagement.enable: false`, or then the endpoint is unprotected at all?
 3. IIUC conceptually there are 3 states: use internal certs manager, use external certs, and don't protect the endpoint at all. So bool might not be enough, unless we only support the first two options.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-09T09:42:23Z
+- 2025-01-30T06:30:19Z · @mimowo referenced in PR [#4082](https://github.com/kubernetes-sigs/kueue/pull/4082)
+- 2025-02-07T07:16:26Z · @mimowo referenced in issue [#4164](https://github.com/kubernetes-sigs/kueue/issues/4164)
+- 2025-02-25T07:00:13Z · @mimowo referenced in PR [#4385](https://github.com/kubernetes-sigs/kueue/pull/4385)
+- 2025-02-26T17:27:13Z · @kannon92 referenced in PR [#4404](https://github.com/kubernetes-sigs/kueue/pull/4404)
+- 2025-04-09T09:42:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2789039678)
+- 2025-04-09T09:42:25Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-05-09T10:39:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2866064170)
+- 2025-05-09T10:39:22Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-09T10:39:20Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-09T10:58:24Z
+### 2025-05-09T10:58:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2866118686)
 
 /close
 I believe this is already addressed by https://github.com/kubernetes-sigs/kueue/issues/4377.
 
 Feel free to re-open if there are still some gaps.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-09T10:58:30Z
+- 2025-05-09T10:58:29Z · @k8s-ci-robot closed this (completed)
+- 2025-05-09T10:58:30Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2866118906)
 
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2866118686):
-
->/close
->I believe this is already addressed by https://github.com/kubernetes-sigs/kueue/issues/4377.
->
->Feel free to re-open if there are still some gaps.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-09T10:58:40Z
+### 2025-05-09T10:58:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3259#issuecomment-2866119239)
 
 cc @kannon92

@@ -1,27 +1,31 @@
-# Issue #5610: Guard Visibility APIService with VisibilityOnDemand feature gate
-
-**Summary**: Guard Visibility APIService with VisibilityOnDemand feature gate
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5610
-
-**Last updated**: 2026-06-21T20:14:27Z
-
+---
+kind: issue
+number: 5610
+title: "Guard Visibility APIService with VisibilityOnDemand feature gate"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5610"
+state: closed
+state_reason: not_planned
+author: xiongzubiao
+author_association: NONE
+created: 2025-06-10T17:11:49Z
+updated: 2026-06-21T20:14:27Z
+closed: 2026-06-21T20:14:27Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "tenzen-y", "xiongzubiao"]
+mentioned: ["mimowo", "xiongzubiao"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@xiongzubiao](https://github.com/xiongzubiao)
-- **Created**: 2025-06-10T17:11:49Z
-- **Updated**: 2026-06-21T20:14:27Z
-- **Closed**: 2026-06-21T20:14:27Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 19
+# Issue #5610: Guard Visibility APIService with VisibilityOnDemand feature gate
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,19 +51,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-10T18:55:04Z
+- 2025-06-10T17:11:51Z · @xiongzubiao labels: added `kind/feature`
+
+### 2025-06-10T18:55:04Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2960294618)
 
 Good idea! Though the implementation of this is tricky with our current setup..
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-06-19T14:07:02Z
+### 2025-06-19T14:07:02Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2988231301)
 
 I found that the guard existed before https://github.com/kubernetes-sigs/kueue/pull/3084. The guard removal is a side effect of enabling visibility be default.
 
 I am not sure how to implement the guard for the manifest installation. But for the helm installation, I think the guard should be kept.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-20T06:35:47Z
+### 2025-06-20T06:35:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2989952528)
 
 > I am not sure how to implement the guard for the manifest installation. But for the helm installation, I think the guard should be kept.
 
@@ -67,7 +73,7 @@ Yes, I don't think this is possible for manifests, but for Helm it makes perfect
 
 Do you have any use-case for not installing VisibilityOnDemand? If so, I would be happy to support that change.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T07:05:08Z
+### 2025-06-20T07:05:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2990050362)
 
 > > I am not sure how to implement the guard for the manifest installation. But for the helm installation, I think the guard should be kept.
 > 
@@ -77,13 +83,13 @@ Do you have any use-case for not installing VisibilityOnDemand? If so, I would b
 
 I am with @mimowo opinion. For kustomize users, they can easily exclude the VisibilityOndemand relarated manifests by kustomize delete patch. For Helm users, we might want to provide an exclusion way.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-06-23T16:08:34Z
+### 2025-06-23T16:08:34Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2997072220)
 
 > Do you have any use-case for not installing VisibilityOnDemand? If so, I would be happy to support that change.
 
 Yes, in my company Kueue is used as a middleware. The model presented to the end user is a simplified version of Kueue with some customization. So we prefer not enabling the VisibilityOnDemand feature, because it exposes internal constructs. We might end up with another API that is customized with our user-facing models and terminologies.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-23T16:17:29Z
+### 2025-06-23T16:17:29Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2997097569)
 
 > Do you have any use-case for not installing VisibilityOnDemand? If so, I would be happy to support that change.
 
@@ -94,13 +100,13 @@ There are two reasons for us:
 - APIService causes some contention with our own apiserver so there are concerns how to enable this safely.
 - Secure ways to enable APIService. AFAIK it is using an Insecure settings which is a security risk for us.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-23T16:22:02Z
+### 2025-06-23T16:22:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2997110136)
 
 Interesting, so there are two things
 1. I understand why you dont't want to expose the visibility API to end users, but can't you just ignore it or prohibit by RBAC?
 2. If there are good reasons to disable it (other than bugs) then we need another mechanism for disabling than feature gate, because feature gates are only temporary by design when they get graduated to GA
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-23T16:44:58Z
+### 2025-06-23T16:44:58Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2997175129)
 
 > I understand why you dont't want to expose the visibility API to end users, but can't you just ignore it or prohibit by RBAC?
 
@@ -116,77 +122,29 @@ Config Knob:
 - Controls deploying APIService, service, and visbility metrics.
 - Controls starting the controller
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-21T17:25:49Z
+- 2025-07-24T14:33:09Z · @kannon92 referenced in issue [#6152](https://github.com/kubernetes-sigs/kueue/issues/6152)
+- 2025-09-21T17:25:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-3316136992)
+- 2025-09-21T17:25:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-23T13:14:19Z
+### 2025-09-23T13:14:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-3323970956)
 
 /remove-lifecycle stale
 
 It looks like this is still valid enhancement request.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-22T13:44:07Z
+- 2025-09-23T13:14:22Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-12-22T13:44:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-3682143176)
+- 2025-12-22T13:44:09Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-21T14:33:34Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-3778452100)
+- 2026-01-21T14:33:37Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-21T14:33:34Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-21T15:54:13Z
+### 2026-01-21T15:54:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-3779092420)
 
 /remove-lifecycle rotten
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-21T16:05:13Z
+- 2026-01-21T15:54:16Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2026-01-21T16:05:13Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-3779196502)
 
 TBH with https://github.com/kubernetes-sigs/kueue/issues/4433 implemented we have no reason to disable this anymore.
 
@@ -194,10 +152,7 @@ TBH with https://github.com/kubernetes-sigs/kueue/issues/4433 implemented we hav
 
 Ideally we can enhance this so that it is useful for your use case.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2026-01-22T18:40:37Z
-
-
-
+### 2026-01-22T18:40:37Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-3786075237)
 
 > TBH with [#4433](https://github.com/kubernetes-sigs/kueue/issues/4433) implemented we have no reason to disable this anymore.
 > 
@@ -207,92 +162,10 @@ Ideally we can enhance this so that it is useful for your use case.
 
 Yes we are still disabling VisibilityOnDemand feature gate because of the reason I described at https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-2997072220.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-22T19:26:37Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-22T19:39:41Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-21T20:14:21Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-06-21T20:14:27Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-4763166435):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-22T19:26:37Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-4299318471)
+- 2026-04-22T19:26:40Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-22T19:39:41Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-4522196253)
+- 2026-05-22T19:39:44Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-06-21T20:14:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-4763166435)
+- 2026-06-21T20:14:27Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/5610#issuecomment-4763166691)
+- 2026-06-21T20:14:27Z · @kubernetes-prow closed this (not_planned)

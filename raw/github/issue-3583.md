@@ -1,23 +1,29 @@
-# Issue #3583: [Hierarchical Cohorts] Preemption only fetches candidates of ClusterQueue's parent Cohort
-
-**Summary**: [Hierarchical Cohorts] Preemption only fetches candidates of ClusterQueue's parent Cohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3583
-
-**Last updated**: 2024-12-02T13:49:00Z
-
+---
+kind: issue
+number: 3583
+title: "[Hierarchical Cohorts] Preemption only fetches candidates of ClusterQueue's parent Cohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3583"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2024-11-18T15:35:16Z
+updated: 2024-12-02T13:49:00Z
+closed: 2024-12-02T13:49:00Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["gabesaba"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3691]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2024-11-18T15:35:16Z
-- **Updated**: 2024-12-02T13:49:00Z
-- **Closed**: 2024-12-02T13:49:00Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #3583: [Hierarchical Cohorts] Preemption only fetches candidates of ClusterQueue's parent Cohort
 
 ## Description
 
@@ -26,8 +32,13 @@ We need to traverse entire Cohort tree for preemption candidates, not just the C
 
 https://github.com/kubernetes-sigs/kueue/blob/94d829235a701d464b67f3f107d88bd178abfadb/pkg/scheduler/preemption/preemption.go#L516
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-11-18T15:35:30Z
+- 2024-11-18T15:35:16Z · @gabesaba labels: added `kind/bug`
+
+### 2024-11-18T15:35:30Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3583#issuecomment-2483397329)
 
 cc @mimowo
+
+- 2024-11-29T14:31:11Z · @gabesaba referenced in PR [#3691](https://github.com/kubernetes-sigs/kueue/pull/3691)
+- 2024-12-02T13:49:00Z · @k8s-ci-robot closed this (completed)

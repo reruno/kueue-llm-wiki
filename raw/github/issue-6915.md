@@ -1,27 +1,31 @@
-# Issue #6915: Feature request: Support configuring Kueue to suspend a Job till told otherwise on a per job basis
-
-**Summary**: Feature request: Support configuring Kueue to suspend a Job till told otherwise on a per job basis
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6915
-
-**Last updated**: 2026-03-17T20:15:42Z
-
+---
+kind: issue
+number: 6915
+title: "Feature request: Support configuring Kueue to suspend a Job till told otherwise on a per job basis"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6915"
+state: closed
+state_reason: completed
+author: "VassilisVassiliadis"
+author_association: CONTRIBUTOR
+created: 2025-09-18T14:47:27Z
+updated: 2026-03-17T20:15:42Z
+closed: 2026-03-17T20:15:42Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["VassilisVassiliadis"]
+participants: ["ichekrygin", "kannon92", "mimowo", "tenzen-y", "tg123", "VassilisVassiliadis"]
+mentioned: ["gabesaba", "ichekrygin", "mimowo", "tenzen-y", "tg123", "vassilisvassiliadis"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7295, 9792]
+reactions: 2
+comments: 28
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@VassilisVassiliadis](https://github.com/VassilisVassiliadis)
-- **Created**: 2025-09-18T14:47:27Z
-- **Updated**: 2026-03-17T20:15:42Z
-- **Closed**: 2026-03-17T20:15:42Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@VassilisVassiliadis](https://github.com/VassilisVassiliadis)
-- **Comments**: 28
+# Issue #6915: Feature request: Support configuring Kueue to suspend a Job till told otherwise on a per job basis
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -69,9 +73,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-18T14:56:48Z
+- 2025-09-18T14:47:28Z · @VassilisVassiliadis labels: added `kind/feature`
+
+### 2025-09-18T14:56:48Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3307957850)
 
 IMO the right approach would be to implement https://github.com/kubernetes/kubernetes/issues/121681.
 
@@ -79,15 +85,15 @@ If this was implemented we could set an extra gate for suspend and kueue would o
 
 With a boolean we are limited in what we can do.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-18T14:58:16Z
+### 2025-09-18T14:58:16Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3307964873)
 
 I'll leave this to @gabesaba, @mimowo or @tenzen-y if they are open to a workaround though.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-09-18T15:07:56Z
+### 2025-09-18T15:07:56Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3308016716)
 
 Thank you for your suggestion! You helped me realize that my original description was ambiguous. Basically, I'd like to have a way to temporarily prevent Kueue from acting on any Job type that Kueue supports, not just batchv1/Job, but also custom workloads like PyTorchJob and future types such as TrainJob. I've updated the wording of the issue to reflect that.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T15:45:15Z
+### 2025-09-18T15:45:15Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3308215928)
 
 Just to verify my understanding: effectively, what we're asking for is the ability for Kueue to **ignore** workloads.
 
@@ -114,18 +120,18 @@ kubectl label job my-job 'kueue.x-k8s.io/queue-name=default' --overwrite
 
 To be clear, I’m not suggesting this as a workaround, though if it works, great! I’m simply using this example to confirm my understanding of the desired behavior.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-18T16:07:03Z
+### 2025-09-18T16:07:03Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3308327268)
 
 Correct!
 
 > Set an invalid queue name first, then swap to the real one
 Hacky and error‑prone. Also, to an external observer the Jobs will appear like they are malformed. This could introduce problems in environments where Jobs are expected to have correct names (e.g. namespaces with Kyverno policies or equivalent).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T16:11:10Z
+### 2025-09-18T16:11:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3308346945)
 
 What about just deativating the workloads? Setting `.spec.status.active=False`?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-18T16:16:22Z
+### 2025-09-18T16:16:22Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3308372154)
 
 > What about just deactivating the workloads, setting `.spec.status.active=false`?
 
@@ -137,7 +143,7 @@ Typically, users don’t interact with Workloads directly, so it could be helpfu
 
 Alternatively, just thinking out loud, could we configure CQ selectors to exclude certain Jobs? If I understand correctly, today we can already do this for namespaces. Maybe that’s an approach worth considering as well.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-09-19T10:17:16Z
+### 2025-09-19T10:17:16Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3311592711)
 
 We'd prefer the instructions to temporarily skip a Job to live solely inside the definition of the Job. This way, users will not require any extra RBAC than what they already have (I.e. to create Jobs).
 
@@ -145,7 +151,7 @@ In a way, this is a similar to setting the return value of `JobWithSkip.Skip()` 
 
 We also thought about having the external controllers monitor and update the `Workload` objects (bullet 6) but I worry that this might cause issues. For example, cluster admins may be unwilling to let ServiceAccounts have RBAC for patching Workload objects. Also, increasing the objects that our controllers would monitor/patch increases the chances of something going wrong (race conditions, or accidental object updates).
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-19T16:48:41Z
+### 2025-09-19T16:48:41Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3312933688)
 
 > Alternatively, just thinking out loud, could we configure CQ selectors to exclude certain Jobs? If I understand correctly, today we can already do this for namespaces. Maybe that’s an approach worth considering as well.
 
@@ -171,7 +177,7 @@ Granted, this remains a thinking out loud proposal, and we will need to work out
 
 WDYT?
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-09-22T09:45:30Z
+### 2025-09-22T09:45:30Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3317875015)
 
 > This approach both provides the requested functionality and aligns with Kueue’s established job selection paradigm.
 
@@ -181,7 +187,7 @@ Thank you, this could work for us.
 
 I had the same concerns about this new featue. I think the way to go about is to only respect the user instructions if Kueue hasn't already started managing the object. For example, a combination of annotations/labels could help achieve this effect or a perhaps having a rule that Kueue will only respect the user instructions if Kueue hasn't already created a Workload for the object.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-22T15:06:20Z
+### 2025-09-22T15:06:20Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3319618701)
 
 > For example, a combination of annotations/labels could help achieve this effect or a perhaps having a rule that Kueue will only respect the user instructions if Kueue hasn't already created a Workload for the object.
 
@@ -195,11 +201,13 @@ I’d appreciate maintainers’ feedback to confirm we’re not overlooking edge
 
 WDYT?
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-10-15T10:39:26Z
+- 2025-10-15T10:38:42Z · @VassilisVassiliadis changed the title from "Feature request: Opt‑out label to temporarily skip Jobs"
+
+### 2025-10-15T10:39:26Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3405785103)
 
 @mimowo what do you think about @ichekrygin 's suggestion ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-15T11:12:07Z
+### 2025-10-15T11:12:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3405897999)
 
 I think `kueue.x-k8s.io/ignore: "true"` makes sense, however, I'm wondering if there is a better approach which could also address this issue, basically `kueue.x-k8s.io/active` which could be translated into activation / deactivation of the Job. This would be nice, as it would allow use control the Workload's status.active at the level of Job's API. 
 
@@ -207,7 +215,7 @@ The similar proposal was put forward in this PR https://github.com/kubernetes-si
 
 Please let me know if  `kueue.x-k8s.io/active`  would also resolve your use cases, if so this seems like a more generic approach to me.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-10-15T15:46:58Z
+### 2025-10-15T15:46:58Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3407120932)
 
 If I understand this correctly then this is exactly what I want !
 
@@ -221,27 +229,27 @@ When I'm ready for the Job to be eligible for scheduling, I simply patch the Job
 
 After I set the label to True (or just remove it), Kueue detects the change, creates a `Workload`, and begins processing the Job like any other.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-15T15:51:47Z
+### 2025-10-15T15:51:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3407145803)
 
 Exactly. It is also better capturing the intention I think `kueue.x-k8s.io/ignore`  would suggest "execute the Job bypassing quota checks in Kueue".
 
 With `kueue.x-k8s.io/active=false` the Kueue will create the Workload object in "inactive" state. It will be activated when `kueue.x-k8s.io/active` is removed.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-10-15T15:55:14Z
+### 2025-10-15T15:55:14Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3407163512)
 
 I think this would work just fine for my use case.
 
 I'm imagining that if I happen to modify my object while it has the `kueue.x-k8s.io/active=false` label (for example to update how many GPUs it requests), Kueue will still propagate those changes to the Workload. However, since the `Workload` is still "inactive" then the job won't be scheduled.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-15T16:04:13Z
+### 2025-10-15T16:04:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3407215471)
 
 Correct. Still, it would be great to have a small KEP on the Job activation.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-15T16:04:32Z
+### 2025-10-15T16:04:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3407217298)
 
 cc @tg123
 
-### Comment by [@tg123](https://github.com/tg123) — 2025-10-15T17:26:46Z
+### 2025-10-15T17:26:46Z · @tg123 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3407524686)
 
 we first introduced interface as we did so many other customizations in our crd plugin 
 and we don't want to hack any of core components of kueue
@@ -249,80 +257,48 @@ and we don't want to hack any of core components of kueue
 label is a good idea 
 lets work on kep together
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-10-16T07:44:30Z
+### 2025-10-16T07:44:30Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3409608024)
 
 Would you like me to put together a draft of a KEP for `kueue.x-k8s.io/active` ?
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-10-16T11:29:51Z
+- 2025-10-16T11:29:21Z · @VassilisVassiliadis referenced in PR [#7295](https://github.com/kubernetes-sigs/kueue/pull/7295)
+
+### 2025-10-16T11:29:51Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3410428083)
 
 @mimowo @tg123 I wrote a draft for the KEP here: https://github.com/kubernetes-sigs/kueue/pull/7295 let me know what you think!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-17T06:27:48Z
+- 2025-10-17T06:27:25Z · @mimowo referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)
+
+### 2025-10-17T06:27:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3414068374)
 
 Added to https://github.com/kubernetes-sigs/kueue/issues/7245 (tentatively)
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-15T07:22:46Z
+- 2026-01-15T07:22:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3753220529)
+- 2026-01-15T07:22:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-27T16:04:57Z · @kannon92 referenced in issue [#8829](https://github.com/kubernetes-sigs/kueue/issues/8829)
+- 2026-02-09T09:55:55Z · @VassilisVassiliadis referenced in kubeflow/trainer issue [#2599](https://github.com/kubeflow/trainer/issues/2599)
+- 2026-02-14T07:38:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-3901321259)
+- 2026-02-14T07:38:09Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-02-25T16:29:32Z · @mimowo referenced in issue [#9482](https://github.com/kubernetes-sigs/kueue/issues/9482)
+- 2026-03-10T16:56:09Z · @VassilisVassiliadis referenced in PR [#9792](https://github.com/kubernetes-sigs/kueue/pull/9792)
+- 2026-03-11T18:53:38Z · @k8s-ci-robot closed this (completed)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-02-14T07:38:06Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-11T18:55:06Z
+### 2026-03-11T18:55:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-4041436589)
 
 /remove-lifecycle rotten
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-11T18:55:10Z
+- 2026-03-11T18:55:09Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2026-03-11T18:55:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-4041436946)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-11T18:55:16Z
+- 2026-03-11T18:55:15Z · @k8s-ci-robot reopened this
+- 2026-03-11T18:55:16Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-4041437505)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-4041436946):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-11T18:56:01Z
+### 2026-03-11T18:56:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6915#issuecomment-4041441694)
 
 /assign @VassilisVassiliadis
+
+- 2026-03-11T18:56:03Z · @k8s-ci-robot assigned @VassilisVassiliadis
+- 2026-03-17T20:15:42Z · @k8s-ci-robot closed this (completed)

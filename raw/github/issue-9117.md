@@ -1,30 +1,31 @@
-# Issue #9117: [Flaky E2E] Kuberay Should run a rayjob with InTreeAutoscaling
-
-**Summary**: [Flaky E2E] Kuberay Should run a rayjob with InTreeAutoscaling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9117
-
-**Last updated**: 2026-02-12T19:30:10Z
-
+---
+kind: issue
+number: 9117
+title: "[Flaky E2E] Kuberay Should run a rayjob with InTreeAutoscaling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9117"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-11T11:01:36Z
+updated: 2026-02-12T19:30:10Z
+closed: 2026-02-12T19:30:10Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["ikchifo"]
+participants: ["ikchifo", "mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9134]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-11T11:01:36Z
-- **Updated**: 2026-02-12T19:30:10Z
-- **Closed**: 2026-02-12T19:30:10Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@ikchifo](https://github.com/ikchifo)
-- **Comments**: 1
+# Issue #9117: [Flaky E2E] Kuberay Should run a rayjob with InTreeAutoscaling
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -53,10 +54,19 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/kuberay_t
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@ikchifo](https://github.com/ikchifo) — 2026-02-11T16:05:53Z
+- 2026-02-11T11:01:37Z · @mbobrovskyi labels: added `kind/bug`, `kind/flake`
+- 2026-02-11T11:02:04Z · @mbobrovskyi referenced in PR [#9114](https://github.com/kubernetes-sigs/kueue/pull/9114)
+- 2026-02-11T12:09:44Z · @mbobrovskyi referenced in PR [#9118](https://github.com/kubernetes-sigs/kueue/pull/9118)
+
+### 2026-02-11T16:05:53Z · @ikchifo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9117#issuecomment-3885406456)
 
 /assign
 
 Looks like different failure mode than #9058 - the test is timing out during scale-up (expecting 5 workers, finding 0) rather than scale-down. Will investigate some more
+
+- 2026-02-11T16:05:55Z · @k8s-ci-robot assigned @ikchifo
+- 2026-02-11T19:36:09Z · @ikchifo referenced in PR [#9134](https://github.com/kubernetes-sigs/kueue/pull/9134)
+- 2026-02-12T15:42:02Z · @tenzen-y referenced in PR [#9175](https://github.com/kubernetes-sigs/kueue/pull/9175)
+- 2026-02-12T19:30:10Z · @k8s-ci-robot closed this (completed)

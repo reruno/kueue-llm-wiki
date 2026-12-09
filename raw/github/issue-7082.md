@@ -1,23 +1,29 @@
-# Issue #7082: [flaky workload slicing unit test] sigs.k8s.io/kueue/pkg/workloadslicing: TestFinish/AlreadyFinishedWorkload
-
-**Summary**: [flaky workload slicing unit test] sigs.k8s.io/kueue/pkg/workloadslicing: TestFinish/AlreadyFinishedWorkload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7082
-
-**Last updated**: 2025-10-01T09:46:20Z
-
+---
+kind: issue
+number: 7082
+title: "[flaky workload slicing unit test] sigs.k8s.io/kueue/pkg/workloadslicing: TestFinish/AlreadyFinishedWorkload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7082"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-30T13:50:28Z
+updated: 2025-10-01T09:46:20Z
+closed: 2025-10-01T09:46:20Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["ichekrygin", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7115]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-30T13:50:28Z
-- **Updated**: 2025-10-01T09:46:20Z
-- **Closed**: 2025-10-01T09:46:20Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 2
+# Issue #7082: [flaky workload slicing unit test] sigs.k8s.io/kueue/pkg/workloadslicing: TestFinish/AlreadyFinishedWorkload
 
 ## Description
 
@@ -60,14 +66,24 @@ Run #0: Failed expand_less	0s
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T13:50:59Z
+- 2025-09-30T13:50:29Z · @mimowo labels: added `kind/bug`
+
+### 2025-09-30T13:50:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7082#issuecomment-3352282506)
 
 /kind flake 
 looks very similar to https://github.com/kubernetes-sigs/kueue/pull/7076
 cc @mszadkow @ichekrygin ptal
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-10-01T07:19:50Z
+- 2025-09-30T13:51:02Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-09-30T13:59:23Z · @IrvingMg referenced in PR [#7075](https://github.com/kubernetes-sigs/kueue/pull/7075)
+
+### 2025-10-01T07:19:50Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7082#issuecomment-3355069557)
 
 /assign
+
+- 2025-10-01T07:19:52Z · @k8s-ci-robot assigned @mszadkow
+- 2025-10-01T08:45:00Z · @mszadkow referenced in PR [#7115](https://github.com/kubernetes-sigs/kueue/pull/7115)
+- 2025-10-01T09:46:20Z · @k8s-ci-robot closed this (completed)
+- 2025-10-01T14:10:45Z · @tenzen-y referenced in PR [#7116](https://github.com/kubernetes-sigs/kueue/pull/7116)

@@ -1,23 +1,29 @@
-# Issue #64: Add user guide
-
-**Summary**: Add user guide
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/64
-
-**Last updated**: 2022-04-06T18:40:26Z
-
+---
+kind: issue
+number: 64
+title: "Add user guide"
+url: "https://github.com/kubernetes-sigs/kueue/issues/64"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-02-24T16:48:49Z
+updated: 2022-04-06T18:40:26Z
+closed: 2022-04-06T18:40:26Z
+labels: ["kind/feature", "good first issue", "help wanted", "kind/documentation"]
+milestone: null
+assignees: ["alculquicondor"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [177, 186]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-02-24T16:48:49Z
-- **Updated**: 2022-04-06T18:40:26Z
-- **Closed**: 2022-04-06T18:40:26Z
-- **Labels**: `kind/feature`, `good first issue`, `help wanted`, `kind/documentation`
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor)
-- **Comments**: 8
+# Issue #64: Add user guide
 
 ## Description
 
@@ -38,66 +44,56 @@ Contents (not necessarily each one will be a page, but they could be sections on
 - [ ] Configuring RBAC
 - [ ] Monitoring usage (kubectl describe)
 
-## Discussion
+## Timeline
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-03-20T11:52:23Z
+- 2022-02-24T16:48:50Z · @k8s-ci-robot labels: added `kind/feature`
+- 2022-02-24T16:49:05Z · @alculquicondor referenced in issue [#63](https://github.com/kubernetes-sigs/kueue/issues/63)
+
+### 2022-03-20T11:52:23Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1073234512)
 
 Could we use github pages? or just a folder with markdown is ok for now? 
 GitHub pages is easy to manage using prow automation
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-03-20T11:52:44Z
+### 2022-03-20T11:52:44Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1073234561)
 
 /kind documentation 
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-03-20T11:52:45Z
+- 2022-03-20T11:52:45Z · @k8s-ci-robot (bot): @ArangoGutierrez: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are th… · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1073234565)
+- 2022-03-20T11:52:45Z · @k8s-ci-robot labels: added `kind/documentation`, `good first issue`, `help wanted`
 
-@ArangoGutierrez: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/64):
-
->/kind documentation 
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-21T13:20:59Z
+### 2022-03-21T13:20:59Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1073889674)
 
 We can probably start with markdown and move it to github pages when there is some useful content :)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-22T18:27:26Z
+### 2022-03-22T18:27:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1075480918)
 
 I'll start this
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-28T20:19:57Z
+- 2022-03-22T18:29:33Z · @k8s-ci-robot assigned @alculquicondor
+- 2022-03-22T19:44:53Z · @alculquicondor referenced in PR [#141](https://github.com/kubernetes-sigs/kueue/pull/141)
+- 2022-03-23T20:36:08Z · @alculquicondor referenced in PR [#142](https://github.com/kubernetes-sigs/kueue/pull/142)
+- 2022-03-28T20:12:16Z · @alculquicondor referenced in PR [#157](https://github.com/kubernetes-sigs/kueue/pull/157)
+
+### 2022-03-28T20:19:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1081101449)
 
 I just added in the description a list of things I would like to cover. Anything else?
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-03-28T20:45:22Z
+### 2022-03-28T20:45:22Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1081124927)
 
 for a v0.0.1 , we are ok i Think
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-04-05T15:36:06Z
+- 2022-03-30T17:48:06Z · @alculquicondor referenced in PR [#165](https://github.com/kubernetes-sigs/kueue/pull/165)
+- 2022-03-30T19:25:49Z · @alculquicondor referenced in PR [#166](https://github.com/kubernetes-sigs/kueue/pull/166)
+
+### 2022-04-05T15:36:06Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/64#issuecomment-1088880490)
 
 one more thing to add to CQ concept is queueing strategy
+
+- 2022-04-05T17:10:36Z · @alculquicondor referenced in PR [#175](https://github.com/kubernetes-sigs/kueue/pull/175)
+- 2022-04-05T21:23:30Z · @alculquicondor referenced in PR [#177](https://github.com/kubernetes-sigs/kueue/pull/177)
+- 2022-04-06T13:38:03Z · @alculquicondor referenced in PR [#180](https://github.com/kubernetes-sigs/kueue/pull/180)
+- 2022-04-06T18:40:26Z · @k8s-ci-robot closed this (completed)
+- 2022-04-07T14:07:47Z · @ArangoGutierrez referenced in PR [#186](https://github.com/kubernetes-sigs/kueue/pull/186)

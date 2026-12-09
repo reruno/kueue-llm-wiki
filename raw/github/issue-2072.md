@@ -1,31 +1,31 @@
-# Issue #2072: makefile cant exists gsed on MacOS
-
-**Summary**: makefile cant exists gsed on MacOS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2072
-
-**Last updated**: 2024-05-07T12:23:40Z
-
+---
+kind: issue
+number: 2072
+title: "makefile cant exists gsed on MacOS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2072"
+state: closed
+state_reason: completed
+author: "Vacant2333"
+author_association: CONTRIBUTOR
+created: 2024-04-26T05:48:31Z
+updated: 2024-05-07T12:23:40Z
+closed: 2024-05-07T12:23:40Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["Vacant2333"]
+participants: ["tenzen-y", "Vacant2333"]
+mentioned: ["vacant2333"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Vacant2333](https://github.com/Vacant2333)
-- **Created**: 2024-04-26T05:48:31Z
-- **Updated**: 2024-05-07T12:23:40Z
-- **Closed**: 2024-05-07T12:23:40Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@Vacant2333](https://github.com/Vacant2333)
-- **Comments**: 3
+# Issue #2072: makefile cant exists gsed on MacOS
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 i try to install kueue in local build, but it shows 
@@ -33,7 +33,6 @@ i try to install kueue in local build, but it shows
 
 and in fact i have install gsed
 <img width="555" alt="image" src="https://github.com/kubernetes-sigs/kueue/assets/19872346/13b73015-d2cf-413a-b7ac-3fda07363418">
-
 
 **What you expected to happen**:
 i can run make
@@ -54,19 +53,21 @@ OS: MacOS
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@Vacant2333](https://github.com/Vacant2333) — 2024-04-26T05:49:18Z
+- 2024-04-26T05:48:31Z · @Vacant2333 labels: added `kind/bug`
+
+### 2024-04-26T05:49:18Z · @Vacant2333 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2072#issuecomment-2078677705)
 
 do we need fix it, i can help to create a pr :)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-02T08:18:54Z
+### 2024-05-02T08:18:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2072#issuecomment-2089876117)
 
 @Vacant2333 Thank you for creating this issue! Yes, this is actually a bug since we never set the `gsed` to the `SED` variable. So, could you open a PR?
 
 https://github.com/kubernetes-sigs/kueue/blob/43e5eb8ee19fe69d3dd3f03c13f4ad46b77dd094/Makefile#L88-L94
 
-### Comment by [@Vacant2333](https://github.com/Vacant2333) — 2024-05-02T13:14:19Z
+### 2024-05-02T13:14:19Z · @Vacant2333 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2072#issuecomment-2090472290)
 
 > @Vacant2333 Thank you for creating this issue! Yes, this is actually a bug since we never set the `gsed` to the `SED` variable. So, could you open a PR?
 > 
@@ -75,3 +76,7 @@ https://github.com/kubernetes-sigs/kueue/blob/43e5eb8ee19fe69d3dd3f03c13f4ad46b7
 yes i  will do that
 
 /assign
+
+- 2024-05-02T13:14:22Z · @k8s-ci-robot assigned @Vacant2333
+- 2024-05-04T02:43:41Z · @Vacant2333 referenced in PR [#2126](https://github.com/kubernetes-sigs/kueue/pull/2126)
+- 2024-05-07T12:23:40Z · @Vacant2333 closed this (completed)

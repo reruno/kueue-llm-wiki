@@ -1,23 +1,29 @@
-# Issue #7063: Inconsistent limit on the number of resources and flavors in a ClusterQueue
-
-**Summary**: Inconsistent limit on the number of resources and flavors in a ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7063
-
-**Last updated**: 2025-09-30T06:48:18Z
-
+---
+kind: issue
+number: 7063
+title: "Inconsistent limit on the number of resources and flavors in a ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7063"
+state: closed
+state_reason: completed
+author: oyangz
+author_association: CONTRIBUTOR
+created: 2025-09-29T18:08:20Z
+updated: 2025-09-30T06:48:18Z
+closed: 2025-09-30T06:48:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "oyangz"]
+mentioned: ["oyangz"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7064]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@oyangz](https://github.com/oyangz)
-- **Created**: 2025-09-29T18:08:20Z
-- **Updated**: 2025-09-30T06:48:18Z
-- **Closed**: 2025-09-30T06:48:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #7063: Inconsistent limit on the number of resources and flavors in a ClusterQueue
 
 ## Description
 
@@ -38,7 +44,6 @@ The above fields should have MaxItems of 64 to match the limit on coveredResourc
 
 Create a ClusterQueue with more than 16 resources in a resourceGroup.
 
-
 **Anything else we need to know?**:
 
 **Environment**: 
@@ -50,8 +55,14 @@ Create a ClusterQueue with more than 16 resources in a resourceGroup.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T18:20:58Z
+- 2025-09-29T18:08:21Z · @oyangz labels: added `kind/bug`
+
+### 2025-09-29T18:20:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7063#issuecomment-3348395360)
 
 @oyangz please submit a PR if you want to get this in 0.14
+
+- 2025-09-29T20:50:38Z · @oyangz referenced in PR [#7064](https://github.com/kubernetes-sigs/kueue/pull/7064)
+- 2025-09-30T06:48:18Z · @k8s-ci-robot closed this (completed)
+- 2026-06-10T17:43:51Z · @AsherWright referenced in issue [#12079](https://github.com/kubernetes-sigs/kueue/issues/12079)

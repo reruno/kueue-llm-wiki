@@ -1,23 +1,29 @@
-# Issue #3779: Infinite preemption loop in fair sharing
-
-**Summary**: Infinite preemption loop in fair sharing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3779
-
-**Last updated**: 2025-03-07T19:37:46Z
-
+---
+kind: issue
+number: 3779
+title: "Infinite preemption loop in fair sharing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3779"
+state: closed
+state_reason: completed
+author: "yuvalaz99"
+author_association: CONTRIBUTOR
+created: 2024-12-09T23:18:57Z
+updated: 2025-03-07T19:37:46Z
+closed: 2025-03-07T19:37:46Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["gabesaba", "vladikkuzn"]
+participants: ["gabesaba", "mbobrovskyi", "mimowo", "vladikkuzn", "yuvalaz99"]
+mentioned: ["gabesaba", "vladikkuzn", "yuvalaz99"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4165]
+reactions: 0
+comments: 17
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@yuvalaz99](https://github.com/yuvalaz99)
-- **Created**: 2024-12-09T23:18:57Z
-- **Updated**: 2025-03-07T19:37:46Z
-- **Closed**: 2025-03-07T19:37:46Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba), [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 17
+# Issue #3779: Infinite preemption loop in fair sharing
 
 ## Description
 
@@ -368,15 +374,17 @@ kueue-manager logs
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-10T07:37:33Z
+- 2024-12-09T23:18:57Z · @yuvalaz99 labels: added `kind/bug`
+
+### 2024-12-10T07:37:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2530680398)
 
 @yuvalaz99 thank you for reporting the issue with the detailed scenario. Let me ask some questions to triage it. I could probably look into this closer by EOW, or next week.
 
 There are a couple of features used here: HierarchicalCohorts, Deployments, borrowWithinCohort. Do you have some evidence for which one is the actual culprit? Do you have a temporary workaround for the issue? Would you like to work on the fix?
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2024-12-10T08:04:34Z
+### 2024-12-10T08:04:34Z · @yuvalaz99 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2530729170)
 
 > @yuvalaz99 thank you for reporting the issue with the detailed scenario. Let me ask some questions to triage it. I could probably look into this closer by EOW, or next week.
 > 
@@ -391,19 +399,21 @@ Cohort Structure
 -------- ClusterQueue BestEffortTenantA (NM: 0m)
 -------- ClusterQueue BestEffortTenantB (NM: 0m)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-11T10:08:51Z
+### 2024-12-11T10:08:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2535389548)
 
 I see, thank you for the update, it feels the next step will be to replicate, preferably in integration tests, and debug where is the culprit.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-11T10:10:13Z
+### 2024-12-11T10:10:13Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2535394751)
 
 /assign @vladikkuzn
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-07T14:48:37Z
+- 2024-12-11T10:10:16Z · @k8s-ci-robot assigned @vladikkuzn
+
+### 2025-01-07T14:48:37Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2575484412)
 
 cc @gabesaba
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-08T14:47:35Z
+### 2025-01-08T14:47:35Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2577854842)
 
 Hi @yuvalaz99, I was unable to reproduce the issue. Were there any additional options/feature gates you configured when running Kueue? Are you still able to reproduce this issue using Kueue 0.10.0?
 
@@ -416,7 +426,9 @@ I applied the configurations you provided, in order. I observed different preemp
 
 To match your description more closely, I also created the best effort workloads sequentially (since we [sort preemption candidates based on admission timestamp](https://github.com/kubernetes-sigs/kueue/blob/bf4657adc4e82b1458a8e0f78e0e21af15486d7b/pkg/scheduler/preemption/preemption.go#L587)) [a1, b1, b2, a2], to reproduce the preemptions of a2 and b2 you mentioned. In this case, guaranteed-1 and guaranteed-2 were still able to admit and schedule.
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2025-01-12T12:41:47Z
+- 2025-01-09T10:44:20Z · @mimowo referenced in issue [#3948](https://github.com/kubernetes-sigs/kueue/issues/3948)
+
+### 2025-01-12T12:41:47Z · @yuvalaz99 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2585719122)
 
 Hi @gabesaba,
 After some further investigation, I believe the issue is broader than just hierarchical cohorts.
@@ -685,13 +697,13 @@ guaranteed-tenant-a-2-d9cf8dc5-fxx69     0/1     SchedulingGated   0          65
         ]
 ```
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-13T10:48:45Z
+### 2025-01-13T10:48:45Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2586770019)
 
 Thanks for the additional info, @yuvalaz99. I'll take a look this week into this more generalized issue you described.
 
 I want to note: in the current state, Hierarchical Cohorts and Fair Sharing are incompatible - their usage together results in undefined behavior. We are working on making Fair Sharing and Hierarchical Cohorts compatible now. That may be a culprit in the initial issue you described, but not the latest, as the cohort structure in your latest issue description is flat.
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2025-01-13T11:03:27Z
+### 2025-01-13T11:03:27Z · @yuvalaz99 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2586801024)
 
 @gabesaba Thank you for your response and for looking into this!
 
@@ -699,7 +711,7 @@ Please note that the new information shows this unexpected behavior also occurs 
 
 If you need any more information, I’ll be happy to help :)
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-17T15:58:12Z
+### 2025-01-17T15:58:12Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2598670617)
 
 > [@gabesaba](https://github.com/gabesaba) Thank you for your response and for looking into this!
 > 
@@ -709,23 +721,27 @@ If you need any more information, I’ll be happy to help :)
 
 I was able to reproduce the issue - though it didn't result in an infinite preemption loop, but some unnecessary preemptions (`best-effort-1` workload was preempted a few times, before it was left alone by `guaranteed-tenant-a-2`). I'll provide an estimate next week of by when we can get this fixed.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-29T10:41:27Z
+- 2025-01-21T09:52:09Z · @vladikkuzn referenced in PR [#4030](https://github.com/kubernetes-sigs/kueue/pull/4030)
+
+### 2025-01-29T10:41:27Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2621273735)
 
 We're reproducing the bug in an integration test (#4030). Afterwords, we'll implement a fix.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-29T10:43:44Z
+### 2025-01-29T10:43:44Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2621281638)
 
 > After some further investigation, I believe the issue is broader than just hierarchical cohorts.
 
 @yuvalaz99, could you update the issue title please, to more accurately reflect this? Something like "Preemption Loop in Fair Sharing"
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2025-01-29T10:56:18Z
+- 2025-01-29T10:54:47Z · @yuvalaz99 changed the title from "Infinite preemption loop in hierarchal cohorts"
+
+### 2025-01-29T10:56:18Z · @yuvalaz99 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2621309321)
 
 > We're reproducing the bug in an integration test ([#4030](https://github.com/kubernetes-sigs/kueue/pull/4030)). Afterwords, we'll implement a fix.
 
 I'm glad you were able to reproduce it. Thanks :)
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-02-03T16:32:24Z
+### 2025-02-03T16:32:24Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2631496681)
 
 The root cause is the below-threshold logic:
 https://github.com/kubernetes-sigs/kueue/blob/d02a7649e63fba77d546adaa8be11c72624009f5/pkg/scheduler/preemption/preemption.go#L378-L381
@@ -734,7 +750,7 @@ When doing fair preemptions, even though best effort queue + workload has a lowe
 
 I will think about how to fix this. In the mean time, can you try removing `spec.preemption.borrowWithinCohort` from the guaranteed queues? This should resolve the problem - and hopefully be compatible with your setup otherwise
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2025-02-04T10:46:53Z
+### 2025-02-04T10:46:53Z · @yuvalaz99 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2633532913)
 
 > The root cause is the below-threshold logic:
 > 
@@ -759,12 +775,19 @@ Until Kueue introduces either:
 
 we won’t be able to remove this parameter.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-02-06T14:38:21Z
+### 2025-02-06T14:38:21Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2640010063)
 
 /assign
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-02-06T16:26:18Z
+- 2025-02-06T14:38:23Z · @k8s-ci-robot assigned @gabesaba
+- 2025-02-06T14:50:23Z · @gabesaba referenced in PR [#4165](https://github.com/kubernetes-sigs/kueue/pull/4165)
+
+### 2025-02-06T16:26:18Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3779#issuecomment-2640329233)
 
 @yuvalaz99, please take a look at #4165, and see if you think it resolves your issue. Please note that this change will make `spec.preemption.borrowWithinCohort` not have any effect when `FairSharing` is enabled. Furthermore, if this PR merges, we will likely make this parameter combination invalid, if we don't find a compelling and understandable/intuitive way to make these features work together.
 
 Was this preemption below priority, while ignoring fair sharing value, something that you were relying on for your business requirements?
+
+- 2025-02-18T13:00:02Z · @gabesaba referenced in PR [#4298](https://github.com/kubernetes-sigs/kueue/pull/4298)
+- 2025-03-07T19:37:47Z · @k8s-ci-robot closed this (completed)
+- 2025-03-14T15:01:30Z · @gabesaba referenced in PR [#4572](https://github.com/kubernetes-sigs/kueue/pull/4572)

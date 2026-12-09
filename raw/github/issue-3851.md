@@ -1,31 +1,31 @@
-# Issue #3851: Workload active field doesn't work for StatefulSet for Notebook Integration
-
-**Summary**: Workload active field doesn't work for StatefulSet for Notebook Integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3851
-
-**Last updated**: 2025-07-24T22:20:57Z
-
+---
+kind: issue
+number: 3851
+title: "Workload active field doesn't work for StatefulSet for Notebook Integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3851"
+state: closed
+state_reason: not_planned
+author: xiongzubiao
+author_association: NONE
+created: 2024-12-14T02:13:31Z
+updated: 2025-07-24T22:20:57Z
+closed: 2025-07-24T22:20:56Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: ["varshaprasad96"]
+participants: ["mbobrovskyi", "mimowo", "varshaprasad96", "xiongzubiao"]
+mentioned: ["mbobrovskyi", "mimowo", "varshaprasad96"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@xiongzubiao](https://github.com/xiongzubiao)
-- **Created**: 2024-12-14T02:13:31Z
-- **Updated**: 2025-07-24T22:20:57Z
-- **Closed**: 2025-07-24T22:20:56Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: [@varshaprasad96](https://github.com/varshaprasad96)
-- **Comments**: 19
+# Issue #3851: Workload active field doesn't work for StatefulSet for Notebook Integration
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Changing the `active` field of the Workload object from true to false doesn't scale down the StatefulSet permanently in v0.10.0-rc.4. It only temporarily change the status. Both the workload object and the pods are deleted but immediately recreated automatically.
@@ -46,63 +46,73 @@ Changing the `active` field from true to false should scale the StatefulSet down
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-16T06:19:33Z
+- 2024-12-14T02:13:31Z · @xiongzubiao labels: added `kind/bug`
+
+### 2024-12-16T06:19:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2544700899)
 
 it needs testing but I think adding the StatefulSet to the owners of the Workload will prevent workload deletion and so it should work well.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-16T19:00:04Z
+### 2024-12-16T19:00:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2546406146)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-17T09:52:53Z
+- 2024-12-16T19:00:07Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-12-17T09:52:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2547986187)
 
 > it needs testing but I think adding the StatefulSet to the owners of the Workload will prevent workload deletion and so it should work well.
 
 It won't help because the workload could still finish. I think we need to add a "serving" field to the workload to prevent it from finishing.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T10:19:38Z
+### 2024-12-17T10:19:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2548062961)
 
 > It won't help because the workload could still finish. 
 
 Could you please that approach first. It is possible that I'm missing something, but I think we need to keep the workload around. Also, it is not clear to me why we need the "serving" field on workload since it is already on the pods created by StatefulSet. In any case, the argument is not convincing to me yet.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-17T11:14:13Z
+### 2024-12-17T11:14:13Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2548180150)
 
 The problem is that the workload finishes once all the pods are finished. Yes, with the ownerReference, the workload won't disappear, but we can't admit it after reactivation.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T13:14:22Z
+- 2024-12-17T11:20:17Z · @mimowo referenced in issue [#3352](https://github.com/kubernetes-sigs/kueue/issues/3352)
+
+### 2024-12-17T13:14:22Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2548431380)
 
 Preventing the workload from disappearing is the first step - if it is gone, then for sure "active" is gone too. 
 
 Yes, possibly we may need the "serving" field on workload, but I would prefer to reuse the pod annotation so that we can cherry-pick the fix for 0.10.1. So, I would prefer to first understand well where are the issues, rather than jumping to conclusions.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T13:16:58Z
+### 2024-12-17T13:16:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2548437195)
 
 Moreover, starting with ownerReferences would fix the issue already for workloads which return non-zero exit code on SIGTERM, which would already unblock the use case for some users.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-17T14:31:19Z
+### 2024-12-17T14:31:19Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2548617912)
 
 /unassign
 
 Sorry, I don't have capacity to work on it.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-12-17T16:50:28Z
+- 2024-12-17T14:31:22Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2024-12-17T16:50:28Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2549013153)
 
 @mbobrovskyi I can work on it after the holidays. 
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-13T07:57:01Z
+- 2024-12-17T16:50:33Z · @k8s-ci-robot assigned @varshaprasad96
+
+### 2025-02-13T07:57:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2655788660)
 
 @varshaprasad96 any progress on that? It is not top priority, but would be great to include the fix for 0.11.0 which is planned mid March: https://github.com/kubernetes-sigs/kueue/issues/4249.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2025-02-13T22:09:39Z
+### 2025-02-13T22:09:39Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2657814635)
 
 I haven't had the bandwidth to work on this yet, but planning to do so next week. Will make sure to get a PR soon.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2025-02-20T22:01:31Z
+### 2025-02-20T22:01:31Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2672785900)
 
 @mimowo @mbobrovskyi - Adding StatefulSet as an ownerRef does not quite solve the issue in here. Since the statefulset is being controlled by the notebook controller in turn, modifying the workload spec does not quite do the trick as the notebook controller reconciles it to scale the SS up again. 
 
@@ -129,7 +139,7 @@ To explain the sequence of events:
 ```
 3. The Workload is set to active again.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2025-02-20T22:08:52Z
+### 2025-02-20T22:08:52Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2672801007)
 
 Thinking about it a bit more - to be able to control scaling up of SS through the WL API, we should be modifying the NB CR spec instead to ensure that Notebook controller does not reconcile and get it back to the previous state. This is not in the scope of Kueue to do it.
 
@@ -141,7 +151,7 @@ k annotate notebook/notebook-sample-v1 kubeflow-resource-stopped="true" -n noteb
 
 This scales down the SS, and deletes the pod, with the side-effect of deleting the workload too.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-21T10:40:41Z
+### 2025-02-21T10:40:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2674198506)
 
 @varshaprasad96 thank you for looking into this, and let me ask some questions:
 
@@ -163,99 +173,18 @@ Overall, there are two things to follow up on IMO:
 1. figure out if the integration can be improved and if the scale down / up are needed at all. I believe modifying the active field could be enough. Scale down / up to 0 is another approach which should work.
 2. I believe regardless of the integration there is a bug in Kueue, we may track it independently, that the workload is deleted after setting `active=false`. This should be fixed by adding the owner reference to the STS IMO.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-21T11:26:10Z
+### 2025-02-21T11:26:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2674297183)
 
 Created dedicated issue about the field https://github.com/kubernetes-sigs/kueue/issues/4342 to de-couple it from the Notebook integration. I believe also this issue might be complicating interpretation of the results for the integration.
 
 Let me retitle this one to focus on Notebook integration specicailly.
 /retitle Workload active field doesn't work for StatefulSet for Notebook Integration
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-22T11:34:53Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-24T22:04:52Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-24T22:20:51Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-24T22:20:56Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-3115170084):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-02-21T11:26:13Z · @k8s-ci-robot changed the title from "Workload active field doesn't work for StatefulSet Integration"
+- 2025-05-22T11:34:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-2900891396)
+- 2025-05-22T11:34:55Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-06-24T22:04:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-3002016961)
+- 2025-06-24T22:04:54Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-07-24T22:20:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-3115170084)
+- 2025-07-24T22:20:56Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3851#issuecomment-3115170361)
+- 2025-07-24T22:20:56Z · @k8s-ci-robot closed this (not_planned)

@@ -1,31 +1,31 @@
-# Issue #7326: [flaky test] PyTorch integration when PyTorch created should admit group with leader only
-
-**Summary**: [flaky test] PyTorch integration when PyTorch created should admit group with leader only
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7326
-
-**Last updated**: 2025-10-24T10:47:36Z
-
+---
+kind: issue
+number: 7326
+title: "[flaky test] PyTorch integration when PyTorch created should admit group with leader only"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7326"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-20T12:50:04Z
+updated: 2025-10-24T10:47:36Z
+closed: 2025-10-24T10:47:36Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7381]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-20T12:50:04Z
-- **Updated**: 2025-10-24T10:47:36Z
-- **Closed**: 2025-10-24T10:47:36Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #7326: [flaky test] PyTorch integration when PyTorch created should admit group with leader only
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -56,13 +56,18 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/pytorchjo
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-20T12:50:12Z
+- 2025-10-20T12:50:05Z · @mimowo labels: added `kind/bug`
+
+### 2025-10-20T12:50:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7326#issuecomment-3421928560)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-23T06:34:51Z
+- 2025-10-20T12:50:15Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-10-20T12:50:48Z · @mimowo referenced in PR [#7325](https://github.com/kubernetes-sigs/kueue/pull/7325)
+
+### 2025-10-23T06:34:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7326#issuecomment-3435384672)
 
 Ok I analyzed logs based on  this build: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7341/pull-kueue-test-e2e-main-1-31/1981043923610505216
 
@@ -82,7 +87,7 @@ And I found that PyTorch is adding that to all Jobs with workers, see links:
 - https://github.com/kubeflow/trainer/blob/v1.9.3/pkg/controller.v1/pytorch/initcontainer.go#L57 
 - https://github.com/kubeflow/trainer/blob/v1.9.3/pkg/config/config.go#L28C7-L28C50
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-23T06:37:46Z
+### 2025-10-23T06:37:46Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7326#issuecomment-3435391071)
 
 To solve the issue I consider:
 1. don't create any Workers in the e2e tests
@@ -91,11 +96,17 @@ To solve the issue I consider:
 
 TBH I'm leaning to 1., because the mechanism from Kueue PoV looks the same.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-23T06:41:24Z
+### 2025-10-23T06:41:24Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7326#issuecomment-3435398904)
 
 I could see this issue affecting a couple branches, seems like the most common flake currently.
 Another example: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7226/pull-kueue-test-e2e-main-1-31/1981042931980570624
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-24T09:47:55Z
+- 2025-10-24T09:24:09Z · @pajakd referenced in PR [#7379](https://github.com/kubernetes-sigs/kueue/pull/7379)
+- 2025-10-24T09:41:13Z · @mbobrovskyi referenced in PR [#7381](https://github.com/kubernetes-sigs/kueue/pull/7381)
+
+### 2025-10-24T09:47:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7326#issuecomment-3442208781)
 
 Also likely related https://github.com/kubernetes-sigs/kueue/issues/7382
+
+- 2025-10-24T10:47:37Z · @k8s-ci-robot closed this (completed)
+- 2025-11-27T10:53:23Z · @mimowo referenced in PR [#7936](https://github.com/kubernetes-sigs/kueue/pull/7936)

@@ -1,23 +1,29 @@
-# Issue #4497: Flaky test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering
-
-**Summary**: Flaky test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4497
-
-**Last updated**: 2025-03-05T13:51:46Z
-
+---
+kind: issue
+number: 4497
+title: "Flaky test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4497"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-05T09:15:33Z
+updated: 2025-03-05T13:51:46Z
+closed: 2025-03-05T13:51:46Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["gabesaba", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4504]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-05T09:15:33Z
-- **Updated**: 2025-03-05T13:51:46Z
-- **Closed**: 2025-03-05T13:51:46Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #4497: Flaky test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering
 
 ## Description
 
@@ -36,8 +42,6 @@ no failure
 run ci
 
 **Anything else we need to know?**:
-
-
 
 ```
 The function passed to Eventually failed at /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/tas/rayjob_test.go:202 with:
@@ -172,13 +176,19 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/tas/rayjob_test.go:206 
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T09:16:10Z
+- 2025-03-05T09:15:33Z · @mimowo labels: added `kind/bug`
+- 2025-03-05T09:15:35Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-03-05T09:16:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4497#issuecomment-2700318751)
 
 cc @mszadkow could it be that the 3min is not enough for Ray?
 Also, I think we should call ExpectAllPodsInNamespaceDeleted in this test, but this is probably not the root cause in this case.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-05T09:16:30Z
+### 2025-03-05T09:16:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4497#issuecomment-2700319567)
 
 cc @gabesaba
+
+- 2025-03-05T13:29:25Z · @mszadkow referenced in PR [#4504](https://github.com/kubernetes-sigs/kueue/pull/4504)
+- 2025-03-05T13:51:47Z · @k8s-ci-robot closed this (completed)

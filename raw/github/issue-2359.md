@@ -1,27 +1,31 @@
-# Issue #2359: [multikueue] Add a no GC integration tests suite.
-
-**Summary**: [multikueue] Add a no GC integration tests suite.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2359
-
-**Last updated**: 2024-06-12T05:05:08Z
-
+---
+kind: issue
+number: 2359
+title: "[multikueue] Add a no GC integration tests suite."
+url: "https://github.com/kubernetes-sigs/kueue/issues/2359"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2024-06-05T09:33:05Z
+updated: 2024-06-12T05:05:08Z
+closed: 2024-06-12T05:05:08Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow", "trasc"]
+participants: ["mszadkow", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2381]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2024-06-05T09:33:05Z
-- **Updated**: 2024-06-12T05:05:08Z
-- **Closed**: 2024-06-12T05:05:08Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow), [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #2359: [multikueue] Add a no GC integration tests suite.
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,12 +51,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-05T09:33:14Z
+- 2024-06-05T09:33:05Z · @trasc labels: added `kind/feature`
+
+### 2024-06-05T09:33:14Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2359#issuecomment-2149333620)
+
+/assign
+
+- 2024-06-05T09:33:16Z · @k8s-ci-robot assigned @trasc
+- 2024-06-05T09:34:33Z · @trasc referenced in PR [#2355](https://github.com/kubernetes-sigs/kueue/pull/2355)
+
+### 2024-06-05T13:13:34Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2359#issuecomment-2149862376)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-06-05T13:13:34Z
-
-/assign
+- 2024-06-05T13:13:36Z · @k8s-ci-robot assigned @mszadkow
+- 2024-06-08T11:15:05Z · @mszadkow referenced in PR [#2381](https://github.com/kubernetes-sigs/kueue/pull/2381)
+- 2024-06-12T05:05:08Z · @k8s-ci-robot closed this (completed)

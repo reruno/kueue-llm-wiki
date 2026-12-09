@@ -1,23 +1,29 @@
-# Issue #1833: Local queues prometheus metrics
-
-**Summary**: Local queues prometheus metrics
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1833
-
-**Last updated**: 2025-11-09T08:06:10Z
-
+---
+kind: issue
+number: 1833
+title: "Local queues prometheus metrics"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1833"
+state: closed
+state_reason: not_planned
+author: astefanutti
+author_association: MEMBER
+created: 2024-03-13T13:25:38Z
+updated: 2025-11-09T08:06:10Z
+closed: 2025-11-09T08:06:09Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: ["KPostOffice", "varshaprasad96"]
+participants: ["alculquicondor", "astefanutti", "KPostOffice", "mimowo", "tenzen-y", "varshaprasad96"]
+mentioned: ["alculquicondor", "astefanutti", "kpostoffice", "mimowo", "pbundyra", "tenzen-y", "varshaprasad96"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3673]
+reactions: 0
+comments: 37
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@astefanutti](https://github.com/astefanutti)
-- **Created**: 2024-03-13T13:25:38Z
-- **Updated**: 2025-11-09T08:06:10Z
-- **Closed**: 2025-11-09T08:06:09Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: [@KPostOffice](https://github.com/KPostOffice), [@varshaprasad96](https://github.com/varshaprasad96)
-- **Comments**: 37
+# Issue #1833: Local queues prometheus metrics
 
 ## Description
 
@@ -47,19 +53,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-03-13T13:30:29Z
+- 2024-03-13T13:25:38Z · @astefanutti labels: added `kind/feature`
+
+### 2024-03-13T13:30:29Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-1994412534)
 
 @alculquicondor @tenzen-y Do you think that'd be a useful / possible enhancement?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-13T13:58:54Z
+### 2024-03-13T13:58:54Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-1994473006)
 
 > If cardinality is a concern, those metrics could be exposed behind a feature flag.
 
 Yes, that's the primary concern. I wouldn't make it a feature flag, but a long-term configuration field.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-13T14:19:23Z
+### 2024-03-13T14:19:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-1994515161)
 
 > @alculquicondor @tenzen-y Do you think that'd be a useful / possible enhancement?
 
@@ -69,119 +77,96 @@ So, if we introduce this feature, configurable this feature by [Config API](http
 
 Anyway, I guess that having a small KEP would be better since we may extend the existing Config API.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-03-13T15:11:56Z
+### 2024-03-13T15:11:56Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-1994629137)
 
 That makes sense. There could be one or two options added to the Config API,  similar to the existing `.metrics.enableClusterQueueResources`, like `.metrics.enableLocalQueues` and `.metrics.enableLocalQueueResources`.
 
 I can work on a small KEP if you guys give the green light.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-13T15:44:03Z
+### 2024-03-13T15:44:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-1994718080)
 
 It seems simple enough.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-13T15:49:26Z
+### 2024-03-13T15:49:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-1994739191)
 
 SGTM
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-03-13T15:55:25Z
+### 2024-03-13T15:55:25Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-1994766335)
 
 Thanks for your quick feedback! I'll work on it asap.
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-11T16:51:36Z
+- 2024-03-13T15:55:26Z · @k8s-ci-robot assigned @astefanutti
+- 2024-06-11T16:51:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2161211801)
+- 2024-06-11T16:51:39Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-24T17:02:53Z
+### 2024-06-24T17:02:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2187024460)
 
 @astefanutti are you still looking into this?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-06-25T06:51:32Z
+### 2024-06-25T06:51:32Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2188116855)
 
 @alculquicondor I haven't, but hopefully we'll get back to it soon.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-06-25T06:51:42Z
+### 2024-06-25T06:51:42Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2188117111)
 
 /remove-lifecycle stale
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-06-25T06:51:55Z
+- 2024-06-25T06:51:44Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-06-25T06:51:55Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2188117431)
 
 /unassign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-02T17:40:00Z
+- 2024-06-25T06:51:57Z · @k8s-ci-robot unassigned @astefanutti
+- 2024-07-02T13:17:39Z · @varshaprasad96 referenced in PR [#2516](https://github.com/kubernetes-sigs/kueue/pull/2516)
+
+### 2024-07-02T17:40:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2203934809)
 
 @varshaprasad96, please write `/assign` in a comment to claim this issue. It's important to communicate that you are working on an issue so that other contributors don't try to work on the same thing.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-07-10T07:13:42Z
+### 2024-07-10T07:13:42Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2219733444)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-10-08T07:57:23Z
+- 2024-07-10T07:13:43Z · @k8s-ci-robot assigned @varshaprasad96
+- 2024-10-08T07:57:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2399123457)
+- 2024-10-08T07:57:25Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-08T16:52:50Z
+### 2024-10-08T16:52:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2400375131)
 
 /remove-lifecycle stale
 
 @varshaprasad96 Do you still work on this enhancement?
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-10-08T16:54:54Z
+- 2024-10-08T16:52:53Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-10-08T16:54:54Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2400378776)
 
 @tenzen-y  Yes. I'm planning to get the implementation PR up by next few days.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-08T16:56:04Z
+### 2024-10-08T16:56:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2400380741)
 
 > @tenzen-y Yes. I'm planning to get the implementation PR up by next few days.
 
 Awsome, thanks for your effort!
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2024-11-18T16:52:34Z
+### 2024-11-18T16:52:34Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2483587869)
 
 /assign
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2024-11-18T17:22:27Z
+- 2024-11-18T16:52:36Z · @k8s-ci-robot assigned @KPostOffice
+
+### 2024-11-18T17:22:27Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2483656251)
 
 I've been working on the this KEP for the last couple days and overall it seemed pretty straightforward, until I got to adding the LocalQueueByStatus metric since afaict the status metric for CQs is a bubbling up of the internal [cq.status](https://github.com/kubernetes-sigs/kueue/blob/9987c0d730c1d226993428cc4709ca2b2e5142f4/pkg/cache/clusterqueue.go#L67). The only representation of LQ states exists inside the [CQ struct](https://github.com/kubernetes-sigs/kueue/blob/9987c0d730c1d226993428cc4709ca2b2e5142f4/pkg/cache/clusterqueue.go#L74), and I felt like adding all LQs to the cache struct felt wrong. My current thought is to add a new Type in metrics `LocalQueueStatus` which has the following values (`active`, `pending`, and `orphaned`) where the LQ will inherit the status from its CQ parent. If the parent is terminating the LQ status will move to pending and if the CQ is deleted then the status would move to orphaned. When reconciling the LQ to update status I can just directly grab the status from the CQ in cache.
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2024-11-18T17:23:12Z
+### 2024-11-18T17:23:12Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2483658516)
 
 cc @mimowo @PBundyra @tenzen-y
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2024-11-19T14:29:52Z
+### 2024-11-19T14:29:52Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2485875460)
 
 @KPostOffice Could you elaborate on where exactly in `localqueue_controller` are you trying to update the metrics. IIUC - the local queue reconciler [watches](https://github.com/kubernetes-sigs/kueue/blob/b0665c7d41b998d490e1f5f8a15dba278836868e/pkg/controller/core/localqueue_controller.go#L298) the CQ, and any status updates would be reflected in [here](https://github.com/kubernetes-sigs/kueue/blob/b0665c7d41b998d490e1f5f8a15dba278836868e/pkg/controller/core/localqueue_controller.go#L110-L122).
 
@@ -189,7 +174,7 @@ cc @mimowo @PBundyra @tenzen-y
 
 Also, the local_queue has reference to the respective [cluster queue](https://github.com/kubernetes-sigs/kueue/blob/b0665c7d41b998d490e1f5f8a15dba278836868e/pkg/queue/local_queue.go#L34). Can't we just directly query CQ's [cache status](https://github.com/kubernetes-sigs/kueue/blob/b0665c7d41b998d490e1f5f8a15dba278836868e/pkg/controller/core/localqueue_controller.go#L61) instead while reporting metrics?
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2024-11-19T15:52:58Z
+### 2024-11-19T15:52:58Z · @KPostOffice commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2486096408)
 
 @varshaprasad96 I wasn't planning on adding the metrics to the `localqueue_controller` I was adding them to either `manager.go` or `cache` so that the metrics were reflective of Kueue's operational state, this is what is done for CQ status metrics, see [here](https://github.com/kubernetes-sigs/kueue/blob/b0665c7d41b998d490e1f5f8a15dba278836868e/pkg/cache/clusterqueue.go#L252). I'm having trouble figuring out how to exactly represent the LQ's status. I think it can just update when either:
 
@@ -197,109 +182,58 @@ Also, the local_queue has reference to the respective [cluster queue](https://gi
 2. a LQ is updated
 3. the LQ's underlying CQ status is updated
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-05T15:15:45Z
+- 2024-11-21T20:59:55Z · @KPostOffice referenced in PR [#3609](https://github.com/kubernetes-sigs/kueue/pull/3609)
+- 2024-11-27T18:22:07Z · @KPostOffice referenced in PR [#3673](https://github.com/kubernetes-sigs/kueue/pull/3673)
+- 2024-11-28T07:49:50Z · @mimowo referenced in issue [#3599](https://github.com/kubernetes-sigs/kueue/issues/3599)
+- 2024-12-05T15:06:05Z · @k8s-ci-robot closed this (completed)
+
+### 2024-12-05T15:15:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2520597690)
 
 /reopen 
 we can use the issue for follow up API changes and Beta graduation.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-05T15:15:51Z
+- 2024-12-05T15:15:50Z · @k8s-ci-robot reopened this
+- 2024-12-05T15:15:51Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2520597948)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2520597690):
-
->/reopen 
->we can use the issue for follow up API changes and Beta graduation. 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-05T15:17:09Z
+### 2024-12-05T15:17:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2520601786)
 
 Let's also update the documentation https://kueue.sigs.k8s.io/docs/reference/metrics/ to mention the LocalQueue metrics
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-13T16:13:35Z
+### 2024-12-13T16:13:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2541787221)
 
 I added a comment for the guarding this metric by Config API: https://github.com/kubernetes-sigs/kueue/pull/3673#discussion_r1884162004
 
 I am still wondering if we should guard this metric by that.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-13T16:25:59Z
+### 2024-12-13T16:25:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2541809419)
 
 As we discussed in https://github.com/kubernetes-sigs/kueue/pull/3673#discussion_r1884172427, we will introduce the feature knob to the Config API in the v0.11 version, and then we will guard the slown down Prometheus query performance.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-13T17:00:02Z
+- 2025-02-20T20:32:34Z · @KPostOffice referenced in PR [#4337](https://github.com/kubernetes-sigs/kueue/pull/4337)
+- 2025-03-12T20:25:21Z · @KPostOffice referenced in PR [#4581](https://github.com/kubernetes-sigs/kueue/pull/4581)
+- 2025-03-13T17:00:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2722006742)
+- 2025-03-13T17:00:05Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-13T17:06:40Z
+### 2025-03-13T17:06:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2722027085)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-11T17:10:16Z
+- 2025-03-13T17:06:43Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-04-16T11:57:48Z · @mimowo referenced in issue [#5002](https://github.com/kubernetes-sigs/kueue/issues/5002)
+- 2025-06-11T17:10:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2963581386)
+- 2025-06-11T17:10:19Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-11T17:36:19Z
+### 2025-06-11T17:36:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-2963650068)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-09T17:38:48Z
+- 2025-06-11T17:36:21Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-06-23T09:37:35Z · @mimowo referenced in issue [#5713](https://github.com/kubernetes-sigs/kueue/issues/5713)
+- 2025-07-16T08:24:37Z · @mimowo referenced in issue [#5989](https://github.com/kubernetes-sigs/kueue/issues/5989)
+- 2025-09-09T17:38:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-3271688300)
+- 2025-09-09T17:38:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-10T07:17:35Z
+### 2025-09-10T07:17:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-3273642939)
 
 @tenzen-y I want to re-evaluate this entire KEP. 
 
@@ -309,72 +243,8 @@ For users concerns with the cardinality, we could have configuration indicating 
 
 I propose similar apporach inspired by the recent proposal to introduce workload_priority label. https://github.com/kubernetes-sigs/kueue/issues/5989
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-10T07:28:25Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-09T08:06:05Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-09T08:06:10Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-3507643393):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-10T07:28:25Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-3388636117)
+- 2025-10-10T07:28:28Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-11-09T08:06:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-3507643393)
+- 2025-11-09T08:06:09Z · @k8s-ci-robot closed this (not_planned)
+- 2025-11-09T08:06:10Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1833#issuecomment-3507643451)

@@ -1,23 +1,29 @@
-# Issue #6862: A follow-up to variadic option list to the Patch and PatchStatus
-
-**Summary**: A follow-up to variadic option list to the Patch and PatchStatus
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6862
-
-**Last updated**: 2025-09-17T07:22:14Z
-
+---
+kind: issue
+number: 6862
+title: "A follow-up to variadic option list to the Patch and PatchStatus"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6862"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-09-16T17:34:29Z
+updated: 2025-09-17T07:22:14Z
+closed: 2025-09-17T07:22:14Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["ichekrygin"]
+mentioned: ["mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6870]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-09-16T17:34:29Z
-- **Updated**: 2025-09-17T07:22:14Z
-- **Closed**: 2025-09-17T07:22:14Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #6862: A follow-up to variadic option list to the Patch and PatchStatus
 
 ## Description
 
@@ -126,10 +132,15 @@ func getOriginalObject(obj client.Object, opts ClientPatchOptions) client.Object
 
 If we do proceed with an options type, I recommend passing the options struct down the call chain rather than unpacking individual fields at each layer. This keeps call sites stable as more options are added and reduces boilerplate.
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-16T17:36:05Z
+- 2025-09-16T17:34:31Z · @ichekrygin labels: added `kind/cleanup`
+
+### 2025-09-16T17:36:05Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6862#issuecomment-3299726791)
 
 + @mszadkow 
 
 Please let me know if this issue makes sense. I’d really value your thoughts on the proposed “pushing options down” alternative, and whether you see it as a cleaner approach going forward.
+
+- 2025-09-17T00:44:44Z · @ichekrygin referenced in PR [#6870](https://github.com/kubernetes-sigs/kueue/pull/6870)
+- 2025-09-17T07:22:14Z · @k8s-ci-robot closed this (completed)

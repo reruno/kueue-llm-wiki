@@ -1,30 +1,34 @@
-# Issue #4318: Release v0.10.2
-
-**Summary**: Release v0.10.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4318
-
-**Last updated**: 2025-02-25T16:28:15Z
-
+---
+kind: issue
+number: 4318
+title: "Release v0.10.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4318"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-02-19T12:59:24Z
+updated: 2025-02-25T16:28:15Z
+closed: 2025-02-25T16:28:11Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "gabesaba", "kannon92", "mbobrovskyi", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-02-19T12:59:24Z
-- **Updated**: 2025-02-25T16:28:15Z
-- **Closed**: 2025-02-25T16:28:11Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 6
+# Issue #4318: Release v0.10.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -57,7 +61,7 @@ Please do not remove items from the checklist
       via UI or `gh release --repo kubernetes-sigs/kueue upload <tag> artifacts/*`.
 - [x] Submit a PR against [k8s.io](https://github.com/kubernetes/k8s.io) to 
       [promote the container images and Helm Chart](https://github.com/kubernetes/k8s.io/tree/main/registry.k8s.io#image-promoter)
-      to production: <!-- example kubernetes/k8s.io#3612 and kubernetes/k8s.io#7817 -->
+      to production: 
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
   - [x] Update `registry.k8s.io/images/charts/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
@@ -72,7 +76,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/4399
   - [x] Cherry-pick the pull request onto the `website` branch
 - [ ] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [ ] For a major or minor release, prepare the repo for the next version:
   - [ ] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -80,13 +84,12 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example presubmit: https://github.com/kubernetes/test-infra/pull/33107 -->
-        <!-- example periodic: https://github.com/kubernetes/test-infra/pull/33833 -->
+        
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.10.1`:
@@ -125,9 +128,12 @@ Changes since `v0.10.1`:
 - Renamed Log key from "attemptCount" to "schedulingCycleCount". This key tracks how many scheduling cycles we have done since starting Kueue. (#4239, @gabesaba)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-19T13:19:02Z
+- 2025-02-19T12:59:24Z · @mimowo assigned @mimowo
+- 2025-02-19T12:59:24Z · @mimowo assigned @tenzen-y
+
+### 2025-02-19T13:19:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4318#issuecomment-2668633970)
 
 cc @tenzen-y @dgrove-oss @gabesaba @mbobrovskyi @mwysokin 
 We are preparing the release as there are already quite a few bugfixes accumulated. 
@@ -136,17 +142,23 @@ Also, we also want to release a new version which has the charts published to a 
 
 We aim for Friday 21st, but let us know if there are some pending fixes which you would like to get included.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-19T13:22:58Z
+### 2025-02-19T13:22:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4318#issuecomment-2668644010)
 
 +1
 
 I'm currently preparing cherry-pick for https://github.com/kubernetes-sigs/kueue/pull/4271
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-19T13:26:16Z
+- 2025-02-19T13:26:06Z · @mimowo referenced in issue [#4317](https://github.com/kubernetes-sigs/kueue/issues/4317)
+
+### 2025-02-19T13:26:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4318#issuecomment-2668652212)
 
 cc @kannon92
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-25T16:23:00Z
+- 2025-02-25T14:34:13Z · @mimowo referenced in PR [#4395](https://github.com/kubernetes-sigs/kueue/pull/4395)
+- 2025-02-25T15:11:06Z · @mimowo referenced in kubernetes/k8s.io PR [#7829](https://github.com/kubernetes/k8s.io/pull/7829)
+- 2025-02-25T15:40:00Z · @mimowo referenced in PR [#4399](https://github.com/kubernetes-sigs/kueue/pull/4399)
+
+### 2025-02-25T16:23:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4318#issuecomment-2682563183)
 
 I confirmed the published images Kueue image is working:
 
@@ -161,20 +173,9 @@ helm install kueue oci://registry.k8s.io/charts/kueue --version="v0.10.2" --name
         image: "registry.k8s.io/kueue/kueue:v0.10.2"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-25T16:28:06Z
+### 2025-02-25T16:28:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4318#issuecomment-2682578387)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-02-25T16:28:12Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4318#issuecomment-2682578387):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-02-25T16:28:12Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4318#issuecomment-2682578682)
+- 2025-02-25T16:28:12Z · @k8s-ci-robot closed this (completed)

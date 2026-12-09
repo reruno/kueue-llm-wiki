@@ -1,30 +1,31 @@
-# Issue #6969: [ElasticJobs] scale-up workload stuck pending: preemption not triggered.
-
-**Summary**: [ElasticJobs] scale-up workload stuck pending: preemption not triggered.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6969
-
-**Last updated**: 2025-09-24T17:14:16Z
-
+---
+kind: issue
+number: 6969
+title: "[ElasticJobs] scale-up workload stuck pending: preemption not triggered."
+url: "https://github.com/kubernetes-sigs/kueue/issues/6969"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-09-23T17:06:55Z
+updated: 2025-09-24T17:14:16Z
+closed: 2025-09-24T17:14:16Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["ichekrygin"]
+participants: ["ichekrygin"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6973]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-09-23T17:06:55Z
-- **Updated**: 2025-09-24T17:14:16Z
-- **Closed**: 2025-09-24T17:14:16Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@ichekrygin](https://github.com/ichekrygin)
-- **Comments**: 2
+# Issue #6969: [ElasticJobs] scale-up workload stuck pending: preemption not triggered.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 When scaling up an ElasticJob (via WorkloadSlices), the scaled-up workload slice does not preempt or evict other workloads as expected. Instead, it remains in a "pending" (unadmitted) state.
@@ -52,9 +53,11 @@ N/A
 * Install tools:
 * Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-23T17:12:33Z
+- 2025-09-23T17:06:56Z · @ichekrygin labels: added `kind/bug`
+
+### 2025-09-23T17:12:33Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6969#issuecomment-3324895237)
 
 **Root cause analysis:**
 
@@ -65,6 +68,11 @@ When scheduling a scaled-up workload slice, the scheduler correctly computes the
 **Consequence:**
 This leaves scaled-up workloads stuck in a pending state, even though preemption should have occurred to free the necessary capacity.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-23T17:16:55Z
+### 2025-09-23T17:16:55Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6969#issuecomment-3324903824)
 
 /assign
+
+- 2025-09-23T17:16:58Z · @k8s-ci-robot assigned @ichekrygin
+- 2025-09-23T23:39:31Z · @ichekrygin referenced in PR [#6973](https://github.com/kubernetes-sigs/kueue/pull/6973)
+- 2025-09-24T17:14:16Z · @k8s-ci-robot closed this (completed)
+- 2025-09-25T15:44:53Z · @ichekrygin referenced in PR [#7013](https://github.com/kubernetes-sigs/kueue/pull/7013)

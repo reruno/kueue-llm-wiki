@@ -1,31 +1,31 @@
-# Issue #1445: Non-leading replica fails due to not started cert-controller
-
-**Summary**: Non-leading replica fails due to not started cert-controller
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1445
-
-**Last updated**: 2023-12-27T14:00:06Z
-
+---
+kind: issue
+number: 1445
+title: "Non-leading replica fails due to not started cert-controller"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1445"
+state: closed
+state_reason: completed
+author: "woehrl01"
+author_association: CONTRIBUTOR
+created: 2023-12-12T18:14:13Z
+updated: 2023-12-27T14:00:06Z
+closed: 2023-12-22T09:43:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["astefanutti"]
+participants: ["alculquicondor", "astefanutti", "kbakk", "trasc", "woehrl01"]
+mentioned: ["alculquicondor", "astefanutti", "trasc", "yyzxw"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1509]
+reactions: 0
+comments: 22
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@woehrl01](https://github.com/woehrl01)
-- **Created**: 2023-12-12T18:14:13Z
-- **Updated**: 2023-12-27T14:00:06Z
-- **Closed**: 2023-12-22T09:43:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@astefanutti](https://github.com/astefanutti)
-- **Comments**: 22
+# Issue #1445: Non-leading replica fails due to not started cert-controller
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -67,13 +67,17 @@ I1212 18:02:44.725166 1 leaderelection.go:250] attempting to acquire leader leas
 - Install tools: helm
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-12T19:00:50Z
+- 2023-12-12T18:14:13Z · @woehrl01 labels: added `kind/bug`
+
+### 2023-12-12T19:00:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1852635893)
 
 /assign @trasc
 
-### Comment by [@kbakk](https://github.com/kbakk) — 2023-12-13T08:47:29Z
+- 2023-12-12T19:00:53Z · @k8s-ci-robot assigned @trasc
+
+### 2023-12-13T08:47:29Z · @kbakk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1853494764)
 
 I'm able to reproduce this in Kind:
 
@@ -117,29 +121,29 @@ I1213 08:43:32.537593       1 leaderelection.go:250] attempting to acquire leade
 
 </details>
 
-### Comment by [@kbakk](https://github.com/kbakk) — 2023-12-13T09:17:52Z
+### 2023-12-13T09:17:52Z · @kbakk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1853539759)
 
 See the restarts on v0.5.0 as well. Not able to reproduce this on v0.4.2.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-13T14:37:25Z
+### 2023-12-13T14:37:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1854035723)
 
 Does it only reproduce with helm?
 I wonder if this is the culprit https://github.com/kubernetes-sigs/kueue/pull/986
 
 @yyzxw what did you base the probe configuration on?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-13T14:44:26Z
+### 2023-12-13T14:44:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1854048344)
 
 Maybe it is the probes implementations themselves that are wrong.
 The behavior should be:
 - The liveness probe should always be healthy if the pod is up.
 - The readiness probe should be healthy if it's the leader
 
-### Comment by [@woehrl01](https://github.com/woehrl01) — 2023-12-13T15:15:14Z
+### 2023-12-13T15:15:14Z · @woehrl01 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1854110880)
 
 I've recently started using Kueue and I'm intrigued by its implementation. Given that it operates as an admission webhook, I'm wondering if there should be a redundancy system for the pods that manage the requests. Wouldn't it make sense for the non-leader pods to at least handle the admission webhooks, while the leader pod focuses also on background processing? Resulting in also returning readiness probe healthy if it's a non-leader.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-13T15:57:13Z
+### 2023-12-13T15:57:13Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1854197511)
 
 Yeah, ideally all replicas should reply to webhooks.
 
@@ -147,7 +151,7 @@ However, we recently introduced this feature https://github.com/kubernetes-sigs/
 
 I'm not actually sure about what is the behavior that controller-runtime applies.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-14T13:11:51Z
+### 2023-12-14T13:11:51Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1855827024)
 
 controller-runtime exposes the `LeaderElectionRunnable` interface, so controllers can implement its `NeedLeaderElection` method to control whether the manager should start them in non-leader instances. Also managed webhooks are always started, irrespective of leader election.
 
@@ -155,23 +159,27 @@ In the case of the OPA cert-controller, there is a `RequireLeaderElection` optio
 
 For the visibility extension API server, we would need to make sure it's safe to run multiple instances of ClusterQueueReconciler concurrently, or find a way to only run the read-only part?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-14T13:12:01Z
+### 2023-12-14T13:12:01Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1855827299)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-12-14T14:03:21Z
+- 2023-12-14T13:12:03Z · @k8s-ci-robot assigned @astefanutti
+
+### 2023-12-14T14:03:21Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1855911204)
 
 @astefanutti do you want to on this?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-14T14:07:51Z
+### 2023-12-14T14:07:51Z · @astefanutti commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1855918818)
 
 @trasc yes I can work on it. There is only the part about the visibility API server HA, I may need your input on this. But that may be tackled separately.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-14T16:03:22Z
+### 2023-12-14T16:03:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1856119657)
 
 /unassign @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-14T16:06:35Z
+- 2023-12-14T16:03:24Z · @k8s-ci-robot unassigned @trasc
+
+### 2023-12-14T16:06:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1856125308)
 
 > For the visibility extension API server, we would need to make sure it's safe to run multiple instances of ClusterQueueReconciler concurrently, or find a way to only run the read-only part?
 
@@ -179,25 +187,27 @@ That might be tricky. The CQReconciler updates status based on usage. If each re
 
 Is there a boolean given by the interface that can tell us whether it's the leader? Then we can just return `false` from the event handlers.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-14T16:07:57Z
+### 2023-12-14T16:07:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1856127733)
 
 > In the case of the OPA cert-controller, there is a RequireLeaderElection option, that's correctly set by Kueue, but I suspect there is an issue in cert-controller that makes it not taken into account, which is the root cause of that issue. I'll fix it upstream.
 
 Do you mean you'll fix ca-cert itself? I wonder if this somehow related to the e2e failures that we are seeing: https://github.com/kubernetes-sigs/kueue/issues/1372#issuecomment-1854746503
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-14T16:38:26Z
+### 2023-12-14T16:38:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1856177988)
 
 For the sake of truthfulness
 
 /retitle Non-leading replica is restarted due to inaccurate probe implementation
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-14T17:17:42Z
+- 2023-12-14T16:38:28Z · @k8s-ci-robot changed the title from "Non leading replica is crashing"
+
+### 2023-12-14T17:17:42Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1856257030)
 
 > Is there a boolean given by the interface that can tell us whether it's the leader? Then we can just return `false` from the event handlers.
 
 controller-runtime `Manager` interface exposes a `Elected() <-chan struct{}` method, that returns a channel that's closed only when that manager has been leader elected (or leader election is disabled). So in theory, it could be possible to pass it to the ClusterQueueReconciler, and adapt the handlers logic depending on it.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-14T17:23:33Z
+### 2023-12-14T17:23:33Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1856265087)
 
 > > In the case of the OPA cert-controller, there is a RequireLeaderElection option, that's correctly set by Kueue, but I suspect there is an issue in cert-controller that makes it not taken into account, which is the root cause of that issue. I'll fix it upstream.
 > 
@@ -213,17 +223,19 @@ Could not wait for Cache to sync","controller":"cert-rotator","error":"failed to
 
 I need to look more at how the e2e tests are setup. I'll check it once I have the fix.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-15T16:08:07Z
+- 2023-12-14T18:04:47Z · @alculquicondor referenced in issue [#1407](https://github.com/kubernetes-sigs/kueue/issues/1407)
+
+### 2023-12-15T16:08:07Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1858120585)
 
 I've open open-policy-agent/cert-controller#166 that fixes the cache timeout issue in cert-controller.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-19T18:55:41Z
+### 2023-12-19T18:55:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1863315251)
 
 @astefanutti can you explain why the binary is terminating given the bug in cert-controller?
 
 I thought this had something to do with the probes, but our probes just use Ping, which would return Ready/Live if the binary is able to respond to the Http request.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-19T19:14:56Z
+### 2023-12-19T19:14:56Z · @astefanutti commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1863339129)
 
 > @astefanutti can you explain why the binary is terminating given the bug in cert-controller?
 > 
@@ -240,12 +252,20 @@ So what happens in the non-leader elected mode is the following:
 - the manager start call return an error, which is confirmed by the `Could not run manager` message
 - the binary exits
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2023-12-22T09:33:04Z
+- 2023-12-19T19:23:21Z · @alculquicondor changed the title from "Non-leading replica is restarted due to inaccurate probe implementation"
+- 2023-12-19T19:23:38Z · @alculquicondor changed the title from "Non-leading replica is restarted due to unstarted cert-controller"
+- 2023-12-22T09:15:51Z · @astefanutti referenced in PR [#1509](https://github.com/kubernetes-sigs/kueue/pull/1509)
+
+### 2023-12-22T09:33:04Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1867455850)
 
 A new version of cert-controller has been released with the fix, and I've open #1509 that upgrades our dependency. That fixes the non-leading replicas starting issue.
 
 I've also open #1510 to track the work for making the visibility extension API server highly available.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-27T14:00:05Z
+- 2023-12-22T09:43:36Z · @k8s-ci-robot closed this (completed)
+
+### 2023-12-27T14:00:05Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1445#issuecomment-1870332284)
 
 Thanks a lot for fixing this!
+
+- 2024-01-09T08:14:56Z · @astefanutti referenced in issue [#1510](https://github.com/kubernetes-sigs/kueue/issues/1510)

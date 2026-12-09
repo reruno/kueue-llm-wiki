@@ -1,31 +1,31 @@
-# Issue #2278: Provisioning Admission Check doesn't consider limits
-
-**Summary**: Provisioning Admission Check doesn't consider limits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2278
-
-**Last updated**: 2024-05-28T15:16:44Z
-
+---
+kind: issue
+number: 2278
+title: "Provisioning Admission Check doesn't consider limits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2278"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-24T19:42:37Z
+updated: 2024-05-28T15:16:44Z
+closed: 2024-05-28T15:16:44Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2286]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-24T19:42:37Z
-- **Updated**: 2024-05-28T15:16:44Z
-- **Closed**: 2024-05-28T15:16:44Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #2278: Provisioning Admission Check doesn't consider limits
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -52,8 +52,15 @@ To consider the limits.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-24T19:42:43Z
+- 2024-05-24T19:42:37Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-05-24T19:42:43Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2278#issuecomment-2130249610)
 
 /assign @trasc
+
+- 2024-05-24T19:42:45Z · @k8s-ci-robot assigned @trasc
+- 2024-05-27T10:47:32Z · @trasc referenced in PR [#2286](https://github.com/kubernetes-sigs/kueue/pull/2286)
+- 2024-05-27T10:50:58Z · @tenzen-y referenced in issue [#2231](https://github.com/kubernetes-sigs/kueue/issues/2231)
+- 2024-05-28T15:16:45Z · @k8s-ci-robot closed this (completed)

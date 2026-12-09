@@ -1,31 +1,31 @@
-# Issue #4966: Workloads are not automatically removed when the LeaderWorkerSet is deleted.
-
-**Summary**: Workloads are not automatically removed when the LeaderWorkerSet is deleted.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4966
-
-**Last updated**: 2025-04-16T18:27:13Z
-
+---
+kind: issue
+number: 4966
+title: "Workloads are not automatically removed when the LeaderWorkerSet is deleted."
+url: "https://github.com/kubernetes-sigs/kueue/issues/4966"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-04-14T16:39:11Z
+updated: 2025-04-16T18:27:13Z
+closed: 2025-04-16T18:27:13Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4790]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-04-14T16:39:11Z
-- **Updated**: 2025-04-16T18:27:13Z
-- **Closed**: 2025-04-16T18:27:13Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #4966: Workloads are not automatically removed when the LeaderWorkerSet is deleted.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When a LeaderWorkerSet without a queue name is deleted while managedJobWithoutQueueName is set to true, the workloads are not removed.
@@ -73,7 +73,6 @@ spec:
               - containerPort: 80
 ```
 
-
 3. Delete LeaderWorkerSet.
 
 ```bash
@@ -99,8 +98,14 @@ default     leaderworkerset-nginx-leaderworkerset-2-4fe3c                       
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-16T12:45:54Z
+- 2025-04-14T16:39:11Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-04-14T16:39:47Z · @mbobrovskyi referenced in PR [#4790](https://github.com/kubernetes-sigs/kueue/pull/4790)
+
+### 2025-04-16T12:45:54Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4966#issuecomment-2809477218)
 
 /assign
+
+- 2025-04-16T12:45:56Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-04-16T18:27:13Z · @k8s-ci-robot closed this (completed)

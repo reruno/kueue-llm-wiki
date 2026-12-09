@@ -1,31 +1,31 @@
-# Issue #3696: Fleky Test: TopologyAwareScheduling for MPIJob when Creating a MPIJob
-
-**Summary**: Fleky Test: TopologyAwareScheduling for MPIJob when Creating a MPIJob
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3696
-
-**Last updated**: 2024-12-02T11:21:01Z
-
+---
+kind: issue
+number: 3696
+title: "Fleky Test: TopologyAwareScheduling for MPIJob when Creating a MPIJob"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3696"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-12-02T06:57:33Z
+updated: 2024-12-02T11:21:01Z
+closed: 2024-12-02T11:21:01Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mimowo", "mykysha", "tenzen-y"]
+mentioned: ["mbobrovskyi", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3697]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-12-02T06:57:33Z
-- **Updated**: 2024-12-02T11:21:01Z
-- **Closed**: 2024-12-02T11:21:01Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 4
+# Issue #3696: Fleky Test: TopologyAwareScheduling for MPIJob when Creating a MPIJob
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -107,20 +107,28 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-tas-e2e-
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-02T06:57:39Z
+- 2024-12-02T06:57:33Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-12-02T06:57:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3696#issuecomment-2510720608)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-02T07:20:23Z
+- 2024-12-02T06:57:41Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-12-02T07:20:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3696#issuecomment-2510754355)
 
 /cc @mbobrovskyi @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-02T07:20:57Z
+### 2024-12-02T07:20:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3696#issuecomment-2510755472)
 
 Seem like this is just a consequence of the failed cleanup here https://github.com/kubernetes-sigs/kueue/issues/3695
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2024-12-02T09:03:21Z
+### 2024-12-02T09:03:21Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3696#issuecomment-2510947609)
 
 /assign
+
+- 2024-12-02T09:03:23Z · @k8s-ci-robot assigned @mykysha
+- 2024-12-02T10:00:17Z · @mykysha referenced in PR [#3697](https://github.com/kubernetes-sigs/kueue/pull/3697)
+- 2024-12-02T11:21:01Z · @k8s-ci-robot closed this (completed)

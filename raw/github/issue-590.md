@@ -1,30 +1,32 @@
-# Issue #590: Kueue deletes workloads for jobs with limits, but no requests
-
-**Summary**: Kueue deletes workloads for jobs with limits, but no requests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/590
-
-**Last updated**: 2023-03-17T21:27:18Z
-
+---
+kind: issue
+number: 590
+title: "Kueue deletes workloads for jobs with limits, but no requests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/590"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2023-02-21T14:47:14Z
+updated: 2023-03-17T21:27:18Z
+closed: 2023-03-17T21:27:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["alculquicondor", "kerthcet", "mimowo"]
+mentioned: ["kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [600]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2023-02-21T14:47:14Z
-- **Updated**: 2023-03-17T21:27:18Z
-- **Closed**: 2023-03-17T21:27:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 3
+# Issue #590: Kueue deletes workloads for jobs with limits, but no requests
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 **What happened**:
 
 Kueue creates and deletes in a loop (the cycle is <1s) a workload for a job with limits, but without requests.
@@ -73,9 +75,11 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-21T16:42:24Z
+- 2023-02-21T14:47:14Z · @mimowo labels: added `kind/bug`
+
+### 2023-02-21T16:42:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/590#issuecomment-1438789519)
 
 This was introduced in https://github.com/kubernetes-sigs/kueue/pull/317.
 
@@ -83,11 +87,18 @@ We need to fix by changing the logic that matches a Workload and a Job. This log
 
 We should also have an integration test.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-27T02:50:50Z
+### 2023-02-27T02:50:50Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/590#issuecomment-1445606472)
 
 /assign
 Let me fix this at first.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-27T10:43:09Z
+- 2023-02-27T02:50:52Z · @k8s-ci-robot assigned @kerthcet
+- 2023-02-27T10:42:47Z · @kerthcet referenced in PR [#597](https://github.com/kubernetes-sigs/kueue/pull/597)
+
+### 2023-02-27T10:43:09Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/590#issuecomment-1446095192)
 
 I'd like to default the container again then process deepEqual. See https://github.com/kubernetes-sigs/kueue/pull/597
+
+- 2023-02-28T15:28:55Z · @trasc referenced in issue [#541](https://github.com/kubernetes-sigs/kueue/issues/541)
+- 2023-03-01T13:44:32Z · @trasc referenced in PR [#600](https://github.com/kubernetes-sigs/kueue/pull/600)
+- 2023-03-17T21:27:18Z · @k8s-ci-robot closed this (completed)

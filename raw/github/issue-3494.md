@@ -1,31 +1,35 @@
-# Issue #3494: TAS: pods remain suspended as topology assignment is invalid
-
-**Summary**: TAS: pods remain suspended as topology assignment is invalid
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3494
-
-**Last updated**: 2024-11-13T14:02:48Z
-
+---
+kind: issue
+number: 3494
+title: "TAS: pods remain suspended as topology assignment is invalid"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3494"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-08T15:00:43Z
+updated: 2024-11-13T14:02:48Z
+closed: 2024-11-13T14:02:48Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3514]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-08T15:00:43Z
-- **Updated**: 2024-11-13T14:02:48Z
-- **Closed**: 2024-11-13T14:02:48Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 1
+# Issue #3494: TAS: pods remain suspended as topology assignment is invalid
 
 ## Description
 
 **What happened**:
 
 Pods for MPIJob remain suspended
-
-
 
 **What you expected to happen**:
 
@@ -146,8 +150,14 @@ I have repro, working on fix.
 
 It was reported first here: https://github.com/kubernetes-sigs/kueue/issues/3211#issuecomment-2458900114
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-08T15:00:49Z
+- 2024-11-08T15:00:43Z · @mimowo labels: added `kind/bug`
+
+### 2024-11-08T15:00:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3494#issuecomment-2464976165)
 
 /assign
+
+- 2024-11-08T15:00:52Z · @k8s-ci-robot assigned @mimowo
+- 2024-11-12T13:05:59Z · @mimowo referenced in PR [#3514](https://github.com/kubernetes-sigs/kueue/pull/3514)
+- 2024-11-13T14:02:48Z · @k8s-ci-robot closed this (completed)

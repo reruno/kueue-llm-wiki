@@ -1,27 +1,30 @@
-# Issue #975: ☂️ Partial preemption of workloads
-
-**Summary**: ☂️ Partial preemption of workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/975
-
-**Last updated**: 2026-12-04T17:19:20Z
-
+---
+kind: issue
+number: 975
+title: "☂️ Partial preemption of workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/975"
+state: open
+author: "ahg-g"
+author_association: MEMBER
+created: 2023-07-11T17:25:03Z
+updated: 2026-12-04T17:19:20Z
+closed: null
+labels: ["kind/feature"]
+milestone: null
+assignees: ["zhengchenyu"]
+participants: ["ahg-g", "gu-san", "kerthcet", "mimowo", "mukund-wayve", "reruno", "sohankunkerkar", "tenzen-y", "yaroslava-serdiuk", "zhengchenyu"]
+mentioned: ["ahg-g", "amy", "mimowo", "reruno", "sohankunkerkar", "sweinberg-netflix", "tenzen-y", "zhengchenyu"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [14589, 14590, 18851, 19426, 19519]
+reactions: 14
+comments: 40
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@ahg-g](https://github.com/ahg-g)
-- **Created**: 2023-07-11T17:25:03Z
-- **Updated**: 2026-12-04T17:19:20Z
-- **Closed**: —
-- **Labels**: `kind/feature`
-- **Assignees**: [@zhengchenyu](https://github.com/zhengchenyu)
-- **Comments**: 40
+# Issue #975: ☂️ Partial preemption of workloads
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Partial preemption of workloads. Currently preemption is performed for the whole workload, for example when giving back borrowed capacity. This is too aggressive for workloads that tolerate downscaling (e.g., a Ray cluster).
@@ -41,254 +44,123 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-07-19T02:54:50Z
+- 2023-07-11T17:25:03Z · @ahg-g labels: added `kind/feature`
+- 2023-07-11T17:36:19Z · @ahg-g referenced in issue [#974](https://github.com/kubernetes-sigs/kueue/issues/974)
+
+### 2023-07-19T02:54:50Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-1641307930)
 
 /cc
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-24T20:07:03Z
+- 2024-01-24T20:07:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-1908835855)
+- 2024-01-24T20:07:05Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-25T16:57:09Z
+### 2024-01-25T16:57:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-1910612805)
 
 /remove-lifecycle stale
 
-### Comment by [@gu-san](https://github.com/gu-san) — 2024-02-21T23:26:19Z
+- 2024-01-25T16:57:11Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-02-21T23:26:19Z · @gu-san commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-1958319673)
 
 Thanks for the great project.  We have a very similar requirement to what @ahg-g outlines.
 We are keen to learn if there have been any design discussions on this topic, and if we could help contribute to the implementation/discussion?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-22T02:57:45Z
+### 2024-02-22T02:57:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-1958568502)
 
 > Thanks for the great project. We have a very similar requirement to what @ahg-g outlines. We are keen to learn if there have been any design discussions on this topic, and if we could help contribute to the implementation/discussion?
 
 We have yet to discuss this feature, but we're open to discussion.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-22T03:38:24Z
+- 2024-05-22T03:38:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2123807640)
+- 2024-05-22T03:38:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-22T03:43:21Z
+### 2024-05-22T03:43:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2123810908)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-08-20T04:29:21Z
+- 2024-05-22T03:43:23Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-08-20T04:29:21Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2297942400)
+- 2024-08-20T04:29:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-20T15:33:33Z
+### 2024-08-20T15:33:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2299150656)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-11-18T16:31:54Z
+- 2024-08-20T15:33:35Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-11-18T16:31:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2483540109)
+- 2024-11-18T16:31:57Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-27T13:16:37Z
+### 2024-11-27T13:16:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2503855354)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-06T16:29:08Z
+- 2024-11-27T13:16:39Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-12-06T16:28:47Z · @mimowo referenced in issue [#3762](https://github.com/kubernetes-sigs/kueue/issues/3762)
+
+### 2024-12-06T16:29:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2523682232)
 
 A related, but more specialized issue: https://github.com/kubernetes-sigs/kueue/issues/3762
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-06T17:01:56Z
+- 2025-03-06T17:01:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2704425494)
+- 2025-03-06T17:01:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-06T23:40:57Z
+### 2025-03-06T23:40:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2705180831)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-05T00:10:04Z
+- 2025-03-06T23:40:59Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-06-05T00:10:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2942093694)
+- 2025-06-05T00:10:06Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-05T11:07:21Z
+### 2025-06-05T11:07:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-2943752107)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-03T11:54:35Z
+- 2025-06-05T11:07:23Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-09-03T11:54:35Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-3248934414)
+- 2025-09-03T11:54:38Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-10-03T12:29:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-3365500209)
+- 2025-10-03T12:29:22Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-03T12:29:20Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-03T14:13:52Z
+### 2025-10-03T14:13:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-3365849821)
 
 /remove-lifecycle rotten
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2025-12-17T13:20:45Z
+- 2025-10-03T14:13:55Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2025-12-17T13:20:45Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-3665332492)
 
 /cc
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-02-05T22:11:28Z
+- 2025-12-17T15:13:39Z · @kannon92 referenced in kubernetes/enhancements PR [#5711](https://github.com/kubernetes/enhancements/pull/5711)
+
+### 2026-02-05T22:11:28Z · @mukund-wayve commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-3856568565)
 
 We've been running Kueue in production. It's been working pretty well and are now enabling it for our RayJobs. Our main concern is that preemption today is all-or-nothing -- when reclaiming borrowed capacity, a running RayJob gets fully preempted even if only a fraction of its resources need to be freed. We plan to run several RayJobs concurrently on shared clusters, and downscaling a running job would be far less disruptive than killing it entirely.
 
 There's related discussion on the WorkloadResize approach (#5897) and the ElasticJobsViaWorkloadSlices beta path (#8651). I'm new to the Kueue contributor community but happy to help with testing, prototyping, or whatever else would be useful to move this forward.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-06T22:40:43Z
+- 2026-04-08T14:17:26Z · @yaroslava-serdiuk referenced in issue [#7569](https://github.com/kubernetes-sigs/kueue/issues/7569)
+- 2026-05-06T22:40:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-4392718845)
+- 2026-05-06T22:40:45Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-06-04T22:44:43Z
+### 2026-06-04T22:44:43Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-4626645969)
 
 /remove-lifecycle stale
 
-### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-08-18T13:34:58Z
+- 2026-06-04T22:44:45Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-08-18T13:28:57Z · @zhengchenyu referenced in PR [#14589](https://github.com/kubernetes-sigs/kueue/pull/14589)
+- 2026-08-18T13:31:04Z · @zhengchenyu referenced in PR [#14590](https://github.com/kubernetes-sigs/kueue/pull/14590)
+
+### 2026-08-18T13:34:58Z · @zhengchenyu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-5328936120)
 
 @ahg-g @mimowo @amy @tenzen-y @sohankunkerkar   I have implemented partial preemption for our Spark-on-Kubernetes use case. And I submit a POC PR https://github.com/kubernetes-sigs/kueue/pull/14590 and a KEP PR https://github.com/kubernetes-sigs/kueue/pull/14589. Can you please review this proposal?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-09-29T07:57:01Z
+- 2026-09-25T21:05:35Z · @Pradeep39 referenced in issue [#16233](https://github.com/kubernetes-sigs/kueue/issues/16233)
+
+### 2026-09-29T07:57:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-5886088532)
 
 /retitle ☂️ Partial preemption of workloads
 
@@ -296,25 +168,25 @@ This is now umbrella issue for (x-referencing) :
 - https://github.com/kubernetes-sigs/kueue/issues/12146
 - https://github.com/kubernetes-sigs/kueue/issues/16233
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-11-15T18:26:02Z
+- 2026-09-29T07:57:04Z · @kubernetes-prow changed the title from "Partial preemption of workloads"
+- 2026-09-29T07:57:42Z · @mimowo referenced in issue [#12146](https://github.com/kubernetes-sigs/kueue/issues/12146)
+- 2026-10-19T17:24:29Z · @sweinberg-netflix referenced in issue [#17430](https://github.com/kubernetes-sigs/kueue/issues/17430)
+- 2026-10-20T15:02:57Z · @vladikkuzn referenced in PR [#17497](https://github.com/kubernetes-sigs/kueue/pull/17497)
+- 2026-11-13T19:07:10Z · @sweinberg-netflix referenced in zhengchenyu/kueue PR [#4](https://github.com/zhengchenyu/kueue/pull/4)
+- 2026-11-15T17:21:58Z · @kubernetes-prow closed this (completed)
+
+### 2026-11-15T18:26:02Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-6899156185)
 
 /reopen
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-11-15T18:26:08Z
+- 2026-11-15T18:26:08Z · @kubernetes-prow (bot): @sohankunkerkar: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-6899157466)
+- 2026-11-15T18:26:08Z · @kubernetes-prow reopened this
+- 2026-11-15T18:26:31Z · @sohankunkerkar assigned @zhengchenyu
+- 2026-11-16T10:38:04Z · @zhengchenyu referenced in PR [#18851](https://github.com/kubernetes-sigs/kueue/pull/18851)
+- 2026-11-18T16:03:57Z · @reruno referenced in PR [#19078](https://github.com/kubernetes-sigs/kueue/pull/19078)
+- 2026-11-19T12:18:16Z · @kubernetes-prow closed this (completed)
 
-@sohankunkerkar: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-6899156185):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-20T13:12:12Z
+### 2026-11-20T13:12:12Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7040409182)
 
 /reopen
 We still need to do some follow ups as mentioned in https://github.com/kubernetes-sigs/kueue/pull/14590#pullrequestreview-5993198325. They are not blocking for Alpha1, but really nice to have them:
@@ -323,26 +195,25 @@ We still need to do some follow ups as mentioned in https://github.com/kubernete
 - [x] Spark integration, cc @reruno 
 - [x] KubeRay integration, cc @sweinberg-netflix
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-11-20T13:12:18Z
+- 2026-11-20T13:12:17Z · @kubernetes-prow reopened this
+- 2026-11-20T13:12:18Z · @kubernetes-prow (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7040411520)
+- 2026-11-20T13:24:17Z · @kubernetes-prow closed this (completed)
+- 2026-11-20T13:28:03Z · @mimowo reopened this
+- 2026-11-20T20:19:21Z · @sweinberg-netflix referenced in PR [#19254](https://github.com/kubernetes-sigs/kueue/pull/19254)
+- 2026-11-20T23:37:21Z · @sweinberg-netflix referenced in PR [#19259](https://github.com/kubernetes-sigs/kueue/pull/19259)
+- 2026-11-23T07:42:09Z · @mimowo referenced in PR [#19323](https://github.com/kubernetes-sigs/kueue/pull/19323)
+- 2026-11-23T12:28:58Z · @mimowo referenced in PR [#19349](https://github.com/kubernetes-sigs/kueue/pull/19349)
+- 2026-11-23T12:32:00Z · @mimowo referenced in PR [#19350](https://github.com/kubernetes-sigs/kueue/pull/19350)
+- 2026-11-23T12:37:27Z · @mimowo referenced in PR [#19352](https://github.com/kubernetes-sigs/kueue/pull/19352)
+- 2026-11-23T15:05:45Z · @mimowo referenced in PR [#19370](https://github.com/kubernetes-sigs/kueue/pull/19370)
+- 2026-11-23T19:56:58Z · @mimowo referenced in PR [#19394](https://github.com/kubernetes-sigs/kueue/pull/19394)
+- 2026-11-24T03:22:37Z · @zhengchenyu referenced in PR [#19426](https://github.com/kubernetes-sigs/kueue/pull/19426)
+- 2026-11-24T05:26:25Z · @apullo777 referenced in issue [#19440](https://github.com/kubernetes-sigs/kueue/issues/19440)
+- 2026-11-24T08:17:15Z · @mimowo referenced in PR [#19491](https://github.com/kubernetes-sigs/kueue/pull/19491)
+- 2026-11-24T11:38:59Z · @zhengchenyu referenced in PR [#19519](https://github.com/kubernetes-sigs/kueue/pull/19519)
+- 2026-11-24T13:08:13Z · @mimowo referenced in PR [#19526](https://github.com/kubernetes-sigs/kueue/pull/19526)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7040409182):
-
->/reopen
->We still need to do some follow ups as mentioned in https://github.com/kubernetes-sigs/kueue/pull/14590#pullrequestreview-5993198325. They are not blocking for Alpha1, but really nice to have them:
->- [ ] Algorithm fixes for Fair Sharing  (@mimowo)
->- [ ] Algorithm for Classical Preemption should do bucketing per priority, cc @zhengchenyu 
->- [ ] Spark integration, cc @reruno 
->- [x] KubeRay integration, cc @sweinberg-netflix 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-25T15:25:30Z
+### 2026-11-25T15:25:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7166821063)
 
 Inspired by previous discussions and the WIP PR: https://github.com/kubernetes-sigs/kueue/pull/19519 I started to expore approaches.
 
@@ -354,7 +225,7 @@ So, I'm thinking one release with plain (shrinkPass -> evictionPass) might be he
 
 let me know your opinion folks, cc @zhengchenyu @sweinberg-netflix @sohankunkerkar @tenzen-y @reruno
 
-### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-11-27T01:49:54Z
+### 2026-11-27T01:49:54Z · @zhengchenyu commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7207611637)
 
 @mimowo This is a great abstraction — it allows a single codebase to implement both bucket partial preemption and ordinary partial preemption.
 
@@ -362,21 +233,27 @@ I have issue: we do all this abstraction to be compatible with fair preemption. 
 
 Another issue: when we iterate through the candidates, we assume that a candidate has been completely removed in order to determine whether to select it as a victim. Should we consider selecting a candidate based on a snapshot state in which only partial of the candidate has been removed?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T08:15:45Z
+### 2026-11-27T08:15:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7213332674)
 
 Yes, I intentionally simplified the FairSharing (single band) just to minimize the diff. I think it can be easily extended to cover the model your describe.
 
-### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-11-27T12:52:19Z
+### 2026-11-27T12:52:19Z · @zhengchenyu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7218775642)
 
 > Yes, I intentionally simplified the FairSharing (single band) just to minimize the diff. I think it can be easily extended to cover the model your describe.
 
 I'm afraid fair preemption cannot work with a single band. If within a single queue we still want to first shrink+evict lower-priority jobs before shrinking+evicting higher-priority jobs, it seems that bands are still needed within each queue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-27T13:17:45Z
+- 2026-11-27T13:14:38Z · @pandacooming referenced in PR [#19864](https://github.com/kubernetes-sigs/kueue/pull/19864)
+
+### 2026-11-27T13:17:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7219299635)
 
 Yes, I know, that was just a simplifying assumption for the prototype.
 
-### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-12-01T11:25:25Z
+- 2026-11-29T05:48:15Z · @iluv7 referenced in issue [#19953](https://github.com/kubernetes-sigs/kueue/issues/19953)
+- 2026-11-30T14:24:32Z · @sweinberg-netflix referenced in issue [#20004](https://github.com/kubernetes-sigs/kueue/issues/20004)
+- 2026-11-30T14:39:43Z · @sweinberg-netflix referenced in PR [#20006](https://github.com/kubernetes-sigs/kueue/pull/20006)
+
+### 2026-12-01T11:25:25Z · @zhengchenyu commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7309621085)
 
 > Yes, I know, that was just a simplifying assumption for the prototype.
 
@@ -384,25 +261,27 @@ Yes, I know, that was just a simplifying assumption for the prototype.
 
 About https://github.com/kubernetes-sigs/kueue/compare/main...mimowo:kueue:partial-preemption-bucketing2: I understand that much of the new code exists to keep the same order as full eviction. Could we simplify it by iterating `strategy.candidates` directly? I think this also preserves the original order. The only difference is that partial victims come first, which is the expected behavior. It would make the code simpler.
 
-### Comment by [@reruno](https://github.com/reruno) — 2026-12-02T14:06:17Z
+- 2026-12-01T16:01:52Z · @MichalZylinski referenced in issue [#20158](https://github.com/kubernetes-sigs/kueue/issues/20158)
+
+### 2026-12-02T14:06:17Z · @reruno commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7347994691)
 
 Hi @zhengchenyu, are you actively working on the priority bucketing for partial preemption (the classical preemption item in the list above)? If not, I can take it. If you are, I am happy to help with reviews or a part of the work.
 
 cc @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-12-02T14:13:06Z
+### 2026-12-02T14:13:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7348180517)
 
 Folks, I think the prototype from me was just a quick feasibility check for the approach. 
 
 I think the next step is a KEP update to propose the new algorithm, and refined prototype.
 
-### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-12-03T00:41:34Z
+### 2026-12-03T00:41:34Z · @zhengchenyu commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7363479665)
 
 @reruno I submitted https://github.com/kubernetes-sigs/kueue/pull/19426, using two independent way. @mimowo made a suggestion to unify the code with iterBands in https://github.com/kubernetes-sigs/kueue/compare/main...mimowo:kueue:partial-preemption-bucketing2. What is your suggestion?
 
 I like iterBands, cycling through shrink->eviction within each band — it makes the code look quite elegant. However, should we consider simplifying it slightly?
 
-### Comment by [@zhengchenyu](https://github.com/zhengchenyu) — 2026-12-03T02:39:28Z
+### 2026-12-03T02:39:28Z · @zhengchenyu commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7365713902)
 
 @mimowo 
 
@@ -421,7 +300,7 @@ I prefer (b). What do you think?
 
 Also, I understood you were working on the priority bucketing. Could I simplify on this where possible? Or we ignore (2) and first focus on the iterBands abstraction to solve the priority issue.
 
-### Comment by [@reruno](https://github.com/reruno) — 2026-12-04T17:19:20Z
+### 2026-12-04T17:19:20Z · @reruno commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7418767969)
 
 I made my own prototype to understand the problem better.
 

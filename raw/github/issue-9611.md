@@ -1,30 +1,31 @@
-# Issue #9611: [release-0.15] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue
-
-**Summary**: [release-0.15] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9611
-
-**Last updated**: 2026-03-02T22:00:25Z
-
+---
+kind: issue
+number: 9611
+title: "[release-0.15] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9611"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-03-02T05:38:15Z
+updated: 2026-03-02T22:00:25Z
+closed: 2026-03-02T22:00:24Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["sohankunkerkar", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-03-02T05:38:15Z
-- **Updated**: 2026-03-02T22:00:25Z
-- **Closed**: 2026-03-02T22:00:24Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 3
+# Issue #9611: [release-0.15] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -55,28 +56,20 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-02T21:54:21Z
+- 2026-03-02T05:38:16Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+
+### 2026-03-02T21:54:21Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9611#issuecomment-3987129680)
 
 /assign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-02T22:00:19Z
+- 2026-03-02T21:54:24Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2026-03-02T22:00:19Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9611#issuecomment-3987159230)
 
 https://github.com/kubernetes-sigs/kueue/pull/9639 should fixed the issue.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-02T22:00:25Z
-
-@sohankunkerkar: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9611#issuecomment-3987159230):
-
->https://github.com/kubernetes-sigs/kueue/pull/9639 should fixed the issue.
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-03-02T22:00:24Z · @k8s-ci-robot closed this (completed)
+- 2026-03-02T22:00:25Z · @k8s-ci-robot (bot): @sohankunkerkar: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9611#issuecomment-3987159818)

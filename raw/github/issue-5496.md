@@ -1,28 +1,33 @@
-# Issue #5496: [flaky e2e test] TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering
-
-**Summary**: [flaky e2e test] TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5496
-
-**Last updated**: 2025-12-01T10:49:52Z
-
+---
+kind: issue
+number: 5496
+title: "[flaky e2e test] TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5496"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-04T09:26:41Z
+updated: 2025-12-01T10:49:52Z
+closed: 2025-12-01T10:49:51Z
+labels: ["kind/bug", "lifecycle/stale", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-04T09:26:41Z
-- **Updated**: 2025-12-01T10:49:52Z
-- **Closed**: 2025-12-01T10:49:51Z
-- **Labels**: `kind/bug`, `lifecycle/stale`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #5496: [flaky e2e test] TopologyAwareScheduling for StatefulSet when Creating a StatefulSet Should place pods based on the ranks-ordering
 
 ## Description
 
 /kind flake
-
 
 **What happened**:
 
@@ -70,72 +75,31 @@ TopologyAwareScheduling for StatefulSet when Creating a StatefulSet [It] Should 
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-04T09:26:52Z
+- 2025-06-04T09:26:43Z · @mimowo labels: added `kind/bug`
+- 2025-06-04T09:26:45Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-06-04T09:26:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5496#issuecomment-2939289560)
 
 cc @mbobrovskyi @mszadkow ptal
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-02T09:45:35Z
+- 2025-06-04T09:27:10Z · @mimowo referenced in PR [#5495](https://github.com/kubernetes-sigs/kueue/pull/5495)
+- 2025-09-02T09:45:35Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5496#issuecomment-3244592588)
+- 2025-09-02T09:45:38Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-02T09:48:03Z
+### 2025-09-02T09:48:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5496#issuecomment-3244602822)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-01T10:45:27Z
+- 2025-09-02T09:48:05Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-12-01T10:45:27Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5496#issuecomment-3595851799)
+- 2025-12-01T10:45:30Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-01T10:49:46Z
+### 2025-12-01T10:49:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5496#issuecomment-3595868833)
 
 /close
 we no longer have logs, and there have been many fixes to stability of the tests so maybe already resolved. If not resolved we anyway need to  wait for new occurrence to investigate, we will re-open then.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-01T10:49:52Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5496#issuecomment-3595868833):
-
->/close
->we no longer have logs, and there have been many fixes to stability of the tests so maybe already resolved. If not resolved we anyway need to  wait for new occurrence to investigate, we will re-open then.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-01T10:49:51Z · @k8s-ci-robot closed this (completed)
+- 2025-12-01T10:49:52Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5496#issuecomment-3595869237)

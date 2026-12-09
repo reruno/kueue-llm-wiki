@@ -1,31 +1,31 @@
-# Issue #3695: Fleky Test: TopologyAwareScheduling for Pod group when Creating a Pod group
-
-**Summary**: Fleky Test: TopologyAwareScheduling for Pod group when Creating a Pod group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3695
-
-**Last updated**: 2024-12-04T14:45:02Z
-
+---
+kind: issue
+number: 3695
+title: "Fleky Test: TopologyAwareScheduling for Pod group when Creating a Pod group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3695"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-12-02T06:55:38Z
+updated: 2024-12-04T14:45:02Z
+closed: 2024-12-04T14:45:02Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mbobrovskyi", "mimowo", "mykysha", "tenzen-y"]
+mentioned: ["mbobrovskyi", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3697, 3736]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-12-02T06:55:38Z
-- **Updated**: 2024-12-04T14:45:02Z
-- **Closed**: 2024-12-04T14:45:02Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 7
+# Issue #3695: Fleky Test: TopologyAwareScheduling for Pod group when Creating a Pod group
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -64,48 +64,48 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-tas-e2e-
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-02T06:55:46Z
+- 2024-12-02T06:55:38Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-12-02T06:55:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2510718150)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-02T07:20:27Z
+- 2024-12-02T06:55:48Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-12-02T07:20:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2510754465)
 
 /cc @mbobrovskyi @PBundyra
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2024-12-02T09:00:34Z
+- 2024-12-02T07:20:58Z · @mimowo referenced in issue [#3696](https://github.com/kubernetes-sigs/kueue/issues/3696)
+
+### 2024-12-02T09:00:34Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2510940065)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-03T10:56:49Z
+- 2024-12-02T09:00:37Z · @k8s-ci-robot assigned @mykysha
+- 2024-12-02T10:00:17Z · @mykysha referenced in PR [#3697](https://github.com/kubernetes-sigs/kueue/pull/3697)
+- 2024-12-02T11:21:00Z · @k8s-ci-robot closed this (completed)
+
+### 2024-12-03T10:56:49Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2514216418)
 
 /reopen
 
 Still have flakes https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/3714/pull-kueue-test-tas-e2e-main/1863895692108369920.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-03T10:56:54Z
+- 2024-12-03T10:56:53Z · @k8s-ci-robot reopened this
+- 2024-12-03T10:56:54Z · @k8s-ci-robot (bot): @mbobrovskyi: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2514216567)
 
-@mbobrovskyi: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2514216418):
-
->/reopen
->
->Still have flakes https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/3714/pull-kueue-test-tas-e2e-main/1863895692108369920.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-04T08:37:41Z
+### 2024-12-04T08:37:41Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2516555348)
 
 I'm not sure this is the issue, but seeing "tas-flavor" exists makes me wonder the deletion from previous test failed. 
 
 So, I'm thinking that we should use `ExpectObjectToBeDeleted` for all objects deleted, so that we can pin point which object wasn't deleted after all, because just `DeleteObject` sends delete request, but the object may stay as it is processed async, for example due to finalizers. wdyt @mbobrovskyi ?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-04T08:49:41Z
+### 2024-12-04T08:49:41Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3695#issuecomment-2516581306)
 
 Yeah, agree. This also needs to be fixed in the other tas tests.
+
+- 2024-12-04T13:01:42Z · @mykysha referenced in PR [#3736](https://github.com/kubernetes-sigs/kueue/pull/3736)
+- 2024-12-04T14:45:03Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #3948: reclaimWithinCohort preemption does not work with hierarchical cohorts
-
-**Summary**: reclaimWithinCohort preemption does not work with hierarchical cohorts
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3948
-
-**Last updated**: 2025-05-16T16:48:28Z
-
+---
+kind: issue
+number: 3948
+title: "reclaimWithinCohort preemption does not work with hierarchical cohorts"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3948"
+state: closed
+state_reason: completed
+author: kaschnit
+author_association: NONE
+created: 2025-01-09T00:33:26Z
+updated: 2025-05-16T16:48:28Z
+closed: 2025-05-16T16:48:20Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["gabesaba", "kaschnit", "mimowo"]
+mentioned: ["gabesaba", "kaschnit", "mimowo", "pajakd", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kaschnit](https://github.com/kaschnit)
-- **Created**: 2025-01-09T00:33:26Z
-- **Updated**: 2025-05-16T16:48:28Z
-- **Closed**: 2025-05-16T16:48:20Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #3948: reclaimWithinCohort preemption does not work with hierarchical cohorts
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -233,13 +233,15 @@ Please let me know if you need any more information from me. Thank you kindly.
 - Install tools:
 - Others: installed kueue with helm on a kind cluster, nothing else installed on the cluster
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-09T10:44:19Z
+- 2025-01-09T00:33:26Z · @kaschnit labels: added `kind/bug`
+
+### 2025-01-09T10:44:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2579807815)
 
 /cc @gabesaba who works on HierarchicalCohorts and is looking into the similarly sounding issue: https://github.com/kubernetes-sigs/kueue/issues/3779
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-09T15:27:14Z
+### 2025-01-09T15:27:14Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2580562883)
 
 Thank you for the detailed issue, @kaschnit. I concur that this is a bug, and I agree with the desired behavior, that the guaranteed workload should preempt the best effort workload.
 
@@ -252,13 +254,13 @@ We could update the logic that decides if a workload is borrowing to also includ
 
 Let me think about this more. Any thoughts @tenzen-y, @mimowo?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-09T15:39:22Z
+### 2025-01-09T15:39:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2580594687)
 
 Updating the logic to include nominal quotas from parent cohorts sounds good to me, following the current approach. 
 
 The approach may not be ideal, and I think even without hierarchical cohorts, there are cases where the classification is not accurate. To make it more accurate we could run oracle simulation, but I would refrain from it for now until really needed.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-10T13:55:56Z
+### 2025-01-10T13:55:56Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2582766345)
 
 This solution, including parent Cohorts' nominal quotas, wouldn't handle preemptions in the following case well (or any permutation, where capacity comes from another child node, CQ or Cohort, of the `guaranteed` Cohort):
 
@@ -271,11 +273,11 @@ This solution, including parent Cohorts' nominal quotas, wouldn't handle preempt
 
 I would expect `guaranteed` ClusterQueue to have a better claim on `guaranteed` cohort's resources (including from child Cohorts) than `best-effort` ClusterQueue, and (I think) should be able to reclaim within Cohort.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-13T09:53:29Z
+### 2025-01-13T09:53:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2586648548)
 
 I see, good point. @gabesaba any ideas how to extend the proposal?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-15T11:26:27Z
+### 2025-01-15T11:26:27Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2592446668)
 
 We traverse from the scheduling ClusterQueue towards the root of its Cohort Tree T. We find the first subtree sT (which may be the ClusterQueue itself) which fits our workload's usage + previous [SubtreeUsage](https://github.com/kubernetes-sigs/kueue/blob/d71331bac1c3ba6023f051f579adae1fa67c1962/pkg/cache/resource_node.go#L37-L41) within its [SubtreeQuota](https://github.com/kubernetes-sigs/kueue/blob/d71331bac1c3ba6023f051f579adae1fa67c1962/pkg/cache/resource_node.go#L33-L36). If the first subtree we find is T (the root), then reclaimWithinCohort is not possible. Otherwise, we look for reclaimWithinCohort candidates in the tree defined by removing the found subtree from the CohortTree (T - sT). 
 
@@ -286,7 +288,7 @@ I suppose that we would execute this logic during flavor assignment, inside of [
 **Next Step**
 I'll determine whether this issue is solved by Hierarchical Cohorts + Fair Sharing, before we introduce another complicated algorithm.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-15T11:45:00Z
+### 2025-01-15T11:45:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2592485995)
 
 > I suppose that we would execute this logic during flavor assignment, inside of IsReclaimPossible - but is this too expensive?
 
@@ -296,7 +298,7 @@ What would be the algorithm computational complexity, `O(# of CQs in the cohort)
 
 Thanks! Just note that even if we establish that all use cases are addressed by HC+FS it would still remain a bug as the configuration is allowed. So, in that case we may need to deprecate the configuration and improve the docs to recommend not using it and migrate away.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-01-30T10:47:18Z
+### 2025-01-30T10:47:18Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2624140276)
 
 > What would be the algorithm computational complexity, O(# of CQs in the cohort)? If so, it doesn't sound scary as this is probably the same as during scheduling anyway.
 
@@ -306,21 +308,26 @@ Since we do this during flavor assignment, for each scheduling cycle it is somet
 
 Ack. I think it makes sense to fix this scenario, as I don't think we plan to make Fair Sharing the only option. I'll make this fix while implementing Fair Sharing in Hierarchical Cohorts #3759, as the algorithms are quite similar.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-02-04T13:51:27Z
+### 2025-02-04T13:51:27Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2634031201)
 
 @kaschnit We are prioritizing the fix for this issue, and will keep this issue updated with its status.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-03-06T15:27:39Z
+- 2025-02-07T11:28:53Z · @gabesaba referenced in PR [#4165](https://github.com/kubernetes-sigs/kueue/pull/4165)
+- 2025-02-18T13:30:27Z · @gabesaba referenced in issue [#4238](https://github.com/kubernetes-sigs/kueue/issues/4238)
+
+### 2025-03-06T15:27:39Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2704176817)
 
 We are actively working on this. The fix is quite involved in terms of scheduling, preemption, and flavor assigning logic, as there were many assumptions of flat cohorts there. We completed a design, and are prototyping it now. 
 
 Since there are other big scheduling features going into v0.11 (hierarchical fair sharing, TAS preemptions), We intend to release the fix in v0.12 to avoid major conflicts
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-16T16:45:14Z
+- 2025-03-27T11:38:15Z · @pajakd referenced in PR [#4806](https://github.com/kubernetes-sigs/kueue/pull/4806)
+
+### 2025-05-16T16:45:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2887218648)
 
 Can we fix this already since https://github.com/kubernetes-sigs/kueue/pull/4806 is merged @gabesaba @pajakd ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-16T16:48:15Z
+### 2025-05-16T16:48:15Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2887226166)
 
 I will assume tentatively the issue is fixed, because the PR says "Fix classical preemption in the case of hierarchical cohorts.", and I remember reviewing that  `reclaimWithinCohort` was considered in the PR. 
 
@@ -329,22 +336,5 @@ Please feel free to re-open it if I missed something, or there are still some ga
 cc  @kaschnit
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-16T16:48:21Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2887226166):
-
->I will assume tentatively the issue is fixed, because the PR says "Fix classical preemption in the case of hierarchical cohorts.", and I remember reviewing that  `reclaimWithinCohort` was considered in the PR. 
->
->Please feel free to re-open it if I missed something.
->
->cc  @kaschnit
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-16T16:48:21Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3948#issuecomment-2887226420)
+- 2025-05-16T16:48:21Z · @k8s-ci-robot closed this (completed)

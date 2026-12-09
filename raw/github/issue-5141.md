@@ -1,23 +1,29 @@
-# Issue #5141: MultiKueue dispatcher API
-
-**Summary**: MultiKueue dispatcher API
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5141
-
-**Last updated**: 2025-07-25T17:40:28Z
-
+---
+kind: issue
+number: 5141
+title: "MultiKueue dispatcher API"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5141"
+state: closed
+state_reason: completed
+author: mwielgus
+author_association: MEMBER
+created: 2025-04-28T21:32:06Z
+updated: 2025-07-25T17:40:28Z
+closed: 2025-07-25T17:40:28Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "mwielgus", "pramodbindal", "tenzen-y"]
+mentioned: ["dgrove-oss", "mimowo", "mszadkow", "mwielgus", "pramodbindal", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5410, 5782]
+reactions: 0
+comments: 17
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwielgus](https://github.com/mwielgus)
-- **Created**: 2025-04-28T21:32:06Z
-- **Updated**: 2025-07-25T17:40:28Z
-- **Closed**: 2025-07-25T17:40:28Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 17
+# Issue #5141: MultiKueue dispatcher API
 
 ## Description
 
@@ -39,19 +45,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T06:03:29Z
+- 2025-04-28T21:32:06Z · @mwielgus labels: added `kind/feature`
+
+### 2025-05-01T06:03:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2844167216)
 
 > Currently MK tires all clusters configured for a ClusterQueue at the very same time, leading to problems when the number of clusters is large (for example 40).
 
 Does the problem indicate performance or else?
 
-### Comment by [@mwielgus](https://github.com/mwielgus) — 2025-05-27T12:22:17Z
+### 2025-05-27T12:22:17Z · @mwielgus commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2912310263)
 
 Both performance (distributing and keeping 40 copies of workload in cluster informers can be expensive) and practical (trying all 40 clusters at the very same time can lead to lots of unnecessary preemptions).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-27T12:30:46Z
+### 2025-05-27T12:30:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2912334957)
 
 > Both performance (distributing and keeping 40 copies of workload in cluster informers can be expensive) and practical (trying all 40 clusters at the very same time can lead to lots of unnecessary preemptions).
 
@@ -59,15 +67,19 @@ That makes sense. I can imagine a lot of workload copies cause the delayed infor
 For a practical problem, what are the differences between this proposal and https://github.com/kubernetes-sigs/kueue/issues/3757?
 #3757 proposes the dispatching mechanism as well.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-05-27T15:58:50Z
+### 2025-05-27T15:58:50Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2913122964)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-29T06:42:58Z
+- 2025-05-27T15:58:52Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-05-29T06:42:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2918472195)
 
 Yeah, I would probably call one of them a duplicate, I'm to close mine, wdyt @mwielgus ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-02T06:49:26Z
+- 2025-05-29T07:37:12Z · @mszadkow referenced in PR [#5410](https://github.com/kubernetes-sigs/kueue/pull/5410)
+
+### 2025-06-02T06:49:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2929083502)
 
 Actually, when I thought about the proposed KEP https://github.com/kubernetes-sigs/kueue/pull/5410 I realize there is a difference @tenzen-y . 
 
@@ -91,7 +103,7 @@ For the needs of the dispatcher we probably will need on workload `workload.stat
 
 wdyt @tenzen-y @mwielgus @mszadkow ?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-06-02T10:26:06Z
+### 2025-06-02T10:26:06Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2929902500)
 
 IIUC
 
@@ -100,13 +112,15 @@ Whatever WorkloadReconciler did so far gets divided in 2 steps.
     b) skip it if it's done by external controller.
 2. Clone workload from local to the remote based on the `workload.status.multiKueueNominatedCluster`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-02T10:28:23Z
+### 2025-06-02T10:28:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-2929917003)
 
 > Whatever WorkloadReconciler did so far gets divided in 2 steps.
 
 yes, assuming you mean Multikueue Workload Controller.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-27T17:37:49Z
+- 2025-06-23T09:38:43Z · @mimowo referenced in issue [#5713](https://github.com/kubernetes-sigs/kueue/issues/5713)
+
+### 2025-06-27T17:37:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3013894285)
 
 > Actually, when I thought about the proposed KEP [#5410](https://github.com/kubernetes-sigs/kueue/pull/5410) I realize there is a difference [@tenzen-y](https://github.com/tenzen-y) .
 > 
@@ -133,26 +147,28 @@ yes, assuming you mean Multikueue Workload Controller.
 Thank you for describing that. IIUC, this issue aims to provide interface for providing dispatching algorightm, right?
 And #3757 will provide the sequential strategy on top of this dispatcher API, right?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-27T17:40:46Z
+### 2025-06-27T17:40:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3013900241)
 
 Correct. We will introduce the new sequenial strategy with hardcoded params for now, for simplicity, on top of the generic dispatching alogithm. The current strategy will also be selectable as a special case dispatcher.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-27T17:42:37Z
+### 2025-06-27T17:42:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3013904163)
 
 > Correct. We will introduce the new sequenial strategy with hardcoded params for now, for simplicity, on top of the generic dispatching alogithm. The current strategy will also be selectable as a special case dispatcher.
 
 That makes sense. In that case, let us keep both issues.
 
-### Comment by [@pramodbindal](https://github.com/pramodbindal) — 2025-07-09T06:46:11Z
+- 2025-06-27T19:36:00Z · @mszadkow referenced in PR [#5782](https://github.com/kubernetes-sigs/kueue/pull/5782)
+
+### 2025-07-09T06:46:11Z · @pramodbindal commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3051375530)
 
 +1
 There certain use-cases when we want a workload to be picked by specific cluster only.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-09T06:52:52Z
+### 2025-07-09T06:52:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3051393584)
 
 @pramodbindal thank you for the input. IIUC with the with this new Workload's nominatedClusterNames you can restrict the set of clusters to only a subset. Does it cover your use-case?
 
-### Comment by [@pramodbindal](https://github.com/pramodbindal) — 2025-07-09T07:08:25Z
+### 2025-07-09T07:08:25Z · @pramodbindal commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3051432563)
 
 @mimowo . Will check this one
 I have different challenge right now.
@@ -163,7 +179,7 @@ Mine is custom workload tekton/PIpelineRun which I want to manage via MultiKueue
 
 Am i misssing something
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-09T07:12:09Z
+### 2025-07-09T07:12:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3051442587)
 
 > Mine is custom workload tekton/PIpelineRun which I want to manage via MultiKueue but did not find any support for External Frameworks in MultiKueue
 
@@ -173,21 +189,16 @@ As a workaround you may try using [AppWrapper](https://kueue.sigs.k8s.io/docs/ta
 
 cc @dgrove-oss
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-17T13:06:00Z
+- 2025-07-17T12:54:26Z · @k8s-ci-robot closed this (completed)
+
+### 2025-07-17T13:06:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3084005625)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-17T13:06:06Z
-
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3084005625):
-
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-17T13:06:05Z · @k8s-ci-robot reopened this
+- 2025-07-17T13:06:06Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5141#issuecomment-3084006041)
+- 2025-07-21T10:09:53Z · @mbobrovskyi referenced in PR [#6113](https://github.com/kubernetes-sigs/kueue/pull/6113)
+- 2025-07-21T10:31:02Z · @mbobrovskyi referenced in PR [#6114](https://github.com/kubernetes-sigs/kueue/pull/6114)
+- 2025-07-23T11:00:54Z · @haoqing0110 referenced in issue [#6118](https://github.com/kubernetes-sigs/kueue/issues/6118)
+- 2025-07-25T17:40:29Z · @k8s-ci-robot closed this (completed)
+- 2025-07-28T11:37:04Z · @mimowo referenced in issue [#6202](https://github.com/kubernetes-sigs/kueue/issues/6202)

@@ -1,31 +1,31 @@
-# Issue #3195: Provisoning Reqeusts not supported
-
-**Summary**: Provisoning Reqeusts not supported
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3195
-
-**Last updated**: 2025-02-10T08:22:07Z
-
+---
+kind: issue
+number: 3195
+title: "Provisoning Reqeusts not supported"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3195"
+state: closed
+state_reason: completed
+author: leipanhz
+author_association: NONE
+created: 2024-10-07T20:44:30Z
+updated: 2025-02-10T08:22:07Z
+closed: 2025-02-10T08:22:07Z
+labels: ["kind/support", "lifecycle/stale"]
+milestone: null
+assignees: ["Horiodino"]
+participants: ["Horiodino", "leipanhz", "mimowo", "tenzen-y"]
+mentioned: ["leipanhz", "mimowo", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4131]
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@leipanhz](https://github.com/leipanhz)
-- **Created**: 2024-10-07T20:44:30Z
-- **Updated**: 2025-02-10T08:22:07Z
-- **Closed**: 2025-02-10T08:22:07Z
-- **Labels**: `kind/support`, `lifecycle/stale`
-- **Assignees**: [@Horiodino](https://github.com/Horiodino)
-- **Comments**: 12
+# Issue #3195: Provisoning Reqeusts not supported
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Provisioning Request controller can't be set up by Kueue controller manager. Related logs
@@ -77,9 +77,11 @@ Server Version: v1.31.0`
 ` $ uname -a
 Darwin xx 23.5.0 Darwin Kernel Version 23.5.0: Wed May  1 20:12:58 PDT 2024; root:xnu-10063.121.3~5/RELEASE_ARM64_T6000 arm64`
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-08T08:20:53Z
+- 2024-10-07T20:44:30Z · @leipanhz labels: added `kind/bug`
+
+### 2024-10-08T08:20:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2399178803)
 
 Looking at the code by "Provisioning Requests are not supported, skipped admission check controller setup" leads to https://github.com/kubernetes-sigs/kueue/blob/f6f80a5b8aa7e537ac2c6293688deb13a1c048e6/pkg/controller/admissionchecks/provisioning/indexer.go#L74-L83.
 
@@ -87,7 +89,7 @@ Looking at the code by "Provisioning Requests are not supported, skipped admissi
 
 /cc @yaroslava-serdiuk
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-08T22:32:42Z
+### 2024-10-08T22:32:42Z · @leipanhz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2400933318)
 
 @mimowo I followed examples in https://github.com/kubernetes-sigs/kueue/blob/main/site/static/examples/provisioning/provisioning-setup.yaml to set up ProvisiongRequest AC. Checking my cluster
 
@@ -112,7 +114,6 @@ Spec:
   Provisioning Class Name:  queued-provisioning.gke.io
 Events:                     <none>
 
-
 $ kc get MutatingWebhookConfiguration
 NAME                   WEBHOOKS   AGE
 cert-manager-webhook   1          26h
@@ -123,7 +124,7 @@ cert-manager-webhook   1          26h
 
 Are these sufficient to enable ProvisioningRequest check?
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-08T22:38:31Z
+### 2024-10-08T22:38:31Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2400939377)
 
 ProvisioningRequest is enabled by default from the documentation: https://kueue.sigs.k8s.io/docs/admission-check-controllers/provisioning
 
@@ -131,12 +132,12 @@ From logs I attached in the post, ProvisioningACC is set to true
 
 `{"FlavorFungibility":true,"LendingLimit":true,"MultiKueue":false,"MultiKueueBatchJobWithManagedBy":false,"MultiplePreemptions":true,"PartialAdmission":true,"PrioritySortingWithinCohort":true,"ProvisioningACC":true,"QueueVisibility":false,"VisibilityOnDemand":false}}`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-09T09:10:01Z
+### 2024-10-09T09:10:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2401770357)
 
 I think you may need to install ClusterAutoscaler as well. I suppose minikube does not do it by default.
 You can check if you have the required CRDs by `kubectl get crds` and should have `provisioningrequests.autoscaling.x-k8s.io` on the list. If this is the case then @leipanhz feel free to submit a PR to update the docs to state the requirement clearly to avoid confusion in the future.
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-09T15:35:25Z
+### 2024-10-09T15:35:25Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2402673462)
 
 @mimowo I only have provisioningrequestconfigs installed. 
 `
@@ -146,19 +147,19 @@ provisioningrequestconfigs.kueue.x-k8s.io   2024-09-17T18:16:17Z
 
 Can you provide information on how to install aut-scaler on minikube? From https://kubernetes.io/docs/concepts/cluster-administration/cluster-autoscaling/, it points to https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler, however, there is no mentioning about how to install on minikube, instructions are for various cloud providers.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-09T15:42:39Z
+### 2024-10-09T15:42:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2402690102)
 
 yeah, installing the CRD is essential, but even then I dont know if minikube supports CA to allow any sensible testing.
 
 Maybe you could ask get some help at the autoscaling slack channel, let me also cc @yaroslava-serdiuk
 
-### Comment by [@leipanhz](https://github.com/leipanhz) — 2024-10-09T15:42:49Z
+### 2024-10-09T15:42:49Z · @leipanhz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2402690418)
 
 My purpose of experimenting provisioningrequest is to understand how AdmissionCheck controllers work with Kueue, so that we can create a custom controller to integrate with Kueue scheduling before a workload can be admitted. As I am pretty new to Kubernetes, is there another way you would suggest? Related documentations are mostly focused on provisioningrequest, and unfortunately it doesn't work with my cluster: 
 https://kueue.sigs.k8s.io/docs/concepts/admission_check/
 https://kueue.sigs.k8s.io/docs/tasks/dev/develop-acc/
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-11T11:15:15Z
+### 2024-10-11T11:15:15Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2407190578)
 
 I perfectly understand the use-case of being able to play with ProvisiningRequests for free prior to an investment. However, you are blocked on by the ClusterAutoscaler - minikube support, rather than by Kueue. From my quick search neither kind nor minikube support ClusterAutoscaler, so it might be hard. I might also be missing something thus my suggestion to seek help at the dedicated slack channels (maybe #sig-autoscaling). 
 
@@ -167,35 +168,23 @@ What I think we could do in Kueue is:
 2. update the error message: "Provisioning Requests are not supported, skipped admission check controller setup" -> 
 "Provisioning Requests are not supported, please verify the necessary ProvisioningReqest CRD is installed in your cluster. Skipped admission check controller setup."
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-14T11:10:13Z
+### 2024-10-14T11:10:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2410889000)
 
 /remove-kind bug
 /kind support
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-01-12T11:17:07Z
+- 2024-10-14T11:10:15Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+- 2025-01-12T11:17:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2585691701)
+- 2025-01-12T11:17:08Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-02-02T14:54:51Z
+### 2025-02-02T14:54:51Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2629428747)
 
 /assign Since this issue is not related to any bug in Kueue, but as discussed on Slack, adding a CRD check could help pinpoint the root cause. This improvement will ensure users can quickly identify the issue and avoid wasting time in the future.
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-02-02T14:55:04Z
+### 2025-02-02T14:55:04Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3195#issuecomment-2629428831)
 
 /assign
+
+- 2025-02-02T14:55:06Z · @k8s-ci-robot assigned @Horiodino
+- 2025-02-03T11:48:34Z · @Horiodino referenced in PR [#4131](https://github.com/kubernetes-sigs/kueue/pull/4131)
+- 2025-02-10T08:22:07Z · @k8s-ci-robot closed this (completed)

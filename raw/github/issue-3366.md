@@ -1,31 +1,31 @@
-# Issue #3366: Flaky Test: SchedulerWithWaitForPodsReady Short PodsReady timeout Should requeue a workload which exceeded the timeout to reach PodsReady=True [slow]
-
-**Summary**: Flaky Test: SchedulerWithWaitForPodsReady Short PodsReady timeout Should requeue a workload which exceeded the timeout to reach PodsReady=True [slow]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3366
-
-**Last updated**: 2024-11-05T09:01:31Z
-
+---
+kind: issue
+number: 3366
+title: "Flaky Test: SchedulerWithWaitForPodsReady Short PodsReady timeout Should requeue a workload which exceeded the timeout to reach PodsReady=True [slow]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3366"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-10-30T04:46:48Z
+updated: 2024-11-05T09:01:31Z
+closed: 2024-11-05T09:01:31Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3367, 3447]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-10-30T04:46:48Z
-- **Updated**: 2024-11-05T09:01:31Z
-- **Closed**: 2024-11-05T09:01:31Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 6
+# Issue #3366: Flaky Test: SchedulerWithWaitForPodsReady Short PodsReady timeout Should requeue a workload which exceeded the timeout to reach PodsReady=True [slow]
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -130,32 +130,26 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-30T04:46:54Z
+- 2024-10-30T04:46:48Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-10-30T04:46:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3366#issuecomment-2445838057)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-04T06:31:49Z
+- 2024-10-30T04:46:57Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-10-30T05:09:09Z · @mbobrovskyi referenced in PR [#3367](https://github.com/kubernetes-sigs/kueue/pull/3367)
+- 2024-10-30T07:31:26Z · @k8s-ci-robot closed this (completed)
+
+### 2024-11-04T06:31:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3366#issuecomment-2453913692)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-04T06:31:53Z
+- 2024-11-04T06:31:53Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3366#issuecomment-2453913772)
+- 2024-11-04T06:31:53Z · @k8s-ci-robot reopened this
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3366#issuecomment-2453913692):
-
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-04T06:33:35Z
+### 2024-11-04T06:33:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3366#issuecomment-2453915997)
 
 This does not seem to be resolved. Indeed, we observed the same error this weekend 2 times:
 
@@ -164,10 +158,14 @@ This does not seem to be resolved. Indeed, we observed the same error this weeke
 
 <img width="1384" alt="Screenshot 2024-11-04 at 15 33 02" src="https://github.com/user-attachments/assets/2ec39809-a1b0-42a7-a52c-9a099d1a3999">
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T07:07:11Z
+### 2024-11-05T07:07:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3366#issuecomment-2456395078)
 
 Anyone can take a look?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-05T07:10:28Z
+### 2024-11-05T07:10:28Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3366#issuecomment-2456399478)
 
 /assign
+
+- 2024-11-05T07:10:30Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-11-05T08:46:50Z · @mbobrovskyi referenced in PR [#3447](https://github.com/kubernetes-sigs/kueue/pull/3447)
+- 2024-11-05T09:01:31Z · @k8s-ci-robot closed this (completed)

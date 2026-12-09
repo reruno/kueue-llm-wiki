@@ -1,23 +1,29 @@
-# Issue #8245: TAS NodeHotSwap: workload is requeued by scheduler even if already deleted
-
-**Summary**: TAS NodeHotSwap: workload is requeued by scheduler even if already deleted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8245
-
-**Last updated**: 2025-12-17T15:10:12Z
-
+---
+kind: issue
+number: 8245
+title: "TAS NodeHotSwap: workload is requeued by scheduler even if already deleted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8245"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-15T15:11:02Z
+updated: 2025-12-17T15:10:12Z
+closed: 2025-12-17T15:10:12Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi", "sohankunkerkar"]
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "mimowo", "pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8278]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-15T15:11:02Z
-- **Updated**: 2025-12-17T15:10:12Z
-- **Closed**: 2025-12-17T15:10:12Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi), [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 6
+# Issue #8245: TAS NodeHotSwap: workload is requeued by scheduler even if already deleted
 
 ## Description
 
@@ -31,25 +37,35 @@ Each time after during the eviction attempt it sends a request to API server, sl
 
 Scheduler should give up with the workload is deleted as we do in case of failed admission here: https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/scheduler.go#L667-L673
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-15T15:11:14Z
+- 2025-12-15T15:11:03Z · @mimowo labels: added `kind/bug`
+
+### 2025-12-15T15:11:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8245#issuecomment-3656176455)
 
 cc @PBundyra @pajakd @mbobrovskyi
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-15T17:21:50Z
+- 2025-12-15T16:42:45Z · @mimowo referenced in issue [#8247](https://github.com/kubernetes-sigs/kueue/issues/8247)
+- 2025-12-15T16:42:56Z · @mimowo referenced in issue [#8248](https://github.com/kubernetes-sigs/kueue/issues/8248)
+
+### 2025-12-15T17:21:50Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8245#issuecomment-3656783639)
 
 /assign sohankunkerkar
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-16T06:37:52Z
+- 2025-12-15T17:21:52Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2025-12-16T06:37:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8245#issuecomment-3659055104)
 
 Sohan do you have some progress on that? Since this issue is important for us we want to include @mbobrovskyi  to work on the bugfix too.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-16T10:24:04Z
+### 2025-12-16T10:24:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8245#issuecomment-3659823105)
 
 /assign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-16T23:18:37Z
+- 2025-12-16T10:24:06Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-12-16T16:33:13Z · @mbobrovskyi referenced in PR [#8278](https://github.com/kubernetes-sigs/kueue/pull/8278)
+
+### 2025-12-16T23:18:37Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8245#issuecomment-3662848055)
 
 >Sohan do you have some progress on that? Since this issue is important for us we want to include @mbobrovskyi to work on the bugfix too.
 
@@ -165,8 +181,10 @@ func TestScheduleForTASEvictionSkipsDeletedWorkload(t *testing.T) {
 ```
 </details>
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-17T03:40:51Z
+### 2025-12-17T03:40:51Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8245#issuecomment-3663503321)
 
 > Sure, I'm posting my test here since @mimowo had asked to share it. I'm also leaning towards adding an integration test but that decision I will leave it up to @mbobrovskyi
 
 Nice! Thank you so much for test!
+
+- 2025-12-17T15:10:12Z · @k8s-ci-robot closed this (completed)

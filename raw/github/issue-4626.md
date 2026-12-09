@@ -1,31 +1,31 @@
-# Issue #4626: Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy
-
-**Summary**: Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4626
-
-**Last updated**: 2025-03-18T09:31:58Z
-
+---
+kind: issue
+number: 4626
+title: "Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4626"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-16T04:46:52Z
+updated: 2025-03-18T09:31:58Z
+closed: 2025-03-18T09:31:58Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mbobrovskyi", "mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4660]
+reactions: 0
+comments: 19
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-16T04:46:52Z
-- **Updated**: 2025-03-18T09:31:58Z
-- **Closed**: 2025-03-18T09:31:58Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 19
+# Issue #4626: Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -68,13 +68,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-16T04:47:01Z
+- 2025-03-16T04:46:52Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-03-16T04:47:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2727188453)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T08:42:07Z
+- 2025-03-16T04:47:03Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-03-16T04:47:25Z · @tenzen-y referenced in PR [#4625](https://github.com/kubernetes-sigs/kueue/pull/4625)
+
+### 2025-03-17T08:42:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2728601844)
 
 I looked at the failure- the scale down test failed because the number of replicas didn't go down from 2 to 1 within 45s.
 
@@ -168,15 +173,15 @@ So, the remaining ideas I have:
 
 cc @tenzen-y @mbobrovskyi @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T08:51:30Z
+### 2025-03-17T08:51:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2728629055)
 
 Oh I see this increase of CPU is already merged: https://github.com/kubernetes-sigs/kueue/pull/4627. This is great, maybe we will see these failures less often then, but I feel like 200m might still not be enough given the termination took nearly 2min in this case, but we can wait and see if this repeats.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T10:25:29Z
+### 2025-03-17T10:25:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2728974753)
 
 Ah it still happens: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4642/pull-kueue-test-e2e-main-1-30/1901574873466015744
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T11:07:57Z
+### 2025-03-17T11:07:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729093631)
 
 > Ah it still happens: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4642/pull-kueue-test-e2e-main-1-30/1901574873466015744
 
@@ -191,7 +196,7 @@ All the pods were scheduled on kind-worker:
 2025-03-17T10:12:23.147068818Z stderr F I0317 10:12:23.146947       1 schedule_one.go:304] "Successfully bound pod to node" pod="lws-e2e-bt54c/lws-0-2" node="kind-worker" evaluatedNodes=3 feasibleNodes=1
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T11:15:18Z
+### 2025-03-17T11:15:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729112001)
 
 Actually, this assert is a bit different, because it requires all 3 pods to be terminated within 45s. So, I think it is expected kubelet is expected to work more than when terminating a single pod.
 
@@ -223,11 +228,11 @@ Mar 17 10:14:14 kind-worker kubelet[247]: I0317 10:14:14.472989     247 status_m
 ```
 So, DELETE was at `10:13:18`, and Succeeded phase was at `10:14:14`, i.e. 56s.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-17T11:15:57Z
+### 2025-03-17T11:15:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729113529)
 
 We specified only CPU in LWS E2E. So, what about adding memory requests and limits as well?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T11:24:14Z
+### 2025-03-17T11:24:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729133514)
 
 yes, we only assigned CPU, we should also probably set the memory. However, I think it will not help here, because the Pods don't seem to be memory-heavy. I think about two approaches:
 1. increase CPU yet to 300m by default, as 56s is already close to 45s - previously we were observing >2min terminations
@@ -235,7 +240,7 @@ yes, we only assigned CPU, we should also probably set the memory. However, I th
 
 I'm leaning to do both, WDYT @mbobrovskyi @tenzen-y ?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-17T11:27:36Z
+### 2025-03-17T11:27:36Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729141101)
 
 > yes, we only assigned CPU, we should also probably set the memory. However, I think it will not help here, because the Pods don't seem to be memory-heavy. I think about two approaches:
 > 
@@ -247,23 +252,25 @@ I'm leaning to do both, WDYT @mbobrovskyi @tenzen-y ?
 If we take 2. we want to use SUM(Longtimeout, GracefulTerminationSeconds) instead of 3 x LongTimeout to avoid increasing timeout everywhere.
 Any thoughts?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-17T11:32:05Z
+### 2025-03-17T11:32:05Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729151858)
 
 I think we should set terminationGracePeriodSeconds=1 everywhere to avoid waiting for this duration.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T11:34:43Z
+### 2025-03-17T11:34:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729158150)
 
 I'm ok with that, we just need to be careful to check if the test doesn't assert on the end state of the Pods. Maybe some tests expect the pods to end successfully. If they don't, I'm fine with setting `terminationGracePeriodSeconds=1`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T11:35:27Z
+### 2025-03-17T11:35:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729159858)
 
 @mbobrovskyi can you please open the PR?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-17T11:36:29Z
+### 2025-03-17T11:36:29Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729162339)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T12:30:44Z
+- 2025-03-17T11:36:32Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-03-17T12:30:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729317844)
 
 Actually, we cannot always just blindly use `terminationGracePeriodSeconds=1`. For example this test failed recently:
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4648/pull-kueue-test-e2e-main-1-32/1901605023159160832
@@ -289,26 +296,34 @@ Unfortunately the test already is using 500m.  So, we would either need to relax
 
 Maybe for such tests (assuming termination of multiple Pods we use VeryLongTimeout=5min, or DoubleLongTimeout=1min30s. Note that this test requires terminating 4 pods. WDYT @tenzen-y @mbobrovskyi ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T12:32:50Z
+### 2025-03-17T12:32:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729324876)
 
 Opened dedicated issue: https://github.com/kubernetes-sigs/kueue/issues/4651
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-17T14:16:10Z
+- 2025-03-17T12:33:24Z · @mimowo referenced in issue [#4651](https://github.com/kubernetes-sigs/kueue/issues/4651)
+
+### 2025-03-17T14:16:10Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729681268)
 
 > Actually, we cannot always just blindly use terminationGracePeriodSeconds=1. For example this test failed recently:
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4648/pull-kueue-test-e2e-main-1-32/1901605023159160832
 
 I think this is a different issue and not related to it. We need to set `terminationGracePeriodSeconds = 1` for `BehaviorWaitForDeletion` and `BehaviorWaitForDeletionFailOnExit`. But here, we are using `BehaviorExitFast`, which simply stops the pod after running.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-17T14:37:52Z
+- 2025-03-17T14:20:02Z · @mimowo referenced in issue [#4654](https://github.com/kubernetes-sigs/kueue/issues/4654)
+
+### 2025-03-17T14:37:52Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729759574)
 
 /assign @mszadkow
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-17T14:38:16Z
+- 2025-03-17T14:37:55Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-03-17T14:38:16Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729761134)
 
 /unassign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T14:43:51Z
+- 2025-03-17T14:38:18Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2025-03-17T14:43:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729783349)
 
 > I think this is a different issue and not related to it. We need to set terminationGracePeriodSeconds = 1 for BehaviorWaitForDeletion and BehaviorWaitForDeletionFailOnExit
 
@@ -317,3 +332,7 @@ Agree
 > But here, we are using BehaviorExitFast, which simply stops the pod after running.
 
 Yeah, we can solve it separately. Still for `BehaviorExitFast` we probably need longer timeout for a small number of tests.
+
+- 2025-03-17T16:01:54Z · @mimowo referenced in issue [#4525](https://github.com/kubernetes-sigs/kueue/issues/4525)
+- 2025-03-17T21:27:17Z · @mszadkow referenced in PR [#4660](https://github.com/kubernetes-sigs/kueue/pull/4660)
+- 2025-03-18T09:31:58Z · @k8s-ci-robot closed this (completed)

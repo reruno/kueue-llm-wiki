@@ -1,30 +1,34 @@
-# Issue #1711: Release v0.5.3
-
-**Summary**: Release v0.5.3
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1711
-
-**Last updated**: 2024-02-09T18:14:53Z
-
+---
+kind: issue
+number: 1711
+title: "Release v0.5.3"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1711"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-02-09T14:55:04Z
+updated: 2024-02-09T18:14:53Z
+closed: 2024-02-09T18:14:51Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-02-09T14:55:04Z
-- **Updated**: 2024-02-09T18:14:53Z
-- **Closed**: 2024-02-09T18:14:51Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 2
+# Issue #1711: Release v0.5.3
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -72,10 +76,9 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.5.2`:
@@ -93,22 +96,19 @@ Changes since `v0.5.2`:
 - Remove deleted pending workloads from the cache (#1687, @astefanutti)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-09T18:14:47Z
+- 2024-02-09T14:55:04Z · @alculquicondor assigned @alculquicondor
+- 2024-02-09T14:55:04Z · @alculquicondor assigned @ahg-g
+- 2024-02-09T14:55:05Z · @alculquicondor assigned @tenzen-y
+- 2024-02-09T15:25:03Z · @alculquicondor referenced in PR [#1712](https://github.com/kubernetes-sigs/kueue/pull/1712)
+- 2024-02-09T16:47:36Z · @alculquicondor referenced in PR [#1716](https://github.com/kubernetes-sigs/kueue/pull/1716)
+- 2024-02-09T16:50:16Z · @alculquicondor referenced in kubernetes/k8s.io PR [#6405](https://github.com/kubernetes/k8s.io/pull/6405)
+- 2024-02-09T17:24:17Z · @alculquicondor referenced in PR [#1717](https://github.com/kubernetes-sigs/kueue/pull/1717)
+
+### 2024-02-09T18:14:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1711#issuecomment-1936394223)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-02-09T18:14:52Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1711#issuecomment-1936394223):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-02-09T18:14:51Z · @k8s-ci-robot closed this (completed)
+- 2024-02-09T18:14:52Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1711#issuecomment-1936394301)

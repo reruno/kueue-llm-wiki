@@ -1,27 +1,31 @@
-# Issue #1091: A mechanism to suspend a running Job without requeueing
-
-**Summary**: A mechanism to suspend a running Job without requeueing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1091
-
-**Last updated**: 2023-12-18T19:34:11Z
-
+---
+kind: issue
+number: 1091
+title: "A mechanism to suspend a running Job without requeueing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1091"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-08-31T16:30:56Z
+updated: 2023-12-18T19:34:11Z
+closed: 2023-12-18T19:34:09Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["andrewsykim"]
+participants: ["ahg-g", "alculquicondor", "andrewsykim", "asm582", "kerthcet", "tenzen-y", "vicentefb", "vsoch"]
+mentioned: ["alculquicondor", "andrewsykim", "kerthcet", "tenzen-y", "vicentefb", "vsoch"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1252]
+reactions: 0
+comments: 43
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-08-31T16:30:56Z
-- **Updated**: 2023-12-18T19:34:11Z
-- **Closed**: 2023-12-18T19:34:09Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@andrewsykim](https://github.com/andrewsykim)
-- **Comments**: 43
+# Issue #1091: A mechanism to suspend a running Job without requeueing
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,50 +45,54 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2023-08-31T16:34:42Z
+- 2023-08-31T16:30:56Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-08-31T16:34:42Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1701387263)
 
 I think we can keep it generic, suspend/unsuspend workload. This is more useful that permanently suspend the job and terminating it.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-31T16:35:18Z
+### 2023-08-31T16:35:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1701388076)
 
 updated the comment.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-09-07T11:35:03Z
+### 2023-09-07T11:35:03Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1709993606)
 
 **Automatically**(judged by running time etc.) or **Manually**, what do you expect here?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-07T16:24:47Z
+### 2023-09-07T16:24:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1710449583)
 
 Manually, by an administrator (or another controller)
 
-### Comment by [@asm582](https://github.com/asm582) — 2023-09-14T00:00:52Z
+### 2023-09-14T00:00:52Z · @asm582 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1718461075)
 
 I am curious about the load on the API server then job logs get very large, do we know any performance implications and if the job logs get rolled over after a certain size?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-18T14:30:12Z
+### 2023-09-18T14:30:12Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1723546156)
 
 IIUC, log rotation is independent of the existence of the job object.
 
 Note that this feature would be opt-in. Administrators should use it at their own risk, probably having some form of garbage collection in place.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-09-18T14:52:49Z
+### 2023-09-18T14:52:49Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1723609140)
 
 /assign
 
 I'd like to work on this :)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-29T17:57:05Z
+- 2023-09-18T14:52:51Z · @k8s-ci-robot assigned @andrewsykim
+
+### 2023-09-29T17:57:05Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1741287042)
 
 There is a open question about permissions:
 Should the job owner have the ability to suspend a job, or just the administrator?
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-12T01:33:33Z
+### 2023-10-12T01:33:33Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1758776948)
 
 One approach I've been thinking about is to add a `requeuePolicy` field to wworkload spec, with initial values of `Always` (default) or `Never`. This seems slightly cleaner than a field to directly suspend the job since we're not introducing new mechanisms to suspend workloads. Thoughts?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-12T02:30:45Z
+### 2023-10-12T02:30:45Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1758817666)
 
 This reminds me when designing the `Suspend`, maybe it should be string rather than boolean for expandability, then we can support like `pause` or something like that.
 
@@ -92,13 +100,13 @@ This reminds me when designing the `Suspend`, maybe it should be string rather t
 
 If we focus on the job itself, like debugging, I doubt that the administrator will dig oneself.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-12T03:13:12Z
+### 2023-10-12T03:13:12Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1758845890)
 
 > One approach I've been thinking about is to add a `requeuePolicy` field to wworkload spec, with initial values of `Always` (default) or `Never`. This seems slightly cleaner than a field to directly suspend the job since we're not introducing new mechanisms to suspend workloads. Thoughts?
 
 Make sense to me, somehow likes the restartPolicy. But how to populate the field `Never` to workload, it's spawned, another annotation?
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-12T03:55:06Z
+### 2023-10-12T03:55:06Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1758871838)
 
 > But how to populate the field Never to workload, it's spawned, another annotation?
 
@@ -106,7 +114,7 @@ I might be misunderstanding your question. I was thinking with a new field `work
 1. Set workload.spec.requeuePolicy = true
 2. Set job.spec.suspend = true
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-16T15:03:39Z
+### 2023-10-16T15:03:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1764684326)
 
 I'm not sure this API is unambiguous.
 
@@ -120,7 +128,7 @@ Maybe this can be fixed by changing the steps to suspend a running job:
 
 maybe requeuePolicy is not the best name, as it doesn't explain what happens when the Workload was never admitted. Maybe just `queueing: Enabled|Disabled`?
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-16T19:11:25Z
+### 2023-10-16T19:11:25Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1765118570)
 
 > Imagine that it is possible to create a Workload with requeuePolicy=Never. What does that mean? Should the Workload not be queued and admitted in this case?
 
@@ -132,17 +140,17 @@ We could fix this with a 3rd policy, `AdmitOnce` or similar. But I don't have en
 
 This seems fine to me, but we can probably just make it a bool instead then? Agree the corner cases around requeuePolicy can be misleading with jobs that were never previously admitted. Will start with `queueing` (or similar) and iterate from there.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-16T20:49:54Z
+### 2023-10-16T20:49:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1765249090)
 
 a boolean should be fine. I think it's clear that this will always be only 2 modes.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-17T02:35:02Z
+### 2023-10-17T02:35:02Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1765561174)
 
 > I might be misunderstanding your question.
 
 What I mean is manually set the `Never` sounds dumb, but if we want it automated, since workload is spawned by job, then we should add a knob to the job. But if this is only for debugging, then there's no problem and we can enhance this if necessary in the future, it's easy.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-17T02:49:15Z
+### 2023-10-17T02:49:15Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1765572033)
 
 > a boolean should be fine. I think it's clear that this will always be only 2 modes.
 
@@ -150,11 +158,11 @@ If we want to make the requeueing automatically oneday as I mentioned above, the
 
 With `requeuePolicy`, we can achieve the same goal but still retain the extensibilities, like requeue for once or several times as we do for `restartPolicy`, yes, **this is not demanded** right now, but maybe possible in the future. 🤔
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-17T12:54:54Z
+### 2023-10-17T12:54:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1766362839)
 
 That would mean that `requeuePolicy: Never` implies that we need to queue at least once. So we need to keep a record of that. Not sure if it's worth the complexity.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-17T17:57:50Z
+### 2023-10-17T17:57:50Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1766900679)
 
 > That would mean that requeuePolicy: Never implies that we need to queue at least once. So we need to keep a record of that. Not sure if it's worth the complexity.
 
@@ -166,11 +174,11 @@ What about `queuingPolicy: AdmitAlways|AdmitOnce|Suspend`? I agree with @kerthce
 
 For the "AdmitOnce" case can we just check the status of the workload to check if it previously ran or is there limitations to this approach?
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-17T17:59:40Z
+### 2023-10-17T17:59:40Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1766903074)
 
 As a side note ... _if_ we did add a `queuingPolicy` or `requeuePolicy` field, would it make sense to allow defaulting this policy at the LocalQueue or ClusterQueue level?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-17T18:20:39Z
+### 2023-10-17T18:20:39Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1766935448)
 
 > What about `queuingPolicy: AdmitAlways|AdmitOnce|Suspend`? I agree with Kante Yin on the extensibility is better since there _could_ be more than 2 modes down the road.
 
@@ -180,37 +188,41 @@ But only implement `AdmitAlways | Suspend` for now?
 
 We don't keep that information. There might be some hints, like the `Evicted` condition, or the fact that the `Admitted` condition has a transition timestamp much older than the creationTimestamp.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-17T18:45:59Z
+### 2023-10-17T18:45:59Z · @andrewsykim commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1766972046)
 
 > But only implement AdmitAlways | Suspend for now?
 
 Sure we can defer the `AdmitOnce` policy since we don't even have a mechanism for tracking this state as you mentioned
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-18T02:49:31Z
+### 2023-10-18T02:49:31Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1767532541)
 
 By the way, in what condition job will requeue as it's condition is running, if it runs too long, we'll mark it as failed.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-18T14:12:23Z
+### 2023-10-18T14:12:23Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1768552019)
 
 The job would only be requeued if it's ever suspended, not if it's marked as Failed (for example, if it reaches the ActiveDeadline)
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-25T14:35:00Z
+- 2023-10-24T21:24:23Z · @vicentefb referenced in PR [#1252](https://github.com/kubernetes-sigs/kueue/pull/1252)
+
+### 2023-10-25T14:35:00Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1779423092)
 
 FYI @vicentefb and I have been prototyping this change in https://github.com/kubernetes-sigs/kueue/pull/1252 -- still needs tests but welcome to initial feedback
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-26T20:44:20Z
+### 2023-10-26T20:44:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1781869456)
 
 @tenzen-y what do you think about the proposal?
 I think this is small enough to deal in code review. A KEP could be a bit too much overhead, IMO.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-27T17:49:16Z
+### 2023-10-27T17:49:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1783291301)
 
 > @tenzen-y what do you think about the proposal? I think this is small enough to deal in code review. A KEP could be a bit too much overhead, IMO.
 
 @alculquicondor I checked the above discussion. Basically, lgtm.
 I think that we can discuss the detail in #1252.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-01T17:03:25Z
+- 2023-10-27T20:20:17Z · @alculquicondor referenced in issue [#1269](https://github.com/kubernetes-sigs/kueue/issues/1269)
+
+### 2023-11-01T17:03:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1789324597)
 
 @vsoch and I were just discussing that we could potentially use this API to implement workflows.
 
@@ -220,7 +232,7 @@ How? We might have to have an annotation so that the workflow manager doesn't ha
 
 @vsoch note that there is a WIP in #1252.
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-11-01T17:36:46Z
+### 2023-11-01T17:36:46Z · @vsoch commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1789376047)
 
 Thanks @alculquicondor !
 
@@ -231,7 +243,7 @@ One question I have is, given that you (some user in a Kueue queue) have submit 
 And for reference - when I say "there are many workflow tools" here is a sample! https://github.com/pditommaso/awesome-pipeline. That list is created by Paolo, the creator of Nextflow (Seqera Labs out of Spain).
 For context, I'll eventually be testing out Kueue with workflows for this executor plugin - likely after Kubecon and Supercomputing (end of year). https://github.com/snakemake/snakemake-executor-kueue
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-01T18:29:15Z
+### 2023-11-01T18:29:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1789450303)
 
 > One question I have is, given that you (some user in a Kueue queue) have submit a ton of jobs with suspend=true, isn't there a potential to (if you were to un-suspend them all at once, possibly when they have the highest priority) to dominate or clog the cluster?
 
@@ -239,11 +251,11 @@ That would indeed be a problem. Just like I wouldn't like to have kueue in the b
 
 There are a few ways in which administrators can limit the ability for end users to create jobs, including good old ResourceQuotas https://kubernetes.io/docs/concepts/policy/resource-quotas/, or something like gate-keeper. Those might be enough. And the workflow manager should be resilient to the restriction, aka, create the jobs that it can, make progress with them, and create new jobs as steps progress.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-01T18:50:20Z
+### 2023-11-01T18:50:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1789479304)
 
 https://github.com/kubernetes/kubernetes/issues/121681 I opened this issue for consideration upstream.
 
-### Comment by [@vsoch](https://github.com/vsoch) — 2023-11-02T03:36:43Z
+### 2023-11-02T03:36:43Z · @vsoch commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1790012147)
 
 @alculquicondor ! I just thought of a really strong use case for this - it's related to workflows, but not specifically the step of submitting a DAG that will be suspended and reactivated later. Rather, it would be a great feature for autoscaling. Let me walk through an example.
 
@@ -260,73 +272,54 @@ Note that most workflow tools don't submit all the steps at once, they submit th
 
 I've been thinking about the above (in several different contexts) quite a bit and I always stumble on the "need to account for the other users in the cluster" part, and I'm thinking Kueue could do that nicely here, and it could work really nicely with this feature to allow for asking for a potential set of extra nodes (that maybe you will use or not). Let me know your thoughts!
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-02T17:15:19Z
+### 2023-11-02T17:15:19Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1791155186)
 
 cc @andrewsykim for the implications to #77
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T08:12:57Z
+- 2023-12-01T02:26:06Z · @k8s-ci-robot closed this (completed)
+- 2023-12-04T07:41:00Z · @trasc referenced in PR [#1395](https://github.com/kubernetes-sigs/kueue/pull/1395)
+
+### 2023-12-15T08:12:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1857456745)
 
 /reopen
 We should add documentations.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-12-15T08:13:02Z
+- 2023-12-15T08:13:02Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1857456853)
+- 2023-12-15T08:13:02Z · @k8s-ci-robot reopened this
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1857456745):
-
->/reopen
->We should add documentations.
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T08:24:41Z
+### 2023-12-15T08:24:41Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1857471061)
 
 @vicentefb @andrewsykim Could you open a PR for documentation?
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-12-15T14:58:24Z
+### 2023-12-15T14:58:24Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1858016035)
 
 @vicentefb can you follow-up on the documentation please?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T15:11:34Z
+### 2023-12-15T15:11:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1858036500)
 
 Oops, I wanted to send a mention to @vicentefb.
 
-### Comment by [@vicentefb](https://github.com/vicentefb) — 2023-12-15T19:21:16Z
+### 2023-12-15T19:21:16Z · @vicentefb commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1858377056)
 
 @tenzen-y sure, sounds good, for future reference, by documentation do you mean to add something like this https://github.com/kubernetes-sigs/kueue/pull/1444/files but for suspendable jobs ?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-15T19:24:13Z
+### 2023-12-15T19:24:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1858380319)
 
 > @tenzen-y sure, sounds good, for future reference, by documentation do you mean to add something like this https://github.com/kubernetes-sigs/kueue/pull/1444/files but for suspendable jobs ?
 
 @vicentefb Thanks for moving this forward. The https://github.com/kubernetes-sigs/kueue/pull/1226 would be helpful.
 
-### Comment by [@vicentefb](https://github.com/vicentefb) — 2023-12-15T21:45:05Z
+- 2023-12-15T21:44:06Z · @vicentefb referenced in PR [#1474](https://github.com/kubernetes-sigs/kueue/pull/1474)
+
+### 2023-12-15T21:45:05Z · @vicentefb commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1858525681)
 
 Okok i opened this #1474 i also saw that the API doc update was already done in #1395
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-18T19:34:05Z
+### 2023-12-18T19:34:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1861426230)
 
 Thanks
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-12-18T19:34:10Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1861426230):
-
->Thanks
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-12-18T19:34:09Z · @k8s-ci-robot closed this (completed)
+- 2023-12-18T19:34:10Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1091#issuecomment-1861426432)
+- 2024-07-25T03:42:04Z · @tenzen-y referenced in PR [#2686](https://github.com/kubernetes-sigs/kueue/pull/2686)

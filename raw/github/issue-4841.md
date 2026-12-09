@@ -1,27 +1,31 @@
-# Issue #4841: Enable to get metrics via HTTP
-
-**Summary**: Enable to get metrics via HTTP
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4841
-
-**Last updated**: 2025-09-08T19:49:57Z
-
+---
+kind: issue
+number: 4841
+title: "Enable to get metrics via HTTP"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4841"
+state: closed
+state_reason: not_planned
+author: highpon
+author_association: MEMBER
+created: 2025-03-31T16:07:20Z
+updated: 2025-09-08T19:49:57Z
+closed: 2025-09-08T19:49:56Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: ["highpon"]
+participants: ["atosatto", "highpon", "jenniferlai43", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["kannon92", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 7
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@highpon](https://github.com/highpon)
-- **Created**: 2025-03-31T16:07:20Z
-- **Updated**: 2025-09-08T19:49:57Z
-- **Closed**: 2025-09-08T19:49:56Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: [@highpon](https://github.com/highpon)
-- **Comments**: 14
+# Issue #4841: Enable to get metrics via HTTP
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Add an option to allow metrics to be retrieved via HTTP
@@ -40,17 +44,22 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@highpon](https://github.com/highpon) — 2025-03-31T16:07:29Z
+- 2025-03-31T16:07:21Z · @highpon labels: added `kind/feature`
+
+### 2025-03-31T16:07:29Z · @highpon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2766709126)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-31T16:26:22Z
+- 2025-03-31T16:07:31Z · @k8s-ci-robot assigned @highpon
+- 2025-03-31T16:18:08Z · @highpon referenced in PR [#4843](https://github.com/kubernetes-sigs/kueue/pull/4843)
+
+### 2025-03-31T16:26:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2766757390)
 
 we offer metrics via https using internal certs, ootb. can you describe what is the use case for plain http? Is it improving startup time?
 
-### Comment by [@highpon](https://github.com/highpon) — 2025-03-31T16:46:23Z
+### 2025-03-31T16:46:23Z · @highpon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2766805596)
 
 @mimowo 
 Thanks for your reply!
@@ -61,7 +70,7 @@ I did not intend to speed up the startup time.
 
 I proposed this feature because I believe that Kueue users can obtain metrics in a simple configuration by supporting the ability to obtain metrics via HTTP, assuming an environment that does not require authentication, authorization, or encryption.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-31T16:54:27Z
+### 2025-03-31T16:54:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2766823334)
 
 thabks for your reply. I see, TLS is not needed in many internal networks, but wondering what is the benefit to the end users since TLS using internal certs is the default. 
 
@@ -69,7 +78,7 @@ Maybe even if this wasn't the original motivation it is still good for users as 
 
 We actually discussed this before with @tenzen-y and @kannon92 and we thought we don't need to support plain http, but I'm ok to revisit it.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-03-31T17:26:37Z
+### 2025-03-31T17:26:37Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2766898629)
 
 Reading this, we are saying that it is okay to disable this because there are admins who don't want any kind of protections on their metrics endpoints?
 
@@ -77,7 +86,7 @@ This seems to be a security vulnerability imo and we should very clearly mark th
 
 Right now, we require that people that access the metrics endpoint must have access to the serviceAccount. But if you want to relax this, then you could say anyone can view metrics of Kueue.
 
-### Comment by [@highpon](https://github.com/highpon) — 2025-04-01T02:45:45Z
+### 2025-04-01T02:45:45Z · @highpon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2767912653)
 
 @kannon92 
 Thanks for your reply!
@@ -89,7 +98,7 @@ However, I think there are security risks involved.
 I assume that the Kueue Configuration API is used to enable/disable this functionality.
 The Kueue Configuration API is managed using ConfigMap, and I think the relative risk is higher because if you can even manipulate ConfigMap, you can expose metrics information without certificate authentication/authorization.
 
-### Comment by [@atosatto](https://github.com/atosatto) — 2025-04-01T10:18:48Z
+### 2025-04-01T10:18:48Z · @atosatto commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2768884984)
 
 > Right now, we require that people that access the metrics endpoint must have access to the serviceAccount. But if you want to relax this, then you could say anyone can view metrics of Kueue.
 
@@ -109,106 +118,29 @@ tls_server_config:
   client_ca_file: "/etc/node_exporter/root_ca.crt"
 ```
 
-### Comment by [@jenniferlai43](https://github.com/jenniferlai43) — 2025-04-11T18:03:18Z
+### 2025-04-11T18:03:18Z · @jenniferlai43 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2797670805)
 
 I am running into the same issue, and it would be really difficult to set up certs for our internal metrics scraper (as a workaround) - let me know how I can help to get this into the next release!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-11T18:06:44Z
+### 2025-04-11T18:06:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2797686129)
 
 Ideally someone adds a small KEP and implements the solution. Seeing the interest Im ok to move it forward with appropriate warning message. cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-11T18:22:20Z
+### 2025-04-11T18:22:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-2797722339)
 
 > Ideally someone adds a small KEP and implements the solution. Seeing the interest Im ok to move it forward with appropriate warning message. cc [@tenzen-y](https://github.com/tenzen-y)
 
 +1 on a small KEP. Especially, we want to clarify the assuming use cases and solutions (whether or not we should disable it by default or enable it by default)
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-10T18:45:48Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-09T19:39:03Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-08T19:49:51Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-08T19:49:57Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-3267716880):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-10T18:45:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-3058560966)
+- 2025-07-10T18:45:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-08-09T19:39:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-3172057267)
+- 2025-08-09T19:39:06Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-09-08T19:49:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-3267716880)
+- 2025-09-08T19:49:56Z · @k8s-ci-robot closed this (not_planned)
+- 2025-09-08T19:49:57Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4841#issuecomment-3267717166)
+- 2026-06-15T00:57:18Z · @kevin85421 referenced in PR [#11264](https://github.com/kubernetes-sigs/kueue/pull/11264)
+- 2026-09-23T01:21:10Z · @ankushbbbr referenced in issue [#16029](https://github.com/kubernetes-sigs/kueue/issues/16029)
+- 2026-10-02T02:36:58Z · @sohankunkerkar referenced in PR [#16035](https://github.com/kubernetes-sigs/kueue/pull/16035)
+- 2026-10-02T05:26:40Z · @ankushbbbr referenced in PR [#16535](https://github.com/kubernetes-sigs/kueue/pull/16535)
+- 2026-10-19T17:41:08Z · @AaronLiChen referenced in issue [#17432](https://github.com/kubernetes-sigs/kueue/issues/17432)

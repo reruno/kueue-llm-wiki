@@ -1,27 +1,31 @@
-# Issue #1272: Add support for RayCluster
-
-**Summary**: Add support for RayCluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1272
-
-**Last updated**: 2024-01-26T18:50:41Z
-
+---
+kind: issue
+number: 1272
+title: "Add support for RayCluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1272"
+state: closed
+state_reason: completed
+author: andrewsykim
+author_association: MEMBER
+created: 2023-10-26T17:15:53Z
+updated: 2024-01-26T18:50:41Z
+closed: 2024-01-26T18:50:41Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["andrewsykim"]
+participants: ["alculquicondor", "andrewsykim", "kerthcet", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "kerthcet", "vicentefb"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1520, 2, 1607]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@andrewsykim](https://github.com/andrewsykim)
-- **Created**: 2023-10-26T17:15:53Z
-- **Updated**: 2024-01-26T18:50:41Z
-- **Closed**: 2024-01-26T18:50:41Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@andrewsykim](https://github.com/andrewsykim)
-- **Comments**: 9
+# Issue #1272: Add support for RayCluster
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -46,30 +50,32 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-10-26T17:16:50Z
+- 2023-10-26T17:15:54Z · @andrewsykim labels: added `kind/feature`
+
+### 2023-10-26T17:16:50Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1781525707)
 
 @alculquicondor initial thoughts on this? I can try to put together a KEP if this idea doesn't sound crazy :)
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-27T07:03:31Z
+### 2023-10-27T07:03:31Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1782404253)
 
 Hi, in my opinion an easy way to do this is to have Ray create "Kueueble" pods for the workers.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-27T13:17:53Z
+### 2023-10-27T13:17:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1782902796)
 
 It sounds reasonable to me to add support for RayCluster.
 The additional thing to take into consideration is to make sure RayJobs are not doubly queued once RayCluster is also queueable.
 
 cc @kerthcet as one of the primary users of Ray+Kueue
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-27T17:39:30Z
+### 2023-10-27T17:39:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1783280489)
 
 +1
 
 I think that supporting long-living resources would be worth it.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-11-07T08:08:46Z
+### 2023-11-07T08:08:46Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1798001873)
 
 Make sense to me, several points here:
 - RayCluster is somehow similar to RayJob because RayJob reuses `rayClusterSpec`, so the code should be reuse.
@@ -79,20 +85,28 @@ Make sense to me, several points here:
 
 I think we can tell this via the `clusterSelector` field.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-11-10T16:33:36Z
+### 2023-11-10T16:33:36Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1806051711)
 
 /assign
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-12-13T18:11:48Z
+- 2023-11-10T16:33:38Z · @k8s-ci-robot assigned @andrewsykim
+- 2023-11-21T18:51:40Z · @andrewsykim referenced in kuberay-project/kuberay issue [#1667](https://github.com/kuberay-project/kuberay/issues/1667)
+
+### 2023-12-13T18:11:48Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1854474731)
 
 Do we still want a KEP for this? I think with the new suspend API (https://github.com/ray-project/kuberay/issues/1667), the implementation should be very straight forward.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-13T18:26:25Z
+### 2023-12-13T18:26:25Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1854496434)
 
 Historically, we haven't written KEPs for integrations.
 
 FWIIW, the implementation should be quite similar to that of Job, whereas the implementation for RayJob will change a little to be more similar to Job. Note that if a user is queuing a RayJob, its RayCluster shouldn't be doubly queued.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2023-12-13T18:39:26Z
+### 2023-12-13T18:39:26Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1272#issuecomment-1854513538)
 
 FYI @vicentefb who is working on the feature now
+
+- 2023-12-27T05:27:35Z · @vicentefb referenced in PR [#1520](https://github.com/kubernetes-sigs/kueue/pull/1520)
+- 2024-01-03T20:28:08Z · @vicentefb referenced in vicentefb/kueue PR [#2](https://github.com/vicentefb/kueue/pull/2)
+- 2024-01-18T05:25:53Z · @vicentefb referenced in PR [#1607](https://github.com/kubernetes-sigs/kueue/pull/1607)
+- 2024-01-26T18:50:41Z · @k8s-ci-robot closed this (completed)

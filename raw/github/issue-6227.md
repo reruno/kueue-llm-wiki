@@ -1,31 +1,31 @@
-# Issue #6227: [Flaky] Scheduler when Using AdmissionFairSharing at Cohort level should preempt a workload from LQ with higher recent usage
-
-**Summary**: [Flaky] Scheduler when Using AdmissionFairSharing at Cohort level should preempt a workload from LQ with higher recent usage
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6227
-
-**Last updated**: 2025-08-01T17:57:38Z
-
+---
+kind: issue
+number: 6227
+title: "[Flaky] Scheduler when Using AdmissionFairSharing at Cohort level should preempt a workload from LQ with higher recent usage"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6227"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-07-29T06:48:41Z
+updated: 2025-08-01T17:57:38Z
+closed: 2025-08-01T17:57:38Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mbobrovskyi", "mimowo"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6304]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-07-29T06:48:41Z
-- **Updated**: 2025-08-01T17:57:38Z
-- **Closed**: 2025-08-01T17:57:38Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 7
+# Issue #6227: [Flaky] Scheduler when Using AdmissionFairSharing at Cohort level should preempt a workload from LQ with higher recent usage
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Scheduler Fair Sharing Suite: [It] Scheduler when Using AdmissionFairSharing at Cohort level should preempt a workload from LQ with higher recent usage
@@ -67,35 +67,47 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T06:59:44Z
+- 2025-07-29T06:48:42Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-07-29T06:48:43Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-07-29T06:48:57Z · @mbobrovskyi referenced in PR [#5174](https://github.com/kubernetes-sigs/kueue/pull/5174)
+
+### 2025-07-29T06:59:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6227#issuecomment-3130967140)
 
 cc @PBundyra ptal
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T14:24:31Z
+### 2025-07-30T14:24:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6227#issuecomment-3136597015)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6283/pull-kueue-test-integration-baseline-main/1950559248463171584
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-07-30T15:07:32Z
+- 2025-07-30T14:25:18Z · @mimowo referenced in PR [#6283](https://github.com/kubernetes-sigs/kueue/pull/6283)
+
+### 2025-07-30T15:07:32Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6227#issuecomment-3136765282)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-31T10:51:04Z
+- 2025-07-30T15:07:34Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-07-30T17:57:18Z · @IrvingMg referenced in PR [#6304](https://github.com/kubernetes-sigs/kueue/pull/6304)
+
+### 2025-07-31T10:51:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6227#issuecomment-3139455295)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6297/pull-kueue-test-integration-baseline-main/1950867693955452928
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-07-31T11:50:56Z
+### 2025-07-31T11:50:56Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6227#issuecomment-3139656298)
 
 > https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6297/pull-kueue-test-integration-baseline-main/1950867693955452928
 
 Actually, this is a different test. I've opened #6324.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T09:50:14Z
+### 2025-08-01T09:50:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6227#issuecomment-3143945222)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-main/1951171153938616320
 happened on nightly
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-08-01T11:53:49Z
+### 2025-08-01T11:53:49Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6227#issuecomment-3144315441)
 
 One more https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6345/pull-kueue-test-integration-baseline-main/1951184148903235584
+
+- 2025-08-01T11:54:16Z · @mbobrovskyi referenced in PR [#6345](https://github.com/kubernetes-sigs/kueue/pull/6345)
+- 2025-08-01T17:57:39Z · @k8s-ci-robot closed this (completed)

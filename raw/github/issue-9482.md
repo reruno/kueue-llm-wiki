@@ -1,31 +1,31 @@
-# Issue #9482: Kueue will say a workload is admitted if its scheduling gates are removed.
-
-**Summary**: Kueue will say a workload is admitted if its scheduling gates are removed.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9482
-
-**Last updated**: 2026-06-26T22:53:23Z
-
+---
+kind: issue
+number: 9482
+title: "Kueue will say a workload is admitted if its scheduling gates are removed."
+url: "https://github.com/kubernetes-sigs/kueue/issues/9482"
+state: closed
+state_reason: not_planned
+author: "kannon92"
+author_association: MEMBER
+created: 2026-02-25T16:12:17Z
+updated: 2026-07-26T23:54:16Z
+closed: 2026-07-26T23:54:15Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["amy", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["amy", "mwielgus", "tenzen-y", "vassilisvassiliadis"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 14
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2026-02-25T16:12:17Z
-- **Updated**: 2026-06-26T22:53:23Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #9482: Kueue will say a workload is admitted if its scheduling gates are removed.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -73,7 +73,6 @@ Even though pod is still gated, Kueue thinks its admitted because its own schedu
 
 **Anything else we need to know?**:
 
-
 **Environment**:
 - Kubernetes version (use `kubectl version`):
 - Kueue version (use `git describe --tags --dirty --always`):
@@ -83,9 +82,11 @@ Even though pod is still gated, Kueue thinks its admitted because its own schedu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T16:29:31Z
+- 2026-02-25T16:12:19Z · @kannon92 labels: added `kind/bug`
+
+### 2026-02-25T16:29:31Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3960480939)
 
 Interesting, I think we never really thought about extra gates, so the behavior is underspecified here.
 
@@ -95,11 +96,13 @@ This might be actually related to https://github.com/kubernetes-sigs/kueue/pull/
 
 Technically speaking Kueue could respect the Pod's scheduling gate for Pod integration and behave as we are planning for the new annotation (which is Job agnostic so still valuable). Then it would be a good argument for using the "scheduling-gates" for the annotation name
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T16:31:19Z
+### 2026-02-25T16:31:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3960491574)
 
 cc @mwielgus @tenzen-y @VassilisVassiliadis
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-25T16:43:36Z
+- 2026-02-25T16:34:08Z · @mimowo referenced in PR [#7295](https://github.com/kubernetes-sigs/kueue/pull/7295)
+
+### 2026-02-25T16:43:36Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3960564387)
 
 > This might be actually related to https://github.com/kubernetes-sigs/kueue/pull/7295 and https://github.com/kubernetes-sigs/kueue/issues/6915.
 
@@ -111,25 +114,25 @@ Still trying to figure out how to reproduce that without openshift but having tr
 
 I mentioned this issue to @amy once before and I figured I should file this one so we record it as a known issue.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-25T19:06:43Z
+### 2026-02-25T19:06:43Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3961389249)
 
 > Currently, regardless of the Pod's scheduling gates Kueue will "Admit" the workload and reserve quota, do you think we should not be reserving the quota for such Pods?
 
 If there is a scheduling gate or the workload is suspended the workload doesn't really have the resource or even got scheduled on a node.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-25T19:14:11Z
+### 2026-02-25T19:14:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3961430924)
 
 Yes, but Im not sure this is a bug. 
 
 Currently, Admitted <> Scheduled, if there are custom scheduling gates, then it is up to the external controller to remove them post Admission to allow Scheduling
 
-### Comment by [@amy](https://github.com/amy) — 2026-02-26T00:32:49Z
+### 2026-02-26T00:32:49Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3963115666)
 
 I think I previously submitted this related one: https://github.com/kubernetes-sigs/kueue/issues/7433
 
 Even though it may not be a bug, I think the user experience is still weird when you encounter it in the wild.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-26T00:50:17Z
+### 2026-02-26T00:50:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3963179820)
 
 > Yes, but Im not sure this is a bug.
 > 
@@ -138,7 +141,7 @@ Even though it may not be a bug, I think the user experience is still weird when
 I agree with you. Additionally, we have a couple of problems if we consider Pods with other gates as inadmissible Workloads.
 That is kind of the chicken and egg problem. Some external controllers might want to ungate after admission, but others might want to before admission. So, if we consider this as a bug, we need to introduce a knob (or FG) on how to handle the other gates when admission.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-26T21:33:18Z
+### 2026-02-26T21:33:18Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3969356444)
 
 Maybe we can start with a note in our documentation around pod integration.
 
@@ -146,53 +149,23 @@ If there are existing scheduling gates Kueue will report the workload as admitte
 
 I'll open up a PR for this.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-26T21:33:45Z
+### 2026-02-26T21:33:45Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3969358230)
 
 I'm fine to consider this a feature.
 
 /remove-kind bug
 /kind feature
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-26T21:49:43Z
+- 2026-02-26T21:33:47Z · @k8s-ci-robot labels: added `kind/feature`; removed `kind/bug`
+
+### 2026-02-26T21:49:43Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-3969438638)
 
 I opened up a docs PR: https://github.com/kubernetes-sigs/kueue/pull/9541
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-27T22:46:44Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-26T22:53:19Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-05-27T22:46:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-4559268427)
+- 2026-05-27T22:46:46Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-26T22:53:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-4813946004)
+- 2026-06-26T22:53:22Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-26T23:54:10Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-5085998068)
+- 2026-07-26T23:54:15Z · @kubernetes-prow closed this (not_planned)
+- 2026-07-26T23:54:16Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9482#issuecomment-5085998422)

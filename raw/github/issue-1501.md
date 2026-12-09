@@ -1,31 +1,31 @@
-# Issue #1501: Flaky: Pod controller when manageJobsWithoutQueueName is disabled when Using single pod Should stop the single pod with the queue name if workload is evicted
-
-**Summary**: Flaky: Pod controller when manageJobsWithoutQueueName is disabled when Using single pod Should stop the single pod with the queue name if workload is evicted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1501
-
-**Last updated**: 2024-01-08T20:50:13Z
-
+---
+kind: issue
+number: 1501
+title: "Flaky: Pod controller when manageJobsWithoutQueueName is disabled when Using single pod Should stop the single pod with the queue name if workload is evicted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1501"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-12-21T03:25:18Z
+updated: 2024-01-08T20:50:13Z
+closed: 2024-01-08T20:50:13Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1547]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-12-21T03:25:18Z
-- **Updated**: 2024-01-08T20:50:13Z
-- **Closed**: 2024-01-08T20:50:13Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 4
+# Issue #1501: Flaky: Pod controller when manageJobsWithoutQueueName is disabled when Using single pod Should stop the single pod with the queue name if workload is evicted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Failed "Pod controller when manageJobsWithoutQueueName is disabled when Using single pod Should stop the single pod with the queue name if workload is evicted".
@@ -48,23 +48,32 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-21T04:52:33Z
+- 2023-12-21T03:25:18Z · @tenzen-y labels: added `kind/bug`
+- 2023-12-21T03:29:26Z · @tenzen-y referenced in PR [#1493](https://github.com/kubernetes-sigs/kueue/pull/1493)
+
+### 2023-12-21T04:52:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1501#issuecomment-1865478580)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-02T09:13:50Z
+- 2023-12-21T04:52:35Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-01-02T09:13:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1501#issuecomment-1873769558)
 
 This flaky error happened again.
 
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1536/pull-kueue-test-integration-main/1742096732738555904
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-04T15:05:07Z
+- 2024-01-02T09:14:45Z · @tenzen-y referenced in PR [#1536](https://github.com/kubernetes-sigs/kueue/pull/1536)
+
+### 2024-01-04T15:05:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1501#issuecomment-1877245065)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-05T04:40:51Z
+- 2024-01-04T15:05:10Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2024-01-05T04:40:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1501#issuecomment-1878114456)
 
 This happened because pods were removed after we verified the pod status here:
 
@@ -75,3 +84,7 @@ However, it is difficult to completely prevent this flaky case since the pod con
 https://github.com/kubernetes-sigs/kueue/blob/1579d75e5a35bdb4ab24c64b2da4e4effa98bbc8/pkg/controller/jobs/pod/pod_controller.go#L326-L331
 
 So, we should add a finalizer to block immediate deletion only when integration test.
+
+- 2024-01-05T11:02:48Z · @tenzen-y referenced in PR [#1547](https://github.com/kubernetes-sigs/kueue/pull/1547)
+- 2024-01-08T20:12:28Z · @tenzen-y referenced in issue [#1559](https://github.com/kubernetes-sigs/kueue/issues/1559)
+- 2024-01-08T20:50:14Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #6551: TAS: Filter Node Reconcile events
-
-**Summary**: TAS: Filter Node Reconcile events
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6551
-
-**Last updated**: 2025-08-21T19:41:08Z
-
+---
+kind: issue
+number: 6551
+title: "TAS: Filter Node Reconcile events"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6551"
+state: closed
+state_reason: completed
+author: "utam0k"
+author_association: MEMBER
+created: 2025-08-11T23:40:48Z
+updated: 2025-08-21T19:41:08Z
+closed: 2025-08-21T19:41:07Z
+labels: []
+milestone: null
+assignees: ["Ladicle", "utam0k"]
+participants: ["Ladicle", "mimowo", "tenzen-y", "utam0k"]
+mentioned: ["utam0k"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@utam0k](https://github.com/utam0k)
-- **Created**: 2025-08-11T23:40:48Z
-- **Updated**: 2025-08-21T19:41:08Z
-- **Closed**: 2025-08-21T19:41:07Z
-- **Labels**: _none_
-- **Assignees**: [@Ladicle](https://github.com/Ladicle), [@utam0k](https://github.com/utam0k)
-- **Comments**: 9
+# Issue #6551: TAS: Filter Node Reconcile events
 
 ## Description
 
@@ -31,31 +37,31 @@ https://github.com/kubernetes/kubernetes/blob/ee065dfc80b5762d53c5d9d896a8cc4b1d
 
 // I wasn't sure which issue template would be appropriate, so I created one from blank.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-12T07:04:54Z
+### 2025-08-12T07:04:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3177976563)
 
 To mitigate the "too often reconciles" we implement [batching by 1s](https://github.com/kubernetes-sigs/kueue/blob/3ff67d04883d1e091400acfba120a02a348d3e66/pkg/controller/tas/resource_flavor.go#L133). 
 
 Still, this sounds like a useful optimization. I think we can use the same list of Node properties: nodeChangeExtracters as in kube-scheduler (node labels which are primarily used by TAS are already included).
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2025-08-12T08:04:59Z
+### 2025-08-12T08:04:59Z · @Ladicle commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3178193251)
 
 Let me add something about this optimization (@utam0k and I work in the same team). 
 We've tested this behavior in our environment, and most of this reconciliation is triggered by the node's `LastHeartbeatTime` condition updates.  We use the kubelet default `node-status-update-frequency`,  so at least one unnecessary reconciliation will run every 10 seconds.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-12T08:19:25Z
+### 2025-08-12T08:19:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3178239421)
 
 This seems to be a common starvation problem due to inadmissible workload updating regardless of TAS.
 We have mitigation ways to resolve that `requeuingStrategy`. Did you optimize those (https://kueue.sigs.k8s.io/docs/tasks/manage/setup_wait_for_pods_ready/#enabling-waitforpodsready)? Especially `requeuingStrategy.timestamp`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-12T08:24:20Z
+### 2025-08-12T08:24:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3178271122)
 
 > We've tested this behavior in our environment, and most of this reconciliation is triggered by the node's LastHeartbeatTime condition updates. 
 
 +1, these would be helpful to skip reconciles triggered just by heartbeat.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-12T08:26:39Z
+### 2025-08-12T08:26:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3178280506)
 
 > > We've tested this behavior in our environment, and most of this reconciliation is triggered by the node's LastHeartbeatTime condition updates.
 > 
@@ -63,30 +69,23 @@ We have mitigation ways to resolve that `requeuingStrategy`. Did you optimize th
 
 SGTM as well.
 
-### Comment by [@utam0k](https://github.com/utam0k) — 2025-08-12T12:03:32Z
+### 2025-08-12T12:03:32Z · @utam0k commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3179034075)
 
 /assign utam0k ladicle
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-12T12:07:07Z
+- 2025-08-12T12:03:34Z · @k8s-ci-robot assigned @Ladicle
+- 2025-08-12T12:03:34Z · @k8s-ci-robot assigned @utam0k
+
+### 2025-08-12T12:07:07Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3179045327)
 
 To clarify, I would like to start introducing a predicate or an event handler to filter out only `LastHeartbeatTime` updates for now.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-21T19:41:02Z
+- 2025-08-13T12:52:00Z · @utam0k referenced in PR [#6570](https://github.com/kubernetes-sigs/kueue/pull/6570)
+
+### 2025-08-21T19:41:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3211855328)
 
 /close 
 by #6570
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-21T19:41:08Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3211855328):
-
->/close 
->by #6570 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-21T19:41:07Z · @k8s-ci-robot closed this (completed)
+- 2025-08-21T19:41:08Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6551#issuecomment-3211855596)

@@ -1,31 +1,31 @@
-# Issue #4674: Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up LeaderCreatedStartupPolicy
-
-**Summary**: Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up LeaderCreatedStartupPolicy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4674
-
-**Last updated**: 2025-03-18T17:22:03Z
-
+---
+kind: issue
+number: 4674
+title: "Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up LeaderCreatedStartupPolicy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4674"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-18T15:16:31Z
+updated: 2025-03-18T17:22:03Z
+closed: 2025-03-18T17:13:13Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-18T15:16:31Z
-- **Updated**: 2025-03-18T17:22:03Z
-- **Closed**: 2025-03-18T17:13:13Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #4674: Flaky Test: LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale up LeaderCreatedStartupPolicy
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -206,13 +206,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-18T15:16:42Z
+- 2025-03-18T15:16:31Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-03-18T15:16:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2733631947)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T17:03:53Z
+- 2025-03-18T15:16:44Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-03-18T15:17:10Z · @tenzen-y referenced in PR [#4638](https://github.com/kubernetes-sigs/kueue/pull/4638)
+
+### 2025-03-18T17:03:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734047757)
 
 This failure was from yesterday, meaning before https://github.com/kubernetes/test-infra/pull/34529 as discussed here: https://github.com/kubernetes-sigs/kueue/issues/4669.
 
@@ -224,34 +229,21 @@ For refernce, Job ID: 43b6ea05-3167-463e-ac41-0339836b28ef
 
 and monitoring link: https://monitoring-eks.prow.k8s.io/d/96Q8oOOZk/builds?orgId=1&from=1742204700936&to=1742205558285&var-org=kubernetes-sigs&var-repo=kueue&var-job=pull-kueue-test-e2e-main-1-31&var-build=All
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-18T17:13:08Z
+### 2025-03-18T17:13:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734083152)
 
 Oh, good call. In that case, let's close this for now, then if we face the same issue, we can reopen this.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-18T17:13:13Z
+- 2025-03-18T17:13:13Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734083451)
+- 2025-03-18T17:13:13Z · @k8s-ci-robot closed this (completed)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734083152):
-
->Oh, good call. In that case, let's close this for now, then if we face the same issue, we can reopen this.
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T17:16:26Z
+### 2025-03-18T17:16:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182)
 
 > Oh, good call. In that case, let's close this for now, then if we face the same issue, we can reopen this.
 
 I would even consider full reset and close all e2e-related tests attributed to slow termination.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-18T17:22:02Z
+### 2025-03-18T17:22:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734112782)
 
 > > Oh, good call. In that case, let's close this for now, then if we face the same issue, we can reopen this.
 > 
@@ -259,3 +251,17 @@ I would even consider full reset and close all e2e-related tests attributed to s
 > 
 
 SGTM
+
+- 2025-03-19T08:10:41Z · @mimowo referenced in issue [#4669](https://github.com/kubernetes-sigs/kueue/issues/4669)
+- 2025-03-19T08:11:01Z · @mimowo referenced in issue [#4651](https://github.com/kubernetes-sigs/kueue/issues/4651)
+- 2025-03-19T08:11:17Z · @mimowo referenced in issue [#4629](https://github.com/kubernetes-sigs/kueue/issues/4629)
+- 2025-03-19T08:12:18Z · @mimowo referenced in issue [#4599](https://github.com/kubernetes-sigs/kueue/issues/4599)
+- 2025-03-19T08:12:32Z · @mimowo referenced in issue [#4569](https://github.com/kubernetes-sigs/kueue/issues/4569)
+- 2025-03-19T08:12:44Z · @mimowo referenced in issue [#4551](https://github.com/kubernetes-sigs/kueue/issues/4551)
+- 2025-03-19T08:13:04Z · @mimowo referenced in issue [#4525](https://github.com/kubernetes-sigs/kueue/issues/4525)
+- 2025-03-19T08:13:14Z · @mimowo referenced in issue [#4520](https://github.com/kubernetes-sigs/kueue/issues/4520)
+- 2025-03-19T08:13:31Z · @mimowo referenced in issue [#4516](https://github.com/kubernetes-sigs/kueue/issues/4516)
+- 2025-03-19T08:13:43Z · @mimowo referenced in issue [#4505](https://github.com/kubernetes-sigs/kueue/issues/4505)
+- 2025-03-19T08:13:56Z · @mimowo referenced in issue [#4480](https://github.com/kubernetes-sigs/kueue/issues/4480)
+- 2025-03-19T08:15:30Z · @mimowo referenced in issue [#4378](https://github.com/kubernetes-sigs/kueue/issues/4378)
+- 2025-03-19T08:15:47Z · @mimowo referenced in issue [#4376](https://github.com/kubernetes-sigs/kueue/issues/4376)

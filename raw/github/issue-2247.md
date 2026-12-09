@@ -1,30 +1,31 @@
-# Issue #2247: kueuectl: "Should stop a ClusterQueue Stop a ClusterQueue and let the admitted workloads finish" flakes
-
-**Summary**: kueuectl: "Should stop a ClusterQueue Stop a ClusterQueue and let the admitted workloads finish" flakes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2247
-
-**Last updated**: 2024-05-21T16:55:58Z
-
+---
+kind: issue
+number: 2247
+title: "kueuectl: \"Should stop a ClusterQueue Stop a ClusterQueue and let the admitted workloads finish\" flakes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2247"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-05-21T08:45:52Z
+updated: 2024-05-21T16:55:58Z
+closed: 2024-05-21T16:55:56Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["tenzen-y", "trasc"]
+mentioned: ["tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-05-21T08:45:52Z
-- **Updated**: 2024-05-21T16:55:58Z
-- **Closed**: 2024-05-21T16:55:56Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #2247: kueuectl: "Should stop a ClusterQueue Stop a ClusterQueue and let the admitted workloads finish" flakes
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 **What happened**:
@@ -102,13 +103,17 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-21T13:29:59Z
+- 2024-05-21T08:45:52Z · @tenzen-y labels: added `kind/bug`
+- 2024-05-21T08:45:55Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-05-21T08:46:40Z · @tenzen-y referenced in PR [#2236](https://github.com/kubernetes-sigs/kueue/pull/2236)
+
+### 2024-05-21T13:29:59Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2247#issuecomment-2122644044)
 
 @tenzen-y this looks to be a duplicate of #2245, Am I missing something?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-21T16:55:52Z
+### 2024-05-21T16:55:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2247#issuecomment-2123052946)
 
 > @tenzen-y this looks to be a duplicate of #2245, Am I missing something?
 
@@ -116,21 +121,5 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 Thank you for pointing this out!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-05-21T16:55:57Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2247#issuecomment-2123052946):
-
->> @tenzen-y this looks to be a duplicate of #2245, Am I missing something?
->
->@trasc Oh, it seems that both indicate the same verifications :)
->Thank you for pointing this out!
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-05-21T16:55:56Z · @k8s-ci-robot closed this (completed)
+- 2024-05-21T16:55:57Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2247#issuecomment-2123053109)

@@ -1,27 +1,31 @@
-# Issue #5523: [HELM] Allow to label and annotate the kueue-system namespace
-
-**Summary**: [HELM] Allow to label and annotate the kueue-system namespace
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5523
-
-**Last updated**: 2025-06-18T07:52:52Z
-
+---
+kind: issue
+number: 5523
+title: "[HELM] Allow to label and annotate the kueue-system namespace"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5523"
+state: closed
+state_reason: completed
+author: mwysokin
+author_association: MEMBER
+created: 2025-06-05T16:02:32Z
+updated: 2025-06-18T07:52:52Z
+closed: 2025-06-18T07:52:52Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["kannon92", "mbobrovskyi", "mimowo", "mwysokin"]
+mentioned: ["mbobrovskyi", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5670]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwysokin](https://github.com/mwysokin)
-- **Created**: 2025-06-05T16:02:32Z
-- **Updated**: 2025-06-18T07:52:52Z
-- **Closed**: 2025-06-18T07:52:52Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 11
+# Issue #5523: [HELM] Allow to label and annotate the kueue-system namespace
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -46,9 +50,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-05T17:49:01Z
+- 2025-06-05T16:02:33Z · @mwysokin labels: added `kind/feature`
+
+### 2025-06-05T17:49:01Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2945474755)
 
 I'd like to discourage the use of CLI arguments on the deployment for feature gates. Most features can add new configuration fields. We should either encourage the use of config map for configuration or CLI arguments. If we continue to support both it can lead to headaches. 
 
@@ -56,15 +62,15 @@ We allow either config map or deployment.
 
 https://github.com/kubernetes-sigs/kueue/blob/main/apis/config/v1beta1/configuration_types.go#L104
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-05T17:50:36Z
+### 2025-06-05T17:50:36Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2945481228)
 
 The second option I have no problem with.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-06-05T17:52:50Z
+### 2025-06-05T17:52:50Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2945487707)
 
 Yeah, I mentioned the CLI example just as hacky way of achieving this today but I agree that it's awful. That's why it'd be good to have native support for feature gates in the helm chart.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-05T18:01:11Z
+### 2025-06-05T18:01:11Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2945519564)
 
 We support featureGates in Helm:
 
@@ -72,17 +78,23 @@ https://github.com/kubernetes-sigs/kueue/blob/750dc52a707b6b7e9e7c6101c49d8bbea6
 
 https://github.com/kubernetes-sigs/kueue/blob/750dc52a707b6b7e9e7c6101c49d8bbea611d308/charts/kueue/templates/manager/manager.yaml#L28
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-06-05T18:12:47Z
+- 2025-06-05T18:11:12Z · @mwysokin changed the title from "[HELM] Extend the chart with new fiels"
+
+### 2025-06-05T18:12:47Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2945558843)
 
 That's great! I must've missed it!
 
 In that case let me edit the issue  to leave only the second request.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-05T18:24:04Z
+- 2025-06-05T18:14:34Z · @mwysokin changed the title from "[HELM] Extend the chart with new fields"
+
+### 2025-06-05T18:24:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2945598929)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-06T07:33:45Z
+- 2025-06-05T18:24:06Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-06-06T07:33:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2948366704)
 
 Well, it is supported, but:
 1. lacks documentation in [here](https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/README.md)
@@ -108,13 +120,13 @@ because often users wouldn't know that
 
 wdyt @mwysokin @mbobrovskyi ?
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-06-06T07:46:32Z
+### 2025-06-06T07:46:32Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2948393056)
 
 SGTM 🖖
 
 I'll update the issue.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-06T08:08:42Z
+### 2025-06-06T08:08:42Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2948441737)
 
 > Additional properties for the kueue-system namespace. We could start with at least labels and annotations.
 
@@ -147,7 +159,7 @@ annotation validation error: missing key "meta.helm.sh/release-namespace": must 
 Recommendation:
 The best approach is to create the namespace manually before installing the Helm chart, allowing users to set any desired labels or annotations. Alternatively, labels and annotations can be added to the namespace after the Helm install.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-06T08:17:17Z
+### 2025-06-06T08:17:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2948462429)
 
 > Recommendation:
 The best approach is to create the namespace manually before installing the Helm chart, allowing users to set any desired labels or annotations. Alternatively, labels and annotations can be added to the namespace after the Helm install.
@@ -156,6 +168,13 @@ Sounds reasonable to me. Indeed, the lifetime of the namespace is longer than th
 
 I think preparing the kueue-system namespace with custom labels and annotations could also be part of the Productization page.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-13T14:49:41Z
+- 2025-06-06T09:08:04Z · @mbobrovskyi referenced in PR [#5532](https://github.com/kubernetes-sigs/kueue/pull/5532)
+
+### 2025-06-13T14:49:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5523#issuecomment-2970644645)
 
 @mbobrovskyi could you follow up extending (2.) with the example for setting an example feature gate, and (3.)?
+
+- 2025-06-17T07:11:52Z · @mbobrovskyi referenced in PR [#5668](https://github.com/kubernetes-sigs/kueue/pull/5668)
+- 2025-06-17T10:56:50Z · @mbobrovskyi referenced in PR [#5670](https://github.com/kubernetes-sigs/kueue/pull/5670)
+- 2025-06-18T07:52:52Z · @k8s-ci-robot closed this (completed)
+- 2025-07-11T17:04:41Z · @mwysokin referenced in kubernetes/org issue [#5699](https://github.com/kubernetes/org/issues/5699)

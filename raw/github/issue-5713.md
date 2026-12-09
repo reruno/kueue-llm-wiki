@@ -1,34 +1,40 @@
-# Issue #5713: ☂️ Release v0.13.0 requirements
-
-**Summary**: ☂️ Release v0.13.0 requirements
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5713
-
-**Last updated**: 2025-07-07T07:48:55Z
-
+---
+kind: issue
+number: 5713
+title: "☂️ Release v0.13.0 requirements"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5713"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-23T09:37:34Z
+updated: 2025-07-07T07:48:55Z
+closed: 2025-07-07T07:48:54Z
+labels: []
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "gabesaba", "kannon92", "mimowo", "mwielgus", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-23T09:37:34Z
-- **Updated**: 2025-07-07T07:48:55Z
-- **Closed**: 2025-07-07T07:48:54Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #5713: ☂️ Release v0.13.0 requirements
 
 ## Description
 
 We are targeting the release on 14th July.
 
-### Priorities
+#### Priorities
 
 - https://github.com/kubernetes-sigs/kueue/issues/5505
 - https://github.com/kubernetes-sigs/kueue/issues/5439
 
-### Nice-to-haves
+#### Nice-to-haves
 
 - https://github.com/kubernetes-sigs/kueue/issues/2941
 - https://github.com/kubernetes-sigs/kueue/issues/5712
@@ -42,19 +48,19 @@ We are targeting the release on 14th July.
 - https://github.com/kubernetes-sigs/kueue/issues/5719
 - https://github.com/kubernetes-sigs/kueue/issues/5260
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-23T09:41:02Z
+### 2025-06-23T09:41:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-2995702779)
 
 Hi folks, it is less than a month since the planned release so let me post the planned features so that we can prioritize reviews.
 
 cc @tenzen-y @dgrove-oss @gabesaba @mwielgus @mwysokin
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-23T19:47:50Z
+### 2025-06-23T19:47:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-2997751457)
 
 Is there any information on when TAS can be promoted to beta?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-24T05:36:46Z
+### 2025-06-24T05:36:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-2998884760)
 
 Good question. We have this issue https://github.com/kubernetes-sigs/kueue/issues/3450 but it seems that all points there are already addressed. So from the perspective of what was planned initially we could do it even in 0.13.
 
@@ -64,30 +70,20 @@ However we have some ongoing work like 2level scheduling for JobSet and LWS, or 
 
 cc @mwysokin @mwielgus in case you have an opinion here.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-24T10:34:50Z
+### 2025-06-24T10:34:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-2999740508)
 
 I don’t have any expectations. I just wasn’t sure when that would happen.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-24T10:40:39Z
+### 2025-06-24T10:40:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-2999757237)
 
 I'm with @mimowo (Beta in 0.14)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-07T07:48:49Z
+- 2025-06-25T17:12:05Z · @mimowo referenced in issue [#5260](https://github.com/kubernetes-sigs/kueue/issues/5260)
+
+### 2025-07-07T07:48:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-3043848217)
 
 /close 
 To continue tracking the release progress in https://github.com/kubernetes-sigs/kueue/issues/5886
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-07T07:48:55Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-3043848217):
-
->/close 
->To continue tracking the release progress in https://github.com/kubernetes-sigs/kueue/issues/5886
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-07T07:48:54Z · @k8s-ci-robot closed this (completed)
+- 2025-07-07T07:48:55Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5713#issuecomment-3043848439)

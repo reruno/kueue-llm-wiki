@@ -1,30 +1,31 @@
-# Issue #6199: https://kueue.sigs.k8s.io can not access ?
-
-**Summary**: https://kueue.sigs.k8s.io can not access ?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6199
-
-**Last updated**: 2025-07-28T15:07:49Z
-
+---
+kind: issue
+number: 6199
+title: "https://kueue.sigs.k8s.io can not access ?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6199"
+state: closed
+state_reason: completed
+author: samzong
+author_association: MEMBER
+created: 2025-07-28T06:48:51Z
+updated: 2025-07-28T15:07:49Z
+closed: 2025-07-28T15:07:48Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "samzong", "tenzen-y"]
+mentioned: ["mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@samzong](https://github.com/samzong)
-- **Created**: 2025-07-28T06:48:51Z
-- **Updated**: 2025-07-28T15:07:49Z
-- **Closed**: 2025-07-28T15:07:48Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #6199: https://kueue.sigs.k8s.io can not access ?
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 https://kueue.sigs.k8s.io/
 
@@ -47,52 +48,39 @@ https://kueue.sigs.k8s.io/
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@samzong](https://github.com/samzong) — 2025-07-28T06:49:26Z
+- 2025-07-28T06:48:52Z · @samzong labels: added `kind/bug`
+
+### 2025-07-28T06:49:26Z · @samzong commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3125776222)
 
 @mimowo @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T06:50:37Z
+### 2025-07-28T06:50:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3125779674)
 
 I can still access to the website.
 What about private mode browser, other devices, and other web browsers.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T06:51:58Z
+### 2025-07-28T06:51:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3125784482)
 
 works for me too
 
-### Comment by [@samzong](https://github.com/samzong) — 2025-07-28T06:54:57Z
+### 2025-07-28T06:54:57Z · @samzong commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3125796263)
 
 Now it's working properly. It's been almost 10 minutes since I first found the mistake.
 
 If others have no problem, We can close this Issue later.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T07:02:44Z
+### 2025-07-28T07:02:44Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3125821204)
 
 Maybe there was some downtime due to redeployment of the new website version, but I'm not sure.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T15:07:44Z
+### 2025-07-28T15:07:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3127673655)
 
 We didn't get any report from anyone more.
 So, let me close this one.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-28T15:07:49Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3127673655):
-
->We didn't get any report from anyone more.
->So, let me close this one.
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-28T15:07:48Z · @k8s-ci-robot closed this (completed)
+- 2025-07-28T15:07:49Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6199#issuecomment-3127673914)

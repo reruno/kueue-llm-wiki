@@ -1,23 +1,29 @@
-# Issue #1844: RayClusters managed by RayJobs stay in suspended state
-
-**Summary**: RayClusters managed by RayJobs stay in suspended state
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1844
-
-**Last updated**: 2024-03-15T10:06:02Z
-
+---
+kind: issue
+number: 1844
+title: "RayClusters managed by RayJobs stay in suspended state"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1844"
+state: closed
+state_reason: completed
+author: astefanutti
+author_association: MEMBER
+created: 2024-03-14T17:34:00Z
+updated: 2024-03-15T10:06:02Z
+closed: 2024-03-15T10:06:02Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["astefanutti"]
+participants: ["astefanutti", "tenzen-y"]
+mentioned: ["astefanutti", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1846]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@astefanutti](https://github.com/astefanutti)
-- **Created**: 2024-03-14T17:34:00Z
-- **Updated**: 2024-03-15T10:06:02Z
-- **Closed**: 2024-03-15T10:06:02Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@astefanutti](https://github.com/astefanutti)
-- **Comments**: 4
+# Issue #1844: RayClusters managed by RayJobs stay in suspended state
 
 ## Description
 
@@ -39,22 +45,31 @@ This has been first reported in https://github.com/kubernetes-sigs/kueue/pull/18
 **Environment**:
 - Kueue version (use `git describe --tags --dirty --always`): v0.6.0-rc.1-116-ga96927de-dirty
 
-## Discussion
+## Timeline
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-03-14T17:34:10Z
+- 2024-03-14T17:34:00Z · @astefanutti labels: added `kind/bug`
+
+### 2024-03-14T17:34:10Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1844#issuecomment-1997986602)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T17:36:26Z
+- 2024-03-14T17:34:11Z · @k8s-ci-robot assigned @astefanutti
+
+### 2024-03-14T17:36:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1844#issuecomment-1997990577)
 
 @astefanutti Is this related to https://github.com/kubernetes-sigs/kueue/issues/1829?
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-03-14T18:50:02Z
+- 2024-03-14T17:47:32Z · @astefanutti referenced in PR [#1846](https://github.com/kubernetes-sigs/kueue/pull/1846)
+- 2024-03-14T17:50:28Z · @astefanutti referenced in PR [#1802](https://github.com/kubernetes-sigs/kueue/pull/1802)
+
+### 2024-03-14T18:50:02Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1844#issuecomment-1998108575)
 
 @tenzen-y it doesn't look related at first glance. I'll try to look into it deeper when I have a moment.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T18:58:32Z
+### 2024-03-14T18:58:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1844#issuecomment-1998134819)
 
 > it doesn't look related at first glance. I'll try to look into it deeper when I have a moment.
 
 Thank you!
+
+- 2024-03-15T10:06:02Z · @k8s-ci-robot closed this (completed)

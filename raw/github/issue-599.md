@@ -1,27 +1,31 @@
-# Issue #599: WaitForPodsReady: Requeue at the back of the queue after timeout
-
-**Summary**: WaitForPodsReady: Requeue at the back of the queue after timeout
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/599
-
-**Last updated**: 2023-10-13T10:16:47Z
-
+---
+kind: issue
+number: 599
+title: "WaitForPodsReady: Requeue at the back of the queue after timeout"
+url: "https://github.com/kubernetes-sigs/kueue/issues/599"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-02-27T16:27:17Z
+updated: 2023-10-13T10:16:47Z
+closed: 2023-04-27T14:54:19Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["ahg-g", "alculquicondor", "kerthcet", "mcariatm", "mimowo", "trasc"]
+mentioned: ["ahg-g", "kerthcet", "mcariatm", "mimowo", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [689]
+reactions: 0
+comments: 22
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-02-27T16:27:17Z
-- **Updated**: 2023-10-13T10:16:47Z
-- **Closed**: 2023-04-27T14:54:19Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 22
+# Issue #599: WaitForPodsReady: Requeue at the back of the queue after timeout
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -51,16 +55,18 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-27T20:52:35Z
+- 2023-02-27T16:27:17Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-02-27T20:52:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1447071180)
 
 @ahg-g @mimowo @kerthcet for debate.
 
 Option 3 could potentially be the cleanest option. But I'm not sure if we can distinguish between the first admission attempt and eviction.
 Option 2 gives us more control.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-02-28T07:35:05Z
+### 2023-02-28T07:35:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1447710658)
 
 I vote for Option 3 - reuse the `Admitted` condition, use its `Reason` to differentiate the different reasons  (preemption, pods ready timeout exceeded, or a new workload) for eviction.
 
@@ -68,17 +74,17 @@ Option 2 - a new field with just time of eviction may not be enough to different
 
 Option 1 - I'm still not sure how we would differentiate the different reasons for the workload re-creation. Also, it involves unnecessary API requests.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-02-28T08:26:52Z
+### 2023-02-28T08:26:52Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1447765349)
 
 How you are going to re-queue at the back, are you going to change the lessFunc?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-02-28T09:01:36Z
+### 2023-02-28T09:01:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1447809797)
 
 Yes, this will mean modifying the `byCreationTime` function (and rename it). Even currently the name is misleading as it also takes the priority into account. 
 
 We will also probably want to modify the entry ordering in scheduler to break the tie between nominated queue heads: https://github.com/kubernetes-sigs/kueue/blob/b2a5e386d7e9c0e3346660dd01001734f631d7fd/pkg/scheduler/scheduler.go#L322.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-28T14:39:38Z
+### 2023-02-28T14:39:38Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1448300703)
 
 Let's keep in mind that we already have two cases of "removing admission":
 - timeout from pods ready
@@ -92,7 +98,7 @@ We can't also reuse the `PodsReady` condition, because it doesn't transition at 
 
 As a result, I like the idea of a new condition. Not sure if we should make it specific to PodsReady as `PodsReadyTimedOut` or something more generic like `Evicted` which can have two reasons: `Preemption` or `PodsReadyTimeout`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-02-28T14:47:20Z
+### 2023-02-28T14:47:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1448313168)
 
 > We could use the reason of the `Admitted` condition. But I think it might not be appropriate, because the Admitted condition is also used to report why the workload is inadmissible on the next admission attempt.
 
@@ -102,48 +108,60 @@ Good point, so in that cases we would lose track of the time of eviction.
 
 I prefer something more generic so that it can be used for other eviction reasons too. `Evicted` sgtm.
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2023-02-28T15:54:02Z
+### 2023-02-28T15:54:02Z · @ahg-g commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1448425177)
 
 I think we should keep the workload object to preserve relevant timestamps, like creation timestamp; but also to stress that its life is associated with the job object.
 
 I think it makes sense to go with option 3; why would option 2 give more control?
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2023-02-28T16:10:43Z
+### 2023-02-28T16:10:43Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1448454403)
 
 Sorry, the page was stale and I didn't see the latest comments on adding a new condition; I think that makes sense.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-02-28T16:31:39Z
+### 2023-02-28T16:31:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1448486840)
 
 Updated the description with concluded solution.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-03-01T04:56:07Z
+### 2023-03-01T04:56:07Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1449344372)
 
 > We can't also reuse the PodsReady condition, because it doesn't transition at the time of eviction.
 
 I think we updated here https://github.com/kubernetes-sigs/kueue/blob/b2a5e386d7e9c0e3346660dd01001734f631d7fd/pkg/controller/core/workload_controller.go#L158-L161
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-01T13:30:28Z
+### 2023-03-01T13:30:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1450158189)
 
 Note that's the `Admitted` condition.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-03-01T13:47:00Z
+### 2023-03-01T13:47:00Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1450178605)
 
 /assign
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-03-02T10:02:00Z
+- 2023-03-01T13:47:02Z · @k8s-ci-robot assigned @trasc
 
-
-/assign
-
-### Comment by [@trasc](https://github.com/trasc) — 2023-04-06T14:13:39Z
+### 2023-03-02T10:02:00Z · @mcariatm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1451605268)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-06T14:33:26Z
+- 2023-03-02T10:02:02Z · @k8s-ci-robot assigned @mcariatm
+- 2023-03-02T10:02:26Z · @trasc unassigned @trasc
+- 2023-03-13T15:17:32Z · @mcariatm referenced in PR [#628](https://github.com/kubernetes-sigs/kueue/pull/628)
+- 2023-03-15T15:59:24Z · @alculquicondor referenced in issue [#636](https://github.com/kubernetes-sigs/kueue/issues/636)
+- 2023-04-06T13:16:12Z · @trasc referenced in issue [#510](https://github.com/kubernetes-sigs/kueue/issues/510)
+
+### 2023-04-06T14:13:39Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1499132166)
+
+/assign
+
+- 2023-04-06T14:13:40Z · @k8s-ci-robot assigned @trasc
+
+### 2023-04-06T14:33:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1499162908)
 
 /unassign @mcariatm
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-12T20:52:18Z
+- 2023-04-06T14:33:28Z · @k8s-ci-robot unassigned @mcariatm
+- 2023-04-07T12:32:53Z · @trasc referenced in PR [#689](https://github.com/kubernetes-sigs/kueue/pull/689)
+
+### 2023-04-12T20:52:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1505922654)
 
 @trasc is implementing the sorting based on the timestamp of the Evicted condition. Even though we are adding the condition for both PodsReadyTimeout and Preemption, the timestamp is being only used for sorting if it's PodsReadyTimeout.
 
@@ -151,15 +169,18 @@ I think this makes sense: if a job is preempted, it shouldn't be penalized and s
 
 Any concerns?
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2023-04-13T14:28:39Z
+### 2023-04-13T14:28:39Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1507071262)
 
 +1 from my end
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-04-13T14:34:56Z
+### 2023-04-13T14:34:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1507081304)
 
 sgtm
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-11T15:27:29Z
+- 2023-04-19T14:26:48Z · @trasc referenced in issue [#610](https://github.com/kubernetes-sigs/kueue/issues/610)
+- 2023-04-27T14:54:20Z · @k8s-ci-robot closed this (completed)
+
+### 2023-10-11T15:27:29Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1757957111)
 
 Revisit this issue, currently the queueing logic is 
 ```
@@ -175,17 +196,17 @@ I have two questions for FIFO queue:
 - Do you think we should consider the *PodsReadyTimeout* , or we should just consider the creation time
 - Because we'll rebuild workloads sometimes, can we use the job creation time when ordering to enqueue, because recreated workload may queue in the end. If we can update the workload rather than rebuild, then the problem not exists.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-11T15:57:27Z
+### 2023-10-11T15:57:27Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1758012791)
 
 Maybe it can be a configuration.
 
 Some users find it valuable to requeue at the back of the queue when NotReady, so that other jobs have the chance to run.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-10-12T03:17:29Z
+### 2023-10-12T03:17:29Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1758848749)
 
 Then they can choose the BestEffort queue, the FIFO should be strict.
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-13T10:16:46Z
+### 2023-10-13T10:16:46Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/599#issuecomment-1761271243)
 
 > * Do you think we should consider the _PodsReadyTimeout_ , or we should just consider the creation time
 

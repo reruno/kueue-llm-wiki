@@ -1,23 +1,29 @@
-# Issue #8095: Asynchronous Inadmissible Workload Requeueing [rate limiting by 1s]
-
-**Summary**: Asynchronous Inadmissible Workload Requeueing [rate limiting by 1s]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8095
-
-**Last updated**: 2026-03-06T13:38:51Z
-
+---
+kind: issue
+number: 8095
+title: "Asynchronous Inadmissible Workload Requeueing [rate limiting by 1s]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8095"
+state: closed
+state_reason: completed
+author: mwielgus
+author_association: MEMBER
+created: 2025-12-05T13:42:23Z
+updated: 2026-03-06T13:38:51Z
+closed: 2026-02-25T18:44:26Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["gabesaba", "sohankunkerkar"]
+participants: ["gabesaba", "mimowo", "mwielgus", "sohankunkerkar"]
+mentioned: ["gabesaba", "mimowo", "mwielgus", "mwysokin", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9232]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwielgus](https://github.com/mwielgus)
-- **Created**: 2025-12-05T13:42:23Z
-- **Updated**: 2026-03-06T13:38:51Z
-- **Closed**: 2026-02-25T18:44:26Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba), [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 11
+# Issue #8095: Asynchronous Inadmissible Workload Requeueing [rate limiting by 1s]
 
 ## Description
 
@@ -35,17 +41,23 @@ Create large number of CPU and GPU workloads queuing in CQ with 2 RF - one with 
 
 cc: @mimowo
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-05T13:49:24Z
+- 2025-12-05T13:42:24Z · @mwielgus labels: added `kind/bug`
+
+### 2025-12-05T13:49:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3617004008)
 
 I think this is duplicate / closely related to https://github.com/kubernetes-sigs/kueue/issues/8081. Im not totally sure we have excessive number of api server writes. Thus i marked the issue as investigation
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-08T16:30:57Z
+- 2025-12-05T14:05:54Z · @mimowo referenced in issue [#8081](https://github.com/kubernetes-sigs/kueue/issues/8081)
+
+### 2025-12-08T16:30:57Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3627879443)
 
 /assign @sohankunkerkar
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-08T17:01:51Z
+- 2025-12-08T16:30:59Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2025-12-08T17:01:51Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3628054012)
 
 I reproduced it locally. GPU workloads blocked the `BestEffortFIFO` queue, delaying CPU-only jobs and causing excessive API updates. I’m thinking of a fix that tackles both throughput and API noise.
 
@@ -57,7 +69,7 @@ So overall, this keeps the BestEffort semantics intact while letting the queue m
 
 @mimowo @mwielgus Any thoughts?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-08T17:14:20Z
+### 2025-12-08T17:14:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3628113448)
 
 > First, for throughput, the scheduler could look at a small batch of workloads at the front of the queue instead of just one.
 
@@ -67,13 +79,15 @@ That is a possibility, but it is tricky. Some environments may have a CPU worklo
 
 This sounds interesting and relatively easy, so we could start here. How does it happen if we have this code in place? https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/scheduler.go#L800-L804 the intention of the code is specifically to avoid sending the request if nothing changed.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-08T20:19:59Z
+### 2025-12-08T20:19:59Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3628843984)
 
 >This sounds interesting and relatively easy, so we could start here. How does it happen if we have this code in place? https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/scheduler.go#L800-L804 the intention of the code is specifically to avoid sending the request if nothing changed.
 
 IIUC, the existing check is right, but it only patches when something actually changes. The issue is that the inadmissible message content changes between scheduling cycles. The message from https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/flavorassigner/flavorassigner.go#L988-L989 contains dynamic values like "X more needed" which changes as cluster state changes (e.g., "3 more needed" → "2 more needed" when quota frees up). Since `SetStatusCondition` compares Status, Reason, Message, and ObservedGeneration, a change in any of these fields triggers an API write, and the Message changes frequently.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-09T17:32:22Z
+- 2025-12-09T04:08:22Z · @sohankunkerkar referenced in PR [#8139](https://github.com/kubernetes-sigs/kueue/pull/8139)
+
+### 2025-12-09T17:32:22Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3633433243)
 
 Great news @sohankunkerkar !
 
@@ -99,15 +113,18 @@ Once we have the experimental setup which demonstrates the issue, I would like t
 
 As for the actual fix I think we could for example maintain some in-memory state, and make sure we only send one update in  O(1) seconds, say 5s.  Yes, this will mean that sometimes the messages for "Pending" are outdated, but (1.) we are always accurate about the "Status" and "Reason", just message might be lagging.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-09T17:32:32Z
+### 2025-12-09T17:32:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3633433952)
 
 cc @mwysokin
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:06:13Z
+### 2025-12-19T09:06:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3674197086)
 
 /priority important-soon
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T13:51:26Z
+- 2025-12-19T09:06:15Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2026-01-27T16:02:19Z · @mimowo referenced in issue [#8829](https://github.com/kubernetes-sigs/kueue/issues/8829)
+
+### 2026-02-06T13:51:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3860607333)
 
 FYI we have debugged the case a bit more, and the issue is not so much with the excessive number of writes but with the constant re-queue of workloads which are constrained on quota (eg. GPU workloads). 
 
@@ -120,7 +137,11 @@ At scale this `QueueInadmissibleWorkloads` may happen like 20 / sec. So the fix 
 Let me also re-title to generalize as the issue isn't exactly with writes (at least in our case).
 /retitle Fix throughput issues at scale for BestEffortFIFO CQs with CPU and GPU flavors
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-07T07:17:00Z
+- 2026-02-06T13:51:29Z · @k8s-ci-robot assigned @gabesaba
+- 2026-02-06T13:51:29Z · @k8s-ci-robot changed the title from "Reduce amount of apiserver writes on workloads that didn't admit."
+- 2026-02-06T17:32:32Z · @gabesaba referenced in PR [#8709](https://github.com/kubernetes-sigs/kueue/pull/8709)
+
+### 2026-02-07T07:17:00Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-3863853428)
 
 Thanks for the updates @mimowo. Since this issue is moving forward, I wanted to share some additional context from our side that might be useful for the ongoing fix. We've been running fairly extensive performance experiments around this problem with help from the Red Hat perf and scale team, mainly because they were able to reproduce scenarios that are hard to set up locally and exercise Kueue under sustained inadmissible pressure. Below is a summary of what we tested and what we learned, in case it helps validate or refine the current direction.                                                                                                                            
                                                                                                                                                                              
@@ -252,8 +273,28 @@ Here's the pdf with all the details:  Coutsey (https://github.com/avasilevskii)
 
 [Upstream Kueue Results - Issue 8095 - 2026.02.03.pdf](https://github.com/user-attachments/files/25143152/Upstream.Kueue.Results.-.Issue.8095.-.2026.02.03.pdf)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-06T13:38:24Z
+- 2026-02-11T12:36:05Z · @gabesaba referenced in PR [#9119](https://github.com/kubernetes-sigs/kueue/pull/9119)
+- 2026-02-11T13:40:52Z · @gabesaba referenced in PR [#9124](https://github.com/kubernetes-sigs/kueue/pull/9124)
+- 2026-02-11T14:56:31Z · @gabesaba referenced in PR [#9128](https://github.com/kubernetes-sigs/kueue/pull/9128)
+- 2026-02-13T15:51:59Z · @gabesaba referenced in PR [#9224](https://github.com/kubernetes-sigs/kueue/pull/9224)
+- 2026-02-13T18:02:30Z · @gabesaba referenced in PR [#9232](https://github.com/kubernetes-sigs/kueue/pull/9232)
+- 2026-02-16T15:14:42Z · @gabesaba referenced in PR [#9295](https://github.com/kubernetes-sigs/kueue/pull/9295)
+- 2026-02-17T15:06:11Z · @gabesaba referenced in PR [#9321](https://github.com/kubernetes-sigs/kueue/pull/9321)
+- 2026-02-24T13:22:11Z · @gabesaba referenced in PR [#9451](https://github.com/kubernetes-sigs/kueue/pull/9451)
+- 2026-02-24T15:46:08Z · @gabesaba referenced in PR [#9458](https://github.com/kubernetes-sigs/kueue/pull/9458)
+- 2026-02-25T18:44:26Z · @k8s-ci-robot closed this (completed)
+- 2026-03-06T13:11:06Z · @mimowo referenced in issue [#9715](https://github.com/kubernetes-sigs/kueue/issues/9715)
+- 2026-03-06T13:37:09Z · @mimowo referenced in issue [#9716](https://github.com/kubernetes-sigs/kueue/issues/9716)
+
+### 2026-03-06T13:38:24Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8095#issuecomment-4011810671)
 
 /retitle Asynchronous Inadmissible Workload Requeueing [rate limiting by 1s]
 
 Let me scope/retitle the issue to reflect what was done. Let's keep https://github.com/kubernetes-sigs/kueue/issues/9715 as the dedicated umbrella.
+
+- 2026-03-06T13:38:27Z · @k8s-ci-robot changed the title from "Fix throughput issues at scale for BestEffortFIFO CQs with CPU and GPU flavors"
+- 2026-03-20T21:41:53Z · @gbenhaim referenced in issue [#10060](https://github.com/kubernetes-sigs/kueue/issues/10060)
+- 2026-04-27T13:56:00Z · @mimowo referenced in PR [#10145](https://github.com/kubernetes-sigs/kueue/pull/10145)
+- 2026-08-07T16:53:20Z · @anguszzzz referenced in issue [#13969](https://github.com/kubernetes-sigs/kueue/issues/13969)
+- 2026-08-08T15:31:22Z · @tenzen-y referenced in issue [#14017](https://github.com/kubernetes-sigs/kueue/issues/14017)
+- 2026-11-10T17:30:17Z · @Om-Beast referenced in issue [#18588](https://github.com/kubernetes-sigs/kueue/issues/18588)

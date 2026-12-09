@@ -1,27 +1,31 @@
-# Issue #1913: Support  AdmissionCheck per ResourceFlavors
-
-**Summary**: Support  AdmissionCheck per ResourceFlavors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1913
-
-**Last updated**: 2024-03-27T08:38:59Z
-
+---
+kind: issue
+number: 1913
+title: "Support  AdmissionCheck per ResourceFlavors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1913"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-03-26T11:13:09Z
+updated: 2024-03-27T08:38:59Z
+closed: 2024-03-27T08:38:59Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["PBundyra", "tenzen-y"]
+mentioned: ["pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-03-26T11:13:09Z
-- **Updated**: 2024-03-27T08:38:59Z
-- **Closed**: 2024-03-27T08:38:59Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #1913: Support  AdmissionCheck per ResourceFlavors
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -41,14 +45,20 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-26T20:30:44Z
+- 2024-03-26T11:13:09Z · @PBundyra labels: added `kind/feature`
+- 2024-03-26T11:14:50Z · @PBundyra changed the title from "Support ResourceFlavors per AdmissionCheck"
+
+### 2024-03-26T20:30:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1913#issuecomment-2021410366)
 
 @PBundyra What is the difference between this and https://github.com/kubernetes-sigs/kueue/issues/1432?
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-03-27T08:38:59Z
+### 2024-03-27T08:38:59Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1913#issuecomment-2022214066)
 
 > @PBundyra What is the difference between this and #1432?
 
 That's actually a duplicate. Thank you for pointing this out.
+
+- 2024-03-27T08:38:59Z · @PBundyra closed this (completed)
+- 2024-04-19T14:33:47Z · @mimowo referenced in issue [#2021](https://github.com/kubernetes-sigs/kueue/issues/2021)

@@ -1,31 +1,31 @@
-# Issue #6674: Flaky Test: Race detection on MultiKueue AdmissionCheck controller
-
-**Summary**: Flaky Test: Race detection on MultiKueue AdmissionCheck controller
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6674
-
-**Last updated**: 2025-08-27T15:16:11Z
-
+---
+kind: issue
+number: 6674
+title: "Flaky Test: Race detection on MultiKueue AdmissionCheck controller"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6674"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-08-26T12:25:55Z
+updated: 2025-08-27T15:16:11Z
+closed: 2025-08-27T15:16:11Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6678]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-08-26T12:25:55Z
-- **Updated**: 2025-08-27T15:16:11Z
-- **Closed**: 2025-08-27T15:16:11Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 4
+# Issue #6674: Flaky Test: Race detection on MultiKueue AdmissionCheck controller
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -121,20 +121,32 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T12:26:13Z
+- 2025-08-26T12:25:57Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-08-26T12:26:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6674#issuecomment-3223967199)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-27T09:54:11Z
+- 2025-08-26T12:26:16Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-08-26T12:26:34Z · @tenzen-y referenced in PR [#6673](https://github.com/kubernetes-sigs/kueue/pull/6673)
+- 2025-08-26T12:53:38Z · @tenzen-y referenced in PR [#6672](https://github.com/kubernetes-sigs/kueue/pull/6672)
+- 2025-08-27T09:47:41Z · @mykysha referenced in PR [#6590](https://github.com/kubernetes-sigs/kueue/pull/6590)
+
+### 2025-08-27T09:54:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6674#issuecomment-3227549853)
 
 Can anyone take a look at this one? It seems that this occurs frequently.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-27T10:17:49Z
+### 2025-08-27T10:17:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6674#issuecomment-3227617631)
 
 We observed this issue in the periodic test as well: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-unit-main/1960409512091324416
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-08-27T10:45:56Z
+### 2025-08-27T10:45:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6674#issuecomment-3227686392)
 
 /assign
+
+- 2025-08-27T10:45:58Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-08-27T13:07:28Z · @mbobrovskyi referenced in PR [#6678](https://github.com/kubernetes-sigs/kueue/pull/6678)
+- 2025-08-27T14:54:30Z · @tenzen-y referenced in PR [#6680](https://github.com/kubernetes-sigs/kueue/pull/6680)
+- 2025-08-27T15:16:11Z · @k8s-ci-robot closed this (completed)

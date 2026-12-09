@@ -1,27 +1,31 @@
-# Issue #2237: support deployment object
-
-**Summary**: support deployment object
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2237
-
-**Last updated**: 2024-06-25T21:00:29Z
-
+---
+kind: issue
+number: 2237
+title: "support deployment object"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2237"
+state: closed
+state_reason: completed
+author: inforly
+author_association: NONE
+created: 2024-05-20T12:49:15Z
+updated: 2024-06-25T21:00:29Z
+closed: 2024-06-25T21:00:28Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "inforly"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@inforly](https://github.com/inforly)
-- **Created**: 2024-05-20T12:49:15Z
-- **Updated**: 2024-06-25T21:00:29Z
-- **Closed**: 2024-06-25T21:00:28Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #2237: support deployment object
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Can Kueue add the support to K8s deployment object, so that the online services (deployments) can work together with the offline jobs together under one namespace. 
@@ -31,7 +35,6 @@ Usually, one namespace has both online services and offline jobs running, so nee
 
 **Completion requirements**:
 
-
 This enhancement requires the following artifacts:
 
 - [*] Design doc
@@ -40,9 +43,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-22T14:31:33Z
+- 2024-05-20T12:49:15Z · @inforly labels: added `kind/feature`
+
+### 2024-05-22T14:31:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2237#issuecomment-2124955482)
 
 Can you clarify what your expectations are in terms of atomicity?
 
@@ -50,22 +55,10 @@ Should all pods of the Deployment be admitted at the same time? If not, the pod 
 
 Also see #635
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T21:00:24Z
+### 2024-06-25T21:00:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2237#issuecomment-2189961908)
 
 /close
 Duplicate of #867
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T21:00:28Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2237#issuecomment-2189961908):
-
->/close
->Duplicate of #867
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-25T21:00:28Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2237#issuecomment-2189962010)
+- 2024-06-25T21:00:28Z · @k8s-ci-robot closed this (completed)

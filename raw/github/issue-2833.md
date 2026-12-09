@@ -1,27 +1,31 @@
-# Issue #2833: Easy way to figure out other workloads that are pending / admitted
-
-**Summary**: Easy way to figure out other workloads that are pending / admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2833
-
-**Last updated**: 2024-11-12T08:53:29Z
-
+---
+kind: issue
+number: 2833
+title: "Easy way to figure out other workloads that are pending / admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2833"
+state: closed
+state_reason: completed
+author: "samos123"
+author_association: MEMBER
+created: 2024-08-13T16:37:54Z
+updated: 2024-11-12T08:53:29Z
+closed: 2024-11-12T08:53:13Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["mimowo", "samos123", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@samos123](https://github.com/samos123)
-- **Created**: 2024-08-13T16:37:54Z
-- **Updated**: 2024-11-12T08:53:29Z
-- **Closed**: 2024-11-12T08:53:13Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #2833: Easy way to figure out other workloads that are pending / admitted
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**: Easy way to figure out other workloads that are pending / admitted
 
@@ -42,35 +46,20 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-08-14T06:13:41Z
+- 2024-08-13T16:37:54Z · @samos123 labels: added `kind/feature`
+
+### 2024-08-14T06:13:41Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2833#issuecomment-2287936324)
 
 The easiest way to get a workload's position in the queue is to use [kueuectl list workload](https://kueue.sigs.k8s.io/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_workload/) which hase a `POSITION IN QUEUE` column.
 
 For more details you can also check [Monitor pending Workloads](https://kueue.sigs.k8s.io/docs/tasks/manage/monitor_pending_workloads/) section.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-11-12T06:45:00Z
+- 2024-11-12T06:45:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2833#issuecomment-2469727125)
+- 2024-11-12T06:45:03Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-12T08:53:08Z
+### 2024-11-12T08:53:08Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2833#issuecomment-2469937544)
 
 /close
 Closing since the main use-case of:
@@ -87,27 +76,5 @@ Also, it isn't clear what the other owners should do with that knowledge - if th
 
 We can still open a dedicated issue or re-open this if this remains needed for some.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-12T08:53:13Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2833#issuecomment-2469937544):
-
->/close
->Closing since the main use-case of:
->
->> The reason is that I want to get an understanding of when my job may run
->
->Is already addressed as explained in https://github.com/kubernetes-sigs/kueue/issues/2833#issuecomment-2287936324. 
->
->> and notify the other workload owners if needed.
->
->This part isn't done yet, but its importance isn't that clear yet. We can still open a dedicated issue or re-open this if this remains needed for some.
->
->Also, it isn't clear what the other owners should do with that knowledge - if they run lower priority Jobs which should be stopped, then the right mechanism to do it is to use [workload priorities](https://kueue.sigs.k8s.io/docs/concepts/workload_priority_class/). Then, Kueue will automatically preempt the lower priority workloads.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-12T08:53:13Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2833#issuecomment-2469937710)
+- 2024-11-12T08:53:13Z · @k8s-ci-robot closed this (completed)

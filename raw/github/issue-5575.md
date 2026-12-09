@@ -1,33 +1,33 @@
-# Issue #5575: [Fleky Integration Test] Provisioning when Workload uses a provision admission check with BackoffLimitCount=1 Should retry if a ProvisioningRequest fails, then reject AdmissionCheck if the second ProvisioningRequest fails
-
-**Summary**: [Fleky Integration Test] Provisioning when Workload uses a provision admission check with BackoffLimitCount=1 Should retry if a ProvisioningRequest fails, then reject AdmissionCheck if the second ProvisioningRequest fails
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5575
-
-**Last updated**: 2025-06-09T11:54:45Z
-
+---
+kind: issue
+number: 5575
+title: "[Fleky Integration Test] Provisioning when Workload uses a provision admission check with BackoffLimitCount=1 Should retry if a ProvisioningRequest fails, then reject AdmissionCheck if the second ProvisioningRequest fails"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5575"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-06-09T11:54:06Z
+updated: 2025-06-09T11:54:45Z
+closed: 2025-06-09T11:54:42Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-06-09T11:54:06Z
-- **Updated**: 2025-06-09T11:54:45Z
-- **Closed**: 2025-06-09T11:54:42Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #5575: [Fleky Integration Test] Provisioning when Workload uses a provision admission check with BackoffLimitCount=1 Should retry if a ProvisioningRequest fails, then reject AdmissionCheck if the second ProvisioningRequest fails
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 /kind flake
-
 
 **What happened**:
 
@@ -66,26 +66,16 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-09T11:54:38Z
+- 2025-06-09T11:54:07Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-06-09T11:54:09Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-06-09T11:54:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5575#issuecomment-2955573388)
 
 /close 
 
 Duplicate of https://github.com/kubernetes-sigs/kueue/issues/5573.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-09T11:54:43Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5575#issuecomment-2955573388):
-
->/close 
->
->Duplicate of https://github.com/kubernetes-sigs/kueue/issues/5573.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-09T11:54:42Z · @k8s-ci-robot closed this (completed)
+- 2025-06-09T11:54:43Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5575#issuecomment-2955573586)

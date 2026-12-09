@@ -1,30 +1,31 @@
-# Issue #2243: Pod controller: "when Using pod group Should keep the running pod group with the queue name if workload is evicted" flakes
-
-**Summary**: Pod controller: "when Using pod group Should keep the running pod group with the queue name if workload is evicted" flakes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2243
-
-**Last updated**: 2024-05-22T19:19:24Z
-
+---
+kind: issue
+number: 2243
+title: "Pod controller: \"when Using pod group Should keep the running pod group with the queue name if workload is evicted\" flakes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2243"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-05-21T06:11:21Z
+updated: 2024-05-22T19:19:24Z
+closed: 2024-05-22T19:19:24Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "tenzen-y", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2252]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-05-21T06:11:21Z
-- **Updated**: 2024-05-22T19:19:24Z
-- **Closed**: 2024-05-22T19:19:24Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 4
+# Issue #2243: Pod controller: "when Using pod group Should keep the running pod group with the queue name if workload is evicted" flakes
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 **What happened**:
@@ -75,20 +76,34 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2024-05-21T07:26:50Z
+- 2024-05-21T06:11:21Z · @tenzen-y labels: added `kind/bug`
+- 2024-05-21T06:11:23Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-05-21T06:14:38Z · @tenzen-y referenced in issue [#2231](https://github.com/kubernetes-sigs/kueue/issues/2231)
+
+### 2024-05-21T07:26:50Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2243#issuecomment-2121939148)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-21T07:37:46Z
+- 2024-05-21T07:26:51Z · @k8s-ci-robot assigned @vladikkuzn
+
+### 2024-05-21T07:37:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2243#issuecomment-2121958636)
 
 it also failed on the periodic build of the main branch: https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-integration-main/1791879493841850368
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-21T08:26:05Z
+- 2024-05-21T08:25:49Z · @tenzen-y referenced in PR [#2236](https://github.com/kubernetes-sigs/kueue/pull/2236)
+
+### 2024-05-21T08:26:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2243#issuecomment-2122056728)
 
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/2236/pull-kueue-test-integration-main/1792832117407748096
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-21T09:40:14Z
+### 2024-05-21T09:40:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2243#issuecomment-2122208930)
 
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/2248/pull-kueue-test-integration-main/1792846296294363136
+
+- 2024-05-21T09:40:38Z · @tenzen-y referenced in PR [#2248](https://github.com/kubernetes-sigs/kueue/pull/2248)
+- 2024-05-21T10:41:25Z · @mimowo referenced in PR [#2250](https://github.com/kubernetes-sigs/kueue/pull/2250)
+- 2024-05-21T13:33:08Z · @vladikkuzn referenced in PR [#2252](https://github.com/kubernetes-sigs/kueue/pull/2252)
+- 2024-05-22T14:20:24Z · @trasc referenced in issue [#2257](https://github.com/kubernetes-sigs/kueue/issues/2257)
+- 2024-05-22T19:19:24Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #8518: Implement MPIJob E2E tests
-
-**Summary**: Implement MPIJob E2E tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8518
-
-**Last updated**: 2026-04-10T07:56:01Z
-
+---
+kind: issue
+number: 8518
+title: "Implement MPIJob E2E tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8518"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-10T06:39:19Z
+updated: 2026-07-16T08:17:34Z
+closed: 2026-07-16T08:17:34Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [13077]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-10T06:39:19Z
-- **Updated**: 2026-04-10T07:56:01Z
-- **Closed**: —
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #8518: Implement MPIJob E2E tests
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -31,32 +35,30 @@ We would like to implement MPIJob E2E tests.
 
 As we discussed [here](https://github.com/kubernetes-sigs/kueue/pull/8399#discussion_r267836962), we want to cover all MPIJob integration test cases.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-10T06:39:33Z
+- 2026-01-10T06:39:20Z · @mbobrovskyi labels: added `kind/cleanup`
+
+### 2026-01-10T06:39:33Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8518#issuecomment-3731944536)
 
 /cc @tenzen-y
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-10T07:27:23Z
+- 2026-01-10T06:39:52Z · @mbobrovskyi referenced in PR [#8399](https://github.com/kubernetes-sigs/kueue/pull/8399)
+- 2026-04-10T07:27:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8518#issuecomment-4221930448)
+- 2026-04-10T07:27:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-10T07:55:58Z
+### 2026-04-10T07:55:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8518#issuecomment-4222065119)
 
 /remove-lifecycle stale
+
+- 2026-04-10T07:56:01Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-07-09T08:30:27Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8518#issuecomment-4923149360)
+- 2026-07-09T08:30:29Z · @kubernetes-prow labels: added `lifecycle/stale`
+
+### 2026-07-09T09:36:07Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8518#issuecomment-4923667395)
+
+/remove-lifecycle stale
+
+- 2026-07-09T09:36:09Z · @kubernetes-prow labels: removed `lifecycle/stale`
+- 2026-07-15T13:11:30Z · @vic-comm referenced in PR [#13077](https://github.com/kubernetes-sigs/kueue/pull/13077)
+- 2026-07-16T08:17:34Z · @kubernetes-prow closed this (completed)

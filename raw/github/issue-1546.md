@@ -1,23 +1,29 @@
-# Issue #1546: Improve liveness and readiness probes accuracy
-
-**Summary**: Improve liveness and readiness probes accuracy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1546
-
-**Last updated**: 2024-07-29T10:19:34Z
-
+---
+kind: issue
+number: 1546
+title: "Improve liveness and readiness probes accuracy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1546"
+state: closed
+state_reason: completed
+author: astefanutti
+author_association: MEMBER
+created: 2024-01-05T10:09:23Z
+updated: 2024-07-29T10:19:34Z
+closed: 2024-07-29T10:19:32Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["astefanutti", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "astefanutti", "mimowo", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@astefanutti](https://github.com/astefanutti)
-- **Created**: 2024-01-05T10:09:23Z
-- **Updated**: 2024-07-29T10:19:34Z
-- **Closed**: 2024-07-29T10:19:32Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 12
+# Issue #1546: Improve liveness and readiness probes accuracy
 
 ## Description
 
@@ -43,14 +49,16 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-07T14:03:10Z
+- 2024-01-05T10:09:23Z · @astefanutti labels: added `kind/feature`
+
+### 2024-02-07T14:03:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-1932116785)
 
 I believe this issue is already addressed with https://github.com/kubernetes-sigs/kueue/pull/1676 (and cherry-picked to 0.5.x)/
 @astefanutti PTAL, if so then we can close.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-02-08T09:21:45Z
+### 2024-02-08T09:21:45Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-1933663851)
 
 @mimowo thanks for the update. I'd say #1676 fixes most of this issue.
 
@@ -60,7 +68,7 @@ There are a couple of things in the scope of this issue that we may still want t
 
 So I think we can close this one, and we can create some finer-grained ones for the two left-overs above. WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-08T09:37:45Z
+### 2024-02-08T09:37:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-1933689445)
 
 > * Including the status of the visibility API server in the readiness check
 
@@ -74,7 +82,7 @@ Any concrete example, other than the visibility API server, where we could impro
 
 I prefer more fine-grained issues, so that we can prioritize / close them independently.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-02-08T17:20:57Z
+### 2024-02-08T17:20:57Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-1934598453)
 
 > > * Including the status of the visibility API server in the readiness check
 > 
@@ -93,7 +101,7 @@ I wonder if probing for the webhooks in the liveness probe, as done in the readi
 
 Sounds good, I'll create them and close this one.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-02-08T17:45:04Z
+### 2024-02-08T17:45:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-1934637288)
 
 > I wonder if probing for the webhooks in the liveness probe
 
@@ -101,35 +109,22 @@ Oh, interesting. I assumed the liveness probe = readiness probe, but it indeed t
 
 And currently, the health probe is just ping in Kueue. So, yes I think using the liveness probe checking webhook server is better so that we can see if the server is down. cc @trasc @alculquicondor
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-08T18:02:29Z
+- 2024-05-08T18:02:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2101120313)
+- 2024-05-08T18:02:31Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-09T07:13:52Z
+### 2024-05-09T07:13:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2102090793)
 
 /remove-lifecycle stale
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-08T08:07:47Z
+- 2024-05-09T07:13:53Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-07-08T08:07:47Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2213310701)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-18T10:29:50Z
+- 2024-07-08T08:07:49Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-07-18T10:29:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2236168445)
 
 @astefanutti  since this question was posted we have added the readiness probe to Kueue in https://github.com/kubernetes-sigs/kueue/pull/1676 (and later improved in follow ups). 
 
@@ -137,26 +132,15 @@ Do we still have some known gaps to cover in the readiness probe, or scenarios t
 
 If not, I would suggest to park  this issue (close) until we have such scenarios.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-07-29T10:19:23Z
+### 2024-07-29T10:19:23Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2255548747)
 
 @mimowo apologies for the late reply.
 
 I think what's been done to improve the readiness mostly addresses this issue, and I agree with your suggestion to close it, and create some finer-grained ones if needed.
 
-### Comment by [@astefanutti](https://github.com/astefanutti) — 2024-07-29T10:19:28Z
+### 2024-07-29T10:19:28Z · @astefanutti commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2255548899)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-29T10:19:33Z
-
-@astefanutti: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2255548899):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-07-29T10:19:32Z · @k8s-ci-robot closed this (completed)
+- 2024-07-29T10:19:33Z · @k8s-ci-robot (bot): @astefanutti: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1546#issuecomment-2255549059)

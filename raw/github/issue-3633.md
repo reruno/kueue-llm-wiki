@@ -1,23 +1,29 @@
-# Issue #3633: [Flaky test] Using cohorts for sharing unused resources Should start workloads that are under ...
-
-**Summary**: [Flaky test] Using cohorts for sharing unused resources Should start workloads that are under ...
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3633
-
-**Last updated**: 2024-12-09T16:00:05Z
-
+---
+kind: issue
+number: 3633
+title: "[Flaky test] Using cohorts for sharing unused resources Should start workloads that are under ..."
+url: "https://github.com/kubernetes-sigs/kueue/issues/3633"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-25T12:22:20Z
+updated: 2024-12-09T16:00:05Z
+closed: 2024-12-09T16:00:05Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["gabesaba", "mimowo", "mszadkow"]
+mentioned: ["gabesaba", "mbobrovskyi", "mszadkow", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3734]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-25T12:22:20Z
-- **Updated**: 2024-12-09T16:00:05Z
-- **Closed**: 2024-12-09T16:00:05Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 3
+# Issue #3633: [Flaky test] Using cohorts for sharing unused resources Should start workloads that are under ...
 
 ## Description
 
@@ -55,16 +61,27 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/scheduler/sched
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-25T12:22:59Z
+- 2024-11-25T12:22:20Z · @mimowo labels: added `kind/bug`
+- 2024-11-25T12:22:23Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-11-25T12:22:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3633#issuecomment-2497873575)
 
 cc @mbobrovskyi  @gabesaba
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-12-04T10:20:49Z
+- 2024-11-25T12:24:00Z · @mimowo referenced in PR [#3632](https://github.com/kubernetes-sigs/kueue/pull/3632)
+- 2024-12-04T10:19:56Z · @gabesaba referenced in issue [#3679](https://github.com/kubernetes-sigs/kueue/issues/3679)
+
+### 2024-12-04T10:20:49Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3633#issuecomment-2516864113)
 
 cc @mszadkow  @PBundyra
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-12-04T10:48:28Z
+### 2024-12-04T10:48:28Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3633#issuecomment-2516937948)
 
 /assign
+
+- 2024-12-04T10:48:30Z · @k8s-ci-robot assigned @mszadkow
+- 2024-12-04T10:52:17Z · @mszadkow referenced in PR [#3734](https://github.com/kubernetes-sigs/kueue/pull/3734)
+- 2024-12-05T14:34:32Z · @mimowo referenced in PR [#3673](https://github.com/kubernetes-sigs/kueue/pull/3673)
+- 2024-12-09T16:00:05Z · @k8s-ci-robot closed this (completed)

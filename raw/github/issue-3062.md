@@ -1,27 +1,31 @@
-# Issue #3062: PRs opened by dependabot for  /hack/internal/tools fail for non-breaking changes
-
-**Summary**: PRs opened by dependabot for  /hack/internal/tools fail for non-breaking changes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3062
-
-**Last updated**: 2024-09-18T16:56:47Z
-
+---
+kind: issue
+number: 3062
+title: "PRs opened by dependabot for  /hack/internal/tools fail for non-breaking changes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3062"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-16T09:46:22Z
+updated: 2024-09-18T16:56:47Z
+closed: 2024-09-18T16:56:46Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mbobrovskyi", "mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["alculquicondor", "mbobrovskyi", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3076]
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-16T09:46:22Z
-- **Updated**: 2024-09-18T16:56:47Z
-- **Closed**: 2024-09-18T16:56:46Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 5
+# Issue #3062: PRs opened by dependabot for  /hack/internal/tools fail for non-breaking changes
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -37,27 +41,34 @@ A research of potential solutions is welcome. One idea is not to depend on the t
 
 The PRs opened by dependabot still require manual chore, more than needed.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-16T09:46:43Z
+- 2024-09-16T09:46:22Z · @mimowo labels: added `kind/cleanup`
+
+### 2024-09-16T09:46:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3062#issuecomment-2352454291)
 
 /cc @alculquicondor @tenzen-y @mbobrovskyi @trasc
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-16T10:04:53Z
+### 2024-09-16T10:04:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3062#issuecomment-2352491170)
 
 The https://github.com/kubernetes-sigs/kueue/blob/669d73d40e058c237c3ff3f8b820b75b1dc63a08/hack/internal/tools/go.mod#L25
 depends only for `hack/internal/tools/kueuectl-docs`. So I think moving [kueuectl-docs](https://github.com/kubernetes-sigs/kueue/tree/main/hack/internal/tools/kueuectl-docs) to `cmd/kueuectl-docs` and using for it root `go.mod` dependencies should resolve this problem.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-09-16T11:01:39Z
+### 2024-09-16T11:01:39Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3062#issuecomment-2352604835)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-17T12:41:08Z
+- 2024-09-16T11:01:41Z · @k8s-ci-robot assigned @mszadkow
+- 2024-09-17T09:44:29Z · @mszadkow referenced in PR [#3076](https://github.com/kubernetes-sigs/kueue/pull/3076)
+
+### 2024-09-17T12:41:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3062#issuecomment-2355641309)
 
 As an alternative, I'm wondering if we can put all directories in a single dependabot directries field.
 
 https://github.com/kubernetes-sigs/kueue/blob/ac77deaf14fab5955dab42f6c8196b860c9ebcbd/.github/dependabot.yml#L6-L9
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-17T12:43:10Z
+### 2024-09-17T12:43:10Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3062#issuecomment-2355647790)
 
 The problem with "/" and "/hack/internal/tools"  that we already have it together.
+
+- 2024-09-18T16:56:47Z · @k8s-ci-robot closed this (completed)

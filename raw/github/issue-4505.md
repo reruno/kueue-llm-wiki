@@ -1,31 +1,33 @@
-# Issue #4505: [Flaky test] End To End Suite: kindest/node:v1.32.0: 4 failed e2e tests
-
-**Summary**: [Flaky test] End To End Suite: kindest/node:v1.32.0: 4 failed e2e tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4505
-
-**Last updated**: 2025-03-19T08:13:48Z
-
+---
+kind: issue
+number: 4505
+title: "[Flaky test] End To End Suite: kindest/node:v1.32.0: 4 failed e2e tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4505"
+state: closed
+state_reason: completed
+author: nasedil
+author_association: CONTRIBUTOR
+created: 2025-03-05T13:35:02Z
+updated: 2025-03-19T08:13:48Z
+closed: 2025-03-19T08:13:47Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "nasedil", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nasedil](https://github.com/nasedil)
-- **Created**: 2025-03-05T13:35:02Z
-- **Updated**: 2025-03-19T08:13:48Z
-- **Closed**: 2025-03-19T08:13:47Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #4505: [Flaky test] End To End Suite: kindest/node:v1.32.0: 4 failed e2e tests
 
 ## Description
 
 /kind flake
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 Flaky e2e tests in #4475 : https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4475/pull-kueue-test-e2e-main-1-32/1897218139884621824
@@ -109,7 +111,6 @@ There were additional failures detected after the initial failure. These are vis
 }
 ```
 might be related to #1898
-
 
 End To End Suite: kindest/node:v1.32.0: [It] Pod groups when Single CQ should allow to preempt the lower priority group
 ```
@@ -197,13 +198,18 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/tas_test.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-07T20:43:58Z
+- 2025-03-05T13:35:02Z · @nasedil labels: added `kind/bug`
+- 2025-03-05T13:35:04Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-03-05T13:38:22Z · @nasedil changed the title from "[Flaky test] End To End Suite: kindest/node:v1.32.0: [It] Pod groups when Single CQ Unscheduled Pod which is deleted can be replaced in group"
+- 2025-03-05T13:39:14Z · @nasedil changed the title from "[Flaky test] End To End Suite: kindest/node:v1.32.0: 4 failed tests"
+
+### 2025-03-07T20:43:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4505#issuecomment-2707411094)
 
 I extracted `End To End Suite: kindest/node:v1.32.0: [It] Pod groups when Single CQ should allow to preempt the lower priority group` to https://github.com/kubernetes-sigs/kueue/issues/4525 since there are some of similar testing failures.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T08:13:43Z
+### 2025-03-19T08:13:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4505#issuecomment-2735677424)
 
 /close
 Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
@@ -216,25 +222,5 @@ If the failure re-occurs feel free to re-open or open a new one.
 
 Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-19T08:13:48Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4505#issuecomment-2735677424):
-
->/close
->Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
->
->The reason is that we recently bumped up the job resources, and it is expected to help for most of the flakes were attributed to long termination of a job. So, this way we can avoid people looking into an already solved problem.
->
->For more details check the PR [kubernetes/test-infra#34529](https://github.com/kubernetes/test-infra/pull/34529) as discussed here: [#4669](https://github.com/kubernetes-sigs/kueue/issues/4669).
->
->If the failure re-occurs feel free to re-open or open a new one.
->
->Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-19T08:13:47Z · @k8s-ci-robot closed this (completed)
+- 2025-03-19T08:13:48Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4505#issuecomment-2735677577)

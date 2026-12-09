@@ -1,27 +1,30 @@
-# Issue #6796: JobSet integration: Support DependsOn for PodsReady
-
-**Summary**: JobSet integration: Support DependsOn for PodsReady
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6796
-
-**Last updated**: 2026-10-25T02:39:26Z
-
+---
+kind: issue
+number: 6796
+title: "JobSet integration: Support DependsOn for PodsReady"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6796"
+state: open
+author: mimowo
+author_association: MEMBER
+created: 2025-09-11T14:20:39Z
+updated: 2026-10-25T02:39:26Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["dundysm", "MaysaMacedo", "mimowo", "tenzen-y"]
+mentioned: ["maysamacedo", "michalzylinski", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7889]
+reactions: 4
+comments: 18
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-11T14:20:39Z
-- **Updated**: 2026-10-25T02:39:26Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 18
+# Issue #6796: JobSet integration: Support DependsOn for PodsReady
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -37,44 +40,43 @@ So we should first wait for number of Pods in A, then number of Pods in A+B.
 
 To properly support WaitForPodsReady for JobSets with dependsOn feature used.
 
-## Discussion
+## Timeline
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-09-18T15:03:18Z
+- 2025-09-11T14:20:41Z · @mimowo labels: added `kind/feature`
+- 2025-09-14T17:01:41Z · @andreyvelich referenced in kubeflow/trainer PR [#2729](https://github.com/kubeflow/trainer/pull/2729)
+
+### 2025-09-18T15:03:18Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3307990545)
 
 @mimowo hello, I would like to try helping with this task. Would that be ok?
 Let me know if anything else would be needed in order to start checking it out.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T15:04:29Z
+### 2025-09-18T15:04:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3307997963)
 
 Sure, you are welcome!
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-09-18T15:05:40Z
+### 2025-09-18T15:05:40Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3308004866)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-25T12:25:42Z
+- 2025-09-18T15:05:43Z · @k8s-ci-robot assigned @MaysaMacedo
+
+### 2025-09-25T12:25:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3333695677)
 
 cc @MichalZylinski
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-17T05:51:57Z
+- 2025-11-20T21:03:35Z · @kannon92 referenced in issue [#7783](https://github.com/kubernetes-sigs/kueue/issues/7783)
+- 2025-11-25T15:43:39Z · @MaysaMacedo referenced in PR [#7889](https://github.com/kubernetes-sigs/kueue/pull/7889)
+- 2025-12-16T19:10:13Z · @k8s-ci-robot closed this (completed)
+
+### 2025-12-17T05:51:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3663770772)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-17T05:52:02Z
+- 2025-12-17T05:52:02Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3663770921)
+- 2025-12-17T05:52:02Z · @k8s-ci-robot reopened this
+- 2025-12-17T08:52:30Z · @mimowo referenced in PR [#8294](https://github.com/kubernetes-sigs/kueue/pull/8294)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3663770772):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-17T12:59:07Z
+### 2025-12-17T12:59:07Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3665237772)
 
 We have attempted to fix this, but the fix turned out to have some issues, I summarized them here: https://github.com/kubernetes-sigs/kueue/pull/7889#issuecomment-3663785196
 
@@ -86,7 +88,7 @@ However, we only set PodsReady=true at the end of the process, when **all** Pods
 
 And only then we start counting waitForPodsReady.recoveryTimeout.
 
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2025-12-17T22:23:13Z
+### 2025-12-17T22:23:13Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3667438895)
 
 @mimowo I'm trying understand the issue that we are trying to solve.
 Are we trying to solve a possible premature eviction?
@@ -103,13 +105,13 @@ Some additional questions:
 	// evicted and requeued in the same cluster queue.
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-18T08:39:32Z
+### 2025-12-18T08:39:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3669082433)
 
 > it was just waiting for it's dependency to be finished. Is that the considered issue?
 
 Yes, the main motivation for the issue is that with the dependsOn feature the JobSet may take arbitrarily long to have all Pods running. It can even take hours. So, it requires the system administrators to increase the waitForPodsReady.timeout to very high numbers.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-18T08:43:17Z
+### 2025-12-18T08:43:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3669106685)
 
 > If we move the Timeout to only start counting when JobB starts, couldn't we be in a situation that if JobA takes the hole timeout, the workload wouldn't be evicted?
 
@@ -123,99 +125,35 @@ We also have waitForPodsReady.recoveryTimeout which could mitigate the problem i
 
 Yes, with this proposed approach (of updating PodsReady=False with new message and LastTransitionTime) we would need to adjust this code to count from Admitted=True, or PodsReady=False .LastTransitionTime. I think it will be virtually the same for all other Jobs than JobSet, so I think adjusting the definition is fine.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:59:44Z
+### 2025-12-19T09:59:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-3674377970)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T10:46:22Z
+- 2025-12-19T09:59:47Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2025-12-23T14:09:51Z · @MaysaMacedo referenced in PR [#8354](https://github.com/kubernetes-sigs/kueue/pull/8354)
+- 2026-03-19T10:46:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-4089250166)
+- 2026-03-19T10:46:25Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T11:15:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-4273517945)
+- 2026-04-18T11:15:57Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T11:15:54Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-20T05:47:52Z
+### 2026-04-20T05:47:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-4278175376)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-07-19T06:15:49Z
+- 2026-04-20T05:47:54Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-07-19T06:15:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-5014672132)
+- 2026-07-19T06:15:51Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-10-03T11:31:22Z · @kongjun586999 referenced in issue [#16629](https://github.com/kubernetes-sigs/kueue/issues/16629)
+- 2026-10-17T21:28:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-6241364156)
+- 2026-10-17T21:28:05Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T21:28:03Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@MaysaMacedo](https://github.com/MaysaMacedo) — 2026-10-19T13:31:47Z
+### 2026-10-19T13:31:47Z · @MaysaMacedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-6268445333)
 
 /unassign
 
-### Comment by [@dundysm](https://github.com/dundysm) — 2026-10-25T02:39:26Z
+- 2026-10-19T13:31:49Z · @kubernetes-prow unassigned @MaysaMacedo
+
+### 2026-10-25T02:39:26Z · @dundysm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6796#issuecomment-6392553364)
 
 @mimowo i'd like to take this one. cc @MaysaMacedo, thanks for the earlier work on #7889 and the kep in #8354, i'd build directly on both.
 
@@ -224,3 +162,6 @@ plan:
 - once the design is agreed, follow up with the implementation plus integration and e2e tests.
 
 @mimowo are you ok with me picking this up? @MaysaMacedo hope you don't mind, happy to loop you in on the kep review.
+
+- 2026-11-17T16:55:55Z · @VLukiantsev referenced in google/xmc issue [#1635](https://github.com/google/xmc/issues/1635)
+- 2026-11-30T21:13:46Z · @zxqlxy referenced in PR [#20052](https://github.com/kubernetes-sigs/kueue/pull/20052)

@@ -1,23 +1,29 @@
-# Issue #4805: StatefulSet workload is marked finished when all pods are deleted
-
-**Summary**: StatefulSet workload is marked finished when all pods are deleted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4805
-
-**Last updated**: 2025-12-05T17:28:58Z
-
+---
+kind: issue
+number: 4805
+title: "StatefulSet workload is marked finished when all pods are deleted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4805"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-27T06:50:00Z
+updated: 2025-12-05T17:28:58Z
+closed: 2025-12-05T17:28:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4799]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-27T06:50:00Z
-- **Updated**: 2025-12-05T17:28:58Z
-- **Closed**: 2025-12-05T17:28:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 8
+# Issue #4805: StatefulSet workload is marked finished when all pods are deleted
 
 ## Description
 
@@ -106,70 +112,46 @@ The fact that the workload is re-created is also a problem (even more important)
 
 I believe this is the proper fix, but we need an e2e test case for this: https://github.com/kubernetes-sigs/kueue/pull/4799/files#diff-dfb49586a8522fa91d733051fd3b7e4b3ff174907898cf249ab16e2620976a5dR338-R340
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-27T06:50:36Z
+- 2025-03-27T06:50:00Z · @mimowo labels: added `kind/bug`
+
+### 2025-03-27T06:50:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-2756919117)
 
 /assign @mbobrovskyi 
 As already working on the closely related https://github.com/kubernetes-sigs/kueue/issues/4342
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-25T07:09:52Z
+- 2025-03-27T06:50:39Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-03-27T06:54:02Z · @mimowo referenced in PR [#4799](https://github.com/kubernetes-sigs/kueue/pull/4799)
+- 2025-06-25T07:09:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3003634330)
+- 2025-06-25T07:09:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-25T07:22:18Z
+### 2025-06-25T07:22:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3003672610)
 
 @mbobrovskyi any progress on that, or the issue is maybe fixed already?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-25T07:22:32Z
+### 2025-06-25T07:22:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3003673182)
 
 /remove-lifecycle stale
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-06-25T10:07:27Z
+- 2025-06-25T07:22:34Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-06-25T10:07:27Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3004195651)
 
 We’ve already fixed this for LWS: https://github.com/kubernetes-sigs/kueue/pull/4790. The StatefulSet PR is still under review: https://github.com/kubernetes-sigs/kueue/issues/4805.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-25T10:31:23Z
+### 2025-06-25T10:31:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3004270667)
 
 /retitle StatefulSet workload is marked finished when all pods are deleted
 Scoping to STS since the LWS is solved per https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3004195651
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-23T10:36:53Z
+- 2025-06-25T10:31:26Z · @k8s-ci-robot changed the title from "StatefulSet and LWS finish the workload when all pods are deleted"
+- 2025-09-23T10:36:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3323426276)
+- 2025-09-23T10:36:55Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-23T11:38:10Z
+### 2025-09-23T11:38:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4805#issuecomment-3323629473)
 
 /remove-lifecycle stale
+
+- 2025-09-23T11:38:12Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-12-05T17:28:58Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #377: Set up documentation on kueue.sigs.k8s.io
-
-**Summary**: Set up documentation on kueue.sigs.k8s.io
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/377
-
-**Last updated**: 2023-03-06T13:58:28Z
-
+---
+kind: issue
+number: 377
+title: "Set up documentation on kueue.sigs.k8s.io"
+url: "https://github.com/kubernetes-sigs/kueue/issues/377"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-09-07T16:54:50Z
+updated: 2023-03-06T13:58:28Z
+closed: 2023-03-06T13:58:27Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["moficodes"]
+participants: ["alculquicondor", "kerthcet", "moficodes"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-09-07T16:54:50Z
-- **Updated**: 2023-03-06T13:58:28Z
-- **Closed**: 2023-03-06T13:58:27Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@moficodes](https://github.com/moficodes)
-- **Comments**: 8
+# Issue #377: Set up documentation on kueue.sigs.k8s.io
 
 ## Description
 
@@ -39,56 +45,45 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-09-14T09:21:02Z
+- 2022-09-07T16:54:50Z · @alculquicondor labels: added `kind/feature`
+
+### 2022-09-14T09:21:02Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1246482248)
 
 /kind help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-09-14T09:21:03Z
+- 2022-09-14T09:21:03Z · @k8s-ci-robot (bot): @kerthcet: The label(s) `kind/help` cannot be applied, because the repository doesn't have them. · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1246482272)
 
-@kerthcet: The label(s) `kind/help` cannot be applied, because the repository doesn't have them.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1246482248):
-
->/kind help
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-09-14T09:21:29Z
+### 2022-09-14T09:21:29Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1246482769)
 
 /help
 
-### Comment by [@moficodes](https://github.com/moficodes) — 2022-12-22T16:02:41Z
+- 2022-09-14T09:21:31Z · @k8s-ci-robot labels: added `help wanted`
+
+### 2022-12-22T16:02:41Z · @moficodes commented · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1363008229)
 
 I would like to take a stab at it.
 
-### Comment by [@moficodes](https://github.com/moficodes) — 2022-12-22T16:10:27Z
+### 2022-12-22T16:10:27Z · @moficodes commented · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1363016560)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-12-22T16:10:36Z
+- 2022-12-22T16:10:28Z · @k8s-ci-robot assigned @moficodes
+
+### 2022-12-22T16:10:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1363016709)
 
 /remove-help
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-03-06T13:58:24Z
+- 2022-12-22T16:10:37Z · @k8s-ci-robot labels: removed `help wanted`
+- 2023-01-17T18:15:39Z · @alculquicondor referenced in kubernetes/steering issue [#264](https://github.com/kubernetes/steering/issues/264)
+- 2023-01-25T18:23:01Z · @moficodes referenced in PR [#529](https://github.com/kubernetes-sigs/kueue/pull/529)
+- 2023-01-25T21:37:17Z · @moficodes referenced in PR [#531](https://github.com/kubernetes-sigs/kueue/pull/531)
+- 2023-02-06T16:31:00Z · @alculquicondor referenced in kubernetes/org issue [#4002](https://github.com/kubernetes/org/issues/4002)
+
+### 2023-03-06T13:58:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1456185348)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-03-06T13:58:28Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1456185348):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-03-06T13:58:27Z · @k8s-ci-robot closed this (completed)
+- 2023-03-06T13:58:28Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/377#issuecomment-1456185481)

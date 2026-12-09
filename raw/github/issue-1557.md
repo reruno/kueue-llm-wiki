@@ -1,23 +1,29 @@
-# Issue #1557: Pod group: Replacement Pods should be added as Workload owners
-
-**Summary**: Pod group: Replacement Pods should be added as Workload owners
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1557
-
-**Last updated**: 2024-02-06T14:34:16Z
-
+---
+kind: issue
+number: 1557
+title: "Pod group: Replacement Pods should be added as Workload owners"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1557"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-08T19:06:27Z
+updated: 2024-02-06T14:34:16Z
+closed: 2024-02-06T14:34:16Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["alculquicondor", "mimowo"]
+mentioned: ["achernevskii", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1683]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-08T19:06:27Z
-- **Updated**: 2024-02-06T14:34:16Z
-- **Closed**: 2024-02-06T14:34:16Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 3
+# Issue #1557: Pod group: Replacement Pods should be added as Workload owners
 
 ## Description
 
@@ -48,19 +54,27 @@ The replacement Pod should be owner of the Workload. Excess pods should not be o
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-08T19:06:32Z
+- 2024-01-08T19:06:27Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-01-08T19:06:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1557#issuecomment-1881664839)
 
 cc @achernevskii
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-25T15:27:07Z
+### 2024-01-25T15:27:07Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1557#issuecomment-1910437034)
 
 From @mimowo:
 
 re-admitted workload gets deleted after completing. This is because the replacement pods don't become owners of the workload. So the workload gets deleted by garbage-collector very quickly
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-01-26T17:32:24Z
+- 2024-01-25T15:41:19Z · @alculquicondor referenced in PR [#1638](https://github.com/kubernetes-sigs/kueue/pull/1638)
+
+### 2024-01-26T17:32:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1557#issuecomment-1912426178)
 
 /assign
 I would like to give it a try, continuing tasks related to pod groups
+
+- 2024-01-26T17:32:26Z · @k8s-ci-robot assigned @mimowo
+- 2024-02-05T08:50:52Z · @mimowo referenced in PR [#1683](https://github.com/kubernetes-sigs/kueue/pull/1683)
+- 2024-02-06T14:34:16Z · @k8s-ci-robot closed this (completed)

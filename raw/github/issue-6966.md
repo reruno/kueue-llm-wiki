@@ -1,23 +1,29 @@
-# Issue #6966: Job stuck on "invalid patch" while being preempted (in unclucky cases involving Admission Checks & "round" RAM requests)
-
-**Summary**: Job stuck on "invalid patch" while being preempted (in unclucky cases involving Admission Checks & "round" RAM requests)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6966
-
-**Last updated**: 2025-11-06T08:08:53Z
-
+---
+kind: issue
+number: 6966
+title: "Job stuck on \"invalid patch\" while being preempted (in unclucky cases involving Admission Checks & \"round\" RAM requests)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6966"
+state: closed
+state_reason: completed
+author: olekzabl
+author_association: MEMBER
+created: 2025-09-23T14:10:19Z
+updated: 2025-11-06T08:08:53Z
+closed: 2025-11-06T08:08:53Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["brejman"]
+participants: ["brejman", "mimowo", "mwysokin", "olekzabl", "PBundyra"]
+mentioned: ["olekzabl", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7010, 7430]
+reactions: 1
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@olekzabl](https://github.com/olekzabl)
-- **Created**: 2025-09-23T14:10:19Z
-- **Updated**: 2025-11-06T08:08:53Z
-- **Closed**: 2025-11-06T08:08:53Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@brejman](https://github.com/brejman)
-- **Comments**: 12
+# Issue #6966: Job stuck on "invalid patch" while being preempted (in unclucky cases involving Admission Checks & "round" RAM requests)
 
 ## Description
 
@@ -122,9 +128,15 @@ Expected outcome:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-23T23:12:21Z
+- 2025-09-23T14:10:20Z · @olekzabl labels: added `kind/bug`
+- 2025-09-23T14:12:45Z · @olekzabl changed the title from "Job stuck on being preempted (in some unlucky scenarios involving AdmissionChecks and RAM requests)"
+- 2025-09-23T14:13:13Z · @olekzabl changed the title from "Job stuck on \"invalid patch\" while being preempted (in unclucky cases involving AC & RAM requests)"
+- 2025-09-23T14:13:28Z · @olekzabl changed the title from "Job stuck on \"invalid patch\" while being preempted (in unclucky cases involving Admission Checks & round RAM requests)"
+- 2025-09-23T18:29:44Z · @amy referenced in issue [#6970](https://github.com/kubernetes-sigs/kueue/issues/6970)
+
+### 2025-09-23T23:12:21Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3325839871)
 
 A few more insights on this:
 
@@ -193,11 +205,11 @@ A few more insights on this:
 
       * Extensive logging led the whole test to crash early, on sth like "too many open files".
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-24T12:33:45Z
+### 2025-09-24T12:33:45Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3328198052)
 
 /cc
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-24T21:55:58Z
+### 2025-09-24T21:55:58Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3330837643)
 
 @PBundyra has asked (in issue #5477 where discussing this originally started):
 
@@ -209,11 +221,14 @@ Also, I'm not sure if _this_ question is _crucial_. \
 Given all my observations (the weird dependence on RAM byte counts, also the root cause apparently lying at least partially outside the Kueue code), it seems that this bug is caused (or co-caused?) by _something_ which doesn't even know what an "admission check" is. \
 So, the correlation with "AC / no AC" may be not crucial, or even just accidental.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-25T15:14:18Z
+- 2025-09-24T21:56:27Z · @olekzabl referenced in issue [#5477](https://github.com/kubernetes-sigs/kueue/issues/5477)
+- 2025-09-25T14:35:13Z · @olekzabl referenced in PR [#7010](https://github.com/kubernetes-sigs/kueue/pull/7010)
+
+### 2025-09-25T15:14:18Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3334673813)
 
 Update: the integration test has been sent out for review (as #7010 ).
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-02T07:56:53Z
+### 2025-10-02T07:56:53Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3359706976)
 
 Update: I verified that the `localhost:xxxxx` recipient of the rejected HTTP request (in the integration test) is a `kube-apiserver` process which is created while running the test.
 
@@ -233,37 +248,27 @@ So, to unblock, I'd need to write `0` to a file... which I'm not permitted to do
 EDIT: Found a permitted way: `echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope`. \
 (So now I understand `sudo x > y` doesn't cover the `> y` part)
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-02T09:36:57Z
+### 2025-10-02T09:36:57Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3360158273)
 
 I succeeded in running "Attach [Delve debugger] To Process" from VSCode. \
 However, Delve complained about `kube-apiserver` not having debug info. \
 Putting a breakpoint [here](https://github.com/kubernetes-sigs/kueue/blob/0db6cefdd39e6e3f07046b254367eb07d0e9ec7c/vendor/k8s.io/kube-openapi/pkg/validation/errors/schema.go#L226) still did not succeed.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-10-03T09:00:22Z
+### 2025-10-03T09:00:22Z · @mwysokin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3364865167)
 
 Wow @olekzabl! I think this one of the best and most thorough analysis made for a bug I've seen in my life. Kudos! ❤️
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-03T16:46:35Z
+- 2025-10-03T16:36:59Z · @k8s-ci-robot closed this (completed)
+
+### 2025-10-03T16:46:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3366419630)
 
 /reopen
 This continues to be an issue, the scope of the merged PR was narrowed down actually.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-03T16:46:41Z
+- 2025-10-03T16:46:40Z · @k8s-ci-robot reopened this
+- 2025-10-03T16:46:41Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3366419863)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3366419630):
-
->/reopen
->This continues to be an issue, the scope of the merged PR was narrowed down actually.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-06T08:15:14Z
+### 2025-10-06T08:15:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3370426359)
 
 @olekzabl it seems the issue might be somewhere in how SSA is handled, because when I enable WorkloadRequestUseMergePatch then your integration tests pass. It is also known that SSA has some issues setting fields to nil, eg. https://github.com/kubernetes-sigs/kueue/issues/6185.
 
@@ -276,11 +281,15 @@ If we can repro this way it would enable folks working in the upsteam k8s to deb
 
 wdyt?
 
-### Comment by [@brejman](https://github.com/brejman) — 2025-10-21T14:51:12Z
+- 2025-10-09T13:04:46Z · @olekzabl referenced in PR [#7217](https://github.com/kubernetes-sigs/kueue/pull/7217)
+
+### 2025-10-21T14:51:12Z · @brejman commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3427099268)
 
 /assign
 
-### Comment by [@brejman](https://github.com/brejman) — 2025-10-24T10:48:50Z
+- 2025-10-21T14:51:15Z · @k8s-ci-robot assigned @brejman
+
+### 2025-10-24T10:48:50Z · @brejman commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6966#issuecomment-3442477586)
 
 Here are my findings:
 
@@ -302,3 +311,8 @@ https://github.com/kubernetes-sigs/kueue/blob/47c65c70fc0fb2d43cfd6d7911faab319c
 At this point, the internal state of the resource is corrupted and the next SSA request which removes the Admission field fails.
 
 https://github.com/kubernetes-sigs/kueue/blob/47c65c70fc0fb2d43cfd6d7911faab319c2d1e75/pkg/controller/jobframework/reconciler.go#L545-L546
+
+- 2025-10-27T08:49:45Z · @brejman referenced in kubernetes/kubernetes issue [#134902](https://github.com/kubernetes/kubernetes/issues/134902)
+- 2025-10-29T15:40:24Z · @brejman referenced in PR [#7430](https://github.com/kubernetes-sigs/kueue/pull/7430)
+- 2025-11-06T08:08:54Z · @k8s-ci-robot closed this (completed)
+- 2025-11-12T23:57:40Z · @olekzabl referenced in kubernetes/org issue [#5977](https://github.com/kubernetes/org/issues/5977)

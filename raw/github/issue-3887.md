@@ -1,27 +1,31 @@
-# Issue #3887: [Discussion][TAS] Best effort placements for pods in lower tier of topology
-
-**Summary**: [Discussion][TAS] Best effort placements for pods in lower tier of topology
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3887
-
-**Last updated**: 2025-02-09T22:26:20Z
-
+---
+kind: issue
+number: 3887
+title: "[Discussion][TAS] Best effort placements for pods in lower tier of topology"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3887"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2024-12-19T08:33:42Z
+updated: 2025-02-09T22:26:20Z
+closed: 2025-01-14T15:34:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kebe7jun", "kerthcet", "mimowo", "mwysokin", "PBundyra", "tenzen-y"]
+mentioned: ["kerthcet", "mimowo", "mwysokin", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3937]
+reactions: 1
+comments: 20
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2024-12-19T08:33:42Z
-- **Updated**: 2025-02-09T22:26:20Z
-- **Closed**: 2025-01-14T15:34:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 20
+# Issue #3887: [Discussion][TAS] Best effort placements for pods in lower tier of topology
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -68,13 +72,16 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-19T08:34:50Z
+- 2024-12-19T08:33:42Z · @kerthcet labels: added `kind/feature`
+- 2024-12-19T08:34:26Z · @kerthcet changed the title from "[Discussion] Best effort placements for pods in lower tier of topology"
+
+### 2024-12-19T08:34:50Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2553076476)
 
 cc @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-19T09:36:01Z
+### 2024-12-19T09:36:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2553199098)
 
 IIUC the best you can do with the current API is to use `kueue.x-k8s.io/podset-preferred-topology: cloud.provider.com/topology-supernode` instead. If the cluster is empty the Job will land on 4 superNodes.
 However, if the cluster already has some Jobs running you may overflow to more superNodes.
@@ -83,7 +90,7 @@ Suggestion: you can also have the `kubernetes.io/hostname` level at the bottom, 
 
 cc @mwysokin @PBundyra
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-19T09:46:44Z
+### 2024-12-19T09:46:44Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2553239130)
 
 > use kueue.x-k8s.io/podset-preferred-topology: cloud.provider.com/topology-supernode instead. If the cluster is empty the Job will land on 4 superNodes. However, if the cluster already has some Jobs running you may overflow to more superNodes
 
@@ -93,7 +100,7 @@ But they're not guaranteed under the same rdma domain right, if insufficient res
 
 Can you elaborate more on this? I remember the algo is searching the topo from bottom to up. I'm still reading the codes now.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-19T09:52:05Z
+### 2024-12-19T09:52:05Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2553275100)
 
 > But they're not guaranteed under the same rdma domain right, if insufficient resource in the rdma domain.
 
@@ -109,7 +116,7 @@ https://github.com/kubernetes-sigs/kueue/blob/b5e745a11fa6e83324718fb27cb95d6eb6
 
 EDIT: Also, If you use `kueue.x-k8s.io/podset-required-topology: "cloud.provider.com/topology-rdma-domain"` the algorithm will schedule on domain, you are not guarantteed 4 super nodes are used, but the algorithm will optimize the number of super nodes.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-19T10:52:53Z
+### 2024-12-19T10:52:53Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2553408447)
 
 > because obviously a supernode is not fit. Then comes the question, is there any way to make sure the 16 pods are colocated within 4 superNodes, rather than 16 pods in 8 superNodes which means fragmentation.
 
@@ -121,12 +128,12 @@ When using `kueue.x-k8s.io/podset-preferred-topology: "cloud.provider.com/topolo
 
 If sufficient quota exists within a single RDMA domain, TAS will schedule all pods within that domain. Otherwise, it will distribute the pods across multiple RDMA domains.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-24T11:04:29Z
+### 2024-12-24T11:04:29Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2560995192)
 
 I checked the code @mimowo referred to, IIUC, when set the policy to `kueue.x-k8s.io/podset-required-topology: "cloud.provider.com/topology-rdma-domain"`, and let's assume that there's no pods in the cluster yet, then we'll make sure we'll fill the supernode domain one by one right? Because we're searching from the lowest ones and domains are sorted in descend. 
 https://github.com/kubernetes-sigs/kueue/blob/b5e745a11fa6e83324718fb27cb95d6eb608dfb7/pkg/cache/tas_flavor_snapshot.go#L294-L312
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-25T11:58:05Z
+### 2024-12-25T11:58:05Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2561858841)
 
 I tested with pytorchjob like this:
 
@@ -240,17 +247,17 @@ cc @mimowo @PBundyra
 
 Happen xmas day anyway! 🎄
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-26T03:38:09Z
+### 2024-12-26T03:38:09Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2562119639)
 
 This is how we test: https://github.com/kerthcet/benchmark/tree/main/kueue-tas.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-12-26T11:46:26Z
+### 2024-12-26T11:46:26Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2562542295)
 
 > The master and the worker located to the same node, kwok-node-10 specifically, I think this is not as expected.
 
 Seems we didn't update the leaf freeCapacity once former podsets assignedTopology.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-31T14:12:35Z
+### 2024-12-31T14:12:35Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2566485361)
 
 Thank you for providing detailed explanation @kerthcet and thanks for wishes! 
 
@@ -258,19 +265,19 @@ Thank you for providing detailed explanation @kerthcet and thanks for wishes!
 
 Could you elaborate why is it unexpected please? Does one node have 32GPUs? In the link you have provided you set GPUs capacity to 8 per node, but I imagine this configuration is outdated - please correct me if I'm wrong. In case there are 32GPUs per node, I believe this assignment is as intended
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-31T14:14:50Z
+### 2024-12-31T14:14:50Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2566486714)
 
 > I checked the code @mimowo referred to, IIUC, when set the policy to `kueue.x-k8s.io/podset-required-topology: "cloud.provider.com/topology-rdma-domain"`, and let's assume that there's no pods in the cluster yet, then we'll make sure we'll fill the supernode domain one by one right?
 
 Yes, the algorithm is greedy and minimizes the number of domains at each level. If there is enough capacity in one supernode, then only one supernode will be used
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2025-01-03T06:59:54Z
+### 2025-01-03T06:59:54Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2568770477)
 
 > Could you elaborate why is it unexpected please? Does one node have 32GPUs?
 
 No, it's a super node which has 4 nodes and 4*8=32 GPUs as an unit. These four nodes has better network connecting together, you could take it as a NVL or suprePod.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2025-01-03T07:02:49Z
+### 2025-01-03T07:02:49Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2568772928)
 
 Take the status for example:
 ```
@@ -316,15 +323,15 @@ The master podset assignment will be located to kwok-node-10 and the first assig
 
 I'll take a deep look of the code these days.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-01-03T07:41:10Z
+### 2025-01-03T07:41:10Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2568802972)
 
 @kerthcet Can you run one more scenario where the master section is defined after the worker section? I wonder if this is going to make any change at all.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2025-01-03T08:00:48Z
+### 2025-01-03T08:00:48Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2568819619)
 
 Sorry, what do you mean `where the master section is defined after the worker section?`
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-01-03T08:04:26Z
+### 2025-01-03T08:04:26Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2568822997)
 
 In the PyTorchJob specification:
 
@@ -337,7 +344,7 @@ spec:
       ...
 ```
 
-### Comment by [@kebe7jun](https://github.com/kebe7jun) — 2025-01-03T09:57:28Z
+### 2025-01-03T09:57:28Z · @kebe7jun commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2568968286)
 
 If I understand correctly, are you referring to the role order?
 After switching the order, there was still no change (`pytorchReplicaSpecs` is a map and does not have an order)：
@@ -493,15 +500,21 @@ spec:
             operator: Exists
 ```
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-01-03T13:33:25Z
+### 2025-01-03T13:33:25Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2569229169)
 
 Thanks for providing such a detailed explanation. We'll look into it
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-07T08:00:38Z
+- 2025-01-07T05:08:05Z · @kerthcet referenced in PR [#3937](https://github.com/kubernetes-sigs/kueue/pull/3937)
+
+### 2025-01-07T08:00:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2574616588)
 
 @kerthcet thank you for reporting the issue, I believe there is a bug indeed - the inflight usage from previously considered PodSets is not taken into account when computing placement for the new PodSet. I will leave more comments at your PR.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-09T22:26:18Z
+- 2025-01-14T15:34:36Z · @k8s-ci-robot closed this (completed)
+
+### 2025-02-09T22:26:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3887#issuecomment-2646628144)
 
 /remove-kind feature
 /kind bug
+
+- 2025-02-09T22:26:20Z · @k8s-ci-robot labels: added `kind/bug`; removed `kind/feature`

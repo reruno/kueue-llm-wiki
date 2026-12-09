@@ -1,23 +1,29 @@
-# Issue #9345: [FairSharing] Scheduler chooses workload resulting in unbalanced DRS
-
-**Summary**: [FairSharing] Scheduler chooses workload resulting in unbalanced DRS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9345
-
-**Last updated**: 2026-09-21T18:30:14Z
-
+---
+kind: issue
+number: 9345
+title: "[FairSharing] Scheduler chooses workload resulting in unbalanced DRS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9345"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2026-02-18T15:50:07Z
+updated: 2026-09-21T18:30:14Z
+closed: 2026-09-21T18:30:14Z
+labels: ["kind/bug", "priority/important-longterm"]
+milestone: null
+assignees: ["apullo777"]
+participants: ["amy", "apullo777", "gabesaba", "mimowo", "mukund-wayve"]
+mentioned: ["apullo777", "gabesaba", "mimowo", "mukund-wayve", "olekzabl"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [13729]
+reactions: 1
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2026-02-18T15:50:07Z
-- **Updated**: 2026-09-21T18:30:14Z
-- **Closed**: 2026-09-21T18:30:14Z
-- **Labels**: `kind/bug`, `priority/important-longterm`
-- **Assignees**: [@apullo777](https://github.com/apullo777)
-- **Comments**: 15
+# Issue #9345: [FairSharing] Scheduler chooses workload resulting in unbalanced DRS
 
 ## Description
 
@@ -58,51 +64,41 @@ This problem is less pronounced as long as preemption is possible.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2026-02-19T21:25:33Z
+- 2026-02-18T15:50:09Z · @gabesaba labels: added `kind/bug`
+- 2026-02-18T15:53:06Z · @gabesaba referenced in PR [#9346](https://github.com/kubernetes-sigs/kueue/pull/9346)
+
+### 2026-02-19T21:25:33Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-3930170818)
 
 @gabesaba What does this mean in practice? Like is it a brief period of preemptions while the tree is balancing correctly?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-02-20T09:52:11Z
+### 2026-02-20T09:52:11Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-3932752855)
 
 > [@gabesaba](https://github.com/gabesaba) What does this mean in practice? Like is it a brief period of preemptions while the tree is balancing correctly?
 
 Exactly. As long as preemptions are enabled and completed quickly, this is not a big issue. If preemptions are disabled, however, then this issue can result in longer lasting unfairness.
 
-### Comment by [@amy](https://github.com/amy) — 2026-02-20T17:09:01Z
+### 2026-02-20T17:09:01Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-3936092303)
 
 @gabesaba I see. To clarify... when would the DRS tree be used then? Is this for something like admission fairsharing + preemption off?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-21T17:29:41Z
+- 2026-05-21T17:29:41Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4510856195)
+- 2026-05-21T17:29:43Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-21T18:10:33Z
+### 2026-05-21T18:10:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4511240698)
 
 /remove-lifecycle stale
 
-### Comment by [@amy](https://github.com/amy) — 2026-05-21T18:14:44Z
+- 2026-05-21T18:10:36Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-05-21T18:14:44Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4511292116)
 
 /priority important-longterm
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-07-06T12:51:09Z
+- 2026-05-21T18:14:48Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2026-07-06T12:51:09Z · @mukund-wayve commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4892987168)
 
 I'm stumbling into this now. I think this was always happening in our clusters. But I found the root issue only now. This causes significant workload churn. I see that we are going through cycles of wasteful admissions and in <~5-10 minutes, all of those workloads admitted in that duration are preempted. 
 
@@ -110,19 +106,17 @@ You can see this in action in these images:
 
 <img width="1388" height="257" alt="Image" src="https://github.com/user-attachments/assets/b76396f7-df82-4011-b8cc-5ae6f8545f06" />
 
-
 Yellow CQ borrows more and then is later preempted by the Green CQ because Yellow CQ ends up with a higher fair share value than Green CQ.
-
 
 How the CQ Fair share looks:
 
 <img width="418" height="214" alt="Image" src="https://github.com/user-attachments/assets/aa905e98-6612-4a1e-8dcc-2c537c171e61" />
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-07-06T12:53:55Z
+### 2026-07-06T12:53:55Z · @mukund-wayve commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4893011189)
 
 @gabesaba is your suggestion then to try to admit multiple workloads per CQ per cycle so that this imbalance doesn't happen in the first place? I might give that a try
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-06T13:11:26Z
+### 2026-07-06T13:11:26Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4893176111)
 
 @mukund-wayve one approach we discussed internally in the past (also with @olekzabl) was to pick two items from each CQ (or any fixed number). 
 
@@ -134,23 +128,25 @@ This way we ensure two things:
 1. if there is a CQ which has low DRS we will keep admitting its workloads first (fixing the bug)
 2. in the typical balanced DRS situation we don't look beyong a fixed number of workloads (2) per CQ so it does not change the asymptotic complexity
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-07-14T17:00:18Z
+- 2026-07-06T18:38:07Z · @kubernetes-prow referenced in PR [#12834](https://github.com/kubernetes-sigs/kueue/pull/12834)
+
+### 2026-07-14T17:00:18Z · @mukund-wayve commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4971831963)
 
 This is up for grabs! I haven’t been able to find time to fix this yet. It would be great if someone could pick this up and help move it forward.
 
-### Comment by [@amy](https://github.com/amy) — 2026-07-14T17:12:28Z
+### 2026-07-14T17:12:28Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4971937786)
 
 @mimowo let me know if you have someone in mind on your end. Otherwise was gonna ask wg-batch channel.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-14T17:17:52Z
+### 2026-07-14T17:17:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4971990553)
 
 This is a difficult task, discussing in wg batch is a good idea. I don't have anyone in mind, but better to choose someone with scheduler exp
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-14T17:27:56Z
+### 2026-07-14T17:27:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4972087147)
 
 maybe @apullo777 would like trying. That would be great fro. my PoV
 
-### Comment by [@apullo777](https://github.com/apullo777) — 2026-07-14T20:08:23Z
+### 2026-07-14T20:08:23Z · @apullo777 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4973512820)
 
 Happy to take a look at this, thanks @mimowo
 
@@ -158,6 +154,17 @@ Happy to take a look at this, thanks @mimowo
 
 I reproduced the issue and reviewed #12834. The overall approach looks reasonable, and I would be happy to carry it forward in a fresh PR based on @mukund-wayve's work, with attribution :)
 
-### Comment by [@amy](https://github.com/amy) — 2026-07-15T12:33:46Z
+- 2026-07-14T20:08:25Z · @kubernetes-prow assigned @apullo777
+
+### 2026-07-15T12:33:46Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9345#issuecomment-4980613059)
 
 @apullo777 please tag me when the pr is ready. Thank you for picking it up!
+
+- 2026-07-26T17:25:35Z · @apullo777 referenced in issue [#13495](https://github.com/kubernetes-sigs/kueue/issues/13495)
+- 2026-07-27T00:08:56Z · @apullo777 referenced in PR [#13496](https://github.com/kubernetes-sigs/kueue/pull/13496)
+- 2026-07-28T01:06:29Z · @mimowo referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)
+- 2026-07-31T06:30:44Z · @amy referenced in issue [#13695](https://github.com/kubernetes-sigs/kueue/issues/13695)
+- 2026-08-02T23:35:49Z · @apullo777 referenced in PR [#13729](https://github.com/kubernetes-sigs/kueue/pull/13729)
+- 2026-08-18T17:06:39Z · @apullo777 referenced in issue [#14596](https://github.com/kubernetes-sigs/kueue/issues/14596)
+- 2026-08-24T20:23:15Z · @amy referenced in PR [#14605](https://github.com/kubernetes-sigs/kueue/pull/14605)
+- 2026-09-21T18:30:14Z · @kubernetes-prow closed this (completed)

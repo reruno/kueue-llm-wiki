@@ -1,30 +1,31 @@
-# Issue #5192: Webhook name collision causes cert problems
-
-**Summary**: Webhook name collision causes cert problems
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5192
-
-**Last updated**: 2025-05-13T13:31:20Z
-
+---
+kind: issue
+number: 5192
+title: "Webhook name collision causes cert problems"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5192"
+state: closed
+state_reason: completed
+author: "andrew0li"
+author_association: NONE
+created: 2025-05-07T18:36:45Z
+updated: 2025-05-13T13:31:20Z
+closed: 2025-05-13T13:27:43Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["andrew0li", "mimowo", "tenzen-y"]
+mentioned: ["ahg-g", "andrew0li", "kannon92", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@andrew0li](https://github.com/andrew0li)
-- **Created**: 2025-05-07T18:36:45Z
-- **Updated**: 2025-05-13T13:31:20Z
-- **Closed**: 2025-05-13T13:27:43Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #5192: Webhook name collision causes cert problems
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -57,14 +58,16 @@ Is there extra configuration I need to do besides enabling the integration to us
 - Install tools: Helm
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-08T04:26:32Z
+- 2025-05-07T18:36:46Z · @andrew0li labels: added `kind/bug`
+
+### 2025-05-08T04:26:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2861711567)
 
 @andrew0li We have E2E testing in a real k8s cluster, and we do not see the errors.
 I guess your configuration does not seem correct. Could you check if the internal certmanagement is enabled (https://github.com/kubernetes-sigs/kueue/blob/9d2919ea7b682a9e22b185347d286fe7e82591d4/charts/kueue/values.yaml#L100-L101) and if kueue-controller-manager is running?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-08T07:08:56Z
+### 2025-05-08T07:08:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2862011497)
 
 > I'm using Kueue with LeaderWorkerSet and kept getting a webhook TLS error:
 
@@ -72,7 +75,7 @@ When does the error manifest, when creating LWS objects?
 
 Also, does it reject the creation or it is just logged, and one of the webhooks is skipped?
 
-### Comment by [@andrew0li](https://github.com/andrew0li) — 2025-05-11T19:01:38Z
+### 2025-05-11T19:01:38Z · @andrew0li commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2870052226)
 
 @tenzen-y @mimowo I've been trying to reproduce this but it seems like this only occurs when I try to deploy helm charts that deploy LWS as part of the chart. If I am creating LWS directly (through `controller-runtime`) the workload is admitted just fine. I have
 
@@ -89,7 +92,7 @@ Error: INSTALLATION FAILED: 1 error occurred:
 
 Since it seems like it'll be pretty difficult to reproduce on your sides, do you have any ideas of what I should look into? Any tips on cert management I can look into to debug this further myself?
 
-### Comment by [@andrew0li](https://github.com/andrew0li) — 2025-05-12T14:09:03Z
+### 2025-05-12T14:09:03Z · @andrew0li commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2872728373)
 
 @mimowo Doing some more investigation and when creating a plain LWS repeatedly I get the same flakiness issue where the apiserver seems to be confusing webhook servers/certs:
 
@@ -108,19 +111,19 @@ Error: 1 error occurred:
 	* Internal error occurred: failed calling webhook "vxleaderworkerset.kb.io": failed to call webhook: Post "https://lws-webhook-service.namespace.svc:443/validate-leaderworkerset-x-k8s-io-v1-leaderworkerset?timeout=10s": tls: failed to verify certificate: x509: certificate is valid for kueue-webhook-service.namespace.svc, not lws-webhook-service.namespace.svc
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-12T18:37:00Z
+### 2025-05-12T18:37:00Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2873621102)
 
 @andrew0li I'm not sure about this issue. 
 
 Let's start with a sanity check: Are you installing both controllers into the same namespace or different? I'm wondering maybe both controllers save their secrets in the same place. This could explain why it is flake - it is only a problem if both controllers concurrently (roughly at the same time) write / read the secret.
 
-### Comment by [@andrew0li](https://github.com/andrew0li) — 2025-05-12T18:44:36Z
+### 2025-05-12T18:44:36Z · @andrew0li commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2873639830)
 
 @mimowo I suspected the same. They are in the same namespace but I see two secrets, `lws-webhook-server-cert` and `kueue-webhook-server-cert` which makes sense because I have internal cert management enabled for both. I also checked the certs inside the secrets: they have the correct CAs and SANs (`kueue-ca` and `lws-ca` with different service names for SANs). I'm going to try a clean install with default as well.
 
 Also worth noting I tried using `cert-manager`, but I get "signed by unknown CA" errors when I setup a self-signed issuer and issue separate certs/add inject-ca-from annotation for both services.
 
-### Comment by [@andrew0li](https://github.com/andrew0li) — 2025-05-12T19:12:36Z
+### 2025-05-12T19:12:36Z · @andrew0li commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2873716427)
 
 Seems like its an issue with webhook cleanup when Kueue is uninstalled. I am able to reproduce this on a plain Kind install with 1 control plane/2 workers:
 
@@ -203,7 +206,7 @@ $ kubectl create -f out.yaml
 Error from server (InternalError): error when creating "out.yaml": Internal error occurred: failed calling webhook "mleaderworkerset.kb.io": failed to call webhook: Post "https://lws-webhook-service.system.svc:443/mutate-leaderworkerset-x-k8s-io-v1-leaderworkerset?timeout=10s": tls: failed to verify certificate: x509: certificate is valid for kueue-webhook-service.system.svc, not lws-webhook-service.system.svc
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-13T09:52:02Z
+### 2025-05-13T09:52:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2875806700)
 
 Ah, I suspect that because the two services are in the same namespace, then the endpoint picks up pods created by both services. This would explain flakiness due to load balancer. Check if you have only one entry here, as below, or two because the endpoints match both kueue and lws services.
 
@@ -213,7 +216,7 @@ NAME                    ENDPOINTS          AGE
 kueue-webhook-service   10.244.1.71:9443   15h
 ```
 
-### Comment by [@andrew0li](https://github.com/andrew0li) — 2025-05-13T13:20:14Z
+### 2025-05-13T13:20:14Z · @andrew0li commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2876498160)
 
 You are an absolute lifesaver @mimowo it looks like LWS service selector was not specific enough and was selecting both LWS and Kueue controllers:
 
@@ -232,7 +235,9 @@ Selector:                 control-plane=controller-manager
 
 In general are these controllers meant to live in separate namespaces? I'm trying to package an entire stack into one namespace so all my control plane components are in one namespace (i.e. easier for packages like Kueue to ignore just one or two namespaces), but should I split them up?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-13T13:27:56Z
+- 2025-05-13T13:27:43Z · @andrew0li closed this (completed)
+
+### 2025-05-13T13:27:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2876528788)
 
 > In general are these controllers meant to live in separate namespaces?
 
@@ -257,10 +262,14 @@ while `k get service/lws-webhook-service -nlws-system -oyaml` for 0.6.1:
     control-plane: controller-manager
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-13T13:31:18Z
+- 2025-05-13T13:30:18Z · @mimowo referenced in kubernetes-sigs/lws issue [#528](https://github.com/kubernetes-sigs/lws/issues/528)
+
+### 2025-05-13T13:31:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5192#issuecomment-2876541024)
 
 I have opened https://github.com/kubernetes-sigs/lws/issues/528 in LWS.
 cc @kannon92  @ahg-g 
 
 I think we can close it in Kueue.
 /close
+
+- 2025-05-22T07:50:49Z · @mimowo referenced in kubernetes-sigs/lws PR [#536](https://github.com/kubernetes-sigs/lws/pull/536)

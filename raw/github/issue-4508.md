@@ -1,31 +1,31 @@
-# Issue #4508: Flaky Test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering
-
-**Summary**: Flaky Test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4508
-
-**Last updated**: 2025-03-18T09:55:51Z
-
+---
+kind: issue
+number: 4508
+title: "Flaky Test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4508"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-06T02:21:27Z
+updated: 2025-03-18T09:55:51Z
+closed: 2025-03-18T09:55:51Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mbobrovskyi", "mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["andrewsykim", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4620]
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-06T02:21:27Z
-- **Updated**: 2025-03-18T09:55:51Z
-- **Closed**: 2025-03-18T09:55:51Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 16
+# Issue #4508: Flaky Test: TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Failed the `End To End TAS Suite: kindest/node:v1.31.1: [It] TopologyAwareScheduling for RayJob when Creating a RayJob Should place pods based on the ranks-ordering` in periodic CI
@@ -184,13 +184,15 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-tas-
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-06T08:06:46Z
+- 2025-03-06T02:21:27Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+
+### 2025-03-06T08:06:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2703103152)
 
 cc: @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T08:15:19Z
+### 2025-03-06T08:15:19Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2703119626)
 
 btw, the error log is truncated. I suppose one of the pods failed for some reason (and was replaced - this is why we had 5 pods). To investigate this one could follow steps similar to https://github.com/kubernetes-sigs/kueue/issues/4495. 
 
@@ -198,46 +200,56 @@ However, another improvement would be to increase the MaxLength for the output -
 
 I will open a dedicated issue for that.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T08:22:07Z
+- 2025-03-06T08:21:50Z · @mimowo referenced in issue [#4509](https://github.com/kubernetes-sigs/kueue/issues/4509)
+
+### 2025-03-06T08:22:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2703133228)
 
 Opened: https://github.com/kubernetes-sigs/kueue/issues/4509
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-06T09:52:38Z
+### 2025-03-06T09:52:38Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2703347453)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-06T09:58:16Z
+- 2025-03-06T09:52:40Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-03-06T09:58:16Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2703361528)
 
 This timeout again after the increase to 5 minutes...that's weird, we need to have better insight when it fails, agree
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T10:01:32Z
+### 2025-03-06T10:01:32Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2703369857)
 
 I think the key thing is that for some reason there was 5 pods, so probably one failed and was replaced. Try to identify the failed pod, then inspect its container logs, and logs of kubelet related to the pod (assuming the pod failure is the reason here).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-10T08:29:17Z
+### 2025-03-10T08:29:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2709782432)
 
 This seems like another occurrence, but on 0.10 branch: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-tas-release-0-10/1898862090471346176
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-10T10:12:51Z
+### 2025-03-10T10:12:51Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2710061174)
 
 Ack, actively investigating this
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-10T10:36:34Z
+- 2025-03-10T10:36:09Z · @mimowo referenced in PR [#4524](https://github.com/kubernetes-sigs/kueue/pull/4524)
+
+### 2025-03-10T10:36:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2710128128)
 
 fyi, one more: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4524/pull-kueue-test-e2e-tas-main/1899040138269298688. Seems quite often recently
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-13T09:57:28Z
+- 2025-03-13T00:23:01Z · @tenzen-y referenced in PR [#4566](https://github.com/kubernetes-sigs/kueue/pull/4566)
+
+### 2025-03-13T09:57:28Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2720652403)
 
 one more: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/4585/pull-kueue-test-e2e-tas-main/1900113461916995584
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-14T08:39:23Z
+- 2025-03-13T09:57:55Z · @mbobrovskyi referenced in PR [#4585](https://github.com/kubernetes-sigs/kueue/pull/4585)
+
+### 2025-03-14T08:39:23Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2724006587)
 
 For this one I think we might want to change the approach.
 This submitter job created by rayJob might be short lived and fall into the gap of interval.
 What if we check ray cluster nodes, but later verify rayJob status, that should change after the submitter is finished anyway.
 This could make it less flaky for tests while we still prove sanity of the RayJob with tas
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T10:23:11Z
+### 2025-03-14T10:23:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2724257298)
 
 I looked into the Ray failures too
 
@@ -326,15 +338,15 @@ So, I expect this is actually a bug / flake in KubeRay 1.2.2.
 
 cc @andrewsykim have you seen something like this? If so, is this fixed in 1.3.x?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T10:23:21Z
+### 2025-03-14T10:23:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2724257600)
 
 cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-14T10:27:31Z
+### 2025-03-14T10:27:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2724265229)
 
 Thank you for investigating this one. If this actually KubeRay side bug, we can skip this case until this fixes are shipped from KubeRay.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-14T14:32:14Z
+### 2025-03-14T14:32:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2724891340)
 
 > For this one I think we might want to change the approach.
 
@@ -342,7 +354,7 @@ I synced with @andrewsykim who says the issue looks "vaguely familiar", and ther
 
 cc @mszadkow
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-14T14:34:28Z
+### 2025-03-14T14:34:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4508#issuecomment-2724896976)
 
 > > For this one I think we might want to change the approach.
 > 
@@ -351,3 +363,7 @@ cc @mszadkow
 > cc [@mszadkow](https://github.com/mszadkow)
 
 Thank you for letting me know.
+
+- 2025-03-14T16:25:00Z · @mszadkow referenced in PR [#4620](https://github.com/kubernetes-sigs/kueue/pull/4620)
+- 2025-03-18T08:06:17Z · @mimowo referenced in issue [#4665](https://github.com/kubernetes-sigs/kueue/issues/4665)
+- 2025-03-18T09:55:51Z · @k8s-ci-robot closed this (completed)

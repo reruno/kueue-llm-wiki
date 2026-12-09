@@ -1,27 +1,31 @@
-# Issue #4558: Enable e2e testing  in a user opt-in namespace
-
-**Summary**: Enable e2e testing  in a user opt-in namespace
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4558
-
-**Last updated**: 2025-06-20T14:10:53Z
-
+---
+kind: issue
+number: 4558
+title: "Enable e2e testing  in a user opt-in namespace"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4558"
+state: closed
+state_reason: completed
+author: sohankunkerkar
+author_association: MEMBER
+created: 2025-03-11T14:31:01Z
+updated: 2025-06-20T14:10:53Z
+closed: 2025-06-20T14:10:53Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5647]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Created**: 2025-03-11T14:31:01Z
-- **Updated**: 2025-06-20T14:10:53Z
-- **Closed**: 2025-06-20T14:10:53Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 4
+# Issue #4558: Enable e2e testing  in a user opt-in namespace
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -31,36 +35,27 @@ Currently, Kueue’s e2e tests are hardcoded to run in the `kueue-system` namesp
 
 This change would enhance usability and adaptability of the e2e testing in the downstream forks.
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-03-11T14:31:29Z
+- 2025-03-11T14:31:01Z · @sohankunkerkar labels: added `kind/cleanup`
+
+### 2025-03-11T14:31:29Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4558#issuecomment-2714541873)
 
 /assign sohankunkerkar
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-11T14:37:20Z
+- 2025-03-11T14:31:31Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2025-03-11T14:37:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4558#issuecomment-2714566842)
 
 +1, you can also consider using the customconfigs suite for that, if the main one is problematic.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-09T14:50:16Z
+- 2025-06-09T14:50:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4558#issuecomment-2956029733)
+- 2025-06-09T14:50:19Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-06-09T16:14:04Z
+### 2025-06-09T16:14:04Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4558#issuecomment-2956258205)
 
 /remove-lifecycle stale
+
+- 2025-06-09T16:14:07Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-06-14T00:35:27Z · @sohankunkerkar referenced in PR [#5647](https://github.com/kubernetes-sigs/kueue/pull/5647)
+- 2025-06-20T14:10:54Z · @k8s-ci-robot closed this (completed)

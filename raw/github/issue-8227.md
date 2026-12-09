@@ -1,31 +1,31 @@
-# Issue #8227: MultiKueueCluster unable to connect to a cluster
-
-**Summary**: MultiKueueCluster unable to connect to a cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8227
-
-**Last updated**: 2025-12-17T21:00:45Z
-
+---
+kind: issue
+number: 8227
+title: "MultiKueueCluster unable to connect to a cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8227"
+state: closed
+state_reason: completed
+author: "Smuger"
+author_association: CONTRIBUTOR
+created: 2025-12-12T22:10:57Z
+updated: 2025-12-17T21:00:45Z
+closed: 2025-12-17T21:00:45Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["hdp617", "kshalot", "mimowo", "mszadkow", "Smuger"]
+mentioned: ["hdp617", "kshalot", "mimowo", "mszadkow", "smuger"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 17
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Smuger](https://github.com/Smuger)
-- **Created**: 2025-12-12T22:10:57Z
-- **Updated**: 2025-12-17T21:00:45Z
-- **Closed**: 2025-12-17T21:00:45Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 17
+# Issue #8227: MultiKueueCluster unable to connect to a cluster
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -146,21 +146,23 @@ fleet-clusterinventory-namespace = "kueue-system"
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-15T06:57:24Z
+- 2025-12-12T22:10:58Z · @Smuger labels: added `kind/bug`
+
+### 2025-12-15T06:57:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3653824861)
 
 cc @hdp617 @mszadkow  ptal
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-15T06:59:33Z
+### 2025-12-15T06:59:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3653838525)
 
 `panic: runtime error: invalid memory address or nil pointer dereference [recovered]` seeing this you are probably missing also configuration in the Kueue's configMap. @hdp617 has some example how to do it for GKE. The null pointer exception itself is solved here: https://github.com/kubernetes-sigs/kueue/pull/8071.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-12-15T10:40:30Z
+### 2025-12-15T10:40:30Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3654949875)
 
 Yes @mimowo is right, the issue you are seeing is due to lack of CredentialProvider configuration in MK config.
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-12-15T15:38:33Z
+### 2025-12-15T15:38:33Z · @Smuger commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3656311719)
 
 Thanks @mimowo and @mszadkow for your help
 
@@ -264,7 +266,7 @@ when I run `/plugins/gcp-auth-plugin` via exec -it I get a token
 
 I'm aware that this is a Kueue repo and not a GKE support channel, so if this is out of scope please do let me know and I'll to try to debug it further on my own
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-15T15:50:11Z
+### 2025-12-15T15:50:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3656362743)
 
 I don't know at this moment where is the problem. 
 
@@ -274,13 +276,13 @@ I'm pretty sure @hdp617 will have some insights as he configured it working e2e 
 
 In any case it is ok to seek help both in Kueue repo as well as in GKE support for issues where it is unclear which layer is at fault.
 
-### Comment by [@hdp617](https://github.com/hdp617) — 2025-12-15T17:24:14Z
+### 2025-12-15T17:24:14Z · @hdp617 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3656793013)
 
 @Smuger I see that the plugin works locally but fails in the MultiKueue environement. This suggests that the manager cluster lacks the permissions to use Workload Identity to authenticate to the worker clusters.
 
 Could you try adding the following IAM [policy bindings](https://github.com/GoogleCloudPlatform/gke-fleet-management/tree/feat/multikueue-clusterprofile/multikueue-clusterprofile#add-iam-policy-bindings)?
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-12-15T18:35:54Z
+### 2025-12-15T18:35:54Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3657053024)
 
 Hi @hdp617 
 Thanks for your response
@@ -305,7 +307,7 @@ failed to get server groups: unknown
 ```
 in kueue-controller-manager
 
-### Comment by [@hdp617](https://github.com/hdp617) — 2025-12-15T19:16:26Z
+### 2025-12-15T19:16:26Z · @hdp617 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3657193856)
 
 @Smuger Thanks for your patience when we're polishing the documentation for this feature!
 
@@ -313,7 +315,7 @@ It's unclear to me what the problem is as your setup looks good to me. A few que
 * How did you add your worker clusters to the Fleet?
 * What is the worker cluster's workload pool? You can check it with `gcloud container clusters describe n-r-training-cluster-us-w4 --location europe-west4 --format="value(workloadIdentityConfig.workloadPool)"`. If it's not `<PROJECT_ID>.svc.id.goog`, it might be using the legacy identity pool. You can adjust the IAM policy bindings with the correct identity pool.
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-12-15T20:26:07Z
+### 2025-12-15T20:26:07Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3657450784)
 
 @hdp617 
 
@@ -369,11 +371,11 @@ gcloud container clusters describe n-r-training-cluster-us-e4 --location us-east
 <project-name>.svc.id.goog
 ```
 
-### Comment by [@hdp617](https://github.com/hdp617) — 2025-12-15T21:15:37Z
+### 2025-12-15T21:15:37Z · @hdp617 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3657639511)
 
 Thanks for sharing! I'll try to reproduce it and get back to you. In the mean time, I used [this](https://github.com/GoogleCloudPlatform/gke-fleet-management/blob/feat/multikueue-clusterprofile/multikueue-clusterprofile/1-infrastructure/main.tf) GKE cluster setup when testing MultiKueue with ClusterProfile and Fleet if it's helpful.
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2025-12-17T15:20:24Z
+### 2025-12-17T15:20:24Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3665834930)
 
 Hey @Smuger!
 
@@ -383,7 +385,7 @@ Can you check whether that's the case?
 
 cc @hdp617
 
-### Comment by [@hdp617](https://github.com/hdp617) — 2025-12-17T15:31:37Z
+### 2025-12-17T15:31:37Z · @hdp617 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3665892293)
 
 > Hey [@Smuger](https://github.com/Smuger)!
 > 
@@ -395,7 +397,7 @@ cc @hdp617
 
 Ah, it makes sense. I have `disable_on_destroy = false` for GCP APIs so that's why I haven't been able to reproduce this.
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-12-17T15:51:42Z
+### 2025-12-17T15:51:42Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3665981251)
 
 Thanks for the suggestion @kshalot 
 
@@ -411,7 +413,7 @@ Here is some more config that's on both of them:
 
 cc @hdp617
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2025-12-17T15:59:44Z
+### 2025-12-17T15:59:44Z · @kshalot commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3666012832)
 
 I'm pretty sure those are different things - I'm talking about the **Connect Gateway API** (note the "Connect" part), which is part of the GKE Fleet management.
 
@@ -419,7 +421,7 @@ The "Gateway API" in cluster details is the data plane gateway API (I think this
 
 So just to confirm - is the Connect Gateway API enabled in GCP? For clarity, here are the docs on how to enable this - https://docs.cloud.google.com/endpoints/docs/openapi/enable-api.
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-12-17T16:12:02Z
+### 2025-12-17T16:12:02Z · @Smuger commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3666077818)
 
 @kshalot 
 
@@ -431,7 +433,7 @@ You are right! my **[connectgateway.googleapis.com](https://console.cloud.google
 
 I'm applying the change right now
 
-### Comment by [@Smuger](https://github.com/Smuger) — 2025-12-17T16:21:14Z
+### 2025-12-17T16:21:14Z · @Smuger commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3666125078)
 
 I can confirm that disabled [http://connectgateway.googleapis.com/](https://console.cloud.google.com/apis/library/connectgateway.googleapis.com) was the problem
 
@@ -446,6 +448,9 @@ Thank you so much @hdp617 and @kshalot for your help! I really appreciate it
 
 Sorry for bothering you with such a silly mistake
 
-### Comment by [@hdp617](https://github.com/hdp617) — 2025-12-17T16:29:26Z
+### 2025-12-17T16:29:26Z · @hdp617 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8227#issuecomment-3666158838)
 
 Thanks for confirming. And this is not a silly mistake at all. I'll make sure this is documented in our docs and examples.
+
+- 2025-12-17T16:49:25Z · @kshalot referenced in GoogleCloudPlatform/gke-fleet-management PR [#108](https://github.com/GoogleCloudPlatform/gke-fleet-management/pull/108)
+- 2025-12-17T21:00:46Z · @Smuger closed this (completed)

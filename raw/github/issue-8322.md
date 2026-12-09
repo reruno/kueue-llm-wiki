@@ -1,23 +1,29 @@
-# Issue #8322: Workload priority class value changes are not reconciled
-
-**Summary**: Workload priority class value changes are not reconciled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8322
-
-**Last updated**: 2026-01-09T04:45:39Z
-
+---
+kind: issue
+number: 8322
+title: "Workload priority class value changes are not reconciled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8322"
+state: closed
+state_reason: completed
+author: olekzabl
+author_association: MEMBER
+created: 2025-12-18T11:17:52Z
+updated: 2026-01-09T04:45:39Z
+closed: 2026-01-09T04:45:39Z
+labels: ["kind/bug", "priority/important-longterm"]
+milestone: null
+assignees: ["ASverdlov"]
+participants: ["ASverdlov", "mimowo", "olekzabl"]
+mentioned: ["mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8442]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@olekzabl](https://github.com/olekzabl)
-- **Created**: 2025-12-18T11:17:52Z
-- **Updated**: 2026-01-09T04:45:39Z
-- **Closed**: 2026-01-09T04:45:39Z
-- **Labels**: `kind/bug`, `priority/important-longterm`
-- **Assignees**: [@ASverdlov](https://github.com/ASverdlov)
-- **Comments**: 3
+# Issue #8322: Workload priority class value changes are not reconciled
 
 ## Description
 
@@ -40,19 +46,28 @@ Real repro: run [this script](https://github.com/olekzabl/kueue/blob/repro-8322/
   job-repro-job-2-5004d   repro-cq      2000
   ```
 
-## Discussion
+## Timeline
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-12-18T11:26:45Z
+- 2025-12-18T11:17:53Z · @olekzabl labels: added `kind/bug`
+- 2025-12-18T11:22:28Z · @olekzabl changed the title from "Workload priority class changes are not reconciled"
+
+### 2025-12-18T11:26:45Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8322#issuecomment-3669831236)
 
 CC @mwielgus - do you have opinion on what priority this deserves?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:30:26Z
+### 2025-12-19T08:30:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8322#issuecomment-3674090598)
 
 /priority important-longterm
 tentatively
 
-### Comment by [@ASverdlov](https://github.com/ASverdlov) — 2026-01-03T17:45:36Z
+- 2025-12-19T08:30:29Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2026-01-03T17:45:36Z · @ASverdlov commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8322#issuecomment-3707234429)
 
 Hi folks! I'd like to work on this issue if you don't mind.
 
 /assign
+
+- 2026-01-03T17:45:39Z · @k8s-ci-robot assigned @ASverdlov
+- 2026-01-05T22:07:53Z · @ASverdlov referenced in PR [#8442](https://github.com/kubernetes-sigs/kueue/pull/8442)
+- 2026-01-09T04:45:40Z · @k8s-ci-robot closed this (completed)

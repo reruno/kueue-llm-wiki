@@ -1,31 +1,31 @@
-# Issue #4003: Flaky Test: Multikueue no GC Should remove the worker's workload when AC is rejected (from ready)
-
-**Summary**: Flaky Test: Multikueue no GC Should remove the worker's workload when AC is rejected (from ready)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4003
-
-**Last updated**: 2025-01-20T07:31:22Z
-
+---
+kind: issue
+number: 4003
+title: "Flaky Test: Multikueue no GC Should remove the worker's workload when AC is rejected (from ready)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4003"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-01-20T05:54:15Z
+updated: 2025-01-20T07:31:22Z
+closed: 2025-01-20T06:36:47Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-01-20T05:54:15Z
-- **Updated**: 2025-01-20T07:31:22Z
-- **Closed**: 2025-01-20T06:36:47Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #4003: Flaky Test: Multikueue no GC Should remove the worker's workload when AC is rejected (from ready)
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -64,9 +64,11 @@ Always succeeded
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-20T05:57:46Z
+- 2025-01-20T05:54:15Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-01-20T05:57:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4003#issuecomment-2601434875)
 
 This case was added in https://github.com/kubernetes-sigs/kueue/pull/3938.
 @mszadkow Could you investigate this?
@@ -74,11 +76,13 @@ This case was added in https://github.com/kubernetes-sigs/kueue/pull/3938.
 This might affect on today's release schedule.
 cc: @mimowo
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-20T05:57:55Z
+### 2025-01-20T05:57:55Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4003#issuecomment-2601435037)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-20T06:25:46Z
+- 2025-01-20T05:57:58Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-01-20T06:25:46Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4003#issuecomment-2601468903)
 
 This is a new test failing added recently https://github.com/kubernetes-sigs/kueue/pull/3938 and it has not been cherry-picked yet, so should not interfer with the release branches.
 
@@ -86,7 +90,9 @@ As for the main I think the flake demonstrates that actually the issue https://g
 
 Rollback of the PR will fix the flake and we will re add the test once the underlying issue is fixed.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-20T06:36:43Z
+- 2025-01-20T06:26:58Z · @mimowo referenced in issue [#3841](https://github.com/kubernetes-sigs/kueue/issues/3841)
+
+### 2025-01-20T06:36:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4003#issuecomment-2601482454)
 
 > This is a new test failing added recently [#3938](https://github.com/kubernetes-sigs/kueue/pull/3938) and it has not been cherry-picked yet, so should not interfer with the release branches.
 > 
@@ -97,29 +103,11 @@ Rollback of the PR will fix the flake and we will re add the test once the under
 That sounds great to me. Let me close this for now.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-01-20T06:36:48Z
+- 2025-01-20T06:36:47Z · @k8s-ci-robot closed this (completed)
+- 2025-01-20T06:36:48Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4003#issuecomment-2601482558)
+- 2025-01-20T07:26:41Z · @mszadkow referenced in PR [#4005](https://github.com/kubernetes-sigs/kueue/pull/4005)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4003#issuecomment-2601482454):
-
->> This is a new test failing added recently [#3938](https://github.com/kubernetes-sigs/kueue/pull/3938) and it has not been cherry-picked yet, so should not interfer with the release branches.
->> 
->> As for the main I think the flake demonstrates that actually the issue [#3841](https://github.com/kubernetes-sigs/kueue/issues/3841) exists. I want to reopen the issue and rollback the PR adding the test.
->> 
->> Rollback of the PR will fix the flake and we will re add the test once the underlying issue is fixed.
->
->That sounds great to me. Let me close this for now.
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-01-20T07:31:21Z
+### 2025-01-20T07:31:21Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4003#issuecomment-2601621057)
 
 Revert PR
 https://github.com/kubernetes-sigs/kueue/pull/4005

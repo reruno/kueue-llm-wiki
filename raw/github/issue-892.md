@@ -1,27 +1,31 @@
-# Issue #892: KUBERNETES_CLUSTER_DOMAIN in helm chart
-
-**Summary**: KUBERNETES_CLUSTER_DOMAIN in helm chart
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/892
-
-**Last updated**: 2023-06-29T17:23:39Z
-
+---
+kind: issue
+number: 892
+title: "KUBERNETES_CLUSTER_DOMAIN in helm chart"
+url: "https://github.com/kubernetes-sigs/kueue/issues/892"
+state: closed
+state_reason: completed
+author: rptaylor
+author_association: CONTRIBUTOR
+created: 2023-06-22T19:53:46Z
+updated: 2023-06-29T17:23:39Z
+closed: 2023-06-29T17:23:39Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["stuton"]
+participants: ["rptaylor", "stuton"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [896]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@rptaylor](https://github.com/rptaylor)
-- **Created**: 2023-06-22T19:53:46Z
-- **Updated**: 2023-06-29T17:23:39Z
-- **Closed**: 2023-06-29T17:23:39Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@stuton](https://github.com/stuton)
-- **Comments**: 1
+# Issue #892: KUBERNETES_CLUSTER_DOMAIN in helm chart
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 `kubernetesClusterDomain` is a configurable value in the helm chart. It sets a [dns name for the certmanager certificate](https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/templates/certmanager/certificate.yaml#L18) which makes sense but it also sets KUBERNETES_CLUSTER_DOMAIN [here](https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/templates/manager/manager.yaml#L29)  and [here](https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/templates/manager/manager.yaml#L67).
 
@@ -34,8 +38,14 @@ Also the YAML manifest does not have it
 https://github.com/kubernetes-sigs/kueue/releases/download/v0.3.2/manifests.yaml
 so it seems like kueue could behave differently if installed via Helm vs YAML?
 
-## Discussion
+## Timeline
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-06-23T11:04:00Z
+- 2023-06-22T19:53:46Z · @rptaylor labels: added `kind/cleanup`
+- 2023-06-23T11:03:02Z · @stuton referenced in PR [#896](https://github.com/kubernetes-sigs/kueue/pull/896)
+
+### 2023-06-23T11:04:00Z · @stuton commented · [link](https://github.com/kubernetes-sigs/kueue/issues/892#issuecomment-1604116499)
 
 /assign
+
+- 2023-06-23T11:04:01Z · @k8s-ci-robot assigned @stuton
+- 2023-06-29T17:23:40Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #4744: Flaky Test: End To End Suite: LeaderWorkerSet created with WorkloadPriorityClass should allow to update the PodTemplate in LeaderWorkerSet
-
-**Summary**: Flaky Test: End To End Suite: LeaderWorkerSet created with WorkloadPriorityClass should allow to update the PodTemplate in LeaderWorkerSet
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4744
-
-**Last updated**: 2025-03-21T14:14:33Z
-
+---
+kind: issue
+number: 4744
+title: "Flaky Test: End To End Suite: LeaderWorkerSet created with WorkloadPriorityClass should allow to update the PodTemplate in LeaderWorkerSet"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4744"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-03-21T13:39:20Z
+updated: 2025-03-21T14:14:33Z
+closed: 2025-03-21T14:14:33Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4746]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-03-21T13:39:20Z
-- **Updated**: 2025-03-21T14:14:33Z
-- **Closed**: 2025-03-21T14:14:33Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #4744: Flaky Test: End To End Suite: LeaderWorkerSet created with WorkloadPriorityClass should allow to update the PodTemplate in LeaderWorkerSet
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -64,12 +64,19 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T13:42:58Z
+- 2025-03-21T13:39:20Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2025-03-21T13:42:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4744#issuecomment-2743408034)
 
 Let;s use LongTimeout here
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-03-21T13:45:57Z
+### 2025-03-21T13:45:57Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4744#issuecomment-2743415291)
 
 /assign
+
+- 2025-03-21T13:45:59Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-03-21T13:47:17Z · @mbobrovskyi referenced in PR [#4745](https://github.com/kubernetes-sigs/kueue/pull/4745)
+- 2025-03-21T13:49:45Z · @mbobrovskyi referenced in PR [#4746](https://github.com/kubernetes-sigs/kueue/pull/4746)
+- 2025-03-21T14:14:34Z · @k8s-ci-robot closed this (completed)

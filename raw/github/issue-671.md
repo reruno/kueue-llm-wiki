@@ -1,31 +1,31 @@
-# Issue #671: Docs on installing kueue from main branch fails on Zsh Terminals
-
-**Summary**: Docs on installing kueue from main branch fails on Zsh Terminals
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/671
-
-**Last updated**: 2023-04-04T12:29:55Z
-
+---
+kind: issue
+number: 671
+title: "Docs on installing kueue from main branch fails on Zsh Terminals"
+url: "https://github.com/kubernetes-sigs/kueue/issues/671"
+state: closed
+state_reason: completed
+author: moficodes
+author_association: MEMBER
+created: 2023-04-03T17:17:31Z
+updated: 2023-04-04T12:29:55Z
+closed: 2023-04-04T12:29:55Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["moficodes"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [673]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@moficodes](https://github.com/moficodes)
-- **Created**: 2023-04-03T17:17:31Z
-- **Updated**: 2023-04-04T12:29:55Z
-- **Closed**: 2023-04-04T12:29:55Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #671: Docs on installing kueue from main branch fails on Zsh Terminals
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -50,3 +50,9 @@ Install Kueue on the k8s cluster.
 Any zsh terminal.
 
 Adding the url in `""` would fix this.
+
+## Timeline
+
+- 2023-04-03T17:17:31Z · @moficodes labels: added `kind/bug`
+- 2023-04-03T19:35:44Z · @moficodes referenced in PR [#673](https://github.com/kubernetes-sigs/kueue/pull/673)
+- 2023-04-04T12:29:56Z · @k8s-ci-robot closed this (completed)

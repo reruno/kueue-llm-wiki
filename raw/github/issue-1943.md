@@ -1,31 +1,31 @@
-# Issue #1943: Flaky integration test for RayJob
-
-**Summary**: Flaky integration test for RayJob
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1943
-
-**Last updated**: 2024-06-25T20:46:16Z
-
+---
+kind: issue
+number: 1943
+title: "Flaky integration test for RayJob"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1943"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-04-03T18:36:39Z
+updated: 2024-06-25T20:46:16Z
+closed: 2024-06-25T20:46:14Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1951]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-04-03T18:36:39Z
-- **Updated**: 2024-06-25T20:46:16Z
-- **Closed**: 2024-06-25T20:46:14Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 5
+# Issue #1943: Flaky integration test for RayJob
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -65,48 +65,32 @@ But it's worth investigating if something else could be going on.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-03T18:37:03Z
+- 2024-04-03T18:36:39Z · @alculquicondor labels: added `kind/bug`
+- 2024-04-03T18:36:58Z · @alculquicondor referenced in PR [#1777](https://github.com/kubernetes-sigs/kueue/pull/1777)
+
+### 2024-04-03T18:37:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1943#issuecomment-2035325503)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-04-08T05:21:28Z
+- 2024-04-03T18:37:05Z · @k8s-ci-robot assigned @trasc
+- 2024-04-05T15:01:32Z · @trasc referenced in PR [#1951](https://github.com/kubernetes-sigs/kueue/pull/1951)
+- 2024-04-05T16:59:46Z · @k8s-ci-robot closed this (completed)
+
+### 2024-04-08T05:21:28Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1943#issuecomment-2041886070)
 
 /reopen
 In case we see it again. 
 https://github.com/kubernetes-sigs/kueue/pull/1951#issuecomment-2040260375
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-08T05:23:13Z
+- 2024-04-08T05:23:12Z · @k8s-ci-robot reopened this
+- 2024-04-08T05:23:13Z · @k8s-ci-robot (bot): @trasc: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1943#issuecomment-2041887660)
 
-@trasc: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1943#issuecomment-2041887606):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T20:46:11Z
+### 2024-06-25T20:46:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1943#issuecomment-2189938246)
 
 It looks like we haven't seen this again
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T20:46:15Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1943#issuecomment-2189938246):
-
->It looks like we haven't seen this again
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-25T20:46:14Z · @k8s-ci-robot closed this (completed)
+- 2024-06-25T20:46:15Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1943#issuecomment-2189938316)

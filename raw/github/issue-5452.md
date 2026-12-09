@@ -1,31 +1,31 @@
-# Issue #5452: MultiKueue: Orphaned Pods Remain After Job Completion or Deletion in Manager Cluster
-
-**Summary**: MultiKueue: Orphaned Pods Remain After Job Completion or Deletion in Manager Cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5452
-
-**Last updated**: 2025-06-10T16:18:28Z
-
+---
+kind: issue
+number: 5452
+title: "MultiKueue: Orphaned Pods Remain After Job Completion or Deletion in Manager Cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5452"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-06-02T20:16:07Z
+updated: 2025-06-10T16:18:28Z
+closed: 2025-06-10T16:18:28Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mimowo"]
+mentioned: ["ichekrygin", "mszadkow", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5484]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-06-02T20:16:07Z
-- **Updated**: 2025-06-10T16:18:28Z
-- **Closed**: 2025-06-10T16:18:28Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #5452: MultiKueue: Orphaned Pods Remain After Job Completion or Deletion in Manager Cluster
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -60,9 +60,11 @@ Repro for Job update: involve the same steps 1 and 2:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-02T20:24:10Z
+- 2025-06-02T20:16:08Z · @ichekrygin labels: added `kind/bug`
+
+### 2025-06-02T20:24:10Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5452#issuecomment-2932362254)
 
 A possible cause might be the Delete call in:
 
@@ -82,7 +84,7 @@ remoteClient.Delete(ctx, &job, client.PropagationPolicy(metav1.DeletePropagation
 With this change, orphaned pods were properly cleaned up after the Job deletion.
 Might be worth considering this addition to ensure expected garbage collection behavior.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-03T06:53:27Z
+### 2025-06-03T06:53:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5452#issuecomment-2933769933)
 
 Thank you for reporting 👍 
 
@@ -95,3 +97,6 @@ This looks to me as a proper fix. Looking at the comment in the k8s code referen
 @ichekrygin would you like to submit a PR? 
 
 cc  @mszadkow @mwysokin
+
+- 2025-06-03T16:14:32Z · @ichekrygin referenced in PR [#5484](https://github.com/kubernetes-sigs/kueue/pull/5484)
+- 2025-06-10T16:18:28Z · @k8s-ci-robot closed this (completed)

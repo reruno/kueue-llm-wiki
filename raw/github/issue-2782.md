@@ -1,23 +1,29 @@
-# Issue #2782: shell-check errors introduced in kjobctl PRs break PR builds
-
-**Summary**: shell-check errors introduced in kjobctl PRs break PR builds
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2782
-
-**Last updated**: 2024-08-06T17:12:52Z
-
+---
+kind: issue
+number: 2782
+title: "shell-check errors introduced in kjobctl PRs break PR builds"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2782"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-08-06T16:03:16Z
+updated: 2024-08-06T17:12:52Z
+closed: 2024-08-06T17:12:52Z
+labels: []
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2784]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-08-06T16:03:16Z
-- **Updated**: 2024-08-06T17:12:52Z
-- **Closed**: 2024-08-06T17:12:52Z
-- **Labels**: _none_
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #2782: shell-check errors introduced in kjobctl PRs break PR builds
 
 ## Description
 
@@ -32,8 +38,13 @@ The idea for fix is:
 - exclude kjobctl from `pull-kueue-verify-main`
 - add a dedicated step during kjobctl to verify shell-check (and potentially other stuff checked in `pull-kueue-verify-main`)
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-08-06T16:03:26Z
+### 2024-08-06T16:03:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2782#issuecomment-2271640517)
 
 /assign @mbobrovskyi
+
+- 2024-08-06T16:03:28Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-08-06T16:04:37Z · @mimowo referenced in kubernetes/test-infra PR [#33237](https://github.com/kubernetes/test-infra/pull/33237)
+- 2024-08-06T16:28:45Z · @mbobrovskyi referenced in PR [#2784](https://github.com/kubernetes-sigs/kueue/pull/2784)
+- 2024-08-06T17:12:52Z · @k8s-ci-robot closed this (completed)

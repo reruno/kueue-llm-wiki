@@ -1,30 +1,31 @@
-# Issue #8733: [Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy
-
-**Summary**: [Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8733
-
-**Last updated**: 2026-01-30T08:26:00Z
-
+---
+kind: issue
+number: 8733
+title: "[Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8733"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-01-22T05:01:03Z
+updated: 2026-01-30T08:26:00Z
+closed: 2026-01-30T08:25:59Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mbobrovskyi", "mimowo", "mykysha", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "mykysha", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8862]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-01-22T05:01:03Z
-- **Updated**: 2026-01-30T08:26:00Z
-- **Closed**: 2026-01-30T08:25:59Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 11
+# Issue #8733: [Flaky E2E] LeaderWorkerSet integration when LeaderWorkerSet created should allow to scale down LeaderReadyStartupPolicy
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -1067,13 +1068,20 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-22T09:51:26Z
+- 2026-01-22T05:01:05Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-01-22T05:01:06Z · @k8s-ci-robot labels: added `kind/flake`
+- 2026-01-22T05:01:18Z · @mbobrovskyi referenced in PR [#8732](https://github.com/kubernetes-sigs/kueue/pull/8732)
+
+### 2026-01-22T09:51:26Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3783497657)
 
 /assign @mykysha
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T14:56:46Z
+- 2026-01-22T09:51:29Z · @k8s-ci-robot assigned @mykysha
+- 2026-01-23T08:12:37Z · @mimowo referenced in issue [#8752](https://github.com/kubernetes-sigs/kueue/issues/8752)
+
+### 2026-01-26T14:56:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3800018774)
 
 Interesting so the deletion of the leader Pod `lws-e2e-kxs58/lws-1` (UID: `2e00ca28-c0a8-4163-b2eb-401eb3e28ada") is stuck due to the finalizer: `foregroundDeletion` - this is the core finalizer indicating the k8s GC is waiting for the children to be deleted fist. 
 
@@ -1083,7 +1091,7 @@ In this case the child is StatefulSet for leaders, and it matches the LWS code p
 ```
 so now the question is why the StatefulSet couldn't get deleted.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T14:59:08Z
+### 2026-01-26T14:59:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3800029452)
 
 Why thing which stands out is this log in the [kube-controller-manager](https://storage.googleapis.com/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8732/pull-kueue-test-e2e-main-1-33/2014193502698606592/artifacts/run-test-e2e-singlecluster-1.33.7/kind-control-plane/pods/kube-system_kube-controller-manager-kind-control-plane_8a1398db1ff4f808bf4f65fdd17efddf/kube-controller-manager/0.log) logs:
 
@@ -1092,11 +1100,11 @@ Why thing which stands out is this log in the [kube-controller-manager](https://
 ```
 This suggests there might be a bug in our statefulset_webhook when we call owner traversal. If the owner is already deleted this would return error. I think we should call the owner traversal only on the first attempts.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T14:59:23Z
+### 2026-01-26T14:59:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3800030645)
 
 cc @mbobrovskyi @sohankunkerkar who may have some ideas here
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-26T18:00:30Z
+### 2026-01-26T18:00:30Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3800922128)
 
 I spent some time tracing through the code to understand what’s happening here. When GC tries to delete the `StatefulSet`, Kubernetes first updates it to set a `DeletionTimestamp`, and that update gets intercepted by Kueue’s mutating webhook. The webhook ends up calling `WorkloadShouldBeSuspended()`, which walks the owner chain via `FindAncestorJobManagedByKueue()`. At that point, the parent Pod has already been deleted, so the GET fails with a NotFound error and the webhook blocks GC.
 
@@ -1104,7 +1112,7 @@ One thought is to short-circuit this earlier: if an object already has a `Deleti
 
 It might also be worth making the owner traversal a bit more defensive by handling `NotFound` gracefully and stopping the walk if an owner is already gone. That wouldn’t change the core behavior here, but could help avoid similar edge cases in other call paths.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T18:09:44Z
+### 2026-01-26T18:09:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3800972167)
 
 > It might also be worth making the owner traversal a bit more defensive by handling NotFound gracefully and stopping the walk if an owner is already gone. That wouldn’t change the core behavior here, but could help avoid similar edge cases in other call paths
 
@@ -1112,10 +1120,9 @@ I was thinking about it, but I think it could actually generate wrong results in
 
 Also skipping suspend on deleteTimestamp might be tricky. A terminating Hob may stilll be creating Pods. I know this is unlikely. so it might be pragmati. fix.
 
-
 Stilll I think short circuit if the SuspendedByParent annotation is already present sounds reasonable to me.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-26T18:17:52Z
+### 2026-01-26T18:17:52Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3801022968)
 
 > > It might also be worth making the owner traversal a bit more defensive by handling NotFound gracefully and stopping the walk if an owner is already gone. That wouldn’t change the core behavior here, but could help avoid similar edge cases in other call paths
 > 
@@ -1129,7 +1136,10 @@ Thanks for the inputs. The informer ordering issue with `NotFound` handling make
                                                                                                                                                                              
  So, the `SuspendedByParentAnnotation` check seems like the cleanest approach since it only skips objects that were definitely already processed.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-27T16:12:56Z
+- 2026-01-27T05:51:05Z · @tenzen-y referenced in PR [#8794](https://github.com/kubernetes-sigs/kueue/pull/8794)
+- 2026-01-27T13:31:57Z · @mimowo referenced in issue [#8819](https://github.com/kubernetes-sigs/kueue/issues/8819)
+
+### 2026-01-27T16:12:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3806099402)
 
 I’m wondering: is there a race condition here? 
 
@@ -1139,28 +1149,19 @@ https://github.com/kubernetes-sigs/kueue/blob/4888792ce5767d9a2ffba71dec79126d5e
 
 If yes, I think https://github.com/kubernetes-sigs/kueue/pull/3912 should fix it.
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2026-01-27T16:15:27Z
+### 2026-01-27T16:15:27Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3806111944)
 
 Taking a look at the moment, if focus is used in tests, the problem is easily replicated locally, so no need for an experiment PR. Let me try to test with and without the featuregate.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-30T08:25:53Z
+- 2026-01-28T14:24:11Z · @mimowo referenced in PR [#8857](https://github.com/kubernetes-sigs/kueue/pull/8857)
+- 2026-01-28T15:28:29Z · @mimowo referenced in PR [#8859](https://github.com/kubernetes-sigs/kueue/pull/8859)
+- 2026-01-30T08:25:41Z · @mbobrovskyi referenced in PR [#8862](https://github.com/kubernetes-sigs/kueue/pull/8862)
+
+### 2026-01-30T08:25:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3822484768)
 
 /close
 
 Due to fixed by https://github.com/kubernetes-sigs/kueue/pull/8862.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-30T08:25:59Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3822484768):
-
->/close
->
->Due to fixed by https://github.com/kubernetes-sigs/kueue/pull/8862.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-30T08:25:59Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8733#issuecomment-3822485153)
+- 2026-01-30T08:25:59Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #3720: TAS: resource flavor tolerations are not considered during scheduling
-
-**Summary**: TAS: resource flavor tolerations are not considered during scheduling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3720
-
-**Last updated**: 2024-12-03T15:23:09Z
-
+---
+kind: issue
+number: 3720
+title: "TAS: resource flavor tolerations are not considered during scheduling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3720"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-12-03T12:39:30Z
+updated: 2024-12-03T15:23:09Z
+closed: 2024-12-03T15:23:09Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: ["mimowo", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3723]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-03T12:39:30Z
-- **Updated**: 2024-12-03T15:23:09Z
-- **Closed**: 2024-12-03T15:23:09Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 1
+# Issue #3720: TAS: resource flavor tolerations are not considered during scheduling
 
 ## Description
 
@@ -45,9 +51,16 @@ Issue: the workload is not scheduled.
 
 We have an analogous issue for regular Kueue, but I suggest to handle separately as (1) the fix is in different place, (2) the issue in core Kueue is longer so potentially requires more discussion
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-03T12:39:48Z
+- 2024-12-03T12:39:30Z · @mimowo labels: added `kind/bug`
+
+### 2024-12-03T12:39:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3720#issuecomment-2514454307)
 
 /assign @mimowo 
 cc @PBundyra @tenzen-y
+
+- 2024-12-03T12:39:51Z · @k8s-ci-robot assigned @mimowo
+- 2024-12-03T13:27:35Z · @mimowo referenced in issue [#3721](https://github.com/kubernetes-sigs/kueue/issues/3721)
+- 2024-12-03T14:12:45Z · @mimowo referenced in PR [#3723](https://github.com/kubernetes-sigs/kueue/pull/3723)
+- 2024-12-03T15:23:09Z · @k8s-ci-robot closed this (completed)

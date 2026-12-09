@@ -1,23 +1,29 @@
-# Issue #1176: A mechanism for admin to requeue a Job after some time
-
-**Summary**: A mechanism for admin to requeue a Job after some time
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1176
-
-**Last updated**: 2023-10-04T19:41:32Z
-
+---
+kind: issue
+number: 1176
+title: "A mechanism for admin to requeue a Job after some time"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1176"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-03T12:24:01Z
+updated: 2023-10-04T19:41:32Z
+closed: 2023-10-04T19:41:31Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alculquicondor"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-03T12:24:01Z
-- **Updated**: 2023-10-04T19:41:32Z
-- **Closed**: 2023-10-04T19:41:31Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #1176: A mechanism for admin to requeue a Job after some time
 
 ## Description
 
@@ -43,30 +49,19 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-03T12:26:03Z
+- 2023-10-03T12:24:01Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-10-03T12:26:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1176#issuecomment-1744862827)
 
 I'm confirming the full requirements. Do not take this yet.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-04T19:41:26Z
+### 2023-10-04T19:41:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1176#issuecomment-1747524823)
 
 /close
 
 This doesn't offer much improvement over the existing mechanism of WaitForPodsReady.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-10-04T19:41:31Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1176#issuecomment-1747524823):
-
->/close
->
->This doesn't offer much improvement over the existing mechanism of WaitForPodsReady.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-10-04T19:41:31Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1176#issuecomment-1747524947)
+- 2023-10-04T19:41:31Z · @k8s-ci-robot closed this (completed)

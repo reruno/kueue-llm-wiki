@@ -1,31 +1,30 @@
-# Issue #8309: StrictFIFO blocks workloads requesting different ResourceFlavors in same ClusterQueue
-
-**Summary**: StrictFIFO blocks workloads requesting different ResourceFlavors in same ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8309
-
-**Last updated**: 2026-05-22T02:25:44Z
-
+---
+kind: issue
+number: 8309
+title: "StrictFIFO blocks workloads requesting different ResourceFlavors in same ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8309"
+state: open
+author: "sfc-gh-raravena"
+author_association: NONE
+created: 2025-12-17T21:38:47Z
+updated: 2026-08-10T20:24:41Z
+closed: null
+labels: ["kind/bug", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["iacker", "mimowo", "mwysokin", "PBundyra", "phoenix1712", "rooty0", "sfc-gh-raravena", "sfc-gh-srudenko", "sohankunkerkar"]
+mentioned: ["gabesaba", "mimowo", "mwielgus", "mwysokin", "pbundyra", "rooty0", "sfc-gh-raravena", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 23
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@sfc-gh-raravena](https://github.com/sfc-gh-raravena)
-- **Created**: 2025-12-17T21:38:47Z
-- **Updated**: 2026-05-22T02:25:44Z
-- **Closed**: —
-- **Labels**: `kind/bug`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 22
+# Issue #8309: StrictFIFO blocks workloads requesting different ResourceFlavors in same ClusterQueue
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -91,7 +90,6 @@ func (m *Manager) heads() []workload.Info {
 
 With StrictFIFO, Pop() returns workloads in strict creation order regardless of ResourceFlavor.
 
-
 **Anything else we need to know?**:
 
 _Impact:_
@@ -125,11 +123,13 @@ _Workarounds considered:_
 - OS: Amazon Linux 2023
 - Install tools: Deployed via ArgoCD
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-17T23:52:54Z
+- 2025-12-17T21:38:48Z · @sfc-gh-raravena labels: added `kind/bug`
 
- > Is cross-flavor blocking the intended StrictFIFO behavior? 
+### 2025-12-17T23:52:54Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3667626124)
+
+> Is cross-flavor blocking the intended StrictFIFO behavior? 
 
 Yes. `StrictFIFO` uses a single queue per `ClusterQueue` with no flavor awareness. When the head workload is blocked, all subsequent workloads are blocked regardless of flavor. The documentation could be more explicit about this though.
 
@@ -145,11 +145,11 @@ Yes. This provides independent FIFO ordering per resource type while allowing co
 
 Flavor assignment currently happens at scheduling time, not queueing time, which makes per-flavor ordering architecturally complex. Separate ClusterQueues is the recommended solution as it avoids ambiguity around workloads that can use multiple flavors. But I would certainly like to get @mimowo and @tenzen-y thoughts on this.
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2025-12-18T06:37:58Z
+### 2025-12-18T06:37:58Z · @rooty0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3668628141)
 
 Thanks for the input, @sohankunkerkar! This does feel like a pretty significant drawback to me. We currently have around five cluster queues with three to four flavors each, and to make this work we'd end up needing to introduce another ~15 cluster queues, which feels quite heavy
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-18T07:32:47Z
+### 2025-12-18T07:32:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3668796322)
 
 @sfc-gh-raravena thank you for opening the issue. The summary in https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3667626124 matches my understanding. In particular I agree that StrictFIFO by flavor is architecturally complex.
 
@@ -161,13 +161,13 @@ Asking cause maybe instead of making StrictFIFO per flavor we could consider str
 
 cc @mwysokin @mwielgus
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2025-12-18T08:01:26Z
+### 2025-12-18T08:01:26Z · @rooty0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3668908941)
 
 @mimowo Imagine a very busy GPU environment - basically, GPUs are almost never idle. New jobs usually sit in the queue for a while before they can run. Most jobs request 8 GPUs in a single pod, which fits perfectly on one node. From time to time, though, people submit gang jobs that need 2 or 3 pods, each requesting 8 GPUs.
 
 In this kind of setup, with a `BestEffortFIFO` configuration, those larger gang jobs are almost impossible to schedule. While they're waiting for multiple nodes to become available at the same time, new single-pod jobs keep showing up. As soon as a node frees up, one of those single-pod jobs grabs it immediately, so the gang job never quite gets a chance to run
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-18T18:00:42Z
+### 2025-12-18T18:00:42Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3671463492)
 
 After digging into this, I think the core issue is that neither `StrictFIFO` nor `BestEffortFIFO` matches the behavior we need here. `BestEffortFIFO` avoids cross blocking, but as @rooty0 noted, gang jobs can starve indefinitely as smaller workloads keep moving ahead. What you are really after is FIFO ordering within each resource pool, without blocking across independent pools.
 
@@ -179,27 +179,27 @@ This avoids cross flavor blocking while still protecting gang workloads from sta
 
 @mimowo Does this direction align with what you had in mind?
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-12-18T19:08:46Z
+### 2025-12-18T19:08:46Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3671815562)
 
 How are you using priorities today? I didn't find any relevant info about it here. Some Kueue users solve this issue by assigning priorities based on the size of a workload. If bigger workloads have higher priority than smaller ones you could use BestEffortFIFO. If a bigger workload is at the head of the queue but needs to wait smaller ones could hop over and if enough of them accumulate at some point there might be enough capacity to accommodate the bigger one and it'll just preempt remaining small ones (maybe some will accomplish their task in the meantime).
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2025-12-18T20:53:56Z
+### 2025-12-18T20:53:56Z · @rooty0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3672177253)
 
 @mwysokin We use priorities to express how important a job is. For example, imagine we have 3 gang jobs, and each of them creates 2 pods requesting 8 GPUs each. Priorities are what we use to influence admission decisions - basically, which job gets scheduled first - and to control the preemption behavior, like which workloads should be preempted first when resources are tight. Also, basically, in our scenario, a gang job isn't necessarily more important than a regular job. That being said, I think the main idea here is that we need to distinguish between same-size gang jobs based on their priority
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-12-18T21:13:10Z
+### 2025-12-18T21:13:10Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3672243211)
 
 Yes, I'm afraid in the current model priorities and BestEffortFIFO are the only way to get the behavior you want. 
 
 Also please take a look at this issue: https://github.com/kubernetes-sigs/kueue/issues/7990 I'm proposing to add another level of priorities for preemption consideration. Please let me know if it'd help your use case in any way.
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2025-12-18T22:05:30Z
+### 2025-12-18T22:05:30Z · @rooty0 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3672446331)
 
 I actually saw your issue #7990 about a week ago. We've been discussing something very similar on our team as well - specifically, how to preempt workloads not only based on time and priority, but also using additional signals. I think this would be super useful, and it's definitely something we'd take advantage of. That said, it doesn't quite solve this particular problem.
 
 Regarding priorities and BestEffortFIFO. In the case when both jobs use the same flavor (flavor A) the issue is that a high-priority gang job sitting at the head of the ClusterQueue is actually hard to schedule, because it needs multiple pods to land at once. Meanwhile, medium-priority single-pod jobs can fit much more easily and tend to get scheduled first whenever capacity briefly becomes available. As a result, the gang job keeps getting stuck, even though it has higher priority.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T07:15:12Z
+### 2025-12-19T07:15:12Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3673881978)
 
 > Meanwhile, medium-priority single-pod jobs can fit much more easily and tend to get scheduled first whenever capacity briefly becomes available. As a result, the gang job keeps getting stuck, even though it has higher priority.
 
@@ -213,11 +213,14 @@ I'm pretty sure improvements in scheduling which are possible because I already 
 
 So most likely we need to do it behind a feature gate to have a bailout mechanism when something goes wrong. Having some prototype and seeing which tests are affected will also be helpful. At this point I'm not able to commit to "let's go with that". I will return to thinking about it after holiday, so probably Jan or Feb next year.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:30:54Z
+### 2025-12-19T08:30:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3674091770)
 
 /priority important-longterm
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2025-12-23T03:18:16Z
+- 2025-12-19T08:30:57Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2025-12-23T03:03:20Z · @rooty0 referenced in PR [#8393](https://github.com/kubernetes-sigs/kueue/pull/8393)
+
+### 2025-12-23T03:18:16Z · @rooty0 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3684927766)
 
 > But why wouldn't the "high-priority" Job be able to preempt those which got in the meanwhile? While it is preempting it would be use sticky "head".
 
@@ -236,30 +239,30 @@ So, if resource flavor **B** still has available capacity, why would we want to 
 
 [Here's my proposal/PR](https://github.com/kubernetes-sigs/kueue/pull/8393). I've run a bunch of tests so far and everything looks good, but I'm not 100% sure I'm not missing something. Basically, instead of putting this behind a feature gate, we could use a different `queueingStrategy` so the current behavior stays the same for users who rely on `StrictFIFO`.
 
-### Comment by [@phoenix1712](https://github.com/phoenix1712) — 2025-12-26T18:57:57Z
+### 2025-12-26T18:57:57Z · @phoenix1712 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3693242022)
 
 I agree with @mimowo, if the issue is starvation for large jobs, using  `LowerOrNewerEqualPriority` instead of `Never` as `withinClusterQueue` would definitely solve the problem.
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2025-12-27T05:57:20Z
+### 2025-12-27T05:57:20Z · @rooty0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3693732250)
 
 > I agree with @mimowo, if the issue is starvation for large jobs, using  `LowerOrNewerEqualPriority` instead of `Never` as `withinClusterQueue` would definitely solve the problem. 
 
 Sure, but in this case we'd be assuming that gang jobs should have higher priority than single-pod jobs, which isn't necessarily true.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-02T21:40:02Z
+### 2026-01-02T21:40:02Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3706270546)
 
 I'm not sure adding a new `StrictFIFOPerFlavor` strategy is the right approach. The underlying issue is that `StrictFIFO` blocks workloads that aren't actually competing for the same resources. Adding a new strategy enum to fix this feels like the wrong layer. We'd be fragmenting the API, and users would have to understand the difference between `StrictFIFO` and `StrictFIFOPerFlavor` to make the right choice.
 What if instead we add an experimental field on CQ, something like `flavorAwareBlocking: true`? When enabled, StrictFIFO would only block subsequent workloads if they compete for the same flavors. Workloads targeting non-overlapping flavors would proceed independently.
 
  This keeps the queueing strategy as StrictFIFO, gives users explicit per-CQ control, and doesn't force any default behavior change on existing setups. Users who need the new behavior can opt-in on specific ClusterQueues.
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2026-01-07T20:23:40Z
+### 2026-01-07T20:23:40Z · @rooty0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3720638985)
 
 > What if instead we add an experimental field on CQ, something like `flavorAwareBlocking: true`? 
 
 Sounds good to me. I'd like to get some feedback from @mimowo and @tenzen-y on this and see if we want to move forward with the PR
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2026-01-20T14:36:01Z
+### 2026-01-20T14:36:01Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3773200796)
 
 > > I agree with [@mimowo](https://github.com/mimowo), if the issue is starvation for large jobs, using  `LowerOrNewerEqualPriority` instead of `Never` as `withinClusterQueue` would definitely solve the problem.
 > 
@@ -278,7 +281,7 @@ The `LowerOrNewerEqualPriority` doesn't necessarily mean the gang jobs should ha
 
 I believe this leads to even better cluster utilization than StrictFIFO, as Workload-B has some time to make progress and utilize those 8 free GPUs for some time
 
-### Comment by [@sfc-gh-srudenko](https://github.com/sfc-gh-srudenko) — 2026-01-20T17:36:13Z
+### 2026-01-20T17:36:13Z · @sfc-gh-srudenko commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3774131567)
 
 @PBundyra There are a few different use cases here. In our environment we intentionally use `StrictFIFO` together with `withinClusterQueue: Never` (happy to keep the "why" out of this thread to avoid making it too bulky)
 
@@ -286,7 +289,7 @@ The key part I think is missing from your example is *cross-flavor head-of-line 
 
 With that behavior, `StrictFIFO` becomes hard to use for multi-flavor ClusterQueues unless you add workarounds like "one flavor per queue / ClusterQueue". But that kind of defeats the whole point of supporting multiple flavors in a single queue in the first place.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2026-01-21T10:25:22Z
+### 2026-01-21T10:25:22Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3777326023)
 
 The setup I've proposed assumes `BestEffortFIFO` policy so there won't be an issue with cross-flavor head-of-line blocking. 
 
@@ -296,7 +299,7 @@ To sum up:
 - `BestEffortFIFO` fixes the issue with cross-flavor head-of-line blocking;
 - `LowerOrNewerEqualPriority` fixes the issue with starvation of larger jobs of equal priority when `BestEffortFIFO` is used
 
-### Comment by [@rooty0](https://github.com/rooty0) — 2026-01-22T01:36:52Z
+### 2026-01-22T01:36:52Z · @rooty0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-3782008214)
 
 Ok, I think we might be talking about workarounds here, while I was suggesting an actual fix to make `StrictFIFO` with multiple flavors truly usable.
 
@@ -308,42 +311,11 @@ The one exception is cross-queue borrowing: if a queue is borrowing from another
 
 That said, I'll discuss this option with my team. Thank you
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-22T02:09:36Z
+- 2026-04-22T02:09:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-4293079536)
+- 2026-04-22T02:09:38Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-22T02:25:41Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-4514440365)
+- 2026-05-22T02:25:43Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
+### 2026-08-10T20:21:06Z · @iacker commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8309#issuecomment-5245511448)
 
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-22T02:25:41Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+Do you think this is still worth exploring? I could start with a small KEP based on #8393 and keep the implementation behind a feature gate.

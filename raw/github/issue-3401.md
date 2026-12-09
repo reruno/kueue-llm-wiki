@@ -1,23 +1,29 @@
-# Issue #3401: TAS: exclude non-ready nodes from scheduling
-
-**Summary**: TAS: exclude non-ready nodes from scheduling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3401
-
-**Last updated**: 2024-11-04T14:45:30Z
-
+---
+kind: issue
+number: 3401
+title: "TAS: exclude non-ready nodes from scheduling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3401"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-10-31T13:05:48Z
+updated: 2024-11-04T14:45:30Z
+closed: 2024-11-04T14:45:30Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3413]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-10-31T13:05:48Z
-- **Updated**: 2024-11-04T14:45:30Z
-- **Closed**: 2024-11-04T14:45:30Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 3
+# Issue #3401: TAS: exclude non-ready nodes from scheduling
 
 ## Description
 
@@ -34,16 +40,22 @@ The reference https://kubernetes.io/docs/reference/node/node-status/#condition:
 
 Non-ready nodes are excluded by kube-scheduler so including them in TAS can be considered a bug - they will not be able to use in practice, and the pods will not schedule.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-31T13:06:00Z
+- 2024-10-31T13:05:48Z · @mimowo labels: added `kind/feature`
+
+### 2024-10-31T13:06:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3401#issuecomment-2449799702)
 
 cc @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-31T13:08:15Z
+### 2024-10-31T13:08:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3401#issuecomment-2449804103)
 
 cc @mszadkow @mbobrovskyi
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-11-01T10:39:07Z
+### 2024-11-01T10:39:07Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3401#issuecomment-2451669899)
 
 /assign
+
+- 2024-11-01T10:39:09Z · @k8s-ci-robot assigned @mszadkow
+- 2024-11-01T12:10:38Z · @mszadkow referenced in PR [#3413](https://github.com/kubernetes-sigs/kueue/pull/3413)
+- 2024-11-04T14:45:30Z · @k8s-ci-robot closed this (completed)

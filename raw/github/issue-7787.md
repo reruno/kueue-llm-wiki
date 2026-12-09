@@ -1,27 +1,31 @@
-# Issue #7787: v1beta2: Decouple FairSharingStatus from LocalQueue
-
-**Summary**: v1beta2: Decouple FairSharingStatus from LocalQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7787
-
-**Last updated**: 2025-11-21T07:10:35Z
-
+---
+kind: issue
+number: 7787
+title: "v1beta2: Decouple FairSharingStatus from LocalQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7787"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-11-20T20:19:53Z
+updated: 2025-11-21T07:10:35Z
+closed: 2025-11-21T07:10:35Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["tenzen-y"]
+mentioned: ["mimowo", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7793]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-11-20T20:19:53Z
-- **Updated**: 2025-11-21T07:10:35Z
-- **Closed**: 2025-11-21T07:10:35Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 3
+# Issue #7787: v1beta2: Decouple FairSharingStatus from LocalQueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would propose uncommonizing FaireSharingStatus: https://github.com/kubernetes-sigs/kueue/blob/8c3ed54cacceec656dea21fc615adf41e251e0c8/apis/kueue/v1beta2/fairsharing_types.go#L49-L63
@@ -82,13 +86,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-20T20:20:13Z
+- 2025-11-20T20:19:54Z · @tenzen-y labels: added `kind/feature`
+
+### 2025-11-20T20:20:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7787#issuecomment-3559900235)
 
 cc @mimowo @PBundyra
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-20T20:25:11Z
+### 2025-11-20T20:25:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7787#issuecomment-3559917976)
 
 The LocalQueue controller has AFS status involving mechanism in https://github.com/kubernetes-sigs/kueue/blob/8c3ed54cacceec656dea21fc615adf41e251e0c8/pkg/controller/core/localqueue_controller.go#L263-L274
 
@@ -97,7 +103,11 @@ https://github.com/kubernetes-sigs/kueue/blob/8c3ed54cacceec656dea21fc615adf41e2
 https://github.com/kubernetes-sigs/kueue/blob/8c3ed54cacceec656dea21fc615adf41e251e0c8/pkg/controller/core/clusterqueue_controller.go#L564-L578
 because AFS will be computed based on LocalQueue usage.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-20T21:05:48Z
+### 2025-11-20T21:05:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7787#issuecomment-3560044841)
 
 tentatively
 /assign
+
+- 2025-11-20T21:05:50Z · @k8s-ci-robot assigned @tenzen-y
+- 2025-11-20T23:49:43Z · @tenzen-y referenced in PR [#7793](https://github.com/kubernetes-sigs/kueue/pull/7793)
+- 2025-11-21T07:10:35Z · @k8s-ci-robot closed this (completed)

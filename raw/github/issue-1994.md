@@ -1,27 +1,31 @@
-# Issue #1994: [metrics] Add `admission_check_wait_time` metric
-
-**Summary**: [metrics] Add `admission_check_wait_time` metric
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1994
-
-**Last updated**: 2024-06-25T16:03:04Z
-
+---
+kind: issue
+number: 1994
+title: "[metrics] Add `admission_check_wait_time` metric"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1994"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-17T09:00:32Z
+updated: 2024-06-25T16:03:04Z
+closed: 2024-06-17T17:30:44Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["kaisoz"]
+participants: ["alculquicondor", "kaisoz", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "kaisoz", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-17T09:00:32Z
-- **Updated**: 2024-06-25T16:03:04Z
-- **Closed**: 2024-06-17T17:30:44Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@kaisoz](https://github.com/kaisoz)
-- **Comments**: 8
+# Issue #1994: [metrics] Add `admission_check_wait_time` metric
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -35,25 +39,30 @@ The metric will allow administrators how long workloads wait for different admis
 
 Aside from the implementation update the docs: https://kueue.sigs.k8s.io/docs/reference/metrics/.
 
-## Discussion
+## Timeline
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2024-04-18T12:14:32Z
+- 2024-04-17T09:00:32Z · @mimowo labels: added `kind/feature`
+- 2024-04-17T09:01:51Z · @mimowo referenced in PR [#1977](https://github.com/kubernetes-sigs/kueue/pull/1977)
+
+### 2024-04-18T12:14:32Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2063726124)
 
 I can take this one 😊 
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-14T03:41:36Z
+- 2024-04-18T12:14:34Z · @k8s-ci-robot assigned @kaisoz
+
+### 2024-06-14T03:41:36Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2167153171)
 
 @kaisoz Is it still in progress?
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2024-06-14T06:20:55Z
+### 2024-06-14T06:20:55Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2167291504)
 
 > @kaisoz Is it still in progress?
 
 @mimowo and I talked about this one on Slack and decided to put on hold for now because there's already a metric which is quite similar. He was going to open a discussion and come back to me.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-17T10:58:30Z
+### 2024-06-17T10:58:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2173080785)
 
 That's right, I'm not sure about the benefits of this metric since we already have: https://github.com/kubernetes-sigs/kueue/blob/e8e0810115f3bef7518b4c07eb4c2e2579660060/pkg/metrics/metrics.go#L128C2-L135.
 The benefit is more granular, but most of the time our users still have only one AdmissionCheck - MultiKueue or ProvisioningRequest. Another benefit could be to introduce the `result` label which could have values `failed`, and `success` to indicate the result per admission check. Then, an admin could see how long it takes for ProvisioningRequests to fail / provision. 
@@ -66,31 +75,20 @@ I would be leaning towards (1.) as this would work OOTB for external admission c
 
 @tenzen-y @alculquicondor any opinion? Do you think its benefits (more granular, and `result` label) outweight the extra complexity? I would be in favor of adding it.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-17T17:30:37Z
+### 2024-06-17T17:30:37Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2173956691)
 
 Let's close this one for now.
 
 We have enough information for most use cases with the existing metric.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-17T17:30:41Z
+### 2024-06-17T17:30:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2173956783)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-17T17:30:45Z
+- 2024-06-17T17:30:44Z · @k8s-ci-robot closed this (completed)
+- 2024-06-17T17:30:45Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2173956922)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2173956783):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-25T16:03:03Z
+### 2024-06-25T16:03:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1994#issuecomment-2189356193)
 
 > That's right, I'm not sure about the benefits of this metric since we already have: https://github.com/kubernetes-sigs/kueue/blob/e8e0810115f3bef7518b4c07eb4c2e2579660060/pkg/metrics/metrics.go#L128C2-L135. The benefit is more granular, but most of the time our users still have only one AdmissionCheck - MultiKueue or ProvisioningRequest. Another benefit could be to introduce the `result` label which could have values `failed`, and `success` to indicate the result per admission check. Then, an admin could see how long it takes for ProvisioningRequests to fail / provision.
 > 

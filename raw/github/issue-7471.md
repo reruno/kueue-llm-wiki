@@ -1,23 +1,29 @@
-# Issue #7471: ☂️ Fix the most common flakes (wave 1.5)
-
-**Summary**: ☂️ Fix the most common flakes (wave 1.5)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7471
-
-**Last updated**: 2026-10-30T11:34:42Z
-
+---
+kind: issue
+number: 7471
+title: "☂️ Fix the most common flakes (wave 1.5)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7471"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-31T08:02:32Z
+updated: 2026-10-30T11:34:42Z
+closed: 2025-11-14T18:26:14Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["gabesaba", "irvingmg", "mbobrovskyi", "mszadkow", "mwysokin", "pajakd", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-31T08:02:32Z
-- **Updated**: 2026-10-30T11:34:42Z
-- **Closed**: 2025-11-14T18:26:14Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #7471: ☂️ Fix the most common flakes (wave 1.5)
 
 ## Description
 
@@ -32,44 +38,38 @@ Ordered by my subjective perception:
 
 These seem particularly common. Let me know if you think the list is missing some other common flake.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-31T08:02:58Z
+- 2025-10-31T08:02:33Z · @mimowo labels: added `kind/bug`
+- 2025-10-31T08:02:34Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-10-31T08:02:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3471720282)
 
 cc @mwysokin @mbobrovskyi @IrvingMg @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-31T08:04:38Z
+### 2025-10-31T08:04:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3471727473)
 
 cc @tenzen-y @gabesaba
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-31T09:25:42Z
+### 2025-10-31T09:25:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3472091110)
 
 Hopefully, we might want to fix those before 0.15
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-31T09:40:51Z
+### 2025-10-31T09:40:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3472153444)
 
 Yes, I want to prioritize fixing them before releasing too.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-03T15:23:06Z
+### 2025-11-03T15:23:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3481096635)
 
 cc @pajakd if you have some ideas for 4
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-14T18:26:09Z
+- 2025-11-12T07:49:52Z · @mimowo referenced in issue [#7004](https://github.com/kubernetes-sigs/kueue/issues/7004)
+
+### 2025-11-14T18:26:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3534018397)
 
 /close
 As all known most common flakes from the list as fixed. The remaining less often flakes we can address tracking individually.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-14T18:26:15Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3534018397):
-
->/close
->As all known most common flakes from the list as fixed. The remaining less often flakes we can address tracking individually.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-14T18:26:14Z · @k8s-ci-robot closed this (completed)
+- 2025-11-14T18:26:15Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7471#issuecomment-3534018780)
+- 2026-10-30T11:34:42Z · @mimowo changed the title from "☂️ Fix the most common flakes"

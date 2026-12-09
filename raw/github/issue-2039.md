@@ -1,23 +1,29 @@
-# Issue #2039: Fix logging of the workload status when using admission checks
-
-**Summary**: Fix logging of the workload status when using admission checks
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2039
-
-**Last updated**: 2024-06-12T16:05:14Z
-
+---
+kind: issue
+number: 2039
+title: "Fix logging of the workload status when using admission checks"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2039"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-23T08:39:02Z
+updated: 2024-06-12T16:05:14Z
+closed: 2024-06-12T16:05:12Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["alculquicondor", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-23T08:39:02Z
-- **Updated**: 2024-06-12T16:05:14Z
-- **Closed**: 2024-06-12T16:05:12Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #2039: Fix logging of the workload status when using admission checks
 
 ## Description
 
@@ -42,13 +48,15 @@ Create a workload with a ProvReq and check the logs when the workload is waiting
 
 Here is the code: https://github.com/kubernetes-sigs/kueue/blob/92baacd06e54f57de85a15590a1780eb84455941/pkg/controller/core/workload_controller.go#L677-L679.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-23T08:39:11Z
+- 2024-04-23T08:39:02Z · @mimowo labels: added `kind/bug`
+
+### 2024-04-23T08:39:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2039#issuecomment-2071741526)
 
 /cc @alculquicondor
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-06-12T15:56:53Z
+### 2024-06-12T15:56:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2039#issuecomment-2163399078)
 
 @mimowo Looks like it's already fixed.
 
@@ -58,24 +66,13 @@ https://github.com/kubernetes-sigs/kueue/blob/main/pkg/workload/workload.go#L69-
 {"workload": {"name":"wl","namespace":"provisioning-5v2pn"}, "queue": "queue", "status": "quotaReserved", "prevStatus": "pending", "clusterQueue": "cluster-queue"}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-12T16:04:59Z
+### 2024-06-12T16:04:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2039#issuecomment-2163416435)
 
 You are correct. We can close it
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-12T16:05:08Z
+### 2024-06-12T16:05:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2039#issuecomment-2163416780)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-12T16:05:13Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2039#issuecomment-2163416780):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-06-12T16:05:12Z · @k8s-ci-robot closed this (completed)
+- 2024-06-12T16:05:13Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2039#issuecomment-2163416957)

@@ -1,31 +1,31 @@
-# Issue #4439: TAS with Preemption: Failed to preempt workloads when the the sum of admitted and waiting pods count exceeds Node limit
-
-**Summary**: TAS with Preemption: Failed to preempt workloads when the the sum of admitted and waiting pods count exceeds Node limit
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4439
-
-**Last updated**: 2025-02-28T15:34:58Z
-
+---
+kind: issue
+number: 4439
+title: "TAS with Preemption: Failed to preempt workloads when the the sum of admitted and waiting pods count exceeds Node limit"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4439"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-02-28T12:30:26Z
+updated: 2025-02-28T15:34:58Z
+closed: 2025-02-28T15:34:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4441]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-02-28T12:30:26Z
-- **Updated**: 2025-02-28T15:34:58Z
-- **Closed**: 2025-02-28T15:34:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 6
+# Issue #4439: TAS with Preemption: Failed to preempt workloads when the the sum of admitted and waiting pods count exceeds Node limit
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Preemptor with TAS failed to preempt candidates when sum of Pods count (admitted and head worklod pods) exceeds Node Pods count limit (`.status.allocatablePods["pods"]`).
@@ -58,20 +58,25 @@ The root cause is `cq.removeUsage(wl.Usage())` does not consider the pods count 
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T12:34:49Z
+- 2025-02-28T12:30:26Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-02-28T12:34:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4439#issuecomment-2690537873)
 
 /assign
 /cc @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-28T12:49:38Z
+- 2025-02-28T12:34:51Z · @k8s-ci-robot assigned @tenzen-y
+- 2025-02-28T12:35:06Z · @tenzen-y referenced in issue [#4436](https://github.com/kubernetes-sigs/kueue/issues/4436)
+
+### 2025-02-28T12:49:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4439#issuecomment-2690569865)
 
 > The root cause is cq.removeUsage(wl.Usage()) does not consider the pods count ({"pods": 1}) since wl.Usage() takes TAS usage from TASUsage()
 
 Is it correct though? TASUsage is using underneath TopologyDomainRequests which knows about the pod count for each domain. So the information is there.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T12:53:55Z
+### 2025-02-28T12:53:55Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4439#issuecomment-2690579211)
 
 > > The root cause is cq.removeUsage(wl.Usage()) does not consider the pods count ({"pods": 1}) since wl.Usage() takes TAS usage from TASUsage()
 > 
@@ -79,16 +84,20 @@ Is it correct though? TASUsage is using underneath TopologyDomainRequests which 
 
 Because we add pods count as requests only in `TASFlavorCache.updateUsage` https://github.com/kubernetes-sigs/kueue/blob/690e9762b796d28b057e31ec8298b09f9ede0e0d/pkg/cache/tas_flavor.go#L155
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-28T12:56:50Z
+### 2025-02-28T12:56:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4439#issuecomment-2690587839)
 
 I think this is expected.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T12:59:10Z
+### 2025-02-28T12:59:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4439#issuecomment-2690592597)
 
 > I think this is expected.
 
 In the current impl, preemptor failed to check preemption candidates since the candidates worklod pods count resource is not removed here: https://github.com/kubernetes-sigs/kueue/blob/690e9762b796d28b057e31ec8298b09f9ede0e0d/pkg/scheduler/preemption/preemption.go#L289
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-28T13:20:36Z
+### 2025-02-28T13:20:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4439#issuecomment-2690637243)
 
 I see what you mean now, we synced on slack, and indeed there is another place requiring taking ResourcePods into account. One way of doing is to extend the `updateTASUsage` function with the number of Pods and then extend the Resources.
+
+- 2025-02-28T14:09:02Z · @tenzen-y referenced in PR [#4441](https://github.com/kubernetes-sigs/kueue/pull/4441)
+- 2025-02-28T15:34:58Z · @k8s-ci-robot closed this (completed)
+- 2025-03-14T13:04:53Z · @tenzen-y referenced in PR [#4616](https://github.com/kubernetes-sigs/kueue/pull/4616)

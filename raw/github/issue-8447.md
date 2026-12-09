@@ -1,29 +1,34 @@
-# Issue #8447: [flaky test] Kuberay Should run a rayjob with InTreeAutoscaling
-
-**Summary**: [flaky test] Kuberay Should run a rayjob with InTreeAutoscaling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8447
-
-**Last updated**: 2026-01-12T17:19:33Z
-
+---
+kind: issue
+number: 8447
+title: "[flaky test] Kuberay Should run a rayjob with InTreeAutoscaling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8447"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-07T10:01:42Z
+updated: 2026-01-12T17:19:33Z
+closed: 2026-01-12T15:44:12Z
+labels: ["kind/bug", "priority/important-soon", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: ["sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8456]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-07T10:01:42Z
-- **Updated**: 2026-01-12T17:19:33Z
-- **Closed**: 2026-01-12T15:44:12Z
-- **Labels**: `kind/bug`, `priority/important-soon`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 6
+# Issue #8447: [flaky test] Kuberay Should run a rayjob with InTreeAutoscaling
 
 ## Description
 
 **Which test is flaking?**:
 Kuberay Should run a rayjob with InTreeAutoscaling
-
 
 **First observed in** (PR or commit, if known):
 
@@ -186,17 +191,24 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluster/kuber
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-07T10:33:42Z
+- 2026-01-07T10:01:43Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-01-07T10:33:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8447#issuecomment-3718253567)
 
 /priority important-soon
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-07T20:51:55Z
+- 2026-01-07T10:33:45Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-07T20:51:55Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8447#issuecomment-3720738348)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T16:39:33Z
+- 2026-01-07T20:51:58Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-01-07T21:04:31Z · @sohankunkerkar referenced in PR [#8456](https://github.com/kubernetes-sigs/kueue/pull/8456)
+
+### 2026-01-08T16:39:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8447#issuecomment-3724710355)
 
 @sohankunkerkar could you please provide some analysis / summary for why this is the issue.
 
@@ -204,7 +216,9 @@ I'm a bit surprised because we have this code in the scheduler which should make
 
 So IIUC we should never admit before finishing the previous one.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-08T20:57:24Z
+- 2026-01-08T16:56:53Z · @tenzen-y referenced in PR [#8475](https://github.com/kubernetes-sigs/kueue/pull/8475)
+
+### 2026-01-08T20:57:24Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8447#issuecomment-3725768003)
 
 You're right that the scheduler calls `replaceWorkloadSlice` before admit. However, there's a race between the scheduler and the job controller.
 
@@ -219,7 +233,9 @@ Additionally, if the scheduler can't find the old slice target, `oldWorkloadSlic
 
 When `EnsureWorkloadSlices` sees both workloads with quota reservation, it currently hits the error path. The [fix](https://github.com/kubernetes-sigs/kueue/pull/8456) adds a recovery mechanism: if the new workload has the `WorkloadSliceReplacementFor` annotation pointing to the old workload, we know this is the expected cleanup path rather than an anomaly, so we finish the old workload and proceed normally. This code path is narrowly gated by the replacement annotation check, so it doesn't alter behavior for other scenarios.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-09T09:04:23Z
+- 2026-01-09T08:55:45Z · @mimowo referenced in PR [#8487](https://github.com/kubernetes-sigs/kueue/pull/8487)
+
+### 2026-01-09T09:04:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8447#issuecomment-3727933256)
 
 Thank you for explaining, I know fully understand the circumstances for the race to occur (basically event propagation allows that we first observe the newWorkload Admitted before the old one Finished). So, this is worth fixing.
 
@@ -229,7 +245,9 @@ However, to get the full picture I still have some questions about the downstrea
 
 FYI: I have also opened https://github.com/kubernetes-sigs/kueue/pull/8487 which could reveal the state of the workloads for future occurrences.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-12T17:19:33Z
+- 2026-01-12T15:44:13Z · @k8s-ci-robot closed this (completed)
+
+### 2026-01-12T17:19:33Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8447#issuecomment-3739633112)
 
 >FYI: I have also opened https://github.com/kubernetes-sigs/kueue/pull/8487 which could reveal the state of the workloads for future occurrences.
 
@@ -238,7 +256,6 @@ Thanks for fixing that. Yeah, the logs were truncated for [this](https://prow.k8
 >Why would we get 4 workloads in the process?
 
 Based on code analysis (the CI logs were truncated), I suspect the issue is a race condition between the scheduler and job controller. When a scale-up happens, the scheduler admits the new workload and tries to finish the old one. If finishing the old one fails for any reason, the scheduler moves on but the new workload is already admitted. The controller then sees both workloads with quota reserved, a state the old code didn't handle. I think what could have happened here is instead of cleaning up, it returned an error and retried. During these retries, Ray's autoscaler kept generating scale events. When things eventually resolved, each queued event could trigger creation of another workload. This accumulation might explain the extra workload.
-
 
 >Would this result in a user-facing issue, or just one extra workload which is finished?
 

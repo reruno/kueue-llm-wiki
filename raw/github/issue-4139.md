@@ -1,23 +1,29 @@
-# Issue #4139: [Flaky test] Metrics-related e2e tests fail occasionally
-
-**Summary**: [Flaky test] Metrics-related e2e tests fail occasionally
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4139
-
-**Last updated**: 2025-02-17T08:54:25Z
-
+---
+kind: issue
+number: 4139
+title: "[Flaky test] Metrics-related e2e tests fail occasionally"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4139"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-02-03T16:07:32Z
+updated: 2025-02-17T08:54:25Z
+closed: 2025-02-17T08:54:25Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mimowo", "mykysha"]
+mentioned: ["mbobrovskyi", "mykysha"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4207]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-02-03T16:07:32Z
-- **Updated**: 2025-02-17T08:54:25Z
-- **Closed**: 2025-02-17T08:54:25Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 2
+# Issue #4139: [Flaky test] Metrics-related e2e tests fail occasionally
 
 ## Description
 
@@ -105,12 +111,22 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/metrics_t
 ```
 Does not seem to provide useful info for debugging. It would be great to see exactly which metric is missing.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-03T16:07:45Z
+- 2025-02-03T16:07:32Z · @mimowo labels: added `kind/bug`
+- 2025-02-03T16:07:35Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-02-03T16:07:45Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4139#issuecomment-2631433985)
 
 cc @mbobrovskyi @mykysha PTAL
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-02-03T16:11:11Z
+### 2025-02-03T16:11:11Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4139#issuecomment-2631442961)
 
 /assign
+
+- 2025-02-03T16:11:13Z · @k8s-ci-robot assigned @mykysha
+- 2025-02-03T16:13:57Z · @mimowo referenced in PR [#4131](https://github.com/kubernetes-sigs/kueue/pull/4131)
+- 2025-02-06T09:40:31Z · @mykysha referenced in PR [#4159](https://github.com/kubernetes-sigs/kueue/pull/4159)
+- 2025-02-10T16:01:54Z · @mykysha referenced in PR [#4207](https://github.com/kubernetes-sigs/kueue/pull/4207)
+- 2025-02-17T08:54:25Z · @k8s-ci-robot closed this (completed)
+- 2026-08-13T09:30:49Z · @thc1006 referenced in PR [#14289](https://github.com/kubernetes-sigs/kueue/pull/14289)

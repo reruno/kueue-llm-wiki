@@ -1,36 +1,31 @@
-# Issue #867: Is it possible to support queueing deployment?
-
-**Summary**: Is it possible to support queueing deployment?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/867
-
-**Last updated**: 2025-06-10T14:59:52Z
-
+---
+kind: issue
+number: 867
+title: "Is it possible to support queueing deployment?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/867"
+state: closed
+state_reason: completed
+author: lizzzcai
+author_association: CONTRIBUTOR
+created: 2023-06-19T07:52:32Z
+updated: 2025-06-10T14:59:52Z
+closed: 2025-06-10T14:59:51Z
+labels: ["kind/feature", "lifecycle/frozen"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kannon92", "lizzzcai"]
+mentioned: ["alculquicondor", "lizzzcai"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@lizzzcai](https://github.com/lizzzcai)
-- **Created**: 2023-06-19T07:52:32Z
-- **Updated**: 2025-06-10T14:59:52Z
-- **Closed**: 2025-06-10T14:59:51Z
-- **Labels**: `kind/feature`, `lifecycle/frozen`
-- **Assignees**: _none_
-- **Comments**: 10
+# Issue #867: Is it possible to support queueing deployment?
 
 ## Description
-
-<!--
-STOP -- PLEASE READ!
-
-GitHub is not the right place for support requests.
-
-If you're looking for help, check the [troubleshooting guide](https://kubernetes.io/docs/tasks/debug-application-cluster/troubleshooting/)
-or our [Mailing list](https://groups.google.com/forum/#!forum/kubernetes-sig-scheduling)
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/.
--->
 
 Hi experts,
 
@@ -40,9 +35,11 @@ The reason I checked with deployment is that I like the feature (resource quota 
 
 Thanks.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-19T12:34:19Z
+- 2023-06-19T07:52:32Z · @lizzzcai labels: added `kind/support`
+
+### 2023-06-19T12:34:19Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-1597108236)
 
 It is currently not in our roadmap, as Deployments don't have the concept of completion.
 
@@ -52,87 +49,44 @@ The key concept you have to implement is the idea of "suspend": when a job is su
 
 You can also integrate Pods. The suspend concept can be implemented using [Scheduling gates](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/). But pods cannot be restarted, so once preempted the pod is failed and you have to re-submit.
 
-### Comment by [@lizzzcai](https://github.com/lizzzcai) — 2023-06-19T15:52:31Z
+### 2023-06-19T15:52:31Z · @lizzzcai commented · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-1597418000)
 
 Hi @alculquicondor , thanks for your reply and explanation, I will look into it.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-31T15:01:14Z
+### 2023-08-31T15:01:14Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-1701216534)
 
 Hello @lizzzcai, if you looked into this, would you be interested in contributing the controller, as part of #1088 ?
 
-### Comment by [@lizzzcai](https://github.com/lizzzcai) — 2023-09-13T06:10:17Z
+### 2023-09-13T06:10:17Z · @lizzzcai commented · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-1717004268)
 
 > Hello @lizzzcai, if you looked into this, would you be interested in contributing the controller, as part of #1088 ?
 
 Hi @alculquicondor, sorry for the late reply. I probably can look into it in my free time but I can not provide a timeline here.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-28T06:59:48Z
+- 2024-01-28T06:59:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-1913478543)
+- 2024-01-28T06:59:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-02-27T07:48:27Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-1965964131)
+- 2024-02-27T07:48:29Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-02-27T07:48:27Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-27T13:28:51Z
+### 2024-02-27T13:28:51Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-1966554797)
 
 /lifecycle frozen
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T21:00:06Z
+- 2024-02-27T13:28:54Z · @k8s-ci-robot labels: added `lifecycle/frozen`; removed `lifecycle/rotten`
+
+### 2024-06-25T21:00:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-2189961509)
 
 /remove-kind support
 /kind feature
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-06-10T14:59:46Z
+- 2024-06-25T21:00:08Z · @k8s-ci-robot labels: added `kind/feature`; removed `kind/support`
+- 2024-06-25T21:00:24Z · @alculquicondor referenced in issue [#2237](https://github.com/kubernetes-sigs/kueue/issues/2237)
+
+### 2025-06-10T14:59:46Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-2959597270)
 
 Kueue supports deployment now so we can close this.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-10T14:59:52Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-2959597270):
-
->Kueue supports deployment now so we can close this.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-10T14:59:51Z · @k8s-ci-robot closed this (completed)
+- 2025-06-10T14:59:52Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/867#issuecomment-2959597660)

@@ -1,30 +1,34 @@
-# Issue #1200: Release v0.4.2
-
-**Summary**: Release v0.4.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1200
-
-**Last updated**: 2023-10-11T20:25:13Z
-
+---
+kind: issue
+number: 1200
+title: "Release v0.4.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1200"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-11T19:16:11Z
+updated: 2023-10-11T20:25:13Z
+closed: 2023-10-11T20:25:13Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1201]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-11T19:16:11Z
-- **Updated**: 2023-10-11T20:25:13Z
-- **Closed**: 2023-10-11T20:25:13Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 2
+# Issue #1200: Release v0.4.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -54,7 +58,7 @@ Please do not remove items from the checklist
 - [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`. Link: https://groups.google.com/a/kubernetes.io/g/wg-batch/c/uBxtbhajFhc
 - [ ] Update `README.md`, `CHANGELOG`, `site/config.toml`, `charts/kueue/Chart.yaml` (`appVersion`) and `chats/kueue/values.yaml` (`controllerManager.manager.image.tag`) in `main` branch: #1201 
 
-## Changelog
+#### Changelog
 
 ```markdown
 ### Bug or Regression
@@ -63,15 +67,21 @@ Please do not remove items from the checklist
 - Fix resuming of RayJob after preempted. (#1190, @kerthcet)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-11T19:18:04Z
+- 2023-10-11T19:16:12Z · @alculquicondor assigned @alculquicondor
+- 2023-10-11T19:16:12Z · @alculquicondor assigned @ahg-g
+- 2023-10-11T19:16:12Z · @alculquicondor assigned @tenzen-y
+
+### 2023-10-11T19:18:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1200#issuecomment-1758377310)
 
 /retitle Release v0.4.2
 
 LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-10-11T20:03:33Z
+- 2023-10-11T19:18:06Z · @k8s-ci-robot changed the title from "Release v0.4.1"
+
+### 2023-10-11T20:03:33Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1200#issuecomment-1758450341)
 
 The tag works well:
 
@@ -85,3 +95,6 @@ registry.k8s.io/kueue/kueue:v0.4.2
 What's Next?
   View a summary of image vulnerabilities and recommendations → docker scout quickview registry.k8s.io/kueue/kueue:v0.4.2
 ```
+
+- 2023-10-11T20:06:06Z · @alculquicondor referenced in PR [#1201](https://github.com/kubernetes-sigs/kueue/pull/1201)
+- 2023-10-11T20:25:13Z · @k8s-ci-robot closed this (completed)

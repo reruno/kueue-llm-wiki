@@ -1,31 +1,31 @@
-# Issue #2625: error when install kueue
-
-**Summary**: error when install kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2625
-
-**Last updated**: 2024-07-16T13:32:17Z
-
+---
+kind: issue
+number: 2625
+title: "error when install kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2625"
+state: closed
+state_reason: completed
+author: warjiang
+author_association: NONE
+created: 2024-07-16T12:33:00Z
+updated: 2024-07-16T13:32:17Z
+closed: 2024-07-16T13:32:17Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["warjiang"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@warjiang](https://github.com/warjiang)
-- **Created**: 2024-07-16T12:33:00Z
-- **Updated**: 2024-07-16T13:32:17Z
-- **Closed**: 2024-07-16T13:32:17Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #2625: error when install kueue
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Follow the instructions by the website 👉🏻 https://kueue.sigs.k8s.io/docs/installation/
@@ -64,8 +64,6 @@ this one is from installing by raw manifest
 this one is from installing by helm
 <img width="510" alt="image" src="https://github.com/user-attachments/assets/b3ea33e8-a054-4cb5-bcec-6efb55136c83">
 
-
-
 **Environment**:
 - Kubernetes version (use `kubectl version`):
   ```
@@ -91,12 +89,16 @@ this one is from installing by helm
 - Install tools: by raw manifest
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@warjiang](https://github.com/warjiang) — 2024-07-16T13:32:04Z
+- 2024-07-16T12:33:00Z · @warjiang labels: added `kind/bug`
+
+### 2024-07-16T13:32:04Z · @warjiang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2625#issuecomment-2230902647)
 
 finally i've solved the problem from the document, it's the problem of `kubectl apply` command
 
 <img width="981" alt="image" src="https://github.com/user-attachments/assets/b0c7e045-40bc-4f35-ba9e-d0f079354a14">
 
 and i try to install again with `kubectl apply --server-side -f manifests.yaml --force-conflicts` and it works.
+
+- 2024-07-16T13:32:17Z · @warjiang closed this (completed)

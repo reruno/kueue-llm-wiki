@@ -1,27 +1,30 @@
-# Issue #754: Add MaxWaitingTime in case of job starvation of lower priority
-
-**Summary**: Add MaxWaitingTime in case of job starvation of lower priority
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/754
-
-**Last updated**: 2024-04-06T10:21:02Z
-
+---
+kind: issue
+number: 754
+title: "Add MaxWaitingTime in case of job starvation of lower priority"
+url: "https://github.com/kubernetes-sigs/kueue/issues/754"
+state: open
+author: kerthcet
+author_association: MEMBER
+created: 2023-05-09T06:04:36Z
+updated: 2024-04-06T10:21:02Z
+closed: null
+labels: ["kind/feature", "lifecycle/frozen"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "B1F030", "Gekko0114", "kerthcet", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "b1f030", "kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 31
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-05-09T06:04:36Z
-- **Updated**: 2024-04-06T10:21:02Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/frozen`
-- **Assignees**: _none_
-- **Comments**: 31
+# Issue #754: Add MaxWaitingTime in case of job starvation of lower priority
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 We enqueue the jobs via the priorities mainly, which will cause job starvation of lower priorities，we can provide a mechanism to avoid this.
 
@@ -41,17 +44,19 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-09T12:26:49Z
+- 2023-05-09T06:04:36Z · @kerthcet labels: added `kind/feature`
+
+### 2023-05-09T12:26:49Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1540028007)
 
 what would happen when the workload hits the maxWaitingTime?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-09T14:05:50Z
+### 2023-05-09T14:05:50Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1540195176)
 
 It will be popped out for scheduling whatever the priority.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-09T15:04:05Z
+### 2023-05-09T15:04:05Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1540324129)
 
 You mean it will go to the head of the ClusterQueue?
 
@@ -60,11 +65,11 @@ Another important question is at which object this is controlled. Workload? Clus
 
 And how to prevent abuse?
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-05-10T10:00:58Z
+### 2023-05-10T10:00:58Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1541842776)
 
 Only moving the workload to the head of the queue will be pointless when preemption is enabled, it will just be evicted at the next scheduler cycle.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-10T11:26:24Z
+### 2023-05-10T11:26:24Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1542012830)
 
 > It seems a bit aggressive. Another way this can be modeled is that the priority actually goes up.
 
@@ -75,7 +80,7 @@ I like this.
 Maybe, ClusterQueue?
 If Workload controls this, it means batch users can modify this.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-10T11:51:05Z
+### 2023-05-10T11:51:05Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1542066272)
 
 > It seems a bit aggressive. 
 
@@ -93,7 +98,7 @@ localQueue or clusterQueue both make sense to me.
 
 I think it's hard to answer, this is configurable but considering localQueue should be created by admin, we can be optimistic about this?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-10T11:52:49Z
+### 2023-05-10T11:52:49Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1542068660)
 
 > Only moving the workload to the head of the queue will be pointless when preemption is enabled, it will just be evicted at the next scheduler cycle.
 
@@ -101,28 +106,28 @@ I think it's hard to answer, this is configurable but considering localQueue sho
 
 If resources are insufficient, this is a problem.
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-06-07T14:20:00Z
+### 2023-06-07T14:20:00Z · @Gekko0114 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1580922199)
 
 Hi,
 It looks interesting, can I work on this issue?
 If it is ok, I will clarify how to implement it later.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-06-07T14:39:19Z
+### 2023-06-07T14:39:19Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1580965314)
 
 Yes, you can take it if you like, but we haven't reached an agreement about the implementation, like a maxWaitingTime, or increate the priority per scheduling cycle, or something else. And we should also consider the preemption.
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-06-07T14:41:15Z
+### 2023-06-07T14:41:15Z · @Gekko0114 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1580969040)
 
 Sure, thanks! I will read this thread in detail and clarify it.
 If I get an agreement, I will assign it to me.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-07T16:33:55Z
+### 2023-06-07T16:33:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1581171065)
 
 I would also consider adding an interface somewhere that allows us to implement different policies for ordering/priorities.
 
 If you have a concrete use case, that would help us understand what the API can look like.
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-06-12T14:57:21Z
+### 2023-06-12T14:57:21Z · @Gekko0114 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1587514845)
 
 Hi,
 
@@ -141,7 +146,6 @@ scenarios like raising the priority only for prod jobs or executing recommendati
 
 What do you think? As discussed, since it is set for clusterQueue, developers wouldn't abuse this.
 
-
 ```yaml
 spec:
   timeoutStrategy:
@@ -153,7 +157,7 @@ spec:
       addingPriority: 10  
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-13T16:52:13Z
+### 2023-06-13T16:52:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1589686476)
 
 Maybe we should consider adding a separate object `WorkloadPriorityClass`. Then workloads refer to a priority class that have a base priority and a "dynamicPolicy".
 
@@ -171,7 +175,7 @@ Open questions:
 
 Definitely worth a KEP: https://github.com/kubernetes-sigs/kueue/tree/main/keps
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-06-14T13:35:19Z
+### 2023-06-14T13:35:19Z · @Gekko0114 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1591223532)
 
 Hi @alculquicondor,
 
@@ -192,7 +196,7 @@ I don't have a strong opinion on this, but I think it's better to update the pri
 
 I agree. I will create it.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-14T13:58:52Z
+### 2023-06-14T13:58:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1591267199)
 
 > Why do you think it's better to add a separate object WorkloadPriorityClass rather than adding a new field to clusterQueue? Is it because it would be easier for batch users to manage priority by choosing a PriorityClass for each job?
 
@@ -209,7 +213,7 @@ Another thing to think about is how do we know when the priority was bumped for 
 
 Can you look around in other queueing systems  if they have dynamic priority and how it works?
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-06-14T14:15:01Z
+### 2023-06-14T14:15:01Z · @Gekko0114 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1591297859)
 
 Thanks for your explanation! @alculquicondor
 
@@ -227,14 +231,14 @@ I agree. It's important.
 
 Sure. I will look around and rethink the design based on your explanation.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-14T14:17:47Z
+### 2023-06-14T14:17:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1591309091)
 
 > If we update the priority in the object and a pod starts running, my understanding is that the pod would not be easily preempted since it would have a higher priority. Is that correct?
 
 Exactly. That's probably desired? Which means we should probably add a `maxPriority` field in the priorityClass.
 So we have `base`, `step`, `delayForStep`, and `max` fields (exact names TBD).
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-06-14T14:23:48Z
+### 2023-06-14T14:23:48Z · @Gekko0114 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1591323448)
 
 Sounds good!
 
@@ -243,11 +247,11 @@ I wasn't quite clear on the intention behind `step` and `maxPriority`.
 So, if I understand correctly, `base` represents the priority when the job is initially created, `delayForStep` indicates the time (e.g., 1 hour) to wait before changing the priority after a timeout.
 `step` determines the adding priority to set when a timeout occurs, and `maxPriority` is the priority used to override and prevent preemption of actively running pods, is that correct?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-14T18:37:52Z
+### 2023-06-14T18:37:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1591795731)
 
 Almost there. So after 1h, we have `p = base + step`. What happens after 2h? My thinking is that `p = base + step * 2`. Then we need a `maxPriority`, as we don't want it to go to infinity. By default we can probably cap it at MAX_INT32.
 
-### Comment by [@Gekko0114](https://github.com/Gekko0114) — 2023-06-15T13:00:07Z
+### 2023-06-15T13:00:07Z · @Gekko0114 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1592999581)
 
 I see. Thanks.
 
@@ -256,21 +260,27 @@ If there's anything else we should discuss, please leave comments.
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-07-11T13:28:21Z
+- 2023-06-15T13:00:09Z · @k8s-ci-robot assigned @Gekko0114
+- 2023-06-21T14:23:16Z · @Gekko0114 referenced in PR [#884](https://github.com/kubernetes-sigs/kueue/pull/884)
+
+### 2023-07-11T13:28:21Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1630835633)
 
 I created a simplified version of this feature request #973
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-12-29T06:46:14Z
+- 2023-10-02T14:28:54Z · @Gekko0114 referenced in kubernetes/org issue [#4496](https://github.com/kubernetes/org/issues/4496)
+- 2023-12-15T10:21:45Z · @kerthcet referenced in issue [#1269](https://github.com/kubernetes-sigs/kueue/issues/1269)
+
+### 2023-12-29T06:46:14Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1871790104)
 
 I think we can leverage the workload priority to mitigate this issue. The general idea would like when waiting time ends, we'll raise the workload priority to a higher value and job will enqueue. Next scheduling cycle, the job will not be preempted as designed.
 
 cc @B1F030
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-02T15:16:52Z
+### 2024-01-02T15:16:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1874157585)
 
 More generally, we will be needing a policy for dynamic priority. Another use case that popped out is to decrease priority based on evictions https://github.com/kubernetes-sigs/kueue/pull/1311#issuecomment-1870531528
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-03T06:22:34Z
+### 2024-01-03T06:22:34Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1874899525)
 
 For this case, maybe we can be more straightforward here like: 
 1. Set the maxWaitingTime in localQueue/clusterQueue/Job
@@ -278,7 +288,7 @@ For this case, maybe we can be more straightforward here like:
 
 Intuitive and easy to control the job queueing.
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2024-01-03T09:09:59Z
+### 2024-01-03T09:09:59Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1875045707)
 
 Here I drawed a simple design of this mechanism:
 
@@ -294,13 +304,13 @@ But the second design may be a little complex, and I think we should not expose 
 
 What do you think?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-03T16:42:13Z
+### 2024-01-03T16:42:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1875659674)
 
 Let's take a step back... do you have a real requirement from an end-user that you can share? What is the behavior they expect, regardless of how the API looks like.
 
 To me, the idea of a Job getting the highest priority after some timeout sounds odd. Is the job really the most important of all? Additionally, this implies that the job is potentially never going to be preempted. Is this acceptable? Have you looked into older systems for inspiration?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-04T08:29:28Z
+### 2024-01-04T08:29:28Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1876697739)
 
 The goal is to prevent job starvation, which is also part of fair-sharing, low priority job will pending in the queue forever if higher priority jobs enqueueing continuously. 
 
@@ -312,7 +322,7 @@ Some of our users are using Volcano, we hope to provide smooth migrations for th
 
 This is tricky... but we're somehow a preemption based system. Seems no better ways, I mean this design https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1874899525.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-01-04T08:32:00Z
+### 2024-01-04T08:32:00Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-1876700502)
 
 > But the second design may be a little complex, and I think we should not expose the `step` and `delayForStep` to user in alpha version. We can define it properly, provide a default policy, that will be easy to use.
 > 
@@ -320,30 +330,18 @@ This is tricky... but we're somehow a preemption based system. Seems no better w
 
 Complex + 1 .., let's discuss the rationality first.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-05T12:19:24Z
+- 2024-01-06T11:47:53Z · @Gekko0114 unassigned @Gekko0114
+- 2024-02-04T03:20:18Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)
+- 2024-04-05T12:19:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-2039654470)
+- 2024-04-05T12:19:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-04-06T10:15:53Z
+### 2024-04-06T10:15:53Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-2041039683)
 
 /lifecycle froze
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-04-06T10:21:00Z
+### 2024-04-06T10:21:00Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/754#issuecomment-2041040663)
 
 /lifecycle frozen
+
+- 2024-04-06T10:21:02Z · @k8s-ci-robot labels: added `lifecycle/frozen`; removed `lifecycle/stale`
+- 2026-08-05T05:42:29Z · @sohankunkerkar referenced in issue [#13854](https://github.com/kubernetes-sigs/kueue/issues/13854)

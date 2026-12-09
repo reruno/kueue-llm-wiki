@@ -1,30 +1,34 @@
-# Issue #3441: Release v0.8.3
-
-**Summary**: Release v0.8.3
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3441
-
-**Last updated**: 2024-11-05T16:02:49Z
-
+---
+kind: issue
+number: 3441
+title: "Release v0.8.3"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3441"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-11-05T00:17:51Z
+updated: 2024-11-05T16:02:49Z
+closed: 2024-11-05T11:19:52Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["andrewsykim", "mimowo", "tenzen-y"]
+mentioned: ["andrewsykim", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-11-05T00:17:51Z
-- **Updated**: 2024-11-05T16:02:49Z
-- **Closed**: 2024-11-05T11:19:52Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 12
+# Issue #3441: Release v0.8.3
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -67,7 +71,7 @@ Please do not remove items from the checklist
   - [x] Update `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Release notes in the `CHANGELOG`
   - [x] `SECURITY-INSIGHTS.yaml` values by running `make update-security-insights GIT_TAG=$VERSION`
-  - [x] Submit a pull request with the changes: <!-- example #3007 -->
+  - [x] Submit a pull request with the changes: 
   - [x] Cherry-pick the pull request onto the `website` branch
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
@@ -81,12 +85,11 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits jobs for the next patch release:
-        <!-- example https://github.com/kubernetes/test-infra/pull/33107 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.8.2`:
@@ -99,9 +102,12 @@ Changes since `v0.8.2`:
 - Account for NumOfHosts when calculating PodSet assignments for RayJob and RayCluster (#3384, @andrewsykim)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T00:19:24Z
+- 2024-11-05T00:17:51Z · @tenzen-y assigned @mimowo
+- 2024-11-05T00:17:51Z · @tenzen-y assigned @tenzen-y
+
+### 2024-11-05T00:19:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2455967404)
 
 As @andrewsykim mentioned in https://github.com/kubernetes-sigs/kueue/pull/3384#issuecomment-2455952955, it seems that I forgot to include the KubeRay NumOfHosts fixes...
 
@@ -109,21 +115,23 @@ So, let us do an additional patch release.
 
 cc : @mimowo
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T00:21:12Z
+### 2024-11-05T00:21:12Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2455969194)
 
 It seems that some of the fixes are not included...
 
 https://github.com/kubernetes-sigs/kueue/compare/v0.8.2...release-0.8
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2024-11-05T01:45:40Z
+- 2024-11-05T00:38:43Z · @tenzen-y referenced in PR [#3442](https://github.com/kubernetes-sigs/kueue/pull/3442)
+
+### 2024-11-05T01:45:40Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456052739)
 
 thank you @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T05:46:53Z
+### 2024-11-05T05:46:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456286890)
 
 Thank you! LGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T06:41:46Z
+### 2024-11-05T06:41:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456361453)
 
 Tag final confirmation:
 
@@ -140,19 +148,22 @@ fd60db57 Remove WithName() on BaseWebhook. (#3415)
 [...]
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T06:44:03Z
+### 2024-11-05T06:44:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456364315)
 
 +1
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T06:46:23Z
+### 2024-11-05T06:46:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456367305)
 
 Here is the git differences between pushed v0.8.3 and v0.8.2: https://github.com/kubernetes-sigs/kueue/compare/v0.8.2...v0.8.3
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T06:49:53Z
+### 2024-11-05T06:49:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456371815)
 
 lgtm
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T08:46:30Z
+- 2024-11-05T06:50:38Z · @tenzen-y referenced in kubernetes/k8s.io PR [#7483](https://github.com/kubernetes/k8s.io/pull/7483)
+- 2024-11-05T07:02:13Z · @tenzen-y referenced in PR [#3444](https://github.com/kubernetes-sigs/kueue/pull/3444)
+
+### 2024-11-05T08:46:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456568762)
 
 ```shell
 $ docker pull registry.k8s.io/kueue/kueue:v0.8.3
@@ -171,31 +182,16 @@ NAME                                        READY   STATUS    RESTARTS   AGE
 kueue-controller-manager-6bb64cc786-fqv5k   2/2     Running   0          59s
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T11:19:48Z
+### 2024-11-05T11:19:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456906688)
 
 All tasks are completed.
 @andrewsykim Again, thank you for reporting this!
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-05T11:19:53Z
+- 2024-11-05T11:19:52Z · @k8s-ci-robot closed this (completed)
+- 2024-11-05T11:19:53Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456906851)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2456906688):
-
->All tasks are completed.
->@andrewsykim Again, thank you for reporting this!
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2024-11-05T16:02:48Z
+### 2024-11-05T16:02:48Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3441#issuecomment-2457577466)
 
 thank you @tenzen-y for the quick fix!

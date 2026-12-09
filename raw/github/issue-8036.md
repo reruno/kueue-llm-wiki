@@ -1,27 +1,30 @@
-# Issue #8036: [TAS] Cleanup `findTopologyAssignment` and related functions
-
-**Summary**: [TAS] Cleanup `findTopologyAssignment` and related functions
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8036
-
-**Last updated**: 2026-11-13T20:32:37Z
-
+---
+kind: issue
+number: 8036
+title: "[TAS] Cleanup `findTopologyAssignment` and related functions"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8036"
+state: open
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-12-02T11:01:30Z
+updated: 2026-11-13T20:32:37Z
+closed: null
+labels: ["kind/cleanup", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: ["ShaanveerS"]
+participants: ["abdelrahmanmagdii", "kshalot", "mimowo", "PBundyra", "ShaanveerS", "tenzen-y"]
+mentioned: ["shaanveers"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-12-02T11:01:30Z
-- **Updated**: 2026-11-13T20:32:37Z
-- **Closed**: —
-- **Labels**: `kind/cleanup`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: [@ShaanveerS](https://github.com/ShaanveerS)
-- **Comments**: 12
+# Issue #8036: [TAS] Cleanup `findTopologyAssignment` and related functions
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 This list is not exhaustive, please see if you can see any room for cleanups yourself following best coding practices:
@@ -33,17 +36,25 @@ This list is not exhaustive, please see if you can see any room for cleanups you
 
 **Why is this needed**:
 
-## Discussion
+## Timeline
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2025-12-02T14:17:00Z
+- 2025-12-02T11:01:31Z · @PBundyra labels: added `kind/cleanup`
+
+### 2025-12-02T14:17:00Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-3602287101)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:42:12Z
+- 2025-12-02T14:17:03Z · @k8s-ci-robot assigned @kshalot
+
+### 2025-12-19T09:42:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-3674318611)
 
 /priority important-longterm
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-01-12T13:58:09Z
+- 2025-12-19T09:42:15Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-01-07T12:47:41Z · @kshalot referenced in PR [#8448](https://github.com/kubernetes-sigs/kueue/pull/8448)
+- 2026-01-09T12:36:11Z · @kshalot referenced in PR [#8491](https://github.com/kubernetes-sigs/kueue/pull/8491)
+
+### 2026-01-12T13:58:09Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-3738688929)
 
 Of the four things explicitly mentioned in the issue:
 1. Addressed in #8491.
@@ -53,99 +64,39 @@ Of the four things explicitly mentioned in the issue:
 
 So the low hanging fruit refactors are done (some smaller not listed refactors were also part of the PRs where applicable), but 2 & 4 (and possible other cleanups) are still possible, so I'd keep this issue open. At this point I feel they would take too much time off the higher priority issues I'm working on, so I'd park this here since there is no work lost (and I wouldn't classify the time it took to dive into the algorithm wasted effort) and pick it up/leave it to be picked up sometime later.
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-01-12T13:58:16Z
+### 2026-01-12T13:58:16Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-3738689372)
 
 /unassign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-12T14:57:47Z
+- 2026-01-12T13:58:18Z · @k8s-ci-robot unassigned @kshalot
+- 2026-04-12T14:57:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-4231749330)
+- 2026-04-12T14:57:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-16T05:19:55Z · @ShaanveerS referenced in PR [#10506](https://github.com/kubernetes-sigs/kueue/pull/10506)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-16T05:31:31Z
+### 2026-04-16T05:31:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-4257593740)
 
 /remove-lifecycle stale
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-04-16T05:31:37Z
+- 2026-04-16T05:31:35Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-04-16T05:31:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-4257594085)
 
 /assign @ShaanveerS
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-16T05:31:40Z
+- 2026-04-16T05:31:40Z · @k8s-ci-robot (bot): @tenzen-y: GitHub didn't allow me to assign the following users: ShaanveerS. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented o… · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-4257594237)
 
-@tenzen-y: GitHub didn't allow me to assign the following users: ShaanveerS.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-4257594085):
-
->/assign @ShaanveerS 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@ShaanveerS](https://github.com/ShaanveerS) — 2026-04-16T05:35:46Z
+### 2026-04-16T05:35:46Z · @ShaanveerS commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-4257610254)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-07-15T05:40:42Z
+- 2026-04-16T05:35:49Z · @k8s-ci-robot assigned @ShaanveerS
+- 2026-07-15T05:40:42Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-4977245714)
+- 2026-07-15T05:40:44Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-10-17T18:25:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-6238519818)
+- 2026-10-17T18:25:06Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T18:25:04Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@abdelrahmanmagdii](https://github.com/abdelrahmanmagdii) — 2026-11-13T20:32:36Z
+### 2026-11-13T20:32:36Z · @abdelrahmanmagdii commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8036#issuecomment-6864176219)
 
 happy to work on this if still relevant
+
+- 2026-11-26T15:38:20Z · @abdelrahmanmagdii referenced in kubernetes/org issue [#6847](https://github.com/kubernetes/org/issues/6847)

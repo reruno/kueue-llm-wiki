@@ -1,27 +1,31 @@
-# Issue #6968: Namespaced Secret access
-
-**Summary**: Namespaced Secret access
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6968
-
-**Last updated**: 2025-10-16T08:08:09Z
-
+---
+kind: issue
+number: 6968
+title: "Namespaced Secret access"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6968"
+state: closed
+state_reason: completed
+author: "sbgla-sas"
+author_association: CONTRIBUTOR
+created: 2025-09-23T15:26:23Z
+updated: 2025-10-16T08:08:09Z
+closed: 2025-10-16T08:08:09Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["sbgla-sas"]
+participants: ["kannon92", "mimowo", "sbgla-sas"]
+mentioned: ["kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7188]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sbgla-sas](https://github.com/sbgla-sas)
-- **Created**: 2025-09-23T15:26:23Z
-- **Updated**: 2025-10-16T08:08:09Z
-- **Closed**: 2025-10-16T08:08:09Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@sbgla-sas](https://github.com/sbgla-sas)
-- **Comments**: 4
+# Issue #6968: Namespaced Secret access
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -49,22 +53,30 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@sbgla-sas](https://github.com/sbgla-sas) — 2025-09-23T15:27:34Z
+- 2025-09-23T15:26:24Z · @sbgla-sas labels: added `kind/feature`
+
+### 2025-09-23T15:27:34Z · @sbgla-sas commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6968#issuecomment-3324516080)
 
 Happy to contribute a PR, of course.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-23T15:30:19Z
+### 2025-09-23T15:30:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6968#issuecomment-3324526574)
 
 cc @kannon92
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-23T18:13:26Z
+### 2025-09-23T18:13:26Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6968#issuecomment-3325061430)
 
 Makes sense to me.
 
 Please make sure the namespace is configurable based on install. We don't want to hardcode kueue-system anywhere.
 
-### Comment by [@sbgla-sas](https://github.com/sbgla-sas) — 2025-10-07T10:32:00Z
+### 2025-10-07T10:32:00Z · @sbgla-sas commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6968#issuecomment-3376283047)
 
 /assign
+
+- 2025-10-07T10:32:02Z · @k8s-ci-robot assigned @sbgla-sas
+- 2025-10-07T10:51:38Z · @sbgla-sas referenced in PR [#7188](https://github.com/kubernetes-sigs/kueue/pull/7188)
+- 2025-10-16T08:08:09Z · @k8s-ci-robot closed this (completed)
+- 2025-11-24T08:22:40Z · @mszadkow referenced in PR [#7829](https://github.com/kubernetes-sigs/kueue/pull/7829)
+- 2025-11-24T10:58:32Z · @mszadkow referenced in PR [#7843](https://github.com/kubernetes-sigs/kueue/pull/7843)

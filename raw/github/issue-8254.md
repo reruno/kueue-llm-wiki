@@ -1,30 +1,31 @@
-# Issue #8254: sed: can't read plugin.yaml: No such file or directory
-
-**Summary**: sed: can't read plugin.yaml: No such file or directory
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8254
-
-**Last updated**: 2025-12-16T10:56:18Z
-
+---
+kind: issue
+number: 8254
+title: "sed: can't read plugin.yaml: No such file or directory"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8254"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-12-16T06:58:03Z
+updated: 2025-12-16T10:56:18Z
+closed: 2025-12-16T10:56:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8256]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-12-16T06:58:03Z
-- **Updated**: 2025-12-16T10:56:18Z
-- **Closed**: 2025-12-16T10:56:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #8254: sed: can't read plugin.yaml: No such file or directory
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -59,12 +60,22 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-16T08:34:26Z
+- 2025-12-16T06:58:04Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-12-16T06:58:06Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-12-16T07:58:44Z · @mbobrovskyi referenced in PR [#8253](https://github.com/kubernetes-sigs/kueue/pull/8253)
+- 2025-12-16T08:20:54Z · @mbobrovskyi referenced in PR [#8256](https://github.com/kubernetes-sigs/kueue/pull/8256)
+
+### 2025-12-16T08:34:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8254#issuecomment-3659391455)
 
 Looks like we are affected by https://github.com/helm-unittest/helm-unittest/issues/790
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-16T10:41:46Z
+- 2025-12-16T10:39:38Z · @IrvingMg referenced in PR [#8189](https://github.com/kubernetes-sigs/kueue/pull/8189)
+
+### 2025-12-16T10:41:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8254#issuecomment-3659888277)
 
 /remove-kind flake
+
+- 2025-12-16T10:41:49Z · @k8s-ci-robot labels: removed `kind/flake`
+- 2025-12-16T10:56:18Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #746: Count insufficient resources as borrowed resources in ClusterQueue that has no cohort
-
-**Summary**: Count insufficient resources as borrowed resources in ClusterQueue that has no cohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/746
-
-**Last updated**: 2023-05-10T19:11:01Z
-
+---
+kind: issue
+number: 746
+title: "Count insufficient resources as borrowed resources in ClusterQueue that has no cohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/746"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-05-05T18:37:57Z
+updated: 2023-05-10T19:11:01Z
+closed: 2023-05-10T19:11:01Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["alculquicondor", "tenzen-y"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [759]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-05-05T18:37:57Z
-- **Updated**: 2023-05-10T19:11:01Z
-- **Closed**: 2023-05-10T19:11:01Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 5
+# Issue #746: Count insufficient resources as borrowed resources in ClusterQueue that has no cohort
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Once we change the `nominalQuota` in ClusterQueue by less than the quotas consumed by the running pods, the kueue controller counts insufficient resources as borrowed resources from the cohort in ClusterQueue even if that ClusterQueue doesn't belong any cohort.
@@ -113,9 +113,11 @@ $ kubectl get clusterqueues.kueue.x-k8s.io cluster-queue -ojsonpath='{.status.fl
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-05T18:48:15Z
+- 2023-05-05T18:37:57Z · @tenzen-y labels: added `kind/bug`
+
+### 2023-05-05T18:48:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/746#issuecomment-1536641323)
 
 We may need to consider how to handle such situations.
 
@@ -126,11 +128,11 @@ If we don't block the downscale, we may be able to take the below options:
 1. Add a new field `dangling` to `.status.flavorsUsage.resources` in ClusterQueue.
 2. Allow a negative value in `.status.flavorsUsage.resources.borrowed` in ClusterQueue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-05T18:48:34Z
+### 2023-05-05T18:48:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/746#issuecomment-1536641617)
 
 @alculquicondor What do you think?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-05T19:31:32Z
+### 2023-05-05T19:31:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/746#issuecomment-1536685699)
 
 In theory, this would be a transitory period while the jobs terminate, so I wouldn't add a field just for this.
 
@@ -138,7 +140,7 @@ In the case where the CQ doesn't belong to a cohort, the answer is simple: this 
 
 In the case where the CQ belongs to a cohort, I would argue that the CQ is now borrowing, even if there aren't enough resources in the cohort (then, the cohort is over-committed). But considering that this CQ is borrowing is useful, because other CQs in the cohort might be able to preempt workloads from it.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-05T19:38:43Z
+### 2023-05-05T19:38:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/746#issuecomment-1536693814)
 
 > In theory, this would be a transitory period while the jobs terminate, so I wouldn't add a field just for this.
 > 
@@ -149,6 +151,10 @@ In the case where the CQ belongs to a cohort, I would argue that the CQ is now b
 That makes sense.
 I'll fix it so that we can set borrowing as zero if the clusterQueue doesn't belong to a cohort.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-05T19:39:16Z
+### 2023-05-05T19:39:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/746#issuecomment-1536694337)
 
 /assign
+
+- 2023-05-05T19:39:17Z · @k8s-ci-robot assigned @tenzen-y
+- 2023-05-10T18:01:52Z · @tenzen-y referenced in PR [#759](https://github.com/kubernetes-sigs/kueue/pull/759)
+- 2023-05-10T19:11:02Z · @k8s-ci-robot closed this (completed)

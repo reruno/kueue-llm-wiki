@@ -1,27 +1,31 @@
-# Issue #4106: Add Support for Plain Pods with Known OwnerReferences
-
-**Summary**: Add Support for Plain Pods with Known OwnerReferences
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4106
-
-**Last updated**: 2026-02-14T08:24:11Z
-
+---
+kind: issue
+number: 4106
+title: "Add Support for Plain Pods with Known OwnerReferences"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4106"
+state: closed
+state_reason: not_planned
+author: "BenHinthorne"
+author_association: NONE
+created: 2025-01-30T13:58:20Z
+updated: 2026-02-14T08:24:11Z
+closed: 2026-02-14T08:24:11Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["ankursaini2006", "BenHinthorne", "dgrove-oss", "dhenkel92", "everpeace", "kannon92", "KPostOffice", "mimowo", "munali", "tenzen-y", "VassilisVassiliadis"]
+mentioned: ["ankursaini2006", "benhinthorne", "dgrove-oss", "everpeace", "ichekrygin", "mbobrovskyi", "mimowo", "munali", "mwielgus", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 30
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@BenHinthorne](https://github.com/BenHinthorne)
-- **Created**: 2025-01-30T13:58:20Z
-- **Updated**: 2026-02-14T08:24:11Z
-- **Closed**: 2026-02-14T08:24:11Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 30
+# Issue #4106: Add Support for Plain Pods with Known OwnerReferences
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would like to add the ability for pods annotated with `kueue.x-k8s.io/standalone` to be suspended even if their owner is a known Kueue integration (open to suggestions one exact annotation wording). 
@@ -46,31 +50,33 @@ Will link an example PR in the comments, and wait for feedback before proceeding
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@BenHinthorne](https://github.com/BenHinthorne) — 2025-01-30T14:12:36Z
+- 2025-01-30T13:58:20Z · @BenHinthorne labels: added `kind/feature`
+- 2025-01-30T14:11:51Z · @BenHinthorne referenced in PR [#4109](https://github.com/kubernetes-sigs/kueue/pull/4109)
+
+### 2025-01-30T14:12:36Z · @BenHinthorne commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2624627022)
 
 I created a draft PR for how this would work here: https://github.com/kubernetes-sigs/kueue/pull/4109
 
 I have tested this in my local env!
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-30T15:04:14Z
+### 2025-01-30T15:04:14Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2624745786)
 
 I would think a KEP is worth going through on this one.
 
 There is parallel work going on to support SparkApplications from @everpeace. Is there is support for Spark do you need this feature?
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2025-01-30T18:20:58Z
+### 2025-01-30T18:20:58Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2625249365)
 
 When an owner is a pod, can it ever be the case that we don't want Kueue to manage the child object? I might be missing something here, but if a pod is creating workloads then is it ever truly a owner in the sense as the other integrations? Could we remove pods from the list of integrations that we care about when checking whether the owner is Kueue managed?
 
-### Comment by [@everpeace](https://github.com/everpeace) — 2025-01-31T00:49:22Z
+### 2025-01-31T00:49:22Z · @everpeace commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2626037374)
 
 > There is parallel work going on to support SparkApplications from @everpeace. Is there is support for Spark do you need this feature?
 
 Thanks for pinging. Although it can be a bit abuse (I'm not sure, sorry), as far as I know, Kueue already have `kueue.x-k8s.io/pod-suspending-parent` annotation. I think the below pod will be suspended as expected by this line:
 https://github.com/kubernetes-sigs/kueue/blob/198d276002b12066b19601da9a0a7ca8ae4879b3/pkg/controller/jobs/pod/pod_webhook.go#L137-L142
-
 
 ```yaml
 kind: Pod
@@ -114,7 +120,7 @@ For spark case, in my `kueue.x-k8s.io/pod-group-sets` PR(#4102), I've tested loc
     local:///opt/spark/examples/jars/spark-examples.jar 5000
 ```
 
-### Comment by [@BenHinthorne](https://github.com/BenHinthorne) — 2025-02-11T19:52:00Z
+### 2025-02-11T19:52:00Z · @BenHinthorne commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2651917600)
 
 > > There is parallel work going on to support SparkApplications from [@everpeace](https://github.com/everpeace). Is there is support for Spark do you need this feature?
 > 
@@ -176,19 +182,19 @@ are children of another Kueue-managed Kind."
 
 So maybe the annotation was actually built for this purpose? Allowing for pods that are children of another kueue managed kind to opt into management with the annotation. I'm not 100% sure though, maybe @dgrove-oss (author of original PR) could weigh in? Is the usage of the `kueue.x-k8s.io/pod-suspending-parent` annotation valid for the use case described in this issue?
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-02-12T13:52:29Z
+### 2025-02-12T13:52:29Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2653775184)
 
 > So maybe the annotation was actually built for this purpose? Allowing for pods that are children of another kueue managed kind to opt into management with the annotation.
 
 This is the purpose of the annotation.  Currently, I would classify the annotation as an implementation mechanism not as part of the stable API for Kueue.  We do need the functionality, so assuming something like it would be available in future releases is probably relatively low risk, but the details could change.  Is that fair @mimowo ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-12T14:31:23Z
+### 2025-02-12T14:31:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2653880918)
 
 Yes, I think we will need the functionality the annotation provides going forward. Since the original introduction to use in the pod_webhook, we also already depend on it for LWS and StatefulSet integrations. I think it is safe to assume it is going to stay. 
 
 As a related side note, I was never truly convinced about its name, so we may consider changing it :), some alternative names would be `kueue.x-k8s.io/pod-managing-framework`. If we want to rename it is probably better now then later, wdyt @dgrove-oss ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-12T14:50:46Z
+### 2025-02-12T14:50:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2653942028)
 
 Still, IIUC the `kueue.x-k8s.io/pod-suspending-parent` annotation does not solve the problem initially raised in the issue to allow supporting Spark Without full blown integration. I think there is actually great value in supporting integrations via Pods so that users of Kueue can "help themselves" rather than implement full blown built-in integrations in Kueue, due to maintenance cost of the integrations. 
 
@@ -205,27 +211,29 @@ IIUC this is a problem only if you need to enable "Ray" integration in your clus
 
 Any opinions @tenzen-y @dgrove-oss? Would you like to drive @BenHinthorne?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-12T14:55:46Z
+### 2025-02-12T14:55:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2653957179)
 
 In the past we introduced some annotations without KEP, and this one would be very simple. OTOH adding a KEP never hurts so, it would be great place to discuss the remaining open questions .
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-02-12T20:39:54Z
+- 2025-02-12T15:07:29Z · @mimowo referenced in issue [#4249](https://github.com/kubernetes-sigs/kueue/issues/4249)
+
+### 2025-02-12T20:39:54Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2654793874)
 
 > As a related side note, I was never truly convinced about its name, so we may consider changing it :), some alternative names would be `kueue.x-k8s.io/pod-managing-framework`. If we want to rename it is probably better now then later
 
 Agree `pod-managing-framework` is a better name and that we should either rename it pre 0.11 or we have to live with it.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-13T09:01:54Z
+### 2025-02-13T09:01:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2655943716)
 
 Yeah, but `pod-suspending-parent` is already released in 0.10 so I think we would need transition period of a couple of releases where we support both - `pod-suspending-parent` being deprecated and supported in "reads" while "pod-managing-framework" would be set in "writes". 
 
 I'm ok if you are up to the challenge, but I'm also ok to live with it, maybe just improve the documentation.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-02-13T12:07:22Z
+### 2025-02-13T12:07:22Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2656401750)
 
 Forgot that we had released it already.  I'm fine with improving the docs and living with it.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-14T10:55:40Z
+### 2025-02-14T10:55:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2658980060)
 
 > should it be generalized to other CRDs - then we may prefer to call it kueue.x-k8s.io/standalone. I believe the implementation will be simple, but not sure about use cases. I think some users of JobSet in Kueue will want to mark the individual Jobs as standalone too. So my preference is to make it generic day one (or at least explore it as an option).
 
@@ -234,7 +242,9 @@ But, we can reconsider if we really want to support the autoscaling by RayCluste
 
 The changing already release annotations are challenging for backward compatibility. So, from now, I'd like to select annotation name condiered for other usecases.
 
-### Comment by [@BenHinthorne](https://github.com/BenHinthorne) — 2025-02-25T14:30:01Z
+- 2025-02-14T12:02:55Z · @tenzen-y referenced in PR [#1852](https://github.com/kubernetes-sigs/kueue/pull/1852)
+
+### 2025-02-25T14:30:01Z · @BenHinthorne commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2682180346)
 
 👋 Hey folks, sorry for the delay in response here. Thanks for all the discussion. I just wanted to clarify my current understanding and how to move forward!
 
@@ -256,7 +266,7 @@ I think this is a valid use case, where the initial RayJob would be processed as
 
 So for next steps, would folks prefer a KEP? If so, I'm happy to drive it! Let me know if my understanding above aligns with everyones, otherwise happy to clarify everything :)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-25T14:48:14Z
+### 2025-02-25T14:48:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2682242646)
 
 > Introduce a kueue.x-k8s.io/standalone-pod annotation, 
 
@@ -270,7 +280,7 @@ So, you would get the "main" RayJob to have the workload and be admitted, and on
 
 This sounds great. Let me also cc @mwielgus in case he has some thoughts / ideas / concerns.
 
-### Comment by [@BenHinthorne](https://github.com/BenHinthorne) — 2025-02-25T22:01:36Z
+### 2025-02-25T22:01:36Z · @BenHinthorne commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2683393663)
 
 > I would just call it kueue.x-k8s.io/standalone
 👍 Makes sense to me. 
@@ -278,7 +288,7 @@ This sounds great. Let me also cc @mwielgus in case he has some thoughts / ideas
 >  How would the annotation be added only to the "extra" pods?
 Ah this is a good point... I'm not entirely sure, and I don't think it would be standard across job types (Ray, Spark, etc.). I'd have to think more about how this use case would be addressed, perhaps something to discuss in the KEP...
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-07T20:25:19Z
+### 2025-03-07T20:25:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2707364966)
 
 > > So for next steps, would folks prefer a KEP? If so, I'm happy to drive it! Let me know if my understanding above aligns with everyones, otherwise happy to clarify everything :)
 > 
@@ -287,37 +297,22 @@ Ah this is a good point... I'm not entirely sure, and I don't think it would be 
 I would vote KEP, first. Because we already have similar annotations, `kueue.x-k8s.io/pod-suspending-parent`. 
 So, I especially want to clarify what new `kueue.sigs.k8s.io/standalone` resolve, and what is differences (or responsibility differences) between those annotations.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-04-23T12:29:01Z
+### 2025-04-23T12:29:01Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-2824125358)
 
 This seems related to what I ran into recently.  While working on #4815 (enable RayCluster and RayJob objects to switch on the ray in-tree autoscaler) I noticed that the pods that RayCluster creates would not cause Kueue to create a Workload because their owner (A RayCluster object) is managed by Kueue.
 
 Looking at the flow of code for Deployment objects I noticed that the difference is that the pod objects have a `ReplicaSet` owner. The ReplicaSet objects are not managed by Kueue so in the pod webhook logic the Deployment objects follow a different path.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-22T12:53:48Z
+- 2025-07-22T12:53:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3102595358)
+- 2025-07-22T12:53:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@dhenkel92](https://github.com/dhenkel92) — 2025-07-28T15:23:56Z
+### 2025-07-28T15:23:56Z · @dhenkel92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3127743604)
 
 /remove-lifecycle stale
 
-### Comment by [@ankursaini2006](https://github.com/ankursaini2006) — 2025-09-01T15:13:47Z
+- 2025-07-28T15:23:59Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-09-01T15:13:47Z · @ankursaini2006 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3242706052)
 
 Hello,
 
@@ -325,7 +320,7 @@ I am trying to test Spark Application with the version 0.13.3 and it seems that 
 
 Thanks
 
-### Comment by [@munali](https://github.com/munali) — 2025-09-04T14:15:39Z
+### 2025-09-04T14:15:39Z · @munali commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3253952637)
 
 @ankursaini2006 We ran into this as well.
 
@@ -337,18 +332,18 @@ if the ManagedLabelKey is not set to true, and an executor pod of the Spark Job 
 
 I realize this is hacky, but seemed to work for now. Ideally a better sol'n might be to update the code and move the adding of the label into the pod_webhook's `if suspended` [section](https://github.com/epam/kubernetes-kueue/blob/c8469bf01695f203288c3530429164785dd1b4a8/pkg/controller/jobs/pod/pod_webhook.go#L190). @mbobrovskyi wdyt?
 
-### Comment by [@ankursaini2006](https://github.com/ankursaini2006) — 2025-09-04T15:11:15Z
+### 2025-09-04T15:11:15Z · @ankursaini2006 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3254178064)
 
 @munali Thank you.
 Indeed I found the same thing while looking into the code so after adding the ManagedLabelKey, it worked. As you said this is hacky and a better solution should be implemented.
 
-### Comment by [@ankursaini2006](https://github.com/ankursaini2006) — 2025-09-09T08:30:16Z
+### 2025-09-09T08:30:16Z · @ankursaini2006 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3269509948)
 
 Hello  
 
 While testing Spark applications, I found that LocalQueueDefaulting also does not work for Spark jobs since default queue  is updated only in the [section of if suspend](https://github.com/kubernetes-sigs/kueue/blob/8e7ead7d8c00699232e4bb100b07cff93d2b9a5d/pkg/controller/jobs/pod/pod_webhook.go#L172). I believe this label should always be updated. @munali @mbobrovskyi wdyt ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-11T06:36:56Z
+### 2025-09-11T06:36:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3278456654)
 
 Regarding Spark Jobs I see this enhancement in progress: https://github.com/kubeflow/spark-operator/pull/2387
 
@@ -360,7 +355,7 @@ When both enhancement happen, would it eliminate the need for Spark to be run on
 
 Even if the use-cases are unblocked, but it would take time to sink and adopt, then I would be happy to unblock the use-cases using Pod-based integration in the short/term mid-term. However,  I'm not sure if the Pod-based integration is blocked at the moment seems like people found ways to make it work now, see https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3253952637. I'm thinking if we should document / add tests for this approach.
 
-### Comment by [@everpeace](https://github.com/everpeace) — 2025-09-11T14:58:50Z
+### 2025-09-11T14:58:50Z · @everpeace commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3281251848)
 
 > When both enhancement happen, would it eliminate the need for Spark to be run on Pods, or there are still some use cases requiring that?
 
@@ -494,7 +489,7 @@ localqueue.kueue.x-k8s.io/queue-1 created
 ```
 </details>
 
-### `SparkApplication` with pod integration & workaround
+#### `SparkApplication` with pod integration & workaround
 
 <details>
 <summary> detailed example </summary>
@@ -592,7 +587,7 @@ spec:
       kueue.x-k8s.io/pod-suspending-parent: pod.  # This is an workaround for driver generated pods to activate pod integration
 ```  
 
-### `spark-submit` CLI with pod integration & workaround
+#### `spark-submit` CLI with pod integration & workaround
 
 <details>
 <summary> detailed example </summary>
@@ -725,92 +720,12 @@ spec:
 
 As shown above, without `SparkApplication` CR integration, there is a workaround to put spark pods under Kueue management.  I think it's good idea to document it. I also agree direct `SparkApplication` integration would be better for long term.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-16T07:29:05Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-15T08:22:45Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-02-14T08:24:06Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-14T08:24:11Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3901392453):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-16T07:29:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3659190883)
+- 2025-12-16T07:29:09Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-15T08:22:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3753482298)
+- 2026-01-15T08:22:47Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-02-14T08:24:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3901392453)
+- 2026-02-14T08:24:11Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4106#issuecomment-3901392605)
+- 2026-02-14T08:24:11Z · @k8s-ci-robot closed this (not_planned)
+- 2026-06-23T22:48:24Z · @zemin-piao referenced in PR [#12447](https://github.com/kubernetes-sigs/kueue/pull/12447)
+- 2026-10-01T21:35:20Z · @jangel97 referenced in issue [#16517](https://github.com/kubernetes-sigs/kueue/issues/16517)

@@ -1,27 +1,33 @@
-# Issue #9338: MultiKueue "leaks" admission on the manager when a workload is evicted on a worker
-
-**Summary**: MultiKueue "leaks" admission on the manager when a workload is evicted on a worker
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9338
-
-**Last updated**: 2026-04-07T12:59:33Z
-
+---
+kind: issue
+number: 9338
+title: "MultiKueue \"leaks\" admission on the manager when a workload is evicted on a worker"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9338"
+state: closed
+state_reason: completed
+author: olekzabl
+author_association: MEMBER
+created: 2026-02-18T11:46:43Z
+updated: 2026-04-07T12:59:33Z
+closed: 2026-04-07T12:59:33Z
+labels: ["kind/bug", "area/multikueue"]
+milestone: null
+assignees: ["Singularity23x0"]
+participants: ["olekzabl", "Singularity23x0"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9670]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@olekzabl](https://github.com/olekzabl)
-- **Created**: 2026-02-18T11:46:43Z
-- **Updated**: 2026-04-07T12:59:33Z
-- **Closed**: 2026-04-07T12:59:33Z
-- **Labels**: `kind/bug`, `area/multikueue`
-- **Assignees**: [@Singularity23x0](https://github.com/Singularity23x0)
-- **Comments**: 4
+# Issue #9338: MultiKueue "leaks" admission on the manager when a workload is evicted on a worker
 
 ## Description
 
-# Background
+#### Background
 
 The scenario considered here is when MultiKueue admits a workload on a worker but then it gets preempted there.
 
@@ -34,7 +40,7 @@ After that fix, with the `MultiKueueRedoAdmissionOnEvictionInWorker` gate enable
 
 That's all fine, and covered by tests.
 
-# The issue
+#### The issue
 
 The issue is that the workload remains `Admitted` on the manager during that whole procedure.
 This becomes particularly problematic if the workload is not going to become re-scheduled for a long time.
@@ -43,7 +49,7 @@ In such case, from the perspective of the manager cluster, `Admitted` suggests t
 I'd rather ensure that `Admitted` on a manager _implies_ `Admitted` on a worker. 
 (To be strict: except the short periods when the workload lost admission on a worker but the manager hasn't yet "realized" that fact).
 
-# How to reproduce
+#### How to reproduce
 
 1. In a clone of Kueue repo, run:
    ```
@@ -66,7 +72,7 @@ The script output is [here](https://github.com/olekzabl/kueue/blob/repro-4/hack/
   Also, the status of the MultiKueue AdmissionCheck was switched to false, as logs show [here](  https://github.com/olekzabl/kueue/blob/77347bc316f7494d65c4bb19ca39a71791027575/hack/bug-repro/output/manager.log#L326).
   Given that, it feels suspicious that the workload remained admitted.
 
-# Idea for fixing
+#### Idea for fixing
 
 When the manager detects a worker-side eviction:
 
@@ -79,17 +85,23 @@ However, obviously we'd **need to double-check** if this doesn't bring any troub
 
 Not sure if this warrants a feature gate. (If we hear no opinion on this, I'll assume "yes" for safety. Though maybe it'd make most sense to re-use the `MultiKueueRedoAdmissionOnEvictionInWorker` gate introduced in #8477).
 
-## Discussion
+## Timeline
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-18T11:48:35Z
+- 2026-02-18T11:46:44Z · @olekzabl labels: added `kind/bug`
+
+### 2026-02-18T11:48:35Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9338#issuecomment-3920375541)
 
 /area multikueue
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-03-03T10:18:16Z
+- 2026-02-18T11:48:38Z · @k8s-ci-robot labels: added `area/multikueue`
+
+### 2026-03-03T10:18:16Z · @Singularity23x0 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9338#issuecomment-3990032824)
 
 /assign
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-03-04T09:21:47Z
+- 2026-03-03T10:18:19Z · @k8s-ci-robot assigned @Singularity23x0
+
+### 2026-03-04T09:21:47Z · @Singularity23x0 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9338#issuecomment-3996275871)
 
 Investigated the provided example.
 
@@ -98,10 +110,14 @@ The issue seems to be that in the job reconciler this part seems not to execute 
 As per the guiding condition:
 https://github.com/kubernetes-sigs/kueue/blob/116095b2e505386bf9837abaed36b89e899e51a6/pkg/controller/jobframework/reconciler.go#L567-L568
 
-### Comment by [@Singularity23x0](https://github.com/Singularity23x0) — 2026-03-04T09:45:33Z
+### 2026-03-04T09:45:33Z · @Singularity23x0 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9338#issuecomment-3996397207)
 
 In the case described here the issue seems to be that the pods of the job persist in the Running state.
 
 1. Job is created, dispatched and admitted on a worker. 2 pods are created and in the Running (ready) state.
 2. We preempt the job - job gets suspended as expected, but pods remain in the Running (ready) state.
 3. The logic that processes eviction for a job requires the job not to be active to proceed. For a job this mean "pods count" to be 0. The job in question however still has pods in the running state, which means it is still considered active and the admission is never cleared from the Manager Workload.
+
+- 2026-03-04T11:20:42Z · @Singularity23x0 referenced in PR [#9670](https://github.com/kubernetes-sigs/kueue/pull/9670)
+- 2026-04-07T12:59:34Z · @k8s-ci-robot closed this (completed)
+- 2026-04-29T08:16:30Z · @olekzabl referenced in issue [#10807](https://github.com/kubernetes-sigs/kueue/issues/10807)

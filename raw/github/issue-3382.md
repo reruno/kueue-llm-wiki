@@ -1,27 +1,31 @@
-# Issue #3382: Cleanup use of deref cancel in tests
-
-**Summary**: Cleanup use of deref cancel in tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3382
-
-**Last updated**: 2024-11-05T11:47:37Z
-
+---
+kind: issue
+number: 3382
+title: "Cleanup use of deref cancel in tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3382"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-10-30T17:17:58Z
+updated: 2024-11-05T11:47:37Z
+closed: 2024-11-05T11:47:37Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3451]
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-10-30T17:17:58Z
-- **Updated**: 2024-11-05T11:47:37Z
-- **Closed**: 2024-11-05T11:47:37Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3382: Cleanup use of deref cancel in tests
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -31,21 +35,25 @@ Instead of `deref cancel()` it is better to use `t.Cleanup(cancel)` where possib
 
 To better practice to use t.Cleanup in tests: https://stackoverflow.com/questions/61609085/what-is-useful-for-t-cleanup.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-30T17:18:05Z
+- 2024-10-30T17:17:58Z · @mimowo labels: added `kind/cleanup`
+
+### 2024-10-30T17:18:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3382#issuecomment-2447860071)
 
 cc @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-30T17:18:14Z
+### 2024-10-30T17:18:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3382#issuecomment-2447860821)
 
 cc @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-04T04:36:20Z
+- 2024-10-30T17:18:28Z · @mimowo referenced in PR [#3361](https://github.com/kubernetes-sigs/kueue/pull/3361)
+
+### 2024-11-04T04:36:20Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3382#issuecomment-2453812948)
 
 IIUC from [this comment](https://stackoverflow.com/a/61609670/5571851), the difference is that `defer` runs at the end of the function, whereas `t.Cleanup()` runs at the end of the test. I'm not sure it’s correct in our case to use t.Cleanup(). If we call context.WithCancel() in this function, we should cancel it here, not at the end of the test.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-04T05:55:58Z
+### 2024-11-04T05:55:58Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3382#issuecomment-2453877230)
 
 However I think `t.Cleanup()` can be very useful on this case:
 
@@ -74,6 +82,10 @@ func beforeSlurmTest(t *testing.T, tc *slurmBuilderTestCase) error {
 }
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-04T06:24:07Z
+### 2024-11-04T06:24:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3382#issuecomment-2453905575)
 
 I see, let's use it whenever applicable. FYI it was originally started in this comment https://github.com/kubernetes-sigs/kueue/pull/3361#discussion_r1822921952.
+
+- 2024-11-05T10:09:55Z · @mbobrovskyi referenced in PR [#3451](https://github.com/kubernetes-sigs/kueue/pull/3451)
+- 2024-11-05T10:42:07Z · @mbobrovskyi referenced in PR [#3452](https://github.com/kubernetes-sigs/kueue/pull/3452)
+- 2024-11-05T11:47:37Z · @k8s-ci-robot closed this (completed)

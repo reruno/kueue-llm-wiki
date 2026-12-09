@@ -1,23 +1,29 @@
-# Issue #827: Workload is not admitted after upgrading from kueue 0.3 to 0.4
-
-**Summary**: Workload is not admitted after upgrading from kueue 0.3 to 0.4
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/827
-
-**Last updated**: 2023-06-06T13:17:02Z
-
+---
+kind: issue
+number: 827
+title: "Workload is not admitted after upgrading from kueue 0.3 to 0.4"
+url: "https://github.com/kubernetes-sigs/kueue/issues/827"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-06-01T18:24:21Z
+updated: 2023-06-06T13:17:02Z
+closed: 2023-06-06T13:17:02Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["alculquicondor", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [829]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-06-01T18:24:21Z
-- **Updated**: 2023-06-06T13:17:02Z
-- **Closed**: 2023-06-06T13:17:02Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 5
+# Issue #827: Workload is not admitted after upgrading from kueue 0.3 to 0.4
 
 ## Description
 
@@ -48,19 +54,23 @@ We probably need to make `count` optional.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-01T18:24:33Z
+- 2023-06-01T18:24:21Z · @alculquicondor labels: added `kind/bug`
+
+### 2023-06-01T18:24:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/827#issuecomment-1572573159)
 
 /assign @trasc
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-06-01T19:01:25Z
+- 2023-06-01T18:24:34Z · @k8s-ci-robot assigned @trasc
+
+### 2023-06-01T19:01:25Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/827#issuecomment-1572621235)
 
 @alculquicondor , this could, theoretically, only happen when the CRDs are v0.4 but the running manager is still 0.3 , do we want to cover this scenario? 
 
 Anyway I'll have another look on Tuesday.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-01T19:05:32Z
+### 2023-06-01T19:05:32Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/827#issuecomment-1572626554)
 
 In the case of admission, you are right. And no, we don't need to support that.
 
@@ -70,12 +80,16 @@ But I would be worried about cases where a 0.4 controller doesn't populate the f
 
 Thanks!
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-06-06T05:46:05Z
+### 2023-06-06T05:46:05Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/827#issuecomment-1577952228)
 
 It looks like there is  another way we can get to that error. While SSA even if only an unrelated condition is changed, the entire sub-resource is re validated. Well heed to make the count optional from an API point point view.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-06T13:11:03Z
+- 2023-06-06T07:00:39Z · @trasc referenced in PR [#829](https://github.com/kubernetes-sigs/kueue/pull/829)
+
+### 2023-06-06T13:11:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/827#issuecomment-1578743058)
 
 Ah... yes, SSA does checks that other methods don't
 
 Thanks for investigating!
+
+- 2023-06-06T13:17:03Z · @k8s-ci-robot closed this (completed)

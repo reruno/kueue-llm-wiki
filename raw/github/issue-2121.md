@@ -1,27 +1,31 @@
-# Issue #2121: Unclear reason in Admitted condition when using admission checks
-
-**Summary**: Unclear reason in Admitted condition when using admission checks
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2121
-
-**Last updated**: 2024-05-08T18:48:46Z
-
+---
+kind: issue
+number: 2121
+title: "Unclear reason in Admitted condition when using admission checks"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2121"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-03T19:22:18Z
+updated: 2024-05-08T18:48:46Z
+closed: 2024-05-08T18:48:46Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "tenzen-y", "trasc"]
+mentioned: ["tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2150]
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-03T19:22:18Z
-- **Updated**: 2024-05-08T18:48:46Z
-- **Closed**: 2024-05-08T18:48:46Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 4
+# Issue #2121: Unclear reason in Admitted condition when using admission checks
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,13 +51,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-03T19:22:25Z
+- 2024-05-03T19:22:18Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-05-03T19:22:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2121#issuecomment-2093633088)
 
 @tenzen-y thoughts?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-03T20:07:05Z
+### 2024-05-03T20:07:05Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2121#issuecomment-2093689109)
 
 Also it looks like the Admitted condition isn't always set:
 
@@ -89,12 +95,18 @@ status:
     type: QuotaReserved
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-03T20:07:18Z
+### 2024-05-03T20:07:18Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2121#issuecomment-2093689391)
 
 /assign @trasc
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-03T20:47:59Z
+- 2024-05-03T20:07:20Z · @k8s-ci-robot assigned @trasc
+- 2024-05-03T20:19:02Z · @alculquicondor referenced in PR [#2123](https://github.com/kubernetes-sigs/kueue/pull/2123)
+
+### 2024-05-03T20:47:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2121#issuecomment-2093742022)
 
 > @tenzen-y thoughts?
 
 That makes sense. But, I believe that we should notify this change to users via `ACTION REQUIRED` because AdmissionCheck is not an alpha stage feature, although both MultiKueue and the ProvisioningACC are still alpha.
+
+- 2024-05-07T12:28:09Z · @trasc referenced in PR [#2150](https://github.com/kubernetes-sigs/kueue/pull/2150)
+- 2024-05-08T18:48:46Z · @k8s-ci-robot closed this (completed)

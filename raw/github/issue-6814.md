@@ -1,31 +1,31 @@
-# Issue #6814: Fail to preempt an older low-priority job when borrowing within cohort
-
-**Summary**: Fail to preempt an older low-priority job when borrowing within cohort
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6814
-
-**Last updated**: 2025-12-17T10:12:04Z
-
+---
+kind: issue
+number: 6814
+title: "Fail to preempt an older low-priority job when borrowing within cohort"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6814"
+state: closed
+state_reason: completed
+author: xiongzubiao
+author_association: NONE
+created: 2025-09-12T18:18:18Z
+updated: 2025-12-17T10:12:04Z
+closed: 2025-12-17T10:10:34Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["amy", "mimowo", "mwysokin", "xiongzubiao"]
+mentioned: ["xiongzubiao"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@xiongzubiao](https://github.com/xiongzubiao)
-- **Created**: 2025-09-12T18:18:18Z
-- **Updated**: 2025-12-17T10:12:04Z
-- **Closed**: 2025-12-17T10:10:34Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #6814: Fail to preempt an older low-priority job when borrowing within cohort
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -238,23 +238,26 @@ Note that the order matters. The jobs must be submitted in the order that they a
 - Install tools: kubectl with manifest yamls
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-25T02:31:06Z
+- 2025-09-12T18:18:19Z · @xiongzubiao labels: added `kind/bug`
+- 2025-09-15T19:55:53Z · @xiongzubiao changed the title from "Failed to preempt an older low-priority job when borrowing within cohort"
+
+### 2025-09-25T02:31:06Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6814#issuecomment-3331508414)
 
 I think you may actually be encountering head of CQ blocking. See if this problem is similar: https://github.com/kubernetes-sigs/kueue/issues/6929
 
 Specifically, you're submitting 2 workloads to cq-high. The first inadmissible one is blocking the admission of the second admissible one. And this is a bug.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-09-25T17:34:22Z
+### 2025-09-25T17:34:22Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6814#issuecomment-3335200546)
 
 It looks it is. The issue is gone if the first inadmissible workload doesn't exist or it is submitted later than others.
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-11-06T17:12:19Z
+### 2025-11-06T17:12:19Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6814#issuecomment-3498428355)
 
 @xiongzubiao I believe the issues should be solved with #7157. Can you verify with one of more recent releases that it solved your issue?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-17T10:10:29Z
+### 2025-12-17T10:10:29Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6814#issuecomment-3664629524)
 
 Actually, it doesn't look to me like https://github.com/kubernetes-sigs/kueue/pull/7157. From the logs we see the preemption was attempted, but it failed due to conflict. I suppose it was not retried. For this bug we fixed another issue: https://github.com/kubernetes-sigs/kueue/pull/7665
 
@@ -263,21 +266,5 @@ This could also explain the flaky nature of the problem as it didn't re-occur la
 /close
 As it looks like solved already. @xiongzubiao if you still observe the issue (on 0.15.1+ or 0.14.5+ which contain https://github.com/kubernetes-sigs/kueue/pull/7665) feel free to re-open or open another issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-17T10:10:35Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6814#issuecomment-3664629524):
-
->Actually, it doesn't look to me like https://github.com/kubernetes-sigs/kueue/pull/7157. From the logs we see the preemption was attempted, but it failed due to conflict. I suppose it was not retried. For this bug we fixed another issue: https://github.com/kubernetes-sigs/kueue/pull/7665
->
->This could also explain the flaky nature of the problem as it didn't re-occur later per: https://github.com/kubernetes-sigs/kueue/issues/6814#issuecomment-3335200546
->
->/close
->As it looks like solved already. @xiongzubiao if you still observe the issue feel free to re-open or open another issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-17T10:10:34Z · @k8s-ci-robot closed this (completed)
+- 2025-12-17T10:10:35Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6814#issuecomment-3664629869)

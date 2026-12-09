@@ -1,30 +1,34 @@
-# Issue #2231: Release v0.6.3
-
-**Summary**: Release v0.6.3
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2231
-
-**Last updated**: 2024-05-29T12:13:17Z
-
+---
+kind: issue
+number: 2231
+title: "Release v0.6.3"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2231"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-05-20T07:20:04Z
+updated: 2024-05-29T12:13:17Z
+closed: 2024-05-29T00:27:42Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-05-20T07:20:04Z
-- **Updated**: 2024-05-29T12:13:17Z
-- **Closed**: 2024-05-29T00:27:42Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 11
+# Issue #2231: Release v0.6.3
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -63,7 +67,7 @@ Please do not remove items from the checklist
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] Update the below files with respective values in `main` branch :
   - Latest version in `README.md`
   - Release notes in the `CHANGELOG`
@@ -77,10 +81,9 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 
@@ -127,9 +130,13 @@ Changes since `v0.6.2`:
 - Correctly log workload status for workloads with quota reserved, but awaiting for admission checks. (#2080, @mimowo)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-20T07:26:31Z
+- 2024-05-20T07:20:05Z · @tenzen-y assigned @alculquicondor
+- 2024-05-20T07:20:05Z · @tenzen-y assigned @ahg-g
+- 2024-05-20T07:20:05Z · @tenzen-y assigned @tenzen-y
+
+### 2024-05-20T07:26:31Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2119839702)
 
 - [x] #2174 
 - [x] #2213 
@@ -145,32 +152,32 @@ Changes since `v0.6.2`:
 We need to complete all the tasks below before releasing the new patch.
 @alculquicondor @mimowo Any other wish list?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-20T08:08:55Z
+### 2024-05-20T08:08:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2119906649)
 
 I'm thinking about including https://github.com/kubernetes-sigs/kueue/issues/2216 as a nice-to-have.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-20T08:11:14Z
+### 2024-05-20T08:11:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2119910761)
 
 > I'm thinking about including #2216 as a nice-to-have.
 
 Isn't that not a bug? Basically, we used to cherry pick only bug fixes to patch version, right?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-05-20T08:25:14Z
+### 2024-05-20T08:25:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2119936367)
 
 Ah, sure!
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-24T17:58:13Z
+### 2024-05-24T17:58:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2130091953)
 
 I added #2271 and #2260 to the list
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-27T21:46:56Z
+### 2024-05-27T21:46:56Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2134076482)
 
 I updated the release notes.
 I think we can leave #2227 for the next patch release.
 
 I'm validating something for #2278, but if it works, we can include it in the release.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-28T04:27:32Z
+### 2024-05-28T04:27:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2134323715)
 
 > I think we can leave https://github.com/kubernetes-sigs/kueue/issues/2227 for the next patch release.
 
@@ -180,31 +187,24 @@ I agree with you. We can say #2227 is an enhancement request to support elastic 
 
 Thank you for sharing your progress. So, after #2278 is resolved, we can release a patch release.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-28T14:21:48Z
+### 2024-05-28T14:21:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2135344016)
 
 It doesn't work, I'll leave #2278 for the next patch release.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-28T18:22:07Z
+- 2024-05-28T14:27:51Z · @alculquicondor referenced in PR [#2292](https://github.com/kubernetes-sigs/kueue/pull/2292)
+- 2024-05-28T16:48:48Z · @alculquicondor referenced in PR [#2294](https://github.com/kubernetes-sigs/kueue/pull/2294)
+- 2024-05-28T17:42:51Z · @alculquicondor referenced in kubernetes/k8s.io PR [#6846](https://github.com/kubernetes/k8s.io/pull/6846)
+
+### 2024-05-28T18:22:07Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2135862085)
 
 I ended up including #2278
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-29T00:27:39Z
+- 2024-05-28T18:54:58Z · @alculquicondor referenced in PR [#2304](https://github.com/kubernetes-sigs/kueue/pull/2304)
+
+### 2024-05-29T00:27:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2136310526)
 
 I sent an announcement email to sig-scheduling and wg-batch google groups.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-05-29T00:27:43Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2136310526):
-
->I sent an announcement email to sig-scheduling and wg-batch google groups.
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-05-29T00:27:42Z · @k8s-ci-robot closed this (completed)
+- 2024-05-29T00:27:43Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2231#issuecomment-2136310590)

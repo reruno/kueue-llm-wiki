@@ -1,31 +1,31 @@
-# Issue #8482: Operation cannot be fulfilled on workloads.kueue.x-k8s.io, the object has been modified
-
-**Summary**: Operation cannot be fulfilled on workloads.kueue.x-k8s.io, the object has been modified
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8482
-
-**Last updated**: 2026-09-23T09:56:53Z
-
+---
+kind: issue
+number: 8482
+title: "Operation cannot be fulfilled on workloads.kueue.x-k8s.io, the object has been modified"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8482"
+state: closed
+state_reason: completed
+author: "TaylorTrz"
+author_association: NONE
+created: 2026-01-09T01:45:37Z
+updated: 2026-09-23T09:56:53Z
+closed: 2026-01-10T12:23:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "Raid57", "TaylorTrz"]
+mentioned: ["kannon92", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@TaylorTrz](https://github.com/TaylorTrz)
-- **Created**: 2026-01-09T01:45:37Z
-- **Updated**: 2026-09-23T09:56:53Z
-- **Closed**: 2026-01-10T12:23:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #8482: Operation cannot be fulfilled on workloads.kueue.x-k8s.io, the object has been modified
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -44,11 +44,9 @@ And kueue-controller-manager error out with:
 Operation cannot be fulfilled on workloads.kueue.x-k8s.io, the object has been modified
 ```
 
-
 **What you expected to happen**:
 
 The plain pod's state was expected to be `Running` rather than `Terminating`.
-
 
 **How to reproduce it (as minimally and precisely as possible)**:
 
@@ -154,8 +152,6 @@ pod-gpu-kueue-pod-2-09669      user-queue                                       
 {"level":"Level(-2)","ts":"2026-01-09T01:36:05.526243535Z","caller":"core/localqueue_controller.go:115","msg":"Reconcile LocalQueue","controller":"localqueue_controller","namespace":"default","name":"user-queue","reconcileID":"bec511c7-a594-4152-aecf-55ea9d55b645"}
 ```
 
-
-
 **Anything else we need to know?**:
 
 **Environment**:
@@ -199,13 +195,15 @@ NAME    NAMESPACE       REVISION        UPDATED                                 
 kueue   kueue-system    1               2026-01-08 03:19:11.096477477 +0000 UTC deployed        kueue-0.11.9    v0.11.9
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-09T14:42:11Z
+- 2026-01-09T01:45:38Z · @TaylorTrz labels: added `kind/bug`
+
+### 2026-01-09T14:42:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3729191920)
 
 Could you please test on Kueue 0.15+? There has been many fixes since 0.11
 
-### Comment by [@TaylorTrz](https://github.com/TaylorTrz) — 2026-01-09T15:12:46Z
+### 2026-01-09T15:12:46Z · @TaylorTrz commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3729323525)
 
 > Could you please test on Kueue 0.15+? There has been many fixes since 0.11
 
@@ -215,11 +213,11 @@ I have also conducted a tests on Kueue v0.15.1 with Kubernetes v1.25.4, the prob
 
 Could you give me more hints on this?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-09T15:15:38Z
+### 2026-01-09T15:15:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3729338001)
 
 Can you also try some supported version of Kubernetes core (1.32+ https://kubernetes.io/releases/), there has also been many changes.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-09T16:00:08Z
+### 2026-01-09T16:00:08Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3729521822)
 
 Oh man this one is full of unsupported components.
 
@@ -229,7 +227,7 @@ To get support on this in upstream I do suggest following EOL docs for these com
 
 Containerd 1.4 has lost full support 4 years ago.
 
-### Comment by [@TaylorTrz](https://github.com/TaylorTrz) — 2026-01-10T07:38:19Z
+### 2026-01-10T07:38:19Z · @TaylorTrz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3732107530)
 
 > Can you also try some supported version of Kubernetes core (1.32+ https://kubernetes.io/releases/), there has also been many changes.
 
@@ -257,24 +255,13 @@ kueue   kueue-system    1               2026-01-10 06:57:17.895741221 +0000 UTC 
 
 @kannon92 @mimowo Thanks for the help! Really appreciate it.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-10T12:23:34Z
+### 2026-01-10T12:23:34Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3732546014)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-10T12:23:40Z
+- 2026-01-10T12:23:39Z · @k8s-ci-robot closed this (completed)
+- 2026-01-10T12:23:40Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3732546065)
 
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-3732546014):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@Raid57](https://github.com/Raid57) — 2026-09-23T09:56:53Z
+### 2026-09-23T09:56:53Z · @Raid57 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8482#issuecomment-5792753302)
 
 I hit the same issue. The root cause was another webhook removing the pod’s schedulingGates. Without the gates, the pod got scheduled before its Workload was admitted. Kueue’s v1_pod reconciler detected this and called stopJob(), which deleted the pod. The StatefulSet controller then recreated it, resulting in a delete/recreate loop. Fixing that webhook resolved it.

@@ -1,27 +1,31 @@
-# Issue #1064: [website] Deduplicate code samples
-
-**Summary**: [website] Deduplicate code samples
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1064
-
-**Last updated**: 2023-09-19T13:47:09Z
-
+---
+kind: issue
+number: 1064
+title: "[website] Deduplicate code samples"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1064"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-08-16T19:49:56Z
+updated: 2023-09-19T13:47:09Z
+closed: 2023-09-19T13:47:09Z
+labels: ["good first issue", "kind/cleanup"]
+milestone: null
+assignees: ["EchoGroot"]
+participants: ["alculquicondor", "EchoGroot", "FZhg", "tenzen-y"]
+mentioned: ["alculquicondor", "echogroot"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1078]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-08-16T19:49:56Z
-- **Updated**: 2023-09-19T13:47:09Z
-- **Closed**: 2023-09-19T13:47:09Z
-- **Labels**: `good first issue`, `kind/cleanup`
-- **Assignees**: [@EchoGroot](https://github.com/EchoGroot)
-- **Comments**: 8
+# Issue #1064: [website] Deduplicate code samples
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -40,17 +44,22 @@ Since we will be adding a lot of new files, it might be useful to divide the fil
 - Avoid copies of the same contents that can become out-of-sync.
 - Allow users to download the contents as a file.
 
-## Discussion
+## Timeline
 
-### Comment by [@EchoGroot](https://github.com/EchoGroot) — 2023-08-23T01:43:37Z
+- 2023-08-16T19:49:56Z · @alculquicondor labels: added `kind/cleanup`
+- 2023-08-16T19:50:07Z · @alculquicondor labels: added `good first issue`
+
+### 2023-08-23T01:43:37Z · @EchoGroot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1689137509)
 
 Hi @alculquicondor , In addition to classifying the files under the /site/examples folder, do I also need to delete the shortcode in markdown? Because these shortcode may forget to update
 
-### Comment by [@EchoGroot](https://github.com/EchoGroot) — 2023-08-23T01:44:15Z
+### 2023-08-23T01:44:15Z · @EchoGroot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1689138018)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-08-23T01:48:37Z
+- 2023-08-23T01:44:16Z · @k8s-ci-robot assigned @EchoGroot
+
+### 2023-08-23T01:48:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1689141631)
 
 > do I also need to delete the shortcode in markdown?
 
@@ -62,7 +71,7 @@ Hi @alculquicondor , In addition to classifying the files under the /site/exampl
 
 https://github.com/kubernetes-sigs/kueue/blob/c7e7df8ec36fcc1e8a2f837af5db075c26567a14/site/content/en/docs/tasks/run_python_jobs.md#sample-job
 
-### Comment by [@EchoGroot](https://github.com/EchoGroot) — 2023-08-23T01:52:12Z
+### 2023-08-23T01:52:12Z · @EchoGroot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1689143821)
 
 > > do I also need to delete the shortcode in markdown?
 > 
@@ -75,17 +84,17 @@ https://github.com/kubernetes-sigs/kueue/blob/c7e7df8ec36fcc1e8a2f837af5db075c26
 
 thanks, i see
 
-### Comment by [@EchoGroot](https://github.com/EchoGroot) — 2023-08-23T15:03:50Z
+### 2023-08-23T15:03:50Z · @EchoGroot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1690131522)
 
 May I ask how to test whether the display of the webpage is normal? I modified the shortcode in the webpage.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-08-23T15:06:37Z
+### 2023-08-23T15:06:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1690136300)
 
 > May I ask how to test whether the display of the webpage is normal? I modified the shortcode in the webpage.
 
 @EchoGroot You can verify the page by the creating draft PR like this: https://github.com/kubernetes-sigs/kueue/pull/1063#issuecomment-1681174740
 
-### Comment by [@EchoGroot](https://github.com/EchoGroot) — 2023-08-23T15:17:10Z
+### 2023-08-23T15:17:10Z · @EchoGroot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1690153873)
 
 > > May I ask how to test whether the display of the webpage is normal? I modified the shortcode in the webpage.
 > 
@@ -93,7 +102,9 @@ May I ask how to test whether the display of the webpage is normal? I modified t
 
 thanks
 
-### Comment by [@FZhg](https://github.com/FZhg) — 2023-09-14T18:33:38Z
+- 2023-08-24T15:05:53Z · @EchoGroot referenced in PR [#1078](https://github.com/kubernetes-sigs/kueue/pull/1078)
+
+### 2023-09-14T18:33:38Z · @FZhg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1064#issuecomment-1719949132)
 
 > May I ask how to test whether the display of the webpage is normal? I modified the shortcode in the webpage.
 
@@ -104,3 +115,5 @@ If you want to preview the change locally, you need first use the correct node v
 npm install
 hugo server
 ```
+
+- 2023-09-19T13:47:09Z · @k8s-ci-robot closed this (completed)

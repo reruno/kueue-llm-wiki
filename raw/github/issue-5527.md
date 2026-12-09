@@ -1,27 +1,31 @@
-# Issue #5527: Update KEP-77 with details on batch/v1.Job support for horizontal scaling
-
-**Summary**: Update KEP-77 with details on batch/v1.Job support for horizontal scaling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5527
-
-**Last updated**: 2025-07-31T16:21:07Z
-
+---
+kind: issue
+number: 5527
+title: "Update KEP-77 with details on batch/v1.Job support for horizontal scaling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5527"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-06-05T22:55:19Z
+updated: 2025-07-31T16:21:07Z
+closed: 2025-07-31T16:21:06Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mimowo", "tenzen-y"]
+mentioned: ["ichekrygin", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5648]
+reactions: 0
+comments: 36
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-06-05T22:55:19Z
-- **Updated**: 2025-07-31T16:21:07Z
-- **Closed**: 2025-07-31T16:21:06Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 36
+# Issue #5527: Update KEP-77 with details on batch/v1.Job support for horizontal scaling
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -52,9 +56,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-06T09:47:56Z
+- 2025-06-05T22:55:20Z · @ichekrygin labels: added `kind/feature`
+
+### 2025-06-06T09:47:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2948696662)
 
 Thank you @ichekrygin for taking the work on the issue. 
 
@@ -69,7 +75,7 @@ Some exploratory questions to guide the design choice:
 1. what are the main complications with (1.)? IIUC you decided on (2.) due to some complications. Choosing (2.) allowed to prototype the solution quickly, so I suppose the "replacement workload" has simplicity advantages, but it would be good to summarize them
 2. would doing (3.) instead of (2.) increase the complexity significantly? I think it is conceptually cleaner, because in case of (2.) the preemption of the "stem" workload by the "replacement" workload isn't really priority-based. So, I think this is a new kind of "preemption" which does not need to be explicitly enabled. Conceptually slicing could work also when priority-based preemption is disabled (I think).
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-06T15:33:12Z
+### 2025-06-06T15:33:12Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2949630262)
 
 I'm currently working on the KEP-77 update PR, and this issue will serve as a tracker for that effort. We can use both this issue and the (upcoming) PR to discuss the content.
 
@@ -77,7 +83,7 @@ My plan is to use this issue to clarify some initial assumptions and address pot
 
 Does that sound like a good approach?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-06T15:37:19Z
+### 2025-06-06T15:37:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2949648773)
 
 > I'm currently working on the KEP-77 update PR, and this issue will serve as a tracker for that effort. We can use both this issue and the (upcoming) PR to discuss the content.
 
@@ -91,7 +97,7 @@ yes, there might have been some gaps in the initial "delta" proposal which make 
 
 sgtm
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-06T15:37:29Z
+### 2025-06-06T15:37:29Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2949649341)
 
 > 2\. the replacement workload which needs to preempt and preemption needs to be explicitly enabled
 
@@ -104,11 +110,11 @@ After reviewing the issue linked in the GoDoc for MultiplePreemptions, I don't b
 
 Does that interpretation align with your understanding?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-06T15:41:49Z
+### 2025-06-06T15:41:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2949661838)
 
 I assumed (without looking at your PR yet) only based on the wg-batch discussion, that you require preemption enabled at CQ-level, like [here](https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/#preemption), for example setting `preemption. withinClusterQueue: LowerPriority`, and setting higher priority for the replacement workload.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-06T16:26:09Z
+### 2025-06-06T16:26:09Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2949800827)
 
 I think I now understand what you meant by "explicitly enabled preemption."
 
@@ -124,7 +130,7 @@ Relevant code: [scheduler.go#L501](https://github.com/ichekrygin/kueue/blob/wl-s
 
 In summary, I don’t believe the current workload slice preemption implementation requires any additional, explicit ClusterQueue preemption enablement.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-06T18:10:56Z
+### 2025-06-06T18:10:56Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2950054107)
 
 > 2. the replacement workload which needs to preempt and preemption needs to be explicitly enabled
 > 3. the replacement workload which always preempts the 'stem' workload, even if priority based preemption is disabled. It may or may not preempt other workloads.
@@ -164,11 +170,11 @@ So, to summarize:
   - Suitable preemption targets to be available.
   - Failure to meet these requirements (due to disabled preemption or lack of targets) will result in the new workload slice not being admitted—this is handled by the current Kueue scheduler logic, and the workload remains in the Pending state.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-06T18:30:37Z
+### 2025-06-06T18:30:37Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2950113660)
 
 > 1. the delta workload and merging (as proposed in the initial KEP)
 
-### New Workload Slice: Delta vs. Full
+#### New Workload Slice: Delta vs. Full
 Key differences:
 
 - **Delta**: The new workload slice contains the **additional** pod count required for a scale-up event (i.e., the difference from the current state).
@@ -185,7 +191,7 @@ Finally, if the end goal is to produce a final workload state that reflects the 
 
 I would love to hear your thoughts on this.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T08:56:04Z
+### 2025-06-09T08:56:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2955131119)
 
 > After evaluating both options, my assessment is that the Full model offers significant advantages over Delta, for the following reasons:
 
@@ -197,7 +203,7 @@ IMO this would be an cleaner model as it would be scoped to a single Workload, w
 
 For example we could have `status.scalingRequest`  inside the Workload, which would trigger the second pass of scheduler. As a result the new assignment would be built and replaced the old one. This was we can also guarantee the "replacement" workload is assigned to the same flavor, as we already have similar code for TAS: https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/flavorassigner/flavorassigner.go#L426-L441.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-09T20:33:37Z
+### 2025-06-09T20:33:37Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2956960113)
 
 > would you also like to think about using the ["second pass" of scheduler](https://github.com/kubernetes-sigs/kueue/blob/2b0c22bdeb9ea3d46842820f0d7b46be412a576e/pkg/workload/workload.go#L651C9-L669)
 
@@ -216,7 +222,7 @@ So, in short: **TAS** "second pass" and **WorkloadSlices** are related in some w
 
 Let me know if I’ve misunderstood the intent behind the "second pass" here, or if you see it solving something I’ve missed. Happy to keep the conversation going.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T06:55:21Z
+### 2025-06-10T06:55:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2957891035)
 
 Hi @ichekrygin thanks for the summary. Yes, currently "second pass" is only used for TAS, but I think conceptually it isn't really that coupled and we could say `TopologAwareScheduling=true || resizeRequest`. 
 
@@ -230,7 +236,7 @@ The "second pass" respects the flavor choice.
 
 Another small benefit of the second pass, is that the "resizeRequest" would be inside the Workload.status, so the relaxation of validation might be conditional.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-10T17:15:42Z
+### 2025-06-10T17:15:42Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2960041300)
 
 Thanks for the clarification @mimowo.
 
@@ -261,7 +267,7 @@ If I understand the "second pass" scheduling concept correctly, it addresses a d
 
 Please let me know if I’ve correctly understood the concept of "second pass" scheduling, or if there are any issues or gaps in my reasoning.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-10T17:25:53Z
+### 2025-06-10T17:25:53Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2960070597)
 
 > 1. how do you make sure the resized PodSet of the replacement Workload has the same flavor assigned?
 
@@ -273,7 +279,7 @@ This highlights the need for more refined control over flavor assignment in `Wor
 
 I consider this a valuable enhancement that could be addressed in a future phase. That said, please let me know if you view consistent flavor assignment as a **hard requirement**
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T17:29:44Z
+### 2025-06-10T17:29:44Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2960080908)
 
 Excellent summary, thank you for elaborating so precisely what alle the nuances. I'm convinced we are on the same page in terms of understanding the mechanics of second pass.
 
@@ -296,13 +302,13 @@ I think the above two problems become easier ib the single Workload model, but I
 
 EDIT: The 'second pass' is still very fresh and nothing is written in stone. if we introduce resize pass, then we could rename 'second pass' as 'tas pass', or 'post quota pass'.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T17:43:06Z
+### 2025-06-10T17:43:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2960120663)
 
 > I consider this a valuable enhancement that could be addressed in a future phase. That said, please let me know if you view consistent flavor assignment as a hard requirement
 
 It is definetly not a hard requirement for the first iteration of the feature. This was more exploratory to see how hard / easy it is in both models of the separate WrokloadSlice vs. another resize pass. Since the information lives in a separate object it feels intrinsically more involving to add this enhancement.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T19:14:57Z
+### 2025-06-10T19:14:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2960339868)
 
 One more question /scenario regarding the different flavors handling. 
 
@@ -310,7 +316,7 @@ Say we have a Job using old flavor with quota 5cpu, then we resize to use additi
 
 It seems not an easy problem, I would expect resize either stays in the old flavor, or migrates fully to the new, rather than running partially in both.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T16:02:22Z
+### 2025-06-12T16:02:22Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967413608)
 
 > It seems not an easy problem
 
@@ -334,10 +340,9 @@ If a user wants to scale up into a different flavor (e.g., if the current flavor
 
 While this approach is admittedly sub-optimal in the broader scheme—especially in terms of user experience and flexibility—it may serve as a reasonable first step until Kueue gains support for more intelligent overlapping-flavor accounting and rebalancing.
 
-
 Let me know if you want to make it more assertive, exploratory, or align it more tightly with SIG/WG discussions.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-12T16:08:14Z
+### 2025-06-12T16:08:14Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967434263)
 
 > In my initial implementation of KEP-77, I did not consider overlapping resource flavors and (incorrectly) assumed that flavor definitions were mutually exclusive.
 
@@ -351,7 +356,7 @@ Now, you have a workload running on reservation , 5 pods. Now you want to resize
 
 If we don't delete the old pods running on the "reservation", then we would keep running Pods outside of our quota assignment. This is not very good, because it may block scheduling another workload which would get quota for reservation.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T16:13:56Z
+### 2025-06-12T16:13:56Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967449917)
 
 >Now, you have a workload running on reservation , 5 pods. Now you want to resize it to 10pods, so "on-demand" flavor is used in the replacement Workload. As long as we delete the Pods in the old flavor (reservation) I think this is fine.
 ---
@@ -359,13 +364,13 @@ With the proposed restriction on flavor assignment for `WorkloadSlice`s—i.e., 
 
 As a possible enhancement, we could treat this situation as an eviction trigger. Specifically, if the scale-up cannot be accommodated in the original flavor, it may signal the need for a full workload restart (i.e., delete and recreate the workload) similar to how Kueue currently handles replacement workloads without slices. This would enable re-evaluation of flavor assignments from scratch, allowing the new pods to be scheduled on a different flavor with available capacity.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T16:16:16Z
+### 2025-06-12T16:16:16Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967456573)
 
 > Actually, I didn't assume overlapping flavors
 
 In my mind, I was treating "overlapping flavors" and a workload qualifying for multiple flavors as the same issue—but you're right, these are distinct cases.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T16:27:49Z
+### 2025-06-12T16:27:49Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967493061)
 
 >If we don't delete the old pods running on the "reservation", then we would keep running Pods outside of our quota assignment. This is not very good, because it may block scheduling another workload which would get quota for reservation.
 
@@ -383,23 +388,23 @@ Selective pod migration between flavors is certainly a more advanced feature. Re
 
 What are your thoughts on this direction?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T16:37:23Z
+### 2025-06-12T16:37:23Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967521512)
 
 In my opinion, **disallowing flavor reassignment altogether** is the safest approach and aligns best with the "principle of least surprise." It ensures that a user's workload—or individual pods within it—will not be torn down and recreated in response to a scale-up event.
 
 This behavior closely mirrors how `Deployment` scaling works in Kubernetes: new pods may fail to schedule due to insufficient capacity, but existing pods are not affected or deleted as a result. Maintaining this predictability in the face of scale-up makes the system easier to reason about and reduces the risk of unintended disruption.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-12T16:49:21Z
+### 2025-06-12T16:49:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967560528)
 
 Thank you. We are on the same page. I think `Treat flavor reassignment as an evictable event` and `disallowing flavor reassignment altogether` are both sensible defaults for Alpha version of the feature. 
 
 However, I'm just thinking it might be harder to achieve any of them in the WorkloadSlice approach, because then you need to do lookup between two workloads.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-12T16:50:50Z
+### 2025-06-12T16:50:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967566111)
 
 Finally, there is multiKueue in the picture. I think the WorkloadSlice-based approach may be trickier to make work than the new `status,resizeRequest` field. Let me summarize the status of my considerations in a table.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T16:59:57Z
+### 2025-06-12T16:59:57Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967589528)
 
 > However, I'm just thinking it might be harder to achieve any of them in the WorkloadSlice approach, because then you need to do lookup between two workloads.
 
@@ -411,13 +416,13 @@ With that in mind, we could restrict all future flavor assignments to those alre
 
 https://github.com/kubernetes-sigs/kueue/blob/489e0a6f15ee585ad74419362a465d432136283f/pkg/scheduler/scheduler.go#L504
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T17:04:30Z
+### 2025-06-12T17:04:30Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967601269)
 
 > Finally, there is multiKueue in the picture. I think the WorkloadSlice-based approach may be trickier to make work than the new `status,resizeRequest` field. Let me summarize the status of my considerations in a table.
 
 I completely agree—multiKueue introduces additional complexity to the WorkloadSlice model, particularly with the added dimension of maintaining consistent placement across remote clusters. Fortunately, this complexity is isolated to the multiKueue workload controller and does not propagate into the core workload scheduler logic.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T17:11:26Z
+### 2025-06-12T17:11:26Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967620324)
 
 > the new `status,resizeRequest`
 
@@ -425,19 +430,19 @@ I believe I have a few clarification questions about this feature, but I’m hes
 
 Is there a separate GitHub issue/pr dedicated to `status,resizeRequest` ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-12T17:12:45Z
+### 2025-06-12T17:12:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967623390)
 
 > Is there a separate GitHub issue/pr dedicated to `status,resizeRequest` ?
 
 No, we don't have it. It is just another technical means to achieve issue 77 I'm thinking about.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T17:15:23Z
+### 2025-06-12T17:15:23Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967629789)
 
 Got it, thanks for clarifying.
 
 It would be a good idea to capture this as a standalone issue and link it to KEP-77. That would help frame it either as an alternative approach or a potential prerequisite, depending on where consensus lands. Happy to help review or contribute once the issue is opened.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-12T17:19:47Z
+### 2025-06-12T17:19:47Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967640632)
 
 Possibly, I can try to capture this in more details indeed. 
 
@@ -451,7 +456,6 @@ Complexity & requirements:
 | Resizing multiple PodSets at once | high          | medium         |      No                                              |       No          |
 | WaitForPodsRrady                  | medium        | for free       | No                                                 | No              |
 
-
 | Other aspects                          | WorkloadSlice                                                                               | WorkloadResize |
 | -------------------------------------- | ------------------------------------------------------------------------------------------- | -------------- |
 | Validation                             | relaxed                                                                                     | can be strict  |
@@ -460,26 +464,25 @@ Complexity & requirements:
 | Complexity of scheduling changes       | medium                                                                                      | high           |
 | Atomicity                              | No                                                                                          | Yes            |
 
-
 So, in this picture, I don't see `WorkloadSlice` being blocked as Alpha solution, but I think there are a couple of serious problems to graduate it as long term solution. So, we could start with it, and either improve, or replace by "WorkloadResize" as the other idea matures.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T17:36:28Z
+### 2025-06-12T17:36:28Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2967682886)
 
 > I know this is not formally written down.
 
 Yeah, it's a bit hard to comment meaningfully without a better understanding of what WorkloadResize actually is. Looking forward to the write-up with more details!
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-06-12T21:44:42Z
+### 2025-06-12T21:44:42Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-2968239773)
 
 An early proof-of-concept demonstrating *"sticky"* resource flavor enforcement in action.
 
-### Concept:
+#### Concept:
 
 Once a workload is admitted using a specific resource flavor, it will retain (or "stick to") that flavor for all future scale-up events—even if this results in failure to admit due to insufficient capacity in that flavor. This enforcement occurs regardless of whether sufficient capacity exists in *other* flavors that could otherwise satisfy the request.
 
 ![Image](https://github.com/user-attachments/assets/f7fd0fad-42a6-4d77-b60f-7dc490ed52e8)
 
-### In the screenshot above:
+#### In the screenshot above:
 
 We observe a `ClusterQueue` with two defined resource flavors:
 
@@ -502,7 +505,7 @@ We observe a `ClusterQueue` with two defined resource flavors:
 * The job was then scaled to 11 pods, resulting in the creation of a new `WorkloadSlice`.
 * This new slice failed to be admitted due to insufficient quota in the previously assigned flavor (`default-flavor`), despite the availability of sufficient capacity in the alternative `vanilla-flavor`.
 
-### Admission failure condition:
+#### Admission failure condition:
 
 ```yaml
 - lastTransitionTime: "2025-06-12T21:32:56Z"
@@ -513,46 +516,26 @@ We observe a `ClusterQueue` with two defined resource flavors:
   type: QuotaReserved
 ```
 
-### Key takeaway:
+#### Key takeaway:
 
 Even though `vanilla-flavor` has sufficient capacity to admit the scaled-up workload, admission fails due to the enforced flavor affinity. The workload is not allowed to switch from `default-flavor` to `vanilla-flavor`, illustrating the effect of sticky flavor assignment.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-22T17:09:35Z
+- 2025-06-14T06:22:12Z · @ichekrygin referenced in PR [#5648](https://github.com/kubernetes-sigs/kueue/pull/5648)
+- 2025-06-26T16:28:36Z · @ichekrygin referenced in kubernetes/org issue [#5683](https://github.com/kubernetes/org/issues/5683)
+- 2025-07-22T17:08:29Z · @k8s-ci-robot closed this (completed)
+
+### 2025-07-22T17:09:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-3103920133)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-22T17:09:41Z
+- 2025-07-22T17:09:41Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-3103920399)
+- 2025-07-22T17:09:41Z · @k8s-ci-robot reopened this
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-3103920133):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-31T16:21:02Z
+### 2025-07-31T16:21:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-3140569712)
 
 Closing as the implmentations and KEP has already been merged to main branch.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-31T16:21:07Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-3140569712):
-
->Closing as the implmentations and KEP has already been merged to main branch.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-31T16:21:06Z · @k8s-ci-robot closed this (completed)
+- 2025-07-31T16:21:07Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5527#issuecomment-3140569917)

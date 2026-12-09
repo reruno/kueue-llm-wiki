@@ -1,23 +1,29 @@
-# Issue #7137: FlavorFungability: surface to the user why certain flavors where skipped
-
-**Summary**: FlavorFungability: surface to the user why certain flavors where skipped
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7137
-
-**Last updated**: 2025-11-26T17:02:38Z
-
+---
+kind: issue
+number: 7137
+title: "FlavorFungability: surface to the user why certain flavors where skipped"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7137"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-02T11:59:38Z
+updated: 2025-11-26T17:02:38Z
+closed: 2025-11-26T17:02:38Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mykysha"]
+participants: ["mimowo", "mykysha"]
+mentioned: ["amy", "michalzylinski", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7646]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-02T11:59:38Z
-- **Updated**: 2025-11-26T17:02:38Z
-- **Closed**: 2025-11-26T17:02:38Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mykysha](https://github.com/mykysha)
-- **Comments**: 2
+# Issue #7137: FlavorFungability: surface to the user why certain flavors where skipped
 
 ## Description
 
@@ -37,12 +43,19 @@ Or something along the lines, but the idea is to surface the information "per-fl
 
 When a workload is admitted out messages (Admitted condition and Event) say "Admitted by ClusterQueue %v, wait time since reservation was 0s". However, users often want to understand why the flavor was selected and not others.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T11:59:55Z
+- 2025-10-02T11:59:39Z · @mimowo labels: added `kind/feature`
+
+### 2025-10-02T11:59:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7137#issuecomment-3360846313)
 
 cc @mwysokin @MichalZylinski @amy
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-10-02T13:03:47Z
+### 2025-10-02T13:03:47Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7137#issuecomment-3361143917)
 
 /assign
+
+- 2025-10-02T13:03:49Z · @k8s-ci-robot assigned @mykysha
+- 2025-11-13T13:56:45Z · @mykysha referenced in PR [#7646](https://github.com/kubernetes-sigs/kueue/pull/7646)
+- 2025-11-26T17:02:38Z · @k8s-ci-robot closed this (completed)
+- 2025-12-01T15:17:18Z · @mykysha referenced in PR [#8024](https://github.com/kubernetes-sigs/kueue/pull/8024)

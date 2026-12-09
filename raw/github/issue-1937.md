@@ -1,31 +1,31 @@
-# Issue #1937: In some scenarios the ClusterQueue status shows wrong count for PendingWorkloads
-
-**Summary**: In some scenarios the ClusterQueue status shows wrong count for PendingWorkloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1937
-
-**Last updated**: 2024-04-03T17:38:08Z
-
+---
+kind: issue
+number: 1937
+title: "In some scenarios the ClusterQueue status shows wrong count for PendingWorkloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1937"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-02T12:51:48Z
+updated: 2024-04-03T17:38:08Z
+closed: 2024-04-03T17:38:07Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1936]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-02T12:51:48Z
-- **Updated**: 2024-04-03T17:38:08Z
-- **Closed**: 2024-04-03T17:38:07Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 4
+# Issue #1937: In some scenarios the ClusterQueue status shows wrong count for PendingWorkloads
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -155,22 +155,29 @@ I suppose this is not so much of an issue for BestEffortFIFO, because in that ca
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-02T16:45:38Z
+- 2024-04-02T12:51:48Z · @mimowo labels: added `kind/bug`
+
+### 2024-04-02T16:45:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1937#issuecomment-2032557230)
 
 Is this impacted only for https://github.com/kubernetes-sigs/kueue/tree/main/keps/168-pending-workloads-visibility#kep-168-pending-workloads-visibility?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-02T16:53:46Z
+### 2024-04-02T16:53:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1937#issuecomment-2032571400)
 
 It affects the cache, and so it affects on-demand visibility, visibility in status, `status.pendingWorkloads` field, and metrics.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-02T16:54:08Z
+### 2024-04-02T16:54:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1937#issuecomment-2032572139)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-02T16:57:28Z
+- 2024-04-02T16:54:10Z · @k8s-ci-robot assigned @mimowo
+
+### 2024-04-02T16:57:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1937#issuecomment-2032577662)
 
 > It affects the cache, and so it affects on-demand visibility, visibility in status, `status.pendingWorkloads` field, and metrics.
 
 I see.
+
+- 2024-04-03T09:17:04Z · @mimowo referenced in PR [#1936](https://github.com/kubernetes-sigs/kueue/pull/1936)
+- 2024-04-03T17:38:08Z · @k8s-ci-robot closed this (completed)

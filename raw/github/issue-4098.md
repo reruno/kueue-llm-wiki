@@ -1,23 +1,29 @@
-# Issue #4098: Documentation specifies Kubeflow jobs, but not SparkApplication
-
-**Summary**: Documentation specifies Kubeflow jobs, but not SparkApplication
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4098
-
-**Last updated**: 2025-08-07T13:20:02Z
-
+---
+kind: issue
+number: 4098
+title: "Documentation specifies Kubeflow jobs, but not SparkApplication"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4098"
+state: closed
+state_reason: completed
+author: danc
+author_association: NONE
+created: 2025-01-29T16:57:11Z
+updated: 2025-08-07T13:20:02Z
+closed: 2025-08-07T13:20:02Z
+labels: ["lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["danc", "everpeace", "kannon92"]
+mentioned: ["everpeace"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@danc](https://github.com/danc)
-- **Created**: 2025-01-29T16:57:11Z
-- **Updated**: 2025-08-07T13:20:02Z
-- **Closed**: 2025-08-07T13:20:02Z
-- **Labels**: `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #4098: Documentation specifies Kubeflow jobs, but not SparkApplication
 
 ## Description
 
@@ -65,9 +71,9 @@ spec:
       app: spark
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@everpeace](https://github.com/everpeace) — 2025-01-30T10:04:27Z
+### 2025-01-30T10:04:27Z · @everpeace commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-2624040257)
 
 > Could doc clarify if [Kubeflow SparkApplications](https://www.kubeflow.org/docs/components/spark-operator/user-guide/writing-sparkapplication/) are supported by kueue ?
 
@@ -77,11 +83,11 @@ And, [Tasks / Developer Tools / Integrate a custom Job with Kueue](https://kueue
 
 By the way, Kueue community already aware the spark issue and already have grand design how to support spark workloards in Kueue: #1656
 
-### Comment by [@danc](https://github.com/danc) — 2025-01-30T11:30:28Z
+### 2025-01-30T11:30:28Z · @danc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-2624238012)
 
 Thanks for the confirmation, shared links, and grand design perspective.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-31T15:59:08Z
+### 2025-01-31T15:59:08Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-2627685171)
 
 It seems clear to me but you could add that the list of kubeflow jobs in that list are the ones that we support in-tree for Kueue.
 
@@ -90,57 +96,22 @@ Maybe adding something like:
 
 You could add it [here](https://github.com/kubernetes-sigs/kueue/blob/main/site/content/en/docs/tasks/run/kubeflow/_index.md).
 
-### Comment by [@danc](https://github.com/danc) — 2025-01-31T16:28:02Z
+### 2025-01-31T16:28:02Z · @danc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-2627749809)
 
 I see some other works in progress : https://github.com/kubernetes-sigs/kueue/pull/4032
 
-### Comment by [@everpeace](https://github.com/everpeace) — 2025-04-09T12:05:03Z
+### 2025-04-09T12:05:03Z · @everpeace commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-2789475280)
 
 As you notieced, https://github.com/kubernetes-sigs/kueue/pull/4032 was closed because it does not follow the design doc(https://github.com/kubernetes-sigs/kueue/issues/1656) which is already written.
 
 But, another PR that follows the design doc has been already opened: https://github.com/kubernetes-sigs/kueue/pull/4102 (in review)
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-08T12:21:46Z
+- 2025-07-08T12:21:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-3048714555)
+- 2025-07-08T12:21:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-08-07T13:17:01Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-3164166495)
+- 2025-08-07T13:17:03Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-07T13:17:01Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-08-07T13:19:57Z
+### 2025-08-07T13:19:57Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-3164178364)
 
 I don't think we need to keep this open.
 
@@ -148,20 +119,5 @@ I agree with @everpeace that the list of supported workloads is clear enough.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-07T13:20:02Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-3164178364):
-
->I don't think we need to keep this open.
->
->I agree with @everpeace that the list of supported workloads is clear enough.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-08-07T13:20:02Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4098#issuecomment-3164178668)
+- 2025-08-07T13:20:02Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #62: Replace borrowing ceiling with weight
-
-**Summary**: Replace borrowing ceiling with weight
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/62
-
-**Last updated**: 2024-02-09T18:16:40Z
-
+---
+kind: issue
+number: 62
+title: "Replace borrowing ceiling with weight"
+url: "https://github.com/kubernetes-sigs/kueue/issues/62"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-02-24T16:34:19Z
+updated: 2024-02-09T18:16:40Z
+closed: 2024-02-09T18:16:38Z
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/frozen", "kind/grand-feature"]
+milestone: null
+assignees: []
+participants: ["ahg-g", "alculquicondor"]
+mentioned: ["denkensk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-02-24T16:34:19Z
-- **Updated**: 2024-02-09T18:16:40Z
-- **Closed**: 2024-02-09T18:16:38Z
-- **Labels**: `kind/feature`, `priority/important-longterm`, `lifecycle/frozen`, `kind/grand-feature`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #62: Replace borrowing ceiling with weight
 
 ## Description
 
@@ -29,73 +35,55 @@ In a given scheduling cycle, which capacities are considered for splitting the u
 
 There are probably a few interpretations to these questions that lead to slightly different results. We need to explore them and pick one that sounds more reasonable or is based on existing systems.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-02-24T16:34:35Z
+### 2022-02-24T16:34:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1050039904)
 
 /kind feature
 /size L
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2022-07-14T14:46:53Z
+- 2022-02-24T16:34:36Z · @k8s-ci-robot labels: added `kind/feature`, `priority/important-longterm`
+- 2022-02-24T16:38:51Z · @alculquicondor referenced in issue [#63](https://github.com/kubernetes-sigs/kueue/issues/63)
+- 2022-04-15T14:19:15Z · @ahg-g labels: added `kind/grand-feature`
+- 2022-04-15T14:41:57Z · @ahg-g referenced in issue [#222](https://github.com/kubernetes-sigs/kueue/issues/222)
+- 2022-07-14T14:46:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs. This bot triages issues and PRs according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d o… · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1184539648)
+- 2022-07-14T14:46:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.
-
-This bot triages issues and PRs according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue or PR as fresh with `/remove-lifecycle stale`
-- Mark this issue or PR as rotten with `/lifecycle rotten`
-- Close this issue or PR with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-07-14T16:07:08Z
+### 2022-07-14T16:07:08Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1184626586)
 
 /lifecycle frozen
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-09-06T20:09:33Z
+- 2022-07-14T16:07:09Z · @k8s-ci-robot labels: added `lifecycle/frozen`; removed `lifecycle/stale`
+
+### 2022-09-06T20:09:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1238601139)
 
 Alternatively, the weights could be added to the namespace, so that fairness can be evaluated for the cluster by tenant, rather than per ClusterQueue.
 
 This calls for a proper design doc.
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-09-06T20:12:35Z
+- 2022-09-06T20:10:51Z · @alculquicondor referenced in issue [#360](https://github.com/kubernetes-sigs/kueue/issues/360)
+
+### 2022-09-06T20:12:35Z · @ahg-g commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1238603647)
 
 > Alternatively, the weights could be added to the namespace, so that fairness can be evaluated for the cluster by tenant, rather than per ClusterQueue.
 
 Where would those weights be stored? I think setting a weight per namespace is probably going to be difficult to maintain, there will be way more namespaces than CQs
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-11-17T20:13:11Z
+### 2022-11-17T20:13:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1319147957)
 
 From @denkensk in https://github.com/kubernetes-sigs/kueue/pull/410/files#r998066062:
 
 > I think we can probably add some algorithms in the future to ensure that there is fairness between the cluster queues？ Even we don't violate the min，but maybe can not preempt the workloads which are all coming from the same CQ？Maybe you know, we always do not want to hurt some single user too much, even though he borrowed someone else's resources.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-09T18:16:35Z
+- 2022-11-17T20:14:24Z · @alculquicondor referenced in PR [#410](https://github.com/kubernetes-sigs/kueue/pull/410)
+- 2023-08-09T12:09:39Z · @alculquicondor referenced in PR [#963](https://github.com/kubernetes-sigs/kueue/pull/963)
+- 2024-01-31T17:48:21Z · @alculquicondor referenced in issue [#1677](https://github.com/kubernetes-sigs/kueue/issues/1677)
+
+### 2024-02-09T18:16:35Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1936396411)
 
 /close
 in favor of #1714
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-02-09T18:16:39Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1936396411):
-
->/close
->in favor of #1714
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-02-09T18:16:38Z · @k8s-ci-robot closed this (completed)
+- 2024-02-09T18:16:39Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/62#issuecomment-1936396497)

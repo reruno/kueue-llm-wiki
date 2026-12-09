@@ -1,27 +1,31 @@
-# Issue #6621: [Discussion] fairshare dws value issues
-
-**Summary**: [Discussion] fairshare dws value issues
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6621
-
-**Last updated**: 2026-01-14T09:32:03Z
-
+---
+kind: issue
+number: 6621
+title: "[Discussion] fairshare dws value issues"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6621"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-08-20T00:00:36Z
+updated: 2026-01-14T09:32:03Z
+closed: 2026-01-14T09:32:03Z
+labels: ["kind/cleanup", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["amy", "gabesaba", "PBundyra"]
+mentioned: ["gabesaba", "pajakd", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-08-20T00:00:36Z
-- **Updated**: 2026-01-14T09:32:03Z
-- **Closed**: 2026-01-14T09:32:03Z
-- **Labels**: `kind/cleanup`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #6621: [Discussion] fairshare dws value issues
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 With this fix #6617...
@@ -63,13 +67,17 @@ Primarily using this github issue to track this discussion. We'll probably need 
 
 cc/ @pajakd @tenzen-y @PBundyra @gabesaba
 
-## Discussion
+## Timeline
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-08-20T10:52:48Z
+- 2025-08-20T00:00:37Z · @amy labels: added `kind/cleanup`
+
+### 2025-08-20T10:52:48Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6621#issuecomment-3205575723)
 
 Related https://github.com/kubernetes-sigs/kueue/issues/4247
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-15T11:49:19Z
+- 2025-09-13T00:13:38Z · @amy referenced in issue [#6774](https://github.com/kubernetes-sigs/kueue/issues/6774)
+
+### 2025-09-15T11:49:19Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6621#issuecomment-3291767635)
 
 For the sake of clarity and completeness, there are two algorithms to order candidates for FS:
 1) For preemption there is the one you mentioned which is used to order workloads within a single CQ
@@ -81,53 +89,21 @@ The criteria there are:
 3. Timestamp
 ```
 
-
 Regrading problems you mentioned:
 
 Ad. 1 I like your proposal with falling back to CQ's weight a lot. Only after the weights are the same I would fall back to to timestamps.
 
 Ad. 2 Please see my proposal here: https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291706679
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-14T12:14:08Z
+- 2025-09-15T20:07:40Z · @amy referenced in PR [#6846](https://github.com/kubernetes-sigs/kueue/pull/6846)
+- 2025-12-14T12:14:08Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6621#issuecomment-3650845268)
+- 2025-12-14T12:14:10Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-13T12:59:42Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6621#issuecomment-3744216457)
+- 2026-01-13T12:59:44Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-13T12:59:42Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-01-14T09:32:03Z
+### 2026-01-14T09:32:03Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6621#issuecomment-3748623800)
 
 I think that the concerns are addressed in https://github.com/kubernetes-sigs/kueue/pull/6925
+
+- 2026-01-14T09:32:03Z · @gabesaba closed this (completed)
+- 2026-07-28T00:20:51Z · @amy referenced in PR [#13556](https://github.com/kubernetes-sigs/kueue/pull/13556)

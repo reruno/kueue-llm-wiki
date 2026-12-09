@@ -1,30 +1,31 @@
-# Issue #9526: [flaky test] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue
-
-**Summary**: [flaky test] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9526
-
-**Last updated**: 2026-02-27T17:08:16Z
-
+---
+kind: issue
+number: 9526
+title: "[flaky test] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9526"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-26T14:37:37Z
+updated: 2026-02-27T17:08:16Z
+closed: 2026-02-27T09:54:04Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["gabesaba", "mimowo", "sohankunkerkar"]
+mentioned: ["gabesaba", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9554]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-26T14:37:37Z
-- **Updated**: 2026-02-27T17:08:16Z
-- **Closed**: 2026-02-27T09:54:04Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #9526: [flaky test] Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 Scheduler when Handling clusterQueue events Should re-enqueue by the update event of ClusterQueue 
@@ -73,25 +74,29 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-26T14:38:04Z
+- 2026-02-26T14:37:38Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-26T14:38:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9526#issuecomment-3967048889)
 
 cc @gabesaba @sohankunkerkar  , maybe just a bit more that 10s is needed one a busy CI ?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-02-26T15:11:39Z
+### 2026-02-26T15:11:39Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9526#issuecomment-3967250545)
 
 The 1st one is surprising. The 2nd one, less so. Increasing the timeout won't help. For the 2nd one, bumping the batch window from 100ms to something like 1-2 seconds would help (but I don't know if we can target that just for that test, or if we'll need an entirely new suite)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-26T15:15:10Z
+### 2026-02-26T15:15:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9526#issuecomment-3967274480)
 
 I think bumping to 2s  just for the test sgtm. We can open a dedicated test suite when we have more test cases requiring large batch period. For now Iiuc this is only one
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-26T16:35:31Z
+### 2026-02-26T16:35:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9526#issuecomment-3967760902)
 
 Looks like the failures come in pairs: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/9528/pull-kueue-test-integration-baseline-release-0-15/2027053478857150464
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-27T06:21:55Z
+- 2026-02-26T16:45:02Z · @gabesaba referenced in PR [#9531](https://github.com/kubernetes-sigs/kueue/pull/9531)
+
+### 2026-02-27T06:21:55Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9526#issuecomment-3971047128)
 
 I think the cherry-pick of #9531 fixes the collapse requeue requests test by moving it into a dedicated suite with a 2s batch period. However, the first failure `Should re-enqueue by the update event of ClusterQueue` is still present on release-0.15.
 
@@ -99,6 +104,10 @@ With async requeueing (#9508), an inadmissible workload can observe up to 3 pend
 
 Relaxing both assertions from <= 2 to <= 3 may fix the issue. This test isn't about batching collapse (that's test 2's job). It's about verifying that a CQ update re-enqueues an inadmissible workload. Whether it takes 2 or 3 attempts to settle is a timing detail that depends on the requeuer implementation.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-27T17:08:16Z
+- 2026-02-27T08:41:21Z · @Sebastianhayashi referenced in PR [#9554](https://github.com/kubernetes-sigs/kueue/pull/9554)
+- 2026-02-27T09:54:04Z · @k8s-ci-robot closed this (completed)
+- 2026-02-27T15:54:09Z · @mimowo referenced in PR [#9528](https://github.com/kubernetes-sigs/kueue/pull/9528)
+
+### 2026-02-27T17:08:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9526#issuecomment-3974055849)
 
 Looks like there is one more flaky site: https://github.com/kubernetes-sigs/kueue/issues/9591

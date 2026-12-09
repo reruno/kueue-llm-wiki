@@ -1,27 +1,31 @@
-# Issue #8691: Concurrent Admission (Alpha)
-
-**Summary**: Concurrent Admission (Alpha)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8691
-
-**Last updated**: 2026-05-20T09:46:30Z
-
+---
+kind: issue
+number: 8691
+title: "Concurrent Admission (Alpha)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8691"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2026-01-20T11:16:04Z
+updated: 2026-05-20T09:46:30Z
+closed: 2026-05-20T09:46:30Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["ichekrygin", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2026-01-20T11:16:04Z
-- **Updated**: 2026-05-20T09:46:30Z
-- **Closed**: 2026-05-20T09:46:30Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 4
+# Issue #8691: Concurrent Admission (Alpha)
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I'd like to have ability to schedule a Workload on multiple ResourceFlavors at the same time. Additionally, I'd like to have capability to express what should happen if a Workload has been admitted a particular ResourceFlavor, and migrate to a more preferable ResourceFlavor if necessary
@@ -38,13 +42,20 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2026-01-20T14:52:12Z
+- 2026-01-20T11:16:05Z · @PBundyra labels: added `kind/feature`
+
+### 2026-01-20T14:52:12Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8691#issuecomment-3773274250)
 
 /assign
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2026-01-28T16:42:10Z
+- 2026-01-20T14:52:14Z · @k8s-ci-robot assigned @PBundyra
+- 2026-01-21T15:14:04Z · @PBundyra changed the title from "Workload Options (Alpha)"
+- 2026-01-27T15:56:48Z · @mimowo referenced in issue [#8829](https://github.com/kubernetes-sigs/kueue/issues/8829)
+- 2026-01-28T15:45:14Z · @PBundyra referenced in PR [#8861](https://github.com/kubernetes-sigs/kueue/pull/8861)
+
+### 2026-01-28T16:42:10Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8691#issuecomment-3812424719)
 
 > I'd like to have ability to schedule a Workload on multiple ResourceFlavors at the same time.
 
@@ -58,26 +69,12 @@ I.E. WL(100cpu) -> RF1(100cpu) and RF2(100cpu)
 --- 
 Update: found the answer in KEP.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-28T17:44:36Z
+- 2026-04-01T09:31:22Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
+- 2026-04-28T17:44:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8691#issuecomment-4337776275)
+- 2026-04-28T17:44:38Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2026-05-20T09:46:30Z
+### 2026-05-20T09:46:30Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8691#issuecomment-4496938498)
 
 Closing based on https://github.com/kubernetes-sigs/kueue/pull/10610 and follow-ups
+
+- 2026-05-20T09:46:30Z · @PBundyra closed this (completed)

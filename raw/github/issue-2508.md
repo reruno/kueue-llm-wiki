@@ -1,23 +1,29 @@
-# Issue #2508: Enable Gang Scheduling on AWS EKS
-
-**Summary**: Enable Gang Scheduling on AWS EKS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2508
-
-**Last updated**: 2024-07-01T18:20:07Z
-
+---
+kind: issue
+number: 2508
+title: "Enable Gang Scheduling on AWS EKS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2508"
+state: closed
+state_reason: completed
+author: "fiedlerNr9"
+author_association: NONE
+created: 2024-07-01T01:11:59Z
+updated: 2024-07-01T18:20:07Z
+closed: 2024-07-01T18:20:07Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["fiedlerNr9", "trasc"]
+mentioned: ["fiedlernr9", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@fiedlerNr9](https://github.com/fiedlerNr9)
-- **Created**: 2024-07-01T01:11:59Z
-- **Updated**: 2024-07-01T18:20:07Z
-- **Closed**: 2024-07-01T18:20:07Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #2508: Enable Gang Scheduling on AWS EKS
 
 ## Description
 
@@ -41,10 +47,8 @@ parameters:
 - Improving Kueue getting started experience
 - Make Kueue cloud agnostic
 
-
 **Completion requirements**:
 - TBD
-
 
 This enhancement requires the following artifacts:
 
@@ -52,9 +56,11 @@ This enhancement requires the following artifacts:
 - [x] API change
 - [x] Docs update
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-07-01T05:47:08Z
+- 2024-07-01T01:11:59Z · @fiedlerNr9 labels: added `kind/feature`
+
+### 2024-07-01T05:47:08Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2508#issuecomment-2199287800)
 
 Hi @fiedlerNr9 , 
 
@@ -62,8 +68,10 @@ The [Provisioning Admission Check Controller](https://kueue.sigs.k8s.io/docs/adm
 
 The Provisioning ACC is just an optional component of a Kueue setup that can provide dynamic resource provisioning, and none of our [Run Workloads](https://kueue.sigs.k8s.io/docs/tasks/run/) guides makes any mention of it.
 
-### Comment by [@fiedlerNr9](https://github.com/fiedlerNr9) — 2024-07-01T18:19:57Z
+### 2024-07-01T18:19:57Z · @fiedlerNr9 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2508#issuecomment-2200755552)
 
 Hey @trasc , thanks for coming back so quickly. Agree with your points regarding this is not the place to discuss cloud providers auto scaler features. 
 
 Your links have been really helpful - thank you!
+
+- 2024-07-01T18:20:07Z · @fiedlerNr9 closed this (completed)

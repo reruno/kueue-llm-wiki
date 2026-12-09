@@ -1,23 +1,29 @@
-# Issue #59: Flavors with matching names should have identical labels/taints
-
-**Summary**: Flavors with matching names should have identical labels/taints
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/59
-
-**Last updated**: 2022-03-21T22:22:47Z
-
+---
+kind: issue
+number: 59
+title: "Flavors with matching names should have identical labels/taints"
+url: "https://github.com/kubernetes-sigs/kueue/issues/59"
+state: closed
+state_reason: completed
+author: "ahg-g"
+author_association: MEMBER
+created: 2022-02-24T02:47:25Z
+updated: 2022-03-21T22:22:47Z
+closed: 2022-03-21T22:22:47Z
+labels: ["kind/feature", "priority/important-longterm"]
+milestone: null
+assignees: ["ahg-g"]
+participants: ["ahg-g", "alculquicondor"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [133]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ahg-g](https://github.com/ahg-g)
-- **Created**: 2022-02-24T02:47:25Z
-- **Updated**: 2022-03-21T22:22:47Z
-- **Closed**: 2022-03-21T22:22:47Z
-- **Labels**: `kind/feature`, `priority/important-longterm`
-- **Assignees**: [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 7
+# Issue #59: Flavors with matching names should have identical labels/taints
 
 ## Description
 
@@ -48,36 +54,53 @@ This will avoid duplicating labels/taints on each capacity and so makes it easie
 
 The downside is of course now we have another resource that the batch admin needs to deal with. But I expect that the number of flavors will typically be small.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-02-24T14:41:57Z
+- 2022-02-24T02:47:26Z · @ahg-g labels: added `kind/feature`, `priority/important-longterm`
+
+### 2022-02-24T14:41:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/59#issuecomment-1049928541)
 
 I would add that the ResourceFlavor shouldn't be mandatory.
 
 OTOH, that means that we should proceed with scheduling even if we can't find a matching ResourceFlavor object. This can lead to jobs scheduling on flavors they shouldn't, specially during restarts. Is this acceptable?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-01T20:47:03Z
+- 2022-02-24T16:38:51Z · @alculquicondor referenced in issue [#63](https://github.com/kubernetes-sigs/kueue/issues/63)
+
+### 2022-03-01T20:47:03Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/59#issuecomment-1055843518)
 
 Are we settled on having a ResourceFlavor CRD?
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-03-01T20:57:08Z
+### 2022-03-01T20:57:08Z · @ahg-g commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/59#issuecomment-1055849964)
 
 I think we should do that, yes.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-01T21:00:28Z
+### 2022-03-01T21:00:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/59#issuecomment-1055852181)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-03-02T18:57:11Z
+- 2022-03-01T21:00:29Z · @k8s-ci-robot assigned @alculquicondor
+- 2022-03-02T18:50:29Z · @alculquicondor referenced in issue [#58](https://github.com/kubernetes-sigs/kueue/issues/58)
+
+### 2022-03-02T18:57:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/59#issuecomment-1057272427)
 
 /unassign
 
 leaving this for now (feel free to take it)
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-03-08T21:09:07Z
+- 2022-03-02T18:57:11Z · @k8s-ci-robot unassigned @alculquicondor
+
+### 2022-03-08T21:09:07Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/59#issuecomment-1062211341)
 
 /assign
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-03-14T17:47:30Z
+- 2022-03-08T21:09:08Z · @k8s-ci-robot assigned @ahg-g
+
+### 2022-03-14T17:47:30Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/59#issuecomment-1067112910)
 
 I would delay this until after 0.0.1; I think it is more important to focus on testing and verifying scale now.
+
+- 2022-03-17T02:20:12Z · @ahg-g referenced in PR [#123](https://github.com/kubernetes-sigs/kueue/pull/123)
+- 2022-03-18T15:15:19Z · @ahg-g referenced in PR [#127](https://github.com/kubernetes-sigs/kueue/pull/127)
+- 2022-03-19T16:56:18Z · @ahg-g referenced in PR [#133](https://github.com/kubernetes-sigs/kueue/pull/133)
+- 2022-03-21T22:22:47Z · @k8s-ci-robot closed this (completed)
+- 2022-08-03T20:08:55Z · @alculquicondor referenced in issue [#308](https://github.com/kubernetes-sigs/kueue/issues/308)

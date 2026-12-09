@@ -1,23 +1,29 @@
-# Issue #8779: [flaky test] Scheduler Fair Sharing Suite: [It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits
-
-**Summary**: [flaky test] Scheduler Fair Sharing Suite: [It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8779
-
-**Last updated**: 2026-01-26T19:22:30Z
-
+---
+kind: issue
+number: 8779
+title: "[flaky test] Scheduler Fair Sharing Suite: [It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8779"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-26T09:24:36Z
+updated: 2026-01-26T19:22:30Z
+closed: 2026-01-26T19:22:29Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-26T09:24:36Z
-- **Updated**: 2026-01-26T19:22:30Z
-- **Closed**: 2026-01-26T19:22:29Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #8779: [flaky test] Scheduler Fair Sharing Suite: [It] Scheduler when ClusterQueue head has inadmissible workload sticky workload becomes inadmissible. next workload admits
 
 ## Description
 
@@ -52,24 +58,14 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-26T19:22:24Z
+- 2026-01-26T09:24:37Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-01-26T19:22:24Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8779#issuecomment-3801320308)
 
 /close
 based on https://github.com/kubernetes-sigs/kueue/pull/8776#issuecomment-3798609398
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-26T19:22:29Z
-
-@sohankunkerkar: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8779#issuecomment-3801320308):
-
->/close
->based on https://github.com/kubernetes-sigs/kueue/pull/8776#issuecomment-3798609398
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-26T19:22:29Z · @k8s-ci-robot (bot): @sohankunkerkar: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8779#issuecomment-3801320659)
+- 2026-01-26T19:22:29Z · @k8s-ci-robot closed this (completed)

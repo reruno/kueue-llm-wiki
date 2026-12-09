@@ -1,27 +1,31 @@
-# Issue #8289: WaitForPodsReady documetation Adjust the first snippet to use `blockAdmission: false`
-
-**Summary**: WaitForPodsReady documetation Adjust the first snippet to use `blockAdmission: false`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8289
-
-**Last updated**: 2025-12-18T09:35:22Z
-
+---
+kind: issue
+number: 8289
+title: "WaitForPodsReady documetation Adjust the first snippet to use `blockAdmission: false`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8289"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-17T08:35:38Z
+updated: 2025-12-18T09:35:22Z
+closed: 2025-12-18T09:35:22Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8316]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-17T08:35:38Z
-- **Updated**: 2025-12-18T09:35:22Z
-- **Closed**: 2025-12-18T09:35:22Z
-- **Labels**: `kind/documentation`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 1
+# Issue #8289: WaitForPodsReady documetation Adjust the first snippet to use `blockAdmission: false`
 
 ## Description
-
-<!-- Please use this template for documentation-related issues -->
 
 **What would you like to be documented or improved**:
 
@@ -33,8 +37,14 @@ We should just mention in the example https://kueue.sigs.k8s.io/docs/tasks/manag
 
 https://kueue.sigs.k8s.io/docs/tasks/manage/setup_wait_for_pods_ready/#enabling-waitforpodsready
 
-## Discussion
+## Timeline
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-12-18T08:08:58Z
+- 2025-12-17T08:35:39Z · @mimowo labels: added `kind/documentation`
+
+### 2025-12-18T08:08:58Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8289#issuecomment-3668942871)
 
 /assign
+
+- 2025-12-18T08:09:00Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-12-18T08:28:52Z · @IrvingMg referenced in PR [#8316](https://github.com/kubernetes-sigs/kueue/pull/8316)
+- 2025-12-18T09:35:22Z · @k8s-ci-robot closed this (completed)

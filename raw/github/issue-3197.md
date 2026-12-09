@@ -1,31 +1,31 @@
-# Issue #3197: Release-0.8: Fix PartialAdmission bugs
-
-**Summary**: Release-0.8: Fix PartialAdmission bugs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3197
-
-**Last updated**: 2024-10-09T17:41:36Z
-
+---
+kind: issue
+number: 3197
+title: "Release-0.8: Fix PartialAdmission bugs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3197"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-10-08T16:22:51Z
+updated: 2024-10-09T17:41:36Z
+closed: 2024-10-09T17:41:34Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["mimowo", "tenzen-y", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-10-08T16:22:51Z
-- **Updated**: 2024-10-09T17:41:36Z
-- **Closed**: 2024-10-09T17:41:34Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 6
+# Issue #3197: Release-0.8: Fix PartialAdmission bugs
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Recently, we have fixed some PartialAdmission bugs, but those PRs were not cherry picked to release-0.8.
@@ -53,9 +53,12 @@ Fixed PartialAdmission bugs in the release-0.8 branch as well.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-09T07:23:38Z
+- 2024-10-08T16:22:51Z · @tenzen-y labels: added `kind/bug`
+- 2024-10-08T16:23:30Z · @tenzen-y referenced in PR [#3152](https://github.com/kubernetes-sigs/kueue/pull/3152)
+
+### 2024-10-09T07:23:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3197#issuecomment-2401537236)
 
 I think we also need:
 - https://github.com/kubernetes-sigs/kueue/pull/3118
@@ -63,7 +66,7 @@ I think we also need:
 
 cc @trasc would you like to prepare the cherry-picks?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-09T11:28:31Z
+### 2024-10-09T11:28:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3197#issuecomment-2402057252)
 
 > I think we also need:
 > 
@@ -74,37 +77,26 @@ cc @trasc would you like to prepare the cherry-picks?
 
 Thank you for pointing those out. I updated the description.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-09T12:23:49Z
+### 2024-10-09T12:23:49Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3197#issuecomment-2402172961)
 
 > cc @trasc would you like to prepare the cherry-picks?
 
 Sure
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-10-09T14:25:57Z
+- 2024-10-09T12:23:51Z · @k8s-ci-robot assigned @trasc
+
+### 2024-10-09T14:25:57Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3197#issuecomment-2402500455)
 
 - #3205
 - #3206
 - #3207
 - #3208
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-09T17:41:30Z
+### 2024-10-09T17:41:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3197#issuecomment-2402920920)
 
 @trasc Thanks!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-09T17:41:35Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3197#issuecomment-2402920920):
-
->@trasc Thanks!
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-10-09T17:41:34Z · @k8s-ci-robot closed this (completed)
+- 2024-10-09T17:41:35Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3197#issuecomment-2402921051)

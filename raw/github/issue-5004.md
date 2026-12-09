@@ -1,31 +1,34 @@
-# Issue #5004: Update Workload priority based on update of the `kueue.x-k8s.io/priority-class` label
-
-**Summary**: Update Workload priority based on update of the `kueue.x-k8s.io/priority-class` label
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5004
-
-**Last updated**: 2025-05-13T08:31:19Z
-
+---
+kind: issue
+number: 5004
+title: "Update Workload priority based on update of the `kueue.x-k8s.io/priority-class` label"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5004"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-04-16T12:09:48Z
+updated: 2025-05-13T08:31:19Z
+closed: 2025-05-13T08:31:19Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "PBundyra", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5197]
+reactions: 2
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-04-16T12:09:48Z
-- **Updated**: 2025-05-13T08:31:19Z
-- **Closed**: 2025-05-13T08:31:19Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 4
+# Issue #5004: Update Workload priority based on update of the `kueue.x-k8s.io/priority-class` label
 
 ## Description
 
-<!-- Please only use this template for submitting enhancement requests -->
-
 **What would you like to be added**:
 Adjust Workload's priority when the owner (e.g. batch Job) updates `kueue.x-k8s.io/priority-class` label
-
 
 **Why is this needed**:
 Currently we allow users to mutate Workload's priority directly, but ideally we would like to hide Workload's object from the users and allow them to interact only with job objects.
@@ -41,13 +44,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-04-16T12:09:55Z
+- 2025-04-16T12:09:48Z · @PBundyra labels: added `kind/feature`
+
+### 2025-04-16T12:09:55Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5004#issuecomment-2809383363)
 
 cc @mimowo
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-16T14:57:08Z
+### 2025-04-16T14:57:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5004#issuecomment-2809858807)
 
 Isn't `kueue.x-k8s.io/priority-class` label in Job already mutable?
 
@@ -55,7 +60,7 @@ Isn't `kueue.x-k8s.io/priority-class` label in Job already mutable?
 
 https://github.com/kubernetes-sigs/kueue/tree/main/keps/973-workload-priority#how-to-use-workloadpriorityclass-on-job
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-04-17T08:15:01Z
+### 2025-04-17T08:15:01Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5004#issuecomment-2812139331)
 
 > Isn't `kueue.x-k8s.io/priority-class` label in Job already mutable?
 > 
@@ -65,6 +70,12 @@ https://github.com/kubernetes-sigs/kueue/tree/main/keps/973-workload-priority#ho
 
 It is, but changes in the label aren't reflected in Workload's `.spec.priority`
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-04-24T10:21:58Z
+### 2025-04-24T10:21:58Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5004#issuecomment-2827100141)
 
 /assign
+
+- 2025-04-24T10:22:00Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-05-08T08:45:29Z · @IrvingMg referenced in PR [#5197](https://github.com/kubernetes-sigs/kueue/pull/5197)
+- 2025-05-08T19:53:21Z · @IrvingMg referenced in issue [#5148](https://github.com/kubernetes-sigs/kueue/issues/5148)
+- 2025-05-13T08:31:19Z · @k8s-ci-robot closed this (completed)
+- 2025-05-16T03:03:29Z · @tenzen-y referenced in PR [#5264](https://github.com/kubernetes-sigs/kueue/pull/5264)

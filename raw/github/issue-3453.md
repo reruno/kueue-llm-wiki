@@ -1,23 +1,29 @@
-# Issue #3453: [Flaky multikueue e2e test] The connection to a worker cluster is unreliable Should update the cluster status to reflect the connection state
-
-**Summary**: [Flaky multikueue e2e test] The connection to a worker cluster is unreliable Should update the cluster status to reflect the connection state
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3453
-
-**Last updated**: 2025-02-05T06:31:17Z
-
+---
+kind: issue
+number: 3453
+title: "[Flaky multikueue e2e test] The connection to a worker cluster is unreliable Should update the cluster status to reflect the connection state"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3453"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-05T11:10:43Z
+updated: 2025-02-05T06:31:17Z
+closed: 2025-02-05T06:30:52Z
+labels: ["kind/bug", "kind/flake", "lifecycle/frozen"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-05T11:10:43Z
-- **Updated**: 2025-02-05T06:31:17Z
-- **Closed**: 2025-02-05T06:30:52Z
-- **Labels**: `kind/bug`, `kind/flake`, `lifecycle/frozen`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3453: [Flaky multikueue e2e test] The connection to a worker cluster is unreliable Should update the cluster status to reflect the connection state
 
 ## Description
 
@@ -46,56 +52,33 @@ In [AfterEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/multikueue/e2e_t
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T18:36:19Z
+- 2024-11-05T11:10:43Z · @mimowo labels: added `kind/bug`
+- 2024-11-05T11:10:56Z · @mimowo referenced in PR [#3445](https://github.com/kubernetes-sigs/kueue/pull/3445)
+
+### 2024-11-05T18:36:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3453#issuecomment-2457899788)
 
 /kind flake
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-02-03T18:56:05Z
+- 2024-11-05T18:36:21Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-02-03T18:56:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3453#issuecomment-2631808976)
+- 2025-02-03T18:56:08Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-04T21:40:18Z
+### 2025-02-04T21:40:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3453#issuecomment-2635136140)
 
 I think that this can not be handled by ourselves since I guess this error comes from an infrastructure problem.
 So, let me freeze for now.
 
 /lifecycle frozen
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-05T06:30:48Z
+- 2025-02-04T21:40:21Z · @k8s-ci-robot labels: added `lifecycle/frozen`; removed `lifecycle/stale`
+
+### 2025-02-05T06:30:48Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3453#issuecomment-2635810458)
 
 I prefer to close it. It didnt happen for the last 3 months. Also, we already dont have logs to investigate. Finally, there have been some chnages to MK and the way we run tests which could have already resolved it ( like increasing the timeout to 10s).
 /close
 We will reopen when it re-occurs.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-02-05T06:30:53Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3453#issuecomment-2635810458):
-
->I prefer to close it. It didnt happen for the last 3 months. Also, we already dont have logs to investigate. Finally, there have been some chnages to MK and the way we run tests which could have already resolved it ( like increasing the timeout to 10s).
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-02-05T06:30:52Z · @k8s-ci-robot closed this (completed)
+- 2025-02-05T06:30:53Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3453#issuecomment-2635810574)

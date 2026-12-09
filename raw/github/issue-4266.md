@@ -1,26 +1,31 @@
-# Issue #4266: kueue-controller-manager failed to list *v1beta1.Workload
-
-**Summary**: kueue-controller-manager failed to list *v1beta1.Workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4266
-
-**Last updated**: 2025-02-18T07:07:57Z
-
+---
+kind: issue
+number: 4266
+title: "kueue-controller-manager failed to list *v1beta1.Workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4266"
+state: closed
+state_reason: completed
+author: "kalki7"
+author_association: NONE
+created: 2025-02-16T13:52:56Z
+updated: 2025-02-18T07:07:57Z
+closed: 2025-02-18T06:52:13Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kalki7", "kannon92", "mimowo", "tenzen-y"]
+mentioned: ["mimowo", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kalki7](https://github.com/kalki7)
-- **Created**: 2025-02-16T13:52:56Z
-- **Updated**: 2025-02-18T07:07:57Z
-- **Closed**: 2025-02-18T06:52:13Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 9
+# Issue #4266: kueue-controller-manager failed to list *v1beta1.Workload
 
 ## Description
-
 
 **What happened**: After running a few hundred thousand jobs using kueue, hosted on a GKE Cluster, the kueue-controller-manager started throwing this error 
 
@@ -31,7 +36,6 @@ Upon trying to list all the workloads, I got the following error
 ```Error from server: rpc error: code = ResourceExhausted desc = grpc: trying to send message larger than max (2240131343 vs. 2147483647)```
 
 I presume that this is because of the limit set by the GKE Cluster. But even after iterating through the workloads in batches and deleting them off, and restarting kueue, the kueue-controller-manager (manager container) is still in an unready status with the aforementioned error.
-
 
 **What you expected to happen**: Schedule the jobs as per usual
 
@@ -51,9 +55,11 @@ Server Version: v1.30.8-gke.1261000`
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-02-16T19:19:33Z
+- 2025-02-16T13:52:56Z · @kalki7 labels: added `kind/bug`
+
+### 2025-02-16T19:19:33Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2661578101)
 
 Are you using multikueue?
 
@@ -61,7 +67,7 @@ And how many jobs are actually still active?
 
 If you are running batch jobs, I wonder if using ttlAfterFinished would help?
 
-### Comment by [@kalki7](https://github.com/kalki7) — 2025-02-17T03:35:31Z
+### 2025-02-17T03:35:31Z · @kalki7 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2661891101)
 
 We're not using multikueue, at the moment there are no jobs active, purged them all. The ttlAfterFinished was set to 3s. 
 
@@ -69,7 +75,7 @@ When we list jobs, we get `None` but when we list workloads we see a whole lot o
 
 I think we've caused a deadlock situation.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-17T07:58:46Z
+### 2025-02-17T07:58:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2662321026)
 
 IIUC Kueue was able to operate until restart because it is using the List and Watch pattern - it listed when there was few workloads, then it just kept observing the new. After restart it was not able to list them all again as the volume of data exceeded 2gb.
 
@@ -81,7 +87,7 @@ To recover I think you can try (but I haven't myself):
 
 In the longer run, we are planning to add a feature to Kueue for GCing finished workloads https://github.com/kubernetes-sigs/kueue/pull/2686. Take a look if this is what would help you to prevent such situations in the long run. cc @mwysokin
 
-### Comment by [@kalki7](https://github.com/kalki7) — 2025-02-17T12:10:16Z
+### 2025-02-17T12:10:16Z · @kalki7 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2662933135)
 
 Hey @mimowo, yes I've tried the chunking, which works but the kubectl delete is what isn't working as expected.
 
@@ -91,13 +97,13 @@ I've tried deleting it in every possible way (that I know of), but they're not g
 
 Kindly advise if there might be something I'm missing or if I'm off track entirely.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-17T12:47:09Z
+### 2025-02-17T12:47:09Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2663021562)
 
 Ah, this might be because the workloads have finalizers. If this is the case you need to send a patch per workload to delete.
 
 You can probably adjust the commands here: https://stackoverflow.com/questions/52819428/remove-kubernetes-service-catalog-finalizer-with-cli
 
-### Comment by [@kalki7](https://github.com/kalki7) — 2025-02-18T05:41:11Z
+### 2025-02-18T05:41:11Z · @kalki7 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2664664094)
 
 Thanks @mimowo, here's a small script that clears out the finalisers and deletes the workloads as well in batches
 
@@ -117,7 +123,7 @@ For example, a queue has pods nominalQuota as 10, but a maximumQuota of 100, aft
 
 This is coming from the perspective of it making rate limiting to the cluster easier from the point of kueue. Do share your thoughts on the same!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-18T06:03:05Z
+### 2025-02-18T06:03:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2664694858)
 
 > Additionally I would like your thoughts on a kueue limit feature, where apart from nominalQuota, something like a maximumQuota, once hit, kueue-controller-manager just stops accepting new workloads like rate limiting the requests.
 > 
@@ -127,13 +133,15 @@ This is coming from the perspective of it making rate limiting to the cluster ea
 
 Thank you for the new feature requests. If we can limit the number of Workload API resources by `maximumQuota`, it could avoid your situation. However, I guess that it is challenging since we leverage the Workload API for advanced scheduling (requeue, fairsharing, and so on...) and preemptions.
 
-### Comment by [@kalki7](https://github.com/kalki7) — 2025-02-18T06:52:13Z
+### 2025-02-18T06:52:13Z · @kalki7 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2664760191)
 
 Yes, and I'm not sure about the urgency of this especially from a kueue perspective.
 
 But either way, I shall create an enhancement request to follow up. Thanks all !!!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-18T07:07:04Z
+- 2025-02-18T06:52:13Z · @kalki7 closed this (completed)
+
+### 2025-02-18T07:07:04Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4266#issuecomment-2664781513)
 
 > Thanks @mimowo, here's a small script that clears out the finalisers and deletes the workloads as well in batches
 

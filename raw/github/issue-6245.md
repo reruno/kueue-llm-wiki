@@ -1,27 +1,31 @@
-# Issue #6245: AFS: consider encapsulating the entry penalties logic within ClusterQueues
-
-**Summary**: AFS: consider encapsulating the entry penalties logic within ClusterQueues
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6245
-
-**Last updated**: 2025-09-05T09:15:29Z
-
+---
+kind: issue
+number: 6245
+title: "AFS: consider encapsulating the entry penalties logic within ClusterQueues"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6245"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-29T13:18:42Z
+updated: 2025-09-05T09:15:29Z
+closed: 2025-09-05T09:15:29Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo"]
+mentioned: ["irvingmg", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6702]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-29T13:18:42Z
-- **Updated**: 2025-09-05T09:15:29Z
-- **Closed**: 2025-09-05T09:15:29Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 2
+# Issue #6245: AFS: consider encapsulating the entry penalties logic within ClusterQueues
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -39,12 +43,18 @@ For example, we could consider a design in which scheduler just sets the penalti
 
 Similar design is often practiced in structures like self-balancing BFS trees, where the user of the structure does not need to "rebalance" the structure externally.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T13:18:53Z
+- 2025-07-29T13:18:43Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-07-29T13:18:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6245#issuecomment-3132508313)
 
 cc @PBundyra @IrvingMg
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-09-01T07:52:59Z
+### 2025-09-01T07:52:59Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6245#issuecomment-3241264518)
 
 /assign
+
+- 2025-09-01T07:53:02Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-09-02T10:22:36Z · @IrvingMg referenced in PR [#6702](https://github.com/kubernetes-sigs/kueue/pull/6702)
+- 2025-09-05T09:15:29Z · @k8s-ci-robot closed this (completed)

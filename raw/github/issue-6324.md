@@ -1,31 +1,31 @@
-# Issue #6324: [Flaky] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited
-
-**Summary**: [Flaky] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6324
-
-**Last updated**: 2025-08-12T13:41:16Z
-
+---
+kind: issue
+number: 6324
+title: "[Flaky] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6324"
+state: closed
+state_reason: completed
+author: "IrvingMg"
+author_association: MEMBER
+created: 2025-07-31T11:49:36Z
+updated: 2025-08-12T13:41:16Z
+closed: 2025-08-12T13:41:16Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["IrvingMg", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6556]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@IrvingMg](https://github.com/IrvingMg)
-- **Created**: 2025-07-31T11:49:36Z
-- **Updated**: 2025-08-12T13:41:16Z
-- **Closed**: 2025-08-12T13:41:16Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #6324: [Flaky] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Scheduler Fair Sharing Suite: [It] Scheduler when Using AdmissionFairSharing at ClusterQueue level admits one workload from each LocalQueue when quota is limited
@@ -67,10 +67,18 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-11T14:39:59Z
+- 2025-07-31T11:49:36Z · @IrvingMg labels: added `kind/bug`
+- 2025-07-31T11:49:38Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-07-31T11:50:57Z · @IrvingMg referenced in issue [#6227](https://github.com/kubernetes-sigs/kueue/issues/6227)
+- 2025-08-11T14:39:44Z · @tenzen-y referenced in PR [#6536](https://github.com/kubernetes-sigs/kueue/pull/6536)
+
+### 2025-08-11T14:39:59Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6324#issuecomment-3175168666)
 
 We observed this again 
 - https://github.com/kubernetes-sigs/kueue/pull/6536
 - https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6536/pull-kueue-test-integration-baseline-main/1954911786192867328
+
+- 2025-08-12T10:03:35Z · @PBundyra referenced in PR [#6556](https://github.com/kubernetes-sigs/kueue/pull/6556)
+- 2025-08-12T13:41:17Z · @k8s-ci-robot closed this (completed)

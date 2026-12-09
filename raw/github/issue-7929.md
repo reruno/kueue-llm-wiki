@@ -1,31 +1,31 @@
-# Issue #7929: Pod without localqueue stuck in pending
-
-**Summary**: Pod without localqueue stuck in pending
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7929
-
-**Last updated**: 2025-11-29T04:35:18Z
-
+---
+kind: issue
+number: 7929
+title: "Pod without localqueue stuck in pending"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7929"
+state: closed
+state_reason: completed
+author: "lbadams4"
+author_association: NONE
+created: 2025-11-27T04:38:34Z
+updated: 2025-11-29T04:35:18Z
+closed: 2025-11-29T04:35:18Z
+labels: ["kind/bug", "kind/support"]
+milestone: null
+assignees: []
+participants: ["kannon92", "lbadams4"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@lbadams4](https://github.com/lbadams4)
-- **Created**: 2025-11-27T04:38:34Z
-- **Updated**: 2025-11-29T04:35:18Z
-- **Closed**: 2025-11-29T04:35:18Z
-- **Labels**: `kind/bug`, `kind/support`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #7929: Pod without localqueue stuck in pending
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I have the kueue configmap setup to manage pods without a queue and to manage namespaces with a particular label
@@ -70,12 +70,17 @@ Use the configuration described above
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-27T15:11:00Z
+- 2025-11-27T04:38:36Z · @lbadams4 labels: added `kind/bug`
+
+### 2025-11-27T15:11:00Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7929#issuecomment-3586377326)
 
 /kind support
 
 Kueue has to have a queue in the namespace. ManageJobsWithoutQueueName just means that users don't need to specify a local queue label on their workloads.
 
 With LocalQueueDefaulting it may look for a default local queue but a local must exist in the namespace.
+
+- 2025-11-27T15:11:03Z · @k8s-ci-robot labels: added `kind/support`
+- 2025-11-29T04:35:19Z · @lbadams4 closed this (completed)

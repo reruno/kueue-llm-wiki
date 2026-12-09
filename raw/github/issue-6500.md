@@ -1,27 +1,31 @@
-# Issue #6500: Preemption: commonize code for checking if candidates satisfy preemption policy
-
-**Summary**: Preemption: commonize code for checking if candidates satisfy preemption policy
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6500
-
-**Last updated**: 2025-10-16T11:50:05Z
-
+---
+kind: issue
+number: 6500
+title: "Preemption: commonize code for checking if candidates satisfy preemption policy"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6500"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-08-08T09:48:43Z
+updated: 2025-10-16T11:50:05Z
+closed: 2025-10-16T11:50:05Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["j-skiba"]
+participants: ["j-skiba", "mimowo"]
+mentioned: ["gabesaba", "pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7269]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-08-08T09:48:43Z
-- **Updated**: 2025-10-16T11:50:05Z
-- **Closed**: 2025-10-16T11:50:05Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@j-skiba](https://github.com/j-skiba)
-- **Comments**: 2
+# Issue #6500: Preemption: commonize code for checking if candidates satisfy preemption policy
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,12 +37,18 @@ Commonize the logic responsible for determining if candidates satisfy the preemp
 
 The logic for filtering candidates is the same for all modes, yet non-trivial, especially when it comes to LowerOrNewerEqualPriority and so we don't want to duplicate the code.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-08T09:48:54Z
+- 2025-08-08T09:48:45Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-08-08T09:48:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6500#issuecomment-3167267780)
 
 cc @gabesaba @pajakd @PBundyra
 
-### Comment by [@j-skiba](https://github.com/j-skiba) — 2025-10-13T12:41:51Z
+### 2025-10-13T12:41:51Z · @j-skiba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6500#issuecomment-3397371488)
 
 /assign
+
+- 2025-10-13T12:41:53Z · @k8s-ci-robot assigned @j-skiba
+- 2025-10-15T06:27:50Z · @j-skiba referenced in PR [#7269](https://github.com/kubernetes-sigs/kueue/pull/7269)
+- 2025-10-16T11:50:05Z · @k8s-ci-robot closed this (completed)

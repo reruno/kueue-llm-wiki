@@ -1,30 +1,31 @@
-# Issue #6774: [FS] Workloads submitted to 0 weight ClusterQueue may end up in infinite preemption cycle
-
-**Summary**: [FS] Workloads submitted to 0 weight ClusterQueue may end up in infinite preemption cycle
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6774
-
-**Last updated**: 2025-09-22T12:34:18Z
-
+---
+kind: issue
+number: 6774
+title: "[FS] Workloads submitted to 0 weight ClusterQueue may end up in infinite preemption cycle"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6774"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-09-09T14:57:32Z
+updated: 2025-09-22T12:34:18Z
+closed: 2025-09-22T12:34:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["gabesaba"]
+participants: ["amy", "gabesaba", "mimowo", "PBundyra"]
+mentioned: ["amy", "gabesaba", "mimowo", "pajakd", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6925]
+reactions: 1
+comments: 24
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-09-09T14:57:32Z
-- **Updated**: 2025-09-22T12:34:18Z
-- **Closed**: 2025-09-22T12:34:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba)
-- **Comments**: 24
+# Issue #6774: [FS] Workloads submitted to 0 weight ClusterQueue may end up in infinite preemption cycle
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 When there are two CQs with weight 0 that point to the same Cohort, Kueue may end up in an infinite cycle of preemption. This is because the DRS share is always `maxInt`, no matter how many Workloads are submitted/preempted to a given CQ
@@ -150,9 +151,11 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-12T05:51:08Z
+- 2025-09-09T14:57:33Z · @PBundyra labels: added `kind/bug`
+
+### 2025-09-12T05:51:08Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3283795426)
 
 One of the way to solve this issues is to slightly change FairSharing API and prevent setting `0` as `.fairSharing.weight`. Instead user would use `1m` to indicate a CQ/Cohort has the lowest weight possible. I've already discussed it with @gabesaba and agreed on this approach 
 
@@ -160,13 +163,13 @@ Since this would be change that breaks backward compatibility we would need to c
 
 cc @mimowo @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T06:05:41Z
+### 2025-09-12T06:05:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3283837230)
 
 Are there alternatives which were explored? 
 
 Im not sure this is a role of convertion webhook. I would rather say that if 0 is illegal then we deprecated it as a possible value in 0.14 and drop in v1beta2. Then we could validate against 0 with a proper message. Also, it will allow us to properly support 0 one day if we need to.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T06:29:14Z
+### 2025-09-12T06:29:14Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3283888517)
 
 Or maybe i misunderstood the proposal, Is it to have a webhook between v1beta1 and v1beta2, converting 0 to 1, and validate against 0 in v1beta2. In v1beta1 we would just deprecated? 
 
@@ -174,7 +177,7 @@ I guess it makes sense, but can we say there are no use cases requiring 0, and w
 
 Im not clear about it, maybe it is a good topic to ask on wg-batch.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-12T06:39:08Z
+### 2025-09-12T06:39:08Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3283935749)
 
 > Or maybe i misunderstood the proposal, Is it to have a webhook between v1beta1 and v1beta2, converting 0 to 1, and validate against 0 in v1beta2. In v1beta1 we would just deprecated?
 
@@ -182,14 +185,13 @@ Yes, that's what I meant
 
 > I guess it makes sense, but can we say there are no use cases requiring 0, and we can cover them all with 1?
 
-
 0 weight was to indicate the lowest priority of a CQ/Cohort, and now users would need to use `1m`. Surely there are some edge cases (e.g. if users previously set `1m` for some CQ/Cohort to distinguish it from `0` weight CQ/Cohort than it doesn't work anymore) but I think those can be resolved by some adjustments by admins
  
 > Im not clear about it, maybe it is a good topic to ask on wg-batch.
 
 Sure, I'm happy to discuss this
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T06:53:13Z
+### 2025-09-12T06:53:13Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3283994164)
 
 Ok, so deprecating and validating against is an option.
 
@@ -197,28 +199,28 @@ The issue reminds me some other similar infinite preemption loops from the past 
 
 Could you explain why this approach wouldn't work in this case? I think it would be useful to learn this nuance for better understanding of FS.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-13T00:13:37Z
+### 2025-09-13T00:13:37Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3287221208)
 
 Linking this potentially relevant issue. Its not preemption cycling per se. But it is about candidate ordering as well as issues with rounding fractional values up to 1 for large enough clusters: https://github.com/kubernetes-sigs/kueue/issues/6621
 
 So I know that rounding up is what we do today after: https://github.com/kubernetes-sigs/kueue/pull/6617
 Just haven't gotten around to quantifying whether this solution is sufficient on our end given the immediate need to fix guarantee reclamation that this PR fixed.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-15T07:29:23Z
+### 2025-09-15T07:29:23Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3290831325)
 
 Another option is to not allow CQs/Cohorts with 0 weight to issue preemptions. However, I prefer the option of making 0 weight an invalid value, as I think this will result in simpler code and easier to understand API.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-15T07:33:13Z
+### 2025-09-15T07:33:13Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3290841894)
 
 My question is if this is solvable easily with a better / deterministic tie-break strategy. If this would work I think the code could remain simple as well. 
 
 Strengthening validation is often hard and requires time for the deprecation process to sink.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-15T08:38:29Z
+### 2025-09-15T08:38:29Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291047351)
 
 I've also tested another scenario and hit the same issue: I've set the weights to a large number (e.g. 10mils) and reproduced the same cycle. It seems like the infinite cycle appears whenever the preemption of a Workload doesn't change its CQ's `weightedShare`. Hence I'll rather focus on fixing the core of the issue rather than making `0` weight invalid
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-15T09:31:33Z
+### 2025-09-15T09:31:33Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291248470)
 
 I've found the root cause of the problem. What happens is:
 1. Two workloads from CQ-A are running
@@ -232,12 +234,12 @@ Now, why it happens? This is because of how DRS are calculated in this function:
 With 0 (or very large) weight, admission of a single Workload doesn't impact DRS value, so
 Before admitting second Workload, CQ-A's DRS is `maxInt` (or 1) and it's the same after simulating admission of the second CQ-A's Workload. For CQ-B the result of simulation is the same, DRS is `maxInt` (or 1). Then the ordering fallbacks to creation timestamp where workload from CQ-A wins
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-15T09:33:11Z
+### 2025-09-15T09:33:11Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291254599)
 
 So this is related to the discussion @amy started: https://github.com/kubernetes-sigs/kueue/issues/6621
 We either need better tie-breaker mechanism or prevent scheduler from leading to tie in the first place (maybe by some artificial change in DRS value if the admission simulation hasn't change it before)
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-15T09:45:52Z
+### 2025-09-15T09:45:52Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291305603)
 
 Alternatively, since the impact of the preemption is negligible (the DRS value remains the same) maybe Kueue shouldn't preempt the workload from CQ-A in the first place. This happens because condition of `LessThanOrEqualToFinalShare` strategy are met (the final share is equal) I'm hesitant if we should apply this strategy when preempting. IIUC, the main motivation behind this strategy was to fairly reclaim borrowed quota: if there are two best effort CQs, then high-prio CQ should reclaim quota from those best effort CQs equally. And when it comes to preemption the intended main strategy was `LessThanInitialShare`. 
 
@@ -245,7 +247,7 @@ So my alternative proposal is to create a separation of responsibilities for tho
 - `LessThanOrEqualToFinalShare` should only be used for fair quota reclamation
 - `LessThanInitialShare` should only. be used from fair preemption when borrowing quota
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-09-15T10:47:33Z
+### 2025-09-15T10:47:33Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291540574)
 
 > We either need better tie-breaker mechanism or prevent scheduler from leading to tie in the first place (maybe by some artificial change in DRS value if the admission simulation hasn't change it before
 
@@ -260,7 +262,7 @@ Maybe, but how to differentiate the cases? I think that this becomes quite compl
   b) prevent 0-weight nodes from issuing preemptions (a simple, hacky way is to return false when preemptorNewShare is MaxInt [here](https://github.com/kubernetes-sigs/kueue/blob/bf2ad4a40a21e50bdd11452ec0ecc1bf7d60080e/pkg/scheduler/preemption/fairsharing/strategy.go#L35-L43))
 2) fix tiebreak issue, preferably by getting rid of rounding (see the very first part of this comment)
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-15T11:32:59Z
+### 2025-09-15T11:32:59Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291706679)
 
 I agree that a lot of issues come down to lack of precision with the current way of calculating DRS. However, I synced with @mimowo offline and we came up with a way of keeping the same API as now and improving precision. 
 
@@ -278,7 +280,9 @@ We still expose the same DRS as previously but the internal calculation differ. 
 
 /cc @mimowo @gabesaba @amy
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-15T16:44:49Z
+- 2025-09-15T11:49:20Z · @PBundyra referenced in issue [#6621](https://github.com/kubernetes-sigs/kueue/issues/6621)
+
+### 2025-09-15T16:44:49Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3293058549)
 
 I like this: https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3291706679
 
@@ -286,17 +290,17 @@ Regarding super high precision. I remember chatting with @pajakd at the time, an
 
 @PBundyra after you make the PR, can you assign me as reviewer for a pass? 🙏
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-15T16:56:29Z
+### 2025-09-15T16:56:29Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3293104589)
 
 Nice, we also talked with @PBundyra that with that approach we could potentially eliminate this hack: https://github.com/kubernetes-sigs/kueue/pull/6617 (but requires a careful check).
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-15T17:00:03Z
+### 2025-09-15T17:00:03Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3293117603)
 
 What I mean is, whether its float64 or its borrowed * lendable * weight, both seem like the same category where the end result is a "high precision number".
 
 Will there be preemption cycling for high precision numbers? Where A & B are marginally different, but end up preempting each other? It seemed like that's why you originally had the int "bucketing" solution.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-15T17:08:51Z
+### 2025-09-15T17:08:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3293145473)
 
 > What I mean is, whether its float64 or its borrowed * lendable * weight, both seem like the same category where the end result is a "high precision number".
 
@@ -306,13 +310,13 @@ It is similar conceptually indeed, but keeping it in the multication form allows
 
 I don't think this was ever a "bucketing" solution by design. Probably more of an attempt to avoid surfacing floats in the to the API layer. https://github.com/kubernetes-sigs/kueue/tree/main/keps/1714-fair-sharing. I think it makes sense to assume that user does not need to see the super high resolution, but for Kueue internals, we sometimes use tie-breaks which aren't really surfaced to the user, like for example UIDs.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-15T17:21:24Z
+### 2025-09-15T17:21:24Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3293186948)
 
 Mainly want to make sure that `borrowed * lendable * weight` doesn't also result in preemption cycling. If it doesn't, LGTM!
 
 Could there be a situation where there's 2 workloads with marginally different DRS values that end up continuously preempting each other?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-15T17:33:44Z
+### 2025-09-15T17:33:44Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3293231114)
 
 That is a valid concern to have about the two interleaving workloads. 
 
@@ -320,7 +324,9 @@ This was actually the problem with buckets, that the tie break continues to reso
 
 This comes down to the FinallShare LessOrEqual semantics. because this is FinalShare, then the preemption should not be triggered as long as the Less case (strict inequality) happens.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-16T15:03:26Z
+- 2025-09-16T07:47:43Z · @mimowo referenced in PR [#6846](https://github.com/kubernetes-sigs/kueue/pull/6846)
+
+### 2025-09-16T15:03:26Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3299187094)
 
 > Could there be a situation where there's 2 workloads with marginally different DRS values that end up continuously preempting each other?
 
@@ -333,15 +339,25 @@ There's also point that @tenzen-y made here: https://github.com/kubernetes-sigs/
 
 To sum up, introducing greater precision fixes current bugs that lead to infinite preemption cycles, and it lowers number of preemption whenever `LessThanOrEqualToFinalShare` is present. If `LessThanOrEqualToFinalShare` is not part of a config, higher precision can lead to greater number of preemption, but those preemption converge to a stable state, there is no infinite preemption cycles. Given that by default Kueue uses `LessThanOrEqualToFinalShare` I think we should introduce greater precision.
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-16T18:16:52Z
+- 2025-09-16T16:16:18Z · @amy referenced in issue [#6861](https://github.com/kubernetes-sigs/kueue/issues/6861)
+
+### 2025-09-16T18:16:52Z · @amy commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3299850300)
 
 @PBundyra thanks for the writeup! Interested to check out the proofing writeup. Please tag me to review doc/code changes when relevant. Thank you! 🙏
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-18T11:34:40Z
+- 2025-09-17T17:10:11Z · @amy referenced in PR [#6888](https://github.com/kubernetes-sigs/kueue/pull/6888)
+
+### 2025-09-18T11:34:40Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3306972381)
 
 I've synced with @gabesaba that will take over the implementation
 /assign @gabesaba
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T12:12:06Z
+- 2025-09-18T11:34:42Z · @k8s-ci-robot assigned @gabesaba
+
+### 2025-09-18T12:12:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6774#issuecomment-3307119661)
 
 I think as a follow up of increasing the resolution we can also drop this one: https://github.com/kubernetes-sigs/kueue/pull/6617
+
+- 2025-09-19T12:40:03Z · @gabesaba referenced in PR [#6925](https://github.com/kubernetes-sigs/kueue/pull/6925)
+- 2025-09-22T12:34:18Z · @k8s-ci-robot closed this (completed)
+- 2026-10-21T01:43:24Z · @thc1006 referenced in issue [#17525](https://github.com/kubernetes-sigs/kueue/issues/17525)

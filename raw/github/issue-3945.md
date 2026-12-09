@@ -1,31 +1,31 @@
-# Issue #3945: post-kueue-push-images job is failing on main
-
-**Summary**: post-kueue-push-images job is failing on main
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3945
-
-**Last updated**: 2025-01-14T05:05:40Z
-
+---
+kind: issue
+number: 3945
+title: "post-kueue-push-images job is failing on main"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3945"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-01-08T20:31:04Z
+updated: 2025-01-14T05:05:40Z
+closed: 2025-01-14T02:32:28Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-01-08T20:31:04Z
-- **Updated**: 2025-01-14T05:05:40Z
-- **Closed**: 2025-01-14T02:32:28Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #3945: post-kueue-push-images job is failing on main
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The latest commit has the prow job "post-kueue-push-images" failing.
@@ -36,7 +36,6 @@ Not sure.
 **Anything else we need to know?**:
 https://github.com/kubernetes-sigs/kueue/pull/3942 seems to have broke the job.
 
-
 **Environment**:
 - Kubernetes version (use `kubectl version`):
 - Kueue version (use `git describe --tags --dirty --always`):
@@ -46,53 +45,42 @@ https://github.com/kubernetes-sigs/kueue/pull/3942 seems to have broke the job.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-08T20:40:11Z
+- 2025-01-08T20:31:04Z · @kannon92 labels: added `kind/bug`
+
+### 2025-01-08T20:40:11Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2578620885)
 
 This could be a flake actually. Looking at our history we are hitting a timeout with the build in rare cases. Maybe on the next merge we can see if this still occurs.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-08T20:40:39Z
+### 2025-01-08T20:40:39Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2578621826)
 
 I am looking at https://github.com/kubernetes-sigs/kueue/commits/main/ and checking for the red jobs.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-08T20:40:50Z
+### 2025-01-08T20:40:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2578622171)
 
 Could we restart the failed Job, manually?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-08T20:45:59Z
+### 2025-01-08T20:45:59Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2578631980)
 
 > Could we restart the failed Job, manually?
 
 You can see. I don't have those rights.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-08T20:48:43Z
+### 2025-01-08T20:48:43Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2578636550)
 
 Looking at this, I don't think this is related to the last PR. Debug images are pushed without issue and it looks to be finishing up kueue-viz. It hits the 2 hour limit which seems quite high..
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-14T02:32:24Z
+### 2025-01-14T02:32:24Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2588743966)
 
 /close
 
 I think this was a infra flake.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-01-14T02:32:29Z
+- 2025-01-14T02:32:28Z · @k8s-ci-robot closed this (completed)
+- 2025-01-14T02:32:29Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2588744114)
 
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2588743966):
-
->/close
->
->I think this was a infra flake.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-14T05:05:38Z
+### 2025-01-14T05:05:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3945#issuecomment-2589012106)
 
 > Looking at this, I don't think this is related to the last PR. Debug images are pushed without issue and it looks to be finishing up kueue-viz. It hits the 2 hour limit which seems quite high..
 

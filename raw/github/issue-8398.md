@@ -1,31 +1,31 @@
-# Issue #8398: Flaky Test: Failed to build images at main branch
-
-**Summary**: Flaky Test: Failed to build images at main branch
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8398
-
-**Last updated**: 2025-12-24T02:44:32Z
-
+---
+kind: issue
+number: 8398
+title: "Flaky Test: Failed to build images at main branch"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8398"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-12-23T17:12:05Z
+updated: 2025-12-24T02:44:32Z
+closed: 2025-12-24T02:44:32Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["tenzen-y"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8401]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-12-23T17:12:05Z
-- **Updated**: 2025-12-24T02:44:32Z
-- **Closed**: 2025-12-24T02:44:32Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #8398: Flaky Test: Failed to build images at main branch
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Building images at the main branch is always failing after we merge https://github.com/kubernetes-sigs/kueue/pull/8369
@@ -61,12 +61,18 @@ No errors
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-12-23T17:13:03Z
+- 2025-12-23T17:12:06Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-12-23T17:13:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8398#issuecomment-3687382860)
 
 cc @mbobrovskyi
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-12-23T17:13:38Z
+### 2025-12-23T17:13:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8398#issuecomment-3687384991)
 
 /kind flake
+
+- 2025-12-23T17:13:41Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-12-24T01:45:06Z · @mbobrovskyi referenced in PR [#8401](https://github.com/kubernetes-sigs/kueue/pull/8401)
+- 2025-12-24T02:44:32Z · @k8s-ci-robot closed this (completed)

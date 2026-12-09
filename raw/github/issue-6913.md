@@ -1,31 +1,31 @@
-# Issue #6913: [TAS] Unhealthy node replacement with TAS podset slice can lead to empty replacement topology assignment
-
-**Summary**: [TAS] Unhealthy node replacement with TAS podset slice can lead to empty replacement topology assignment
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6913
-
-**Last updated**: 2025-09-22T14:46:06Z
-
+---
+kind: issue
+number: 6913
+title: "[TAS] Unhealthy node replacement with TAS podset slice can lead to empty replacement topology assignment"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6913"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-09-18T13:34:55Z
+updated: 2025-09-22T14:46:06Z
+closed: 2025-09-22T14:46:06Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6914]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-09-18T13:34:55Z
-- **Updated**: 2025-09-22T14:46:06Z
-- **Closed**: 2025-09-22T14:46:06Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #6913: [TAS] Unhealthy node replacement with TAS podset slice can lead to empty replacement topology assignment
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Using TAS PodSet slice and deleting an assigned Node led to empty replacement topology assignment which was invalid
@@ -45,44 +45,24 @@ Using TAS PodSet slice and deleting an assigned Node led to empty replacement to
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-19T14:31:43Z
+- 2025-09-18T13:34:56Z · @PBundyra labels: added `kind/bug`
+- 2025-09-18T13:35:10Z · @PBundyra referenced in PR [#6914](https://github.com/kubernetes-sigs/kueue/pull/6914)
+- 2025-09-19T14:02:17Z · @k8s-ci-robot closed this (completed)
+
+### 2025-09-19T14:31:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6913#issuecomment-3312443362)
 
 /reopen
 TO make sure the cherrypick of https://github.com/kubernetes-sigs/kueue/pull/6914 is done
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-19T14:31:49Z
+- 2025-09-19T14:31:48Z · @k8s-ci-robot reopened this
+- 2025-09-19T14:31:49Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6913#issuecomment-3312443714)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6913#issuecomment-3312443362):
-
->/reopen
->TO make sure the cherrypick of https://github.com/kubernetes-sigs/kueue/pull/6914 is done
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-22T14:46:00Z
+### 2025-09-22T14:46:00Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6913#issuecomment-3319506601)
 
 The cherrypick is done: https://github.com/kubernetes-sigs/kueue/pull/6927
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-22T14:46:06Z
-
-@PBundyra: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6913#issuecomment-3319506601):
-
->The cherrypick is done: https://github.com/kubernetes-sigs/kueue/pull/6927
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-22T14:46:06Z · @k8s-ci-robot (bot): @PBundyra: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6913#issuecomment-3319507140)
+- 2025-09-22T14:46:06Z · @k8s-ci-robot closed this (completed)

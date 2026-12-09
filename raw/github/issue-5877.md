@@ -1,27 +1,31 @@
-# Issue #5877: Drop multiple ResourceGroups from ClusterQueue
-
-**Summary**: Drop multiple ResourceGroups from ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5877
-
-**Last updated**: 2025-09-02T10:56:51Z
-
+---
+kind: issue
+number: 5877
+title: "Drop multiple ResourceGroups from ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5877"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-04T14:30:56Z
+updated: 2025-09-02T10:56:51Z
+closed: 2025-09-02T10:56:50Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["gbenhaim", "kannon92", "lchrzaszcz", "mimowo"]
+mentioned: ["alaypatel07", "dgrove-oss", "gbenhaim", "kannon92", "lchrzaszcz", "mimowo", "mwielgus", "mwysokin", "tenzen-y", "varshaprasad96"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-04T14:30:56Z
-- **Updated**: 2025-09-02T10:56:51Z
-- **Closed**: 2025-09-02T10:56:50Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #5877: Drop multiple ResourceGroups from ClusterQueue
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -37,9 +41,11 @@ However:
 
 To simplify the model of quota management, and the associated code.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-04T14:32:45Z
+- 2025-07-04T14:30:57Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-07-04T14:32:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3036519559)
 
 cc @tenzen-y @dgrove-oss @kannon92 @mwysokin @mwielgus @lchrzaszcz @alaypatel07 
 
@@ -47,11 +53,14 @@ Folks, let me know if you have real business use cases for which you use multipl
 
 If we don't have solid use cases, I would consider adding it to the wishlist of v1beta2.
 
-### Comment by [@lchrzaszcz](https://github.com/lchrzaszcz) — 2025-07-04T14:58:59Z
+### 2025-07-04T14:58:59Z · @lchrzaszcz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3036595694)
 
 I highly support this idea. I would like to emphasize the simplicity in the code this change would bring if we pursue it, as I am currently experimenting with grouping PodSets together so we can co-locate leader and workers together in LeaderWorkerSet (which entails assigning that to a single flavor because of TAS).
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-05T19:18:42Z
+- 2025-07-04T15:20:55Z · @mimowo changed the title from "Drop the ResourceGroup from ClusterQueue"
+- 2025-07-04T15:21:29Z · @mimowo referenced in issue [#768](https://github.com/kubernetes-sigs/kueue/issues/768)
+
+### 2025-07-05T19:18:42Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3039771829)
 
 > Folks, let me know if you have real business use cases for which you use multiple ResourceGroups, and which cannot be solved otherwise.
 
@@ -61,7 +70,7 @@ If we want to deprecate this I think maybe we should announce a deprecation and 
 
 We also could send out a email on wg-batch to see if any has usecases for this.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-14T17:53:13Z
+### 2025-07-14T17:53:13Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3070453042)
 
 @mimowo @tenzen-y  I followed offline with @dgrove-oss and @varshaprasad96 on any known customer use cases for multiple ResourceGroups.
 
@@ -69,7 +78,7 @@ We are not aware of anyone using MultipleResourceGroups but I would still like s
 
 With a change like this, I can't imagine a smooth way to generate a conversion webhook so we would need to at least mention a deprecation.
 
-### Comment by [@gbenhaim](https://github.com/gbenhaim) — 2025-07-16T19:28:18Z
+### 2025-07-16T19:28:18Z · @gbenhaim commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3080005818)
 
 As the example explains, resource group become useful when some resource are virtual (not associated with any node).
 As opposed to resource which are associated with a node such as memory, cpu, any other hardware.
@@ -126,7 +135,7 @@ By dropping resource groups without changing the limitation of 16 `coveredResour
 
  My vote is to keep `resourceGroups`
 
-### Comment by [@gbenhaim](https://github.com/gbenhaim) — 2025-07-17T07:02:52Z
+### 2025-07-17T07:02:52Z · @gbenhaim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3082859485)
 
 As a followup to my previous message, here is a real life example of a clusterQueue which make usage of multiple resources groups. The `platform-group-*` contains nominal quota for VMs allocated on different cloud providers:
 
@@ -278,7 +287,7 @@ spec:
         nominalQuota: '60'
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-17T07:20:22Z
+### 2025-07-17T07:20:22Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3082905286)
 
 @gbenhaim thank you for the insights!
 
@@ -302,11 +311,13 @@ wdyt @gbenhaim @tenzen-y ?
 
 Thank you, the example makes sense, but in this example, if you had the limit 256 instead of 16, then you wouldn't need to use multiple resource-groups, right?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-17T07:34:36Z
+- 2025-07-17T07:34:17Z · @mimowo referenced in issue [#6007](https://github.com/kubernetes-sigs/kueue/issues/6007)
+
+### 2025-07-17T07:34:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3082948469)
 
 fyi: https://github.com/kubernetes-sigs/kueue/issues/6007
 
-### Comment by [@gbenhaim](https://github.com/gbenhaim) — 2025-07-17T07:36:16Z
+### 2025-07-17T07:36:16Z · @gbenhaim commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3082952846)
 
 > Great explanation, would you mind expanding the comment in this [example](https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/#resource-groups)
 
@@ -324,7 +335,7 @@ I think that without relation to the removal of resource group this is a great s
 
 With that being said, I still think resource groups can be useful as I mentioned above.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-17T08:09:11Z
+### 2025-07-17T08:09:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3083067324)
 
 > With that being said, I still think resource groups can be useful as I mentioned above.
 
@@ -332,7 +343,7 @@ Thank you for the vote, and supporting it with the examples. The licenses exampl
 
 I opened the issue specifically to hear the community use-cases, as it complicates the code significantly, and requires substantial additional testing (which I think we are currently lacking, even if it works).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-04T10:43:10Z
+### 2025-08-04T10:43:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3150075310)
 
 I just realized there is another neat use-case for multiple ResourceGroups based on ConfigurableResourceTransformations. 
 
@@ -452,24 +463,18 @@ Events:
 
 I think it would be quite helpful to document this use-case scenario, unless I'm missing something. wdyt?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-02T10:56:46Z
+- 2025-09-02T10:51:29Z · @mimowo referenced in PR [#6599](https://github.com/kubernetes-sigs/kueue/pull/6599)
+- 2025-09-02T10:56:00Z · @mimowo referenced in issue [#6704](https://github.com/kubernetes-sigs/kueue/issues/6704)
+
+### 2025-09-02T10:56:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3244829331)
 
 /close 
 As discussed there are reasons to keep this offering. 
 I opened a dedicated issue to document the use case mentioned in the previous comment: https://github.com/kubernetes-sigs/kueue/issues/6704
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-02T10:56:51Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3244829331):
-
->/close 
->As discussed there are reasons to keep this offering. 
->I opened a dedicated issue to document the use case mentioned in the previous comment: https://github.com/kubernetes-sigs/kueue/issues/6704
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-02T10:56:50Z · @k8s-ci-robot closed this (completed)
+- 2025-09-02T10:56:51Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5877#issuecomment-3244829605)
+- 2026-01-28T15:34:57Z · @mimowo referenced in issue [#8860](https://github.com/kubernetes-sigs/kueue/issues/8860)
+- 2026-01-28T19:55:34Z · @ikchifo referenced in PR [#8866](https://github.com/kubernetes-sigs/kueue/pull/8866)
+- 2026-01-30T02:41:14Z · @Ladicle referenced in issue [#8881](https://github.com/kubernetes-sigs/kueue/issues/8881)
+- 2026-09-28T05:43:53Z · @tomsen02 referenced in PR [#16170](https://github.com/kubernetes-sigs/kueue/pull/16170)

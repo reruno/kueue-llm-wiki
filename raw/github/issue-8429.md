@@ -1,30 +1,31 @@
-# Issue #8429: Performance tests are not repeatable because ResourceFlavors are not cleaned up.
-
-**Summary**: Performance tests are not repeatable because ResourceFlavors are not cleaned up.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8429
-
-**Last updated**: 2025-12-30T08:38:36Z
-
+---
+kind: issue
+number: 8429
+title: "Performance tests are not repeatable because ResourceFlavors are not cleaned up."
+url: "https://github.com/kubernetes-sigs/kueue/issues/8429"
+state: closed
+state_reason: completed
+author: taehwoi
+author_association: CONTRIBUTOR
+created: 2025-12-30T06:33:05Z
+updated: 2025-12-30T08:38:36Z
+closed: 2025-12-30T08:38:36Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["taehwoi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8430]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@taehwoi](https://github.com/taehwoi)
-- **Created**: 2025-12-30T06:33:05Z
-- **Updated**: 2025-12-30T08:38:36Z
-- **Closed**: 2025-12-30T08:38:36Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #8429: Performance tests are not repeatable because ResourceFlavors are not cleaned up.
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -42,3 +43,9 @@ Links to specific failures in Prow are appreciated.
 ```CleanUp``` does not remove ResourceFlavor because ```CleanupLabel``` is added to nodeLabels, not metadata.Labels.
 
 Will open a PR addressing this.
+
+## Timeline
+
+- 2025-12-30T06:33:06Z · @taehwoi labels: added `kind/bug`, `kind/flake`
+- 2025-12-30T06:41:09Z · @taehwoi referenced in PR [#8430](https://github.com/kubernetes-sigs/kueue/pull/8430)
+- 2025-12-30T08:38:36Z · @k8s-ci-robot closed this (completed)

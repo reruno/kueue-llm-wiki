@@ -1,23 +1,29 @@
-# Issue #1258: Some integration tests don't set all indexes
-
-**Summary**: Some integration tests don't set all indexes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1258
-
-**Last updated**: 2023-10-26T11:47:11Z
-
+---
+kind: issue
+number: 1258
+title: "Some integration tests don't set all indexes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1258"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-25T19:50:20Z
+updated: 2023-10-26T11:47:11Z
+closed: 2023-10-26T11:47:11Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1266]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-25T19:50:20Z
-- **Updated**: 2023-10-26T11:47:11Z
-- **Closed**: 2023-10-26T11:47:11Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 1
+# Issue #1258: Some integration tests don't set all indexes
 
 ## Description
 
@@ -51,8 +57,14 @@ No errors related to indexes
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-25T19:50:28Z
+- 2023-10-25T19:50:20Z · @alculquicondor labels: added `kind/bug`
+
+### 2023-10-25T19:50:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1258#issuecomment-1779950997)
 
 /assign @trasc
+
+- 2023-10-25T19:50:30Z · @k8s-ci-robot assigned @trasc
+- 2023-10-26T10:01:29Z · @trasc referenced in PR [#1266](https://github.com/kubernetes-sigs/kueue/pull/1266)
+- 2023-10-26T11:47:11Z · @k8s-ci-robot closed this (completed)

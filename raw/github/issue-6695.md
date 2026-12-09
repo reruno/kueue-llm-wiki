@@ -1,31 +1,31 @@
-# Issue #6695: Flaky End To End Suite: Pod groups when Single CQ Unscheduled Pod which is deleted can be replaced in group
-
-**Summary**: Flaky End To End Suite: Pod groups when Single CQ Unscheduled Pod which is deleted can be replaced in group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6695
-
-**Last updated**: 2025-09-01T12:26:34Z
-
+---
+kind: issue
+number: 6695
+title: "Flaky End To End Suite: Pod groups when Single CQ Unscheduled Pod which is deleted can be replaced in group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6695"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-08-29T09:04:33Z
+updated: 2025-09-01T12:26:34Z
+closed: 2025-09-01T12:26:33Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: ["mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-08-29T09:04:33Z
-- **Updated**: 2025-09-01T12:26:34Z
-- **Closed**: 2025-09-01T12:26:33Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 10
+# Issue #6695: Flaky End To End Suite: Pod groups when Single CQ Unscheduled Pod which is deleted can be replaced in group
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -134,44 +134,50 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-main
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-29T09:05:09Z
+- 2025-08-29T09:04:34Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-08-29T09:05:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3236292697)
 
 @mbobrovskyi After we enable the v1.34 E2E, we face this error. Could you check that?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-29T09:05:19Z
+### 2025-08-29T09:05:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3236293181)
 
 /kind flake
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-01T08:13:31Z
+- 2025-08-29T09:05:22Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-09-01T08:13:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3241335367)
 
 Ah, I got it. We only ignore `.status.conditions[*].observedGeneration`. But, I guess we need to ignore `.status.observedGeneratio` as well.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-01T08:17:28Z
+### 2025-09-01T08:17:28Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3241349636)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-01T11:04:46Z
+- 2025-09-01T08:17:30Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-09-01T11:04:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3241945712)
 
 I think this error happens before https://github.com/kubernetes-sigs/kueue/pull/6694 fixes.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-01T11:23:56Z
+### 2025-09-01T11:23:56Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3241996523)
 
 @tenzen-y can we close it?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-01T11:56:33Z
+### 2025-09-01T11:56:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3242085538)
 
 > I think this error happens before [#6694](https://github.com/kubernetes-sigs/kueue/pull/6694) fixes.
 
 Uhm, that's sounds interesting since I observed this failure after #6694 is merged.
 Can't you repro this case?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-01T12:21:51Z
+### 2025-09-01T12:21:51Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3242157121)
 
 The test failed on 08/28/25, but the PR was merged on 08/29/25.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-01T12:26:28Z
+### 2025-09-01T12:26:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3242170188)
 
 > The test failed on 08/28/25, but the PR was merged on 08/29/25.
 
@@ -180,22 +186,5 @@ Thank you for checking that!
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-01T12:26:34Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3242170188):
-
->> The test failed on 08/28/25, but the PR was merged on 08/29/25.
->
->Oh, I see. In that case, the notification seems to be outdated.
->Thank you for checking that!
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-01T12:26:33Z · @k8s-ci-robot closed this (completed)
+- 2025-09-01T12:26:34Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6695#issuecomment-3242170421)

@@ -1,31 +1,30 @@
-# Issue #7393: A bug in the preemption logic
-
-**Summary**: A bug in the preemption logic
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7393
-
-**Last updated**: 2026-04-18T12:16:59Z
-
+---
+kind: issue
+number: 7393
+title: "A bug in the preemption logic"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7393"
+state: open
+author: "zhifei92"
+author_association: MEMBER
+created: 2025-10-27T08:51:32Z
+updated: 2026-04-18T12:16:59Z
+closed: null
+labels: ["kind/bug", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: ["zhifei92"]
+participants: ["mimowo", "zhifei92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@zhifei92](https://github.com/zhifei92)
-- **Created**: 2025-10-27T08:51:32Z
-- **Updated**: 2026-04-18T12:16:59Z
-- **Closed**: —
-- **Labels**: `kind/bug`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: [@zhifei92](https://github.com/zhifei92)
-- **Comments**: 4
+# Issue #7393: A bug in the preemption logic
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The following queue fails to reclaim `vcuda-memory` and `vcuda-ratio` resources because CPU and memory have borrowed resources from other queues. This causes the reclamation of `vcuda-memory` and `vcuda-ratio` to fail, which is undesirable—since reclaiming only `vcuda-memory` and `vcuda-ratio` should be sufficient for our job to be handled by the admit
@@ -140,52 +139,23 @@ If `CPU` and `memory` resources do not need to be reclaimed, and only vcuda-memo
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@zhifei92](https://github.com/zhifei92) — 2025-10-27T08:52:39Z
+- 2025-10-27T08:51:33Z · @zhifei92 labels: added `kind/bug`
+- 2025-10-27T08:52:19Z · @zhifei92 referenced in PR [#7392](https://github.com/kubernetes-sigs/kueue/pull/7392)
+
+### 2025-10-27T08:52:39Z · @zhifei92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7393#issuecomment-3450131041)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:42:27Z
+- 2025-10-27T08:52:41Z · @k8s-ci-robot assigned @zhifei92
+
+### 2025-12-19T10:42:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7393#issuecomment-3674560714)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T11:47:22Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T12:16:56Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2025-12-19T10:42:29Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T11:47:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7393#issuecomment-4089571349)
+- 2026-03-19T11:47:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T12:16:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7393#issuecomment-4273622150)
+- 2026-04-18T12:16:59Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`

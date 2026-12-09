@@ -1,27 +1,31 @@
-# Issue #9715: ☂️ Solve the problem of non-admissible workloads in BestEffortFIFO despite enough capacity
-
-**Summary**: ☂️ Solve the problem of non-admissible workloads in BestEffortFIFO despite enough capacity
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9715
-
-**Last updated**: 2026-03-13T10:01:35Z
-
+---
+kind: issue
+number: 9715
+title: "☂️ Solve the problem of non-admissible workloads in BestEffortFIFO despite enough capacity"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9715"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-06T13:11:05Z
+updated: 2026-03-13T10:01:35Z
+closed: 2026-03-13T10:01:35Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["Ladicle", "mimowo", "mukund-wayve"]
+mentioned: ["gabesaba", "j-skiba", "mbobrovskyi", "mwielgus", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 8
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-06T13:11:05Z
-- **Updated**: 2026-03-13T10:01:35Z
-- **Closed**: 2026-03-13T10:01:35Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #9715: ☂️ Solve the problem of non-admissible workloads in BestEffortFIFO despite enough capacity
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -54,25 +58,38 @@ Sub-issues:
 
 Currently this is the primary problem users report when using BestEffortFIFO at scale.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-06T13:12:31Z
+- 2026-03-06T13:11:06Z · @mimowo labels: added `kind/feature`, `kind/bug`; removed `kind/feature`
+
+### 2026-03-06T13:12:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9715#issuecomment-4011672767)
 
 cc @mwielgus @sohankunkerkar @j-skiba @mbobrovskyi
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-03-06T13:35:32Z
+### 2026-03-06T13:35:32Z · @mukund-wayve commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9715#issuecomment-4011797241)
 
 Thanks for raising this! 🙏  We finally got around to testing #9232 and found it to not help our case. We are currently waiting for #9698  to be merged. I appreciate this umbrella issue as a way to explore the different approaches to addressing the problem.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-06T13:42:42Z
+- 2026-03-06T13:38:25Z · @mimowo referenced in issue [#8095](https://github.com/kubernetes-sigs/kueue/issues/8095)
+
+### 2026-03-06T13:42:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9715#issuecomment-4011830011)
 
 cc @tenzen-y @gabesaba
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2026-03-10T00:03:37Z
+- 2026-03-06T19:49:06Z · @mimowo referenced in issue [#9730](https://github.com/kubernetes-sigs/kueue/issues/9730)
+- 2026-03-09T14:14:56Z · @mimowo referenced in PR [#9712](https://github.com/kubernetes-sigs/kueue/pull/9712)
+
+### 2026-03-10T00:03:37Z · @Ladicle commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9715#issuecomment-4027717493)
 
 We're also facing this issue. A scheduling cycle takes around 500ms in our TAS-enabled cluster, and some workloads were never getting evaluated.
 As a workaround, we patched kueue to drop the FIFO ordering. Instead, we sort workloads in the CQ based on the last evaluated cycle number. It evaluates everything for now, but we know it's not a real long-term solution.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-13T10:01:33Z
+- 2026-03-11T08:27:30Z · @mimowo referenced in issue [#9799](https://github.com/kubernetes-sigs/kueue/issues/9799)
+- 2026-03-11T16:38:02Z · @mimowo referenced in PR [#9795](https://github.com/kubernetes-sigs/kueue/pull/9795)
+
+### 2026-03-13T10:01:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9715#issuecomment-4053985498)
 
 Let me close since all sub-items are done. We can re-open, or open a dedicated improvement if we have more ideas. Feedback will be very welcome.
+
+- 2026-03-13T10:01:35Z · @mimowo closed this (completed)
+- 2026-03-20T21:41:53Z · @gbenhaim referenced in issue [#10060](https://github.com/kubernetes-sigs/kueue/issues/10060)

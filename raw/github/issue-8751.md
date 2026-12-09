@@ -1,23 +1,29 @@
-# Issue #8751: MultiKueue ClusterProfile credentials plugin cannot be mounted when using distroless non-root controller image
-
-**Summary**: MultiKueue ClusterProfile credentials plugin cannot be mounted when using distroless non-root controller image
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8751
-
-**Last updated**: 2026-01-23T13:45:52Z
-
+---
+kind: issue
+number: 8751
+title: "MultiKueue ClusterProfile credentials plugin cannot be mounted when using distroless non-root controller image"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8751"
+state: closed
+state_reason: completed
+author: morvencao
+author_association: NONE
+created: 2026-01-23T02:28:27Z
+updated: 2026-01-23T13:45:52Z
+closed: 2026-01-23T13:34:40Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: []
+participants: ["kshalot", "mimowo", "morvencao"]
+mentioned: ["kshalot", "mimowo", "morvencao", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@morvencao](https://github.com/morvencao)
-- **Created**: 2026-01-23T02:28:27Z
-- **Updated**: 2026-01-23T13:45:52Z
-- **Closed**: 2026-01-23T13:34:40Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #8751: MultiKueue ClusterProfile credentials plugin cannot be mounted when using distroless non-root controller image
 
 ## Description
 
@@ -78,17 +84,20 @@ The /plugins directory does not exist in the image filesystem, since the contain
 
 /priority important-soon
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-23T07:46:43Z
+- 2026-01-23T02:28:28Z · @morvencao labels: added `kind/bug`
+- 2026-01-23T02:38:11Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-23T07:46:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8751#issuecomment-3788832056)
 
 cc @kshalot @mszadkow ptal
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-23T07:48:33Z
+### 2026-01-23T07:48:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8751#issuecomment-3788838181)
 
 Maybe you can try this https://kueue.sigs.k8s.io/docs/tasks/manage/setup_multikueue/#kubernetes-135-mount-the-executable-using-an-image-volume, if you are on K8s 1.35+
 
-### Comment by [@kshalot](https://github.com/kshalot) — 2026-01-23T10:59:13Z
+### 2026-01-23T10:59:13Z · @kshalot commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8751#issuecomment-3789679055)
 
 Hey, thanks for the report. Intuitively, volume mounts should work since they are used to inject the manager config among other things, so maybe there is something more subtle at play here. I just did a quick test and it worked on my end.
 
@@ -106,7 +115,7 @@ kubectl debug -it $KUEUE_MANAGER_POD \
 ```
 and check what's in `/proc/1/root` and `/proc/1/root/plugins`, then we'd know what was mounted.
 
-### Comment by [@morvencao](https://github.com/morvencao) — 2026-01-23T13:34:40Z
+### 2026-01-23T13:34:40Z · @morvencao commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8751#issuecomment-3790264074)
 
 thanks for the quick response — i really appreciate it. @mimowo @kshalot 
 1. i’m running Kubernetes v1.35.0
@@ -126,3 +135,5 @@ I later realized the issue wasn’t that the plugin was missing, but that Linux 
 The error message was somewhat misleading.
 
 Thanks anyway — I’ll close the issue.
+
+- 2026-01-23T13:34:40Z · @morvencao closed this (completed)

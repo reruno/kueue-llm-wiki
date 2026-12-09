@@ -1,31 +1,31 @@
-# Issue #5169: [release-0.11] Flaky Integration Test: MultiKueue [It] Should run a job on worker if admitted
-
-**Summary**: [release-0.11] Flaky Integration Test: MultiKueue [It] Should run a job on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5169
-
-**Last updated**: 2025-05-08T09:11:48Z
-
+---
+kind: issue
+number: 5169
+title: "[release-0.11] Flaky Integration Test: MultiKueue [It] Should run a job on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5169"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-05-06T07:58:11Z
+updated: 2025-05-08T09:11:48Z
+closed: 2025-05-08T09:11:46Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mbobrovskyi", "mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5195]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-05-06T07:58:11Z
-- **Updated**: 2025-05-08T09:11:48Z
-- **Closed**: 2025-05-08T09:11:46Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 13
+# Issue #5169: [release-0.11] Flaky Integration Test: MultiKueue [It] Should run a job on worker if admitted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -85,31 +85,39 @@ no errors
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-06T07:58:18Z
+- 2025-05-06T07:58:12Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-05-06T07:58:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2853612096)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T08:03:10Z
+- 2025-05-06T07:58:20Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-05-06T08:03:10Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2853631648)
 
 I think this is integration test.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T08:03:53Z
+### 2025-05-06T08:03:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2853633428)
 
 cc @mszadkow
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-06T08:09:20Z
+### 2025-05-06T08:09:20Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2853647192)
 
 > I think this is integration test.
 
 Oh, you are right. I'm updating the issue title.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-05-06T08:21:01Z
+- 2025-05-06T08:09:33Z · @tenzen-y changed the title from "[release-0.11] Flaky E2E Test: MultiKueue [It] Should run a job on worker if admitted"
+
+### 2025-05-06T08:21:01Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2853676053)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-05-07T09:10:56Z
+- 2025-05-06T08:21:03Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-05-07T09:10:56Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2857788489)
 
 For one of the worker clusters (I assume worker1, as this workload was missing) the ClusterQueue creation event got lost for a while and the CQ itself was created in `checking the workload creation in the worker clusters` step.
 This should be already done in BeforeEach.
@@ -123,7 +131,7 @@ As we do not repeat the workload event when queue is finally created, here is th
 I think it's expected if CQ is missing at the time.
 Maybe we could enhance the test by checking if CQs exist before proceed
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-07T14:29:40Z
+### 2025-05-07T14:29:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2858814364)
 
 > @mbobrovskyi @tenzen-y wdyt?
 I think it's expected if CQ is missing at the time.
@@ -131,7 +139,7 @@ Maybe we could enhance the test by checking if CQs exist before proceed
 
 That sounds reasonable. Thanks
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-07T14:43:21Z
+### 2025-05-07T14:43:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2858871128)
 
 > the ClusterQueue creation event got lost for a while and the CQ itself was created in checking the workload creation in the worker clusters step.
 
@@ -151,7 +159,7 @@ That sounds reasonable. Thanks
 ```
 Or you mean the event about the CQ was delivered only then? In that case, maybe waiting in the BeforeEach for ExpectClusterQueuesToBeActive would help? To await for the cache to notice the event?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-05-08T06:51:54Z
+### 2025-05-08T06:51:54Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2861975621)
 
 > > the ClusterQueue creation event got lost for a while and the CQ itself was created in checking the workload creation in the worker clusters step.
 > 
@@ -173,42 +181,22 @@ Yes, exactly the latter.
 The CQ creation event should be handled (thus CQ for worker1 created) before attempt to create workload on that worker.
 `ExpectClusterQueuesToBeActive` will do the trick imho
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-08T08:05:08Z
+- 2025-05-08T07:36:32Z · @mszadkow referenced in PR [#5195](https://github.com/kubernetes-sigs/kueue/pull/5195)
+- 2025-05-08T08:03:16Z · @k8s-ci-robot closed this (completed)
+
+### 2025-05-08T08:05:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2862147404)
 
 /reopen
 for the pending remarks https://github.com/kubernetes-sigs/kueue/pull/5195
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-08T08:05:13Z
+- 2025-05-08T08:05:13Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2862147702)
+- 2025-05-08T08:05:13Z · @k8s-ci-robot reopened this
+- 2025-05-08T08:11:10Z · @mszadkow referenced in PR [#5196](https://github.com/kubernetes-sigs/kueue/pull/5196)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2862147404):
-
->/reopen
->for the pending remarks https://github.com/kubernetes-sigs/kueue/pull/5195
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-08T09:11:42Z
+### 2025-05-08T09:11:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2862330351)
 
 /close 
 as we have https://github.com/kubernetes-sigs/kueue/pull/5196 follow up
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-08T09:11:46Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2862330351):
-
->/close 
->as we have https://github.com/kubernetes-sigs/kueue/pull/5196 follow up
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-08T09:11:46Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5169#issuecomment-2862330742)
+- 2025-05-08T09:11:46Z · @k8s-ci-robot closed this (completed)

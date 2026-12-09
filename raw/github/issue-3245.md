@@ -1,27 +1,31 @@
-# Issue #3245: Add timeout mechanism to ProvisioningRequest controller
-
-**Summary**: Add timeout mechanism to ProvisioningRequest controller
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3245
-
-**Last updated**: 2026-02-20T13:30:20Z
-
+---
+kind: issue
+number: 3245
+title: "Add timeout mechanism to ProvisioningRequest controller"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3245"
+state: closed
+state_reason: not_planned
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-10-16T15:03:50Z
+updated: 2026-02-20T13:30:20Z
+closed: 2026-02-20T13:30:19Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["fg91", "PBundyra"]
+mentioned: ["fg91"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-10-16T15:03:50Z
-- **Updated**: 2026-02-20T13:30:20Z
-- **Closed**: 2026-02-20T13:30:19Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #3245: Add timeout mechanism to ProvisioningRequest controller
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Add mechanism to ProvisioningRequest controller that would allow user to cap the time ClusterAutoscaler spends on retrying ProvisioningRequest
@@ -38,67 +42,39 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-01-14T15:33:08Z
+- 2024-10-16T15:03:50Z · @PBundyra labels: added `kind/feature`
+- 2024-10-16T15:05:17Z · @PBundyra referenced in PR [#3246](https://github.com/kubernetes-sigs/kueue/pull/3246)
+- 2025-01-14T15:33:08Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-2590259870)
+- 2025-01-14T15:33:12Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-01-14T15:46:37Z
+### 2025-01-14T15:46:37Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-2590299765)
 
 /remove-lifecycle stale
 
-### Comment by [@fg91](https://github.com/fg91) — 2025-03-18T09:15:17Z
+- 2025-01-14T15:46:40Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-03-18T09:15:17Z · @fg91 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-2732243656)
 
 This would be a really helpful feature. Sometimes provisioning requests are accepted but then not provisioned for more than a day. Manually deleting and restarting the workload often leads to almost instant scheduling. It would be good if kueue had a timeout for the provisioning request after which it creates a new prov req attempt.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-18T10:53:44Z
+### 2025-03-18T10:53:44Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-2732680396)
 
 Thanks for feedback @fg91!
 If you wanted to limit time CA spends on retrying ProvisioningRequest completely, you can configure Kueue to use `noRetry` parameter https://github.com/kubernetes/autoscaler/pull/7496
 This way, CA processes a ProvisioningRequest only once, and marks it as failed if it cannot succeed immediately. Then retry on Kueue happens with respect to the `.retryStrategy` config https://kueue.sigs.k8s.io/docs/admission-check-controllers/provisioning/#provisioningrequestconfig
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-16T11:49:19Z
+- 2025-06-16T11:49:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-2976249429)
+- 2025-06-16T11:49:21Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-06-16T13:37:10Z
+### 2025-06-16T13:37:10Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-2976695925)
 
 /remove-lifecycle stale
 
-### Comment by [@fg91](https://github.com/fg91) — 2025-06-25T10:21:21Z
+- 2025-06-16T13:37:12Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-06-25T10:21:21Z · @fg91 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3004237228)
 
 > Thanks for feedback [@fg91](https://github.com/fg91)! If you wanted to limit time CA spends on retrying ProvisioningRequest completely, you can configure Kueue to use `noRetry` parameter [kubernetes/autoscaler#7496](https://github.com/kubernetes/autoscaler/pull/7496) This way, CA processes a ProvisioningRequest only once, and marks it as failed if it cannot succeed immediately. Then retry on Kueue happens with respect to the `.retryStrategy` config https://kueue.sigs.k8s.io/docs/admission-check-controllers/provisioning/#provisioningrequestconfig
 
@@ -107,116 +83,18 @@ I'm not looking for a way to cap the time CA spends on retrying provisioning req
 
 I sometimes see requests that are accepted but aren't provisioned in > 2 days. If I manually delete the workload and retry, they typically are accepted and provisioned immediately. This happens seldomly but it does happen often enough for me to wish there was a mechanism in Kueue to handle these cases.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-23T10:36:52Z
+- 2025-09-23T10:36:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3323426246)
+- 2025-09-23T10:36:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@fg91](https://github.com/fg91) — 2025-09-23T10:44:28Z
+### 2025-09-23T10:44:28Z · @fg91 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3323457594)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-22T11:44:06Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-21T12:33:33Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-02-20T13:30:13Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-20T13:30:20Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3934628408):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-23T10:44:31Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-12-22T11:44:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3681713776)
+- 2025-12-22T11:44:08Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-21T12:33:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3777888253)
+- 2026-01-21T12:33:37Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-02-20T13:30:13Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3934628408)
+- 2026-02-20T13:30:19Z · @k8s-ci-robot closed this (not_planned)
+- 2026-02-20T13:30:20Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3245#issuecomment-3934629543)

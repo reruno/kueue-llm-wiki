@@ -1,27 +1,31 @@
-# Issue #9745: Request kueue-populator support multi-team use different ClusterQueues in single namespace.
-
-**Summary**: Request kueue-populator support multi-team use different ClusterQueues in single namespace.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9745
-
-**Last updated**: 2026-04-13T18:52:12Z
-
+---
+kind: issue
+number: 9745
+title: "Request kueue-populator support multi-team use different ClusterQueues in single namespace."
+url: "https://github.com/kubernetes-sigs/kueue/issues/9745"
+state: closed
+state_reason: completed
+author: samzong
+author_association: MEMBER
+created: 2026-03-09T03:03:42Z
+updated: 2026-04-13T18:52:12Z
+closed: 2026-04-13T18:52:12Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["samzong"]
+participants: ["samzong"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9746]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@samzong](https://github.com/samzong)
-- **Created**: 2026-03-09T03:03:42Z
-- **Updated**: 2026-04-13T18:52:12Z
-- **Closed**: 2026-04-13T18:52:12Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@samzong](https://github.com/samzong)
-- **Comments**: 1
+# Issue #9745: Request kueue-populator support multi-team use different ClusterQueues in single namespace.
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -52,8 +56,14 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@samzong](https://github.com/samzong) — 2026-03-09T03:04:03Z
+- 2026-03-09T03:03:43Z · @samzong labels: added `kind/feature`
+
+### 2026-03-09T03:04:03Z · @samzong commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9745#issuecomment-4020783191)
 
 /assign
+
+- 2026-03-09T03:04:06Z · @k8s-ci-robot assigned @samzong
+- 2026-03-09T03:09:48Z · @samzong referenced in PR [#9746](https://github.com/kubernetes-sigs/kueue/pull/9746)
+- 2026-04-13T18:52:12Z · @k8s-ci-robot closed this (completed)

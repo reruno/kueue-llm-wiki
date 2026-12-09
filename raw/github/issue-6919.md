@@ -1,31 +1,31 @@
-# Issue #6919: Failure to remove finalizer for pod / podgroup workload type
-
-**Summary**: Failure to remove finalizer for pod / podgroup workload type
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6919
-
-**Last updated**: 2025-10-23T17:08:13Z
-
+---
+kind: issue
+number: 6919
+title: "Failure to remove finalizer for pod / podgroup workload type"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6919"
+state: closed
+state_reason: completed
+author: amy
+author_association: MEMBER
+created: 2025-09-18T20:37:57Z
+updated: 2025-10-23T17:08:13Z
+closed: 2025-09-18T23:45:04Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["amy"]
+participants: ["amy", "mimowo", "Panlq"]
+mentioned: ["mimowo", "panlq"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@amy](https://github.com/amy)
-- **Created**: 2025-09-18T20:37:57Z
-- **Updated**: 2025-10-23T17:08:13Z
-- **Closed**: 2025-09-18T23:45:04Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@amy](https://github.com/amy)
-- **Comments**: 11
+# Issue #6919: Failure to remove finalizer for pod / podgroup workload type
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Nevermind
@@ -45,59 +45,27 @@ Nevermind
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-18T21:21:43Z
+- 2025-09-18T20:37:58Z · @amy labels: added `kind/bug`
+- 2025-09-18T20:38:19Z · @k8s-ci-robot assigned @amy
+- 2025-09-18T21:21:42Z · @k8s-ci-robot closed this (completed)
+- 2025-09-18T21:21:43Z · @k8s-ci-robot (bot): @amy: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3309764966)
+- 2025-09-18T21:36:07Z · @k8s-ci-robot (bot): @amy: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3309796054)
+- 2025-09-18T21:36:07Z · @k8s-ci-robot reopened this
 
-@amy: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3309764745):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-18T21:36:07Z
-
-@amy: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3309795870):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@amy](https://github.com/amy) — 2025-09-18T23:45:00Z
+### 2025-09-18T23:45:00Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3310024109)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-18T23:45:05Z
+- 2025-09-18T23:45:04Z · @k8s-ci-robot closed this (completed)
+- 2025-09-18T23:45:05Z · @k8s-ci-robot (bot): @amy: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3310024239)
 
-@amy: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3310024109):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-19T07:53:09Z
+### 2025-09-19T07:53:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3311050463)
 
 Oh, it reminded me something: maybe the "Terminating" Pod was already "Failed", but it would display in kubectl as Terminating. This bug was fixed in 1.31: https://github.com/kubernetes/kubernetes/pull/122038
 
-### Comment by [@Panlq](https://github.com/Panlq) — 2025-10-21T10:14:21Z
+### 2025-10-21T10:14:21Z · @Panlq commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3425798416)
 
 <img width="1001" height="60" alt="Image" src="https://github.com/user-attachments/assets/dc3d70bb-5841-44f0-8e15-6fe8f3c5d1c8" />
 
@@ -112,21 +80,21 @@ Last time when the deployment was deleted, the pod finalizers were not successfu
 
 This is a single-replica deployment of mine. In what circumstances would the removal of the finalizer fail? @mimowo
 
-### Comment by [@amy](https://github.com/amy) — 2025-10-22T01:44:23Z
+### 2025-10-22T01:44:23Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3430160880)
 
 @Panlq just checking, did you also delete the Workload?
 
-### Comment by [@Panlq](https://github.com/Panlq) — 2025-10-22T02:14:48Z
+### 2025-10-22T02:14:48Z · @Panlq commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3430229382)
 
 > [@Panlq](https://github.com/Panlq) just checking, did you also delete the Workload?
 
 There are two workload records of 55. I tried to delete the workload record corresponding to the Terminating pod, but the pod still did not exit automatically
 
-### Comment by [@amy](https://github.com/amy) — 2025-10-22T17:28:15Z
+### 2025-10-22T17:28:15Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3433438275)
 
 @Panlq are you able to provide instructions for a repro?
 
-### Comment by [@Panlq](https://github.com/Panlq) — 2025-10-23T10:52:03Z
+### 2025-10-23T10:52:03Z · @Panlq commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3436280524)
 
 > [@Panlq](https://github.com/Panlq) are you able to provide instructions for a repro?
 
@@ -138,6 +106,8 @@ For the moment, I don't know what caused it either. Right now, I can't delete it
 
 The above is the log of kueue controller-manager
 
-### Comment by [@amy](https://github.com/amy) — 2025-10-23T17:08:13Z
+### 2025-10-23T17:08:13Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6919#issuecomment-3438150526)
 
 @Panlq can you submit a new github issue with these clues?
+
+- 2025-10-24T01:54:24Z · @Panlq referenced in issue [#7372](https://github.com/kubernetes-sigs/kueue/issues/7372)

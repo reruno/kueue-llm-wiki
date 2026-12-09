@@ -1,31 +1,31 @@
-# Issue #5243: TAS: Resource Fragmentation Causing Admitted/Unschedulable Workload Despite Hostname Level Tag
-
-**Summary**: TAS: Resource Fragmentation Causing Admitted/Unschedulable Workload Despite Hostname Level Tag
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5243
-
-**Last updated**: 2025-12-01T11:32:29Z
-
+---
+kind: issue
+number: 5243
+title: "TAS: Resource Fragmentation Causing Admitted/Unschedulable Workload Despite Hostname Level Tag"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5243"
+state: closed
+state_reason: completed
+author: "saad-essential"
+author_association: NONE
+created: 2025-05-13T22:14:11Z
+updated: 2025-12-01T11:32:29Z
+closed: 2025-12-01T11:32:29Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mykysha", "IrvingMg"]
+participants: ["amy", "gabesaba", "IrvingMg", "mimowo", "mykysha", "PBundyra", "saad-essential", "tenzen-y"]
+mentioned: ["gabesaba", "irvingmg", "mszadkow", "mykysha", "pbundyra", "saad-essential", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7991]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@saad-essential](https://github.com/saad-essential)
-- **Created**: 2025-05-13T22:14:11Z
-- **Updated**: 2025-12-01T11:32:29Z
-- **Closed**: 2025-12-01T11:32:29Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mykysha](https://github.com/mykysha), [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 10
+# Issue #5243: TAS: Resource Fragmentation Causing Admitted/Unschedulable Workload Despite Hostname Level Tag
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**: At a high level, despite having `podset-preferred-topology` at `kubernetes.io/hostname` for my PodSet's, I was able to have a high-priority full-node Workload admitted when it is impossible for it to be scheduled on any node. 
 
@@ -41,8 +41,6 @@ I expected the Workload scheduled in Step 4 to not be admitted into the queue si
 
 **How to reproduce it (as minimally and precisely as possible)**:
 Repeat Steps 1-5 mentioned above.
-
-
 
 **Anything else we need to know?**:
 Below are some of my k8s YAML's, let me know if you need more. 
@@ -87,19 +85,21 @@ Server Version: v1.31.5+rke2r1
     Image:         registry.k8s.io/kueue/kueue:v0.10.0
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-14T12:45:38Z
+- 2025-05-13T22:14:13Z · @saad-essential labels: added `kind/bug`
+
+### 2025-05-14T12:45:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2880099013)
 
 @IrvingMg @vladikkuzn @mykysha @mszadkow ptal if you have cycles
 cc @PBundyra
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-15T13:49:43Z
+### 2025-05-15T13:49:43Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2883888945)
 
 Hi @saad-essential, can you try using `podset-required-topology`
 https://kueue.sigs.k8s.io/docs/concepts/topology_aware_scheduling/#user-facing-apis
 
-### Comment by [@saad-essential](https://github.com/saad-essential) — 2025-05-15T14:58:07Z
+### 2025-05-15T14:58:07Z · @saad-essential commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2884145544)
 
 Hi @gabesaba, yes I tested using `podset-required-topology` and I get the exact same result:
 ```
@@ -107,32 +107,40 @@ annotations:
                 kueue.x-k8s.io/podset-required-topology: "kubernetes.io/hostname"
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-15T15:22:59Z
+### 2025-05-15T15:22:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2884227646)
 
 We introduced the `TASProfileLeastFreeCapacity` in v0.11. So, could you try the same TAS annotations in Kueue v0.11?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-15T15:24:28Z
+### 2025-05-15T15:24:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2884232736)
 
 Also, could you share the logs using V(3) logging (probably grepped by the workload in question)?
 
-### Comment by [@mykysha](https://github.com/mykysha) — 2025-05-20T08:37:29Z
+### 2025-05-20T08:37:29Z · @mykysha commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2893476439)
 
 /assign
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-05-21T08:43:11Z
+- 2025-05-20T08:37:31Z · @k8s-ci-robot assigned @mykysha
+
+### 2025-05-21T08:43:11Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2897117690)
 
 @saad-essential Can you try the latest version of Kueue and see if the error persists?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-21T08:48:21Z
+### 2025-05-21T08:48:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-2897132342)
 
 @saad-essential please also share, if possible, the yamls we could use to repro the issue (CQ, RF, Topology, Jobs). Ofc strip any  sensitive info.
 
-### Comment by [@amy](https://github.com/amy) — 2025-07-30T16:31:50Z
+- 2025-07-30T11:05:51Z · @gabesaba referenced in PR [#6214](https://github.com/kubernetes-sigs/kueue/pull/6214)
+
+### 2025-07-30T16:31:50Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-3137056053)
 
 Hello! @gabesaba mentioned my integration test was similar to this issue: https://github.com/kubernetes-sigs/kueue/pull/6214
 
 Floating it up in case y'all would like to use it to either repro or close this issue.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-10-02T08:44:56Z
+### 2025-10-02T08:44:56Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5243#issuecomment-3359916095)
 
 /assign
+
+- 2025-10-02T08:44:57Z · @k8s-ci-robot assigned @IrvingMg
+- 2025-11-28T10:47:20Z · @IrvingMg referenced in PR [#7991](https://github.com/kubernetes-sigs/kueue/pull/7991)
+- 2025-12-01T11:32:29Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #3183: Support automatic quota detection in ClusterQueue based on available nodes
-
-**Summary**: Support automatic quota detection in ClusterQueue based on available nodes
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3183
-
-**Last updated**: 2025-06-06T19:05:13Z
-
+---
+kind: issue
+number: 3183
+title: "Support automatic quota detection in ClusterQueue based on available nodes"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3183"
+state: closed
+state_reason: not_planned
+author: andrewsykim
+author_association: MEMBER
+created: 2024-10-02T20:19:21Z
+updated: 2025-06-06T19:05:13Z
+closed: 2025-06-06T19:05:11Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["andrewsykim", "CecileRobertMichon", "mimowo", "tenzen-y"]
+mentioned: ["mimowo", "mwielgus"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@andrewsykim](https://github.com/andrewsykim)
-- **Created**: 2024-10-02T20:19:21Z
-- **Updated**: 2025-06-06T19:05:13Z
-- **Closed**: 2025-06-06T19:05:11Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #3183: Support automatic quota detection in ClusterQueue based on available nodes
 
 ## Description
 
@@ -39,15 +45,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2024-10-02T20:19:56Z
+- 2024-10-02T20:19:21Z · @andrewsykim labels: added `kind/feature`
+
+### 2024-10-02T20:19:56Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2389623164)
 
 This would only work for clusters wtih a single ClusterQueue, but I think it would still be useful. 
 
 An alternative approach is allowing quotas to specify percentages instead of strict resource quantites
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-03T06:52:06Z
+### 2024-10-03T06:52:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2390655250)
 
 Thank you for opening the discussion; this is definitely on our radar.
 
@@ -59,7 +67,7 @@ Expressing quotas as percentages within a cohort sounds useful to reduce the man
 
 /cc @mwielgus
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2024-10-03T15:10:44Z
+### 2024-10-03T15:10:44Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2391674303)
 
 Thanks for the reply!
 
@@ -67,7 +75,7 @@ Thanks for the reply!
 
 Do we need to the max-nodes configuration from CA? Could we instead just watch for new nodes and dynamically adjust the quotas? I guess the challenge with either approach is there will be Pods on every ndoe (DaemonSets), that won't necessarily consume quotas from ClusterQueue, we would need user input to know how much resources from each node can be allocated to the quota. This would be not that different from supporting quotas as percentages
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-03T15:35:26Z
+### 2024-10-03T15:35:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2391731119)
 
 > Could we instead just watch for new nodes and dynamically adjust the quotas?
 
@@ -77,17 +85,17 @@ This is pretty much the approach we take in Topology Aware Scheduling (TAS), but
 
 Yeah, for TAS we plan to scrape the information about the Pod usage from DaemonSets. Either by watching DaemonSets or Pods directly.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2024-10-03T17:13:33Z
+### 2024-10-03T17:13:33Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2391923920)
 
 Thanks @mimowo, great to hear you're already thinking about this
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-11T09:19:34Z
+### 2024-10-11T09:19:34Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2406996616)
 
 > An alternative approach is allowing quotas to specify percentages instead of strict resource quantites
 
 For this idea, you can achieve something very close to it with fair sharing. You can basically have a cohort, and assign fair sharing weights to the ClusterQueues within the cohort. The weights denote for priorities, and would translate for "percentages". For example, if you have 3 CQs, and you want them to share load in roughly 10%,20%,70% proportions you can assign the fair sharing weights as: 10, 20, 70. One reason these are weights rather than percenates is that it allows to mutating the values and the set of CQs without violating the sum to 100.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-11T12:53:40Z
+### 2024-10-11T12:53:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2407354444)
 
 As alternatively, I'm wondering if we can obtain the simulation result from the CA. Because AFAIK, the CA has Pod scheduling simulation mechanism, and the CA will resize the cluster based on the simulation result, right?
 
@@ -95,98 +103,16 @@ So, I'm curious if we can obtain the Pod Scheduling simulation result and auto-a
 
 But, for the solution, we may need to pay massive development costs, I guess...
 
-### Comment by [@CecileRobertMichon](https://github.com/CecileRobertMichon) — 2025-01-07T16:37:38Z
+### 2025-01-07T16:37:38Z · @CecileRobertMichon commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2575752495)
 
 > For this idea, you can achieve something very close to it with fair sharing
 
 @mimowo wouldn't you still need to assign total nominal quota to match the available capacity somewhere so Kueue knows what quota is available to borrow in the cohort? If nominal quota is higher than capacity, pods risk getting admitted but staying stuck in unschedulable, but it quota is lower than capacity Kueue won't admit workloads to make use of the full available capacity. Wonder if I'm missing something here.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-07T17:24:23Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-07T18:21:19Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-06T19:05:06Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-06T19:05:11Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2950279410):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-04-07T17:24:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2784068283)
+- 2025-04-07T17:24:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-05-07T18:21:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2859775575)
+- 2025-05-07T18:21:22Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-06-06T19:05:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2950279410)
+- 2025-06-06T19:05:11Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3183#issuecomment-2950280120)
+- 2025-06-06T19:05:11Z · @k8s-ci-robot closed this (not_planned)

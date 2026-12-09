@@ -1,30 +1,31 @@
-# Issue #2429: Flaky e2e test for Pod groups
-
-**Summary**: Flaky e2e test for Pod groups
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2429
-
-**Last updated**: 2024-07-08T07:48:44Z
-
+---
+kind: issue
+number: 2429
+title: "Flaky e2e test for Pod groups"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2429"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2024-06-17T21:47:01Z
+updated: 2024-07-08T07:48:44Z
+closed: 2024-07-08T07:48:44Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mszadkow", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2463]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2024-06-17T21:47:01Z
-- **Updated**: 2024-07-08T07:48:44Z
-- **Closed**: 2024-07-08T07:48:44Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 1
+# Issue #2429: Flaky e2e test for Pod groups
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -37,8 +38,16 @@ No failuer
 **How to reproduce it (as minimally and precisely as possible)**:
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/2408/pull-kueue-test-e2e-main-1-29/1802723422350872576
 
-## Discussion
+## Timeline
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-06-20T09:14:12Z
+- 2024-06-17T21:47:01Z · @PBundyra labels: added `kind/bug`
+- 2024-06-17T21:47:04Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-06-20T09:14:12Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2429#issuecomment-2180203015)
 
 /assign
+
+- 2024-06-20T09:14:14Z · @k8s-ci-robot assigned @mszadkow
+- 2024-06-21T14:26:27Z · @mszadkow referenced in PR [#2463](https://github.com/kubernetes-sigs/kueue/pull/2463)
+- 2024-06-25T15:52:38Z · @alculquicondor referenced in PR [#2403](https://github.com/kubernetes-sigs/kueue/pull/2403)
+- 2024-07-08T07:48:44Z · @k8s-ci-robot closed this (completed)

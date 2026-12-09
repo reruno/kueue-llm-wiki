@@ -1,23 +1,29 @@
-# Issue #5166: revisit building power/s390x?
-
-**Summary**: revisit building power/s390x?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5166
-
-**Last updated**: 2025-09-28T17:59:22Z
-
+---
+kind: issue
+number: 5166
+title: "revisit building power/s390x?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5166"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-05-05T20:14:36Z
+updated: 2025-09-28T17:59:22Z
+closed: 2025-09-28T17:58:52Z
+labels: []
+milestone: null
+assignees: []
+participants: ["BenTheElder", "dgrove-oss", "dilipgb", "kannon92", "mbobrovskyi", "mimowo", "satyamg1620", "tenzen-y"]
+mentioned: ["bentheelder", "dgrove-oss", "kannon92", "mbobrovskyi", "mimowo", "satyamg1620", "tardieu", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 22
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-05-05T20:14:36Z
-- **Updated**: 2025-09-28T17:59:22Z
-- **Closed**: 2025-09-28T17:58:52Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 22
+# Issue #5166: revisit building power/s390x?
 
 ## Description
 
@@ -27,53 +33,52 @@ Kubernetes has been discussing supporting 390x and PowerPC over the last few mon
 
 Is there any reason why Kueue builds these images? 
 
-
 https://github.com/kubernetes-sigs/kueue/blob/3d4725b8553082570b86ad7b81120570c26ea5fa/Makefile#L29
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-06T05:58:44Z
+### 2025-05-06T05:58:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2853365132)
 
 IIRC, that has no specific reason. I'm ok with removing it.
 However, let me know what you think, IBM folks. > @dgrove-oss @tardieu
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T06:34:23Z
+### 2025-05-06T06:34:23Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2853428376)
 
 It seems that these platforms are also being used: https://github.com/kubernetes-sigs/kueue/pull/1956.
 
 cc: @satyamg1620
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-05-06T12:56:34Z
+### 2025-05-06T12:56:34Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2854475995)
 
 I think we should follow what upstream Kubernetes does.  It looks fairly certain it will drop the builds and we should be consistent with that.
 
-### Comment by [@satyamg1620](https://github.com/satyamg1620) — 2025-05-06T13:09:11Z
+### 2025-05-06T13:09:11Z · @satyamg1620 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2854521697)
 
 @mbobrovskyi ,s390x and power platforms are also being used.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-06T13:49:14Z
+### 2025-05-06T13:49:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2854655132)
 
 > [@mbobrovskyi](https://github.com/mbobrovskyi) ,s390x and power platforms are also being used.
 
 Thank you for the confirmation!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-07T15:07:51Z
+### 2025-05-07T15:07:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2858976945)
 
 @kannon92 Do you still think that we should drop the power/s390x building? IIUC, k/k will drop the support due to too much maintenance costs. However, in Kueue, we support those architectures as a soft, which means we do not perform E2E testing for those platforms. We just built the images for those.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-07T15:10:52Z
+### 2025-05-07T15:10:52Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2858988831)
 
 > [@kannon92](https://github.com/kannon92) Do you still think that we should drop the power/s390x building? IIUC, k/k will drop the support due to too much maintenance costs. However, in Kueue, we support those architectures as a soft, which means we do not perform E2E testing for those platforms. We just built the images for those.
 
 It bothers me that we release these images but not test them?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-07T15:11:54Z
+### 2025-05-07T15:11:54Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2858992041)
 
 I think its fine to keep them but I'm unclear on what our stance on support is for this.
 
 If any bugs are reported, do we claim to support/fix these architectures?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-07T15:16:46Z
+### 2025-05-07T15:16:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2859009770)
 
 > I think its fine to keep them but I'm unclear on what our stance on support is for this.
 > 
@@ -83,7 +88,7 @@ I think we probably face the problem after k/k stops supporting Power PC, since 
 
 The key point is which levels should we support for the problems. This is actually an OSS project. So if anyone does not provide any bug fixes, those will never be fixed.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-05-08T02:45:51Z
+### 2025-05-08T02:45:51Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2861421542)
 
 I chatted with @BenTheElder about this offline. I think Kueue can consider to support power/s390x even if Kubernetes drops support.
 
@@ -91,7 +96,7 @@ It is really up to Kueue project to support or not.
 
 @satyamg1620 mentions these are used so I am inclined to keep the builds. The only downside of this is that it makes our build/push pipelines a lot slower.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-08T04:15:15Z
+### 2025-05-08T04:15:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2861697566)
 
 > @satyamg1620 mentions these are used so I am inclined to keep the builds. The only downside of this is that it makes our build/push pipelines a lot slower.
 
@@ -100,7 +105,7 @@ However, when we face any problems for the platform, we might remove it.
 
 @mimowo Any thoughts?
 
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2025-05-08T05:18:14Z
+### 2025-05-08T05:18:14Z · @BenTheElder commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2861803790)
 
 Your build times feel fast relative to kubernetes/kubernetes :-)
 
@@ -109,7 +114,9 @@ Your build times feel fast relative to kubernetes/kubernetes :-)
 
 For local development I would suggest maybe the makefile can be reworked to conveniently build for just the host platform, you almost have that with the kind target currently. https://github.com/kubernetes-sigs/kueue/pull/5193
 
-### Comment by [@dilipgb](https://github.com/dilipgb) — 2025-05-09T05:46:32Z
+- 2025-05-08T18:45:47Z · @BenTheElder referenced in kubernetes/kubernetes issue [#131555](https://github.com/kubernetes/kubernetes/issues/131555)
+
+### 2025-05-09T05:46:32Z · @dilipgb commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2865199715)
 
 @BenTheElder @tenzen-y @kannon92 here are some of my thoughts on building the s390x images for kueue.
 
@@ -121,13 +128,13 @@ For local development I would suggest maybe the makefile can be reworked to conv
 
 Our team is committed to maintain the CI and keep it green and fix any issue that arises in the build/test process. I'm happy to know your thoughts on this proposal.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-09T05:58:53Z
+### 2025-05-09T05:58:53Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2865230730)
 
 The proposal sounds great to me. We will have faster presubmit PR builds, and at the same time continue to release the images for the architecture in the foreseeable future, plus test on nightly. cc @tenzen-y 
 
 Given the nature of the kueue project, which is relatively high level I don't expect any problems specific to architectures, and don't remember any from the past. Still keeping the nightly build on all architectures is a good sanity check before release. we certainly don't need building all archs on every PR presubmit
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-12T14:19:27Z
+### 2025-05-12T14:19:27Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2872770680)
 
 > The proposal sounds great to me. We will have faster presubmit PR builds, and at the same time continue to release the images for the architecture in the foreseeable future, plus test on nightly. cc [@tenzen-y](https://github.com/tenzen-y)
 > 
@@ -135,64 +142,40 @@ Given the nature of the kueue project, which is relatively high level I don't ex
 
 Does `nightly` mean periodic prow CI? If yes, I'm fine with the idea. The periodic CI job is a better way of failure tracking.
 
-### Comment by [@dilipgb](https://github.com/dilipgb) — 2025-05-12T14:26:05Z
+### 2025-05-12T14:26:05Z · @dilipgb commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-2872794340)
 
 > Does nightly mean periodic prow CI? If yes, I'm fine with the idea. The periodic CI job is a better way of failure tracking.
 
 Yes. A scheduled Job executed everyday on prow CI.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-10T14:51:47Z
+- 2025-05-30T05:00:15Z · @carterpewpew referenced in PR [#5414](https://github.com/kubernetes-sigs/kueue/pull/5414)
+- 2025-08-10T14:51:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-3172688072)
+- 2025-08-10T14:51:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-11T07:50:51Z
+### 2025-08-11T07:50:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-3173628863)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-11T08:08:15Z
+- 2025-08-11T07:50:53Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-08-11T08:05:18Z · @mimowo referenced in issue [#6517](https://github.com/kubernetes-sigs/kueue/issues/6517)
+
+### 2025-08-11T08:08:15Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-3173686453)
 
 I merged the first PR towards this, but it causes failures: https://github.com/kubernetes-sigs/kueue/issues/6517
 
 Maybe it is better to revert and first prepare all steps, including (4.), to make sure we continue releasing the custom architecture images.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-28T17:58:47Z
+- 2025-08-11T08:11:36Z · @mimowo referenced in kubernetes/test-infra PR [#35175](https://github.com/kubernetes/test-infra/pull/35175)
+
+### 2025-09-28T17:58:47Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-3344009335)
 
 I think we can close this.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-28T17:58:53Z
+- 2025-09-28T17:58:52Z · @k8s-ci-robot closed this (completed)
+- 2025-09-28T17:58:53Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-3344009419)
 
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-3344009335):
-
->I think we can close this.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-28T17:59:22Z
+### 2025-09-28T17:59:22Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5166#issuecomment-3344009942)
 
 We are keeping these builds and some refactorings were made to speed this up.

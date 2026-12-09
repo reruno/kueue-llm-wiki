@@ -1,31 +1,31 @@
-# Issue #9088: conflict with "multikueue.test" using v1
-
-**Summary**: conflict with "multikueue.test" using v1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9088
-
-**Last updated**: 2026-02-10T18:08:02Z
-
+---
+kind: issue
+number: 9088
+title: "conflict with \"multikueue.test\" using v1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9088"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2026-02-10T11:14:41Z
+updated: 2026-02-10T18:08:02Z
+closed: 2026-02-10T18:08:02Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9089]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2026-02-10T11:14:41Z
-- **Updated**: 2026-02-10T18:08:02Z
-- **Closed**: 2026-02-10T18:08:02Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #9088: conflict with "multikueue.test" using v1
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -62,8 +62,14 @@ E2E_MODE=dev make kind-image-build test-multikueue-e2e
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-02-10T11:54:14Z
+- 2026-02-10T11:14:42Z · @mbobrovskyi labels: added `kind/bug`
+- 2026-02-10T11:53:41Z · @mbobrovskyi referenced in PR [#9089](https://github.com/kubernetes-sigs/kueue/pull/9089)
+
+### 2026-02-10T11:54:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9088#issuecomment-3877138966)
 
 /assign
+
+- 2026-02-10T11:54:16Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2026-02-10T18:08:02Z · @k8s-ci-robot closed this (completed)

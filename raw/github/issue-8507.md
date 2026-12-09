@@ -1,23 +1,29 @@
-# Issue #8507: [flaky integration test] Preemption In a single ClusterQueue Should preempt Workloads with lower priority when there is not enough quota
-
-**Summary**: [flaky integration test] Preemption In a single ClusterQueue Should preempt Workloads with lower priority when there is not enough quota
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8507
-
-**Last updated**: 2026-01-12T16:10:13Z
-
+---
+kind: issue
+number: 8507
+title: "[flaky integration test] Preemption In a single ClusterQueue Should preempt Workloads with lower priority when there is not enough quota"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8507"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-09T17:38:10Z
+updated: 2026-01-12T16:10:13Z
+closed: 2026-01-12T16:10:13Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8543]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-09T17:38:10Z
-- **Updated**: 2026-01-12T16:10:13Z
-- **Closed**: 2026-01-12T16:10:13Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 1
+# Issue #8507: [flaky integration test] Preemption In a single ClusterQueue Should preempt Workloads with lower priority when there is not enough quota
 
 ## Description
 
@@ -47,8 +53,15 @@ There were additional failures detected after the initial failure. These are vis
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-11T06:03:59Z
+- 2026-01-09T17:38:12Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-01-09T17:38:23Z · @mimowo referenced in PR [#8505](https://github.com/kubernetes-sigs/kueue/pull/8505)
+
+### 2026-01-11T06:03:59Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8507#issuecomment-3734070220)
 
 /assign
+
+- 2026-01-11T06:04:01Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2026-01-12T14:16:37Z · @sohankunkerkar referenced in PR [#8543](https://github.com/kubernetes-sigs/kueue/pull/8543)
+- 2026-01-12T16:10:13Z · @k8s-ci-robot closed this (completed)

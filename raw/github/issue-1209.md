@@ -1,27 +1,31 @@
-# Issue #1209: Add support for label as a quota key
-
-**Summary**: Add support for label as a quota key
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1209
-
-**Last updated**: 2024-03-30T12:58:09Z
-
+---
+kind: issue
+number: 1209
+title: "Add support for label as a quota key"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1209"
+state: closed
+state_reason: not_planned
+author: renanvicente
+author_association: NONE
+created: 2023-10-15T23:13:39Z
+updated: 2024-03-30T12:58:09Z
+closed: 2024-03-30T12:58:07Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "renanvicente", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@renanvicente](https://github.com/renanvicente)
-- **Created**: 2023-10-15T23:13:39Z
-- **Updated**: 2024-03-30T12:58:09Z
-- **Closed**: 2024-03-30T12:58:07Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #1209: Add support for label as a quota key
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 It would be great if you could add a label as a quota key.
@@ -38,15 +42,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-16T11:39:31Z
+- 2023-10-15T23:13:39Z · @renanvicente labels: added `kind/feature`
+
+### 2023-10-16T11:39:31Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1209#issuecomment-1764285042)
 
 This might not be very easy to do, however, you can define a custom resource name, setup a quotas for that resource and set requests/limits of that resource only on the pods you want to be accounted. 
 
 This will work at `container` level instead of `pod` but I think it might cover your usecase.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-16T14:10:23Z
+### 2023-10-16T14:10:23Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1209#issuecomment-1764568060)
 
 You can implement this by:
 - Having a CQ per label that you are interested.
@@ -55,92 +61,10 @@ You can implement this by:
 
 But maybe you can share a little about the higher level use case? Why do you need this? Maybe there is an alternate way of expressing the same requirement.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-30T12:23:46Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-02-29T12:24:17Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-30T12:58:04Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-30T12:58:08Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1209#issuecomment-2028046083):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-01-30T12:23:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1209#issuecomment-1916730817)
+- 2024-01-30T12:23:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-02-29T12:24:17Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1209#issuecomment-1971028168)
+- 2024-02-29T12:24:19Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2024-03-30T12:58:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1209#issuecomment-2028046083)
+- 2024-03-30T12:58:07Z · @k8s-ci-robot closed this (not_planned)
+- 2024-03-30T12:58:08Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1209#issuecomment-2028046109)

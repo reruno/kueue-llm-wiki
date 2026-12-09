@@ -1,31 +1,31 @@
-# Issue #4925: Add validation webhook for `Topology.spec.levels`
-
-**Summary**: Add validation webhook for `Topology.spec.levels`
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4925
-
-**Last updated**: 2025-04-16T18:55:09Z
-
+---
+kind: issue
+number: 4925
+title: "Add validation webhook for `Topology.spec.levels`"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4925"
+state: closed
+state_reason: completed
+author: "qti-haeyoon"
+author_association: CONTRIBUTOR
+created: 2025-04-11T06:10:52Z
+updated: 2025-04-16T18:55:09Z
+closed: 2025-04-16T18:55:08Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "qti-haeyoon"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5013]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@qti-haeyoon](https://github.com/qti-haeyoon)
-- **Created**: 2025-04-11T06:10:52Z
-- **Updated**: 2025-04-16T18:55:09Z
-- **Closed**: 2025-04-16T18:55:08Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #4925: Add validation webhook for `Topology.spec.levels`
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -138,8 +138,13 @@ I think it's also worth to mention that panic did not happen when I removed `spe
 - Kubernetes version (use `kubectl version`): v1.29.4
 - Kueue version (use `git describe --tags --dirty --always`): v0.11.3
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-11T06:31:32Z
+- 2025-04-11T06:10:52Z · @qti-haeyoon labels: added `kind/bug`
+
+### 2025-04-11T06:31:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4925#issuecomment-2795962140)
 
 Wondering if this is something we could prevent with CEL. It seems possible in cases where the issue is scoped to one object, like topology.
+
+- 2025-04-16T16:48:50Z · @mbobrovskyi referenced in PR [#5013](https://github.com/kubernetes-sigs/kueue/pull/5013)
+- 2025-04-16T18:55:09Z · @k8s-ci-robot closed this (completed)

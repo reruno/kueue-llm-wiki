@@ -1,27 +1,31 @@
-# Issue #7023: Introduce a helper for asserting events to reduce code duplication
-
-**Summary**: Introduce a helper for asserting events to reduce code duplication
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7023
-
-**Last updated**: 2026-01-12T18:12:12Z
-
+---
+kind: issue
+number: 7023
+title: "Introduce a helper for asserting events to reduce code duplication"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7023"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-26T11:41:18Z
+updated: 2026-01-12T18:12:12Z
+closed: 2026-01-12T18:12:12Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "olekzabl", "PBundyra", "vladikkuzn"]
+mentioned: ["olekzabl", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8549, 8710]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-26T11:41:18Z
-- **Updated**: 2026-01-12T18:12:12Z
-- **Closed**: 2026-01-12T18:12:12Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 8
+# Issue #7023: Introduce a helper for asserting events to reduce code duplication
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -44,13 +48,15 @@ I expect another helper util.VerifyEventAppeared (or util.ExpectEventAppeared)  
 
 Reduce code duplication for common patterns
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-26T11:41:27Z
+- 2025-09-26T11:41:20Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-09-26T11:41:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3338274444)
 
 cc @PBundyra @olekzabl
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-26T21:50:57Z
+### 2025-09-26T21:50:57Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3340620738)
 
 AFAIU the Gomega docs [encourage](https://onsi.github.io/gomega/#handling-errors) to rewrite this as:
 
@@ -78,13 +84,13 @@ g.Expect(testing.HasEventAppeared(ctx, k8sClient, event)).To(gomega.BeTrue())
 
 WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-07T08:02:20Z
+### 2025-10-07T08:02:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3375656643)
 
 I'm ok with both approaches. The relevant question is what do you do with `error`? I don't like silencing the errors and returning false in that case.
 
 So, my proposal was to basically encapsulate the existing code in another helper function which would do the gomega checks.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-07T11:18:18Z
+### 2025-10-07T11:18:18Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3376439401)
 
 > I don't like silencing the errors and returning false in that case.
 
@@ -108,34 +114,25 @@ Putting `false, fmt.Errorf("fake error")` into that produced
 ```
 in both variants.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-07T12:17:21Z
+### 2025-10-07T12:17:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3376630826)
 
 Ok, I just didn't see `g.Expect(ok, err).To(gomega.BeTrue())` as part of the proposal. I think at this point it might be simpler to just submit a PR
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-05T12:24:13Z
+- 2025-10-10T10:50:54Z · @mimowo referenced in PR [#6408](https://github.com/kubernetes-sigs/kueue/pull/6408)
+- 2026-01-05T12:24:13Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3710217435)
+- 2026-01-05T12:24:16Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2026-01-08T10:30:23Z
+### 2026-01-08T10:30:23Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3723225034)
 
 /remove-lifecycle stale
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2026-01-12T16:38:59Z
+- 2026-01-08T10:30:25Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-01-12T16:38:46Z · @vladikkuzn referenced in PR [#8549](https://github.com/kubernetes-sigs/kueue/pull/8549)
+
+### 2026-01-12T16:38:59Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7023#issuecomment-3739466314)
 
 /assign
+
+- 2026-01-12T16:39:02Z · @k8s-ci-robot assigned @vladikkuzn
+- 2026-01-12T18:12:12Z · @k8s-ci-robot closed this (completed)
+- 2026-01-21T03:27:12Z · @vladikkuzn referenced in PR [#8710](https://github.com/kubernetes-sigs/kueue/pull/8710)

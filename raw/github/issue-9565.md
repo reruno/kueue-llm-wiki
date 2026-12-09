@@ -1,27 +1,31 @@
-# Issue #9565: 0.15.0+: how to configure which pods are managed by kueue?
-
-**Summary**: 0.15.0+: how to configure which pods are managed by kueue?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9565
-
-**Last updated**: 2026-02-27T12:23:57Z
-
+---
+kind: issue
+number: 9565
+title: "0.15.0+: how to configure which pods are managed by kueue?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9565"
+state: closed
+state_reason: completed
+author: "bh-tt"
+author_association: CONTRIBUTOR
+created: 2026-02-27T09:55:17Z
+updated: 2026-02-27T12:23:57Z
+closed: 2026-02-27T12:17:05Z
+labels: ["kind/documentation"]
+milestone: null
+assignees: []
+participants: ["bh-tt", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@bh-tt](https://github.com/bh-tt)
-- **Created**: 2026-02-27T09:55:17Z
-- **Updated**: 2026-02-27T12:23:57Z
-- **Closed**: 2026-02-27T12:17:05Z
-- **Labels**: `kind/documentation`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #9565: 0.15.0+: how to configure which pods are managed by kueue?
 
 ## Description
-
-<!-- Please use this template for documentation-related issues -->
 
 **What would you like to be documented or improved**:
 We upgraded to kueue 0.15.4 from 0.14.8, and immediately kueue started to managed Pods that do *not* have the kueue.x-k8s.io/queue-name label, adding the label, and immediately filling up the queue with all deployment/statefulset pods which should not be managed by kueue.
@@ -39,9 +43,11 @@ Several questions:
 **Location** (URL, file path, or section if applicable):
 https://kueue.sigs.k8s.io/docs/tasks/run/plain_pods/#before-you-begin
 
-## Discussion
+## Timeline
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2026-02-27T11:09:30Z
+- 2026-02-27T09:55:18Z · @bh-tt labels: added `kind/documentation`
+
+### 2026-02-27T11:09:30Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9565#issuecomment-3972296260)
 
 I've added the following kustomize patches to ensure kueue only receives webhook calls for resources that want to be managed by kueue:
 ```
@@ -80,14 +86,14 @@ webhooks:
   objectSelector: *selector
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-27T12:05:50Z
+### 2026-02-27T12:05:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9565#issuecomment-3972589431)
 
 Thank you for the report! Im not yet sure what is going on, so let me ask some clarifying quedtikns:
 1. what is the namespace where the Pods started to have the queue-name added? Can you exclude the namespace via configuration in the namespaceSelector?
 2. Can you make sure the Deployment and StatwfulSets dont have the queue-name label? If they have, then it is expwcted that Pods will have the label as well
 3. Are you maybe using the LocalQueueDefaulting -do you have the LocalQueue in the namespace called default?
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2026-02-27T12:17:05Z
+### 2026-02-27T12:17:05Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9565#issuecomment-3972653744)
 
 1. I cannot exclude this namespace, as it is a namespace running predominantly Deployments outside of kueue's control, with a select few CronJobs
 2. They do not have the label, that was the first thing I checked
@@ -99,7 +105,9 @@ The podSelector in https://github.com/kubernetes-sigs/kueue/blob/87fcef57ae07172
 
 Thank you for the quick response, I think we will keep the webhook objectSelectors enabled for now as that should grant a minor performance benefit as well.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-27T12:23:42Z
+- 2026-02-27T12:17:05Z · @bh-tt closed this (completed)
+
+### 2026-02-27T12:23:42Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9565#issuecomment-3972684394)
 
 Ok, but I think your selectors aren't compatible with the LocalQueueDefaulting feature, because they will make the Mutating webhooks , which add the "queue-name" skip. Fair for short term if you don't want to rely on it now, but such hacks may backfire in the future.
 

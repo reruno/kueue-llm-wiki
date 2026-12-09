@@ -1,31 +1,31 @@
-# Issue #7366: Flaky E2E test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label
-
-**Summary**: Flaky E2E test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7366
-
-**Last updated**: 2025-12-05T17:28:59Z
-
+---
+kind: issue
+number: 7366
+title: "Flaky E2E test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7366"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-10-23T12:21:27Z
+updated: 2025-12-05T17:28:59Z
+closed: 2025-12-05T17:28:59Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["sohankunkerkar", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4799]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-10-23T12:21:27Z
-- **Updated**: 2025-12-05T17:28:59Z
-- **Closed**: 2025-12-05T17:28:59Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #7366: Flaky E2E test: ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true should suspend the pods created by a StatefulSet in the test namespace without queue-name label
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -67,13 +67,22 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-23T12:21:40Z
+- 2025-10-23T12:21:29Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-10-23T12:21:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7366#issuecomment-3436640931)
 
 /kind flake
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-11-05T12:56:07Z
+- 2025-10-23T12:21:43Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-10-23T12:21:51Z · @tenzen-y referenced in issue [#6699](https://github.com/kubernetes-sigs/kueue/issues/6699)
+- 2025-11-03T20:30:26Z · @sohankunkerkar referenced in PR [#7512](https://github.com/kubernetes-sigs/kueue/pull/7512)
+
+### 2025-11-05T12:56:07Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7366#issuecomment-3491063477)
 
 This issue has the same root cause as #6883 and will be fixed by #4799. 
 #4799 adds StatefulSet as the owner of the workload (when `replicas > 0`). This prevents the workload from being garbage collected during queue name changes, eliminating the race condition.
+
+- 2025-12-05T15:59:37Z · @mbobrovskyi referenced in PR [#4799](https://github.com/kubernetes-sigs/kueue/pull/4799)
+- 2025-12-05T17:28:59Z · @k8s-ci-robot closed this (completed)

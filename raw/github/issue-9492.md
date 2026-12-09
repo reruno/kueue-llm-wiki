@@ -1,31 +1,31 @@
-# Issue #9492: If Kueue fails to remove scheduling gate on pod, kueue still thinks the workload is admitted.
-
-**Summary**: If Kueue fails to remove scheduling gate on pod, kueue still thinks the workload is admitted.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9492
-
-**Last updated**: 2026-10-17T05:51:04Z
-
+---
+kind: issue
+number: 9492
+title: "If Kueue fails to remove scheduling gate on pod, kueue still thinks the workload is admitted."
+url: "https://github.com/kubernetes-sigs/kueue/issues/9492"
+state: closed
+state_reason: not_planned
+author: "kannon92"
+author_association: MEMBER
+created: 2026-02-25T20:15:22Z
+updated: 2026-10-17T05:51:04Z
+closed: 2026-10-17T05:51:03Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["falconlee236", "kannon92", "mimowo"]
+mentioned: ["falconlee236", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2026-02-25T20:15:22Z
-- **Updated**: 2026-10-17T05:51:04Z
-- **Closed**: 2026-10-17T05:51:03Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #9492: If Kueue fails to remove scheduling gate on pod, kueue still thinks the workload is admitted.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -101,15 +101,17 @@ I can't figure out how to reproduce this with Pod Security Admission but this co
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-25T20:29:01Z
+- 2026-02-25T20:15:23Z · @kannon92 labels: added `kind/bug`
 
-## Analysis (AI-generated via Claude Code)
+### 2026-02-25T20:29:01Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-3961860174)
+
+#### Analysis (AI-generated via Claude Code)
 
 The core problem is in the reconciliation loop at `pkg/controller/jobframework/reconciler.go:600-616`.
 
-### Flow
+#### Flow
 
 1. **Pod is created** with an invalid security context (e.g., violating OpenShift SCC rules). The Kueue webhook adds a scheduling gate (`kueue.x-k8s.io/admission`) to the pod.
 
@@ -128,7 +130,7 @@ The core problem is in the reconciliation loop at `pkg/controller/jobframework/r
 
 7. **The error is returned** at line 616: `return ctrl.Result{}, err`. Controller-runtime requeues with exponential backoff.
 
-### The Stuck State
+#### The Stuck State
 
 On every subsequent reconciliation, the exact same thing happens:
 - Pod is still gated → `IsSuspended() = true`
@@ -143,17 +145,17 @@ This creates an **infinite retry loop** where:
 - **Quota is leaked** — other workloads can't use the capacity held by this stuck workload
 - **No clear signal to the user** — the workload looks admitted; only the controller logs show the error
 
-### Root Cause
+#### Root Cause
 
 The `IsPermanent` check at `reconciler.go:607` is too narrow. It only covers Kueue-internal errors (`ErrInvalidPodsetInfo`, `ErrInvalidPodSetUpdate`) but doesn't account for Kubernetes API errors like `StatusReasonForbidden` that are equally permanent in nature — the SCC constraints won't change on retry.
 
-### Potential Fix Directions
+#### Potential Fix Directions
 
 1. **Expanding `IsPermanent`** to also treat `apierrors.IsForbidden()` (and possibly other non-transient API errors) as permanent failures, causing the workload to be marked as finished with failure.
 2. **Adding specific handling in `Pod.Run()`** to wrap the patch error in a way that signals permanence.
 3. **Adding a retry limit or timeout** so that after N failures, the workload gets unadmitted and the quota is freed.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-26T01:41:38Z
+### 2026-02-26T01:41:38Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-3963356955)
 
 cc @mimowo @tenzen-y 
 
@@ -161,19 +163,19 @@ I'm looking into this to better understand the openshift side.
 
 I don't really like any of suggestions from claude honestly.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-26T16:00:03Z
+### 2026-02-26T16:00:03Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-3967546124)
 
 This fix may be resolved by https://github.com/openshift/apiserver-library-go/pull/128 actually.
 
 The change hasn't made it in a released version of OCP.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-26T16:00:40Z
+### 2026-02-26T16:00:40Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-3967550168)
 
 > The IsPermanent check at reconciler.go:607 is too narrow. It only covers Kueue-internal errors (ErrInvalidPodsetInfo, ErrInvalidPodSetUpdate) but doesn't account for Kubernetes API errors like StatusReasonForbidden that are equally permanent in nature — the SCC constraints won't change on retry.
 
 I am curious about this function and what was the goal of it? I think checking API errors would make sense here in addition to Kueue internal errors. But I don't know the rationale for IsPermanent.
 
-### Comment by [@falconlee236](https://github.com/falconlee236) — 2026-03-08T04:34:35Z
+### 2026-03-08T04:34:35Z · @falconlee236 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-4018310985)
 
 I'm interested in fixing this "quota zombie" issue. The infinite retry loop caused by the restricted IsPermanent check definitely needs to be addressed to prevent resource leakage.
 
@@ -181,17 +183,21 @@ Since I've been diving deep into the jobframework recently, I'm confident I can 
 
 /assign
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-08T18:32:09Z
+- 2026-03-08T04:34:37Z · @k8s-ci-robot assigned @falconlee236
+
+### 2026-03-08T18:32:09Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-4019740207)
 
 @falconlee236 It may be best to see what @mimowo and @tenzen-y think first.
 
 From my end this isn't too high of a priority honestly because we usually discourage pod based integration and I think the bug would be fixed once SCC does not run on updates to scheduling gates.
 
-### Comment by [@falconlee236](https://github.com/falconlee236) — 2026-03-09T09:01:37Z
+### 2026-03-09T09:01:37Z · @falconlee236 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-4022199433)
 
 /unassign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-09T09:21:32Z
+- 2026-03-09T09:01:39Z · @k8s-ci-robot unassigned @falconlee236
+
+### 2026-03-09T09:21:32Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-4022317937)
 
 I don't consider this a bug in Kueue, maybe a small improvement is possible, but I'm not sure about gain/effort ratio. 
 Yes, there is an inifinite look in the reconciler, but:
@@ -200,92 +206,10 @@ Yes, there is an inifinite look in the reconciler, but:
 
 Let me know if I'm missing something.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-07T10:00:46Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-07-07T10:44:56Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T05:50:57Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-10-17T05:51:04Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-6230371967):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-06-07T10:00:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-4642143488)
+- 2026-06-07T10:00:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-07-07T10:44:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-4902923797)
+- 2026-07-07T10:44:58Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-10-17T05:50:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-6230371967)
+- 2026-10-17T05:51:03Z · @kubernetes-prow closed this (not_planned)
+- 2026-10-17T05:51:04Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9492#issuecomment-6230372865)

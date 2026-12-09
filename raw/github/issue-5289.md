@@ -1,31 +1,31 @@
-# Issue #5289: cohort resources are getting over borrowed when multiple cluster queues are borrowing resources
-
-**Summary**: cohort resources are getting over borrowed when multiple cluster queues are borrowing resources
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5289
-
-**Last updated**: 2025-07-29T12:42:29Z
-
+---
+kind: issue
+number: 5289
+title: "cohort resources are getting over borrowed when multiple cluster queues are borrowing resources"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5289"
+state: closed
+state_reason: completed
+author: "alaypatel07"
+author_association: MEMBER
+created: 2025-05-20T03:09:16Z
+updated: 2025-07-29T12:42:29Z
+closed: 2025-07-29T12:42:29Z
+labels: ["kind/support"]
+milestone: null
+assignees: ["gabesaba"]
+participants: ["alaypatel07", "gabesaba", "mimowo", "tenzen-y"]
+mentioned: ["alaypatel07", "gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5659, 6237]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alaypatel07](https://github.com/alaypatel07)
-- **Created**: 2025-05-20T03:09:16Z
-- **Updated**: 2025-07-29T12:42:29Z
-- **Closed**: 2025-07-29T12:42:29Z
-- **Labels**: `kind/support`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba)
-- **Comments**: 11
+# Issue #5289: cohort resources are getting over borrowed when multiple cluster queues are borrowing resources
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 1. A cohort was created for team-ab with 4 cpu and 4GiB memory
@@ -37,7 +37,6 @@ If the matter is security related, please disclose it privately via https://kube
 **What you expected to happen**:
 
 I expected the job in team-b to be in pending state because team-b doesnt have enough quota. Instead it was in running state.
-
 
 **How to reproduce it (as minimally and precisely as possible)**:
 1. create a cohort
@@ -214,27 +213,29 @@ I expected the job in team-b to be in pending state because team-b doesnt have e
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-20T05:05:50Z
+- 2025-05-20T03:09:17Z · @alaypatel07 labels: added `kind/bug`
+
+### 2025-05-20T05:05:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2892972971)
 
 cc @gabesaba ptal
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-20T08:56:49Z
+### 2025-05-20T08:56:49Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2893538853)
 
 Hi @alaypatel07, this quota defined at Cohort level is additive: so there is a total of 8CPU/8Gi available in the entire Cohort
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-20T09:02:05Z
+### 2025-05-20T09:02:05Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2893553901)
 
 I will update the docs to make this more clear - this is not the first time a user expected this semantic. @alaypatel07, were there any docs in particular which gave you the impression that the resources defined at Cohort level worked in this way?
 
-### Comment by [@alaypatel07](https://github.com/alaypatel07) — 2025-05-20T13:41:00Z
+### 2025-05-20T13:41:00Z · @alaypatel07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2894457668)
 
 @gabesaba I was reading from this doc https://kueue.sigs.k8s.io/docs/concepts/cohort/#configuring-quotas, I dont see it being mentioned anywhere that quotas on cohorts are additive.
 
 Can you please be more clear on what additive means? If there are 4 cluster queues belonging to a cohort and the cohort defines nominalquota of 2 CPU, then in total there will be quota of 10 CPUs, 2 for each clusterqueue?
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-05-20T14:00:06Z
+### 2025-05-20T14:00:06Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2894527415)
 
 > [@gabesaba](https://github.com/gabesaba) I was reading from this doc https://kueue.sigs.k8s.io/docs/concepts/cohort/#configuring-quotas, I dont see it being mentioned anywhere that quotas on cohorts are additive.
 > 
@@ -249,43 +250,40 @@ In that case, there will just be 2CPU quota, assuming that the ClusterQueues do 
 **Total Resources Available in Cohort**
 - 1CPU, 2gb memory
 
-### Comment by [@alaypatel07](https://github.com/alaypatel07) — 2025-05-20T14:11:25Z
+### 2025-05-20T14:11:25Z · @alaypatel07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2894585093)
 
 Ohh I see, I think I had a different mental model of the system. I assumed that quota needs to be defined at cohort once and then ClusterQueues can take smaller slices of resources from the quota at cohort level. This is clearly not true.
 
 Can you please help put this in documentation? I will be happy to review the doc PR.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-06-16T10:54:28Z
+- 2025-06-16T10:53:25Z · @gabesaba referenced in PR [#5659](https://github.com/kubernetes-sigs/kueue/pull/5659)
+
+### 2025-06-16T10:54:28Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2976085395)
 
 > Can you please help put this in documentation? I will be happy to review the doc PR.
 
 #5659 :)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-20T05:08:04Z
+### 2025-06-20T05:08:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2989810585)
 
 /remove-kind bug
 /kind support
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-24T08:59:01Z
+- 2025-06-20T05:08:06Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+- 2025-06-24T08:52:32Z · @k8s-ci-robot closed this (completed)
+
+### 2025-06-24T08:59:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2999437291)
 
 /reopen
 To address the comments requesting also API comment improvements in https://github.com/kubernetes-sigs/kueue/pull/5659
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-06-24T08:59:07Z
+- 2025-06-24T08:59:06Z · @k8s-ci-robot reopened this
+- 2025-06-24T08:59:07Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2999437577)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-2999437291):
-
->/reopen
->To address the comments requesting also API comment improvements in https://github.com/kubernetes-sigs/kueue/pull/5659 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-07-29T11:06:31Z
+### 2025-07-29T11:06:31Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5289#issuecomment-3131950301)
 
 /assign
+
+- 2025-07-29T11:06:34Z · @k8s-ci-robot assigned @gabesaba
+- 2025-07-29T12:16:03Z · @gabesaba referenced in PR [#6237](https://github.com/kubernetes-sigs/kueue/pull/6237)
+- 2025-07-29T12:42:29Z · @k8s-ci-robot closed this (completed)

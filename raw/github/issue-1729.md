@@ -1,30 +1,34 @@
-# Issue #1729: Release v0.6.0
-
-**Summary**: Release v0.6.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1729
-
-**Last updated**: 2024-02-15T16:10:57Z
-
+---
+kind: issue
+number: 1729
+title: "Release v0.6.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1729"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-02-13T19:17:38Z
+updated: 2024-02-15T16:10:57Z
+closed: 2024-02-15T16:10:54Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "ahg-g", "tenzen-y"]
+participants: ["ahg-g", "alculquicondor", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-02-13T19:17:38Z
-- **Updated**: 2024-02-15T16:10:57Z
-- **Closed**: 2024-02-15T16:10:54Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@ahg-g](https://github.com/ahg-g), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 3
+# Issue #1729: Release v0.6.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -76,8 +80,7 @@ Please do not remove items from the checklist
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
         https://github.com/kubernetes/test-infra/pull/31985
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.5.0`:
@@ -162,30 +165,28 @@ Changes since `v0.5.0`:
 - Expose utilization functions to setup jobframework reconcilers and webhooks (#1630, @tenzen-y)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-13T19:19:56Z
+- 2024-02-13T19:17:38Z · @alculquicondor assigned @alculquicondor
+- 2024-02-13T19:17:38Z · @alculquicondor assigned @ahg-g
+- 2024-02-13T19:17:38Z · @alculquicondor assigned @tenzen-y
+
+### 2024-02-13T19:19:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1729#issuecomment-1942223730)
 
 LGTM
 I'm looking forward to the new minor release!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-15T16:10:50Z
+- 2024-02-14T13:24:15Z · @alculquicondor referenced in PR [#1733](https://github.com/kubernetes-sigs/kueue/pull/1733)
+- 2024-02-14T16:37:11Z · @alculquicondor referenced in kubernetes/k8s.io PR [#6432](https://github.com/kubernetes/k8s.io/pull/6432)
+- 2024-02-14T17:07:23Z · @alculquicondor referenced in PR [#1736](https://github.com/kubernetes-sigs/kueue/pull/1736)
+- 2024-02-14T17:33:17Z · @alculquicondor referenced in kubernetes/test-infra PR [#31985](https://github.com/kubernetes/test-infra/pull/31985)
+
+### 2024-02-15T16:10:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1729#issuecomment-1946435138)
 
 All tasks done.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-02-15T16:10:55Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1729#issuecomment-1946435138):
-
->All tasks done.
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-02-15T16:10:55Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1729#issuecomment-1946435450)
+- 2024-02-15T16:10:55Z · @k8s-ci-robot closed this (completed)
+- 2024-02-19T21:03:20Z · @alculquicondor referenced in kubernetes/test-infra PR [#32033](https://github.com/kubernetes/test-infra/pull/32033)
+- 2024-06-03T17:33:48Z · @alculquicondor referenced in kubernetes/test-infra PR [#32700](https://github.com/kubernetes/test-infra/pull/32700)

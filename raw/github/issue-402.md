@@ -1,23 +1,29 @@
-# Issue #402: Expand testgrids per test
-
-**Summary**: Expand testgrids per test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/402
-
-**Last updated**: 2022-11-18T15:36:31Z
-
+---
+kind: issue
+number: 402
+title: "Expand testgrids per test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/402"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-09-19T20:47:47Z
+updated: 2022-11-18T15:36:31Z
+closed: 2022-11-18T15:36:31Z
+labels: ["help wanted", "kind/cleanup"]
+milestone: null
+assignees: ["kannon92"]
+participants: ["alculquicondor", "BenTheElder", "kannon92"]
+mentioned: ["alculquicondor", "bentheelder", "kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [423]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-09-19T20:47:47Z
-- **Updated**: 2022-11-18T15:36:31Z
-- **Closed**: 2022-11-18T15:36:31Z
-- **Labels**: `help wanted`, `kind/cleanup`
-- **Assignees**: [@kannon92](https://github.com/kannon92)
-- **Comments**: 9
+# Issue #402: Expand testgrids per test
 
 ## Description
 
@@ -40,73 +46,55 @@ I don't know how to achieve this, but here is where the presubmits are defined:
 
 https://github.com/kubernetes/test-infra/blob/master/config/jobs/kubernetes-sigs/kueue/kueue-presubmits.yaml
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-09-19T20:47:56Z
+- 2022-09-19T20:47:47Z · @alculquicondor labels: added `kind/cleanup`
+
+### 2022-09-19T20:47:56Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1251531657)
 
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-09-19T20:47:57Z
+- 2022-09-19T20:47:57Z · @k8s-ci-robot (bot): @alculquicondor: This request has been marked as needing help from a contributor. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are t… · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1251531678)
+- 2022-09-19T20:47:58Z · @k8s-ci-robot labels: added `help wanted`
 
-@alculquicondor: 
-	This request has been marked as needing help from a contributor.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-help` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/402):
-
->/help
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-09-19T21:03:10Z
+### 2022-09-19T21:03:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1251544542)
 
 It probably has to do with using the kubekins image https://github.com/kubernetes/test-infra/blob/0aef7a83d0f5d74467667e4d13eef2589c5d740d/config/jobs/kubernetes/sig-testing/make-test.yaml#L18
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-09-19T21:11:30Z
+### 2022-09-19T21:11:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1251553171)
 
 Or producing a junit XML report 🤷
 
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2022-09-19T22:44:55Z
+### 2022-09-19T22:44:55Z · @BenTheElder commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1251646018)
 
 junit xml, not kubekins
 
 see for example https://github.com/kubernetes-sigs/kind/blob/b6bc112522651d98c81823df56b7afa511459a3b/hack/make-rules/test.sh / https://github.com/kubernetes/registry.k8s.io/blob/main/hack/make-rules/test.sh
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2022-10-19T21:42:56Z
+### 2022-10-19T21:42:56Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1284605006)
 
 So if I'm reading this right, we need to generate junit-xml reports for our tests.  How exactly do these artifacts get uploaded to testgrid?  
 
 @alculquicondor Since I will be opening a PR to testgrid once I get https://github.com/kubernetes-sigs/kueue/pull/421 merged, I'll experiment with junit for that and then apply these findings to the other tests?
 
-### Comment by [@BenTheElder](https://github.com/BenTheElder) — 2022-10-19T21:47:52Z
+### 2022-10-19T21:47:52Z · @BenTheElder commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1284608735)
 
 > So if I'm reading this right, we need to generate junit-xml reports for our tests. How exactly do these artifacts get uploaded to testgrid?
 
 Testgrid reads junit.xml artifacts from what the CI uploads ($ARTIFACTS directory).
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2022-10-21T21:07:11Z
+- 2022-10-21T20:59:11Z · @kannon92 referenced in PR [#423](https://github.com/kubernetes-sigs/kueue/pull/423)
+
+### 2022-10-21T21:07:11Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1287437309)
 
 /assign @kannon92
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2022-10-31T17:05:00Z
+- 2022-10-21T21:07:13Z · @k8s-ci-robot assigned @kannon92
+
+### 2022-10-31T17:05:00Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/402#issuecomment-1297397933)
 
 Hello @BenTheElder, thank you for your help.  I believe I figured out how to add testgrid per test.  
 
 https://github.com/kubernetes-sigs/kueue/pull/423
+
+- 2022-11-18T15:36:31Z · @k8s-ci-robot closed this (completed)

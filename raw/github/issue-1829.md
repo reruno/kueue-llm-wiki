@@ -1,30 +1,32 @@
-# Issue #1829: Flaky integration test "RayCluster Job controller interacting with scheduler Should schedule jobs as they fit in their ClusterQueue"
-
-**Summary**: Flaky integration test "RayCluster Job controller interacting with scheduler Should schedule jobs as they fit in their ClusterQueue"
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1829
-
-**Last updated**: 2024-03-15T17:32:26Z
-
+---
+kind: issue
+number: 1829
+title: "Flaky integration test \"RayCluster Job controller interacting with scheduler Should schedule jobs as they fit in their ClusterQueue\""
+url: "https://github.com/kubernetes-sigs/kueue/issues/1829"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-03-13T09:29:01Z
+updated: 2024-03-15T17:32:26Z
+closed: 2024-03-15T17:32:26Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["andrewsykim", "vicentefb"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1853]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-03-13T09:29:01Z
-- **Updated**: 2024-03-15T17:32:26Z
-- **Closed**: 2024-03-15T17:32:26Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #1829: Flaky integration test "RayCluster Job controller interacting with scheduler Should schedule jobs as they fit in their ClusterQueue"
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 /kind flake
 
 **What happened**:
@@ -52,14 +54,22 @@ It failed on PR not related to this test. Passed after retry.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-13T10:55:10Z
+- 2024-03-13T09:29:01Z · @mimowo labels: added `kind/bug`
+- 2024-03-13T09:29:04Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-03-13T10:55:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1829#issuecomment-1994105759)
 
 cc @andrewsykim @vicentefb
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-14T16:30:48Z
+### 2024-03-14T16:30:48Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1829#issuecomment-1997858599)
 
 This happened: https://github.com/kubernetes-sigs/kueue/pull/1838
 
 https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1838/pull-kueue-test-integration-main/1768311737443946496
+
+- 2024-03-14T16:31:22Z · @tenzen-y referenced in PR [#1838](https://github.com/kubernetes-sigs/kueue/pull/1838)
+- 2024-03-14T17:36:26Z · @tenzen-y referenced in issue [#1844](https://github.com/kubernetes-sigs/kueue/issues/1844)
+- 2024-03-15T17:12:33Z · @vicentefb referenced in PR [#1853](https://github.com/kubernetes-sigs/kueue/pull/1853)
+- 2024-03-15T17:32:26Z · @k8s-ci-robot closed this (completed)

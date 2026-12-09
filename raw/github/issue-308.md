@@ -1,23 +1,29 @@
-# Issue #308: Validate resources that share the same flavors in a ClusterQueue
-
-**Summary**: Validate resources that share the same flavors in a ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/308
-
-**Last updated**: 2022-08-15T14:54:14Z
-
+---
+kind: issue
+number: 308
+title: "Validate resources that share the same flavors in a ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/308"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-07-29T20:20:32Z
+updated: 2022-08-15T14:54:14Z
+closed: 2022-08-15T14:54:14Z
+labels: ["kind/feature", "priority/important-soon"]
+milestone: null
+assignees: ["alculquicondor"]
+participants: ["alculquicondor", "kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [326]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-07-29T20:20:32Z
-- **Updated**: 2022-08-15T14:54:14Z
-- **Closed**: 2022-08-15T14:54:14Z
-- **Labels**: `kind/feature`, `priority/important-soon`
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor)
-- **Comments**: 7
+# Issue #308: Validate resources that share the same flavors in a ClusterQueue
 
 ## Description
 
@@ -25,13 +31,16 @@ This is a spinoff from https://github.com/kubernetes-sigs/kueue/issues/167#issue
 
 We need to validate that, in a ClusterQueue *two resources either have completely different flavors or they must share all flavors, in the same order*
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-07-29T20:21:20Z
+### 2022-07-29T20:21:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/308#issuecomment-1199917549)
 
 /kind feature
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-01T11:22:15Z
+- 2022-07-29T20:21:21Z · @k8s-ci-robot labels: added `kind/feature`
+- 2022-07-29T20:22:05Z · @alculquicondor referenced in PR [#296](https://github.com/kubernetes-sigs/kueue/pull/296)
+
+### 2022-08-01T11:22:15Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/308#issuecomment-1201069497)
 
 > in a ClusterQueue two resources either have completely different flavors
 
@@ -41,7 +50,7 @@ In terms of flavors, it's same, we may have some kinds of nodes for general usag
 
 Some immature ideas, is it possible to add `quota` to resourceFlavor instead of clusterQueue, the resourceFlavor refers to special type of resources, quota can also be part of the resource properties. Currently, resourceFlavor only plays a role as `nodeAffinity`, which can also achieved by other ways like pod's selector. It seems we haven't leverage it totally.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-03T20:08:55Z
+### 2022-08-03T20:08:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/308#issuecomment-1204423771)
 
 I think the idea wasn't clear. With the proposal, this should be possible (removing the quotas just to show the point):
 
@@ -74,7 +83,7 @@ See the motivation for ResourceFlavor here: https://github.com/kubernetes-sigs/k
 
 Basically putting the node labels in a separate object prevents multiple ClusterQueues from definining the same flavor but with different labels.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-08-09T08:03:18Z
+### 2022-08-09T08:03:18Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/308#issuecomment-1209048164)
 
 Still think we should allow this configurations.
 ```
@@ -116,15 +125,22 @@ for podSet in TotalRequests {
 }
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-09T13:51:00Z
+### 2022-08-09T13:51:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/308#issuecomment-1209410411)
 
 That particular example doesn't make sense to me: "spot" and "on-demand" are the opposite, and thus they cover all the possibilities. Also, why wouldn't "cpu": ["spot", "default", "on-demand"] not make sense?
 In which case you could assign "cpu": "spot", "memory": "default"?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-11T20:02:12Z
+### 2022-08-11T20:02:12Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/308#issuecomment-1212432183)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-08-11T20:55:41Z
+- 2022-08-11T20:02:13Z · @k8s-ci-robot assigned @alculquicondor
+- 2022-08-11T20:04:31Z · @alculquicondor referenced in issue [#222](https://github.com/kubernetes-sigs/kueue/issues/222)
+
+### 2022-08-11T20:55:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/308#issuecomment-1212483852)
 
 /priority important-soon
+
+- 2022-08-11T20:55:43Z · @k8s-ci-robot labels: added `priority/important-soon`
+- 2022-08-12T16:03:24Z · @alculquicondor referenced in PR [#326](https://github.com/kubernetes-sigs/kueue/pull/326)
+- 2022-08-15T14:54:14Z · @k8s-ci-robot closed this (completed)

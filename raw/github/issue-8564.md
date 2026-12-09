@@ -1,23 +1,29 @@
-# Issue #8564: MultiKueue: performance testing
-
-**Summary**: MultiKueue: performance testing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8564
-
-**Last updated**: 2026-11-12T16:52:22Z
-
+---
+kind: issue
+number: 8564
+title: "MultiKueue: performance testing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8564"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-13T16:35:01Z
+updated: 2026-11-12T16:52:22Z
+closed: 2026-11-12T16:52:21Z
+labels: ["kind/feature", "priority/important-soon", "area/multikueue"]
+milestone: null
+assignees: ["YQ-Wang"]
+participants: ["kvnloo", "mbobrovskyi", "mimowo", "olekzabl", "YQ-Wang"]
+mentioned: ["kvnloo", "mimowo", "yq-wang"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 4
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-13T16:35:01Z
-- **Updated**: 2026-11-12T16:52:22Z
-- **Closed**: 2026-11-12T16:52:21Z
-- **Labels**: `kind/feature`, `priority/important-soon`, `area/multikueue`
-- **Assignees**: [@YQ-Wang](https://github.com/YQ-Wang)
-- **Comments**: 14
+# Issue #8564: MultiKueue: performance testing
 
 ## Description
 
@@ -28,8 +34,6 @@ Performance test for MultiKueue .
 We would like to observe the rate of processing workloads assuming there are 3 (or so) worker clusters.
 
 I imagine this is a dedicated CI job. It will be hard in OSS on kind to get beyond 3 clusters probably, or otherwise we will anyway saturate the resources of the host node running the CI job.
-
-
 
 **Why is this needed**:
 
@@ -44,65 +48,40 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T13:31:01Z
+- 2026-01-13T16:35:02Z · @mimowo labels: added `kind/feature`
+- 2026-01-13T16:35:22Z · @mimowo referenced in issue [#8561](https://github.com/kubernetes-sigs/kueue/issues/8561)
+
+### 2026-01-14T13:31:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-3749580102)
 
 /priority important-soon
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:50:32Z
+- 2026-01-14T13:31:05Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-02-16T10:50:32Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-3907770683)
 
 /area multikueue
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-17T11:20:52Z
+- 2026-02-16T10:50:34Z · @k8s-ci-robot labels: added `area/multikueue`
+- 2026-05-17T11:20:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-4470413696)
+- 2026-05-17T11:20:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-16T12:01:25Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-4718492899)
+- 2026-06-16T12:01:28Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-16T12:01:25Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@YQ-Wang](https://github.com/YQ-Wang) — 2026-07-31T09:09:43Z
+### 2026-07-31T09:09:43Z · @YQ-Wang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-5141248558)
 
 /remove-lifecycle rotten
 
-### Comment by [@YQ-Wang](https://github.com/YQ-Wang) — 2026-07-31T09:09:46Z
+- 2026-07-31T09:09:45Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+
+### 2026-07-31T09:09:46Z · @YQ-Wang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-5141248925)
 
 /assign
 
-### Comment by [@YQ-Wang](https://github.com/YQ-Wang) — 2026-07-31T18:27:25Z
+- 2026-07-31T09:09:48Z · @kubernetes-prow assigned @YQ-Wang
+
+### 2026-07-31T18:27:25Z · @YQ-Wang commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-5146202402)
 
 I have implemented the MultiKueue performance benchmark proposed here. Summary of where it landed:
 
@@ -118,17 +97,17 @@ The implementation is on [`feat/8564-multikueue-performance`](https://github.com
 <details>
 <summary>Full design document</summary>
 
-## Goal
+#### Goal
 
 Detect performance regressions in MultiKueue's control plane by measuring the rate at which a manager cluster dispatches Workloads to, and gets them admitted on, three worker clusters.
 
-## Non-goals
+#### Non-goals
 
 - Measuring Kubernetes Job or Pod execution. Nothing is unsuspended and no pod runs, so the numbers are not end-to-end job latency.
 - Measuring the manager's scheduler. That is already covered by `test/performance/scheduler`. Manager-side quota reservation is recorded here only as a baseline to subtract.
 - Absolute numbers comparable across machines, although the baseline turns out to be more portable than expected; see *What bounds the measurement*.
 
-## Topology, and why envtest rather than kind
+#### Topology, and why envtest rather than kind
 
 The issue notes that going beyond ~3 clusters on kind will saturate the CI host. Rather than spend that budget on container runtimes, the benchmark starts four `envtest` control planes (one manager, three workers) from a single benchmark process, with the API servers raised to `max-requests-inflight=5000` and `max-mutating-requests-inflight=2500`. This also follows what `test/performance/scheduler` already does.
 
@@ -143,7 +122,7 @@ Fidelity gaps worth naming, both in the direction of understating load:
 
 `MultiKueueManagerQuotaAutomation` is left at its production default of off, so remote ClusterQueue and LocalQueue reads go uncached here exactly as they do in a deployed manager.
 
-## What is measured
+#### What is measured
 
 For each Workload on the manager, the runner records:
 
@@ -156,11 +135,11 @@ Timestamps come from the runner observing its own Workload watch, not from condi
 
 The headline number is **throughput**: workloads admitted per second across the run.
 
-### A caveat on the latency percentiles
+#### A caveat on the latency percentiles
 
 The runner submits as fast as the API server accepts, so the run is saturated by design. The latency percentiles therefore measure a workload's position in the drain queue, not per-workload service time: admission P95 is approximately `0.95 × N / throughput`. The latency bounds in the range spec are loose sanity limits rather than independent signals; throughput is the guard that binds.
 
-## Baseline scenario
+#### Baseline scenario
 
 120 workloads, 3 worker clusters, 20 concurrent creators, 1m CPU per workload, all-at-once dispatcher (the production default). Committed at `test/performance/multikueue/configs/baseline.yaml`.
 
@@ -173,7 +152,7 @@ Measured on a 32-core host, five consecutive runs:
 | Admission P95 | 88.0 – 91.2 s |
 | Run wall time | ~95 s |
 
-## What bounds the measurement
+#### What bounds the measurement
 
 This needs explicit treatment, because it determines what the benchmark can detect, and the intuitive answer turns out to be wrong.
 
@@ -197,39 +176,39 @@ What this baseline cannot see is a regression that leaves the busiest remote Kin
 
 Nothing here asserts anything about the garbage collection or worker-loss paths either. Worker-loss detection cannot trigger, since its timeout is 15 minutes. The garbage collector does run, though: its interval is one minute against a drain of about 95 seconds, so it fires once inside the measured window, listing Workloads on each worker and reading the local copy of each one it finds. Against the run's token budget that is a small cost, but it is not zero, and where it lands relative to the run's progress varies, so it contributes to the run-to-run spread. I left it enabled because a deployed manager runs it.
 
-## Reconcile concurrency
+#### Reconcile concurrency
 
 One thing I had to fix, worth flagging because it is easy to get wrong in any harness. controller-runtime resolves each controller's concurrency from the manager's `GroupKindConcurrency` map and otherwise runs a single reconcile at a time. The benchmark did not set that map, so the MultiKueue workload reconciler was running single-threaded, against `Workload.kueue.x-k8s.io: 10` in the MultiKueue e2e configuration and in the documented MultiKueue setup. The runner now matches the e2e configuration.
 
 At the committed baseline this does not move the number, because the remote limiter binds either way. It matters for fidelity, and it matters for anything measured with the limiter lifted: at 300 remote QPS, going from one to ten took throughput from 24.8/s to 38.0/s. `workloadConcurrency` is recorded in the summary and matched exactly by the checker so it cannot drift silently.
 
-## Regression detection
+#### Regression detection
 
 `make test-performance-multikueue` runs the benchmark and then a checker that compares the summary against a committed range spec. The checker matches every scenario field exactly — worker count, dispatcher, reconcile concurrency, GC interval, worker-lost timeout, events batch period, and both local and remote client rate limits — and only then applies the throughput floor and latency ceilings. A run whose configuration differs from the range spec fails rather than being silently compared, because these numbers are only comparable at identical settings.
 
 The checker imports the runner's own result schema, so the two cannot drift apart and a renamed field fails the decode instead of quietly reading zero.
 
-## Watch handling
+#### Watch handling
 
 The measurement depends on a Workload watch, and an API server terminates a watcher it cannot deliver events to. The loop receiving events therefore does nothing but timestamp them and hand them to a buffer; taking the timestamp any later would charge the runner's own queuing to MultiKueue. Before that change, roughly one run in three died with a lost watch.
 
 If the watch still ends early, the runner resumes it from the last resource version it saw and counts the gap in `watchGaps`. A resumed watch replays what it missed, but those transitions are then timestamped on arrival, so a run with gaps reports latencies inflated by up to the length of the gaps — which is why the count is reported rather than swallowed. The range spec tolerates one gap, since the inflation lands in bounds it already checks, and fails beyond that. A watch error ends the run instead: it usually means the resource version has expired, which no retry recovers. No gap occurred in any of the five calibration runs.
 
-## Alternatives considered
+#### Alternatives considered
 
 - **kind clusters.** Closest to production and would exercise real kubelets, but the issue already anticipates host saturation at three clusters, and pod scheduling noise would swamp the dispatch signal.
 - **Reusing `test/performance/scheduler`.** Its generator and recorder are built around a single cluster and ClusterQueue classes. Sharing them would mean generalising both for one caller; a separate runner in the same shape is simpler. The regression-check structure and the Make target layout do follow the scheduler benchmark.
 - **Lifting the remote rate limit to measure processing capacity.** Implemented, measured, and then dropped, for the reason in *What bounds the measurement*: it does not measure processing capacity, and it cost a `SetupOption` in `pkg/controller/admissionchecks/multikueue` that no production caller used. The benchmark now changes no production code.
 - **Failing the run on a lost watch instead of resuming.** That was the earlier behaviour. Resuming with the gap counted keeps the run useful while still making a disturbed measurement visible.
 
-## Open questions
+#### Open questions
 
 1. **Resource usage is not measured, and the current structure is why.** All four controller managers run in the benchmark process, so a process profile cannot attribute cost to the manager versus an individual worker. A regression that doubles CPU per Workload while throughput stays flat would be invisible. The scheduler benchmark avoids this by running Kueue as a separate `minimalkueue` process. If that matters for this gate, it is worth doing before the job is calibrated rather than after.
 2. **Baseline size.** 120 workloads at ~1.31/s is a 95-second run, ~150 seconds for the whole target. Happy to trade that down if CI budget is the binding constraint.
 3. **The periodic job lives in `kubernetes/test-infra`, not here.** I would land this non-alerting first and recalibrate the committed thresholds from at least five runs on the actual CI worker before enabling alerting.
 4. **`verify-test-performance-multikueue-runner` is currently in `verify-checks`**, which is the only reason the runner's unit tests execute in CI at all before the periodic exists. That is asymmetric with the scheduler runner, whose tests are not in CI. It could be generalised to `./test/performance/...`, but the scheduler's `TestScalability` calls `t.Fatal` rather than skipping when its flags are absent, so that needs a small fix first. Happy to do either.
 
-## Rollout
+#### Rollout
 
 1. Land the runner and the regression-check target, non-alerting.
 2. Add a dedicated periodic in `kubernetes/test-infra` that invokes `make test-performance-multikueue` and publishes `ARTIFACTS`.
@@ -239,11 +218,15 @@ If the watch still ends early, the runner resumes it from the last resource vers
 
 </details>
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-09-07T12:31:28Z
+- 2026-08-07T06:23:12Z · @YQ-Wang referenced in PR [#13936](https://github.com/kubernetes-sigs/kueue/pull/13936)
+
+### 2026-09-07T12:31:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-5570672034)
 
 This is also related to https://github.com/kubernetes-sigs/kueue/pull/15206
 
-### Comment by [@kvnloo](https://github.com/kvnloo) — 2026-09-20T17:35:20Z
+- 2026-09-18T07:33:07Z · @YQ-Wang referenced in kubernetes/test-infra PR [#37885](https://github.com/kubernetes/test-infra/pull/37885)
+
+### 2026-09-20T17:35:20Z · @kvnloo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-5751459483)
 
 AI-assisted: I used an AI assistant to help inspect the related performance work and organize this measurement question; I reviewed the thread and numbers myself.
 
@@ -266,7 +249,7 @@ It may also be useful to record workload admission latency / queue-drain time in
 
 If this distinction is useful, I'd be happy to help with the smallest benchmark/config change rather than changing the existing benchmark design wholesale.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-09-21T10:12:28Z
+### 2026-09-21T10:12:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-5758820791)
 
 > With the current production-like defaults, the result is valuable operationally, but if throughput is bounded by the worker client-go 5 QPS limit (and then by the manager clientConnection limit), changes in MultiKueue's own processing cost could be masked below that ceiling.
 
@@ -276,32 +259,21 @@ I hope with this change "production-default mode, = high-budget diagnostic mode"
 
 @YQ-Wang is there anything more here that you have on your ToDo list?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-09-21T10:14:23Z
+### 2026-09-21T10:14:23Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-5758847165)
 
 If nothing more in ToDo then I think we can close the issue, and open dedicated issues. I will open one for the flakes here: https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-multikueue-perf-main
 
 Opened: https://github.com/kubernetes-sigs/kueue/issues/15891
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-11-12T16:50:12Z
+### 2026-11-12T16:50:12Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-6829985463)
 
 @mimowo should we close this?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-12T16:52:12Z
+### 2026-11-12T16:52:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-6830038233)
 
 /close
 yes, we already have framework
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-11-12T16:52:22Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-6830038233):
-
->/close
->yes, we already have framework
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-11-12T16:52:21Z · @kubernetes-prow closed this (completed)
+- 2026-11-12T16:52:22Z · @kubernetes-prow (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8564#issuecomment-6830042754)
+- 2026-11-17T19:32:37Z · @kevin85421 referenced in issue [#19003](https://github.com/kubernetes-sigs/kueue/issues/19003)

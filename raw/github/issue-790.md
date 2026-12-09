@@ -1,38 +1,37 @@
-# Issue #790: Failed to run sleep image in arm64 machine
-
-**Summary**: Failed to run sleep image in arm64 machine
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/790
-
-**Last updated**: 2023-05-22T11:43:40Z
-
+---
+kind: issue
+number: 790
+title: "Failed to run sleep image in arm64 machine"
+url: "https://github.com/kubernetes-sigs/kueue/issues/790"
+state: closed
+state_reason: completed
+author: hwdef
+author_association: MEMBER
+created: 2023-05-22T06:56:38Z
+updated: 2023-05-22T11:43:40Z
+closed: 2023-05-22T11:43:39Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["hwdef", "kerthcet", "tenzen-y"]
+mentioned: ["ahg-g", "alculquicondor", "denkensk", "hwdef", "kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@hwdef](https://github.com/hwdef)
-- **Created**: 2023-05-22T06:56:38Z
-- **Updated**: 2023-05-22T11:43:40Z
-- **Closed**: 2023-05-22T11:43:39Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #790: Failed to run sleep image in arm64 machine
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
 I created sample-job for test, but it returns an error, I think `gcr.io/k8s-staging-perf-tests/sleep:v0.0.3` image does not support arm64 platform
 
 <img width="434" alt="image" src="https://github.com/kubernetes-sigs/kueue/assets/13084946/d721996b-6c87-4148-9880-584c670cbc24">
-
 
 **What you expected to happen**:
 
@@ -55,9 +54,11 @@ kubectl create -f config/samples/sample-job.yaml
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-22T07:12:55Z
+- 2023-05-22T06:56:38Z · @hwdef labels: added `kind/bug`
+
+### 2023-05-22T07:12:55Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1556665325)
 
 @hwdef Thank you for creating this report!
 
@@ -92,45 +93,35 @@ https://console.cloud.google.com/gcr/images/k8s-staging-perf-tests/global/sleep@
 
 @kerthcet @alculquicondor @ahg-g @denkensk Do you know where this image is maintained?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-22T09:46:54Z
+### 2023-05-22T09:46:54Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1556901710)
 
 You can refer to https://github.com/kubernetes/perf-tests/blob/master/util-images/sleep/Dockerfile
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-05-22T09:50:56Z
+### 2023-05-22T09:50:56Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1556907727)
 
 Feel free to close this.
 /remove-kind bug
 /kind support
 
-### Comment by [@hwdef](https://github.com/hwdef) — 2023-05-22T10:16:37Z
+- 2023-05-22T09:50:57Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+
+### 2023-05-22T10:16:37Z · @hwdef commented · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1556951280)
 
 I think the solution is to upload an arm64 version of the image to this image registry. I don’t know who has this permission
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-22T11:39:38Z
+### 2023-05-22T11:39:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1557064293)
 
 @hwdef Can you create an issue at https://github.com/kubernetes/perf-tests/issues, as this repo doesn't maintain that image?
 
-### Comment by [@hwdef](https://github.com/hwdef) — 2023-05-22T11:42:25Z
+### 2023-05-22T11:42:25Z · @hwdef commented · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1557067776)
 
 > @hwdef Can you create an issue at https://github.com/kubernetes/perf-tests/issues, as this repo doesn't maintain that image?
 
 sure
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-05-22T11:43:36Z
+### 2023-05-22T11:43:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1557069241)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-22T11:43:40Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1557069241):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-05-22T11:43:39Z · @k8s-ci-robot closed this (completed)
+- 2023-05-22T11:43:40Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/790#issuecomment-1557069319)

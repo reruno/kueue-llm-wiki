@@ -1,23 +1,29 @@
-# Issue #3757: MultiKueue: Support sequential attempts to try worker clusters
-
-**Summary**: MultiKueue: Support sequential attempts to try worker clusters
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3757
-
-**Last updated**: 2025-07-28T11:35:12Z
-
+---
+kind: issue
+number: 3757
+title: "MultiKueue: Support sequential attempts to try worker clusters"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3757"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-12-06T15:28:34Z
+updated: 2025-07-28T11:35:12Z
+closed: 2025-07-28T11:35:10Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mwielgus", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-12-06T15:28:34Z
-- **Updated**: 2025-07-28T11:35:12Z
-- **Closed**: 2025-07-28T11:35:10Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 6
+# Issue #3757: MultiKueue: Support sequential attempts to try worker clusters
 
 ## Description
 
@@ -43,56 +49,36 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-06T15:28:57Z
+- 2024-12-06T15:28:34Z · @mimowo labels: added `kind/feature`
+
+### 2024-12-06T15:28:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3757#issuecomment-2523497461)
 
 cc @mwielgus @mwysokin @tenzen-y
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-06T16:01:56Z
+- 2025-03-06T16:01:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3757#issuecomment-2704272487)
+- 2025-03-06T16:01:59Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-06T16:09:26Z
+### 2025-03-06T16:09:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3757#issuecomment-2704293793)
 
 /remove-lifecycle stale
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-05-29T06:35:07Z
+- 2025-03-06T16:09:28Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-05-27T12:30:46Z · @tenzen-y referenced in issue [#5141](https://github.com/kubernetes-sigs/kueue/issues/5141)
+
+### 2025-05-29T06:35:07Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3757#issuecomment-2918457448)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T11:35:06Z
+- 2025-05-29T06:35:09Z · @k8s-ci-robot assigned @mszadkow
+- 2025-05-29T08:01:45Z · @mszadkow referenced in PR [#5410](https://github.com/kubernetes-sigs/kueue/pull/5410)
+
+### 2025-07-28T11:35:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3757#issuecomment-3126813193)
 
 /close 
 It is addressed by https://github.com/kubernetes-sigs/kueue/pull/5782
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-28T11:35:11Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3757#issuecomment-3126813193):
-
->/close 
->It is addressed by https://github.com/kubernetes-sigs/kueue/pull/5782
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-28T11:35:10Z · @k8s-ci-robot closed this (completed)
+- 2025-07-28T11:35:11Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3757#issuecomment-3126813494)
+- 2025-07-28T11:37:04Z · @mimowo referenced in issue [#6202](https://github.com/kubernetes-sigs/kueue/issues/6202)

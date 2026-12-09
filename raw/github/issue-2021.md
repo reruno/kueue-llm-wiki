@@ -1,23 +1,29 @@
-# Issue #2021: [MultiKueue] Report ClusterQueue as inactive (misconfigured) if not applied to all flavors
-
-**Summary**: [MultiKueue] Report ClusterQueue as inactive (misconfigured) if not applied to all flavors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2021
-
-**Last updated**: 2024-04-25T18:11:35Z
-
+---
+kind: issue
+number: 2021
+title: "[MultiKueue] Report ClusterQueue as inactive (misconfigured) if not applied to all flavors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2021"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-04-19T14:33:46Z
+updated: 2024-04-25T18:11:35Z
+closed: 2024-04-25T18:11:34Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["alculquicondor", "IrvingMg", "mimowo", "trasc"]
+mentioned: ["alculquicondor", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2047]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-04-19T14:33:46Z
-- **Updated**: 2024-04-25T18:11:35Z
-- **Closed**: 2024-04-25T18:11:34Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 3
+# Issue #2021: [MultiKueue] Report ClusterQueue as inactive (misconfigured) if not applied to all flavors
 
 ## Description
 
@@ -35,17 +41,29 @@ To fail fast and avoid debugging of customer issues when using MultiKueue for a 
 
 A mechanism similar to this one: https://github.com/kubernetes-sigs/kueue/pull/1635
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-19T14:34:02Z
+- 2024-04-19T14:33:46Z · @mimowo labels: added `kind/feature`
+
+### 2024-04-19T14:34:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2021#issuecomment-2066715035)
 
 /assign @trasc 
 /cc @alculquicondor
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-04-22T08:25:10Z
+- 2024-04-19T14:34:04Z · @k8s-ci-robot assigned @trasc
+
+### 2024-04-22T08:25:10Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2021#issuecomment-2068792529)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-22T14:45:08Z
+- 2024-04-22T08:25:12Z · @k8s-ci-robot assigned @IrvingMg
+- 2024-04-22T08:45:54Z · @mimowo changed the title from "[MultiKueue] Report ClusterQueue as inactive (miconfigured) if not applied to all flavors"
+
+### 2024-04-22T14:45:08Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2021#issuecomment-2069724741)
 
 as a clarification: an admission check applies to all flavors if the list in `onFlavors` is empty.
+
+- 2024-04-23T22:07:45Z · @IrvingMg referenced in PR [#2047](https://github.com/kubernetes-sigs/kueue/pull/2047)
+- 2024-04-25T14:56:04Z · @trasc unassigned @trasc
+- 2024-04-25T18:11:35Z · @k8s-ci-robot closed this (completed)
+- 2024-09-19T12:45:38Z · @mimowo referenced in issue [#3094](https://github.com/kubernetes-sigs/kueue/issues/3094)

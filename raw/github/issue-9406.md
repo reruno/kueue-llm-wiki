@@ -1,30 +1,31 @@
-# Issue #9406: Fair sharing admission ordering does not preserve nominal-first workload priority
-
-**Summary**: Fair sharing admission ordering does not preserve nominal-first workload priority
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9406
-
-**Last updated**: 2026-02-26T09:06:32Z
-
+---
+kind: issue
+number: 9406
+title: "Fair sharing admission ordering does not preserve nominal-first workload priority"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9406"
+state: closed
+state_reason: completed
+author: "mukund-wayve"
+author_association: CONTRIBUTOR
+created: 2026-02-21T10:01:55Z
+updated: 2026-02-26T09:06:32Z
+closed: 2026-02-26T09:06:32Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mukund-wayve"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9484, 9494]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mukund-wayve](https://github.com/mukund-wayve)
-- **Created**: 2026-02-21T10:01:55Z
-- **Updated**: 2026-02-26T09:06:32Z
-- **Closed**: 2026-02-26T09:06:32Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #9406: Fair sharing admission ordering does not preserve nominal-first workload priority
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -76,3 +77,13 @@ I'm not sure if this should be classified as a bug or a feature request. Happy t
 - Kueue version (use `git describe --tags --dirty --always`): v0.15.2
 - Cloud provider or hardware configuration: Azure Kubernetes Service
 - OS (e.g: `cat /etc/os-release`): Linux
+
+## Timeline
+
+- 2026-02-21T10:01:56Z · @mukund-wayve labels: added `kind/bug`
+- 2026-02-21T15:55:42Z · @mukund-wayve referenced in PR [#9407](https://github.com/kubernetes-sigs/kueue/pull/9407)
+- 2026-02-25T08:26:44Z · @mukund-wayve referenced in issue [#9466](https://github.com/kubernetes-sigs/kueue/issues/9466)
+- 2026-02-25T16:52:46Z · @mukund-wayve referenced in PR [#9484](https://github.com/kubernetes-sigs/kueue/pull/9484)
+- 2026-02-25T22:08:03Z · @mukund-wayve referenced in PR [#9494](https://github.com/kubernetes-sigs/kueue/pull/9494)
+- 2026-02-26T09:06:33Z · @k8s-ci-robot closed this (completed)
+- 2026-10-22T10:38:57Z · @pajakd referenced in issue [#17612](https://github.com/kubernetes-sigs/kueue/issues/17612)

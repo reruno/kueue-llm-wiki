@@ -1,31 +1,31 @@
-# Issue #4436: TAS with Preemption: Unexpected Pods count requests in findTopologyAssignment()
-
-**Summary**: TAS with Preemption: Unexpected Pods count requests in findTopologyAssignment()
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4436
-
-**Last updated**: 2025-02-28T15:34:57Z
-
+---
+kind: issue
+number: 4436
+title: "TAS with Preemption: Unexpected Pods count requests in findTopologyAssignment()"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4436"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-02-28T09:35:02Z
+updated: 2025-02-28T15:34:57Z
+closed: 2025-02-28T15:34:57Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4441]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-02-28T09:35:02Z
-- **Updated**: 2025-02-28T15:34:57Z
-- **Closed**: 2025-02-28T15:34:57Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 8
+# Issue #4436: TAS with Preemption: Unexpected Pods count requests in findTopologyAssignment()
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 In the `findTopologyAssignment()`, `requests` should have `{"pods": 1}` since requests is referenced to [`SinglePodRequests`](https://github.com/kubernetes-sigs/kueue/blob/690e9762b796d28b057e31ec8298b09f9ede0e0d/pkg/cache/tas_flavor_snapshot.go#L322).
@@ -62,32 +62,36 @@ Otherwise, `FindTopologyAssignmentsForWorkload()` is called only once within a s
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T09:36:21Z
+- 2025-02-28T09:35:02Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-02-28T09:36:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690175190)
 
 /assign @tenzen-y 
 cc: @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-28T10:12:43Z
+- 2025-02-28T09:36:22Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2025-02-28T10:12:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690255371)
 
 Right, I think the bug is user-facing on the current main. Ideally, along with the fix we would add a unit test in `TestScheduleForTASPreemption` which reproduces that scenario.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T10:15:14Z
+### 2025-02-28T10:15:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690260780)
 
 > Right, I think the bug is user-facing on the current main. Ideally, along with the fix we would add a unit test in `TestScheduleForTASPreemption` which reproduces that scenario.
 
 I think so too. Non-existence test case brought this missed edge case.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T12:35:05Z
+### 2025-02-28T12:35:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690538418)
 
 Blocked by #4439
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-28T12:40:53Z
+### 2025-02-28T12:40:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690549361)
 
 Why blocked? Isn't it enough to Clone the SinglePodRequests here: https://github.com/kubernetes-sigs/kueue/blob/690e9762b796d28b057e31ec8298b09f9ede0e0d/pkg/cache/tas_flavor_snapshot.go#L322?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T12:43:03Z
+### 2025-02-28T12:43:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690553591)
 
 > Why blocked? Isn't it enough to Clone the SinglePodRequests here:
 > 
@@ -100,10 +104,15 @@ Why blocked? Isn't it enough to Clone the SinglePodRequests here: https://github
 
 If we do not fix #4439 first, we can not implement tests for this bug fix since #4439 blocks all preemption UT impls for Pods count.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-28T12:44:23Z
+### 2025-02-28T12:44:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690556077)
 
 If you are ok, I will submit this bug fix PR without tests.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-28T12:51:02Z
+### 2025-02-28T12:51:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4436#issuecomment-2690573610)
 
 I prefer with a test, but I'm not sure I understand the other issue, left a comment there.
+
+- 2025-02-28T14:09:02Z · @tenzen-y referenced in PR [#4441](https://github.com/kubernetes-sigs/kueue/pull/4441)
+- 2025-02-28T15:34:58Z · @k8s-ci-robot closed this (completed)
+- 2025-03-14T13:04:53Z · @tenzen-y referenced in PR [#4616](https://github.com/kubernetes-sigs/kueue/pull/4616)
+- 2025-03-21T11:05:45Z · @tenzen-y referenced in PR [#4355](https://github.com/kubernetes-sigs/kueue/pull/4355)

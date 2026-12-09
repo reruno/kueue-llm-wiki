@@ -1,30 +1,31 @@
-# Issue #8595: [Flaky] Kuberay [It] Should run a rayjob with InTreeAutoscaling
-
-**Summary**: [Flaky] Kuberay [It] Should run a rayjob with InTreeAutoscaling
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8595
-
-**Last updated**: 2026-01-16T11:48:50Z
-
+---
+kind: issue
+number: 8595
+title: "[Flaky] Kuberay [It] Should run a rayjob with InTreeAutoscaling"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8595"
+state: closed
+state_reason: completed
+author: "IrvingMg"
+author_association: MEMBER
+created: 2026-01-14T19:16:21Z
+updated: 2026-01-16T11:48:50Z
+closed: 2026-01-16T11:48:50Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["IrvingMg", "mimowo", "sohankunkerkar"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8619]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@IrvingMg](https://github.com/IrvingMg)
-- **Created**: 2026-01-14T19:16:21Z
-- **Updated**: 2026-01-16T11:48:50Z
-- **Closed**: 2026-01-16T11:48:50Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #8595: [Flaky] Kuberay [It] Should run a rayjob with InTreeAutoscaling
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 Kuberay [It] Should run a rayjob with InTreeAutoscaling [area:singlecluster, feature:kuberay]
@@ -114,9 +115,12 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 **Anything else we need to know?**:
 The failure message/log was truncated here because it exceeded the length limit.
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-14T22:24:12Z
+- 2026-01-14T19:16:22Z · @IrvingMg labels: added `kind/bug`, `kind/flake`
+- 2026-01-14T19:18:07Z · @IrvingMg referenced in PR [#8592](https://github.com/kubernetes-sigs/kueue/pull/8592)
+
+### 2026-01-14T22:24:12Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8595#issuecomment-3751975776)
 
 I think https://github.com/kubernetes-sigs/kueue/pull/8487 did help. I can see the logs clearly. 
 
@@ -128,13 +132,13 @@ I think we can either modify the test to count only non-finished workloads, or a
 In the long term, we could immediately delete workloads marked with `WorkloadSliceReplaced`, because they are no longer needed. 
 @mimowo Thoughts?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T07:27:42Z
+### 2026-01-15T07:27:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8595#issuecomment-3753232965)
 
 I see, thank you for the analysis. I think for now the test should be adjusted. 
 
 From users perspective I think we need a better solution. Currently, the best we have is the time-based clearing of the finished Workloads using the ObjectRetentionPolicy. However, I think it would be indeed better to only keep preserve the last N finished workloads. We could make N configurable by API, but maybe it is sensible to set some default, say 3, and only make it configurable when proven to be needed. wdyt?
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-15T21:52:32Z
+### 2026-01-15T21:52:32Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8595#issuecomment-3757053569)
 
 I agree with the long-term solution is the right approach here. The test fix is just a band-aid. We should implement proper garbage collection for finished workload slices.
 
@@ -145,10 +149,14 @@ I agree with the long-term solution is the right approach here. The test fix is 
 
 For immediate unblocking, I'll submit a PR to fix the test by counting only non-finished workloads.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-16T10:25:05Z
+- 2026-01-15T22:02:54Z · @sohankunkerkar referenced in PR [#8619](https://github.com/kubernetes-sigs/kueue/pull/8619)
+
+### 2026-01-16T10:25:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8595#issuecomment-3759299026)
 
 Some users may prefer not to enable `ObjectRetentionPolicy`, still the ElasticWorkloads feature should behave "sensibly". While the ElasticWorkloads is in alpha we can change easily the default behavior. I'm thinking it makes sense to GC by default the finished workloads, if we have >2 of then. So we keep the 1 previous replacement (finished potentially long time ago), the current replacement (just finished), and the current active.
 
 This should be enough for debuggability, yet we will prevent accumulating the finished workloads even if `ObjectRetentionPolicy` is disabled. 
 
 Sure, it may not be enough for some rare cases, but then we can introduce API such as `replacementWorkloadHistoryLimit`, but I would defer that until user request to avoid over-complicating the API to unknown benefit.
+
+- 2026-01-16T11:48:50Z · @k8s-ci-robot closed this (completed)

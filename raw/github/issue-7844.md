@@ -1,23 +1,29 @@
-# Issue #7844: [flaky e2e starup] "manager" in "kueue-controller-manager-59598f4b99-pc2h5" has restarted 1 times
-
-**Summary**: [flaky e2e starup] "manager" in "kueue-controller-manager-59598f4b99-pc2h5" has restarted 1 times
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7844
-
-**Last updated**: 2025-11-26T10:04:38Z
-
+---
+kind: issue
+number: 7844
+title: "[flaky e2e starup] \"manager\" in \"kueue-controller-manager-59598f4b99-pc2h5\" has restarted 1 times"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7844"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-24T11:14:26Z
+updated: 2025-11-26T10:04:38Z
+closed: 2025-11-26T10:04:38Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7896]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-24T11:14:26Z
-- **Updated**: 2025-11-26T10:04:38Z
-- **Closed**: 2025-11-26T10:04:38Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 10
+# Issue #7844: [flaky e2e starup] "manager" in "kueue-controller-manager-59598f4b99-pc2h5" has restarted 1 times
 
 ## Description
 
@@ -61,34 +67,41 @@ and I found the logs:
 ```
 which looks related
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T11:18:30Z
+- 2025-11-24T11:14:26Z · @mimowo labels: added `kind/bug`
+- 2025-11-24T11:14:28Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-11-24T11:18:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3570247817)
 
 cc @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-24T11:24:02Z
+### 2025-11-24T11:24:02Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3570278295)
 
 Do we have prow logs?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T11:38:40Z
+### 2025-11-24T11:38:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3570363666)
 
 Yes, will update the description also
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7827/pull-kueue-test-e2e-main-1-34/1992908904400424960
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T16:09:43Z
+- 2025-11-24T12:06:28Z · @mimowo referenced in PR [#7827](https://github.com/kubernetes-sigs/kueue/pull/7827)
+
+### 2025-11-24T16:09:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3571575339)
 
 fyi, this failure was before merging https://github.com/kubernetes-sigs/kueue/pull/7772
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-25T06:59:10Z
+### 2025-11-25T06:59:10Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3574032538)
 
 One more failure https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7845/pull-kueue-test-e2e-multikueue-main/1993207895721775104.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-11-25T09:26:16Z
+### 2025-11-25T09:26:16Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3574638711)
 
 /assign
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2025-11-25T09:29:24Z
+- 2025-11-25T09:26:18Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2025-11-25T09:29:24Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3574650552)
 
 On my first try, I was able to reproduce this error locally. Let's see if it’s just as easy to reproduce in subsequent attempts. In any case, I’ll start looking into it.
 
@@ -107,11 +120,13 @@ On my first try, I was able to reproduce this error locally. Let's see if it’s
   In [BeforeSuite] at: /Users/Irving_Mondragon/Documents/git/kueue/test/e2e/singlecluster/suite_test.go:73 @ 11/25/25 10:26:27.196
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-25T12:53:43Z
+### 2025-11-25T12:53:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3575507002)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7859/pull-kueue-test-e2e-main-1-33/1993296869014376448
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-25T17:46:17Z
+- 2025-11-25T13:01:46Z · @mimowo referenced in PR [#7859](https://github.com/kubernetes-sigs/kueue/pull/7859)
+
+### 2025-11-25T17:46:17Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3576812782)
 
 I have an idea, if you are able to repro the problem, but the investigation if hard due to lost logs after container restart, then I think we can just change the `restartPolicy: Never` in https://github.com/kubernetes-sigs/kueue/blob/main/config/components/manager/manager.yaml
 Then when the issue happens, then instead of restarting the container the whole pod is recreated. As a result we should get the Kueue logs recorded in artifacts for investigation.
@@ -124,7 +139,9 @@ EDIT: trying a quick check: https://github.com/kubernetes-sigs/kueue/pull/7892
 
 EDIT2: it will not work: https://github.com/kubernetes-sigs/kueue/pull/7892#issuecomment-3576899682
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-26T07:23:36Z
+- 2025-11-25T17:51:31Z · @mimowo referenced in PR [#7892](https://github.com/kubernetes-sigs/kueue/pull/7892)
+
+### 2025-11-26T07:23:36Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7844#issuecomment-3579795581)
 
 Ok, I think I know what is going on - livenessProbe kills the Pod after ~1min. 
 
@@ -158,3 +175,6 @@ Solution ideas:
 2. use startupProbe which seems to be designed for similar cases of long startup, but I think this is a change to yaml which isn't really necessary. I think when the bootstrap manager is working the container is healthy, it is just not fully operational yet, but this is another probe - the readiness probe.
 
 So I think (1.) is better.
+
+- 2025-11-26T08:41:22Z · @IrvingMg referenced in PR [#7896](https://github.com/kubernetes-sigs/kueue/pull/7896)
+- 2025-11-26T10:04:38Z · @k8s-ci-robot closed this (completed)

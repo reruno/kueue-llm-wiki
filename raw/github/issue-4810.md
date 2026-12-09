@@ -1,23 +1,29 @@
-# Issue #4810: Golang version selection
-
-**Summary**: Golang version selection
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4810
-
-**Last updated**: 2025-03-28T13:34:10Z
-
+---
+kind: issue
+number: 4810
+title: "Golang version selection"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4810"
+state: closed
+state_reason: completed
+author: rphillips
+author_association: CONTRIBUTOR
+created: 2025-03-28T00:36:27Z
+updated: 2025-03-28T13:34:10Z
+closed: 2025-03-28T13:32:45Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["mimowo", "rphillips", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@rphillips](https://github.com/rphillips)
-- **Created**: 2025-03-28T00:36:27Z
-- **Updated**: 2025-03-28T13:34:10Z
-- **Closed**: 2025-03-28T13:32:45Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #4810: Golang version selection
 
 ## Description
 
@@ -44,9 +50,11 @@ https://go.dev/doc/modules/gomod-ref states the go stanza is the minimum-go-vers
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-28T06:14:30Z
+- 2025-03-28T00:36:27Z · @rphillips labels: added `kind/bug`
+
+### 2025-03-28T06:14:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4810#issuecomment-2760328578)
 
 > Is Kueue using any golang 1.24 features?
 
@@ -57,7 +65,7 @@ Yes for sync test.
 Additionally, we want to use latest Go version since the minor released branch will be maintained during a mostly half year.
 Note Go 1.24 has been used in released Kueue branch.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-28T07:38:28Z
+### 2025-03-28T07:38:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4810#issuecomment-2760451691)
 
 Note that the core k8s is also already using [1.24](https://github.com/kubernetes/kubernetes/blob/5c7491bf0874a8b292826074c13bafe1334fc7a1/go.mod#L9). 
 
@@ -65,11 +73,15 @@ Using 1.24 seems the right choice for Kueue, because:
 - kueue is expected to move faster to meet requirements of batch workloads, and to  exercise some ideas which may later sink into the core; 
 - Kueue is using k8s libraries as dependencies at compile time, some we should probably be using latest released compiler.
 
-### Comment by [@rphillips](https://github.com/rphillips) — 2025-03-28T13:32:44Z
+### 2025-03-28T13:32:44Z · @rphillips commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4810#issuecomment-2761379713)
 
 I'm going to close this issue. I had a chat with some K8S maintainers, and upstream is following the latest golang release due to golang deprecation requirements.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-28T13:34:06Z
+- 2025-03-28T13:32:45Z · @rphillips closed this (completed)
+
+### 2025-03-28T13:34:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4810#issuecomment-2761383137)
 
 /remove-kind bug
 /kind support
+
+- 2025-03-28T13:34:09Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`

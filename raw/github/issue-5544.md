@@ -1,23 +1,29 @@
-# Issue #5544: Configure ResourceTransformations via Singleton CRD
-
-**Summary**: Configure ResourceTransformations via Singleton CRD
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5544
-
-**Last updated**: 2025-09-08T16:38:25Z
-
+---
+kind: issue
+number: 5544
+title: "Configure ResourceTransformations via Singleton CRD"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5544"
+state: closed
+state_reason: completed
+author: "dgrove-oss"
+author_association: MEMBER
+created: 2025-06-06T15:49:55Z
+updated: 2025-09-08T16:38:25Z
+closed: 2025-09-08T16:38:24Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["dgrove-oss", "mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@dgrove-oss](https://github.com/dgrove-oss)
-- **Created**: 2025-06-06T15:49:55Z
-- **Updated**: 2025-09-08T16:38:25Z
-- **Closed**: 2025-09-08T16:38:24Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #5544: Configure ResourceTransformations via Singleton CRD
 
 ## Description
 
@@ -25,21 +31,23 @@ We didn't think of the "singleton" CRD, when designing the ResourceTransformatio
 
 _Originally posted by @mimowo in https://github.com/kubernetes-sigs/kueue/pull/5149#discussion_r2132389836_
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-06T15:51:00Z
+### 2025-06-06T15:51:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-2949714812)
 
 cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-06T19:52:11Z
+### 2025-06-06T19:52:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-2950618842)
 
 I want to know the use cases and situations where we want to change the parameters dynamically.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-06T19:52:19Z
+### 2025-06-06T19:52:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-2950620078)
 
 /kind feature
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T16:01:08Z
+- 2025-06-06T19:52:22Z · @k8s-ci-robot labels: added `kind/feature`
+
+### 2025-06-10T16:01:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-2959827448)
 
 > I want to know the use cases and situations where we want to change the parameters dynamically.
 
@@ -49,46 +57,15 @@ Currently we require restart of Kueue, which many admins don't like as it brings
 
 I also got similar request regarding the WaitForPodsReady, where admins don't like to need to restart Kueue to configure it.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-08T16:30:52Z
+- 2025-09-08T16:30:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-3267082044)
+- 2025-09-08T16:30:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-08T16:38:18Z
+### 2025-09-08T16:38:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-3267105674)
 
 /close
 There is no point to refactor just for this feature I think. 
 
 Let's track the discussion here about the possibility of refactoring: https://github.com/kubernetes-sigs/kueue/issues/5646
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-08T16:38:24Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-3267105674):
-
->/close
->There is no point to refactor just for this feature I think. 
->
->Let's track the discussion here about the possibility of refactoring: https://github.com/kubernetes-sigs/kueue/issues/5646
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-08T16:38:24Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5544#issuecomment-3267106211)
+- 2025-09-08T16:38:24Z · @k8s-ci-robot closed this (completed)

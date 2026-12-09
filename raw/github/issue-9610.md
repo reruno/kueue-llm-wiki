@@ -1,30 +1,31 @@
-# Issue #9610: [release-0.15] Flaky Test: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue
-
-**Summary**: [release-0.15] Flaky Test: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9610
-
-**Last updated**: 2026-03-03T06:14:50Z
-
+---
+kind: issue
+number: 9610
+title: "[release-0.15] Flaky Test: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9610"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2026-03-02T05:36:18Z
+updated: 2026-03-03T06:14:50Z
+closed: 2026-03-02T13:46:17Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2026-03-02T05:36:18Z
-- **Updated**: 2026-03-03T06:14:50Z
-- **Closed**: 2026-03-02T13:46:17Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #9610: [release-0.15] Flaky Test: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -57,14 +58,19 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 
 This might be sibling issue with https://github.com/kubernetes-sigs/kueue/issues/9591
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-02T13:46:17Z
+- 2026-03-02T05:36:20Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+- 2026-03-02T05:36:49Z · @tenzen-y changed the title from "release-0.15: Flaky Test: Scheduler when Requeueing Inadmissible Workloads Should collapse requeue requests to ClusterQueue"
+
+### 2026-03-02T13:46:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9610#issuecomment-3984508535)
 
 the failure is from Thursday, and refers to lines which were moved in https://github.com/kubernetes-sigs/kueue/pull/9531/ to solve this specific problem. So, I believe this is already solved.
 Let me close, and let's open a new one if this remains an issue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-03-03T06:14:50Z
+- 2026-03-02T13:46:17Z · @mimowo closed this (completed)
+
+### 2026-03-03T06:14:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9610#issuecomment-3988900326)
 
 > the failure is from Thursday, and refers to lines which were moved in [#9531](https://github.com/kubernetes-sigs/kueue/pull/9531) to solve this specific problem. So, I believe this is already solved. Let me close, and let's open a new one if this remains an issue.
 

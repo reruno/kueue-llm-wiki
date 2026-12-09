@@ -1,31 +1,31 @@
-# Issue #7904: Unauthorized error when running renovate
-
-**Summary**: Unauthorized error when running renovate
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7904
-
-**Last updated**: 2025-12-19T09:53:23Z
-
+---
+kind: issue
+number: 7904
+title: "Unauthorized error when running renovate"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7904"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-11-26T10:48:01Z
+updated: 2025-12-19T09:53:23Z
+closed: 2025-12-19T09:53:22Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y", "vladikkuzn"]
+mentioned: ["mbobrovskyi", "mimowo", "tenzen-y", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7926]
+reactions: 0
+comments: 17
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-11-26T10:48:01Z
-- **Updated**: 2025-12-19T09:53:23Z
-- **Closed**: 2025-12-19T09:53:22Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 17
+# Issue #7904: Unauthorized error when running renovate
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When running the `update-versions-with-renovate` action, we’re getting an “unauthorized” error:
@@ -76,17 +76,19 @@ https://github.com/kubernetes-sigs/kueue/actions/runs/19700975198
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-26T10:48:17Z
+- 2025-11-26T10:48:02Z · @mbobrovskyi labels: added `kind/bug`
+
+### 2025-11-26T10:48:17Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3580739758)
 
 /cc @mimowo @tenzen-y @vladikkuzn
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-26T10:49:52Z
+### 2025-11-26T10:49:52Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3580746117)
 
 Also I didn't got what does it mean `dry-run on PRs` (https://github.com/kubernetes-sigs/kueue/blob/f5e53f9afff62c75ddd08bcee731c020c2c2739b/.github/workflows/update-versions-with-renovate.yaml#L19C29-L19C43).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-26T11:00:04Z
+### 2025-11-26T11:00:04Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3580779687)
 
 >  WARN: Could not ensure issue (repository=kubernetes-sigs/kueue)
 >        "err": {
@@ -96,45 +98,37 @@ Also I didn't got what does it mean `dry-run on PRs` (https://github.com/kuberne
 
 What about adding `issues: write` permission to https://github.com/kubernetes-sigs/kueue/blob/f5e53f9afff62c75ddd08bcee731c020c2c2739b/.github/workflows/update-versions-with-renovate.yaml#L13-L15?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-26T11:27:01Z
+### 2025-11-26T11:27:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3580870286)
 
 Not sure I got why we should create issue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-26T11:44:33Z
+### 2025-11-26T11:44:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3580934254)
 
 > Not sure I got why we should create issue.
 
 IIUC, renovate creates issue to manage dependencies: https://github.com/cilium/cilium/issues/33550
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-11-26T18:56:00Z
+### 2025-11-26T18:56:00Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3582784698)
 
 /assign
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-11-27T00:45:04Z
+- 2025-11-26T18:56:04Z · @k8s-ci-robot assigned @vladikkuzn
+- 2025-11-26T19:02:53Z · @vladikkuzn referenced in PR [#7926](https://github.com/kubernetes-sigs/kueue/pull/7926)
+- 2025-11-26T19:20:23Z · @k8s-ci-robot closed this (completed)
+
+### 2025-11-27T00:45:04Z · @vladikkuzn commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3583663781)
 
 /reopen
 @mbobrovskyi @tenzen-y @mimowo can somebody from approvers pls run the action manually, so I can see if the fix actually works?
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-27T00:45:10Z
+- 2025-11-27T00:45:09Z · @k8s-ci-robot reopened this
+- 2025-11-27T00:45:10Z · @k8s-ci-robot (bot): @vladikkuzn: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3583663906)
 
-@vladikkuzn: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3583663781):
-
->/reopen
->@mbobrovskyi @tenzen-y @mimowo can somebody from approvers pls run the action manually?
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-27T02:38:10Z
+### 2025-11-27T02:38:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3583986128)
 
 I manually triggered that.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-27T04:27:20Z
+### 2025-11-27T04:27:20Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3584148735)
 
 The same error:
 
@@ -148,11 +142,11 @@ DEBUG: Error retrieving vulnerability alerts (repository=kubernetes-sigs/kueue)
        "url": "https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts"
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-27T04:27:53Z
+### 2025-11-27T04:27:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3584151206)
 
 Did we install renovate APP https://docs.renovatebot.com/getting-started/installing-onboarding/?
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-11-27T11:44:21Z
+### 2025-11-27T11:44:21Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3585419384)
 
 It should have opened onboarding PR:
 
@@ -161,37 +155,25 @@ It should have opened onboarding PR:
 But probably due to some permissions it didn't
 Dashboard is created though: https://github.com/kubernetes-sigs/kueue/issues/7928#issuecomment-3583987230
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-11-27T11:46:35Z
+### 2025-11-27T11:46:35Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3585427826)
 
 > Did we install renovate APP https://docs.renovatebot.com/getting-started/installing-onboarding/?
 
 In my fork I didn't need to install it
 Maybe it's still in review, I'm not sure how to check https://github.com/kubernetes-sigs/kueue/issues/5773#issuecomment-3553666366
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-02T09:30:16Z
+### 2025-12-02T09:30:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3601073548)
 
 I have just experimentally triggered the installation for Kueue. I haven't got any permission error. How to check if this works now?
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-12-02T09:39:09Z
+### 2025-12-02T09:39:09Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3601111252)
 
 Сan you pls attach the link to the run? I don't see it here: http://github.com/kubernetes-sigs/kueue/actions/workflows/update-versions-with-renovate.yaml?query=branch%3Amain
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T09:53:18Z
+### 2025-12-19T09:53:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3674353331)
 
 /close
 as we for now suspend working on Renovate
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-19T09:53:23Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3674353331):
-
->/close
->as we for now suspend working on Renovate
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-19T09:53:22Z · @k8s-ci-robot closed this (completed)
+- 2025-12-19T09:53:23Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7904#issuecomment-3674353716)

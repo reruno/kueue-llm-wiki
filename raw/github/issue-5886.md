@@ -1,30 +1,34 @@
-# Issue #5886: Release v0.13.0
-
-**Summary**: Release v0.13.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5886
-
-**Last updated**: 2025-07-29T15:53:27Z
-
+---
+kind: issue
+number: 5886
+title: "Release v0.13.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5886"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-07T07:48:17Z
+updated: 2025-07-29T15:53:27Z
+closed: 2025-07-29T15:53:26Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "mwysokin", "tenzen-y"]
+mentioned: ["alaypatel07", "dgrove-oss", "gabesaba", "ichekrygin", "kannon92", "lchrzaszcz", "mimowo", "mszadkow", "mwysokin", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 24
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-07T07:48:17Z
-- **Updated**: 2025-07-29T15:53:27Z
-- **Closed**: 2025-07-29T15:53:26Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 24
+# Issue #5886: Release v0.13.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -61,14 +65,14 @@ Please do not remove items from the checklist
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
-      Link: <!-- example https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0 -->
+      Link: 
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] Update the `main` branch :
   - [x] Update `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Release notes in the `CHANGELOG`
   - [x] `SECURITY-INSIGHTS.yaml` values by running `make update-security-insights GIT_TAG=$VERSION`
-  - [x] Submit a pull request with the changes: <!-- example #3007 -->
+  - [x] Submit a pull request with the changes: 
   - [x] Cherry-pick the pull request onto the `website` branch
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
 - [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.  https://groups.google.com/a/kubernetes.io/g/wg-batch/c/B3W40Dtt8fg/m/pOAbQMChAAAJ
@@ -82,8 +86,7 @@ Please do not remove items from the checklist
   - [x] Create the presubmits and the periodic jobs for the next patch release: https://github.com/kubernetes/test-infra/pull/35237
   - [x] Drop CI Jobs for testing the out-of-support branch: https://github.com/kubernetes/test-infra/pull/35237
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 
@@ -119,7 +122,6 @@ Changes since `v0.12.0`:
 
 kubectl get cohorts.kueue.x-k8s.io -o yaml > cohorts.yaml
 
-
 ### 2. Update apiVersion in Backup File (skip if you are not using Cohort API):
 Replace `v1alpha1` with `v1beta1` in `cohorts.yaml` for all resources:
 
@@ -130,14 +132,12 @@ sed -i -e 's/^    parent: \(\S*\)$/    parentName: \1/' cohorts.yaml
 
 kubectl delete crd cohorts.kueue.x-k8s.io
 
-
 ### 4. Install Kueue v0.13.x:
 Follow the instruction [here](https://kueue.sigs.k8s.io/docs/installation/#install-a-released-version) to install.
 
 ### 5. Restore Cohorts Resources (skip if you are not using Cohorts API):
 
 kubectl apply -f cohorts.yaml
-
 
 ## Changes by Kind
 
@@ -241,9 +241,13 @@ kubectl apply -f cohorts.yaml
 - KueueViz: reduce the image size from 1.14 GB to 267MB, resulting in faster pull and shorter startup time. (#5860, @mbobrovskyi)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-07T07:55:35Z
+- 2025-07-07T07:48:17Z · @mimowo assigned @mimowo
+- 2025-07-07T07:48:17Z · @mimowo assigned @tenzen-y
+- 2025-07-07T07:48:50Z · @mimowo referenced in issue [#5713](https://github.com/kubernetes-sigs/kueue/issues/5713)
+
+### 2025-07-07T07:55:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3043868256)
 
 We are aiming to release it on July 14th, but we may consider extending the timeline for 2 weeks (see [release](https://github.com/kubernetes-sigs/kueue/blob/main/RELEASE.md#release-cycle)). 
 
@@ -251,21 +255,21 @@ Please prioritize reviews and remaining work for features you wish to include in
 
 cc @tenzen-y @alaypatel07 @ichekrygin @dgrove-oss @kannon92 @mwysokin @gabesaba
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-07T09:11:48Z
+### 2025-07-07T09:11:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3044109200)
 
 FYI we have RC0: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.13.0-rc.0 for early testers
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-09T08:09:11Z
+### 2025-07-09T08:09:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3051613820)
 
 FYI: I synced with @tenzen-y and we decided to move the target release date to 22 July.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-21T08:16:40Z
+### 2025-07-21T08:16:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3095685866)
 
 We are moving the release date to July 25th, giving a bit more time to complete the ongoing work in 0.13.
 
 cc @ichekrygin @lchrzaszcz @mszadkow @alaypatel07
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T13:43:18Z
+### 2025-07-28T13:43:18Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127312062)
 
 @tenzen-y I have updated the release notes, and added the "Upgrading steps" due to graduation of cohorts PTAL.
 
@@ -273,7 +277,7 @@ This is inspired by https://github.com/kubernetes-sigs/kueue/releases/tag/v0.9.0
 
 I've tested manually that without the steps upgrade breaks, and with the steps it passes successfully.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T14:12:54Z
+### 2025-07-28T14:12:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127431292)
 
 > [@tenzen-y](https://github.com/tenzen-y) I have updated the release notes, and added the "Upgrading steps" due to graduation of cohorts PTAL.
 > 
@@ -283,11 +287,11 @@ I've tested manually that without the steps upgrade breaks, and with the steps i
 
 Shouldn't we add `sed -i -e 's/parent/parentName/g' cohorts.yaml` step?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T14:16:46Z
+### 2025-07-28T14:16:46Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127448644)
 
 Ah yes, I forgot that we also renamed the field, though 's/parent/parentName/g' is likely not speciific enough
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T14:28:02Z
+### 2025-07-28T14:28:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127499243)
 
 @mimowo shouldn't we remove the below comment?
 
@@ -299,19 +303,19 @@ Ah yes, I forgot that we also renamed the field, though 's/parent/parentName/g' 
 
 Because we reverted the change in https://github.com/kubernetes-sigs/kueue/pull/5380
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T14:45:26Z
+### 2025-07-28T14:45:26Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127573999)
 
 > @mimowo shouldn't we remove the below comment?
 
 I'm ok removing the comment, it is very niche where it would be useful. Only for users on 0.12.0 or 0.12.1 upgrading to 0.13.0, and really relying on the config, which is very unlikely.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T14:48:19Z
+### 2025-07-28T14:48:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127585871)
 
 > Shouldn't we add `sed -i -e 's/parent/parentName/g' cohorts.yaml` step?
 
 @tenzen-y , I updated the steps with a bit more selective `sed -e 's/^    parent: \(\S*\)$/    parentName: \1/' cohorts.yaml`, wdyt?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T14:51:45Z
+### 2025-07-28T14:51:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127600393)
 
 > > [@mimowo](https://github.com/mimowo) shouldn't we remove the below comment?
 > 
@@ -319,7 +323,7 @@ I'm ok removing the comment, it is very niche where it would be useful. Only for
 
 SGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T14:52:17Z
+### 2025-07-28T14:52:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127602930)
 
 > > Shouldn't we add `sed -i -e 's/parent/parentName/g' cohorts.yaml` step?
 > 
@@ -327,15 +331,15 @@ SGTM
 
 Did that work correct? I think you forgot to add `-i` option.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T14:57:26Z
+### 2025-07-28T14:57:26Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127626428)
 
 Yeah, i tested without -i so that I could iterate easily, now fixed
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T14:58:32Z
+### 2025-07-28T14:58:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127632341)
 
 I refined release note on some PRs.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T15:00:45Z
+### 2025-07-28T15:00:45Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127643394)
 
 > Yeah, i tested without -i so that I could iterate easily, now fixed
 
@@ -345,32 +349,39 @@ But, I don't say that we should mention the safe way since I don't know the expe
 
 Anyway, LGTM
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T15:02:50Z
+### 2025-07-28T15:02:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127652681)
 
 > I refined release note on some PRs.
 
 thanks, I regenerated the notes, ptal
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T15:04:53Z
+### 2025-07-28T15:04:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127661508)
 
 I refined https://github.com/kubernetes-sigs/kueue/pull/5632.
 Could you regenerate once more?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T15:09:18Z
+### 2025-07-28T15:09:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127680689)
 
 done
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T15:10:39Z
+### 2025-07-28T15:10:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127686700)
 
 > done
 
 Thank you, SGTM
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T15:13:23Z
+- 2025-07-28T15:13:13Z · @mimowo referenced in PR [#6211](https://github.com/kubernetes-sigs/kueue/pull/6211)
+
+### 2025-07-28T15:13:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3127698136)
 
 Absolutely, LGTM on this release.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T16:37:55Z
+- 2025-07-28T15:37:54Z · @tenzen-y referenced in PR [#6213](https://github.com/kubernetes-sigs/kueue/pull/6213)
+- 2025-07-28T16:02:06Z · @tenzen-y referenced in kubernetes/k8s.io PR [#8336](https://github.com/kubernetes/k8s.io/pull/8336)
+- 2025-07-28T16:11:26Z · @tenzen-y referenced in kubernetes/test-infra PR [#35236](https://github.com/kubernetes/test-infra/pull/35236)
+- 2025-07-28T16:31:07Z · @tenzen-y referenced in kubernetes/test-infra PR [#35237](https://github.com/kubernetes/test-infra/pull/35237)
+
+### 2025-07-28T16:37:55Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3128081160)
 
 I confirmed that.
 
@@ -403,26 +414,14 @@ Digest: sha256:c4f9fe15030e29725e55553f0dfc3f1ab47abd66daa0ffbd06eea225e70d76fb
 Status: Downloaded newer image for registry.k8s.io/kueue/kueueviz-frontend:v0.13.0
 ```
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-07-28T19:55:46Z
+### 2025-07-28T19:55:46Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3129196572)
 
 Thank you Michał & Yuki! Really awesome effort which is greatly appreciated! 🖖
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-29T15:53:22Z
+### 2025-07-29T15:53:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3133123530)
 
 /close
 As all steps are done
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-07-29T15:53:26Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3133123530):
-
->/close
->As all steps are done
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-29T15:53:26Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5886#issuecomment-3133123853)
+- 2025-07-29T15:53:26Z · @k8s-ci-robot closed this (completed)

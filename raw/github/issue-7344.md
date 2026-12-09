@@ -1,31 +1,31 @@
-# Issue #7344: v1beta2: Kueue does not start after upgrade to 0.15.0-rc.0
-
-**Summary**: v1beta2: Kueue does not start after upgrade to 0.15.0-rc.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7344
-
-**Last updated**: 2025-11-24T16:56:39Z
-
+---
+kind: issue
+number: 7344
+title: "v1beta2: Kueue does not start after upgrade to 0.15.0-rc.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7344"
+state: closed
+state_reason: completed
+author: "Edwinhr716"
+author_association: MEMBER
+created: 2025-10-22T18:24:08Z
+updated: 2025-11-24T16:56:39Z
+closed: 2025-11-24T16:56:39Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["Edwinhr716", "izturn", "mimowo", "sohankunkerkar"]
+mentioned: ["mimowo", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7772]
+reactions: 0
+comments: 23
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Edwinhr716](https://github.com/Edwinhr716)
-- **Created**: 2025-10-22T18:24:08Z
-- **Updated**: 2025-11-24T16:56:39Z
-- **Closed**: 2025-11-24T16:56:39Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 23
+# Issue #7344: v1beta2: Kueue does not start after upgrade to 0.15.0-rc.0
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When I deploy Kueue using the helm deployment at head 
@@ -65,13 +65,15 @@ Follow the steps above.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-22T18:37:31Z
+- 2025-10-22T18:24:09Z · @Edwinhr716 labels: added `kind/bug`
+
+### 2025-10-22T18:37:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3433724721)
 
 Hmm, seeing these errors make me wonder maybe it is fixed in this branch, can you try: https://github.com/kubernetes-sigs/kueue/pull/7318?
 
-### Comment by [@Edwinhr716](https://github.com/Edwinhr716) — 2025-10-22T18:53:46Z
+### 2025-10-22T18:53:46Z · @Edwinhr716 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3433788500)
 
 Tested it with that branch, still hit the same error 
 ```
@@ -79,17 +81,17 @@ Tested it with that branch, still hit the same error
 Error from server: conversion webhook for kueue.x-k8s.io/v1beta1, Kind=LocalQueue failed: Post "https://kueue-webhook-service.kueue-system.svc:443/convert?timeout=30s": tls: failed to verify certificate: x509: certificate signed by unknown authority
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-23T06:04:04Z
+### 2025-10-23T06:04:04Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3435303435)
 
 I know what is going on. The templates in the branch are referencing main image by default, however for the conversion to work you need to deploy Kueue image built by this branch.
 
 We do this when using the E2E_USE_HELM flag in Makefile (I have tested that locally and the Helm tests passed: https://github.com/kubernetes-sigs/kueue/pull/7318#discussion_r2452775544).  Or it will be easier to use once the PR is merged.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-23T16:28:05Z
+### 2025-10-23T16:28:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3437962138)
 
 As the PR https://github.com/kubernetes-sigs/kueue/pull/7318 is merged I believe helms should work  fine, can you test maybe again?
 
-### Comment by [@Edwinhr716](https://github.com/Edwinhr716) — 2025-10-24T15:51:07Z
+### 2025-10-24T15:51:07Z · @Edwinhr716 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3443849034)
 
 Now getting this error when trying to install using helm chart at head 
 ```
@@ -119,25 +121,25 @@ k8s.io/apimachinery/pkg/util/wait.(*Group).Start.func1
 	/workspace/vendor/k8s.io/apimachinery/pkg/util/wait/wait.go:72", "ts":"2025-10-24T15:49:07.227199806Z", "type":"apiextensions.k8s.io/v1, Kind=CustomResourceDefinition"}
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-24T15:55:41Z
+### 2025-10-24T15:55:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3443868945)
 
 Weird, that PR introduce the required permissions here: https://github.com/kubernetes-sigs/kueue/pull/7318/files#diff-551fa6e9f4f56c712cbde8e7e176be653d8b14821f0d6d7d2e7fd86dedcd0fb7R75-R83
 
-### Comment by [@Edwinhr716](https://github.com/Edwinhr716) — 2025-10-24T16:05:15Z
+### 2025-10-24T16:05:15Z · @Edwinhr716 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3443902648)
 
 That's odd, I've been running into different issues ever since I rebased into main. I now have to disable Multikueue in all versions of Kueue that I deploy because I keep running into 
 ```
 could not setup multikueue indexer: setting index on workloads admission checks: indexer conflict: map[field:status.admissionChecks:{}]"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-27T13:45:51Z
+### 2025-10-27T13:45:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3451372767)
 
 Ok, I tried today and succeeded using exactly this command, `helm install kueue kueue/ --create-namespace --namespace kueue-system`, but I had to also apply these changes: https://github.com/kubernetes-sigs/kueue/pull/7410. Please test again from that branch or main if merged.
 
-### Comment by [@izturn](https://github.com/izturn) — 2025-11-18T10:24:14Z
+### 2025-11-18T10:24:14Z · @izturn commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3546742804)
 
 something wrong:
-## 1.  Install 0.14.0: 
+#### 1.  Install 0.14.0: 
 ```
 helm install kueue ./kueue-0.14.0.tgz   --namespace kueue-system   --create-namespace   --wait --timeout 300s
 ```
@@ -145,7 +147,7 @@ helm install kueue ./kueue-0.14.0.tgz   --namespace kueue-system   --create-name
  
  **Result:  Running**
 
-## 2.  Create the CRs: 
+#### 2.  Create the CRs: 
 ```
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
@@ -221,13 +223,13 @@ spec:
 
 ---
 ```
-## 3. Upgrade to 0.15.0-rc.0
+#### 3. Upgrade to 0.15.0-rc.0
 ```
  helm upgrade --install kueue ./kueue-0.15.0-rc.0.tgz   --namespace kueue-system   --create-namespace   --wait   --timeout 300s
 ``` 
  **Result:  Failed**
 
-### The log: 
+#### The log: 
 ```
 {"level":"info","ts":"2025-11-18T10:06:58.865373665Z","logger":"setup","caller":"kueue/main.go:507","msg":"Successfully loaded configuration","config":"apiVersion: config.kueue.x-k8s.io/v1beta2\nclientConnection:\n  burst: 100\n  qps: 50\ncontroller:\n  groupKindConcurrency:\n    ClusterQueue.kueue.x-k8s.io: 1\n    Job.batch: 5\n    LocalQueue.kueue.x-k8s.io: 1\n    Pod: 5\n    ResourceFlavor.kueue.x-k8s.io: 1\n    Workload.kueue.x-k8s.io: 5\nhealth:\n  healthProbeBindAddress: :8081\nintegrations:\n  frameworks:\n  - batch/job\n  - kubeflow.org/mpijob\n  - ray.io/rayjob\n  - ray.io/raycluster\n  - jobset.x-k8s.io/jobset\n  - trainer.kubeflow.org/trainjob\n  - kubeflow.org/paddlejob\n  - kubeflow.org/pytorchjob\n  - kubeflow.org/tfjob\n  - kubeflow.org/xgboostjob\n  - kubeflow.org/jaxjob\n  - workload.codeflare.dev/appwrapper\ninternalCertManagement:\n  enable: true\n  webhookSecretName: kueue-webhook-server-cert\n  webhookServiceName: kueue-webhook-service\nkind: Configuration\nleaderElection:\n  leaderElect: true\n  leaseDuration: 15s\n  renewDeadline: 10s\n  resourceLock: leases\n  resourceName: c1f6bfd2.kueue.x-k8s.io\n  resourceNamespace: \"\"\n  retryPeriod: 2s\nmanageJobsWithoutQueueName: false\nmanagedJobsNamespaceSelector:\n  matchExpressions:\n  - key: kubernetes.io/metadata.name\n    operator: NotIn\n    values:\n    - kube-system\n    - kueue-system\nmetrics:\n  bindAddress: :8443\nmultiKueue:\n  dispatcherName: kueue.x-k8s.io/multikueue-dispatcher-all-at-once\n  gcInterval: 1m0s\n  origin: multikueue\n  workerLostTimeout: 15m0s\nnamespace: kueue-system\nwaitForPodsReady: {}\nwebhook:\n  certDir: /tmp/k8s-webhook-server/serving-certs\n  port: 9443\n"}
 {"level":"info","ts":"2025-11-18T10:06:58.865846417Z","logger":"setup","caller":"kueue/main.go:153","msg":"Initializing","gitVersion":"v0.15.0-rc.0","gitCommit":"f6435a6d32fab03de5d05e2521473f5c60a7993d","buildDate":"2025-11-13T06:57:40Z"}
@@ -285,11 +287,11 @@ I1118 10:06:59.806075       1 apf_controller.go:385] Running API Priority and Fa
 
 @mimowo pls help me to fix it
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T10:37:47Z
+### 2025-11-18T10:37:47Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3546822737)
 
 can you describe the `kubectl describe deploy -nkueue-system`
 
-### Comment by [@izturn](https://github.com/izturn) — 2025-11-18T10:39:07Z
+### 2025-11-18T10:39:07Z · @izturn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3546830088)
 
 ```
 Name:                   kueue-controller-manager
@@ -372,13 +374,13 @@ Events:
   Normal  ScalingReplicaSet  31m   deployment-controller  Scaled up replica set kueue-controller-manager-6b7d8b7d86 from 0 to 1
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-18T10:41:37Z
+### 2025-11-18T10:41:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3546845514)
 
 hm, it seems you have one Pod that is unavailable, maybe do:
 
 `kubectl describe pods -nkueue-system`
 
-### Comment by [@izturn](https://github.com/izturn) — 2025-11-19T01:53:09Z
+### 2025-11-19T01:53:09Z · @izturn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3550287008)
 
 ```
 Name:             kueue-controller-manager-556f858896-r6k55
@@ -467,7 +469,6 @@ Events:
   Normal   Created    5m49s                 kubelet            Created container: manager
   Normal   Started    5m48s                 kubelet            Started container manager
   Warning  Unhealthy  41s (x63 over 5m42s)  kubelet            Readiness probe failed: HTTP probe failed with statuscode: 500
-
 
 Name:             kueue-controller-manager-7bd58d49f7-92wqh
 Namespace:        kueue-system
@@ -561,16 +562,16 @@ Events:
   Warning  BackOff    69s (x25 over 4m47s)  kubelet            Back-off restarting failed container manager in pod kueue-controller-manager-7bd58d49f7-92wqh_kueue-system(22f3aad9-ed17-47d4-bdfa-146d7178344d)
 ```
 
-### Comment by [@izturn](https://github.com/izturn) — 2025-11-19T07:53:52Z
+### 2025-11-19T07:53:52Z · @izturn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3551285687)
 
 I retried this on a different cluster and encountered the same error.
 @mimowo, any suggestions?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-19T08:05:41Z
+### 2025-11-19T08:05:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3551322924)
 
 I will be looking into this today, maybe there is a bug.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-19T17:02:11Z
+### 2025-11-19T17:02:11Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3553773210)
 
 I tested locally by installing 0.14.4 first, and upgrading to 0.15.0-rc.0, and it worked fine, I executed:
 
@@ -607,31 +608,41 @@ job.batch/sample-jobbgzkq created
 ```
 That was tested on Kind. I will later check on GKE. can you maybe also check on Kind? What is the cluster host you are testing it on?
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-11-19T18:26:30Z
+### 2025-11-19T18:26:30Z · @sohankunkerkar commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3554091666)
 
 I suspect what’s happening here is that the upgrade only works in @mimowo's workflow because the conversion webhooks are not called until the new certs settle. When LocalQueues already exist before the upgrade, the RC rotates kueue-webhook-server-cert but never updates the CRD conversion caBundle. That leaves the API server unable to reach the conversion webhook. The controller cache then loops forever and the RC pod never becomes Ready, which causes Helm’s wait to time out.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-19T18:43:21Z
+### 2025-11-19T18:43:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3554147654)
 
 Indeed, I replicated the issue on Kind by just creating an instance of LQ before upgrade. Let's think how to solve, and research how other projects solve this, because it shouldn't be a problem unique to Kueue.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-11-19T18:45:17Z
+### 2025-11-19T18:45:17Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3554153746)
 
 I will assign this issue to me if that's ok with you.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-11-19T18:45:38Z
+### 2025-11-19T18:45:38Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3554154824)
 
 /assign @sohankunkerkar
 
-### Comment by [@izturn](https://github.com/izturn) — 2025-11-20T05:53:50Z
+- 2025-11-19T18:45:40Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-11-20T05:15:46Z · @sohankunkerkar referenced in PR [#7772](https://github.com/kubernetes-sigs/kueue/pull/7772)
+
+### 2025-11-20T05:53:50Z · @izturn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3555993952)
 
 btw, This issue doesn’t occur only with `helm upgrade`; it also happens when using `kubectl apply`. @sohankunkerkar
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-20T13:53:48Z
+### 2025-11-20T13:53:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3558188286)
 
 Yes, let me retitle
 /retitle v1beta2: Kueue does not start after upgrade to 0.15.0-rc.0
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-20T13:59:41Z
+- 2025-11-20T13:53:50Z · @k8s-ci-robot changed the title from "Helm deployment is broken"
+
+### 2025-11-20T13:59:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3558212551)
 
 @sohankunkerkar have you been able to confirm the hypothesis from https://github.com/kubernetes-sigs/kueue/issues/7344#issuecomment-3554091666. I'm wondering what exactly is the difference why upgrade works if LQ is not created vs. if it is created. Maybe we just need to make sure something is cleaned on startup as if the system was "clean".
+
+- 2025-11-21T15:18:52Z · @kannon92 referenced in issue [#7816](https://github.com/kubernetes-sigs/kueue/issues/7816)
+- 2025-11-21T21:54:08Z · @mimowo referenced in PR [#7819](https://github.com/kubernetes-sigs/kueue/pull/7819)
+- 2025-11-24T08:29:24Z · @mimowo referenced in issue [#7743](https://github.com/kubernetes-sigs/kueue/issues/7743)
+- 2025-11-24T16:56:39Z · @k8s-ci-robot closed this (completed)

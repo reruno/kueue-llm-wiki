@@ -1,30 +1,34 @@
-# Issue #955: Release v0.4.0
-
-**Summary**: Release v0.4.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/955
-
-**Last updated**: 2023-07-07T15:15:10Z
-
+---
+kind: issue
+number: 955
+title: "Release v0.4.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/955"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-07-06T14:37:21Z
+updated: 2023-07-07T15:15:10Z
+closed: 2023-07-07T15:15:08Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk", "kerthcet", "tenzen-y"]
+mentioned: ["kerthcet", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-07-06T14:37:21Z
-- **Updated**: 2023-07-07T15:15:10Z
-- **Closed**: 2023-07-07T15:15:08Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 8
+# Issue #955: Release v0.4.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -67,8 +71,7 @@ Please do not remove items from the checklist
       `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
       This ensures that the devel builds on the `main` branch will have a meaningful version number.
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.3.0`:
@@ -106,46 +109,46 @@ Changes since `v0.3.0`:
 - Add validation for child jobs without ownerReference. (#865, @tenzen-y)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-07-06T14:38:44Z
+- 2023-07-06T14:37:21Z · @alculquicondor assigned @alculquicondor
+- 2023-07-06T14:37:22Z · @alculquicondor assigned @denkensk
+- 2023-07-06T14:37:22Z · @alculquicondor assigned @ArangoGutierrez
+- 2023-07-06T14:37:22Z · @alculquicondor assigned @ahg-g
+
+### 2023-07-06T14:38:44Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1623800231)
 
 cc @tenzen-y @kerthcet
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-07-06T14:40:36Z
+### 2023-07-06T14:40:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1623803247)
 
 LGTM
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-07-06T15:18:09Z
+### 2023-07-06T15:18:09Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1623865414)
 
 Great! 🎉🎉🎉
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2023-07-07T02:37:51Z
+### 2023-07-07T02:37:51Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1624566362)
 
 Looks good to me!
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2023-07-07T02:43:48Z
+### 2023-07-07T02:43:48Z · @denkensk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1624570855)
 
 LGTM 👍🏻
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-07-07T13:37:12Z
+### 2023-07-07T13:37:12Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1625428864)
 
 added release notes
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-07-07T15:15:04Z
+- 2023-07-07T13:45:58Z · @trasc referenced in PR [#957](https://github.com/kubernetes-sigs/kueue/pull/957)
+- 2023-07-07T13:48:14Z · @trasc referenced in PR [#958](https://github.com/kubernetes-sigs/kueue/pull/958)
+- 2023-07-07T14:30:26Z · @trasc referenced in kubernetes/k8s.io PR [#5526](https://github.com/kubernetes/k8s.io/pull/5526)
+- 2023-07-07T14:39:40Z · @alculquicondor referenced in PR [#959](https://github.com/kubernetes-sigs/kueue/pull/959)
+- 2023-07-07T14:58:52Z · @trasc referenced in PR [#960](https://github.com/kubernetes-sigs/kueue/pull/960)
+
+### 2023-07-07T15:15:04Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1625565325)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-07-07T15:15:09Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1625565325):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-07-07T15:15:09Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/955#issuecomment-1625565451)
+- 2023-07-07T15:15:09Z · @k8s-ci-robot closed this (completed)

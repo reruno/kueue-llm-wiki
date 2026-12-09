@@ -1,27 +1,31 @@
-# Issue #9891: Automatic scale-up for elastic jobs when cluster resources become available
-
-**Summary**: Automatic scale-up for elastic jobs when cluster resources become available
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9891
-
-**Last updated**: 2026-10-17T13:55:09Z
-
+---
+kind: issue
+number: 9891
+title: "Automatic scale-up for elastic jobs when cluster resources become available"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9891"
+state: closed
+state_reason: not_planned
+author: tradeqvest
+author_association: NONE
+created: 2026-03-16T11:04:43Z
+updated: 2026-10-17T13:55:09Z
+closed: 2026-10-17T13:55:08Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "tradeqvest", "VassilisVassiliadis"]
+mentioned: ["hiboyang", "kannon92", "tradeqvest", "vassilisvassiliadis"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@tradeqvest](https://github.com/tradeqvest)
-- **Created**: 2026-03-16T11:04:43Z
-- **Updated**: 2026-10-17T13:55:09Z
-- **Closed**: 2026-10-17T13:55:08Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 15
+# Issue #9891: Automatic scale-up for elastic jobs when cluster resources become available
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 Hello :wave: thanks for all the work on Kueue so far. I'd like to propose a feature and raise awareness again that this would be very helpful for our workloads. Thanks in advance for your insights and considerations.
 
@@ -69,35 +73,37 @@ This enhancement requires the following artifacts:
 - [ ] API change
 - [ ] Docs update
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-16T11:07:24Z
+- 2026-03-16T11:04:45Z · @tradeqvest labels: added `kind/feature`
+
+### 2026-03-16T11:07:24Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4066878139)
 
 @tradeqvest you may want to check our work on RayJob where we already support autoscaling based on demand. In that case the autoscaling is delagated to the RayCluster capabilities. I agree it does not solve the issue for the k8s batch Jobs, but maybe it could already satisfy your needs
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-16T11:08:09Z
+### 2026-03-16T11:08:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4066882236)
 
 cc @hiboyang
 
-### Comment by [@tradeqvest](https://github.com/tradeqvest) — 2026-03-16T11:14:40Z
+### 2026-03-16T11:14:40Z · @tradeqvest commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4066915266)
 
 Thanks for the pointer to `RayJob` autoscaling! Unfortunately our workloads are plain `batch/v1.Job` with `completionMode: Indexed` - each pod processes independent shards. Switching to `Ray` just for autoscaling would add significant complexity.
 
 For batch Jobs, there is currently no equivalent of Ray's autoscaler to delegate to. Would Kueue consider supporting this natively for elastic batch Jobs, or is the expectation that users build an external controller to patch parallelism?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-16T11:23:40Z
+### 2026-03-16T11:23:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4066962184)
 
 We have not yet thought / discussed it so far, wg-batch community meeting would be a great place to discuss it: https://github.com/kubernetes/community/tree/master/wg-batch
 
 Still, I would say it is rather outside of the core Kueue responsibilities, and rather a third-party controller, similarly as done for the RayJob. At the same time, we could consider, before there is the project, incubating it inside Kueue experimental directory, but I'm not yet bought on that.
 
-### Comment by [@tradeqvest](https://github.com/tradeqvest) — 2026-03-16T16:26:32Z
+### 2026-03-16T16:26:32Z · @tradeqvest commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4068961707)
 
 I'd push back slightly on it being outside Kueue's core responsibilities. In my opinion, the primitives are already there - admission, preemption, re-queuing. In fact, you can approximate this today by submitting N independent workflows into the queue (one per data partition, effectively SIMD). Each gets admitted and preempted individually. It works, but it forces indexing overhead and coordination complexity onto the user that arguably belongs in Kueue: tracking partial progress across N quasi-independent jobs that are semantically one unit of work.
 
 That said, happy to bring this to the wg-batch community meeting for a broader discussion.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-16T20:50:42Z
+### 2026-03-16T20:50:42Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4070516998)
 
 This could be another use case for #9792.
 
@@ -107,7 +113,7 @@ In this case though, an external controller would need to read the cluster capac
 
 edit: I guess you want resizing as a Job is running. So maybe not the same.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-17T16:44:30Z
+### 2026-03-17T16:44:30Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4076405970)
 
 It sounds like what you want is Job to support HPA/Keda.
 
@@ -115,11 +121,11 @@ Seems very similar to https://github.com/kubernetes-sigs/kueue/issues/2964.
 
 It was closed just because no one removed the lifecycle label not because there isn't interest.
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2026-03-18T09:05:36Z
+### 2026-03-18T09:05:36Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4080870044)
 
 This is very interesting, I'd love to hear about it in a WG-Batch meeting as well!
 
-### Comment by [@tradeqvest](https://github.com/tradeqvest) — 2026-03-18T19:57:18Z
+### 2026-03-18T19:57:18Z · @tradeqvest commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4085223501)
 
 Thanks @kannon92! Good to know #2964 was closed only due to the lifecycle bot.
 
@@ -129,102 +135,21 @@ What we're after is capacity-driven - scale based on how much quota is free in t
 
 Please correct me if I'm seeing this incorrectly, but it seems like neither HPA nor KEDA naturally fit that model without essentially reimplementing Kueue's quota awareness in an external controller.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-18T20:12:09Z
+### 2026-03-18T20:12:09Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4085297677)
 
 > What we're after is capacity-driven - scale based on how much quota is free in the ClusterQueue. For our embarrassingly parallel batch Jobs the demand is always maximal, the only constraint is available cluster resources. Kueue already tracks this internally.
 
 Why couldn't you use KEDA with the metric that reflects how much quota is unused in ClusterQueue?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-03-18T20:12:42Z
+### 2026-03-18T20:12:42Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4085300420)
 
 The main blocker for you is that Job does not actually support /scale subresource so you can't actually use HPA/KEDA anyway.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-16T21:08:22Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-07-16T21:19:44Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T13:55:02Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-10-17T13:55:09Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-6234722495):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-03-19T09:35:56Z · @VassilisVassiliadis referenced in kubeflow/trainer issue [#3328](https://github.com/kubeflow/trainer/issues/3328)
+- 2026-06-16T21:08:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4723664700)
+- 2026-06-16T21:08:24Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-07-16T21:19:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-4996693410)
+- 2026-07-16T21:19:46Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-10-17T13:55:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-6234722495)
+- 2026-10-17T13:55:08Z · @kubernetes-prow closed this (not_planned)
+- 2026-10-17T13:55:09Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9891#issuecomment-6234723892)

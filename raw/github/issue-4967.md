@@ -1,31 +1,31 @@
-# Issue #4967: Can't set queue-name in LeaderWorkerSet.
-
-**Summary**: Can't set queue-name in LeaderWorkerSet.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4967
-
-**Last updated**: 2026-05-04T17:32:23Z
-
+---
+kind: issue
+number: 4967
+title: "Can't set queue-name in LeaderWorkerSet."
+url: "https://github.com/kubernetes-sigs/kueue/issues/4967"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-04-14T16:50:34Z
+updated: 2026-05-04T17:32:23Z
+closed: 2026-05-04T17:32:23Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4932]
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-04-14T16:50:34Z
-- **Updated**: 2026-05-04T17:32:23Z
-- **Closed**: 2026-05-04T17:32:23Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 15
+# Issue #4967: Can't set queue-name in LeaderWorkerSet.
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -83,7 +83,6 @@ spec:
               - containerPort: 80
 ```
 
-
 3. Set queue-name on LeaderWorkerSet.
 
 ```yaml
@@ -107,123 +106,64 @@ metadata:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-15T07:42:33Z
+- 2025-04-14T16:50:34Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-04-14T16:52:47Z · @mbobrovskyi referenced in PR [#4932](https://github.com/kubernetes-sigs/kueue/pull/4932)
+
+### 2025-04-15T07:42:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-2804127408)
 
 Is it to support the LQ defaulting?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-15T07:56:14Z
+### 2025-04-15T07:56:14Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-2804163041)
 
 > Is it to support the LQ defaulting?
 
 Currently, it only works during creation.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-16T12:46:02Z
+### 2025-04-16T12:46:02Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-2809477814)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-15T13:35:41Z
+- 2025-04-16T12:46:04Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-07-15T13:35:41Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-3073630861)
+- 2025-07-15T13:35:43Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-16T06:30:42Z
+### 2025-07-16T06:30:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-3077067169)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-14T06:48:45Z
+- 2025-07-16T06:30:44Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-10-14T06:48:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-3400354557)
+- 2025-10-14T06:48:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-14T06:55:55Z
+### 2025-10-14T06:55:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-3400375050)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-12T07:51:20Z
+- 2025-10-14T06:55:57Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-01-12T07:51:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-3737268331)
+- 2026-01-12T07:51:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-12T08:16:09Z
+### 2026-01-12T08:16:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-3737346881)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-12T08:57:46Z
+- 2026-01-12T08:16:12Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-04-12T08:57:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-4231161040)
+- 2026-04-12T08:57:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-04-13T05:17:17Z
+### 2026-04-13T05:17:17Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-4234010876)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-13T08:38:38Z
+- 2026-04-13T05:17:20Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2026-04-13T08:38:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-4235011281)
 
 @mbobrovskyi I know there have been many bugfixes to LWS recently, do you know if this bug remains?
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-04-14T05:43:16Z
+### 2026-04-14T05:43:16Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-4241537931)
 
 Yes, it’s still present. We don’t allow updating queueName at all.
 
@@ -233,10 +173,12 @@ However, for a StatefulSet, we allow it if it is suspended:
 
 https://github.com/kubernetes-sigs/kueue/blob/b89dae018b31ca32eed282040e19eceee09941f9/pkg/controller/jobs/statefulset/statefulset_webhook.go#L152-L157
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-04-14T05:46:49Z
+### 2026-04-14T05:46:49Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-4241550520)
 
 I already created PR https://github.com/kubernetes-sigs/kueue/pull/4932.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-30T15:46:30Z
+### 2026-04-30T15:46:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4967#issuecomment-4353940874)
 
 Thank you, let me review that now 👍
+
+- 2026-05-04T17:32:24Z · @k8s-ci-robot closed this (completed)

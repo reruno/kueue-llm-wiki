@@ -1,27 +1,31 @@
-# Issue #5064: Add admission and scheduling times to exposed metrics to improve observability
-
-**Summary**: Add admission and scheduling times to exposed metrics to improve observability
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5064
-
-**Last updated**: 2025-05-09T10:41:15Z
-
+---
+kind: issue
+number: 5064
+title: "Add admission and scheduling times to exposed metrics to improve observability"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5064"
+state: closed
+state_reason: completed
+author: mwysokin
+author_association: MEMBER
+created: 2025-04-22T10:07:14Z
+updated: 2025-05-09T10:41:15Z
+closed: 2025-05-09T10:41:15Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "mwysokin"]
+mentioned: ["mimowo", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5136]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mwysokin](https://github.com/mwysokin)
-- **Created**: 2025-04-22T10:07:14Z
-- **Updated**: 2025-05-09T10:41:15Z
-- **Closed**: 2025-05-09T10:41:15Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 8
+# Issue #5064: Add admission and scheduling times to exposed metrics to improve observability
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,27 +47,32 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-22T13:07:17Z
+- 2025-04-22T10:07:14Z · @mwysokin labels: added `kind/feature`
+- 2025-04-22T10:14:38Z · @mwysokin referenced in issue [#5065](https://github.com/kubernetes-sigs/kueue/issues/5065)
+
+### 2025-04-22T13:07:17Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2821275704)
 
 > admission time defined as the time spent on admission (after creation before scheduling) per workload,
 
 I believe this we already have https://github.com/kubernetes-sigs/kueue/blob/3279d9c05817e465229fac6bdc64250c890ea7dd/pkg/metrics/metrics.go#L173-L180. 
 I think what is missing is "creation or last requeued time to ready", but maybe you can double check @mwysokin
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-04-23T13:58:41Z
+### 2025-04-23T13:58:41Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2824407190)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-04-23T16:11:48Z
+- 2025-04-23T13:58:43Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-04-23T16:11:48Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2824825701)
 
 IIUC according to @mimowo we already have the `admission time defined as the time spent on admission (after creation before scheduling) per workload`
 Thus we should only consider `scheduling time defines as the time spent on scheduling (after admission before ready/running) per workload`, which means that all the pods for given workload are ready.
 I assume somewhere around this line: https://github.com/kubernetes-sigs/kueue/blob/eaefeaa5e46dcc0963f84c0ac9f3adbda557e680/pkg/controller/jobframework/reconciler.go#L481
 , but making sure it's turning into `PodsReady` correct?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-24T12:17:16Z
+### 2025-04-24T12:17:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2827408242)
 
 IIUC the intention is to have two new histogram metrics:
 - created or requeued -> ready (maybe `ready_wait_time_seconds`)
@@ -71,16 +80,16 @@ IIUC the intention is to have two new histogram metrics:
 
 but a confirmation from @mwysokin would be great
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-04-24T12:29:18Z
+### 2025-04-24T12:29:18Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2827440996)
 
 SGTM 🖖
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-04-25T09:33:27Z
+### 2025-04-25T09:33:27Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2829891268)
 
 @mimowo @mwysokin so far we track `PodsReady` status only when `waitForPodsReady` is true.
 Do we want to track this even without the feature?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-25T09:56:19Z
+### 2025-04-25T09:56:19Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2829952816)
 
 Great question, I would say probably we want it regardless is `waitForPodsReady` is enabled. We could record the metrics `create -> PodsReady` regardless if the eviction by `waitForPodsReady` is enabled.
 
@@ -88,6 +97,11 @@ That being said, I see it as a follow up, if this makes the task easier / simple
 
 wdyt @mwysokin ?
 
-### Comment by [@mwysokin](https://github.com/mwysokin) — 2025-04-29T09:26:18Z
+- 2025-04-28T15:15:30Z · @mszadkow referenced in PR [#5136](https://github.com/kubernetes-sigs/kueue/pull/5136)
+
+### 2025-04-29T09:26:18Z · @mwysokin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5064#issuecomment-2838079555)
 
 SGTM 🖖
+
+- 2025-05-09T10:41:15Z · @k8s-ci-robot closed this (completed)
+- 2025-07-11T17:04:41Z · @mwysokin referenced in kubernetes/org issue [#5699](https://github.com/kubernetes/org/issues/5699)

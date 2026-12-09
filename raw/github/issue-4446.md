@@ -1,27 +1,31 @@
-# Issue #4446: Adding observability for admitted pods
-
-**Summary**: Adding observability for admitted pods
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4446
-
-**Last updated**: 2025-05-13T10:15:17Z
-
+---
+kind: issue
+number: 4446
+title: "Adding observability for admitted pods"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4446"
+state: closed
+state_reason: completed
+author: "yuvalaz99"
+author_association: CONTRIBUTOR
+created: 2025-03-02T13:27:24Z
+updated: 2025-05-13T10:15:17Z
+closed: 2025-05-13T10:15:17Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["kannon92", "mimowo", "mszadkow", "yuvalaz99"]
+mentioned: ["mbobrovskyi", "mszadkow", "mwysokin", "tenzen-y", "yuvalaz99"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5215]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@yuvalaz99](https://github.com/yuvalaz99)
-- **Created**: 2025-03-02T13:27:24Z
-- **Updated**: 2025-05-13T10:15:17Z
-- **Closed**: 2025-05-13T10:15:17Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 8
+# Issue #4446: Adding observability for admitted pods
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -65,15 +69,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-03-02T13:41:17Z
+- 2025-03-02T13:27:24Z · @yuvalaz99 labels: added `kind/feature`
+
+### 2025-03-02T13:41:17Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2692739434)
 
 https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/#observability
 
 Can you use this metric to determine pods that are gated?
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2025-03-02T14:32:06Z
+### 2025-03-02T14:32:06Z · @yuvalaz99 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2692759399)
 
 > https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/#observability
 > 
@@ -82,7 +88,7 @@ Can you use this metric to determine pods that are gated?
 This metric is a Gauge which counts the number of gated pods. 
 We need to know this information about individual pods :)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-24T13:16:14Z
+### 2025-03-24T13:16:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2748102229)
 
 > This metric is a Gauge which counts the number of gated pods.
 > We need to know this information about individual pods :)
@@ -95,7 +101,7 @@ Also, if you need to know if a specific pod is gates or not, then this informati
 
 Right, I think in the majority of cases this could be determined by `.spec.schedulingGates`. Maybe what is needed is an extension to the troubleshooting guide for Pods: https://kueue.sigs.k8s.io/docs/tasks/troubleshooting/troubleshooting_pods/
 
-### Comment by [@yuvalaz99](https://github.com/yuvalaz99) — 2025-03-25T11:59:41Z
+### 2025-03-25T11:59:41Z · @yuvalaz99 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2751025695)
 
 > > This metric is a Gauge which counts the number of gated pods.
 > > We need to know this information about individual pods :)
@@ -115,7 +121,7 @@ So this observability knowledge is required to understand the day-to-day state o
 
 I agree that this information can be determined from scheduling gates, but currently, there is no metric that represents it at the per-pod level.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-24T13:11:00Z
+### 2025-04-24T13:11:00Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2827582057)
 
 > I agree that this information can be determined from scheduling gates, but currently, there is no metric that represents it at the per-pod level.
 
@@ -156,7 +162,7 @@ A potentially useful modification of the metric is:
 ```
 Let me know your thoughts @yuvalaz99.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-08T06:48:16Z
+### 2025-05-08T06:48:16Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2861968876)
 
 Exploring the label idea:
 > Alternatively, a label added to the pod once it has been admitted.
@@ -167,7 +173,7 @@ This label in conjunction with the pod `status.Phase` could be probably used for
 
 This label was introduced for a different purpose (TopologyAwareScheduling), but seems to match the requirements so I would prefer to go with the label rather than introduce yet another. So, the MVP would be extract setting of the label out of the TopologyAwareScheduling feature gate.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-08T07:17:27Z
+### 2025-05-08T07:17:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2862028605)
 
 I consulted this with @mwysokin who collaborates with the user, and we believe the label is what is needed. 
 
@@ -175,6 +181,12 @@ In that case, I suggest we go ahead and extract the label from the TAS feature g
 
 cc @mbobrovskyi @mszadkow @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-08T08:03:31Z
+### 2025-05-08T08:03:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4446#issuecomment-2862139831)
 
 /assign @mszadkow
+
+- 2025-05-08T08:03:33Z · @k8s-ci-robot assigned @mszadkow
+- 2025-05-09T09:52:51Z · @mszadkow referenced in PR [#5215](https://github.com/kubernetes-sigs/kueue/pull/5215)
+- 2025-05-13T10:15:17Z · @k8s-ci-robot closed this (completed)
+- 2025-05-13T12:10:43Z · @mszadkow referenced in PR [#5239](https://github.com/kubernetes-sigs/kueue/pull/5239)
+- 2025-08-08T11:13:37Z · @mimowo referenced in kubeflow/trainer issue [#2784](https://github.com/kubeflow/trainer/issues/2784)

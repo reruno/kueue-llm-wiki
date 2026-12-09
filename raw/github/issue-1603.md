@@ -1,27 +1,30 @@
-# Issue #1603: Support Kserve
-
-**Summary**: Support Kserve
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1603
-
-**Last updated**: 2026-11-03T15:09:52Z
-
+---
+kind: issue
+number: 1603
+title: "Support Kserve"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1603"
+state: open
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-01-17T18:08:45Z
+updated: 2026-11-03T15:09:52Z
+closed: null
+labels: ["kind/feature"]
+milestone: null
+assignees: ["vivekk16"]
+participants: ["ahg-g", "alculquicondor", "doctorpangloss", "kannon92", "kerthcet", "lizzzcai", "tenzen-y", "terrytangyuan", "varshaprasad96", "vivekk16"]
+mentioned: ["ahg-g", "astefanutti", "kerthcet", "mwielgus", "tenzen-y", "terrytangyuan", "varshaprasad96", "vivekk16"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 41
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-01-17T18:08:45Z
-- **Updated**: 2026-11-03T15:09:52Z
-- **Closed**: —
-- **Labels**: `kind/feature`
-- **Assignees**: [@vivekk16](https://github.com/vivekk16)
-- **Comments**: 41
+# Issue #1603: Support Kserve
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would like to support the serverless ML Inference tool, [Kserve](https://kserve.github.io/website/latest/).
@@ -41,26 +44,28 @@ The artifacts should be linked in subsequent comments.
 We will probably implement `suspend` semantics on the Kserve side.
 Additionally, we need to move #77 forward together to support the inference server's autoscaling semantics.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-17T18:12:11Z
+- 2024-01-17T18:08:45Z · @tenzen-y labels: added `kind/feature`
+
+### 2024-01-17T18:12:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1896346568)
 
 I think I talked about this with @astefanutti 
 Also cc @mwielgus @ahg-g
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2024-01-24T05:37:25Z
+### 2024-01-24T05:37:25Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1907410399)
 
 How do you envision that working? Can you list a couple of CUJs?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-03-06T02:43:12Z
+### 2024-03-06T02:43:12Z · @kerthcet commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1979977691)
 
 Online inference service is somehow latency sensitive, scalability is highly required, reclaim/preempt the kserve managed services looks not right. I guess Kserve is not that good at offline inference, which in my mind maybe helpful. cc @terrytangyuan
 
-### Comment by [@lizzzcai](https://github.com/lizzzcai) — 2024-03-06T03:16:16Z
+### 2024-03-06T03:16:16Z · @lizzzcai commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1980002557)
 
 I would like to see possible support for this as I am looking for a unified way of managing resources for both model training and serving and Kueue looks like it has this capability. In our case, both training and serving are running in the same cluster. And how it can integrate with the recent `MultiKueue` feature to schedule workload to clusters with available GPU (sometimes there is a shortage of GPU in certain regions). As KServe deployment has min and max replicas, it should be scheduled to cluster that can meet the max replicas.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-06T05:43:11Z
+### 2024-03-06T05:43:11Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1980127106)
 
 > How do you envision that working? Can you list a couple of CUJs?
 
@@ -68,98 +73,73 @@ I imagined that the similar approach as RayCluster.
 
 So, I would like to add Suspend field to InferenceService resource.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-06T05:46:52Z
+### 2024-03-06T05:46:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1980130165)
 
 > Online inference service is somehow latency sensitive, scalability is highly required, reclaim/preempt the kserve managed services looks not right. I guess Kserve is not that good at offline inference, which in my mind maybe helpful. cc @terrytangyuan
 
 @kerthcet I believe that lending limit would allow us to guarantee capacities for latency sensitive Workloads.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-06T05:48:36Z
+### 2024-03-06T05:48:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1980131658)
 
 > I would like to see possible support for this as I am looking for a unified way of managing resources for both model training and serving and Kueue looks like it has this capability. In our case, both training and serving are running in the same cluster. And how it can integrate with the recent MultiKueue feature to schedule workload to clusters with available GPU (sometimes there is a shortage of GPU in certain regions). As KServe deployment has min and max replicas, it should be scheduled to cluster that can meet the max replicas.
 
 Yes, that's right. Actually, I also deploy Job and Inference Server into a single cluster.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-06T05:49:23Z
+### 2024-03-06T05:49:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1980132234)
 
 Let me try to design this integrations.
 
 /assign
 
-### Comment by [@terrytangyuan](https://github.com/terrytangyuan) — 2024-03-06T17:35:20Z
+- 2024-03-06T05:49:25Z · @k8s-ci-robot assigned @tenzen-y
+
+### 2024-03-06T17:35:20Z · @terrytangyuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1981429085)
 
 Thanks! Great to see this. Looking forward to your proposal. @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-06T18:04:43Z
+### 2024-03-06T18:04:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-1981491801)
 
 > Thanks! Great to see this. Looking forward to your proposal. @tenzen-y
 
 I will create a dedicated issue later in Kserve side as well.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-04T18:58:29Z
+- 2024-04-25T18:15:27Z · @terrytangyuan referenced in kubernetes/org issue [#4904](https://github.com/kubernetes/org/issues/4904)
+- 2024-05-10T07:45:58Z · @tenzen-y referenced in kserve/kserve issue [#3675](https://github.com/kserve/kserve/issues/3675)
+- 2024-06-04T18:58:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2148203439)
+- 2024-06-04T18:58:31Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-05T09:10:59Z
+### 2024-06-05T09:10:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2149287022)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-09-03T09:43:30Z
+- 2024-06-05T09:11:02Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-09-03T09:43:30Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2326074827)
+- 2024-09-03T09:43:32Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-03T11:36:43Z
+### 2024-09-03T11:36:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2326297834)
 
 /remove-lifecycle stale
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-03T11:37:29Z
+- 2024-09-03T11:36:46Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-09-03T11:37:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2326299304)
 
 I do not have enough bandwidth.
 So, feel free to take this if anyone is interested in this feature.
 
 /unasign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-03T11:37:36Z
+### 2024-09-03T11:37:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2326299524)
 
 /unassign
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2024-09-03T15:16:43Z
+- 2024-09-03T11:37:38Z · @k8s-ci-robot unassigned @tenzen-y
+
+### 2024-09-03T15:16:43Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2326791907)
 
 FYI: we have similar requirements for serving projects but mostly for resource fungibility rather quota managements(although related as a whole).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-03T17:52:43Z
+### 2024-09-03T17:52:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2327104453)
 
 > FYI: we have similar requirements for serving projects but mostly for resource fungibility rather quota managements(although related as a whole).
 
@@ -171,41 +151,26 @@ So, maybe before we start natively supporting, we may want to add documentations
 
 I will try to add Documentation on how to perform Kserve ISVC with Kueue.
 
-### Comment by [@terrytangyuan](https://github.com/terrytangyuan) — 2024-09-03T18:56:26Z
+### 2024-09-03T18:56:26Z · @terrytangyuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2327207365)
 
 @tenzen-y It would be great if you could share some docs and examples on that!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-03T19:13:16Z
+### 2024-09-03T19:13:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2327237778)
 
 > @tenzen-y It would be great if you could share some docs and examples on that!
 
 Sure, I will share it in the Kueue documentation.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-02T19:21:16Z
+- 2024-12-02T19:21:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2512542706)
+- 2024-12-02T19:21:18Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-13T20:01:28Z
+### 2024-12-13T20:01:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2542210607)
 
 /remove-lifecycle stale
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-01-22T14:57:57Z
+- 2024-12-13T20:01:30Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-01-22T14:57:57Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2607473385)
 
 > [@tenzen-y](https://github.com/tenzen-y) It would be great if you could share some docs and examples on that!
 
@@ -217,39 +182,22 @@ is an example of using Pod Integration with TektonPipelines.
 
 @varshaprasad96 has done some exploring on how to use kubeflow notebooks with the statefulset integration.
 
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2025-01-29T12:14:58Z
+### 2025-01-29T12:14:58Z · @varshaprasad96 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2621480015)
 
 > @varshaprasad96 has done some exploring on how to use kubeflow notebooks with the statefulset integration.
 
 I'm doing a few tests with the latest version of Kueue for NB integration. Will open an upstream PR to add docs soon.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-29T12:19:47Z
+- 2025-04-29T12:19:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2838600528)
+- 2025-04-29T12:19:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@varshaprasad96](https://github.com/varshaprasad96) — 2025-04-29T15:51:17Z
+### 2025-04-29T15:51:17Z · @varshaprasad96 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2839414310)
 
 In case it helps - I had created this document (https://docs.google.com/document/d/1gJ-LbOG1FWVNLP-M5Wc9p5h2pNTagUzdw2hsII6BFDM/edit?tab=t.0) that goes through the process of using Kueue and integrating KServe through deployment integration. This was done on OpenShift cluster - but it is all open source and can be easily replicated on vanilla K8s too. 
 
 If someone wants to use this doc, and convert it into Kueue docs, please feel free to make use of it :)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-29T15:53:51Z
+### 2025-04-29T15:53:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2839421705)
 
 > In case it helps - I had created this document (https://docs.google.com/document/d/1gJ-LbOG1FWVNLP-M5Wc9p5h2pNTagUzdw2hsII6BFDM/edit?tab=t.0) that goes through the process of using Kueue and integrating KServe through deployment integration. This was done on OpenShift cluster - but it is all open source and can be easily replicated on vanilla K8s too. 
 > 
@@ -257,17 +205,17 @@ If someone wants to use this doc, and convert it into Kueue docs, please feel fr
 
 Thank you for sharing it. I have serverless mode documentation, internally. We might be able to collaborate to add Kserve support documentation in Kueue.
 
-### Comment by [@doctorpangloss](https://github.com/doctorpangloss) — 2025-04-30T18:44:28Z
+### 2025-04-30T18:44:28Z · @doctorpangloss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2842963177)
 
 Is it already possible to achieve Kueue semantics within Kserve? I.e., to limit the resource usage of "slow" requests to prevent exhausting all resources, allowing "fast" requests to continue to be executed, even when they compete for the same resources? This seems to be the crux of the value prop.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T05:46:06Z
+### 2025-05-01T05:46:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2844151521)
 
 > Is it already possible to achieve Kueue semantics within Kserve? I.e., to limit the resource usage of "slow" requests to prevent exhausting all resources, allowing "fast" requests to continue to be executed, even when they compete for the same resources? This seems to be the crux of the value prop.
 
 I might not be able to understand it. What do "slow" requests and "fast" requests mean? Do you indicate replacement like Revision update or auto scaling?
 
-### Comment by [@doctorpangloss](https://github.com/doctorpangloss) — 2025-05-01T15:58:48Z
+### 2025-05-01T15:58:48Z · @doctorpangloss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2845133636)
 
 My goal is to **reduce average delay of "short" requests in exchange for longer delays of "long" requests** when there are limited resources to serve requests, a very common scenario for ML inferencing tasks and fixed GPU quotas. Maybe even the **most** common production issue.
 
@@ -277,7 +225,7 @@ But if there is only one queue where both long duration and short duration reque
 
 So there's a simple solution and it's done with Kueue: concurrency limits. I want two flavors (or whatever) and one of them is for concurrency-constrained long queues. I.e., long requests can only use a certain percentage of GPUs in the cluster.
 
-### Example Scenario
+#### Example Scenario
 
 Let's say I have two categories of API requests: one that takes duration ~ N(24s, 2s) to complete ("short") and another that takes duration ~ N(15m, 7m) to complete ("long"). Both require exclusive access to a "GPU" resource. I have 8 GPUs.
 
@@ -291,7 +239,7 @@ We're going to measure the average sojourn time (wait + processing time) of the 
  - Short requests can use as many GPUs as needed. This is the "short queue"
  - When a GPU that could service a long request is freed, and there is both a long and a short request waiting to use it, use FIFO (oldest time of arrival) to decide which queue to pop from for the GPU.
 
-### Simulation Results
+#### Simulation Results
 
 These are the charts for the sojourn time:
 
@@ -306,7 +254,7 @@ These are the charts for the sojourn time:
 
 So do you see how I added about 200s of processing time for "long" requests in exchange to only slow down "short" requests by 30s? This is a real world example. Everybody wants to do this in Kserve.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-05-01T19:37:27Z
+### 2025-05-01T19:37:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2845594037)
 
 Thank you for summarizing that. I can understand what you want to say.
 I think we have 2 solutions, 1 is handling as a Kueue problem (Pod scheduling), 2 is handling as a traffic scheduling problem.
@@ -323,164 +271,44 @@ For the traffic scheduling problem,
 I think you might introduce custom filter by envoy or introducing gateway-api-inference-extensions (GIE). However, current Kserve does not support GIE as you can see https://github.com/kserve/kserve/issues/4227
 When you consider this problem as a traffic scheduling, both short and long traffic are accommodated by a single isvc, and a single cq.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-31T20:36:00Z
+- 2025-05-31T20:36:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2925704205)
+- 2025-05-31T20:36:02Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-10T05:51:39Z
+### 2025-06-10T05:51:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-2957763417)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-08T06:29:50Z
+- 2025-06-10T05:51:41Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2025-09-08T06:29:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-3264797557)
+- 2025-09-08T06:29:53Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-10-08T07:06:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-3380052357)
+- 2025-10-08T07:06:26Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-11-07T07:42:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-3501135223)
+- 2025-11-07T07:42:08Z · @k8s-ci-robot closed this (not_planned)
+- 2025-11-07T07:42:09Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-3501135409)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-08T07:06:24Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-07T07:42:04Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-07T07:42:09Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-3501135223):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-05-07T14:16:35Z
+### 2026-05-07T14:16:35Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-4397908674)
 
 /reopen
 /remove-lifecycle rotten
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-07T14:16:44Z
+- 2026-05-07T14:16:42Z · @k8s-ci-robot reopened this
+- 2026-05-07T14:16:44Z · @k8s-ci-robot (bot): @kannon92: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-4397909880)
+- 2026-05-07T14:16:45Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-06-04T19:29:26Z · @sohankunkerkar referenced in issue [#11952](https://github.com/kubernetes-sigs/kueue/issues/11952)
+- 2026-06-08T12:24:15Z · @vivekk16 referenced in kserve/kserve issue [#5645](https://github.com/kserve/kserve/issues/5645)
+- 2026-07-23T17:08:32Z · @kannon92 referenced in defilantech/LLMKube issue [#1249](https://github.com/defilantech/LLMKube/issues/1249)
+- 2026-07-23T18:52:43Z · @Defilan referenced in defilantech/LLMKube issue [#1253](https://github.com/defilantech/LLMKube/issues/1253)
+- 2026-10-17T19:29:12Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-6239579369)
+- 2026-10-17T19:29:15Z · @kubernetes-prow labels: added `lifecycle/stale`
 
-@kannon92: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-4397908674):
-
->/reopen
->/remove-lifecycle rotten
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T19:29:12Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-11-03T15:09:49Z
+### 2026-11-03T15:09:49Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1603#issuecomment-6607420567)
 
 /assign @vivekk16 
 
 Vivek mentioned to me that this is an item he is working on. 
 
 /remove-lifecycle stale
+
+- 2026-11-03T15:09:52Z · @kubernetes-prow labels: removed `lifecycle/stale`
+- 2026-11-03T15:09:52Z · @kubernetes-prow assigned @vivekk16

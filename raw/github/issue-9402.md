@@ -1,27 +1,30 @@
-# Issue #9402: Provide a way to configure PrioritySortingWithinCohort without relying on feature gates
-
-**Summary**: Provide a way to configure PrioritySortingWithinCohort without relying on feature gates
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9402
-
-**Last updated**: 2026-10-06T06:25:17Z
-
+---
+kind: issue
+number: 9402
+title: "Provide a way to configure PrioritySortingWithinCohort without relying on feature gates"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9402"
+state: open
+author: "kannon92"
+author_association: MEMBER
+created: 2026-02-20T16:02:47Z
+updated: 2026-10-06T06:25:17Z
+closed: null
+labels: ["kind/feature", "help wanted"]
+milestone: null
+assignees: ["andrewseif"]
+participants: ["amy", "andrewseif", "atosatto", "kannon92", "marivenkatakrishnan", "mimowo", "tenzen-y"]
+mentioned: ["amy", "anguszzzz", "gabesaba", "kannon92", "mimowo", "rajatphull", "tenzen-y", "varunsyal"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2026-02-20T16:02:47Z
-- **Updated**: 2026-10-06T06:25:17Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `help wanted`
-- **Assignees**: [@andrewseif](https://github.com/andrewseif)
-- **Comments**: 12
+# Issue #9402: Provide a way to configure PrioritySortingWithinCohort without relying on feature gates
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Based on the below thread, there is still need to disable this feature in some cases.
@@ -43,90 +46,49 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-02-20T16:04:35Z
+- 2026-02-20T16:02:48Z · @kannon92 labels: added `kind/feature`
+- 2026-02-20T16:03:07Z · @kannon92 referenced in PR [#9259](https://github.com/kubernetes-sigs/kueue/pull/9259)
+
+### 2026-02-20T16:04:35Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-3935765560)
 
 cc @amy
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-20T16:06:08Z
+### 2026-02-20T16:06:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-3935773208)
 
 I see @tenzen-y already added this as a topic for wg-batch, Feb 26th, let's discuss then. I'm ok either with dropping the FG, or replacing with ConfigMap API. I agree it is anit-pattern to maintain feature gates forever.
 
 cc @gabesaba
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-20T18:55:06Z
+### 2026-02-20T18:55:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-3936551159)
 
 @amy, could you tell us if your use case can be satisfied by the cluster-scope PrioritySortingWithinCohort knob (Configuration API) or not?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-21T19:31:41Z
+- 2026-05-21T19:31:41Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-4512097916)
+- 2026-05-21T19:31:44Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-05-26T15:00:23Z
+### 2026-05-26T15:00:23Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-4545361874)
 
 /remove-lifecycle stale
 
 /help
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-26T15:00:26Z
+- 2026-05-26T15:00:26Z · @k8s-ci-robot (bot): @kannon92: This request has been marked as needing help from a contributor. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there a… · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-4545362485)
+- 2026-05-26T15:00:26Z · @k8s-ci-robot labels: added `help wanted`; removed `lifecycle/stale`
+- 2026-05-26T15:01:13Z · @kannon92 referenced in PR [#11651](https://github.com/kubernetes-sigs/kueue/pull/11651)
 
-@kannon92: 
-	This request has been marked as needing help from a contributor.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://www.kubernetes.dev/docs/guide/help-wanted/) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-help` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9402):
-
->/remove-lifecycle stale
->
->/help
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@atosatto](https://github.com/atosatto) — 2026-05-26T15:07:41Z
+### 2026-05-26T15:07:41Z · @atosatto commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-4545440164)
 
 Is there anywhere a list of use-cases around how to make this configurable? e.g. are we thinking about a global setting or do we have use-cases for which this should be configurable at the Cohort level?
 
 cc @Amy  / @kannon92
 
-### Comment by [@amy](https://github.com/amy) — 2026-05-26T16:48:05Z
+### 2026-05-26T16:48:05Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-4546404159)
 
 cc/ @varunsyal @rajatphull ^ PTAL and offer guidance for this issue
 
-### Comment by [@marivenkatakrishnan](https://github.com/marivenkatakrishnan) — 2026-08-05T12:02:51Z
+### 2026-08-05T12:02:51Z · @marivenkatakrishnan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-5191469886)
 
 Hi! 
 
@@ -141,13 +103,17 @@ Are there existing API types or a similar graduated feature that you recommend a
 
 Once confirmed, I can prepare a short design proposal covering API shape, backward compatibility, tests, and docs.
 
-### Comment by [@andrewseif](https://github.com/andrewseif) — 2026-10-05T15:51:30Z
+- 2026-08-11T12:36:11Z · @mimowo referenced in issue [#14190](https://github.com/kubernetes-sigs/kueue/issues/14190)
+
+### 2026-10-05T15:51:30Z · @andrewseif commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-5998013332)
 
 /assign
 
 ill work on this after a brief discussion with @mimowo , ill start with small KEP then the implementation.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-10-06T00:24:43Z
+- 2026-10-05T15:51:33Z · @kubernetes-prow assigned @andrewseif
+
+### 2026-10-06T00:24:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-6006414151)
 
 > /assign
 > 
@@ -155,6 +121,8 @@ ill work on this after a brief discussion with @mimowo , ill start with small KE
 
 IIUC, we haven't found a prod use case to justify introducing a dedicated knob.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-10-06T06:25:17Z
+### 2026-10-06T06:25:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-6010674457)
 
 @tenzen-y IRC @varunsyal @anguszzzz are users of this setting to disable priority sorting within cohorts when fair sharing is disabled.
+
+- 2026-10-07T11:05:11Z · @andrewseif referenced in PR [#16824](https://github.com/kubernetes-sigs/kueue/pull/16824)

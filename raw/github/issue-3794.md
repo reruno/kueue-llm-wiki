@@ -1,31 +1,31 @@
-# Issue #3794: Kueue should be able to install into different namespace
-
-**Summary**: Kueue should be able to install into different namespace
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3794
-
-**Last updated**: 2024-12-12T09:17:33Z
-
+---
+kind: issue
+number: 3794
+title: "Kueue should be able to install into different namespace"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3794"
+state: closed
+state_reason: completed
+author: "ambersun1234"
+author_association: NONE
+created: 2024-12-10T13:25:24Z
+updated: 2024-12-12T09:17:33Z
+closed: 2024-12-12T09:17:33Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["ambersun1234", "mbobrovskyi"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ambersun1234](https://github.com/ambersun1234)
-- **Created**: 2024-12-10T13:25:24Z
-- **Updated**: 2024-12-12T09:17:33Z
-- **Closed**: 2024-12-12T09:17:33Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #3794: Kueue should be able to install into different namespace
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Kueue can only installed in `kueue-system` namespace\
@@ -66,9 +66,11 @@ Error from server (InternalError): error when creating "mykueue.yaml": Internal 
 - Install tools: Helm
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-11T18:51:49Z
+- 2024-12-10T13:25:24Z · @ambersun1234 labels: added `kind/bug`
+
+### 2024-12-11T18:51:49Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3794#issuecomment-2536859259)
 
 I'm trying to reproduce this issue:
 
@@ -87,12 +89,12 @@ Looks like working fine.
 
 Did I miss something?
 
-### Comment by [@ambersun1234](https://github.com/ambersun1234) — 2024-12-12T06:01:54Z
+### 2024-12-12T06:01:54Z · @ambersun1234 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3794#issuecomment-2537888882)
 
 @mbobrovskyi I forgot to include namespace in applying yaml file
 the command should be `$ kubectl apply -n mynamespace -f mykueue.yaml`(I've also update the original post)
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-12-12T08:21:18Z
+### 2024-12-12T08:21:18Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3794#issuecomment-2538140823)
 
 > @mbobrovskyi I forgot to include namespace in applying yaml file the command should be `$ kubectl apply -n mynamespace -f mykueue.yaml`(I've also update the original post)
 
@@ -105,8 +107,10 @@ kubectl apply -n mynamespace -f mykueue.yaml
 resourceflavor.kueue.x-k8s.io/default-flavor created
 ```
 
-### Comment by [@ambersun1234](https://github.com/ambersun1234) — 2024-12-12T09:17:33Z
+### 2024-12-12T09:17:33Z · @ambersun1234 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3794#issuecomment-2538312895)
 
 I think I found the issue, it's because kueue webhook service is not ready yet, so resource flavor will not install successfully
 
 Thanks
+
+- 2024-12-12T09:17:33Z · @ambersun1234 closed this (completed)

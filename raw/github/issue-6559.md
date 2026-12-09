@@ -1,30 +1,31 @@
-# Issue #6559: Pending Workloads in integration tests occasionally have incorrect `QuotaReserved` condition
-
-**Summary**: Pending Workloads in integration tests occasionally have incorrect `QuotaReserved` condition
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6559
-
-**Last updated**: 2025-12-10T14:28:37Z
-
+---
+kind: issue
+number: 6559
+title: "Pending Workloads in integration tests occasionally have incorrect `QuotaReserved` condition"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6559"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-08-12T12:39:02Z
+updated: 2025-12-10T14:28:37Z
+closed: 2025-12-10T14:28:36Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-08-12T12:39:02Z
-- **Updated**: 2025-12-10T14:28:37Z
-- **Closed**: 2025-12-10T14:28:36Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #6559: Pending Workloads in integration tests occasionally have incorrect `QuotaReserved` condition
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 When running integration tests, pending Workloads are not discovered by the `ExpectWorkloadsToBePending` util function, even if the workload is indeed pending and the `ExpectPendingWorkloadsMetric` return the correct value.
@@ -46,64 +47,20 @@ No clear scenario to reproduce, need further investigation
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-10T13:29:08Z
+- 2025-08-12T12:39:03Z · @PBundyra labels: added `kind/bug`
+- 2025-08-12T12:39:17Z · @PBundyra referenced in PR [#6556](https://github.com/kubernetes-sigs/kueue/pull/6556)
+- 2025-08-12T12:39:45Z · @PBundyra changed the title from "Pending workloads in integration tests occasionally have wrong `QuotaReserved` condition"
+- 2025-11-10T13:29:08Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6559#issuecomment-3511661079)
+- 2025-11-10T13:29:10Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-12-10T14:19:34Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6559#issuecomment-3637311775)
+- 2025-12-10T14:19:36Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-10T14:19:34Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T14:28:31Z
+### 2025-12-10T14:28:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6559#issuecomment-3637353378)
 
 I think this is likely solved by this PR: https://github.com/kubernetes-sigs/kueue/issues/6789
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-10T14:28:37Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6559#issuecomment-3637353378):
-
->I think this is likely solved by this PR: https://github.com/kubernetes-sigs/kueue/issues/6789
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-10T14:28:36Z · @k8s-ci-robot closed this (completed)
+- 2025-12-10T14:28:37Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6559#issuecomment-3637353859)

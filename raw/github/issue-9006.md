@@ -1,31 +1,31 @@
-# Issue #9006: periodic-kueue-test-e2e-k8s-main-was  is failing
-
-**Summary**: periodic-kueue-test-e2e-k8s-main-was  is failing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9006
-
-**Last updated**: 2026-02-06T10:32:34Z
-
+---
+kind: issue
+number: 9006
+title: "periodic-kueue-test-e2e-k8s-main-was  is failing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9006"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-05T14:41:20Z
+updated: 2026-02-06T10:32:34Z
+closed: 2026-02-06T10:32:34Z
+labels: ["kind/bug", "kind/failing-test"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo"]
+mentioned: ["irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [36398]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-05T14:41:20Z
-- **Updated**: 2026-02-06T10:32:34Z
-- **Closed**: 2026-02-06T10:32:34Z
-- **Labels**: `kind/bug`, `kind/failing-test`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 3
+# Issue #9006: periodic-kueue-test-e2e-k8s-main-was  is failing
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 periodic-kueue-test-e2e-k8s-main-was is failing 
@@ -35,7 +35,6 @@ not failing
 https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-e2e-k8s-main-was
 **Anything else we need to know?**:
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-k8s-main-was/2019369300455854080
-
 
 ```
 Loading image 'us-central1-docker.pkg.dev/k8s-staging-images/kueue/kueue:v0.17.0-devel-71-g7210ffd8e' to cluster 'kind'
@@ -56,16 +55,24 @@ make: *** [Makefile-test.mk:307: run-test-e2e-k8s-main-was] Error 1
 + set +o xtrace
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-05T14:41:29Z
+- 2026-02-05T14:41:22Z · @mimowo labels: added `kind/bug`
+
+### 2026-02-05T14:41:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9006#issuecomment-3854114714)
 
 /kind failing-test
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-05T14:42:34Z
+- 2026-02-05T14:41:32Z · @k8s-ci-robot labels: added `kind/failing-test`
+
+### 2026-02-05T14:42:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9006#issuecomment-3854120765)
 
 cc @IrvingMg ptal
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-05T15:31:54Z
+### 2026-02-05T15:31:54Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9006#issuecomment-3854409782)
 
 /assign
+
+- 2026-02-05T15:31:56Z · @k8s-ci-robot assigned @IrvingMg
+- 2026-02-06T09:57:15Z · @IrvingMg referenced in kubernetes/test-infra PR [#36398](https://github.com/kubernetes/test-infra/pull/36398)
+- 2026-02-06T10:32:35Z · @k8s-ci-robot closed this (completed)

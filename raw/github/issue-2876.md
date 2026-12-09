@@ -1,33 +1,33 @@
-# Issue #2876: [Flaky test] Unit test for pkg/scheduler/preemption fails
-
-**Summary**: [Flaky test] Unit test for pkg/scheduler/preemption fails
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2876
-
-**Last updated**: 2024-08-26T15:23:54Z
-
+---
+kind: issue
+number: 2876
+title: "[Flaky test] Unit test for pkg/scheduler/preemption fails"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2876"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-08-22T08:47:37Z
+updated: 2024-08-26T15:23:54Z
+closed: 2024-08-26T15:23:54Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2888]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-08-22T08:47:37Z
-- **Updated**: 2024-08-26T15:23:54Z
-- **Closed**: 2024-08-26T15:23:54Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #2876: [Flaky test] Unit test for pkg/scheduler/preemption fails
 
 ## Description
 
 /kind flake
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Flaky unit test for `pkg/scheduler/preemption` `TestPreemption/preempt_newer_workloads_with_the_same_priority`.
@@ -60,8 +60,15 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-08-24T00:33:35Z
+- 2024-08-22T08:47:37Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-08-22T08:47:41Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-08-24T00:33:35Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2876#issuecomment-2307956981)
 
 /assign
+
+- 2024-08-24T00:33:38Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-08-24T00:51:05Z · @mbobrovskyi referenced in PR [#2888](https://github.com/kubernetes-sigs/kueue/pull/2888)
+- 2024-08-26T15:23:55Z · @k8s-ci-robot closed this (completed)

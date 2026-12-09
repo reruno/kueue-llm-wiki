@@ -1,23 +1,29 @@
-# Issue #3134: Dedicated documentation folder for running Jobs in MultiKueue
-
-**Summary**: Dedicated documentation folder for running Jobs in MultiKueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3134
-
-**Last updated**: 2024-11-15T11:05:10Z
-
+---
+kind: issue
+number: 3134
+title: "Dedicated documentation folder for running Jobs in MultiKueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3134"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-09-25T10:48:25Z
+updated: 2024-11-15T11:05:10Z
+closed: 2024-11-15T11:05:07Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo", "mszadkow", "mwielgus", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-09-25T10:48:25Z
-- **Updated**: 2024-11-15T11:05:10Z
-- **Closed**: 2024-11-15T11:05:07Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 10
+# Issue #3134: Dedicated documentation folder for running Jobs in MultiKueue
 
 ## Description
 
@@ -41,14 +47,20 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-25T10:48:41Z
+- 2024-09-25T10:48:25Z · @mimowo labels: added `kind/feature`
+
+### 2024-09-25T10:48:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2373738441)
 
 /assign @mszadkow 
 /cc @mwielgus @alculquicondor @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-25T17:23:02Z
+- 2024-09-25T10:48:44Z · @k8s-ci-robot assigned @mszadkow
+- 2024-09-25T10:48:49Z · @mimowo referenced in PR [#3126](https://github.com/kubernetes-sigs/kueue/pull/3126)
+- 2024-09-25T13:48:33Z · @mszadkow referenced in PR [#3135](https://github.com/kubernetes-sigs/kueue/pull/3135)
+
+### 2024-09-25T17:23:02Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2374716042)
 
 That sounds good to me. Is there any recommendation for the directory structure?
 I'm wondering if we can create 2 directories:
@@ -58,7 +70,7 @@ I'm wondering if we can create 2 directories:
 
 Any thoughts?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-26T07:00:05Z
+### 2024-09-26T07:00:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2376092101)
 
 >  Is there any recommendation for the directory structure?
 
@@ -68,7 +80,7 @@ I'm proposing in the PR review to just have "/Tasks/Run Workloads/Using MultiKue
 
 This could work, but it will mean one more level of nesting (click) to get to the most typical places (single jobs). Also, the MultiKueue folder may not be needed in the long run if we have full support for managedBy across all CRDs (one day).
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-26T15:27:41Z
+### 2024-09-26T15:27:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2377291762)
 
 > > Is there any recommendation for the directory structure?
 > 
@@ -76,40 +88,28 @@ This could work, but it will mean one more level of nesting (click) to get to th
 
 In that case, I would propose using the "/Tasks/Run Workloads/Job Dispatching to MultiCluter" since the "MultiKueue" is no generic term. It would be helpful to look for the page for the MultiCluster support.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-27T13:52:27Z
+### 2024-09-27T13:52:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2379338809)
 
 "Job Dispatching to MultiCluster" is fine for me, but how about "Multi-cluster Job dispatching"?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-27T13:54:56Z
+### 2024-09-27T13:54:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2379344009)
 
 > "Job Dispatching to MultiCluster" is fine for me, but how about "Multi-cluster Job dispatching"?
 
 SGTM I just wanted to say that using the generic term would be better.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-11-15T10:09:32Z
+### 2024-11-15T10:09:32Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2478471221)
 
 @mimowo what do you think is needed to close this issue?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-15T10:31:12Z
+### 2024-11-15T10:31:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2478511397)
 
 I think we are done.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-15T11:05:02Z
+### 2024-11-15T11:05:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2478572226)
 
 /close
 We can open another issue or directly a PR if something needs more care.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-15T11:05:08Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2478572226):
-
->/close
->We can open another issue or directly a PR if something needs more care.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-15T11:05:07Z · @k8s-ci-robot closed this (completed)
+- 2024-11-15T11:05:08Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3134#issuecomment-2478572415)

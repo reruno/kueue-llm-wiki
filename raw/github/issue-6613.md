@@ -1,31 +1,31 @@
-# Issue #6613: Kueueviz local queue workloads is using invalid field label
-
-**Summary**: Kueueviz local queue workloads is using invalid field label
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6613
-
-**Last updated**: 2026-05-15T07:08:30Z
-
+---
+kind: issue
+number: 6613
+title: "Kueueviz local queue workloads is using invalid field label"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6613"
+state: closed
+state_reason: completed
+author: "phoenix1712"
+author_association: NONE
+created: 2025-08-18T22:59:48Z
+updated: 2026-05-15T07:08:30Z
+closed: 2026-05-15T07:08:30Z
+labels: ["kind/bug", "area/dashboard"]
+milestone: null
+assignees: ["ManthanNimodiya"]
+participants: ["ManthanNimodiya", "mimowo", "phoenix1712", "tenzen-y"]
+mentioned: ["akram", "kannon92"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [11199]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@phoenix1712](https://github.com/phoenix1712)
-- **Created**: 2025-08-18T22:59:48Z
-- **Updated**: 2026-05-15T07:08:30Z
-- **Closed**: 2026-05-15T07:08:30Z
-- **Labels**: `kind/bug`, `area/dashboard`
-- **Assignees**: [@ManthanNimodiya](https://github.com/ManthanNimodiya)
-- **Comments**: 9
+# Issue #6613: Kueueviz local queue workloads is using invalid field label
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**: 
 Local Queue details page does not show workloads. The backend pod shows the following error: 
@@ -61,9 +61,11 @@ Code link for local queue workload list logic:  https://github.com/kubernetes-si
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@phoenix1712](https://github.com/phoenix1712) — 2025-08-18T23:16:41Z
+- 2025-08-18T22:59:49Z · @phoenix1712 labels: added `kind/bug`
+
+### 2025-08-18T23:16:41Z · @phoenix1712 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-3198693788)
 
 After updating Workload CRD to add
 ```
@@ -79,82 +81,38 @@ NAME                                             QUEUE            RESERVED IN   
 pytorchjob-leviathan-smoke-test-job-high-6ab50   q-testing-np-2   q-testing-np-2   True                  16s
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-19T18:56:09Z
+### 2025-08-19T18:56:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-3201873788)
 
 cc @akram @kannon92
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-19T18:56:17Z
+### 2025-08-19T18:56:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-3201874204)
 
 /area dashboard
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-17T19:35:14Z
+- 2025-08-19T18:56:20Z · @k8s-ci-robot labels: added `area/dashboard`
+- 2025-11-17T19:35:14Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-3543543975)
+- 2025-11-17T19:35:16Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-17T09:49:26Z
+### 2025-12-17T09:49:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-3664551502)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-17T10:16:36Z
+- 2025-12-17T09:49:28Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-03-17T10:16:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-4073829063)
+- 2026-03-17T10:16:39Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-16T10:47:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-4259412653)
+- 2026-04-16T10:47:53Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-16T10:47:51Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@ManthanNimodiya](https://github.com/ManthanNimodiya) — 2026-05-14T16:16:53Z
+### 2026-05-14T16:16:53Z · @ManthanNimodiya commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-4452484693)
 
 /remove-lifecycle rotten
 
-### Comment by [@ManthanNimodiya](https://github.com/ManthanNimodiya) — 2026-05-14T16:17:02Z
+- 2026-05-14T16:16:56Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2026-05-14T16:17:02Z · @ManthanNimodiya commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6613#issuecomment-4452485870)
 
 /assign
+
+- 2026-05-14T16:17:04Z · @k8s-ci-robot assigned @ManthanNimodiya
+- 2026-05-14T17:05:22Z · @ManthanNimodiya referenced in PR [#11199](https://github.com/kubernetes-sigs/kueue/pull/11199)
+- 2026-05-15T07:08:30Z · @k8s-ci-robot closed this (completed)

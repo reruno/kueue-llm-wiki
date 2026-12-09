@@ -1,23 +1,28 @@
-# Issue #8654: Support for Temporary Quota Overrides in ClusterQueue
-
-**Summary**: Support for Temporary Quota Overrides in ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8654
-
-**Last updated**: 2026-11-23T15:14:10Z
-
+---
+kind: issue
+number: 8654
+title: "Support for Temporary Quota Overrides in ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8654"
+state: open
+author: "saza-ku"
+author_association: NONE
+created: 2026-01-19T10:01:13Z
+updated: 2026-11-23T15:14:10Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm"]
+milestone: null
+assignees: []
+participants: ["7xuanlu", "Ladicle", "mimowo", "nikhilred2619", "saza-ku", "sohankunkerkar", "tenzen-y", "utam0k", "wafrelka"]
+mentioned: ["gabesaba", "mimowo", "mwielgus", "mwysokin", "saza-ku", "sohankunkerkar", "tenzen-y", "utam0k", "wafrelka"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 4
+comments: 31
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@saza-ku](https://github.com/saza-ku)
-- **Created**: 2026-01-19T10:01:13Z
-- **Updated**: 2026-11-23T15:14:10Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`
-- **Assignees**: _none_
-- **Comments**: 31
+# Issue #8654: Support for Temporary Quota Overrides in ClusterQueue
 
 ## Description
 
@@ -67,17 +72,21 @@ This enhancement requires the following artifacts:
 - [x] API change
 - [x] Docs update
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T10:03:12Z
+- 2026-01-19T10:01:15Z · @saza-ku labels: added `kind/feature`
+
+### 2026-01-19T10:03:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3767474448)
 
 cc @mwielgus
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:24:02Z
+### 2026-01-19T16:24:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3769198523)
 
 /priority important-longterm
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-20T14:54:07Z
+- 2026-01-19T16:24:04Z · @k8s-ci-robot labels: added `priority/important-longterm`
+
+### 2026-01-20T14:54:07Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3773283770)
 
 Interesting use case! thanks for sharing. I have a few questions to better understand the intent:
 
@@ -89,7 +98,7 @@ Interesting use case! thanks for sharing. I have a few questions to better under
 
 I’m also curious about the overall design direction here like are you leaning toward an inline ClusterQueue field or introducing a new CRD?
 
-### Comment by [@utam0k](https://github.com/utam0k) — 2026-01-20T22:42:18Z
+### 2026-01-20T22:42:18Z · @utam0k commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3775295986)
 
 Hi, I'm working on this with him. Thanks for your comment!
 
@@ -109,7 +118,7 @@ I actually looked into that first. The problem is that when you're using GitOps,
 
 I'm leaning toward a new CRD, but I'm open to suggestions. I'd like to nail down the exact requirements first and then go with whatever option makes the most sense.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-22T02:25:04Z
+### 2026-01-22T02:25:04Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3782148013)
 
 >We haven't fully ironed out the details yet. For our specific use case, either way is fine. That said, since ClusterQueue updates don't trigger preemption as of now, it's probably simplest to just stick with that behavior for the implementation.
 
@@ -119,7 +128,7 @@ Sticking with current behavior (no preemption on CQ updates) makes sense as a st
 
 IIUC, the DRS calculation adapts correctly whether you're overriding `borrowingLimit`, `lendingLimit`, or `nominalQuota`. No need to make them mutually exclusive. One design clarification worth clarifying: what does "temporarily increase quota" mean operationally?
 
-### Comment by [@utam0k](https://github.com/utam0k) — 2026-01-22T12:07:16Z
+### 2026-01-22T12:07:16Z · @utam0k commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3784049814)
 
 @sohankunkerkar Thanks for the comment.
 
@@ -129,18 +138,18 @@ I believe the details should be discussed further in the KEP. Currently, my assu
 
 To give you a use case, imagine a multi-tenant Kubernetes cluster. A tenant might need to temporarily occupy a large amount of resources for a specific period, such as for a paper submission deadline. In this scenario, the tenant admin would create a PR with the `TemporaryQuotaOverride` manifest in a GitOps repository. The cluster admin then approves and merges the PR to apply the changes to production.
 
-### Comment by [@saza-ku](https://github.com/saza-ku) — 2026-01-26T03:01:22Z
+### 2026-01-26T03:01:22Z · @saza-ku commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3797709105)
 
 @sohankunkerkar Thanks for your comments!
 
 If this feature seems worth thoroughly discussing, I'd like to propose it as a KEP for more detailed discussion. Or should we first refine the more detailed requirements before proceeding?
 
-### Comment by [@saza-ku](https://github.com/saza-ku) — 2026-01-26T05:42:43Z
+### 2026-01-26T05:42:43Z · @saza-ku commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3797976906)
 
 @mwielgus @mimowo
 Would it be fine to start drafting a KEP for this proposal? We'd like to formalize the discussion and gather feedback on the design through the KEP process.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T08:03:22Z
+### 2026-01-26T08:03:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3798316605)
 
 Thank you for the discussion / proposal. I think this is quite interesting and certainly important. One use-case we know is running "hero". They are run rarely, and it is tricky to set quota in such a way that it fits both small BAU workloads, and the hero workloads.
 
@@ -150,11 +159,11 @@ Wdyt? Is running "hero" workloads your use case too? Or more generally, would su
 
 cc @gabesaba @tenzen-y @mwysokin
 
-### Comment by [@utam0k](https://github.com/utam0k) — 2026-01-27T12:18:12Z
+### 2026-01-27T12:18:12Z · @utam0k commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3804903588)
 
 @mimowo Thanks for your comment. Interesting. I'm not sure about the "hero" you suggested, but what if 100 (or more) tenants need a temporary quota? Will all tenants use the same hero?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T15:27:17Z
+### 2026-01-27T15:27:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3805855118)
 
 I opened the dedicated issue for the "hero" workload issue: https://github.com/kubernetes-sigs/kueue/issues/8826
 
@@ -164,7 +173,7 @@ Yeah, "hero" ClusterQueue may not be best fit here, it just sounded to me simila
 
 What is the main use case for the `TemporaryQuotaOverrides`?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-27T17:48:03Z
+### 2026-01-27T17:48:03Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3806607373)
 
 > I opened the dedicated issue for the "hero" workload issue: [#8826](https://github.com/kubernetes-sigs/kueue/issues/8826)
 > 
@@ -187,7 +196,10 @@ If my understanding is correct, I'm curious about the reason why @saza-ku and @u
 
 The Jobs came from highly prioritized projects (tenants), which are accommodated by (b), and if they want to oversubscribe the (b) quotas, they can borrow quotas from (a) automatically. Once the highly prioritized projects are finished, the cluster admins will remove nominal quotas from (b), then users always borrow from (a).
 
-### Comment by [@Ladicle](https://github.com/Ladicle) — 2026-01-29T15:27:04Z
+- 2026-01-27T18:04:24Z · @tenzen-y referenced in issue [#8826](https://github.com/kubernetes-sigs/kueue/issues/8826)
+- 2026-01-29T10:08:26Z · @mimowo referenced in issue [#8869](https://github.com/kubernetes-sigs/kueue/issues/8869)
+
+### 2026-01-29T15:27:04Z · @Ladicle commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3818402766)
 
 Thank you for mentioning in #8869!
 Let me share a bit more context.
@@ -204,7 +216,9 @@ If `ResourceQuotaLease` could allow us to temporarily assign available resources
 
 Regarding https://github.com/kubernetes-sigs/kueue/issues/8522, this aims to ensure fairness for the `shared` CQ. In contrast, this proposal targets projects that occasionally need a temporary "high-priority" status.
 
-### Comment by [@saza-ku](https://github.com/saza-ku) — 2026-02-18T09:00:56Z
+- 2026-02-06T16:26:00Z · @mimowo referenced in PR [#8864](https://github.com/kubernetes-sigs/kueue/pull/8864)
+
+### 2026-02-18T09:00:56Z · @saza-ku commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-3919538806)
 
 Let me clarify the background context and the specific use case we are addressing.
 
@@ -217,77 +231,44 @@ We strictly limit the Project CQs' borrowing capabilities during normal operatio
 
 I believe this new mechanism is necessary because other concepts, such as Uber Cluster Queues (https://github.com/kubernetes-sigs/kueue/pull/8864) or ResourceQuotaLease (https://github.com/kubernetes-sigs/kueue/issues/8869), address different problems and do not meet our specific requirements.
 
-
 | | |
 | :---: | :---: |
 |<img width="960" height="540" alt="Image" src="https://github.com/user-attachments/assets/32262a34-1155-4a6b-9508-66730663dd60" />|<img width="960" height="540" alt="Image" src="https://github.com/user-attachments/assets/d7eb42ba-d1fc-462e-939c-d551ae4a47be" />|
 |<img width="960" height="540" alt="Image" src="https://github.com/user-attachments/assets/05b6e01c-bd24-4774-8b92-68de9a4e4484" />|<img width="960" height="540" alt="Image" src="https://github.com/user-attachments/assets/c35f326b-9a87-496a-a060-982a54572baa" />|
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-19T09:50:52Z
+- 2026-05-19T09:50:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4486547237)
+- 2026-05-19T09:50:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-18T10:20:31Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4740953085)
+- 2026-06-18T10:20:34Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-18T10:20:31Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-18T10:36:42Z
+### 2026-06-18T10:36:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4741097753)
 
 /remove-lifecycle rotten
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-06-19T13:42:20Z
+- 2026-06-18T10:36:44Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-06-19T13:38:39Z · @mimowo referenced in issue [#12382](https://github.com/kubernetes-sigs/kueue/issues/12382)
+
+### 2026-06-19T13:42:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4752079199)
 
 This touches the more generic problem of an API which will work across multiple use cases. I opened the umbrella issue to come up with a consistent API: https://github.com/kubernetes-sigs/kueue/issues/12382
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-02T15:55:32Z
+### 2026-07-02T15:55:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4867684748)
 
 Hi folks, ptal and provide feedback to the doc https://docs.google.com/document/d/1hNLLHU3vssn1RlxX-iWCusZESiC5UmjiwgTONTpZqh0. Specifically I'm wondering that if we add the LocalCapacitySlice, then the priority of time-based quota adjustments is decreased, wdyt?
 
-### Comment by [@wafrelka](https://github.com/wafrelka) — 2026-07-07T09:00:33Z
+### 2026-07-07T09:00:33Z · @wafrelka commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4902034711)
 
 @mimowo The doc seems to be inaccessible. Could you give me access to it?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-07T09:04:43Z
+### 2026-07-07T09:04:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4902073468)
 
 The doc access is shared with the [wg-batch](https://github.com/kubernetes/community/tree/main/wg-batch), so please sign up to the group there - or request the access - I will approve such cases one by one.
 
-### Comment by [@wafrelka](https://github.com/wafrelka) — 2026-07-07T09:08:12Z
+### 2026-07-07T09:08:12Z · @wafrelka commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4902102958)
 
 My apologies, I wasn't aware of that. Thank you for the information.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-07-08T07:27:39Z
+### 2026-07-08T07:27:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4912402231)
 
 Hi folks, @saza-ku, @wafrelka, @utam0k in particular, qq:
 
@@ -295,7 +276,7 @@ Hi folks, @saza-ku, @wafrelka, @utam0k in particular, qq:
 
 if we implement the Node-based capacity provider as currently planned in DQO: https://github.com/kubernetes-sigs/kueue/issues/12382, do you then still have use cases for "temporary quota overrides" based on fixed datetimes? I expect one use case about reservation which creates nodes may go away because it will be covered by the node capacity scraper.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-07-08T07:31:38Z
+### 2026-07-08T07:31:38Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-4912429893)
 
 > Hi folks, [@saza-ku](https://github.com/saza-ku), [@wafrelka](https://github.com/wafrelka), [@utam0k](https://github.com/utam0k) in particular, qq:
 > 
@@ -305,49 +286,36 @@ if we implement the Node-based capacity provider as currently planned in DQO: ht
 
 Our cluster is almost fixed-size (no autoscaling), which means temporary quotas are not tied to the number of Nodes. So, we still have the fixed-datetimes scenarios.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-22T05:10:29Z
+- 2026-08-10T09:21:26Z · @mimowo referenced in PR [#14104](https://github.com/kubernetes-sigs/kueue/pull/14104)
+- 2026-10-22T05:10:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-6333249081)
+- 2026-10-22T05:10:31Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-04T23:55:04Z · @7xuanlu referenced in PR [#18111](https://github.com/kubernetes-sigs/kueue/pull/18111)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@7xuanlu](https://github.com/7xuanlu) — 2026-11-10T20:16:58Z
+### 2026-11-10T20:16:58Z · @7xuanlu commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-6778212581)
 
 @saza-ku @utam0k #18111 adds an end time (`validUntil`) to DQO effective quota. After it passes, Kueue goes back to the spec quota. Would that work for your temporary quota case?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-11-20T16:15:51Z
+### 2026-11-20T16:15:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-7044512225)
 
 > [@saza-ku](https://github.com/saza-ku) [@utam0k](https://github.com/utam0k) [#18111](https://github.com/kubernetes-sigs/kueue/pull/18111) adds an end time (`validUntil`) to DQO effective quota. After it passes, Kueue goes back to the spec quota. Would that work for your temporary quota case?
 
 We discussed it in KEP PR, and decided #18111 is not proper approach for this requirement. This use case needs to provide calendar-based capacity report and update mechanism.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-20T17:31:06Z
+### 2026-11-20T17:31:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-7046199425)
 
 Yes, that approach wouldn't allow for composing capacity from multiple CapacityProviders, so we need the solution at the CapacityProvider level
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-11-20T18:49:22Z
+### 2026-11-20T18:49:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-7047880137)
 
 In the upcoming v0.21 version, we finally get LocalCapacityProvider and MultiKueueCapacityProvider implementations. So, we can revisit here and move it forward in the next v0.22 release cycle I believe.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-11-20T18:49:33Z
+### 2026-11-20T18:49:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-7047883837)
 
 /remove-lifecycle stale
 
-### Comment by [@nikhilred2619](https://github.com/nikhilred2619) — 2026-11-23T15:14:10Z
+- 2026-11-20T18:49:36Z · @kubernetes-prow labels: removed `lifecycle/stale`
+
+### 2026-11-23T15:14:10Z · @nikhilred2619 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8654#issuecomment-7105244107)
 
 Hi @saza-ku, @tenzen-y, and Kueue maintainers,
 

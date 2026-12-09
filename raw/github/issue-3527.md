@@ -1,23 +1,29 @@
-# Issue #3527: Imprecise log line: LocalQueue for workload didn't exist
-
-**Summary**: Imprecise log line: LocalQueue for workload didn't exist
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3527
-
-**Last updated**: 2024-12-13T09:56:27Z
-
+---
+kind: issue
+number: 3527
+title: "Imprecise log line: LocalQueue for workload didn't exist"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3527"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2024-11-13T14:58:49Z
+updated: 2024-12-13T09:56:27Z
+closed: 2024-12-13T09:56:27Z
+labels: ["kind/bug", "good first issue", "help wanted", "kind/cleanup"]
+milestone: null
+assignees: ["7h3-3mp7y-m4n"]
+participants: ["7h3-3mp7y-m4n", "gabesaba", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3605]
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2024-11-13T14:58:49Z
-- **Updated**: 2024-12-13T09:56:27Z
-- **Closed**: 2024-12-13T09:56:27Z
-- **Labels**: `kind/bug`, `good first issue`, `help wanted`, `kind/cleanup`
-- **Assignees**: [@7h3-3mp7y-m4n](https://github.com/7h3-3mp7y-m4n)
-- **Comments**: 5
+# Issue #3527: Imprecise log line: LocalQueue for workload didn't exist
 
 ## Description
 
@@ -35,52 +41,34 @@ We should differentiate whether the ClusterQueue or LocalQueue is missing in the
 **Why is this needed**:
 To assist with future debugging, and to make our logging more precise.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-20T08:28:56Z
+- 2024-11-13T14:58:49Z · @gabesaba labels: added `kind/cleanup`
+
+### 2024-11-20T08:28:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3527#issuecomment-2487876091)
 
 it seems like
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-20T08:28:58Z
+- 2024-11-20T08:28:58Z · @k8s-ci-robot (bot): @mimowo: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any c… · [link](https://github.com/kubernetes-sigs/kueue/issues/3527#issuecomment-2487876178)
+- 2024-11-20T08:28:59Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@mimowo: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3527):
-
->it seems like
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@7h3-3mp7y-m4n](https://github.com/7h3-3mp7y-m4n) — 2024-11-20T19:33:37Z
+### 2024-11-20T19:33:37Z · @7h3-3mp7y-m4n commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3527#issuecomment-2489393999)
 
 I'll pick it up :)
 
-### Comment by [@7h3-3mp7y-m4n](https://github.com/7h3-3mp7y-m4n) — 2024-11-20T20:27:47Z
+- 2024-11-20T20:27:10Z · @7h3-3mp7y-m4n referenced in PR [#3605](https://github.com/kubernetes-sigs/kueue/pull/3605)
+
+### 2024-11-20T20:27:47Z · @7h3-3mp7y-m4n commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3527#issuecomment-2489483069)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-13T09:30:33Z
+- 2024-11-20T20:27:49Z · @k8s-ci-robot assigned @7h3-3mp7y-m4n
+
+### 2024-12-13T09:30:33Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3527#issuecomment-2540982156)
 
 /kind bug
 because the logs are not just not precise - they are misleading - as pointed out in the description the message `LocalQueue for workload didn't exist or not active; ignored for now` can be logged when ClusterQueue does not exist.
+
+- 2024-12-13T09:30:35Z · @k8s-ci-robot labels: added `kind/bug`
+- 2024-12-13T09:56:27Z · @k8s-ci-robot closed this (completed)

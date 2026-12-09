@@ -1,26 +1,31 @@
-# Issue #8824: [flaky test] Pod controller interacting with scheduler Should schedule pod groups as they fit in their ClusterQueue
-
-**Summary**: [flaky test] Pod controller interacting with scheduler Should schedule pod groups as they fit in their ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8824
-
-**Last updated**: 2026-04-17T16:35:48Z
-
+---
+kind: issue
+number: 8824
+title: "[flaky test] Pod controller interacting with scheduler Should schedule pod groups as they fit in their ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8824"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-27T15:01:41Z
+updated: 2026-04-17T16:35:48Z
+closed: 2026-04-17T16:35:47Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "Piyushkhobragade"]
+mentioned: ["gabesaba", "kshalot", "ladicle", "mbobrovskyi", "pbundyra", "singularity23x0", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-27T15:01:41Z
-- **Updated**: 2026-04-17T16:35:48Z
-- **Closed**: 2026-04-17T16:35:47Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #8824: [flaky test] Pod controller interacting with scheduler Should schedule pod groups as they fit in their ClusterQueue
 
 ## Description
-
 
 **Which test is flaking?**:
 Pod controller interacting with scheduler Should schedule pod groups as they fit in their ClusterQueue
@@ -60,13 +65,17 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/c
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T15:02:14Z
+- 2026-01-27T15:01:42Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-01-27T15:02:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-3805718706)
 
 cc @sohankunkerkar @mbobrovskyi let me know if you have some ideas
 
-### Comment by [@Piyushkhobragade](https://github.com/Piyushkhobragade) — 2026-01-30T05:52:25Z
+- 2026-01-30T05:50:44Z · @Piyushkhobragade referenced in PR [#8884](https://github.com/kubernetes-sigs/kueue/pull/8884)
+
+### 2026-01-30T05:52:25Z · @Piyushkhobragade commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-3821997814)
 
 Opened a PR that fixes the flake by making topology gate removal deterministic.
 The pod controller was relying on PodSetInfo history, which can be stale under
@@ -74,15 +83,22 @@ certain reconciliation orders and leave pods gated indefinitely.
 
 Fixes #8824
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-04-09T05:31:52Z
+- 2026-03-16T10:50:41Z · @mbobrovskyi referenced in PR [#9887](https://github.com/kubernetes-sigs/kueue/pull/9887)
+- 2026-04-09T05:31:49Z · @mbobrovskyi referenced in PR [#10322](https://github.com/kubernetes-sigs/kueue/pull/10322)
+
+### 2026-04-09T05:31:52Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-4211664131)
 
 One more https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/10322/pull-kueue-test-integration-extended-main/2041798840230612992.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-15T09:29:02Z
+- 2026-04-15T09:28:51Z · @mimowo referenced in PR [#10458](https://github.com/kubernetes-sigs/kueue/pull/10458)
+
+### 2026-04-15T09:29:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-4250885521)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/10458/pull-kueue-test-integration-baseline-release-0-17/2044036726346747904
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-17T16:29:05Z
+- 2026-04-15T09:31:15Z · @mimowo referenced in issue [#10305](https://github.com/kubernetes-sigs/kueue/issues/10305)
+
+### 2026-04-17T16:29:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-4269679839)
 
 Ohhhh, I have analyzed the logs here based on https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/10458/pull-kueue-test-integration-baseline-release-0-17/2044036726346747904 and clearly the issue is with test isolation. 
 
@@ -98,7 +114,7 @@ However, this test was running the commit 6b639b71339478add6a7500606513ca1dda13e
 
 So, I think this interaction between tests is not fixed with the revert. Uff.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-17T16:33:30Z
+### 2026-04-17T16:33:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-4269703270)
 
 Following up, because the test is using BestEffortFIFO, and the first scheduling attempt failed, due to the leaked workload usage, then there was no event that would trigger re-scheduling of the new workload.
 
@@ -106,27 +122,12 @@ One could say this is of low priority because on a production system the inflow 
 
 cc @kshalot @Singularity23x0 @gabesaba @tenzen-y @PBundyra @Ladicle
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-04-17T16:35:42Z
+### 2026-04-17T16:35:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-4269714322)
 
 Finally, notably the test only was reported as flaky in 0.17 and main branches, never in 0.16 which also increases the confidence that it started with https://github.com/kubernetes-sigs/kueue/pull/8655. 
 
 Let me close as I believe now the issue is fixed. We can re-open or create another one if I missed something and I'm wrong.
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-04-17T16:35:48Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-4269714322):
-
->Finally, notably the test only was reported as flaky in 0.17 and main branches, never in 0.16 which also increases the confidence that it started with https://github.com/kubernetes-sigs/kueue/pull/8655. 
->
->Let me close as I believe now the issue is fixed. We can re-open or create another one if I missed something and I'm wrong.
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-04-17T16:35:47Z · @k8s-ci-robot closed this (completed)
+- 2026-04-17T16:35:48Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8824#issuecomment-4269714826)

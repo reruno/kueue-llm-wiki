@@ -1,23 +1,29 @@
-# Issue #4027: Integration tests fail after upgrade to 1.32
-
-**Summary**: Integration tests fail after upgrade to 1.32
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4027
-
-**Last updated**: 2025-01-22T12:00:38Z
-
+---
+kind: issue
+number: 4027
+title: "Integration tests fail after upgrade to 1.32"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4027"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-01-21T08:14:25Z
+updated: 2025-01-22T12:00:38Z
+closed: 2025-01-22T12:00:38Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4029]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-01-21T08:14:25Z
-- **Updated**: 2025-01-22T12:00:38Z
-- **Closed**: 2025-01-22T12:00:38Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #4027: Integration tests fail after upgrade to 1.32
 
 ## Description
 
@@ -130,12 +136,18 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/controller/
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-21T08:15:48Z
+- 2025-01-21T08:14:25Z · @mimowo labels: added `kind/bug`
+
+### 2025-01-21T08:15:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4027#issuecomment-2603928967)
 
 cc @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-01-21T08:55:38Z
+### 2025-01-21T08:55:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4027#issuecomment-2604026267)
 
 /assign
+
+- 2025-01-21T08:55:41Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-01-21T08:58:38Z · @mbobrovskyi referenced in PR [#4029](https://github.com/kubernetes-sigs/kueue/pull/4029)
+- 2025-01-22T12:00:38Z · @k8s-ci-robot closed this (completed)

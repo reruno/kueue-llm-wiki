@@ -1,31 +1,31 @@
-# Issue #6789: Race Condition Prevents Workload from Reflecting Inadmissible Status
-
-**Summary**: Race Condition Prevents Workload from Reflecting Inadmissible Status
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6789
-
-**Last updated**: 2025-11-25T07:56:37Z
-
+---
+kind: issue
+number: 6789
+title: "Race Condition Prevents Workload from Reflecting Inadmissible Status"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6789"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-09-11T04:24:53Z
+updated: 2025-11-25T07:56:37Z
+closed: 2025-11-25T07:56:37Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["amy", "ichekrygin", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["ichekrygin", "mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7845]
+reactions: 1
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-09-11T04:24:53Z
-- **Updated**: 2025-11-25T07:56:37Z
-- **Closed**: 2025-11-25T07:56:37Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 9
+# Issue #6789: Race Condition Prevents Workload from Reflecting Inadmissible Status
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**
 
@@ -53,7 +53,7 @@ When the scheduler fails to patch the admission status, it merely [logs the erro
 
 This results in workloads appearing pending without any `Inadmissible` condition, even though their scheduling failure is known and logged.
 
-### **How to reproduce it (as minimally and precisely as possible)**
+#### **How to reproduce it (as minimally and precisely as possible)**
 
 I encountered this issue in a MultiKueue setup, though I do not believe it is exclusive to MultiKueue.
 
@@ -71,7 +71,7 @@ I encountered this issue in a MultiKueue setup, though I do not believe it is ex
 
 In this setup, I can reproduce the issue with a frequency > 50%.
 
-### **Environment**
+#### **Environment**
 
 * **Kubernetes version** (use `kubectl version`):
 * **Kueue version** (use `git describe --tags --dirty --always`):
@@ -81,18 +81,20 @@ In this setup, I can reproduce the issue with a frequency > 50%.
 * **Install tools**:
 * **Others**:
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-25T02:32:49Z
+- 2025-09-11T04:24:55Z · @ichekrygin labels: added `kind/bug`
+
+### 2025-09-25T02:32:49Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3331521423)
 
 /cc
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-25T02:52:35Z
+### 2025-09-25T02:52:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3331671021)
 
 Yes, this is a typical race condition. After we switch from SSA operation to PATCH operation, Kueue will face this race error more and more.
 So, we are planning to implement retry mechanism for PATCH operation https://github.com/kubernetes-sigs/kueue/issues/6992
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-25T04:13:25Z
+### 2025-09-25T04:13:25Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3332041412)
 
 We should be mindful that not all failures are recoverable. In the case of a race condition, if we apply a patch with *strict* validation and the object is stale (has an older resource version), that patch will **never** succeed unless we either:
 
@@ -101,7 +103,7 @@ We should be mindful that not all failures are recoverable. In the case of a rac
 
 Both approaches come with potential drawbacks.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-25T04:19:38Z
+### 2025-09-25T04:19:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3332067593)
 
 > We should be mindful that not all failures are recoverable. In the case of a race condition, if we apply a patch with _strict_ validation and the object is stale (has an older resource version), that patch will **never** succeed unless we either:
 > 
@@ -112,9 +114,9 @@ Both approaches come with potential drawbacks.
 
 Yes, that's right. So, I proposed to retry PATCH only when Conflict errors happen.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-25T04:22:39Z
+### 2025-09-25T04:22:39Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3332080426)
 
- I’m not sure a retry mechanism on its own would address **conflict** errors.
+I’m not sure a retry mechanism on its own would address **conflict** errors.
 
 Conflicts usually look like this:
 
@@ -128,7 +130,7 @@ Another option could be to use a non-strict patch (ignoring `resourceVersion`), 
 
 So while retries can definitely help with transient issues (timeouts, connection hiccups, etc.), conflicts may need a slightly different approach that involves refreshing the object first.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-25T04:37:10Z
+### 2025-09-25T04:37:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3332109717)
 
 @ichekrygin Sorry for your confusion. My `retry` semantic is 
 
@@ -137,11 +139,11 @@ So while retries can definitely help with transient issues (timeouts, connection
 
 https://github.com/kubernetes/client-go/blob/master/util/retry/util.go could hope to understand what we are planning.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-09-25T04:38:51Z
+### 2025-09-25T04:38:51Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3332112587)
 
 Yep, I missed the "re-obtain" part. Makes sense.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T11:50:11Z
+### 2025-11-13T11:50:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3527447384)
 
 /assign @mbobrovskyi 
 Who is already working on the patch retry mechanism I can see under https://github.com/kubernetes-sigs/kueue/issues/6992
@@ -152,8 +154,14 @@ I think to solve this issue we could use `WithLooseOnApply`.
 
 For Patch we can continue on the re-obtain and retry mechanism
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T11:54:52Z
+- 2025-11-13T11:50:13Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-11-13T11:54:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6789#issuecomment-3527463094)
 
 Also note that there is no guarantee that the condition "`QuotaReserved: False" is set by kueue scheduler anyway. It is only set for the workload in the head of the queue. 
 
 However, if you have a long queue of workloads then it is not going to be tagged with the condition for long. We could consider also setting `QueueReserved: False, Reason: Queued` set by workload_controller, but this means an extra request per workload, but IIUC this is not requested here.
+
+- 2025-11-24T11:34:58Z · @mbobrovskyi referenced in PR [#7845](https://github.com/kubernetes-sigs/kueue/pull/7845)
+- 2025-11-25T07:56:37Z · @k8s-ci-robot closed this (completed)
+- 2025-12-10T14:28:32Z · @mimowo referenced in issue [#6559](https://github.com/kubernetes-sigs/kueue/issues/6559)

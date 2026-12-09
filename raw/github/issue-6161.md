@@ -1,23 +1,29 @@
-# Issue #6161: [flaky integration test] Job with elastic jobs via workload-slices support when ElasticJobsViaWorkloadSlices is enabled when Job is opted in Should support job scale-down and scale-up
-
-**Summary**: [flaky integration test] Job with elastic jobs via workload-slices support when ElasticJobsViaWorkloadSlices is enabled when Job is opted in Should support job scale-down and scale-up
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6161
-
-**Last updated**: 2025-07-28T14:44:31Z
-
+---
+kind: issue
+number: 6161
+title: "[flaky integration test] Job with elastic jobs via workload-slices support when ElasticJobsViaWorkloadSlices is enabled when Job is opted in Should support job scale-down and scale-up"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6161"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-24T08:43:06Z
+updated: 2025-07-28T14:44:31Z
+closed: 2025-07-28T14:44:31Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["ichekrygin", "mimowo"]
+mentioned: ["ichekrygin", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6203]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-24T08:43:06Z
-- **Updated**: 2025-07-28T14:44:31Z
-- **Closed**: 2025-07-28T14:44:31Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 11
+# Issue #6161: [flaky integration test] Job with elastic jobs via workload-slices support when ElasticJobsViaWorkloadSlices is enabled when Job is opted in Should support job scale-down and scale-up
 
 ## Description
 
@@ -67,17 +73,20 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-24T08:43:18Z
+- 2025-07-24T08:43:07Z · @mimowo labels: added `kind/bug`
+- 2025-07-24T08:43:09Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-07-24T08:43:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3112587594)
 
 cc @ichekrygin
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-24T17:00:04Z
+### 2025-07-24T17:00:04Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3114197783)
 
 After a successful verification run locally, I suspect that the `10s` timeout may not be large enough for this functionality. WDYT? I can create a PR to bump it up to say `30s`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-24T17:09:51Z
+### 2025-07-24T17:09:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3114225829)
 
 Can you run locally in a loop? Maybe it fails something like 1% of the times? 
 
@@ -91,7 +100,7 @@ for i  := range 100 {
 
 sure if we cannot repro just by looking it is likely due to timeout, in that case I would just use the LongTimeout=45s. Sometimes the machines on CI are loaded and admission may take time
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-24T19:19:19Z
+### 2025-07-24T19:19:19Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3114612356)
 
 > What I usually do is somthing like
 > 
@@ -100,7 +109,7 @@ sure if we cannot repro just by looking it is likely due to timeout, in that cas
 
 The failure rate with ^ is 3%, e.g., (3 failures out of 100 runs). I still think this is due to some environmental issues that result in a delay triggering the timeout failure.
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-25T00:02:52Z
+### 2025-07-25T00:02:52Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3115366247)
 
 So... I am digging into an integration test failure, and I am a bit stuck.
 It appears that the **ClusterQueue** does not always record workload removal, which results in incorrect flavor utilization.
@@ -123,7 +132,7 @@ The issue I see is: if the **"old" workload slice** transitions to `Finished` an
 
 ---
 
-### **Observed State**
+#### **Observed State**
 
 When dumping the ClusterQueue status in the integration test assertion (when this issue occurs), I see:
 
@@ -142,7 +151,7 @@ cluster queue is retrieved {
 
 ---
 
-### **Logs to Confirm Behavior**
+#### **Logs to Confirm Behavior**
 
 To verify `updateWorkloadUsage` was called for a **de-admitted** workload, I added the following log statements:
 
@@ -193,7 +202,6 @@ log.V(1).Info("admitted count", "new", c.admittedWorkloadsCount)
 	 "status": "finished", "prevStatus": "admitted", "clusterQueue": "default", "op": -1, "new": 1}
 ```
 
-
 The skipped subtraction is what causes the admitted workload count and flavor utilization to be off.
 
 This manifests later when processing the **new slice**:
@@ -220,7 +228,7 @@ if admitted {
 }
 ```
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-25T01:01:20Z
+### 2025-07-25T01:01:20Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3115452183)
 
 Just for the record, 
 
@@ -241,7 +249,7 @@ FAIL! -- 27 Passed | 1 Failed | 0 Pending | 0 Skipped
 ```
 an possibly others.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-25T11:46:25Z
+### 2025-07-25T11:46:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3117490165)
 
 > If I understand this correctly, we only update flavor usage and increment or, more importantly, decrement c.admittedWorkloadsCount if and only if the workload is admitted.
 > Is that the intended behavior?
@@ -252,7 +260,7 @@ The intention of the code is to discriminate if the deleted workload was admitte
 
 I'm actually surprised the Admitted condition would be reset in the process. Could you log all conditions which are on a workload when the test fails, and when we handle the delete in updateWorkloadUsage?
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-25T16:53:34Z
+### 2025-07-25T16:53:34Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3119451499)
 
 After adding additional log messages (per @mimowo suggestion), I now have a better understanding of what’s happening.
 
@@ -350,7 +358,7 @@ Here are the corresponding outputs from the log messages:
 
 From this, it appears that by the time `updateWorkloadUsage` is called, the workload’s status conditions have not yet fully propagated. This leads to stale or partial state being used to update resource usage in the ClusterQueue, resulting in inconsistent accounting.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-25T17:52:11Z
+### 2025-07-25T17:52:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3119788332)
 
 This is very interesting, so it seems a bit of a corner case which is unlikely in practice where the Job is resized immediately after admission before the Admitted condition is observed by scheduler, but already observed by the test code.
 
@@ -358,12 +366,16 @@ I'm not worried about this as for alpha feature, but I'm wondering it may be unc
 
 We should continue investigating. I will try to book time next week as well.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-25T17:56:49Z
+### 2025-07-25T17:56:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3119808887)
 
 iiiuc if the test failures become annoying as too frequent we can just plumb them temporarily by injecting time.Sleep 200ms after admission. However, I don't think they are that frequent yet, let's observe and maybe we can fix properly
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-07-25T18:38:24Z
+### 2025-07-25T18:38:24Z · @ichekrygin commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6161#issuecomment-3119943013)
 
 > temporarily by injecting time.Sleep 200ms
 
 My thoughts as well. That said, I want to dig a little deeper into this to understand why it is happening.
+
+- 2025-07-26T19:46:28Z · @ichekrygin referenced in PR [#6194](https://github.com/kubernetes-sigs/kueue/pull/6194)
+- 2025-07-28T11:39:23Z · @mimowo referenced in PR [#6203](https://github.com/kubernetes-sigs/kueue/pull/6203)
+- 2025-07-28T14:44:31Z · @k8s-ci-robot closed this (completed)

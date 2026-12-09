@@ -1,31 +1,31 @@
-# Issue #3212: Flaky test: Scheduler with WaitForPodsReady Suite
-
-**Summary**: Flaky test: Scheduler with WaitForPodsReady Suite
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3212
-
-**Last updated**: 2024-10-17T06:37:04Z
-
+---
+kind: issue
+number: 3212
+title: "Flaky test: Scheduler with WaitForPodsReady Suite"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3212"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-10-10T07:45:33Z
+updated: 2024-10-17T06:37:04Z
+closed: 2024-10-17T06:37:04Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["irvingmg", "mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3248]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-10-10T07:45:33Z
-- **Updated**: 2024-10-17T06:37:04Z
-- **Closed**: 2024-10-17T06:37:04Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 5
+# Issue #3212: Flaky test: Scheduler with WaitForPodsReady Suite
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -69,24 +69,37 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-10T07:45:41Z
+- 2024-10-10T07:45:33Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-10-10T07:45:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3212#issuecomment-2404329033)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-11T11:21:20Z
+- 2024-10-10T07:45:43Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-10-11T11:21:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3212#issuecomment-2407202562)
 
 /cc @IrvingMg @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-11T11:33:56Z
+### 2024-10-11T11:33:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3212#issuecomment-2407222125)
 
 /assign
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-10-11T15:48:05Z
+- 2024-10-11T11:33:57Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2024-10-11T15:48:05Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3212#issuecomment-2407686049)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-11T15:48:25Z
+- 2024-10-11T15:48:07Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2024-10-11T15:48:25Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3212#issuecomment-2407686535)
 
 /unassign
+
+- 2024-10-11T15:48:27Z · @k8s-ci-robot unassigned @mbobrovskyi
+- 2024-10-15T06:57:31Z · @mimowo referenced in issue [#3233](https://github.com/kubernetes-sigs/kueue/issues/3233)
+- 2024-10-16T23:48:07Z · @IrvingMg referenced in PR [#3248](https://github.com/kubernetes-sigs/kueue/pull/3248)
+- 2024-10-17T06:37:04Z · @k8s-ci-robot closed this (completed)

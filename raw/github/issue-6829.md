@@ -1,27 +1,31 @@
-# Issue #6829: ElasticJobs: support for ProvisioningRequests
-
-**Summary**: ElasticJobs: support for ProvisioningRequests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6829
-
-**Last updated**: 2026-11-06T10:49:10Z
-
+---
+kind: issue
+number: 6829
+title: "ElasticJobs: support for ProvisioningRequests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6829"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-15T09:02:50Z
+updated: 2026-11-06T10:49:10Z
+closed: 2026-11-06T10:49:09Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["MichalZylinski", "mimowo", "neilb-dotcom", "tenzen-y", "yaroslava-serdiuk"]
+mentioned: ["michalzylinski", "mwysokin", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-15T09:02:50Z
-- **Updated**: 2026-11-06T10:49:10Z
-- **Closed**: 2026-11-06T10:49:09Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 15
+# Issue #6829: ElasticJobs: support for ProvisioningRequests
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -49,146 +53,75 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-15T09:03:17Z
+- 2025-09-15T09:02:51Z · @mimowo labels: added `kind/feature`
+
+### 2025-09-15T09:03:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-3291139994)
 
 cc @mwysokin @MichalZylinski
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-14T09:14:08Z
+- 2025-12-14T09:14:08Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-3650561360)
+- 2025-12-14T09:14:10Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-01-13T09:56:42Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-3743348893)
+- 2026-01-13T09:56:45Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-13T09:56:42Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-13T11:06:24Z
+### 2026-01-13T11:06:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-3743727394)
 
 /remove-lifecycle rotten
 /assign @yaroslava-serdiuk 
 I think she is already looking into that
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-13T11:08:50Z
+- 2026-01-13T11:06:26Z · @k8s-ci-robot assigned @yaroslava-serdiuk
+- 2026-01-13T11:06:26Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2026-02-04T14:24:27Z · @yaroslava-serdiuk referenced in PR [#8984](https://github.com/kubernetes-sigs/kueue/pull/8984)
+- 2026-04-13T11:08:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-4235908382)
+- 2026-04-13T11:08:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-05-13T11:15:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-4440340236)
+- 2026-05-13T11:15:09Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-13T11:15:07Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-05-22T17:02:44Z
+### 2026-05-22T17:02:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-4520928782)
 
 /remove-lifecycle rotten
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2026-08-13T08:46:30Z
+- 2026-05-22T17:02:47Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2026-08-13T08:46:30Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-5278094060)
 
 /unassign
 
-### Comment by [@neilb-dotcom](https://github.com/neilb-dotcom) — 2026-08-13T12:57:37Z
+- 2026-08-13T08:46:32Z · @kubernetes-prow unassigned @yaroslava-serdiuk
+- 2026-08-13T08:47:54Z · @yaroslava-serdiuk referenced in PR [#14316](https://github.com/kubernetes-sigs/kueue/pull/14316)
+- 2026-08-13T12:56:57Z · @neilb-dotcom referenced in PR [#13975](https://github.com/kubernetes-sigs/kueue/pull/13975)
+
+### 2026-08-13T12:57:37Z · @neilb-dotcom commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-5280716919)
 
 Related to: #13975, #14240, #14316
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-09-18T11:03:53Z
+### 2026-09-18T11:03:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-5729078811)
 
 For x-referencing: https://github.com/kubernetes-sigs/kueue/issues/14615
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-09-18T11:04:36Z
+### 2026-09-18T11:04:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-5729085691)
 
 The KEP: https://github.com/kubernetes-sigs/kueue/pull/14616
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-09-24T16:55:15Z
+### 2026-09-24T16:55:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-5818456355)
 
 Implementations: https://github.com/kubernetes-sigs/kueue/pull/14316
 
-### Comment by [@MichalZylinski](https://github.com/MichalZylinski) — 2026-11-06T10:49:03Z
+### 2026-11-06T10:49:03Z · @MichalZylinski commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-6683085453)
 
 Support for ProvisioningRequests with elastic workloads was implemented and merged via PR #14316 (following KEP #14616) behind the ElasticJobsViaWorkloadSlicesForProvisioningRequests feature gate.
 
 /close
 
-### Comment by [@MichalZylinski](https://github.com/MichalZylinski) — 2026-11-06T10:49:10Z
+- 2026-11-06T10:49:09Z · @kubernetes-prow closed this (completed)
+
+### 2026-11-06T10:49:10Z · @MichalZylinski commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-6683087420)
 
 Support for ProvisioningRequests with elastic workloads was implemented and merged via PR #14316 (following KEP #14616) behind the `ElasticJobsViaWorkloadSlicesForProvisioningRequests` feature gate.
 
 /close
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-11-06T10:49:10Z
-
-@MichalZylinski: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-6683085453):
-
->Support for ProvisioningRequests with elastic workloads was implemented and merged via PR #14316 (following KEP #14616) behind the ElasticJobsViaWorkloadSlicesForProvisioningRequests feature gate.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-11-06T10:49:10Z · @kubernetes-prow (bot): @MichalZylinski: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6829#issuecomment-6683087443)

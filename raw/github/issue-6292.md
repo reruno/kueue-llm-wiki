@@ -1,30 +1,34 @@
-# Issue #6292: Release v0.12.6
-
-**Summary**: Release v0.12.6
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6292
-
-**Last updated**: 2025-08-01T17:23:55Z
-
+---
+kind: issue
+number: 6292
+title: "Release v0.12.6"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6292"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-07-30T14:28:09Z
+updated: 2025-08-01T17:23:55Z
+closed: 2025-08-01T17:23:55Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-07-30T14:28:09Z
-- **Updated**: 2025-08-01T17:23:55Z
-- **Closed**: 2025-08-01T17:23:55Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 4
+# Issue #6292: Release v0.12.6
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Submit a pull request with the changes: https://github.com/kubernetes-sigs/kueue/pull/6372
   - [ ] Cherry-pick the pull request onto the `website` branch
 - [ ] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [ ] For a major or minor release, prepare the repo for the next version:
   - [ ] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -79,14 +83,13 @@ Please do not remove items from the checklist
         `DEVEL=v$MAJ.$(($MIN+1)).0-devel; git tag $DEVEL main && git push upstream $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits and the periodic jobs for the next patch release:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [ ] Drop CI Jobs for testing the out-of-support branch:
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.12.5`:
@@ -121,25 +124,32 @@ Changes since `v0.12.5`:
 - TAS: Fix a bug that the node failure controller tries to re-schedule Pods on the failure node even after the Node is recovered and reappears (#6348, @pajakd)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-30T14:36:08Z
+- 2025-07-30T14:28:09Z · @tenzen-y assigned @mimowo
+- 2025-07-30T14:28:09Z · @tenzen-y assigned @tenzen-y
+
+### 2025-07-30T14:36:08Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6292#issuecomment-3136640035)
 
 We decided to release this patch version ~~by bypassing our patch version release policy~~ to fix the https://github.com/kubernetes-sigs/kueue/pull/6283 critical built-in AdmissionChecks rollback problem in case of Eviction.
 
 cc @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T15:45:18Z
+### 2025-08-01T15:45:18Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6292#issuecomment-3145009098)
 
 The notes are updated, ptal @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-01T15:48:43Z
+### 2025-08-01T15:48:43Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6292#issuecomment-3145018161)
 
 > The notes are updated, ptal [@tenzen-y](https://github.com/tenzen-y)
 
 Thank you for the updating that. SGTM
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-01T17:10:39Z
+- 2025-08-01T15:51:30Z · @mimowo referenced in PR [#6368](https://github.com/kubernetes-sigs/kueue/pull/6368)
+- 2025-08-01T16:43:53Z · @mimowo referenced in kubernetes/k8s.io PR [#8358](https://github.com/kubernetes/k8s.io/pull/8358)
+- 2025-08-01T16:52:02Z · @mimowo referenced in PR [#6372](https://github.com/kubernetes-sigs/kueue/pull/6372)
+
+### 2025-08-01T17:10:39Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6292#issuecomment-3145229025)
 
 sanity checks
 ```
@@ -182,3 +192,5 @@ v0.12.6: Pulling from kueue/kueueviz-frontend
 Digest: sha256:0a1dd503d913a6a879a06eb17726dc556560b276cc83aae39d54e8c763a5e649
 Status: Downloaded newer image for registry.k8s.io/kueue/kueueviz-frontend:v0.12.6
 ```
+
+- 2025-08-01T17:23:55Z · @mimowo closed this (completed)

@@ -1,30 +1,31 @@
-# Issue #3368: Flaky E2E Test: Pod groups when Single CQ should admit group that fits
-
-**Summary**: Flaky E2E Test: Pod groups when Single CQ should admit group that fits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3368
-
-**Last updated**: 2024-10-31T08:09:07Z
-
+---
+kind: issue
+number: 3368
+title: "Flaky E2E Test: Pod groups when Single CQ should admit group that fits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3368"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-10-30T05:24:23Z
+updated: 2024-10-31T08:09:07Z
+closed: 2024-10-31T08:09:05Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3369, 3383]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-10-30T05:24:23Z
-- **Updated**: 2024-10-31T08:09:07Z
-- **Closed**: 2024-10-31T08:09:05Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #3368: Flaky E2E Test: Pod groups when Single CQ should admit group that fits
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -68,52 +69,36 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-30T07:15:49Z
+- 2024-10-30T05:24:23Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-10-30T05:24:25Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-10-30T05:26:13Z · @mbobrovskyi referenced in PR [#3367](https://github.com/kubernetes-sigs/kueue/pull/3367)
+- 2024-10-30T05:34:14Z · @mbobrovskyi referenced in PR [#3369](https://github.com/kubernetes-sigs/kueue/pull/3369)
+- 2024-10-30T06:05:26Z · @k8s-ci-robot closed this (completed)
+
+### 2024-10-30T07:15:49Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2446044793)
 
 /reopen
 
 Due to https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/3367/pull-kueue-test-e2e-main-1-29/1851518472048087040 and https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/3367/pull-kueue-test-e2e-main-1-30/1851518474547892224.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-30T07:15:53Z
+- 2024-10-30T07:15:53Z · @k8s-ci-robot (bot): @mbobrovskyi: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2446044892)
+- 2024-10-30T07:15:53Z · @k8s-ci-robot reopened this
+- 2024-10-30T14:54:12Z · @mbobrovskyi referenced in PR [#3379](https://github.com/kubernetes-sigs/kueue/pull/3379)
+- 2024-10-30T19:16:58Z · @mbobrovskyi referenced in PR [#3383](https://github.com/kubernetes-sigs/kueue/pull/3383)
+- 2024-10-31T03:48:03Z · @mbobrovskyi referenced in PR [#3384](https://github.com/kubernetes-sigs/kueue/pull/3384)
+- 2024-10-31T05:55:29Z · @k8s-ci-robot closed this (completed)
 
-@mbobrovskyi: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2446044793):
-
->/reopen
->
->Due to https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/3367/pull-kueue-test-e2e-main-1-29/1851518472048087040.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-31T08:03:46Z
+### 2024-10-31T08:03:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2449267177)
 
 Isn't this reoccurring, right?
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-31T08:03:50Z
+- 2024-10-31T08:03:49Z · @k8s-ci-robot reopened this
+- 2024-10-31T08:03:50Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2449267310)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2449267177):
-
->Isn't this reoccurring, right?
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-31T08:05:58Z
+### 2024-10-31T08:05:58Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2449270803)
 
 > Isn't this reoccurring, right? /reopen
 
@@ -121,7 +106,7 @@ You mean here https://github.com/kubernetes-sigs/kueue/pull/3384? No, it happens
 
 https://github.com/kubernetes-sigs/kueue/pull/3383 should fix it.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-31T08:09:01Z
+### 2024-10-31T08:09:01Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2449275795)
 
 > You mean here #3384? No, it happens before.
 
@@ -130,22 +115,5 @@ I was missed the PR.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-31T08:09:06Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2449275795):
-
->> You mean here #3384? No, it happens before.
->
->Oh, I see. Thank you for letting me know.
->I was missed the PR.
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-10-31T08:09:05Z · @k8s-ci-robot closed this (completed)
+- 2024-10-31T08:09:06Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3368#issuecomment-2449275970)

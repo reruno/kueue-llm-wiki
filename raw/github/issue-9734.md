@@ -1,27 +1,30 @@
-# Issue #9734: Historical Usage Fair Sharing: half-life based score for cohort-level scheduling and preemption
-
-**Summary**: Historical Usage Fair Sharing: half-life based score for cohort-level scheduling and preemption
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9734
-
-**Last updated**: 2026-12-04T09:26:12Z
-
+---
+kind: issue
+number: 9734
+title: "Historical Usage Fair Sharing: half-life based score for cohort-level scheduling and preemption"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9734"
+state: open
+author: "mukund-wayve"
+author_association: CONTRIBUTOR
+created: 2026-03-07T07:44:34Z
+updated: 2026-12-04T09:26:12Z
+closed: null
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mukund-wayve"]
+mentioned: ["aawayve", "atosatto"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 3
+comments: 8
 ---
 
-## Metadata
-
-- **State**: open (reopened)
-- **Author**: [@mukund-wayve](https://github.com/mukund-wayve)
-- **Created**: 2026-03-07T07:44:34Z
-- **Updated**: 2026-12-04T09:26:12Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #9734: Historical Usage Fair Sharing: half-life based score for cohort-level scheduling and preemption
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -49,110 +52,38 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-03-07T07:47:52Z
+- 2026-03-07T07:44:34Z · @mukund-wayve labels: added `kind/feature`
+
+### 2026-03-07T07:47:52Z · @mukund-wayve commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-4015878819)
 
 I'm happy to raise a KEP for this
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-05T08:39:45Z
+- 2026-03-07T13:21:38Z · @mukund-wayve referenced in PR [#9737](https://github.com/kubernetes-sigs/kueue/pull/9737)
+- 2026-03-07T15:24:22Z · @mukund-wayve referenced in PR [#9738](https://github.com/kubernetes-sigs/kueue/pull/9738)
+- 2026-03-09T18:25:54Z · @mukund-wayve referenced in PR [#9770](https://github.com/kubernetes-sigs/kueue/pull/9770)
+- 2026-04-01T10:54:01Z · @mimowo referenced in issue [#10261](https://github.com/kubernetes-sigs/kueue/issues/10261)
+- 2026-05-29T16:03:17Z · @mimowo referenced in issue [#11833](https://github.com/kubernetes-sigs/kueue/issues/11833)
+- 2026-06-05T08:39:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-4629688882)
+- 2026-06-05T08:39:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-07-05T09:00:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-4885468544)
+- 2026-07-05T09:00:59Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-20T08:55:10Z · @mimowo referenced in issue [#13209](https://github.com/kubernetes-sigs/kueue/issues/13209)
+- 2026-10-17T04:49:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-6229827639)
+- 2026-10-17T04:50:01Z · @kubernetes-prow closed this (not_planned)
+- 2026-10-17T04:50:03Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-6229828933)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-07-05T09:00:56Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-17T04:49:56Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-10-17T04:50:03Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-6229827639):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-12T18:48:42Z
+### 2026-11-12T18:48:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-6832814776)
 
 /reopen
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-11-12T18:48:59Z
+- 2026-11-12T18:48:42Z · @mimowo reopened this
+
+### 2026-11-12T18:48:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-6832822733)
 
 cc @atosatto
 
-### Comment by [@mukund-wayve](https://github.com/mukund-wayve) — 2026-12-04T09:26:12Z
+### 2026-12-04T09:26:12Z · @mukund-wayve commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9734#issuecomment-7407326601)
 
 @aawayve is actively looking into this. We are looking to launch this internally in the next couple of weeks and raise KEP + implementation upstream soon after

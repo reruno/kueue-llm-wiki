@@ -1,23 +1,29 @@
-# Issue #1282: Policy to put Workloads in front of the queue after eviction
-
-**Summary**: Policy to put Workloads in front of the queue after eviction
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1282
-
-**Last updated**: 2024-02-14T14:05:47Z
-
+---
+kind: issue
+number: 1282
+title: "Policy to put Workloads in front of the queue after eviction"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1282"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-27T19:50:41Z
+updated: 2024-02-14T14:05:47Z
+closed: 2024-02-14T14:05:47Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["nstogner", "tenzen-y"]
+participants: ["alculquicondor", "nstogner", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1542, 1727]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-27T19:50:41Z
-- **Updated**: 2024-02-14T14:05:47Z
-- **Closed**: 2024-02-14T14:05:47Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@nstogner](https://github.com/nstogner), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 6
+# Issue #1282: Policy to put Workloads in front of the queue after eviction
 
 ## Description
 
@@ -42,43 +48,50 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@nstogner](https://github.com/nstogner) — 2023-10-27T20:40:48Z
+- 2023-10-27T19:50:41Z · @alculquicondor labels: added `kind/feature`
+- 2023-10-27T20:20:16Z · @alculquicondor referenced in issue [#1269](https://github.com/kubernetes-sigs/kueue/issues/1269)
+
+### 2023-10-27T20:40:48Z · @nstogner commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1282#issuecomment-1783488405)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-05T19:08:14Z
+- 2023-10-27T20:40:50Z · @k8s-ci-robot assigned @nstogner
+- 2023-11-06T21:07:53Z · @nstogner referenced in PR [#1311](https://github.com/kubernetes-sigs/kueue/pull/1311)
+- 2023-11-09T19:43:49Z · @nstogner referenced in PR [#1318](https://github.com/kubernetes-sigs/kueue/pull/1318)
+- 2024-01-03T16:28:10Z · @nstogner referenced in PR [#1542](https://github.com/kubernetes-sigs/kueue/pull/1542)
+
+### 2024-01-05T19:08:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1282#issuecomment-1879138976)
 
 As we discussed in KEP (https://github.com/kubernetes-sigs/kueue/pull/1311#issuecomment-1870531528), we will introduce a backoff and a max number of retries mechanism to prevent infinity requeuing the job to the head.
 
 So, I will update KEP 1282.
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-18T13:42:09Z
+- 2024-01-05T19:08:16Z · @k8s-ci-robot assigned @tenzen-y
+- 2024-01-18T13:40:38Z · @k8s-ci-robot closed this (completed)
+
+### 2024-01-18T13:42:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1282#issuecomment-1898504218)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-18T13:42:14Z
+- 2024-01-18T13:42:13Z · @k8s-ci-robot reopened this
+- 2024-01-18T13:42:14Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1282#issuecomment-1898504347)
+- 2024-01-18T18:39:04Z · @tenzen-y referenced in PR [#1608](https://github.com/kubernetes-sigs/kueue/pull/1608)
+- 2024-02-07T17:18:17Z · @tenzen-y referenced in PR [#1701](https://github.com/kubernetes-sigs/kueue/pull/1701)
+- 2024-02-11T22:12:28Z · @tenzen-y referenced in PR [#1709](https://github.com/kubernetes-sigs/kueue/pull/1709)
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1282#issuecomment-1898504218):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-02-12T21:01:15Z
+### 2024-02-12T21:01:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1282#issuecomment-1939569497)
 
 @tenzen-y could you add a quick note in the documentation?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-12T21:02:30Z
+### 2024-02-12T21:02:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1282#issuecomment-1939571095)
 
 > @tenzen-y could you add a quick note in the documentation?
 
 Sure, I will extend documentation by stable v0.6 release.
+
+- 2024-02-13T14:34:43Z · @tenzen-y referenced in PR [#1727](https://github.com/kubernetes-sigs/kueue/pull/1727)
+- 2024-02-13T19:56:46Z · @tenzen-y referenced in PR [#1728](https://github.com/kubernetes-sigs/kueue/pull/1728)
+- 2024-02-14T14:05:47Z · @k8s-ci-robot closed this (completed)

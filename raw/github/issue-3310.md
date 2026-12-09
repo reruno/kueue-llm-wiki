@@ -1,30 +1,31 @@
-# Issue #3310: [Flaky e2e test] Stateful set integration when Single CQ should admit group that fits
-
-**Summary**: [Flaky e2e test] Stateful set integration when Single CQ should admit group that fits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3310
-
-**Last updated**: 2024-10-29T07:44:56Z
-
+---
+kind: issue
+number: 3310
+title: "[Flaky e2e test] Stateful set integration when Single CQ should admit group that fits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3310"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-10-24T16:10:10Z
+updated: 2024-10-29T07:44:56Z
+closed: 2024-10-29T07:44:56Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3353]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-10-24T16:10:10Z
-- **Updated**: 2024-10-29T07:44:56Z
-- **Closed**: 2024-10-29T07:44:56Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #3310: [Flaky e2e test] Stateful set integration when Single CQ should admit group that fits
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -68,8 +69,16 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-28T18:33:51Z
+- 2024-10-24T16:10:10Z · @mbobrovskyi labels: added `kind/bug`
+- 2024-10-24T16:10:15Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-10-24T16:12:33Z · @mbobrovskyi referenced in PR [#3305](https://github.com/kubernetes-sigs/kueue/pull/3305)
+
+### 2024-10-28T18:33:51Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3310#issuecomment-2442338469)
 
 /assign
+
+- 2024-10-28T18:33:53Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-10-29T06:45:38Z · @mbobrovskyi referenced in PR [#3353](https://github.com/kubernetes-sigs/kueue/pull/3353)
+- 2024-10-29T07:44:56Z · @k8s-ci-robot closed this (completed)

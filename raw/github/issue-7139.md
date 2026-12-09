@@ -1,23 +1,28 @@
-# Issue #7139: Time-based safety scheduling cycle to check if there are schedulable workloads
-
-**Summary**: Time-based safety scheduling cycle to check if there are schedulable workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7139
-
-**Last updated**: 2026-11-22T18:12:04Z
-
+---
+kind: issue
+number: 7139
+title: "Time-based safety scheduling cycle to check if there are schedulable workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7139"
+state: open
+author: mimowo
+author_association: MEMBER
+created: 2025-10-02T12:31:51Z
+updated: 2026-11-22T18:12:04Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: ["piyushbag"]
+participants: ["mimowo", "piyushbag", "tenzen-y"]
+mentioned: ["mwielgus", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [13483]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-02T12:31:51Z
-- **Updated**: 2026-11-22T18:12:04Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: [@piyushbag](https://github.com/piyushbag)
-- **Comments**: 9
+# Issue #7139: Time-based safety scheduling cycle to check if there are schedulable workloads
 
 ## Description
 
@@ -35,19 +40,21 @@ To have a safety mechanism in case of bugs, for example:
 
 Sure, ideally we have no bugs like this, but in practice a safety measure like "recheck every 1min or so.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T12:31:59Z
+- 2025-10-02T12:31:53Z · @mimowo labels: added `kind/feature`
+
+### 2025-10-02T12:31:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-3361000983)
 
 cc @mwysokin @mwielgus
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-15T00:15:29Z
+### 2025-11-15T00:15:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-3535132287)
 
 Does this issue mean that you want to trigger the scheduling cycle even if there are no events (no object updating, creation, etc)?
 Do you assume that we want to define the fixed time for triggering?
 Do you assume that introducing backoff mechanism to the fixed time to avoid too busy?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-17T08:00:46Z
+### 2025-11-17T08:00:46Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-3540429415)
 
 I was thinking about the mechanism similar to periodicResync in controllers based on informers, as the go-clients provides this functionality. However, periodic resync is not available in scheduler, because it does not maintain an informer on its own. I think something like once in 5min should be enough, and would not generate too much load on scheduler, wdyt?
 
@@ -55,51 +62,17 @@ I think it could be triggered either 5min from the last scheduling cycle only if
 
 EDIT: in any case this is not for 0.15 for sure
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:47:37Z
+### 2025-12-19T10:47:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-3674576165)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T12:48:20Z
+- 2025-12-19T10:47:40Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T12:48:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-4089901477)
+- 2026-03-19T12:48:24Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T13:17:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-4273738001)
+- 2026-04-18T13:17:55Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T13:17:53Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@piyushbag](https://github.com/piyushbag) — 2026-07-24T18:19:16Z
+### 2026-07-24T18:19:16Z · @piyushbag commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-5073087332)
 
 Hi, I would like to take this on. I traced the current event path and propose putting the safety mechanism in the `InadmissibleWorkloadRequeuer`, rather than adding another wake-up path to the scheduler loop:
 
@@ -116,42 +89,13 @@ I will include before/after test evidence and check the hot-path cost. Please le
 /assign
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-23T17:27:28Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-22T18:12:01Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-07-24T18:19:18Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+- 2026-07-24T18:19:18Z · @kubernetes-prow assigned @piyushbag
+- 2026-07-24T18:35:21Z · @piyushbag referenced in PR [#13483](https://github.com/kubernetes-sigs/kueue/pull/13483)
+- 2026-10-23T17:27:28Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-6370779578)
+- 2026-10-23T17:27:30Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-09T13:58:45Z · @gola referenced in issue [#18521](https://github.com/kubernetes-sigs/kueue/issues/18521)
+- 2026-11-09T13:58:55Z · @gola referenced in PR [#18522](https://github.com/kubernetes-sigs/kueue/pull/18522)
+- 2026-11-16T08:11:35Z · @YevheniiOrlovEngineering referenced in issue [#18833](https://github.com/kubernetes-sigs/kueue/issues/18833)
+- 2026-11-22T18:12:01Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7139#issuecomment-7083419986)
+- 2026-11-22T18:12:04Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

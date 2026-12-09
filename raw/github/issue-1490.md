@@ -1,23 +1,29 @@
-# Issue #1490: Flaky multikueue test
-
-**Summary**: Flaky multikueue test
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1490
-
-**Last updated**: 2023-12-19T08:55:55Z
-
+---
+kind: issue
+number: 1490
+title: "Flaky multikueue test"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1490"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-12-18T19:32:55Z
+updated: 2023-12-19T08:55:55Z
+closed: 2023-12-19T08:55:55Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["trasc"]
+participants: ["alculquicondor", "tenzen-y", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1494]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-12-18T19:32:55Z
-- **Updated**: 2023-12-19T08:55:55Z
-- **Closed**: 2023-12-19T08:55:55Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 2
+# Issue #1490: Flaky multikueue test
 
 ## Description
 
@@ -48,12 +54,23 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-18T19:33:02Z
+- 2023-12-18T19:32:55Z · @alculquicondor labels: added `kind/bug`
+
+### 2023-12-18T19:33:02Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1490#issuecomment-1861423709)
 
 /assign @trasc
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-18T21:13:25Z
+- 2023-12-18T19:33:04Z · @k8s-ci-robot assigned @trasc
+- 2023-12-18T19:33:33Z · @alculquicondor referenced in PR [#1489](https://github.com/kubernetes-sigs/kueue/pull/1489)
+- 2023-12-18T20:49:42Z · @alculquicondor referenced in PR [#1491](https://github.com/kubernetes-sigs/kueue/pull/1491)
+
+### 2023-12-18T21:13:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1490#issuecomment-1861663709)
 
 /kind flake
+
+- 2023-12-18T21:13:27Z · @k8s-ci-robot labels: added `kind/flake`
+- 2023-12-19T06:58:52Z · @trasc referenced in PR [#1494](https://github.com/kubernetes-sigs/kueue/pull/1494)
+- 2023-12-19T08:55:56Z · @k8s-ci-robot closed this (completed)
+- 2024-01-05T04:16:14Z · @tenzen-y referenced in issue [#1540](https://github.com/kubernetes-sigs/kueue/issues/1540)

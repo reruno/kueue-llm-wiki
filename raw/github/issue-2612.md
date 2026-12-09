@@ -1,31 +1,31 @@
-# Issue #2612: Kueue with Jobset automatically suspends child job
-
-**Summary**: Kueue with Jobset automatically suspends child job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2612
-
-**Last updated**: 2024-07-18T14:05:02Z
-
+---
+kind: issue
+number: 2612
+title: "Kueue with Jobset automatically suspends child job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2612"
+state: closed
+state_reason: completed
+author: "tiffzhao5"
+author_association: NONE
+created: 2024-07-15T13:22:22Z
+updated: 2024-07-18T14:05:02Z
+closed: 2024-07-18T14:05:00Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["kannon92", "mbobrovskyi", "tiffzhao5"]
+mentioned: ["kannon92", "mbobrovskyi", "tiffzhao5"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tiffzhao5](https://github.com/tiffzhao5)
-- **Created**: 2024-07-15T13:22:22Z
-- **Updated**: 2024-07-18T14:05:02Z
-- **Closed**: 2024-07-18T14:05:00Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 12
+# Issue #2612: Kueue with Jobset automatically suspends child job
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -109,7 +109,6 @@ I apply both `kubectl apply -f kueue.yaml` and `kubectl apply -f jobset_example.
 No resources found
 ```
 
-
 When I do `kubectl describe job -n default sleep-job-workers-0`, I see the following events:
 
 ```
@@ -134,7 +133,6 @@ Events:
   Normal  SuccessfulCreate  4m8s                  job-controller              Created pod: sleep-job-workers-0-0-nmm8w
   Normal  SuccessfulDelete  4m8s                  job-controller              Deleted pod: sleep-job-workers-0-0-nmm8w
 ```    
-
 
 **Anything else we need to know?**:
 
@@ -178,19 +176,22 @@ Kueue and Jobset deployments are both running on AWS instances, and Jobsets crea
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-07-15T13:55:57Z
+- 2024-07-15T13:22:22Z · @tiffzhao5 labels: added `kind/bug`
+- 2024-07-15T13:29:47Z · @tiffzhao5 referenced in kubernetes-sigs/jobset issue [#616](https://github.com/kubernetes-sigs/jobset/issues/616)
+
+### 2024-07-15T13:55:57Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2228568224)
 
 /cc
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-15T14:58:07Z
+### 2024-07-15T14:58:07Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2228707667)
 
 Interesting. What the configuration of kueue manager do you have?
 
 `kubectl get configmaps kueue-manager-config -o yaml -n kueue-system`
 
-### Comment by [@tiffzhao5](https://github.com/tiffzhao5) — 2024-07-15T15:03:06Z
+### 2024-07-15T15:03:06Z · @tiffzhao5 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2228719160)
 
 @mbobrovskyi 
 
@@ -289,11 +290,11 @@ metadata:
   uid: d636ac62-e7b6-442b-bcb2-8a60dd900afe
 ```
 
-### Comment by [@tiffzhao5](https://github.com/tiffzhao5) — 2024-07-15T15:07:06Z
+### 2024-07-15T15:07:06Z · @tiffzhao5 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2228728277)
 
 for more context, I installed Kueue via helm charts by following these [directions](https://github.com/kubernetes-sigs/kueue/blob/main/charts/kueue/README.md#installing-the-chart) through a Terraform `helm_release` resource
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-07-16T13:54:34Z
+### 2024-07-16T13:54:34Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2230955856)
 
 just a guess but I notice you don’t have any field around JobSet and concurrency.
 
@@ -308,40 +309,32 @@ controller:
 
 If you added jobset here would that impact anything?
 
-### Comment by [@tiffzhao5](https://github.com/tiffzhao5) — 2024-07-16T15:34:50Z
+### 2024-07-16T15:34:50Z · @tiffzhao5 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2231248476)
 
 @kannon92 I just added `Jobset.jobset.x-k8s.io: 5` and I'm still getting the same errors
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-17T08:40:04Z
+### 2024-07-17T08:40:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2232757977)
 
 Looks like the problem with helm templates. With [manifests](https://kueue.sigs.k8s.io/docs/installation/#install-a-released-version) working fine.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-17T08:41:01Z
+### 2024-07-17T08:41:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2232759840)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-17T21:26:50Z
+- 2024-07-17T08:41:03Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-17T21:19:54Z · @mbobrovskyi referenced in PR [#2574](https://github.com/kubernetes-sigs/kueue/pull/2574)
+
+### 2024-07-17T21:26:50Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2234349637)
 
 @tiffzhao5 Try to restart kueue-controller-manager. Looks like you install jobset CRDs after kueue-controller-manager was run. So jobset jobframework didn't apply and can't create workloads for jobsets.
 
-### Comment by [@tiffzhao5](https://github.com/tiffzhao5) — 2024-07-18T13:33:19Z
+### 2024-07-18T13:33:19Z · @tiffzhao5 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2236536473)
 
 @mbobrovskyi Amazing that worked! Thank you so much!
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-18T14:04:56Z
+### 2024-07-18T14:04:56Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2236625700)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-07-18T14:05:01Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2236625700):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-07-18T14:05:00Z · @k8s-ci-robot closed this (completed)
+- 2024-07-18T14:05:01Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2612#issuecomment-2236625995)

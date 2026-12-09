@@ -1,31 +1,31 @@
-# Issue #6719: Modified resource activates deactivated Workload
-
-**Summary**: Modified resource activates deactivated Workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6719
-
-**Last updated**: 2026-01-05T15:06:41Z
-
+---
+kind: issue
+number: 6719
+title: "Modified resource activates deactivated Workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6719"
+state: closed
+state_reason: completed
+author: sutaakar
+author_association: NONE
+created: 2025-09-03T17:44:13Z
+updated: 2026-01-05T15:06:41Z
+closed: 2026-01-05T15:06:41Z
+labels: ["kind/bug", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["mimowo", "sutaakar"]
+mentioned: ["olekzabl", "singularity23x0"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8424]
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sutaakar](https://github.com/sutaakar)
-- **Created**: 2025-09-03T17:44:13Z
-- **Updated**: 2026-01-05T15:06:41Z
-- **Closed**: 2026-01-05T15:06:41Z
-- **Labels**: `kind/bug`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #6719: Modified resource activates deactivated Workload
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I have created PyTorchJob CR managed by Kueue, stopped the training by setting corresponding Workload `.spec.active` flag to `false`. However when I modified the PyTorchJob then corresponding Workload gets activated again.
@@ -115,36 +115,25 @@ Workload gets activated again.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-03T17:54:34Z
+- 2025-09-03T17:44:15Z · @sutaakar labels: added `kind/bug`
+
+### 2025-09-03T17:54:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6719#issuecomment-3250213159)
 
 Thanks for reporting
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-02T17:59:26Z
+- 2025-12-02T17:59:26Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6719#issuecomment-3603305124)
+- 2025-12-02T17:59:29Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T12:20:20Z
+### 2025-12-10T12:20:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6719#issuecomment-3636822498)
 
 It seems this is likely fixed by https://github.com/kubernetes-sigs/kueue/issues/6711
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T12:21:08Z
+### 2025-12-10T12:21:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6719#issuecomment-3636825413)
 
 wdyt @Singularity23x0 @olekzabl ?
+
+- 2025-12-26T12:03:38Z · @chengjoey referenced in PR [#8424](https://github.com/kubernetes-sigs/kueue/pull/8424)
+- 2026-01-05T15:06:41Z · @k8s-ci-robot closed this (completed)
+- 2026-01-06T02:24:05Z · @chengjoey referenced in PR [#8445](https://github.com/kubernetes-sigs/kueue/pull/8445)

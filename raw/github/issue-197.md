@@ -1,27 +1,33 @@
-# Issue #197: Release v0.1.0
-
-**Summary**: Release v0.1.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/197
-
-**Last updated**: 2022-04-12T20:21:40Z
-
+---
+kind: issue
+number: 197
+title: "Release v0.1.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/197"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-04-08T20:19:01Z
+updated: 2022-04-12T20:21:40Z
+closed: 2022-04-12T20:21:40Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 5
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-04-08T20:19:01Z
-- **Updated**: 2022-04-12T20:21:40Z
-- **Closed**: 2022-04-12T20:21:40Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 10
+# Issue #197: Release v0.1.0
 
 ## Description
 
-## Release Checklist
+#### Release Checklist
 
 - [x] All [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal
 - [x] Verify that the changelog in this issue is up-to-date
@@ -60,10 +66,7 @@
       This ensures that the devel builds on the `main` branch will have a meaningful version number.
 - [x] Close this issue
 
-
-
-## Changelog
-
+#### Changelog
 
 First release of Kueue, a Kubernetes native set of APIs and controllers for job queueing.
 
@@ -77,33 +80,42 @@ The release includes:
 - The Workload API abstraction allows you to integrate a third-party job API with Kueue.
 - Documentation available at https://sigs.k8s.io/kueue/docs
 
-## Discussion
+## Timeline
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-04-11T13:03:16Z
+- 2022-04-08T20:19:01Z · @alculquicondor assigned @alculquicondor
+- 2022-04-08T20:19:01Z · @alculquicondor assigned @denkensk
+- 2022-04-08T20:19:02Z · @alculquicondor assigned @ArangoGutierrez
+- 2022-04-08T20:19:02Z · @alculquicondor assigned @ahg-g
+- 2022-04-08T20:19:20Z · @alculquicondor referenced in issue [#63](https://github.com/kubernetes-sigs/kueue/issues/63)
+
+### 2022-04-11T13:03:16Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1095023420)
 
 PIN this one, now that the umbrella is complete
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-04-12T17:18:57Z
+### 2022-04-12T17:18:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1096990626)
 
 Let's start. Can OWNERS +1?
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2022-04-12T17:27:53Z
+### 2022-04-12T17:27:53Z · @denkensk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1096997956)
 
 +1
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-04-12T17:31:46Z
+### 2022-04-12T17:31:46Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097000896)
 
 /lgtm
 
-### Comment by [@denkensk](https://github.com/denkensk) — 2022-04-12T17:44:51Z
+### 2022-04-12T17:44:51Z · @denkensk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097013595)
 
 /lgtm
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-04-12T17:54:29Z
+### 2022-04-12T17:54:29Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097023011)
 
 +1
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-04-12T19:44:11Z
+- 2022-04-12T18:12:26Z · @alculquicondor referenced in PR [#211](https://github.com/kubernetes-sigs/kueue/pull/211)
+- 2022-04-12T19:32:35Z · @alculquicondor referenced in kubernetes/k8s.io PR [#3612](https://github.com/kubernetes/k8s.io/pull/3612)
+
+### 2022-04-12T19:44:11Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097144352)
 
 ```bash
 [eduardo@fedora-workstation kueue]$ skopeo list-tags docker://k8s.gcr.io/kueue/kueue
@@ -117,28 +129,18 @@ Let's start. Can OWNERS +1?
 }
 ```
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-04-12T19:44:42Z
+### 2022-04-12T19:44:42Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097144811)
 
 Nice! congrats on the first release :)
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-04-12T20:21:30Z
+- 2022-04-12T19:50:53Z · @alculquicondor referenced in PR [#214](https://github.com/kubernetes-sigs/kueue/pull/214)
+- 2022-04-12T20:03:51Z · @alculquicondor referenced in PR [#215](https://github.com/kubernetes-sigs/kueue/pull/215)
+
+### 2022-04-12T20:21:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097178448)
 
 Next, I'll send a PR to the template to link to sample PRs.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-04-12T20:21:40Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097178448):
-
->Next, I'll send a PR to the template to link to sample PRs.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2022-04-12T20:21:40Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/197#issuecomment-1097178600)
+- 2022-04-12T20:21:40Z · @k8s-ci-robot closed this (completed)

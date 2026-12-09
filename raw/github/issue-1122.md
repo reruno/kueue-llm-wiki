@@ -1,31 +1,31 @@
-# Issue #1122: Flaky: Should update of the pending workloads when a new workload is scheduled
-
-**Summary**: Flaky: Should update of the pending workloads when a new workload is scheduled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1122
-
-**Last updated**: 2023-09-19T16:37:10Z
-
+---
+kind: issue
+number: 1122
+title: "Flaky: Should update of the pending workloads when a new workload is scheduled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1122"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-09-14T15:54:56Z
+updated: 2023-09-19T16:37:10Z
+closed: 2023-09-19T16:37:10Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["alculquicondor", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1135]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-09-14T15:54:56Z
-- **Updated**: 2023-09-19T16:37:10Z
-- **Closed**: 2023-09-19T16:37:10Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 7
+# Issue #1122: Flaky: Should update of the pending workloads when a new workload is scheduled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -67,17 +67,22 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-09-15T10:26:28Z
+- 2023-09-14T15:54:56Z · @tenzen-y labels: added `kind/bug`
+- 2023-09-14T15:55:35Z · @tenzen-y referenced in PR [#1118](https://github.com/kubernetes-sigs/kueue/pull/1118)
+
+### 2023-09-15T10:26:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1122#issuecomment-1721041885)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-09-18T13:13:07Z
+- 2023-09-15T10:26:29Z · @k8s-ci-robot assigned @mimowo
+
+### 2023-09-18T13:13:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1122#issuecomment-1723384080)
 
 This seems to be a legitimate bug, not just a flake test. When the snapshot is updated after the last reconciliation, then the  status of pending workloads remains stale, as there is nothing to trigger an update of the status. I think the fix should be to trigger reconciliation when the snapshot is changed.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-19T06:18:27Z
+### 2023-09-19T06:18:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1122#issuecomment-1724891776)
 
 > This seems to be a legitimate bug, not just a flake test. When the snapshot is updated after the last reconciliation, then the status of pending workloads remains stale, as there is nothing to trigger an update of the status.
 
@@ -88,7 +93,9 @@ However, why didn't we encounter this bug in the implementation PR? Others (upda
 
 If we trigger the reconciliation for every snapshot change, it might lose the advantage of updating the snapshot by batch processing every interval, right?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-09-19T08:27:43Z
+- 2023-09-19T06:46:50Z · @mimowo referenced in PR [#1135](https://github.com/kubernetes-sigs/kueue/pull/1135)
+
+### 2023-09-19T08:27:43Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1122#issuecomment-1725052705)
 
 > However, why didn't we encounter this bug in the implementation PR? Others (updating workloads, etc...) trigger the reconciliation?
 
@@ -100,7 +107,7 @@ To mitigate this I propose to increase the `UpdateIntervalSeconds` to 2s, this w
 
 We need to update trigger reconciliation only on actual snapshot change. Also, I trigger it using `AddAfter`, to batch the reconciliations. This will trigger the reconciliation when the configured is expected to elapse, since the last change `UpdateIntervalSeconds`.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-19T09:45:22Z
+### 2023-09-19T09:45:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1122#issuecomment-1725173501)
 
 > To mitigate this I propose to increase the UpdateIntervalSeconds to 2s, this way the issue surfaces more often, yet the test isn't much longer.
 
@@ -112,7 +119,7 @@ However, as we launch the number of snapshotWorkers workers, the suggested idea 
 
 So, if we adopt the idea, can we trigger the reconciliation only once for all workers?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2023-09-19T10:24:32Z
+### 2023-09-19T10:24:32Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1122#issuecomment-1725234726)
 
 > However, as we launch the number of snapshotWorkers workers, the suggested idea might increase the number of reconciles by the number of snapshotWorkers.
 > So, if we adopt the idea, can we trigger the reconciliation only once for all workers?
@@ -121,15 +128,16 @@ Yes. In the worst case scenario, say we have 5 workers, and each cluster queue i
 
 As a side note, I'm wondering if we also should use `AddAfter(cqName, constants.UpdatesBatchPeriod)` for in other places, like here: https://github.com/kubernetes-sigs/kueue/blob/ee5b6ba29a1bbed1574262e362182573c5f6fa5e/pkg/controller/core/clusterqueue_controller.go#L497 or here :https://github.com/kubernetes-sigs/kueue/blob/ee5b6ba29a1bbed1574262e362182573c5f6fa5e/pkg/controller/core/clusterqueue_controller.go#L527 . @tenzen-y @alculquicondor wdyt?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-19T11:13:09Z
+### 2023-09-19T11:13:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1122#issuecomment-1725299465)
 
 > Also note that, since we use AddAfter, the reconciliations in the queue are deduplicated.
 
 Oh, I see. I didn't know that the requests would be deduplicated in the queue. That's great to hear.
 Anyway, let me check the PR to fix this bug.
 
-
 > As a side note, I'm wondering if we also should use AddAfter(cqName, constants.UpdatesBatchPeriod) for in other places, like here:
 
 It sounds good to me. However, I'm not sure why we didn't use `AddAfter` there at the first implementation 🤔 
 @alculquicondor Do you remember the reason why we used `Add` instead of `AddAfter`?
+
+- 2023-09-19T16:37:10Z · @k8s-ci-robot closed this (completed)

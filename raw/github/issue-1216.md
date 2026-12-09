@@ -1,23 +1,29 @@
-# Issue #1216: Add integration test for resuming a partially completed job
-
-**Summary**: Add integration test for resuming a partially completed job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1216
-
-**Last updated**: 2023-10-28T03:40:17Z
-
+---
+kind: issue
+number: 1216
+title: "Add integration test for resuming a partially completed job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1216"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-10-17T13:23:23Z
+updated: 2023-10-28T03:40:17Z
+closed: 2023-10-28T03:40:17Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["stuton"]
+participants: ["alculquicondor", "stuton"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1241]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-10-17T13:23:23Z
-- **Updated**: 2023-10-28T03:40:17Z
-- **Closed**: 2023-10-28T03:40:17Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@stuton](https://github.com/stuton)
-- **Comments**: 2
+# Issue #1216: Add integration test for resuming a partially completed job
 
 ## Description
 
@@ -37,12 +43,18 @@ This test can replace the existing tests `Should admit workloads when resources 
 
 To increase coverage of the dynamic reclaiming behavior
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-10-17T13:24:15Z
+- 2023-10-17T13:23:23Z · @alculquicondor labels: added `kind/cleanup`
+
+### 2023-10-17T13:24:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1216#issuecomment-1766413151)
 
 I got this idea from #1215
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-10-18T15:51:50Z
+### 2023-10-18T15:51:50Z · @stuton commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1216#issuecomment-1768779665)
 
 /assign
+
+- 2023-10-18T15:51:52Z · @k8s-ci-robot assigned @stuton
+- 2023-10-23T10:18:21Z · @stuton referenced in PR [#1241](https://github.com/kubernetes-sigs/kueue/pull/1241)
+- 2023-10-28T03:40:17Z · @k8s-ci-robot closed this (completed)

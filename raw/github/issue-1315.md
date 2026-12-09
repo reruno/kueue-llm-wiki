@@ -1,31 +1,31 @@
-# Issue #1315: helm install Error using default controllerManagerConfigYaml
-
-**Summary**: helm install Error using default controllerManagerConfigYaml
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1315
-
-**Last updated**: 2023-11-09T15:54:21Z
-
+---
+kind: issue
+number: 1315
+title: "helm install Error using default controllerManagerConfigYaml"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1315"
+state: closed
+state_reason: completed
+author: "B1F030"
+author_association: MEMBER
+created: 2023-11-08T08:53:07Z
+updated: 2023-11-09T15:54:21Z
+closed: 2023-11-09T15:54:21Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["stuton"]
+participants: ["B1F030", "stuton"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1316]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@B1F030](https://github.com/B1F030)
-- **Created**: 2023-11-08T08:53:07Z
-- **Updated**: 2023-11-09T15:54:21Z
-- **Closed**: 2023-11-09T15:54:21Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@stuton](https://github.com/stuton)
-- **Comments**: 1
+# Issue #1315: helm install Error using default controllerManagerConfigYaml
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When using Helm to install kueue, Error happens:
@@ -57,7 +57,6 @@ $ helm install kueue kueue/ --create-namespace --namespace kueue-system
 related PR:
 #1247
 
-
 **Environment**:
 - Kubernetes version (use `kubectl version`):
 - Kueue version (use `git describe --tags --dirty --always`): main
@@ -67,8 +66,15 @@ related PR:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@stuton](https://github.com/stuton) — 2023-11-08T15:03:09Z
+- 2023-11-08T08:53:07Z · @B1F030 labels: added `kind/bug`
+
+### 2023-11-08T15:03:09Z · @stuton commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1315#issuecomment-1802069354)
 
 /assign
+
+- 2023-11-08T15:03:11Z · @k8s-ci-robot assigned @stuton
+- 2023-11-08T15:06:27Z · @stuton referenced in PR [#1316](https://github.com/kubernetes-sigs/kueue/pull/1316)
+- 2023-11-09T15:54:21Z · @k8s-ci-robot closed this (completed)
+- 2024-02-04T03:20:18Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)

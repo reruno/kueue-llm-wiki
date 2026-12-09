@@ -1,31 +1,31 @@
-# Issue #3987: Kuberay CRDs cause crash of MultiKueue integration tests setup
-
-**Summary**: Kuberay CRDs cause crash of MultiKueue integration tests setup
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3987
-
-**Last updated**: 2025-05-16T16:37:12Z
-
+---
+kind: issue
+number: 3987
+title: "Kuberay CRDs cause crash of MultiKueue integration tests setup"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3987"
+state: closed
+state_reason: completed
+author: mszadkow
+author_association: MEMBER
+created: 2025-01-16T13:19:28Z
+updated: 2025-05-16T16:37:12Z
+closed: 2025-05-16T16:37:10Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mszadkow"]
+mentioned: ["mbobrovskyi", "mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mszadkow](https://github.com/mszadkow)
-- **Created**: 2025-01-16T13:19:28Z
-- **Updated**: 2025-05-16T16:37:12Z
-- **Closed**: 2025-05-16T16:37:10Z
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3987: Kuberay CRDs cause crash of MultiKueue integration tests setup
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Attempt to add CRDs of Kuberay to multikueue integration tests cause them to stuck and fail.
@@ -48,7 +48,6 @@ Integration tests CI never finishes due to reported issues.
   
           at the top of the goroutine that caused this panic.
 ```
-
 
 **What you expected to happen**:
 
@@ -73,7 +72,6 @@ func createCluster(setupFnc framework.ManagerSetup, apiFeatureGates ...string) c
 
 Minimal reproduction scenario is available in this [PR](https://github.com/kubernetes-sigs/kueue/pull/3920).
 
-
 **Anything else we need to know?**:
 
 The issue have been investigated by @mszadkow, @mbobrovskyi  and @mimowo.
@@ -91,68 +89,24 @@ Seems that problem is solely connected to Kuberay CRDs, there were attempts to a
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-16T15:36:38Z
+- 2025-01-16T13:19:28Z · @mszadkow labels: added `kind/bug`
+- 2025-04-16T15:36:38Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3987#issuecomment-2809973601)
+- 2025-04-16T15:36:40Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-16T15:41:35Z
+### 2025-04-16T15:41:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3987#issuecomment-2809986916)
 
 @mszadkow is this still the case or fixed already?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-16T16:34:35Z
+- 2025-05-16T16:34:35Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3987#issuecomment-2887196367)
+- 2025-05-16T16:34:38Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-16T16:37:05Z
+### 2025-05-16T16:37:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3987#issuecomment-2887201554)
 
 /close
 I believe this is fixed. @mszadkow please reopen if there is something to fix still.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-05-16T16:37:11Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3987#issuecomment-2887201554):
-
->/close
->I believe this is fixed. @mszadkow please reopen if there is something to fix still.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-05-16T16:37:10Z · @k8s-ci-robot closed this (completed)
+- 2025-05-16T16:37:11Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3987#issuecomment-2887201737)
+- 2025-10-01T11:16:35Z · @mszadkow referenced in issue [#7078](https://github.com/kubernetes-sigs/kueue/issues/7078)

@@ -1,23 +1,29 @@
-# Issue #6866: Internal cert-manager error via helm install
-
-**Summary**: Internal cert-manager error via helm install
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6866
-
-**Last updated**: 2025-09-19T11:24:13Z
-
+---
+kind: issue
+number: 6866
+title: "Internal cert-manager error via helm install"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6866"
+state: closed
+state_reason: completed
+author: ghost
+author_association: NONE
+created: 2025-09-16T20:14:14Z
+updated: 2025-09-19T11:24:13Z
+closed: 2025-09-19T11:24:13Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: []
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6918]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@cmtly](https://github.com/cmtly)
-- **Created**: 2025-09-16T20:14:14Z
-- **Updated**: 2025-09-19T11:24:13Z
-- **Closed**: 2025-09-19T11:24:13Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #6866: Internal cert-manager error via helm install
 
 ## Description
 
@@ -54,3 +60,12 @@ test-kueue-webhook-server-cert   Opaque   0      3m58s
 - Kubernetes version (use `kubectl version`): v1.32.7
 - Kueue version: 0.13.4 
 - Install tools: helm
+
+## Timeline
+
+- 2025-09-16T20:14:15Z · @ghost labels: added `kind/bug`
+- 2025-09-16T20:35:09Z · @ghost referenced in PR [#6867](https://github.com/kubernetes-sigs/kueue/pull/6867)
+- 2025-09-16T21:07:46Z · @ghost referenced in PR [#6869](https://github.com/kubernetes-sigs/kueue/pull/6869)
+- 2025-09-18T19:20:39Z · @ghost referenced in PR [#6918](https://github.com/kubernetes-sigs/kueue/pull/6918)
+- 2025-09-19T11:24:13Z · @k8s-ci-robot closed this (completed)
+- 2025-10-23T10:03:55Z · @tenzen-y referenced in PR [#7318](https://github.com/kubernetes-sigs/kueue/pull/7318)

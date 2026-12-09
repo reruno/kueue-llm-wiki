@@ -1,23 +1,29 @@
-# Issue #43: Consider a diff image for testing/samples
-
-**Summary**: Consider a diff image for testing/samples
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/43
-
-**Last updated**: 2022-02-22T17:15:17Z
-
+---
+kind: issue
+number: 43
+title: "Consider a diff image for testing/samples"
+url: "https://github.com/kubernetes-sigs/kueue/issues/43"
+state: closed
+state_reason: completed
+author: "ArangoGutierrez"
+author_association: MEMBER
+created: 2022-02-21T22:15:50Z
+updated: 2022-02-22T17:15:17Z
+closed: 2022-02-22T17:15:17Z
+labels: ["kind/test"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "ArangoGutierrez"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [50]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ArangoGutierrez](https://github.com/ArangoGutierrez)
-- **Created**: 2022-02-21T22:15:50Z
-- **Updated**: 2022-02-22T17:15:17Z
-- **Closed**: 2022-02-22T17:15:17Z
-- **Labels**: `kind/test`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #43: Consider a diff image for testing/samples
 
 ## Description
 
@@ -29,33 +35,17 @@ we might want to consider an image out of a diff registry to avoid this unfortun
 
 /kind test
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-02-21T22:15:51Z
+- 2022-02-21T22:15:51Z · @k8s-ci-robot (bot): @ArangoGutierrez: The label(s) `kind/testing` cannot be applied, because the repository doesn't have them. · [link](https://github.com/kubernetes-sigs/kueue/issues/43#issuecomment-1047263942)
 
-@ArangoGutierrez: The label(s) `kind/testing` cannot be applied, because the repository doesn't have them.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/43):
-
->I am running into 
->```bash
->  Warning  Failed     11s   kubelet            Failed to pull image "perl": rpc error: code = Unknown desc = reading manifest latest in docker.io/library/perl: toomanyrequests: You have reached your pull rate limit. You may increase the limit by authenticating and upgrading: https://www.docker.com/increase-rate-limit
->```
->we might want to consider an image out of a diff registry to avoid this unfortunate error 
->
->/kind testing
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-02-21T22:16:34Z
+### 2022-02-21T22:16:34Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/43#issuecomment-1047264362)
 
 /kind test
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-02-21T22:23:06Z
+- 2022-02-21T22:16:35Z · @k8s-ci-robot labels: added `kind/test`
+
+### 2022-02-21T22:23:06Z · @ArangoGutierrez commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/43#issuecomment-1047267733)
 
 I have this one :
 
@@ -97,11 +87,11 @@ spec:
       restartPolicy: Never
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-02-22T15:12:34Z
+### 2022-02-22T15:12:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/43#issuecomment-1047896845)
 
 Use `gcr.io/k8s-staging-perf-tests/sleep:latest`
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-02-22T15:39:51Z
+### 2022-02-22T15:39:51Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/43#issuecomment-1047924779)
 
 ```yaml
 apiVersion: batch/v1
@@ -130,6 +120,9 @@ spec:
       restartPolicy: Never
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-02-22T16:32:54Z
+### 2022-02-22T16:32:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/43#issuecomment-1047984158)
 
 lgtm
+
+- 2022-02-22T16:51:45Z · @ArangoGutierrez referenced in PR [#50](https://github.com/kubernetes-sigs/kueue/pull/50)
+- 2022-02-22T17:15:17Z · @k8s-ci-robot closed this (completed)

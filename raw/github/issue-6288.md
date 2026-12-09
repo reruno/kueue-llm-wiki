@@ -1,23 +1,29 @@
-# Issue #6288: Automate steps of the release process
-
-**Summary**: Automate steps of the release process
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6288
-
-**Last updated**: 2026-01-27T17:32:36Z
-
+---
+kind: issue
+number: 6288
+title: "Automate steps of the release process"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6288"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-07-30T14:14:45Z
+updated: 2026-01-27T17:32:36Z
+closed: 2026-01-27T17:32:35Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["gabesaba", "kannon92", "mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["kannon92", "mbobrovskyi", "mimowo", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6588]
+reactions: 0
+comments: 55
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-07-30T14:14:45Z
-- **Updated**: 2026-01-27T17:32:36Z
-- **Closed**: 2026-01-27T17:32:35Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 55
+# Issue #6288: Automate steps of the release process
 
 ## Description
 
@@ -35,19 +41,21 @@ For now we don't want to automate anything that is "non-easily reversible" - no 
 
 To reduce the toil on repeatable work which is error prone.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-30T14:14:59Z
+- 2025-07-30T14:14:47Z · @mimowo labels: added `kind/feature`
+
+### 2025-07-30T14:14:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3136552128)
 
 cc @tenzen-y @kannon92 @mbobrovskyi
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-07-31T03:13:29Z
+### 2025-07-31T03:13:29Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3138421514)
 
 For update the release branch, what do you mean by "Update the CHANGELOG"?
 
 Is there automation to update this or is that part of the makefile?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-31T15:00:32Z
+### 2025-07-31T15:00:32Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3140314748)
 
 > For update the release branch, what do you mean by "Update the CHANGELOG"?
 > 
@@ -55,35 +63,38 @@ Is there automation to update this or is that part of the makefile?
 
 I guess that Michal means updating this one: https://github.com/kubernetes-sigs/kueue/tree/main/CHANGELOG
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-31T15:11:21Z
+### 2025-07-31T15:11:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3140352308)
 
 Yes, exactly, here is an example PR we would create manually https://github.com/kubernetes-sigs/kueue/pull/6212
 when preparing the PR we just copy the notes from issue, here:
 
 <img width="1086" height="361" alt="Image" src="https://github.com/user-attachments/assets/89ec0122-5bfc-43e3-a662-35a2daaa646f" />
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-08-01T16:21:11Z
+### 2025-08-01T16:21:11Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3145111224)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-08-04T13:49:52Z
+- 2025-08-01T16:21:13Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-08-04T09:06:46Z · @mbobrovskyi referenced in PR [#6410](https://github.com/kubernetes-sigs/kueue/pull/6410)
+
+### 2025-08-04T13:49:52Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3150802343)
 
 I think we could also create a script in test-infra to automatically generate a new test configuration for the latest version and remove the previous one.
 
 @mimowo WDYT?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-04T14:32:03Z
+### 2025-08-04T14:32:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3150995788)
 
 Yes, this will be great. I think also a script to await for the starting images, and prepare PR for image promotion.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-05T07:22:58Z
+### 2025-08-05T07:22:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3153817569)
 
 We have the first step done: https://github.com/kubernetes-sigs/kueue/pull/6410
 
 I would like to follow up with the following:
 1. Make the "prepare" PR to also update the Release Issue, as manually done here:
 
-I think we could use some HTML TAG to replace like `<!-- PREPARE_PULL -->`
+I think we could use some HTML TAG to replace like ``
 <img width="1149" height="235" alt="Image" src="https://github.com/user-attachments/assets/13f6a64f-db0f-465e-9864-545a975fb2e0" />
 
 2. Automate waiting for the images to be present in staging, and then opening the PR against kubernetes/k8s.io for image promotion - also it would be great if the script could update the Release Issue
@@ -92,11 +103,13 @@ I think we could use some HTML TAG to replace like `<!-- PREPARE_PULL -->`
 
 4. Update the [Release steps](https://github.com/kubernetes-sigs/kueue/blob/main/.github/ISSUE_TEMPLATE/NEW_RELEASE.md) to suggest the script, for now just as an alternative, long term we can simplify some points
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-05T07:24:04Z
+### 2025-08-05T07:24:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3153820623)
 
 I might be missing some improvements, but these come to my mind as nice to haves. We can probably learn more of what would help as we use the scripts for 0.13.2, probably early next week.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-06T08:40:41Z
+- 2025-08-06T08:34:55Z · @mimowo referenced in PR [#6479](https://github.com/kubernetes-sigs/kueue/pull/6479)
+
+### 2025-08-06T08:40:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3158284619)
 
 Also, I would also love to have a script wrapper for this:
 
@@ -105,17 +118,23 @@ Also, I would also love to have a script wrapper for this:
 ```
 something like `./hack/releasing/sync-notes.sh` which would not require `start-sha` and `end-sha` but determine them automatically and print. Ideally (might be follow up) it would update the Release Issue with the release notes.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-11T13:09:17Z
+- 2025-08-06T13:53:16Z · @mbobrovskyi referenced in PR [#6481](https://github.com/kubernetes-sigs/kueue/pull/6481)
+- 2025-08-07T09:30:43Z · @mbobrovskyi referenced in PR [#6494](https://github.com/kubernetes-sigs/kueue/pull/6494)
+
+### 2025-08-11T13:09:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3174760003)
 
 I tried the https://github.com/kubernetes-sigs/kueue/blob/5173fb4e8d04385d735a16c201e8a852c7f8607a/hack/releasing/sync-notes.sh script with `./hack/releasing/sync-notes.sh v0.12.7`. But, the script generated the release note for main ... v0.12.6.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-21T16:07:29Z
+- 2025-08-11T13:19:55Z · @mbobrovskyi referenced in PR [#6528](https://github.com/kubernetes-sigs/kueue/pull/6528)
+- 2025-08-15T08:05:28Z · @mbobrovskyi referenced in PR [#6588](https://github.com/kubernetes-sigs/kueue/pull/6588)
+
+### 2025-08-21T16:07:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3211238252)
 
 > I tried the https://github.com/kubernetes-sigs/kueue/blob/5173fb4e8d04385d735a16c201e8a852c7f8607a/hack/releasing/sync-notes.sh script with `./hack/releasing/sync-notes.sh v0.12.7`. But, the script generated the release note for main ... v0.12.6.
 
 @mbobrovskyi I confirmed that new script works as expected, thanks!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-21T16:16:10Z
+### 2025-08-21T16:16:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3211269507)
 
 > > I tried the https://github.com/kubernetes-sigs/kueue/blob/5173fb4e8d04385d735a16c201e8a852c7f8607a/hack/releasing/sync-notes.sh script with `./hack/releasing/sync-notes.sh v0.12.7`. But, the script generated the release note for main ... v0.12.6.
 > 
@@ -150,7 +169,7 @@ It seem that the previous version detection is not correct:
 + declare PREVIOUS_VERSION
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-21T16:29:19Z
+### 2025-08-21T16:29:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3211308492)
 
 > > > I tried the https://github.com/kubernetes-sigs/kueue/blob/5173fb4e8d04385d735a16c201e8a852c7f8607a/hack/releasing/sync-notes.sh script with `./hack/releasing/sync-notes.sh v0.12.7`. But, the script generated the release note for main ... v0.12.6.
 > > 
@@ -201,52 +220,49 @@ The following `- ProvisioningRequest: Graduate ProvisioningACC feature to GA (#6
 - TAS: Fix a bug where new Workloads starve, caused by inadmissible workloads frequently requeueing due to unrelated Node LastHeartbeatTime update events. (#6570, @utam0k)
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-10T07:18:54Z
+- 2025-08-22T07:49:30Z · @mbobrovskyi referenced in PR [#6642](https://github.com/kubernetes-sigs/kueue/pull/6642)
+- 2025-09-10T07:07:58Z · @k8s-ci-robot closed this (completed)
+
+### 2025-09-10T07:18:54Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3273647636)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-10T07:19:00Z
+- 2025-09-10T07:18:59Z · @k8s-ci-robot reopened this
+- 2025-09-10T07:19:00Z · @k8s-ci-robot (bot): @mbobrovskyi: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3273647934)
+- 2025-09-12T15:21:02Z · @mbobrovskyi referenced in PR [#6811](https://github.com/kubernetes-sigs/kueue/pull/6811)
 
-@mbobrovskyi: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3273647636):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-12T15:26:05Z
+### 2025-09-12T15:26:05Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3285723576)
 
 Are we able to set up `gcloud` command in https://github.com/kubernetes-sigs/kueue/blob/main/hack/releasing/wait_for_images.sh?
 Or, we might just check if `gcloud` command is installed before anything.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-12T17:21:11Z
+### 2025-09-12T17:21:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3286238112)
 
 I found also a small issue that this PR https://github.com/kubernetes-sigs/kueue/pull/6808 didn't have the step `make update-security-insights GIT_TAG=$VERSION`. I think we should generate it in a separate script later.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-15T07:16:04Z
+- 2025-09-15T07:14:17Z · @mbobrovskyi referenced in PR [#6826](https://github.com/kubernetes-sigs/kueue/pull/6826)
+
+### 2025-09-15T07:16:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3290794049)
 
 > I found also a small issue that this PR [#6808](https://github.com/kubernetes-sigs/kueue/pull/6808) didn't have the step `make update-security-insights GIT_TAG=$VERSION`. I think we should generate it in a separate script later.
 
 Fixed on https://github.com/kubernetes-sigs/kueue/pull/6826.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-15T07:18:42Z
+### 2025-09-15T07:18:42Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3290801036)
 
 > Are we able to set up `gcloud` command in https://github.com/kubernetes-sigs/kueue/blob/main/hack/releasing/wait_for_images.sh? Or, we might just check if `gcloud` command is installed before anything.
 
 I don't think we should install `gcloud`, but checking for its availability is a good point.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-15T07:28:29Z
+- 2025-09-15T07:27:16Z · @mbobrovskyi referenced in PR [#6827](https://github.com/kubernetes-sigs/kueue/pull/6827)
+
+### 2025-09-15T07:28:29Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3290828985)
 
 > Are we able to set up `gcloud` command in https://github.com/kubernetes-sigs/kueue/blob/main/hack/releasing/wait_for_images.sh? Or, we might just check if `gcloud` command is installed before anything.
 
 Created PR https://github.com/kubernetes-sigs/kueue/pull/6827.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-16T02:12:20Z
+### 2025-09-16T02:12:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3294595967)
 
 > > Are we able to set up `gcloud` command in https://github.com/kubernetes-sigs/kueue/blob/main/hack/releasing/wait_for_images.sh? Or, we might just check if `gcloud` command is installed before anything.
 > 
@@ -254,7 +270,7 @@ Created PR https://github.com/kubernetes-sigs/kueue/pull/6827.
 
 That makes sense.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T09:19:40Z
+### 2025-09-18T09:19:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3306430135)
 
 The script `/hack/releasing/sync-notes.sh` does not work for full (minor) releases, I tried today `/hack/releasing/sync-notes.sh v0.14.0`
 
@@ -290,15 +306,19 @@ and got:
 ```
 This looks like work from the last 0.13.4, not from 0.13.0. For minor releases we should use 1.13.0 as the basis.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T09:30:46Z
+### 2025-09-18T09:30:46Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3306470686)
 
 Or even better we should use v0.14.0-devel because it will be on the same history line
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-18T15:32:19Z
+- 2025-09-18T09:33:21Z · @mbobrovskyi referenced in PR [#6908](https://github.com/kubernetes-sigs/kueue/pull/6908)
+
+### 2025-09-18T15:32:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3308152577)
 
 Looks better, but still the `Changes since `v0.14.0-devel`:` is not ideal. Should be changes since "v0.13.0"
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T15:09:39Z
+- 2025-09-23T08:31:49Z · @mbobrovskyi referenced in PR [#6952](https://github.com/kubernetes-sigs/kueue/pull/6952)
+
+### 2025-09-30T15:09:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3352666301)
 
 the releasing preparation script does not work for a new minor release:
 ```
@@ -317,7 +337,7 @@ From https://github.com/kubernetes-sigs/kueue
 !!! No release issue found for version v0.14.0. Please create 'Release v0.14.0' issue first.
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-30T15:13:46Z
+### 2025-09-30T15:13:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3352683898)
 
 > the releasing preparation script does not work for a new minor release:
 > 
@@ -340,27 +360,27 @@ From https://github.com/kubernetes-sigs/kueue
 That has already been fixed by https://github.com/kubernetes-sigs/kueue/pull/7079
 If you can update local main branch, everything will work well.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T15:17:35Z
+### 2025-09-30T15:17:35Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3352702031)
 
 I tried with the latest main. You referenced PR fixing another of the scripts
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-09-30T15:39:32Z
+### 2025-09-30T15:39:32Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3352793734)
 
 I think we need to prepare the same fix for prepare_pull.sh.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T15:52:43Z
+### 2025-09-30T15:52:43Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3352836244)
 
 I would like to also have a script which (might be separate scripts):
 - opens a PR against k8s.io for promotion
 - waits until promoted, basically `Wait for the PR to be merged and verify that the image registry.k8s.io/kueue/kueue:$VERSION is available. (and other images)`
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-30T15:57:39Z
+### 2025-09-30T15:57:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3352859775)
 
 > I tried with the latest main. You referenced PR fixing another of the scripts
 
 Ah, that makes sense.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T17:04:32Z
+### 2025-09-30T17:04:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3353074280)
 
 I tried to use the ci_pull script for this step "Create the presubmits and the periodic jobs for the next patch release:" but no luck:
 
@@ -388,7 +408,7 @@ fatal: 'upstream/master' is not a commit and a branch 'kueue-ci-0.14-1759251757'
 ```
 not sure how to use it
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-30T17:28:05Z
+### 2025-09-30T17:28:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3353165259)
 
 after some help from @mbobrovskyi it goes further but still fails:
 ```
@@ -414,7 +434,9 @@ To delete this branch manually:
   git branch -D kueue-ci-0.14-1759253157
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-01T04:01:54Z
+- 2025-10-01T04:00:33Z · @tenzen-y referenced in PR [#7103](https://github.com/kubernetes-sigs/kueue/pull/7103)
+
+### 2025-10-01T04:01:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3354642438)
 
 > the releasing preparation script does not work for a new minor release:
 > 
@@ -436,11 +458,13 @@ To delete this branch manually:
 
 @mimowo @mbobrovskyi I fixed the above errors for all scripts in https://github.com/kubernetes-sigs/kueue/pull/7103.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-08T09:04:26Z
+- 2025-10-01T06:04:36Z · @mbobrovskyi referenced in PR [#7106](https://github.com/kubernetes-sigs/kueue/pull/7106)
+
+### 2025-10-08T09:04:26Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3380542275)
 
 One more ask, the `prepare_pull.sh` should update the release issue description to inject the link to the "Update main with the latest v0.14.1" PR. And good if the opened PR is put on hold automatically if possible.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-13T07:02:09Z
+### 2025-11-13T07:02:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3525883868)
 
 wait_for_images.sh does not work for release-candidates:
 
@@ -449,7 +473,9 @@ wait_for_images.sh does not work for release-candidates:
 !!! Invalid release version. It should be semantic version like v0.13.2
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-13T11:31:01Z
+- 2025-11-13T11:30:38Z · @mbobrovskyi referenced in PR [#7636](https://github.com/kubernetes-sigs/kueue/pull/7636)
+
+### 2025-11-13T11:31:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3527380340)
 
 > wait_for_images.sh does not work for release-candidates:
 > 
@@ -460,12 +486,12 @@ wait_for_images.sh does not work for release-candidates:
 
 Done in https://github.com/kubernetes-sigs/kueue/pull/7636.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T16:00:55Z
+### 2025-11-27T16:00:55Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3586584113)
 
 It would be lovely to add kueue-populator images to /hack/releasing/wait_for_images.sh
 cc @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-27T16:09:51Z
+### 2025-11-27T16:09:51Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3586616821)
 
 I have used `./hack/releasing/promote_pull.sh v0.13.10` and it generated correct diff, but failed on pushing the branch as a PR:
 
@@ -493,7 +519,7 @@ To https://github.com/mimowo/k8s.io.git
 expected the "[HOST/]OWNER/REPO" format, got "//github.com/kubernetes/k8s.io"
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-27T16:37:45Z
+### 2025-11-27T16:37:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3586727526)
 
 In my case, the command worked fine.
 
@@ -545,24 +571,25 @@ https://github.com/kubernetes-sigs/kueue/issues/7856
 !!! Deleting branch kueue-promote-0.14-1764260736.
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-28T06:16:27Z
+- 2025-11-28T06:11:58Z · @mbobrovskyi referenced in PR [#7982](https://github.com/kubernetes-sigs/kueue/pull/7982)
+
+### 2025-11-28T06:16:27Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588049198)
 
 @mimowo @tenzen-y Did we miss anything else here, or can we close it?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-28T06:30:30Z
+### 2025-11-28T06:30:30Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588078997)
 
 Let's wait for full 0.15 last time I remember issues with full release with updates to test-infra
 
 Also. do you know what might be the problem here in my run 
 
-
 +++ Creating a pull request on GitHub at mimowo:kueue-promote-0.13 for main expected the "[HOST/]OWNER/REPO" format, got "//github.com/kubernetes/k8s.io"
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-28T06:31:19Z
+### 2025-11-28T06:31:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588080336)
 
 Can we automate the https://github.com/kubernetes-sigs/kueue/blob/926717dcaec54daa01039e28aa4d86c8273883fb/.github/ISSUE_TEMPLATE/NEW_RELEASE.md?plain=1#L27-L42 step?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-11-28T06:32:31Z
+### 2025-11-28T06:32:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588082290)
 
 > Let's wait for full 0.15 last time I remember issues with full release with updates to test-infra
 > 
@@ -572,7 +599,7 @@ Can we automate the https://github.com/kubernetes-sigs/kueue/blob/926717dcaec54d
 
 As I mentioned in https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3586727526, you might need to specify the repository path via `KUBERNETES_K8S_IO_PATH` and `KUBERNETES_REPOS_PATH`.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-28T06:40:49Z
+### 2025-11-28T06:40:49Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588096403)
 
 > Also. do you know what might be the problem here in my run
 
@@ -587,36 +614,38 @@ github.com
 
 Probably you should add `GITHUB_USER=mimowo` variable.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-28T06:45:39Z
+### 2025-11-28T06:45:39Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588108491)
 
 I’m also wondering if it’s possible to run the entire release process in GitHub Actions CI – just trigger each step manually (manual workflow dispatch for each step) or just CI waiting each step. It would definitely be a big improvement.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-28T07:24:36Z
+### 2025-11-28T07:24:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588215354)
 
 I see, I would like to request that the script fails fast when required params are not supplied (with the message requesting them), rather than late.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-28T07:27:08Z
+### 2025-11-28T07:27:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588221329)
 
 Automating the whole pipeline as a GH action sounds good when we have the scripting ready.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-28T10:39:40Z
+### 2025-11-28T10:39:40Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3588786731)
 
 > I see, I would like to request that the script fails fast when required params are not supplied (with the message requesting them), rather than late.
 
 We already have it here: https://github.com/kubernetes-sigs/kueue/blob/main/hack/releasing/promote_pull.sh#L74-L77.
 I think you already set this variable, but it was probably incorrect.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-01-20T14:26:15Z
+- 2025-12-17T13:40:12Z · @mimowo referenced in PR [#8301](https://github.com/kubernetes-sigs/kueue/pull/8301)
+
+### 2026-01-20T14:26:15Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3773151597)
 
 We may update the release issue template to reference the script. WDYT @tenzen-y @mimowo ?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-20T14:41:49Z
+### 2026-01-20T14:41:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3773226842)
 
 > We may update the release issue template to reference the script. WDYT [@tenzen-y](https://github.com/tenzen-y) [@mimowo](https://github.com/mimowo) ?
 
 That sounds good 👍
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T17:25:01Z
+### 2026-01-27T17:25:01Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3806491643)
 
 I propose to close the issue, because the objective is covered, and most issues have been caught already in 0.16.0
 
@@ -624,7 +653,7 @@ Sure not everything is ideal, but we can improve in follow up Issues / PRs with 
 
  So if something you consider missing I propose opening dedicated issue with "Release automation:", wdyt?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-27T17:27:44Z
+### 2026-01-27T17:27:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3806505192)
 
 > I propose to close the issue, because the objective is covered, and most issues have been caught already in 0.16.0
 > 
@@ -634,20 +663,9 @@ Sure not everything is ideal, but we can improve in follow up Issues / PRs with 
 
 SGTM, @mbobrovskyi Thank you for tremendous work here!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T17:32:29Z
+### 2026-01-27T17:32:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3806527929)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-27T17:32:36Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3806527929):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-27T17:32:35Z · @k8s-ci-robot closed this (completed)
+- 2026-01-27T17:32:36Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6288#issuecomment-3806528435)

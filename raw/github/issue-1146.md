@@ -1,31 +1,31 @@
-# Issue #1146: Preempted RayJob will not resume when resource reclaimed
-
-**Summary**: Preempted RayJob will not resume when resource reclaimed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1146
-
-**Last updated**: 2023-10-09T10:27:57Z
-
+---
+kind: issue
+number: 1146
+title: "Preempted RayJob will not resume when resource reclaimed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1146"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-09-21T17:01:26Z
+updated: 2023-10-09T10:27:57Z
+closed: 2023-10-09T10:27:57Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kerthcet"]
+participants: ["alculquicondor", "kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1156]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-09-21T17:01:26Z
-- **Updated**: 2023-10-09T10:27:57Z
-- **Closed**: 2023-10-09T10:27:57Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kerthcet](https://github.com/kerthcet)
-- **Comments**: 3
+# Issue #1146: Preempted RayJob will not resume when resource reclaimed
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -54,18 +54,26 @@ Resume when resource is sufficient.
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-21T17:09:27Z
+- 2023-09-21T17:01:26Z · @kerthcet labels: added `kind/bug`
+
+### 2023-09-21T17:09:27Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1146#issuecomment-1729980256)
 
 We saw this exact problem in Jobset, but it turned out that Jobset didn't have permission to update/patch jobs.
 Maybe there's a problem in the rayjob implementation of suspend?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-21T17:28:57Z
+### 2023-09-21T17:28:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1146#issuecomment-1730010057)
 
 Or maybe it's a problem in the integration controller, but I don't think this problem is generalized for all jobs
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-09-22T09:05:47Z
+- 2023-09-22T09:03:39Z · @kerthcet referenced in issue [#1150](https://github.com/kubernetes-sigs/kueue/issues/1150)
+
+### 2023-09-22T09:05:47Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1146#issuecomment-1731075731)
 
 It's a bug of rayjob controller, also maybe related to the upstream ray, but let me focus on kueue at first.
 /assign
+
+- 2023-09-22T09:05:48Z · @k8s-ci-robot assigned @kerthcet
+- 2023-09-23T02:00:58Z · @kerthcet referenced in PR [#1156](https://github.com/kubernetes-sigs/kueue/pull/1156)
+- 2023-10-09T10:27:57Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #465: Validate using open API where possible
-
-**Summary**: Validate using open API where possible
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/465
-
-**Last updated**: 2023-01-03T15:48:29Z
-
+---
+kind: issue
+number: 465
+title: "Validate using open API where possible"
+url: "https://github.com/kubernetes-sigs/kueue/issues/465"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-12-06T18:18:32Z
+updated: 2023-01-03T15:48:29Z
+closed: 2023-01-03T15:48:28Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["nayihz"]
+participants: ["alculquicondor", "nayihz"]
+mentioned: ["cmssczy"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-12-06T18:18:32Z
-- **Updated**: 2023-01-03T15:48:29Z
-- **Closed**: 2023-01-03T15:48:28Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@nayihz](https://github.com/nayihz)
-- **Comments**: 6
+# Issue #465: Validate using open API where possible
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -33,53 +37,34 @@ When doing so, we should remove the go code that does the same validation, to av
 
 We eventually want to get rid of webhooks #463. Before CEL support is widespread, we can at least start migrating some logic.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-12-06T18:18:56Z
+- 2022-12-06T18:18:32Z · @alculquicondor labels: added `kind/cleanup`
+
+### 2022-12-06T18:18:56Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1339787639)
 
 cc @cmssczy, would you like to work on this?
 
-### Comment by [@nayihz](https://github.com/nayihz) — 2022-12-07T03:13:45Z
+### 2022-12-07T03:13:45Z · @nayihz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1340316128)
 
 Yes.
 /assign
 
-### Comment by [@nayihz](https://github.com/nayihz) — 2022-12-27T02:12:14Z
+- 2022-12-07T03:13:47Z · @k8s-ci-robot assigned @nayihz
+- 2022-12-08T13:39:31Z · @nayihz referenced in PR [#466](https://github.com/kubernetes-sigs/kueue/pull/466)
+
+### 2022-12-27T02:12:14Z · @nayihz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1365555108)
 
 closed this as completed in https://github.com/kubernetes-sigs/kueue/pull/466
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-12-27T02:12:17Z
+- 2022-12-27T02:12:17Z · @k8s-ci-robot (bot): @cmssczy: You can't close an active issue/PR unless you authored it or you are a collaborator. · [link](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1365555124)
 
-@cmssczy: You can't close an active issue/PR unless you authored it or you are a collaborator.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1365555108):
-
->closed this as completed in https://github.com/kubernetes-sigs/kueue/pull/466
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-01-03T15:48:24Z
+### 2023-01-03T15:48:24Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1369925005)
 
 /close
 Thanks!
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-01-03T15:48:28Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1369925005):
-
->/close
->Thanks!
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-01-03T15:48:28Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/465#issuecomment-1369925082)
+- 2023-01-03T15:48:28Z · @k8s-ci-robot closed this (completed)
+- 2023-04-10T11:38:46Z · @nayihz referenced in kubernetes/org issue [#4154](https://github.com/kubernetes/org/issues/4154)

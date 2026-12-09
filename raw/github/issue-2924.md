@@ -1,23 +1,29 @@
-# Issue #2924: Flaky: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue
-
-**Summary**: Flaky: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2924
-
-**Last updated**: 2024-08-28T12:08:05Z
-
+---
+kind: issue
+number: 2924
+title: "Flaky: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2924"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-08-28T12:04:59Z
+updated: 2024-08-28T12:08:05Z
+closed: 2024-08-28T12:08:03Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-08-28T12:04:59Z
-- **Updated**: 2024-08-28T12:08:05Z
-- **Closed**: 2024-08-28T12:08:03Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #2924: Flaky: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue
 
 ## Description
 
@@ -45,30 +51,19 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-e2e-main
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-08-28T12:07:01Z
+- 2024-08-28T12:04:59Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-08-28T12:07:01Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2924#issuecomment-2315145842)
 
 Is it duplicate for https://github.com/kubernetes-sigs/kueue/issues/2920?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-08-28T12:08:00Z
+### 2024-08-28T12:08:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2924#issuecomment-2315147888)
 
 Yes, thanks!
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-08-28T12:08:04Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2924#issuecomment-2315147888):
-
->Yes, thanks!
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-08-28T12:08:03Z · @k8s-ci-robot closed this (completed)
+- 2024-08-28T12:08:04Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2924#issuecomment-2315148010)

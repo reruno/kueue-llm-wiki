@@ -1,27 +1,31 @@
-# Issue #3046: Merge the FlowSchema and PriorityLevelConfiguration v1 manifests into the installation manifests
-
-**Summary**: Merge the FlowSchema and PriorityLevelConfiguration v1 manifests into the installation manifests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3046
-
-**Last updated**: 2025-04-18T15:29:16Z
-
+---
+kind: issue
+number: 3046
+title: "Merge the FlowSchema and PriorityLevelConfiguration v1 manifests into the installation manifests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3046"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-09-13T18:17:19Z
+updated: 2025-04-18T15:29:16Z
+closed: 2025-04-18T15:29:16Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5043]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-09-13T18:17:19Z
-- **Updated**: 2025-04-18T15:29:16Z
-- **Closed**: 2025-04-18T15:29:16Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3046: Merge the FlowSchema and PriorityLevelConfiguration v1 manifests into the installation manifests
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,41 +47,31 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-16T10:01:07Z
+- 2024-09-13T18:17:19Z · @mbobrovskyi labels: added `kind/feature`
+- 2024-09-13T18:17:42Z · @mbobrovskyi referenced in PR [#3043](https://github.com/kubernetes-sigs/kueue/pull/3043)
+
+### 2024-09-16T10:01:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3046#issuecomment-2352483463)
 
 Question regarding the support: https://github.com/kubernetes-sigs/kueue/pull/3043#discussion_r1760626660. I'm wondering what happens if 1.32 is released, so we release 0.10 Kueue according to the plan. IIUC this will complicate deployment of the latest Kueue on 1.31 which will be still used by majority of clusters at that point.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-18T15:43:10Z
+### 2024-09-18T15:43:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3046#issuecomment-2358822645)
 
 @mbobrovskyi Could you update this issue to align with the latest decision?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-18T08:22:49Z
+- 2024-09-18T15:48:05Z · @mbobrovskyi changed the title from "Migrate flowcontrol.apiserver.k8s.io/v1beta3 to v1"
+- 2024-12-18T08:22:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3046#issuecomment-2550660527)
+- 2024-12-18T08:22:51Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-18T08:24:13Z
+### 2024-12-18T08:24:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3046#issuecomment-2550663784)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-28T11:04:01Z
+- 2024-12-18T08:24:16Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-01-16T10:03:04Z · @mbobrovskyi referenced in PR [#3983](https://github.com/kubernetes-sigs/kueue/pull/3983)
+
+### 2025-01-28T11:04:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3046#issuecomment-2618677752)
 
 As discussed in https://github.com/kubernetes-sigs/kueue/pull/3983#discussion_r1925026803 I prefer to keep the APF configuration as opt-in for a while longer after the last EOL release of Kubernetes. 
 
@@ -86,3 +80,6 @@ I'm ok some features of Kueue not working ideally on older versions, but not bei
 I propose to merge the configuration only when 1.30 gets EOL (+1 release). Then we update the README to claim Kueue installation is supported on 1.29+. 
 
 Unless there are other ideas, or other factors at play.
+
+- 2025-04-18T08:38:44Z · @mbobrovskyi referenced in PR [#5043](https://github.com/kubernetes-sigs/kueue/pull/5043)
+- 2025-04-18T15:29:16Z · @k8s-ci-robot closed this (completed)

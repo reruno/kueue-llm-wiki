@@ -1,23 +1,29 @@
-# Issue #3663: TAS: API to support rank-based ordering for custom CRDs
-
-**Summary**: TAS: API to support rank-based ordering for custom CRDs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3663
-
-**Last updated**: 2024-12-03T09:41:02Z
-
+---
+kind: issue
+number: 3663
+title: "TAS: API to support rank-based ordering for custom CRDs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3663"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-27T08:53:42Z
+updated: 2024-12-03T09:41:02Z
+closed: 2024-12-03T09:41:02Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra"]
+mentioned: ["mwielgus", "mwysokin", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3704]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-27T08:53:42Z
-- **Updated**: 2024-12-03T09:41:02Z
-- **Closed**: 2024-12-03T09:41:02Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 3
+# Issue #3663: TAS: API to support rank-based ordering for custom CRDs
 
 ## Description
 
@@ -38,9 +44,11 @@ reserved for kubernetes in the in-house Jobs.
 - [ ] API change
 - [ ] Docs update
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-27T08:53:48Z
+- 2024-11-27T08:53:42Z · @mimowo labels: added `kind/feature`
+
+### 2024-11-27T08:53:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3663#issuecomment-2503280091)
 
 The proposal is to extend the workload [PodSetTopologyRequest API](https://github.com/kubernetes-sigs/kueue/blob/560e4340b746aa811cec06b7a072a1a3faedc80f/apis/kueue/v1beta1/workload_types.go#L90C6-L90C27) with the following fields:
 ```golang
@@ -65,10 +73,18 @@ The values could be then set when implementing the `PodSets()` function in the `
 
 Then, the API could be read from TopologyUngater, instead of the lookups.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-27T08:54:03Z
+### 2024-11-27T08:54:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3663#issuecomment-2503280713)
 
 cc @PBundyra @tenzen-y @mwielgus @mwysokin
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2024-12-02T13:51:11Z
+- 2024-11-27T08:55:00Z · @mimowo referenced in issue [#3533](https://github.com/kubernetes-sigs/kueue/issues/3533)
+- 2024-11-27T13:30:07Z · @mimowo referenced in PR [#3649](https://github.com/kubernetes-sigs/kueue/pull/3649)
+- 2024-11-28T09:11:06Z · @mimowo referenced in issue [#3599](https://github.com/kubernetes-sigs/kueue/issues/3599)
+- 2024-12-02T13:49:32Z · @PBundyra referenced in PR [#3704](https://github.com/kubernetes-sigs/kueue/pull/3704)
+
+### 2024-12-02T13:51:11Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3663#issuecomment-2511600690)
 
 /assign
+
+- 2024-12-02T13:51:12Z · @k8s-ci-robot assigned @PBundyra
+- 2024-12-03T09:41:02Z · @k8s-ci-robot closed this (completed)

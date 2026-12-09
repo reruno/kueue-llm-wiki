@@ -1,23 +1,29 @@
-# Issue #5358: [flaky test] WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed
-
-**Summary**: [flaky test] WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5358
-
-**Last updated**: 2025-12-08T17:57:30Z
-
+---
+kind: issue
+number: 5358
+title: "[flaky test] WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5358"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-05-26T15:32:12Z
+updated: 2025-12-08T17:57:30Z
+closed: 2025-12-08T17:57:30Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mykysha", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5685, 8111]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-05-26T15:32:12Z
-- **Updated**: 2025-12-08T17:57:30Z
-- **Closed**: 2025-12-08T17:57:30Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 8
+# Issue #5358: [flaky test] WaitForPodsReady has a tiny Timeout and no RecoveryTimeout should evict and requeue workload when pods readiness timeout is surpassed
 
 ## Description
 
@@ -90,17 +96,25 @@ End To End Custom Configs handling Suite: kindest/node:v1.32.3: [It] ManageJobsW
 In [BeforeEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/managejobswithoutqueuename_test.go:72 @ 05/26/25 15:27:15.647
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-05-26T15:32:27Z
+- 2025-05-26T15:32:12Z · @mimowo labels: added `kind/bug`
+- 2025-05-26T15:32:14Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-05-26T15:32:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-2910114547)
 
 cc @mykysha @mbobrovskyi ptal
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-05-26T15:59:46Z
+### 2025-05-26T15:59:46Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-2910170975)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-14T06:11:39Z
+- 2025-05-26T15:59:48Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-05-26T16:20:20Z · @mimowo referenced in PR [#5357](https://github.com/kubernetes-sigs/kueue/pull/5357)
+- 2025-06-19T11:45:55Z · @mbobrovskyi referenced in PR [#5685](https://github.com/kubernetes-sigs/kueue/pull/5685)
+- 2025-06-20T06:32:53Z · @k8s-ci-robot closed this (completed)
+
+### 2025-08-14T06:11:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-3187091077)
 
 /reopen
 
@@ -109,30 +123,16 @@ Even though we cherry-picked https://github.com/kubernetes-sigs/kueue/pull/5685 
 - https://github.com/kubernetes-sigs/kueue/pull/6578
   - https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6578/pull-kueue-test-e2e-customconfigs-release-0-12/1955864994394411008
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-14T06:11:43Z
+- 2025-08-14T06:11:43Z · @k8s-ci-robot (bot): @tenzen-y: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-3187091255)
+- 2025-08-14T06:11:43Z · @k8s-ci-robot reopened this
 
-@tenzen-y: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-3187091077):
-
->/reopen
->
->Even though we cherry-picked https://github.com/kubernetes-sigs/kueue/pull/5685 to release-0.12, we face this problem again.
->
->- https://github.com/kubernetes-sigs/kueue/pull/6578
->  - https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6578/pull-kueue-test-e2e-customconfigs-release-0-12/1955864994394411008
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-14T06:11:56Z
+### 2025-08-14T06:11:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-3187091705)
 
 @mbobrovskyi Could you check this?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-15T06:51:13Z
+- 2025-08-14T06:12:25Z · @tenzen-y referenced in PR [#6578](https://github.com/kubernetes-sigs/kueue/pull/6578)
+
+### 2025-09-15T06:51:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-3290722429)
 
 ```
 
@@ -199,10 +199,16 @@ There were additional failures detected after the initial failure. These are vis
 ```
 This happened again here: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-customconfigs-main/1965908579537915904
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-12-05T16:45:18Z
+### 2025-12-05T16:45:18Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-3617674481)
 
 /unassign
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-05T21:28:57Z
+- 2025-12-05T16:45:20Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2025-12-05T21:28:57Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5358#issuecomment-3618661746)
 
 /assign @sohankunkerkar
+
+- 2025-12-05T21:28:58Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-12-07T19:46:33Z · @sohankunkerkar referenced in PR [#8111](https://github.com/kubernetes-sigs/kueue/pull/8111)
+- 2025-12-08T17:57:30Z · @k8s-ci-robot closed this (completed)

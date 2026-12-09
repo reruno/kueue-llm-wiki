@@ -1,31 +1,31 @@
-# Issue #1527: kueue prevents non-kueue jobs from running
-
-**Summary**: kueue prevents non-kueue jobs from running
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1527
-
-**Last updated**: 2024-01-02T20:13:54Z
-
+---
+kind: issue
+number: 1527
+title: "kueue prevents non-kueue jobs from running"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1527"
+state: closed
+state_reason: not_planned
+author: "stevenBorisko"
+author_association: NONE
+created: 2023-12-28T18:13:27Z
+updated: 2024-01-02T20:13:54Z
+closed: 2024-01-02T20:12:16Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["stevenBorisko", "tenzen-y"]
+mentioned: ["stevenborisko", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@stevenBorisko](https://github.com/stevenBorisko)
-- **Created**: 2023-12-28T18:13:27Z
-- **Updated**: 2024-01-02T20:13:54Z
-- **Closed**: 2024-01-02T20:12:16Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #1527: kueue prevents non-kueue jobs from running
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 When I create a job without the localqueue annotation in the default namespace, the job gets suspended and never runs/completes (stays in pending).
@@ -64,19 +64,21 @@ output summary (`gets-*.txt`): gets-admitted is a job that has the localqueue an
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-29T08:23:45Z
+- 2023-12-28T18:13:27Z · @stevenBorisko labels: added `kind/bug`
+
+### 2023-12-29T08:23:45Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1527#issuecomment-1871833975)
 
 @stevenBorisko Can you share the `kueue-manager-config` ConfigMap resource deployed under the kueue-system namespace?
 
 That behavior would be expected if `manageJobsWithoutQueueName` is `true`.
 
-### Comment by [@stevenBorisko](https://github.com/stevenBorisko) — 2024-01-02T16:02:00Z
+### 2024-01-02T16:02:00Z · @stevenBorisko commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1527#issuecomment-1874215598)
 
 @tenzen-y it is identical to [this one](https://github.com/kubernetes-sigs/kueue/blob/v0.5.1/config/components/manager/controller_manager_config.yaml). I see the `manageJobsWithoutQueueName: true` line is commented -- I would assume that means true is the default value? If so, then nevermind -- like you said this is working as intended.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-02T18:53:10Z
+### 2024-01-02T18:53:10Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1527#issuecomment-1874416153)
 
 > @tenzen-y it is identical to [this one](https://github.com/kubernetes-sigs/kueue/blob/v0.5.1/config/components/manager/controller_manager_config.yaml). I see the `manageJobsWithoutQueueName: true` line is commented -- I would assume that means true is the default value? If so, then nevermind -- like you said this is working as intended.
 
@@ -86,7 +88,7 @@ https://kueue.sigs.k8s.io/docs/reference/kueue-config.v1beta1/#Configuration
 
 So, could you check if a workload resource was created against the job resource?
 
-### Comment by [@stevenBorisko](https://github.com/stevenBorisko) — 2024-01-02T20:11:57Z
+### 2024-01-02T20:11:57Z · @stevenBorisko commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1527#issuecomment-1874496291)
 
 > > @tenzen-y it is identical to [this one](https://github.com/kubernetes-sigs/kueue/blob/v0.5.1/config/components/manager/controller_manager_config.yaml). I see the `manageJobsWithoutQueueName: true` line is commented -- I would assume that means true is the default value? If so, then nevermind -- like you said this is working as intended.
 > 
@@ -100,7 +102,9 @@ When I responded to the "share the kueue-manager-config configmap" question, I w
 
 Sorry for the confusion, and thank you for helping out!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-02T20:13:53Z
+- 2024-01-02T20:12:16Z · @stevenBorisko closed this (not_planned)
+
+### 2024-01-02T20:13:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1527#issuecomment-1874498071)
 
 > > > @tenzen-y it is identical to [this one](https://github.com/kubernetes-sigs/kueue/blob/v0.5.1/config/components/manager/controller_manager_config.yaml). I see the `manageJobsWithoutQueueName: true` line is commented -- I would assume that means true is the default value? If so, then nevermind -- like you said this is working as intended.
 > > 

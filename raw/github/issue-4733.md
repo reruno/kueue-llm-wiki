@@ -1,31 +1,31 @@
-# Issue #4733: Flaky Test: End To End Suite: Pod groups when Single CQ should allow to preempt the lower priority group
-
-**Summary**: Flaky Test: End To End Suite: Pod groups when Single CQ should allow to preempt the lower priority group
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4733
-
-**Last updated**: 2025-03-24T15:24:34Z
-
+---
+kind: issue
+number: 4733
+title: "Flaky Test: End To End Suite: Pod groups when Single CQ should allow to preempt the lower priority group"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4733"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-21T05:59:30Z
+updated: 2025-03-24T15:24:34Z
+closed: 2025-03-24T15:24:34Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4751]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-21T05:59:30Z
-- **Updated**: 2025-03-24T15:24:34Z
-- **Closed**: 2025-03-24T15:24:34Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #4733: Flaky Test: End To End Suite: Pod groups when Single CQ should allow to preempt the lower priority group
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -68,17 +68,24 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-21T06:00:51Z
+- 2025-03-21T05:59:30Z · @tenzen-y labels: added `kind/bug`
+- 2025-03-21T05:59:50Z · @tenzen-y referenced in PR [#4730](https://github.com/kubernetes-sigs/kueue/pull/4730)
+
+### 2025-03-21T06:00:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2742398868)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T06:03:11Z
+- 2025-03-21T06:00:53Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-03-21T06:03:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2742405230)
 
 cc @mbobrovskyi @mszadkow PTAL
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-21T10:26:04Z
+- 2025-03-21T06:03:30Z · @mimowo referenced in issue [#4734](https://github.com/kubernetes-sigs/kueue/issues/4734)
+
+### 2025-03-21T10:26:04Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2742944002)
 
 The problem here is that preemption happened but we assume it will cause pods to close with `Failed` and it was `Succeed`...
 ```
@@ -88,17 +95,17 @@ utterly strange, as "pause" argument for `agnhost` is straightforward:
 SIGTERM -> exit 2
 SIGKILL -> exit 1
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T10:31:21Z
+### 2025-03-21T10:31:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2742956748)
 
 Yes, FYI this is the image: https://github.com/kubernetes/kubernetes/blob/47a61c5c98822989d955e00d42f895234c1a1cb1/test/images/agnhost/pause/pause.go#L37-L56
 
 So, it seems that indeed it handles SIGTERM and SIGINT with non-zero codes. However, I'm wondering what happens if we send SIGTERM before the SIGTERM trap is registered. Maybe we again hit the narrow path between Running, and Running with traps. Dunno, maybe check locally and insert sleep before registering the traps.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T10:33:27Z
+### 2025-03-21T10:33:27Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2742964517)
 
 I would try to recompile the image with adding sleep around here: https://github.com/kubernetes/kubernetes/blob/47a61c5c98822989d955e00d42f895234c1a1cb1/test/images/agnhost/pause/pause.go#L38. Maybe before this line Cobra registers its own SIGTERM trap which exists with 0, and only later is overwritten with Pause. Not sure, but this could explain it.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T10:58:36Z
+### 2025-03-21T10:58:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2743021051)
 
 Grepping the kubelet logs by the pods name and UID it seems it could be the scenario, as it was very racy. The DELETE was even before the phase was updating as Running. So the order of events in logs is Pending -> DELETE -> Running.
 ```
@@ -109,13 +116,13 @@ Mar 21 05:54:13 kind-worker kubelet[220]: I0321 05:54:13.854890     220 status_m
 Mar 21 05:54:13 kind-worker kubelet[220]: I0321 05:54:13.854974     220 status_manager.go:920] "Status for pod updated successfully" pod="pod-e2e-tvsm2/default-priority-group-0" statusVersion=2 status={"phase":"Running","cond
 ```
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-21T11:02:22Z
+### 2025-03-21T11:02:22Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2743030040)
 
 there is truth in what you say, it's even in the error log message:
 Type:"Ready", Status:"False"
 Type:"PodReadyToStartContainers", Status:"False"
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-21T20:41:59Z
+### 2025-03-21T20:41:59Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2744408211)
 
 I have added more logs to pause image:
 ```
@@ -129,7 +136,9 @@ Still no local reproduction, despite adding extra delay before registering signa
 PR that is linked that will make sure pod is ready before preemption.
 However from outcome there is no difference if the pod is ready or just initialising, locally it works both ways...
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-24T06:24:42Z
+- 2025-03-21T20:46:46Z · @mszadkow referenced in PR [#4751](https://github.com/kubernetes-sigs/kueue/pull/4751)
+
+### 2025-03-24T06:24:42Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2747018044)
 
 I'm pretty sure I know what is going on. This is a bug in agnhost, take a look:
 
@@ -162,11 +171,11 @@ So, I suggest:
 - open a PR in agnohost, I believe we should only have `os.Exit(result)` at the bottom. No other calls to `os.Exit`.
 - temporarily use `test-webserver` which should always end in non-zero looking at the code: https://github.com/kubernetes/kubernetes/blob/37afe38abf4edf76b0a3fb820e4e963263dda049/test/images/agnhost/test-webserver/test-webserver.go#L45-L63
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-24T09:13:01Z
+### 2025-03-24T09:13:01Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2747397633)
 
 OK, I will make the test first.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-24T12:01:51Z
+### 2025-03-24T12:01:51Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2747893746)
 
 I can confirm first thing, we never see "exiting X" log right now.
 Changing [pause](https://github.com/kubernetes/kubernetes/blob/37afe38abf4edf76b0a3fb820e4e963263dda049/test/images/agnhost/pause/pause.go) by removing lines 48 and 51 and adding `os.Exit(result)` after line 55 would do the trick.
@@ -174,12 +183,17 @@ I can confirm it works locally, but CI we need new published agnhost image.
 
 I will use `test-web server` although this presents no difference locally, let me run this couple times in CI (in the PR).
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-24T12:07:56Z
+### 2025-03-24T12:07:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2747909549)
 
 > we never see "exiting X" log right now. 
 
 by "never" you mean rarely? because I think when it fails, then it is actually logged, as pointed out in https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2747018044
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-24T13:30:51Z
+- 2025-03-24T12:25:21Z · @mbobrovskyi referenced in PR [#4752](https://github.com/kubernetes-sigs/kueue/pull/4752)
+- 2025-03-24T13:30:02Z · @mimowo referenced in kubernetes/kubernetes issue [#131021](https://github.com/kubernetes/kubernetes/issues/131021)
+
+### 2025-03-24T13:30:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4733#issuecomment-2748145360)
 
 Opened: https://github.com/kubernetes/kubernetes/issues/131021
+
+- 2025-03-24T15:24:34Z · @k8s-ci-robot closed this (completed)

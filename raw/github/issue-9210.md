@@ -1,23 +1,29 @@
-# Issue #9210: Wrong pod placement when node replacement is performed
-
-**Summary**: Wrong pod placement when node replacement is performed
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9210
-
-**Last updated**: 2026-02-16T12:50:04Z
-
+---
+kind: issue
+number: 9210
+title: "Wrong pod placement when node replacement is performed"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9210"
+state: closed
+state_reason: completed
+author: "j-skiba"
+author_association: MEMBER
+created: 2026-02-13T09:22:52Z
+updated: 2026-02-16T12:50:04Z
+closed: 2026-02-16T12:50:04Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["j-skiba"]
+participants: ["j-skiba", "tenzen-y"]
+mentioned: ["j-skiba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9211]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@j-skiba](https://github.com/j-skiba)
-- **Created**: 2026-02-13T09:22:52Z
-- **Updated**: 2026-02-16T12:50:04Z
-- **Closed**: 2026-02-16T12:50:04Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@j-skiba](https://github.com/j-skiba)
-- **Comments**: 1
+# Issue #9210: Wrong pod placement when node replacement is performed
 
 ## Description
 
@@ -114,8 +120,17 @@ Discovered when testing https://github.com/kubernetes-sigs/kueue/pull/8964 - her
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-16T10:40:28Z
+- 2026-02-13T09:22:54Z · @j-skiba labels: added `kind/bug`
+- 2026-02-13T09:23:08Z · @j-skiba referenced in PR [#9211](https://github.com/kubernetes-sigs/kueue/pull/9211)
+
+### 2026-02-16T10:40:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9210#issuecomment-3907725974)
 
 /assign @j-skiba
+
+- 2026-02-16T10:40:31Z · @k8s-ci-robot assigned @j-skiba
+- 2026-02-16T12:50:04Z · @k8s-ci-robot closed this (completed)
+- 2026-03-06T10:50:47Z · @j-skiba referenced in kubernetes/org issue [#6187](https://github.com/kubernetes/org/issues/6187)
+- 2026-03-06T10:56:55Z · @j-skiba referenced in kubernetes/org issue [#6188](https://github.com/kubernetes/org/issues/6188)
+- 2026-03-23T19:47:57Z · @micah-yong-ai referenced in issue [#10076](https://github.com/kubernetes-sigs/kueue/issues/10076)

@@ -1,23 +1,29 @@
-# Issue #7025: [Hierarchical Cohorts] Consider Borrowing Level during scheduling after assignments
-
-**Summary**: [Hierarchical Cohorts] Consider Borrowing Level during scheduling after assignments
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7025
-
-**Last updated**: 2026-01-07T23:17:35Z
-
+---
+kind: issue
+number: 7025
+title: "[Hierarchical Cohorts] Consider Borrowing Level during scheduling after assignments"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7025"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-09-26T15:45:41Z
+updated: 2026-01-07T23:17:35Z
+closed: 2026-01-07T23:17:34Z
+labels: ["lifecycle/stale", "kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["amy", "gabesaba"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-09-26T15:45:41Z
-- **Updated**: 2026-01-07T23:17:35Z
-- **Closed**: 2026-01-07T23:17:34Z
-- **Labels**: `lifecycle/stale`, `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #7025: [Hierarchical Cohorts] Consider Borrowing Level during scheduling after assignments
 
 ## Description
 
@@ -27,50 +33,23 @@ Follow-up to https://github.com/kubernetes-sigs/kueue/pull/7024. This number sho
 **Why is this needed**:
 Better sorting of workloads (for non-FairSharing?)
 
-## Discussion
+## Timeline
 
-### Comment by [@amy](https://github.com/amy) — 2025-09-26T19:16:15Z
+- 2025-09-26T15:45:43Z · @gabesaba labels: added `kind/cleanup`
+
+### 2025-09-26T19:16:15Z · @amy commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7025#issuecomment-3340146479)
 
 /cc
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-25T19:24:10Z
+- 2025-09-29T10:18:24Z · @gabesaba referenced in PR [#7041](https://github.com/kubernetes-sigs/kueue/pull/7041)
+- 2025-12-25T19:24:10Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7025#issuecomment-3691688122)
+- 2025-12-25T19:24:13Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-01-07T23:17:28Z
+### 2026-01-07T23:17:28Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7025#issuecomment-3721235063)
 
 We already do this: https://github.com/kubernetes-sigs/kueue/blob/f0b9b15eb437e2c8e9c2919e19e259f01152e142/pkg/scheduler/scheduler.go#L733-L738
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-07T23:17:35Z
-
-@gabesaba: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7025#issuecomment-3721235063):
-
->We already do this: https://github.com/kubernetes-sigs/kueue/blob/f0b9b15eb437e2c8e9c2919e19e259f01152e142/pkg/scheduler/scheduler.go#L733-L738
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-07T23:17:34Z · @k8s-ci-robot closed this (completed)
+- 2026-01-07T23:17:35Z · @k8s-ci-robot (bot): @gabesaba: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7025#issuecomment-3721235297)

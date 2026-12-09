@@ -1,23 +1,29 @@
-# Issue #1867: Rework implementation for multiple admissions per cycle
-
-**Summary**: Rework implementation for multiple admissions per cycle
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1867
-
-**Last updated**: 2024-08-13T14:30:43Z
-
+---
+kind: issue
+number: 1867
+title: "Rework implementation for multiple admissions per cycle"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1867"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-03-18T19:31:42Z
+updated: 2024-08-13T14:30:43Z
+closed: 2024-08-13T14:30:42Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["gabesaba"]
+participants: ["alculquicondor", "gabesaba"]
+mentioned: ["yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-03-18T19:31:42Z
-- **Updated**: 2024-08-13T14:30:43Z
-- **Closed**: 2024-08-13T14:30:42Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@gabesaba](https://github.com/gabesaba)
-- **Comments**: 7
+# Issue #1867: Rework implementation for multiple admissions per cycle
 
 ## Description
 
@@ -39,62 +45,41 @@ The current logic has been reworked multiple times with various pros and cons.
 
 Now it's very hard to follow.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-18T19:32:39Z
+- 2024-03-18T19:31:42Z · @alculquicondor labels: added `kind/cleanup`
+- 2024-03-18T19:32:21Z · @alculquicondor referenced in PR [#1866](https://github.com/kubernetes-sigs/kueue/pull/1866)
+
+### 2024-03-18T19:32:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2004762180)
 
 cc @yaroslava-serdiuk
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-16T20:03:46Z
+- 2024-06-16T20:03:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2171833027)
+- 2024-06-16T20:03:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T20:47:53Z
+### 2024-06-25T20:47:53Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2189940604)
 
 /remove-lifecycle stale
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-07-16T10:38:21Z
+- 2024-06-25T20:47:54Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-07-16T10:38:21Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2230575081)
 
 /cc
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-07-19T13:39:43Z
+- 2024-07-19T13:39:30Z · @gabesaba referenced in PR [#2641](https://github.com/kubernetes-sigs/kueue/pull/2641)
+
+### 2024-07-19T13:39:43Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2239208067)
 
 /assign
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2024-08-13T14:30:38Z
+- 2024-07-19T13:39:44Z · @k8s-ci-robot assigned @gabesaba
+
+### 2024-08-13T14:30:38Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2286405680)
 
 in #2641, we enhance and simplify multiple preemption logic, by using the snapshot to account for usage. After promotion to beta in 0.9, we can delete the old code in 0.10
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-08-13T14:30:42Z
-
-@gabesaba: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2286405680):
-
->in #2641, we enhance and simplify multiple preemption logic, by using the snapshot to account for usage. After promotion to beta in 0.9, we can delete the old code in 0.10
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-08-13T14:30:42Z · @k8s-ci-robot (bot): @gabesaba: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1867#issuecomment-2286405855)
+- 2024-08-13T14:30:42Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #3486: Installing 0.9.0 has some warnings around multikueue
-
-**Summary**: Installing 0.9.0 has some warnings around multikueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3486
-
-**Last updated**: 2024-11-07T16:44:28Z
-
+---
+kind: issue
+number: 3486
+title: "Installing 0.9.0 has some warnings around multikueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3486"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2024-11-07T16:40:15Z
+updated: 2024-11-07T16:44:28Z
+closed: 2024-11-07T16:44:28Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2024-11-07T16:40:15Z
-- **Updated**: 2024-11-07T16:44:28Z
-- **Closed**: 2024-11-07T16:44:28Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #3486: Installing 0.9.0 has some warnings around multikueue
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I ran `kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.9.0/manifests.yaml` and I see the following warnings:
@@ -51,10 +51,15 @@ Install Kueue 0.9.0 (ie kubectl apply --server-side -f https://github.com/kubern
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-11-07T16:44:28Z
+- 2024-11-07T16:40:15Z · @kannon92 labels: added `kind/bug`
+
+### 2024-11-07T16:44:28Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3486#issuecomment-2462726343)
 
 /close
 
 This may have been a user error.
+
+- 2024-11-07T16:44:28Z · @kannon92 closed this (completed)
+- 2024-11-09T13:48:06Z · @kannon92 referenced in issue [#3497](https://github.com/kubernetes-sigs/kueue/issues/3497)

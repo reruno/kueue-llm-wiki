@@ -1,23 +1,29 @@
-# Issue #4043: Fail to enable batch jobs
-
-**Summary**: Fail to enable batch jobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4043
-
-**Last updated**: 2025-02-05T00:19:38Z
-
+---
+kind: issue
+number: 4043
+title: "Fail to enable batch jobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4043"
+state: closed
+state_reason: completed
+author: ghost
+author_association: NONE
+created: 2025-01-23T23:49:30Z
+updated: 2025-02-05T00:19:38Z
+closed: 2025-02-05T00:19:38Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: []
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@octotocat](https://github.com/octotocat)
-- **Created**: 2025-01-23T23:49:30Z
-- **Updated**: 2025-02-05T00:19:38Z
-- **Closed**: 2025-02-05T00:19:38Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #4043: Fail to enable batch jobs
 
 ## Description
 
@@ -57,3 +63,8 @@ Error: Back-off restarting failed container manager in pod kueue-controller-mana
 Any clue? 
 Version: v0.10.1. 
 Same config used to work with v0.8.1. After upgraded to v10, didn't work, and when I downgraded to v8 again, still didn't work.
+
+## Timeline
+
+- 2025-01-23T23:49:30Z · @ghost labels: added `kind/support`
+- 2025-02-05T00:19:38Z · @ghost closed this (completed)

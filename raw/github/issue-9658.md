@@ -1,27 +1,31 @@
-# Issue #9658: CustomConfigs in the ManageJobsWithoutQueueName tests only change configuration in BeforeAll
-
-**Summary**: CustomConfigs in the ManageJobsWithoutQueueName tests only change configuration in BeforeAll
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9658
-
-**Last updated**: 2026-03-04T06:28:18Z
-
+---
+kind: issue
+number: 9658
+title: "CustomConfigs in the ManageJobsWithoutQueueName tests only change configuration in BeforeAll"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9658"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-03T16:24:46Z
+updated: 2026-03-04T06:28:18Z
+closed: 2026-03-04T06:28:18Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9659]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-03T16:24:46Z
-- **Updated**: 2026-03-04T06:28:18Z
-- **Closed**: 2026-03-04T06:28:18Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #9658: CustomConfigs in the ManageJobsWithoutQueueName tests only change configuration in BeforeAll
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -32,20 +36,26 @@ In [BeforeEach](https://github.com/kubernetes-sigs/kueue/blob/f415c6165c3642b71c
 
 Since changing configuration is expensive we should minimize the number of times we do it. By using BeforeAll we can wrap multiple tests without changing configuration. Also, we don't need to change the configuration in the AfterEach. We can rely that the new test suite will change it in its BeforeAll based on the "memorized" original configuration.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-03T16:24:58Z
+- 2026-03-03T16:24:47Z · @mimowo labels: added `kind/cleanup`
+
+### 2026-03-03T16:24:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9658#issuecomment-3992152781)
 
 cc @mbobrovskyi ptal
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-03-04T02:21:40Z
+- 2026-03-03T16:49:08Z · @mbobrovskyi referenced in PR [#9659](https://github.com/kubernetes-sigs/kueue/pull/9659)
+
+### 2026-03-04T02:21:40Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9658#issuecomment-3994818312)
 
 We can’t move it to the `BeforeAll` block because we need to know the namespace name. Since we only have one test, keeping it in `BeforeEach` is probably fine for now. WDYT?
 
 I’ve created a cleanup/optimization PR: #9659.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-04T06:10:47Z
+### 2026-03-04T06:10:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9658#issuecomment-3995536681)
 
 Ok. the alternative is to move the namespace generation to BeforeAll for this test set? This feels also reasonable.
 
 Still be dont need ot in AfterEach, AfterAll
+
+- 2026-03-04T06:28:18Z · @k8s-ci-robot closed this (completed)

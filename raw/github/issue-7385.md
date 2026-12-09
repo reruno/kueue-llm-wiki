@@ -1,30 +1,31 @@
-# Issue #7385: [Flaky E2E] MultiKueue when Creating a multikueue admission check Should run a kubeflow PyTorchJob on worker if admitted
-
-**Summary**: [Flaky E2E] MultiKueue when Creating a multikueue admission check Should run a kubeflow PyTorchJob on worker if admitted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7385
-
-**Last updated**: 2025-10-24T13:43:37Z
-
+---
+kind: issue
+number: 7385
+title: "[Flaky E2E] MultiKueue when Creating a multikueue admission check Should run a kubeflow PyTorchJob on worker if admitted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7385"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-10-24T13:11:40Z
+updated: 2025-10-24T13:43:37Z
+closed: 2025-10-24T13:43:37Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7386]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-10-24T13:11:40Z
-- **Updated**: 2025-10-24T13:43:37Z
-- **Closed**: 2025-10-24T13:43:37Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #7385: [Flaky E2E] MultiKueue when Creating a multikueue admission check Should run a kubeflow PyTorchJob on worker if admitted
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 /kind flake
 
@@ -78,8 +79,16 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-24T13:17:23Z
+- 2025-10-24T13:11:41Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-10-24T13:11:43Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-10-24T13:12:38Z · @mbobrovskyi referenced in PR [#7289](https://github.com/kubernetes-sigs/kueue/pull/7289)
+- 2025-10-24T13:17:19Z · @mbobrovskyi referenced in PR [#7386](https://github.com/kubernetes-sigs/kueue/pull/7386)
+
+### 2025-10-24T13:17:23Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7385#issuecomment-3443117447)
 
 /assign
+
+- 2025-10-24T13:17:25Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-10-24T13:43:38Z · @k8s-ci-robot closed this (completed)

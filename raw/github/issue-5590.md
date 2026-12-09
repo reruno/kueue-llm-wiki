@@ -1,23 +1,29 @@
-# Issue #5590: Kueue Scheduler getting stuck if preemption request fails
-
-**Summary**: Kueue Scheduler getting stuck if preemption request fails
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5590
-
-**Last updated**: 2025-11-21T16:12:36Z
-
+---
+kind: issue
+number: 5590
+title: "Kueue Scheduler getting stuck if preemption request fails"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5590"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-09T15:13:58Z
+updated: 2025-11-21T16:12:36Z
+closed: 2025-11-21T16:12:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["olekzabl"]
+participants: ["Manish4044", "mimowo", "olekzabl", "PBundyra"]
+mentioned: ["gabesaba", "mimowo", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7665]
+reactions: 1
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-09T15:13:58Z
-- **Updated**: 2025-11-21T16:12:36Z
-- **Closed**: 2025-11-21T16:12:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@olekzabl](https://github.com/olekzabl)
-- **Comments**: 12
+# Issue #5590: Kueue Scheduler getting stuck if preemption request fails
 
 ## Description
 
@@ -41,50 +47,45 @@ This bug was discovered when investigating https://github.com/kubernetes-sigs/ku
 
 This may not be a huge issue for production systems with a constant inflow of Jobs which would trigger scheduling, but it might be a very hard to debug situation if there is no inflow - say the admin sent "hero" job and is observing the system.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T15:14:09Z
+- 2025-06-09T15:13:59Z · @mimowo labels: added `kind/bug`
+
+### 2025-06-09T15:14:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-2956097610)
 
 cc @gabesaba @PBundyra
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-07T15:24:50Z
+- 2025-06-09T15:14:27Z · @mimowo referenced in issue [#5511](https://github.com/kubernetes-sigs/kueue/issues/5511)
+- 2025-09-07T15:24:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3263849088)
+- 2025-09-07T15:24:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-08T09:24:53Z
+### 2025-09-08T09:24:53Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3265392646)
 
 /remove-lifecycle stale
 
-### Comment by [@Manish4044](https://github.com/Manish4044) — 2025-09-18T17:31:52Z
+- 2025-09-08T09:24:55Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-09-18T17:31:52Z · @Manish4044 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3308716316)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-06T10:19:54Z
+- 2025-09-18T17:31:54Z · @k8s-ci-robot assigned @Manish4044
+- 2025-10-02T12:31:52Z · @mimowo referenced in issue [#7139](https://github.com/kubernetes-sigs/kueue/issues/7139)
+
+### 2025-11-06T10:19:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3496387528)
 
 /unassign Manish4044
 since there is no progress reported for 3 weeks or so, and this items is on our radar as important
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-12T14:01:49Z
+- 2025-11-06T10:19:56Z · @k8s-ci-robot unassigned @Manish4044
+
+### 2025-11-12T14:01:49Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3522097739)
 
 /assign
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-14T13:00:40Z
+- 2025-11-12T14:01:51Z · @k8s-ci-robot assigned @olekzabl
+
+### 2025-11-14T13:00:40Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3532620377)
 
 I'm assuming that:
 
@@ -94,7 +95,7 @@ I'm assuming that:
 
 Please speak up if these assumptions are wrong.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-14T13:01:54Z
+### 2025-11-14T13:01:54Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3532624072)
 
 Also @mimowo let me check if I correctly understood these parts of your earlier comments:
 
@@ -130,12 +131,14 @@ https://github.com/kubernetes-sigs/kueue/blob/36e330ef5aa07ec20157cd523805cd173d
 
 So I guess this is what you meant by "giving up & not retrying" - is that right?
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-14T13:08:43Z
+- 2025-11-14T13:07:23Z · @olekzabl referenced in PR [#7665](https://github.com/kubernetes-sigs/kueue/pull/7665)
+
+### 2025-11-14T13:08:43Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3532654093)
 
 For now, I checked that #7665 fixes @mimowo's repro from #5589.
 However, I'll need to test that code more thoroughly.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-14T13:09:43Z
+### 2025-11-14T13:09:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3532660266)
 
 > The fix should only apply to BestEffortFIFO, not to StrictFIFO.
 
@@ -157,10 +160,12 @@ Yes.
 
 Yes, this repro should capture pretty well what I meant
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-14T13:10:38Z
+### 2025-11-14T13:10:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3532666613)
 
 Now, from my preliminary static code analysis it depends on inflow of new workloads. because a new workload will requeue all workloads in inadmissibleList, and so the workload for which preemption failed will be retried
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-11-18T23:17:11Z
+### 2025-11-18T23:17:11Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5590#issuecomment-3549834084)
 
 Update: I extended #7665 with some draft test coverage; will now look for reviews of that.
+
+- 2025-11-21T16:12:37Z · @k8s-ci-robot closed this (completed)

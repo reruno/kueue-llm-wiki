@@ -1,31 +1,31 @@
-# Issue #2029: Kubernetes 1.30: kueue controller fails to remove scheduling gates
-
-**Summary**: Kubernetes 1.30: kueue controller fails to remove scheduling gates
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2029
-
-**Last updated**: 2024-04-24T15:47:33Z
-
+---
+kind: issue
+number: 2029
+title: "Kubernetes 1.30: kueue controller fails to remove scheduling gates"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2029"
+state: closed
+state_reason: completed
+author: "bh-tt"
+author_association: CONTRIBUTOR
+created: 2024-04-22T10:46:19Z
+updated: 2024-04-24T15:47:33Z
+closed: 2024-04-23T11:31:10Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "bh-tt", "kannon92", "liggitt", "tenzen-y"]
+mentioned: ["alculquicondor", "bh-tt", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@bh-tt](https://github.com/bh-tt)
-- **Created**: 2024-04-22T10:46:19Z
-- **Updated**: 2024-04-24T15:47:33Z
-- **Closed**: 2024-04-23T11:31:10Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 16
+# Issue #2029: Kubernetes 1.30: kueue controller fails to remove scheduling gates
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 We have a Pod with the kueue.x-k8s.io/queue-name label to be managed by Kueue. Kueue correctly picks up the Pod, adds the scheduling gate, the managed label and the finalizer. The workload resource admits the Pod, but then the schedulingGate is never removed. As a result the Pod remains pending forever.
@@ -66,9 +66,11 @@ For now we have disabled the pod framework controller. The batch/job controller 
 - Install tools: helm
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-04-22T15:40:35Z
+- 2024-04-22T10:46:19Z · @bh-tt labels: added `kind/bug`
+
+### 2024-04-22T15:40:35Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2069942100)
 
 When I have seen issues like that, it seems to be related to a misbehaving webhook.
 
@@ -78,7 +80,7 @@ When I have seen issues like that, it seems to be related to a misbehaving webho
 
 Why this would impact 1.30 and not 1.29 is a really interesting question.
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2024-04-23T07:31:49Z
+### 2024-04-23T07:31:49Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2071621031)
 
 Well the following deployment does *not* reproduce it, the pods start normally on a 1.30 cluster. I'll continue to look for a reproducer, likely the issue has something to do with either istio injecting a sidecar into the Pod, or something about the argo workflows template.
 ```
@@ -110,11 +112,11 @@ spec:
           - "300"
 ```
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2024-04-23T07:32:40Z
+### 2024-04-23T07:32:40Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2071622366)
 
 It's not istio either, adding that to the pod starts fine.
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2024-04-23T11:29:00Z
+### 2024-04-23T11:29:00Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2072055003)
 
 Alright I have a reproducer:
 Kueue chart v0.6.2, values:
@@ -196,7 +198,6 @@ metadata:
   uid: 6cd0c12a-5d2e-402c-9509-5e4ae12f0f37
 ```
 
-
 Reproducer Pod (remove the metadata.annotations.' container.apparmor.security.beta.kubernetes.io/main' field to make it work) :
 ```
 apiVersion: v1
@@ -219,7 +220,7 @@ Likely cause is that the apparmor annotation graduated to Stable in 1.30 and per
 
 I'm not sure kueue can actually fix this, I'll try if kueue admits the pods nicely if I set the apparmorprofile in the securitycontext.
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2024-04-23T11:31:10Z
+### 2024-04-23T11:31:10Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2072058407)
 
 Setting the value in the container securityContext works, I'll close this as it requires a minor change to manifests to fix it.
 ```
@@ -240,37 +241,41 @@ spec:
         type: RuntimeDefault
 ```
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-04-23T15:05:17Z
+- 2024-04-23T11:31:10Z · @bh-tt closed this (completed)
+
+### 2024-04-23T15:05:17Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2072616334)
 
 @alculquicondor or @tenzen-y  anything you think we'd want in the repo for this research?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-23T16:38:03Z
+### 2024-04-23T16:38:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2072891061)
 
 I guess the apiserver is rejecting the change?
 
 You should have seen some error logs in the Kueue manager for the pod reconciler.
 
-### Comment by [@bh-tt](https://github.com/bh-tt) — 2024-04-24T06:11:09Z
+### 2024-04-24T06:11:09Z · @bh-tt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2074136991)
 
 Yes, that's the stacktrace I posted in the initial comment.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-24T06:41:48Z
+### 2024-04-24T06:41:48Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2074185421)
 
 We don't support the K8s v1.30 yet, but mentioning this restriction might be worth it.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-24T14:46:13Z
+### 2024-04-24T14:46:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2075126713)
 
 I think you should open an issue on kubernetes/kubernetes. The apiserver shouldn't be trying to change a Pod if it cannot be changed.
 
 I left a comment, but @bh-tt better follow up with a dedicated bug https://github.com/kubernetes/kubernetes/pull/123435#issuecomment-2075125351
 
-### Comment by [@liggitt](https://github.com/liggitt) — 2024-04-24T15:00:29Z
+### 2024-04-24T15:00:29Z · @liggitt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2075158001)
 
 How is kueue removing the scheduling gates? Is it doing a read into a typed pod object, then a simple update back? If so, it is likely dropping the new apparmor field and is the thing the apiserver sees as trying to mutate the pod on update.
 
 Clients doing updates of Pod objects should either stay perfectly up to date with their API definitions so they never drop fields, or should use a patch to modify just the field they want to touch and nothing else.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-24T15:29:20Z
+- 2024-04-24T15:28:34Z · @alculquicondor referenced in issue [#2056](https://github.com/kubernetes-sigs/kueue/issues/2056)
+
+### 2024-04-24T15:29:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2075221031)
 
 The OP is using `v0.6.2`, which uses 1.28 libraries.
 
@@ -278,13 +283,13 @@ The OP is using `v0.6.2`, which uses 1.28 libraries.
 
 Opened https://github.com/kubernetes-sigs/kueue/issues/2056
 
-### Comment by [@liggitt](https://github.com/liggitt) — 2024-04-24T15:41:16Z
+### 2024-04-24T15:41:16Z · @liggitt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2075255059)
 
 > `v0.7.x` will use 1.29 libraries, so I think it shouldn't run into this problem
 
 1.29 or 1.30? the fields were added in 1.30
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-24T15:44:36Z
+### 2024-04-24T15:44:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2075263262)
 
 > > `v0.7.x` will use 1.29 libraries, so I think it shouldn't run into this problem
 > 
@@ -294,11 +299,11 @@ It could upgrade to 1.30 until a new kueue release, but we have some blockers to
 
 So maybe we should keep using v1.29.
 
-### Comment by [@liggitt](https://github.com/liggitt) — 2024-04-24T15:45:44Z
+### 2024-04-24T15:45:44Z · @liggitt commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2075265452)
 
 using 1.29 libs would be ok if https://github.com/kubernetes-sigs/kueue/issues/2056 is fixed
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-24T15:47:32Z
+### 2024-04-24T15:47:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2029#issuecomment-2075268984)
 
 > using 1.29 libs would be ok if #2056 is fixed
 

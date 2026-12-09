@@ -1,27 +1,31 @@
-# Issue #4040: Extract multikueue integration tests to a dedicated CI job
-
-**Summary**: Extract multikueue integration tests to a dedicated CI job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4040
-
-**Last updated**: 2025-01-28T13:33:25Z
-
+---
+kind: issue
+number: 4040
+title: "Extract multikueue integration tests to a dedicated CI job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4040"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-01-23T08:58:21Z
+updated: 2025-01-28T13:33:25Z
+closed: 2025-01-28T13:33:25Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4080]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-01-23T08:58:21Z
-- **Updated**: 2025-01-28T13:33:25Z
-- **Closed**: 2025-01-28T13:33:25Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 3
+# Issue #4040: Extract multikueue integration tests to a dedicated CI job
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -42,19 +46,30 @@ Another argument for the separate CI job is that the integration tests take long
 
 The MK integration tests take around 1min 50s of the time, so we could offload the main integration suite and allow for lower parallelism on the MK suite.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-23T08:58:44Z
+- 2025-01-23T08:58:21Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-01-23T08:58:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4040#issuecomment-2609210725)
 
 cc @mszadkow @mbobrovskyi 
 WDYT @tenzen-y ?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-01-23T11:37:23Z
+### 2025-01-23T11:37:23Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4040#issuecomment-2609584419)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-27T08:44:35Z
+- 2025-01-23T11:37:25Z · @k8s-ci-robot assigned @mszadkow
+- 2025-01-23T16:35:12Z · @mszadkow referenced in PR [#4042](https://github.com/kubernetes-sigs/kueue/pull/4042)
+- 2025-01-23T16:41:08Z · @mszadkow referenced in kubernetes/test-infra PR [#34202](https://github.com/kubernetes/test-infra/pull/34202)
+- 2025-01-24T10:55:40Z · @mszadkow referenced in PR [#4054](https://github.com/kubernetes-sigs/kueue/pull/4054)
+
+### 2025-01-27T08:44:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4040#issuecomment-2615145268)
 
 > cc [@mszadkow](https://github.com/mszadkow) [@mbobrovskyi](https://github.com/mbobrovskyi) WDYT [@tenzen-y](https://github.com/tenzen-y) ?
 
 As we consider expanding the MultiKueue feature to support Job types more and more, I would prefer the proposed solution so that we can make developments faster.
+
+- 2025-01-28T13:01:34Z · @mszadkow referenced in PR [#4080](https://github.com/kubernetes-sigs/kueue/pull/4080)
+- 2025-01-28T13:33:25Z · @k8s-ci-robot closed this (completed)
+- 2025-10-01T09:12:16Z · @mimowo referenced in issue [#7078](https://github.com/kubernetes-sigs/kueue/issues/7078)

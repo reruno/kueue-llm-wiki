@@ -1,27 +1,31 @@
-# Issue #5504: Rename WorkloadReference to Reference
-
-**Summary**: Rename WorkloadReference to Reference
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5504
-
-**Last updated**: 2025-06-20T04:22:53Z
-
+---
+kind: issue
+number: 5504
+title: "Rename WorkloadReference to Reference"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5504"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-06-04T17:16:39Z
+updated: 2025-06-20T04:22:53Z
+closed: 2025-06-20T04:22:53Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["mimowo", "tenzen-y", "vladikkuzn"]
+mentioned: ["mimowo", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5687]
+reactions: 1
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-06-04T17:16:39Z
-- **Updated**: 2025-06-20T04:22:53Z
-- **Closed**: 2025-06-20T04:22:53Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 9
+# Issue #5504: Rename WorkloadReference to Reference
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -36,14 +40,16 @@ See more detailed recommendations in Go blog: https://go.dev/blog/package-names#
 
 > Avoid repetition. Since client code uses the package name as a prefix when referring to the package contents, the names for those contents need not repeat the package name. The HTTP server provided by the http package is called Server, not HTTPServer. Client code refers to this type as http.Server, so there is no ambiguity.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-04T17:18:42Z
+- 2025-06-04T17:16:41Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-06-04T17:18:42Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2940810044)
 
 @mimowo @vladikkuzn I opened this issue since the PR was merged before I checked your comments.
 Can you post the point of view for this one if you still believe `WorkloadReference` is better?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-04T17:31:47Z
+### 2025-06-04T17:31:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2940842012)
 
 > Can you post the point of view for this one if you still believe `WorkloadReference` is better?
 
@@ -55,7 +61,7 @@ Having said that I'm ok with the rename as you propose, since temporarily it loo
 
 Alternatively we could consider moving this to API package as for ClusterQueueReference.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-04T17:41:09Z
+### 2025-06-04T17:41:09Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2940864234)
 
 > > Can you post the point of view for this one if you still believe `WorkloadReference` is better?
 > 
@@ -73,7 +79,7 @@ So, I still believe that having `Reference` typed in the workload package.
 
 @mimowo Do you have any motivations that you want to have WorkloadReference typed in API package?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-04T17:59:14Z
+### 2025-06-04T17:59:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2940908294)
 
 > The difference between workload and others is others are used in CRD, but workload one isn't used in CRD.
 
@@ -88,19 +94,21 @@ For example, in core k8s you have in API declarations of consts corresponding to
 
 Nothing serious, I'm totally ok to rename as workload.Reference if you prefer.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-04T18:42:50Z
+### 2025-06-04T18:42:50Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2941047658)
 
 In any case, Im happy to merge the rename PR. @vladikkuzn would you like to follow up?
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-06-04T19:10:58Z
+### 2025-06-04T19:10:58Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2941149258)
 
 Yes, sure, np
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-06-04T19:11:03Z
+### 2025-06-04T19:11:03Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2941149765)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-06-05T11:11:19Z
+- 2025-06-04T19:11:06Z · @k8s-ci-robot assigned @vladikkuzn
+
+### 2025-06-05T11:11:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2943763181)
 
 > > The difference between workload and others is others are used in CRD, but workload one isn't used in CRD.
 > 
@@ -120,6 +128,10 @@ For the above constants, yes that makes sense. However, the `WorkloadReference` 
 
 In anycase, if you are ok with renaming to `workload.Reference`, I'm fine with that.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-05T11:16:20Z
+### 2025-06-05T11:16:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5504#issuecomment-2943781289)
 
 Sure, let's go with workload Reference
+
+- 2025-06-19T20:33:29Z · @vladikkuzn referenced in PR [#5687](https://github.com/kubernetes-sigs/kueue/pull/5687)
+- 2025-06-20T04:22:53Z · @k8s-ci-robot closed this (completed)
+- 2025-07-24T19:49:47Z · @vladikkuzn referenced in kubernetes/org issue [#5731](https://github.com/kubernetes/org/issues/5731)

@@ -1,23 +1,29 @@
-# Issue #1543: Flaky: Scheduler when Scheduling workloads on clusterQueues Should admit workloads according to their priorities
-
-**Summary**: Flaky: Scheduler when Scheduling workloads on clusterQueues Should admit workloads according to their priorities
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1543
-
-**Last updated**: 2024-01-04T09:11:32Z
-
+---
+kind: issue
+number: 1543
+title: "Flaky: Scheduler when Scheduling workloads on clusterQueues Should admit workloads according to their priorities"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1543"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-01-03T18:23:25Z
+updated: 2024-01-04T09:11:32Z
+closed: 2024-01-04T09:11:32Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["alculquicondor"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1544]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-01-03T18:23:25Z
-- **Updated**: 2024-01-04T09:11:32Z
-- **Closed**: 2024-01-04T09:11:32Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #1543: Flaky: Scheduler when Scheduling workloads on clusterQueues Should admit workloads according to their priorities
 
 ## Description
 
@@ -44,9 +50,11 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-03T18:24:59Z
+- 2024-01-03T18:23:25Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-01-03T18:24:59Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1543#issuecomment-1875786719)
 
 /kind flake
 
@@ -54,7 +62,10 @@ No failures for this test in the periodic testgrid, so maybe it's not a new issu
 
 https://testgrid.k8s.io/sig-scheduling#periodic-kueue-test-integration-main&width=20
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-03T18:59:00Z
+- 2024-01-03T18:25:02Z · @k8s-ci-robot labels: added `kind/flake`
+- 2024-01-03T18:28:10Z · @alculquicondor referenced in PR [#1541](https://github.com/kubernetes-sigs/kueue/pull/1541)
+
+### 2024-01-03T18:59:00Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1543#issuecomment-1875825367)
 
 This seems to be a very unlucky situation, and not indicative of a bug in the production code:
 
@@ -70,3 +81,6 @@ This seems to be a very unlucky situation, and not indicative of a bug in the pr
 What we see in the logs is that `wl-high-priority-2` was observed after the local queue was observed. So it's possible that it only made it into the queues after the scheduler already scheduled `wl-mid-priority-1`. And because there is no preemption in this case, `wl-high-priority-2` can't fit.
 
 I need to find a workaround for a more reliable object creation order.
+
+- 2024-01-03T20:54:23Z · @alculquicondor referenced in PR [#1544](https://github.com/kubernetes-sigs/kueue/pull/1544)
+- 2024-01-04T09:11:32Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #4138: [Flaky test] StatefulSet integration when StatefulSet created should allow to update the PodTemplate in StatefulSet
-
-**Summary**: [Flaky test] StatefulSet integration when StatefulSet created should allow to update the PodTemplate in StatefulSet
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4138
-
-**Last updated**: 2025-02-10T13:39:59Z
-
+---
+kind: issue
+number: 4138
+title: "[Flaky test] StatefulSet integration when StatefulSet created should allow to update the PodTemplate in StatefulSet"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4138"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-02-03T16:03:05Z
+updated: 2025-02-10T13:39:59Z
+closed: 2025-02-10T13:39:59Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["Horiodino"]
+participants: ["Horiodino", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4150]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-02-03T16:03:05Z
-- **Updated**: 2025-02-10T13:39:59Z
-- **Closed**: 2025-02-10T13:39:59Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@Horiodino](https://github.com/Horiodino)
-- **Comments**: 2
+# Issue #4138: [Flaky test] StatefulSet integration when StatefulSet created should allow to update the PodTemplate in StatefulSet
 
 ## Description
 
@@ -107,12 +113,22 @@ In [BeforeEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/singlecluster/s
 ```
 I suppose this is a consequence of the first failure.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-03T16:03:12Z
+- 2025-02-03T16:03:05Z · @mimowo labels: added `kind/bug`
+- 2025-02-03T16:03:08Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-02-03T16:03:12Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4138#issuecomment-2631422013)
 
 cc @mbobrovskyi
 
-### Comment by [@Horiodino](https://github.com/Horiodino) — 2025-02-03T16:22:54Z
+- 2025-02-03T16:13:57Z · @mimowo referenced in PR [#4131](https://github.com/kubernetes-sigs/kueue/pull/4131)
+
+### 2025-02-03T16:22:54Z · @Horiodino commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4138#issuecomment-2631472348)
 
 /assign
+
+- 2025-02-03T16:22:56Z · @k8s-ci-robot assigned @Horiodino
+- 2025-02-04T12:16:40Z · @Horiodino referenced in PR [#4147](https://github.com/kubernetes-sigs/kueue/pull/4147)
+- 2025-02-07T09:22:58Z · @mbobrovskyi referenced in PR [#4150](https://github.com/kubernetes-sigs/kueue/pull/4150)
+- 2025-02-10T13:39:59Z · @k8s-ci-robot closed this (completed)

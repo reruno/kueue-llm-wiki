@@ -1,27 +1,31 @@
-# Issue #1439: ClusterQueue namespace selector docs is not clear
-
-**Summary**: ClusterQueue namespace selector docs is not clear
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1439
-
-**Last updated**: 2024-05-07T01:42:06Z
-
+---
+kind: issue
+number: 1439
+title: "ClusterQueue namespace selector docs is not clear"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1439"
+state: closed
+state_reason: completed
+author: moficodes
+author_association: MEMBER
+created: 2023-12-11T22:35:34Z
+updated: 2024-05-07T01:42:06Z
+closed: 2024-05-07T01:42:06Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["alizaidis", "moficodes", "tenzen-y"]
+mentioned: ["alizaidis"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1442]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@moficodes](https://github.com/moficodes)
-- **Created**: 2023-12-11T22:35:34Z
-- **Updated**: 2024-05-07T01:42:06Z
-- **Closed**: 2024-05-07T01:42:06Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #1439: ClusterQueue namespace selector docs is not clear
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -45,9 +49,11 @@ The artifacts should be linked in subsequent comments.
 
 @alizaidis
 
-## Discussion
+## Timeline
 
-### Comment by [@alizaidis](https://github.com/alizaidis) — 2023-12-11T22:38:15Z
+- 2023-12-11T22:35:34Z · @moficodes labels: added `kind/feature`
+
+### 2023-12-11T22:38:15Z · @alizaidis commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1439#issuecomment-1851004473)
 
 Example for matchLabels:
 
@@ -69,26 +75,14 @@ matchExpressions:
       - team-c
 ```
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-10T23:10:57Z
+- 2023-12-11T23:07:56Z · @alizaidis referenced in PR [#1441](https://github.com/kubernetes-sigs/kueue/pull/1441)
+- 2023-12-12T01:33:36Z · @alizaidis referenced in PR [#1442](https://github.com/kubernetes-sigs/kueue/pull/1442)
+- 2024-03-10T23:10:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1439#issuecomment-1987397515)
+- 2024-03-10T23:10:59Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-03-10T23:12:34Z
+### 2024-03-10T23:12:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1439#issuecomment-1987398027)
 
 /remove-lifecycle stale
+
+- 2024-03-10T23:12:36Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-05-07T01:42:06Z · @k8s-ci-robot closed this (completed)

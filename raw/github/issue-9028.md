@@ -1,33 +1,37 @@
-# Issue #9028: [flaky test] Kueue secure visibility server when Capacity is maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue
-
-**Summary**: [flaky test] Kueue secure visibility server when Capacity is maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9028
-
-**Last updated**: 2026-02-06T20:16:34Z
-
+---
+kind: issue
+number: 9028
+title: "[flaky test] Kueue secure visibility server when Capacity is maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9028"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-06T11:56:59Z
+updated: 2026-02-06T20:16:34Z
+closed: 2026-02-06T20:16:34Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9038]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-06T11:56:59Z
-- **Updated**: 2026-02-06T20:16:34Z
-- **Closed**: 2026-02-06T20:16:34Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 2
+# Issue #9028: [flaky test] Kueue secure visibility server when Capacity is maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue
 
 ## Description
-
 
 **Which test is flaking?**:
 
 Kueue secure visibility server when Capacity is maxed by the admitted job Should allow fetching information about pending workloads in ClusterQueue
 
 **Link to failed CI job or steps to reproduce locally**:
-
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/9017/pull-kueue-test-e2e-certmanager-main/2019591424449712128
 
@@ -47,9 +51,11 @@ Kueue secure visibility server when Capacity is maxed by the admitted job [It] S
 ------------------------------
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T12:05:45Z
+- 2026-02-06T11:57:00Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-02-06T12:05:45Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9028#issuecomment-3860060682)
 
 Oh I see where the flake is, consider the code: https://github.com/kubernetes-sigs/kueue/blame/main/test/e2e/certmanager/visibility_test.go#L72-L116
 
@@ -59,7 +65,11 @@ There is no issue with the sibling test, because there we are waiting for the Po
 
 We could either call DeleteJob before DeletePod, or wait for the Pods to be ready. Seems like calling DeleteJobs is faster, and also will achieve the intention of the test.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-06T17:10:54Z
+### 2026-02-06T17:10:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9028#issuecomment-3861619629)
 
 /assign
 Let me have some fun
+
+- 2026-02-06T17:10:58Z · @k8s-ci-robot assigned @mimowo
+- 2026-02-06T17:34:35Z · @mimowo referenced in PR [#9038](https://github.com/kubernetes-sigs/kueue/pull/9038)
+- 2026-02-06T20:16:34Z · @k8s-ci-robot closed this (completed)

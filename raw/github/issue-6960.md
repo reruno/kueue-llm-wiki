@@ -1,23 +1,29 @@
-# Issue #6960: [integration tests flake]  fairsharing ./test/integration/singlecluster/scheduler/fairsharing
-
-**Summary**: [integration tests flake]  fairsharing ./test/integration/singlecluster/scheduler/fairsharing
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6960
-
-**Last updated**: 2025-09-24T07:04:16Z
-
+---
+kind: issue
+number: 6960
+title: "[integration tests flake]  fairsharing ./test/integration/singlecluster/scheduler/fairsharing"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6960"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-09-23T13:24:03Z
+updated: 2025-09-24T07:04:16Z
+closed: 2025-09-24T07:04:16Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["amy", "gabesaba", "mbobrovskyi", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6963, 6983]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-09-23T13:24:03Z
-- **Updated**: 2025-09-24T07:04:16Z
-- **Closed**: 2025-09-24T07:04:16Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #6960: [integration tests flake]  fairsharing ./test/integration/singlecluster/scheduler/fairsharing
 
 ## Description
 
@@ -40,15 +46,21 @@ Test Suite Failed
 make: *** [Makefile-test.mk:72: test-integration] Error 1
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-23T13:25:43Z
+- 2025-09-23T13:24:04Z · @mimowo labels: added `kind/bug`
+- 2025-09-23T13:24:06Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-09-23T13:25:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6960#issuecomment-3324016683)
 
 cc @mbobrovskyi @gabesaba @amy @PBundyra in case you have some ideas why the integration tests started to flake. 
 
 Maybe that is related to the latest fixes to FS? OTOH it does not like test failing, but somehow the test runner.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-23T14:33:28Z
+- 2025-09-23T13:41:52Z · @IrvingMg referenced in PR [#6736](https://github.com/kubernetes-sigs/kueue/pull/6736)
+- 2025-09-23T13:57:31Z · @mimowo referenced in PR [#6963](https://github.com/kubernetes-sigs/kueue/pull/6963)
+
+### 2025-09-23T14:33:28Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6960#issuecomment-3324295814)
 
 ```
 ==================
@@ -106,3 +118,8 @@ push_pin
       /home/prow/go/src/sigs.k8s.io/kueue/vendor/sigs.k8s.io/controller-runtime/pkg/internal/controller/controller.go:202 +0xe4
 ```
 found here: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/6963/pull-kueue-test-integration-baseline-main/1970487618420346880#1:build-log.txt%3A62645
+
+- 2025-09-23T15:01:01Z · @mbobrovskyi referenced in PR [#6967](https://github.com/kubernetes-sigs/kueue/pull/6967)
+- 2025-09-24T07:04:16Z · @k8s-ci-robot closed this (completed)
+- 2025-09-24T08:15:19Z · @gabesaba referenced in PR [#6983](https://github.com/kubernetes-sigs/kueue/pull/6983)
+- 2025-09-25T07:46:37Z · @mimowo referenced in PR [#6997](https://github.com/kubernetes-sigs/kueue/pull/6997)

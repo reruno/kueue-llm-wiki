@@ -1,27 +1,31 @@
-# Issue #2207: Add condition WaitingForReplacementPods for pod groups integration
-
-**Summary**: Add condition WaitingForReplacementPods for pod groups integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2207
-
-**Last updated**: 2024-05-24T18:43:11Z
-
+---
+kind: issue
+number: 2207
+title: "Add condition WaitingForReplacementPods for pod groups integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2207"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-15T20:08:37Z
+updated: 2024-05-24T18:43:11Z
+closed: 2024-05-24T18:43:11Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2234]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-15T20:08:37Z
-- **Updated**: 2024-05-24T18:43:11Z
-- **Closed**: 2024-05-24T18:43:11Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2207: Add condition WaitingForReplacementPods for pod groups integration
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -46,12 +50,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-15T20:08:45Z
+- 2024-05-15T20:08:37Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-05-15T20:08:45Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2207#issuecomment-2113370064)
 
 /assign @trasc
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-16T07:08:41Z
+- 2024-05-15T20:08:47Z · @k8s-ci-robot assigned @trasc
+
+### 2024-05-16T07:08:41Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2207#issuecomment-2114232770)
 
 /assign
+
+- 2024-05-16T07:08:42Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-05-17T09:06:50Z · @trasc unassigned @trasc
+- 2024-05-20T09:06:51Z · @mbobrovskyi referenced in PR [#2234](https://github.com/kubernetes-sigs/kueue/pull/2234)
+- 2024-05-24T18:43:11Z · @k8s-ci-robot closed this (completed)

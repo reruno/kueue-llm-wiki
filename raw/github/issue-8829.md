@@ -1,23 +1,29 @@
-# Issue #8829: ☂️ Release 0.17 plan
-
-**Summary**: ☂️ Release 0.17 plan
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8829
-
-**Last updated**: 2026-03-18T12:07:37Z
-
+---
+kind: issue
+number: 8829
+title: "☂️ Release 0.17 plan"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8829"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-27T15:56:47Z
+updated: 2026-03-18T12:07:37Z
+closed: 2026-03-17T16:26:05Z
+labels: []
+milestone: null
+assignees: []
+participants: ["gabesaba", "kannon92", "mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: ["gabesaba", "kannon92", "mimowo", "mwysokin", "sohankunkerkar", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-27T15:56:47Z
-- **Updated**: 2026-03-18T12:07:37Z
-- **Closed**: 2026-03-17T16:26:05Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 10
+# Issue #8829: ☂️ Release 0.17 plan
 
 ## Description
 
@@ -45,19 +51,19 @@ Nice to haves:
 - https://github.com/kubernetes-sigs/kueue/issues/8522
 - https://github.com/kubernetes-sigs/kueue/issues/8607
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T15:57:04Z
+### 2026-01-27T15:57:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3806016759)
 
 cc @tenzen-y @gabesaba @mwysokin @kannon92 @sohankunkerkar
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-27T16:04:56Z
+### 2026-01-27T16:04:56Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3806057716)
 
 Could we include https://github.com/kubernetes-sigs/kueue/issues/6915?
 
 This seems to have slipped radar and missed reviews the last two cycles.
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-27T16:06:05Z
+### 2026-01-27T16:06:05Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3806064051)
 
 We would like to make progress on the DRA side as well. Can you add these items in the release plan as well?
 - https://github.com/kubernetes-sigs/kueue/pull/8775
@@ -65,19 +71,22 @@ We would like to make progress on the DRA side as well. Can you add these items 
 
 I will also add a design document for the partitionable devices.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T16:12:04Z
+### 2026-01-27T16:12:04Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3806095394)
 
 > We would like to make progress on the DRA side as well. Can you add these items in the release plan as well?
 
 Sure, progress with DRA is quite important, but I will add the second only, because here we focus on functional changes.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T16:17:00Z
+### 2026-01-27T16:17:00Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3806119158)
 
 Cool, ok we have a long list. Please remind us if something else should be watched :)
 
 As usual - these are nice to haves - we will not block the release because of one of the features. We may still consider delaying the release for up to 2 weeks if some important features are "almost done".
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-02-12T10:07:18Z
+- 2026-01-27T16:45:39Z · @mimowo referenced in issue [#8729](https://github.com/kubernetes-sigs/kueue/issues/8729)
+- 2026-02-05T02:03:27Z · @samzong referenced in PR [#8971](https://github.com/kubernetes-sigs/kueue/pull/8971)
+
+### 2026-02-12T10:07:18Z · @gabesaba commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3889924945)
 
 As the release is just a month away, @mimowo and I discussed the priorities for our KEP reviews, and decided on the following:
 
@@ -98,32 +107,23 @@ As the release is just a month away, @mimowo and I discussed the priorities for 
 
 Please let us know if you have any feedback/concerns
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-12T10:14:06Z
+### 2026-02-12T10:14:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3889956388)
 
 +1, but be aware that the categorization is just a "direction", which means:
 - no features in the **Priority** are blocking for the release anyway if not done on time
 - features if the **Nice to Have** section are best effort, but can be included if reviewed actively, and maintainers assess they are good to go
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-12T10:33:31Z
+### 2026-02-12T10:33:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-3890053683)
 
 IMO, https://github.com/kubernetes-sigs/kueue/pull/8734 would be supportive since extended resources could mitigate migration costs from device plugin to DRA ecosystem, which means it can accelerate DRA introduction in production. I believe that DRA is a big point for native WAS / TAS enhancements.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-17T16:25:59Z
+- 2026-03-04T18:22:24Z · @dkaluza referenced in PR [#9652](https://github.com/kubernetes-sigs/kueue/pull/9652)
+- 2026-03-17T16:25:25Z · @mimowo referenced in issue [#9951](https://github.com/kubernetes-sigs/kueue/issues/9951)
+
+### 2026-03-17T16:25:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-4076281115)
 
 /close
 Let me replace with the actual release issue already, I will cross reference: https://github.com/kubernetes-sigs/kueue/issues/9951
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-03-17T16:26:07Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-4076281115):
-
->/close
->Let me replace with the actual release issue already, I will cross reference: https://github.com/kubernetes-sigs/kueue/issues/9951
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-03-17T16:26:05Z · @k8s-ci-robot closed this (completed)
+- 2026-03-17T16:26:07Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8829#issuecomment-4076282062)

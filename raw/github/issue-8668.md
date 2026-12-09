@@ -1,26 +1,31 @@
-# Issue #8668: [flaky multikueue test] MultiKueue when Connection via ClusterProfile no plugins uses ClusterProfile as way to connect worker cluster
-
-**Summary**: [flaky multikueue test] MultiKueue when Connection via ClusterProfile no plugins uses ClusterProfile as way to connect worker cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8668
-
-**Last updated**: 2026-01-27T12:50:01Z
-
+---
+kind: issue
+number: 8668
+title: "[flaky multikueue test] MultiKueue when Connection via ClusterProfile no plugins uses ClusterProfile as way to connect worker cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8668"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-19T15:43:55Z
+updated: 2026-01-27T12:50:01Z
+closed: 2026-01-27T12:50:01Z
+labels: ["kind/bug", "priority/important-soon", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow"]
+mentioned: ["kshalot", "mimowo", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8812]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-19T15:43:55Z
-- **Updated**: 2026-01-27T12:50:01Z
-- **Closed**: 2026-01-27T12:50:01Z
-- **Labels**: `kind/bug`, `priority/important-soon`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 13
+# Issue #8668: [flaky multikueue test] MultiKueue when Connection via ClusterProfile no plugins uses ClusterProfile as way to connect worker cluster
 
 ## Description
-
 
 **Which test is flaking?**:
 MultiKueue when Connection via ClusterProfile no plugins uses ClusterProfile as way to connect worker cluster
@@ -74,36 +79,42 @@ In [AfterEach] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/multikueue/e
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T15:44:08Z
+- 2026-01-19T15:43:57Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-01-19T15:44:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3768968205)
 
 cc @mszadkow @kshalot ptal
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-19T16:22:59Z
+### 2026-01-19T16:22:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3769191684)
 
 /priority important-soon
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-19T16:24:31Z
+- 2026-01-19T16:23:02Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-19T16:24:31Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3769200756)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-22T08:40:54Z
+- 2026-01-19T16:24:33Z · @k8s-ci-robot assigned @mszadkow
+- 2026-01-20T13:37:12Z · @mszadkow referenced in PR [#8697](https://github.com/kubernetes-sigs/kueue/pull/8697)
+
+### 2026-01-22T08:40:54Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3783203489)
 
 I did extensive retests to catch the flakiness, both locally and in the PR workflow.
 I hit timeouts of 1h with `--until-it-fails` flag, but no flakiness.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-22T10:04:36Z
+### 2026-01-22T10:04:36Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3783548806)
 
 Ahh finally, reproduced: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8718/pull-kueue-test-e2e-multikueue-release-0-15/2014258080262393856
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T07:19:29Z
+### 2026-01-26T07:19:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3798196469)
 
 Ok I have analyzed the logs from the first build:
 From https://storage.googleapis.com/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-release-0-15/2013243602003562496/build-log.txt we see the rollout started around `13:57:05.753`, and at `13:57:31.778` all replicas were available. 
 
 Now, let's look at the kubelet logs: https://storage.googleapis.com/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-multikueue-release-0-15/2013243602003562496/artifacts/run-test-multikueue-e2e-1.34.0/kind-manager-worker/kubelet.log
-
 
 We see that there are two replicas around that time:
 - old replica (because added at `13:56:39.712802`, so before rollout started) `kueue-controller-manager-86dfd88fd5-gkmlr` 
@@ -123,24 +134,24 @@ Similarly later we check the number of ReadyEndpoints equals the number of Ready
 
 I think we should also check here the number of AvailableReplicas equals **spec.Replicas** which is 1. This will also ensure we have only 1 ReadyEndpoint. This is important so that traffic is not directed to the dying replica any longer.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-26T08:24:28Z
+### 2026-01-26T08:24:28Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3798384359)
 
 @mimowo great idea, I will give it a try!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T08:30:06Z
+### 2026-01-26T08:30:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3798403961)
 
 Thanks, basically we should extend the check `g.Expect(deployment.Status.Replicas).To(gomega.Equal(deployment.Status.AvailableReplicas)) ` with also `g.Expect(deployment.Spec.Replicas).To(gomega.Equal(deployment.Status.AvailableReplicas)) ` (or something that also expresses the intention.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-01-26T08:32:02Z
+### 2026-01-26T08:32:02Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3798411829)
 
 I got it, though it's worrying as `.Status.Replicas` should be not terminating replicas as stated:
 `Total number of non-terminating pods targeted by this deployment (their labels match the selector).`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T08:38:52Z
+### 2026-01-26T08:38:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3798440410)
 
 I don't understand, why this is worrying?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T08:44:40Z
+### 2026-01-26T08:44:40Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3798466028)
 
 Do you mean because the old replica received DELETE event at `13:57:31.489177`, so at this point it should already be terminating, so not included in the status.Replicas. which was checked around `13:57:31.778`?  So, yes, I think time timestamps suggest the status.Replicas should be 1 at the moment of the check, but things need to happen:
 1. The DELETE request needs to get seen by the Deployment controller
@@ -149,11 +160,13 @@ Do you mean because the old replica received DELETE event at `13:57:31.489177`, 
 
 So, indeed these steps typically happen fast, and thus it almost never flakes. However, I think it is possible that occasionally not all the steps happen within 300ms.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T08:46:41Z
-
+### 2026-01-26T08:46:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3798474176)
 
 Maybe this is not the only issue, but I think checking explicitly that status.AvailableReplicas=spec.Replicas will not hurt, and will eliminate this possible source of flakiness.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-27T09:31:41Z
+### 2026-01-27T09:31:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8668#issuecomment-3804102212)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/8810/pull-kueue-test-e2e-multikueue-release-0-15/2016072756348588032
+
+- 2026-01-27T11:28:40Z · @mszadkow referenced in PR [#8812](https://github.com/kubernetes-sigs/kueue/pull/8812)
+- 2026-01-27T12:50:01Z · @k8s-ci-robot closed this (completed)

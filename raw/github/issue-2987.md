@@ -1,31 +1,31 @@
-# Issue #2987: deployment webhook is broken
-
-**Summary**: deployment webhook is broken
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2987
-
-**Last updated**: 2024-09-05T18:33:00Z
-
+---
+kind: issue
+number: 2987
+title: "deployment webhook is broken"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2987"
+state: closed
+state_reason: completed
+author: "alaypatel07"
+author_association: MEMBER
+created: 2024-09-04T18:57:43Z
+updated: 2024-09-05T18:33:00Z
+closed: 2024-09-05T18:33:00Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["alaypatel07"]
+participants: ["alaypatel07", "mbobrovskyi", "mimowo"]
+mentioned: ["alaypatel07", "trasc", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2988]
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alaypatel07](https://github.com/alaypatel07)
-- **Created**: 2024-09-04T18:57:43Z
-- **Updated**: 2024-09-05T18:33:00Z
-- **Closed**: 2024-09-05T18:33:00Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@alaypatel07](https://github.com/alaypatel07)
-- **Comments**: 5
+# Issue #2987: deployment webhook is broken
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 1. Installed kueue using the following commands:
@@ -70,19 +70,23 @@ This PR #2813 added a validating and mutating webhook for deployments, but it is
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alaypatel07](https://github.com/alaypatel07) — 2024-09-04T18:57:55Z
+- 2024-09-04T18:57:43Z · @alaypatel07 labels: added `kind/bug`
+
+### 2024-09-04T18:57:55Z · @alaypatel07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2987#issuecomment-2329768101)
 
 /assign
 
-### Comment by [@alaypatel07](https://github.com/alaypatel07) — 2024-09-04T19:32:56Z
+- 2024-09-04T18:57:57Z · @k8s-ci-robot assigned @alaypatel07
+
+### 2024-09-04T19:32:56Z · @alaypatel07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2987#issuecomment-2329823528)
 
 It seems like importing deployment https://github.com/kubernetes-sigs/kueue/blob/main/pkg/controller/jobs/jobs.go#L28 should solve the issue.
 
 Trying it out in local environment
 
-### Comment by [@alaypatel07](https://github.com/alaypatel07) — 2024-09-04T19:53:45Z
+### 2024-09-04T19:53:45Z · @alaypatel07 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2987#issuecomment-2329856366)
 
 ```
 diff --git a/config/components/manager/controller_manager_config.yaml b/config/components/manager/controller_manager_config.yaml
@@ -127,11 +131,13 @@ deployment.apps/kueue-controller-manager patched
 
 So either the pod framework should be enabled or webhook configuration should be disable, one or the other should solve this issue in main branch.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-09-04T20:57:09Z
+### 2024-09-04T20:57:09Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2987#issuecomment-2330059716)
 
 /cc @vladikkuzn
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-05T06:51:50Z
+- 2024-09-04T21:38:11Z · @alaypatel07 referenced in PR [#2988](https://github.com/kubernetes-sigs/kueue/pull/2988)
+
+### 2024-09-05T06:51:50Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2987#issuecomment-2330741988)
 
 The original intention was to enforce that the pod integration is enabled. From https://github.com/kubernetes-sigs/kueue/issues/2717#issue-2435374397: "introduce a dedicated Deployment integration, and validate that it can only be enabled when pod integration is enabled".
 
@@ -140,3 +146,5 @@ Here was the preparatory PR: https://github.com/kubernetes-sigs/kueue/pull/2768.
 @alaypatel07 would enforcing the dependency solve this issue for you?
 
 EDIT: ah I see the dependency is already there: https://github.com/kubernetes-sigs/kueue/blob/afb49468223ca81419b13e45923f752f803dd80e/pkg/controller/jobs/deployment/deployment_controller.go#L46. Let's fix the remaining issue in https://github.com/kubernetes-sigs/kueue/pull/2988
+
+- 2024-09-05T18:33:01Z · @k8s-ci-robot closed this (completed)

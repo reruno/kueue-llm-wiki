@@ -1,23 +1,29 @@
-# Issue #9051: ArgoCD fails to sync clusters with Kueue due to broken OpenAPI schema reference in visibility API
-
-**Summary**: ArgoCD fails to sync clusters with Kueue due to broken OpenAPI schema reference in visibility API
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9051
-
-**Last updated**: 2026-05-10T15:06:23Z
-
+---
+kind: issue
+number: 9051
+title: "ArgoCD fails to sync clusters with Kueue due to broken OpenAPI schema reference in visibility API"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9051"
+state: closed
+state_reason: completed
+author: mpsanj
+author_association: NONE
+created: 2026-02-09T06:39:01Z
+updated: 2026-05-10T15:06:23Z
+closed: 2026-05-10T15:06:14Z
+labels: ["kind/bug", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["mimowo", "mpsanj", "tenzen-y", "vladikkuzn"]
+mentioned: ["mbobrovskyi", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mpsanj](https://github.com/mpsanj)
-- **Created**: 2026-02-09T06:39:01Z
-- **Updated**: 2026-05-10T15:06:23Z
-- **Closed**: 2026-05-10T15:06:14Z
-- **Labels**: `kind/bug`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #9051: ArgoCD fails to sync clusters with Kueue due to broken OpenAPI schema reference in visibility API
 
 ## Description
 
@@ -70,12 +76,13 @@ Problem
   - PendingWorkloadsSummary
   - PendingWorkload
 
-
 Thank You !
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-09T06:43:08Z
+- 2026-02-09T06:39:01Z · @mpsanj labels: added `kind/bug`
+
+### 2026-02-09T06:43:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9051#issuecomment-3869680409)
 
 Hi!
 
@@ -85,47 +92,20 @@ Are you able to test the release-0.16 branch or the main branch?
 
 cc @mbobrovskyi @vladikkuzn
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-09T06:43:19Z
+### 2026-02-09T06:43:19Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9051#issuecomment-3869680961)
 
 Hi, thank you for reporting this issue. This is duplicated with https://github.com/kubernetes-sigs/kueue/issues/8873.
 
 Please check the comment. This fix patch will be released in this week.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-10T07:32:44Z
+- 2026-05-10T07:32:44Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9051#issuecomment-4414737938)
+- 2026-05-10T07:32:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2026-05-10T15:05:37Z
+### 2026-05-10T15:05:37Z · @vladikkuzn commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/9051#issuecomment-4415602855)
 
 /close
 As duplicate of https://github.com/kubernetes-sigs/kueue/issues/8873
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-10T15:06:15Z
-
-@vladikkuzn: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9051#issuecomment-4415603929):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-10T15:06:14Z · @k8s-ci-robot closed this (completed)
+- 2026-05-10T15:06:15Z · @k8s-ci-robot (bot): @vladikkuzn: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9051#issuecomment-4415604130)
+- 2026-06-16T13:16:33Z · @mike-weiner referenced in stolostron/cluster-lifecycle-api issue [#56](https://github.com/stolostron/cluster-lifecycle-api/issues/56)

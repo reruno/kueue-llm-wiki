@@ -1,27 +1,31 @@
-# Issue #2325: Add a hugo template to highlight minimum supported version
-
-**Summary**: Add a hugo template to highlight minimum supported version
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2325
-
-**Last updated**: 2024-07-09T14:59:05Z
-
+---
+kind: issue
+number: 2325
+title: "Add a hugo template to highlight minimum supported version"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2325"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-29T18:33:22Z
+updated: 2024-07-09T14:59:05Z
+closed: 2024-07-09T14:59:05Z
+labels: ["kind/feature", "good first issue", "help wanted"]
+milestone: null
+assignees: ["ivange94"]
+participants: ["alculquicondor", "ivange94", "tenzen-y"]
+mentioned: ["alculquicondor", "ivange94"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2342]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-29T18:33:22Z
-- **Updated**: 2024-07-09T14:59:05Z
-- **Closed**: 2024-07-09T14:59:05Z
-- **Labels**: `kind/feature`, `good first issue`, `help wanted`
-- **Assignees**: [@ivange94](https://github.com/ivange94)
-- **Comments**: 8
+# Issue #2325: Add a hugo template to highlight minimum supported version
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -43,72 +47,53 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-29T18:33:30Z
+- 2024-05-29T18:33:22Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-05-29T18:33:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2138029398)
 
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-05-29T18:37:05Z
+- 2024-05-29T18:37:05Z · @k8s-ci-robot (bot): @alculquicondor: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are the… · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2138034304)
+- 2024-05-29T18:37:06Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@alculquicondor: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2325):
-
->/good-first-issue
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@ivange94](https://github.com/ivange94) — 2024-05-30T02:00:50Z
+### 2024-05-30T02:00:50Z · @ivange94 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2138536201)
 
 Hi @alculquicondor, I would like to work on this. I'm new to the project and will appreciate some guidance on how to go about this.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-30T12:36:50Z
+### 2024-05-30T12:36:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2139462601)
 
 You can probably look at this PR for inspiration https://github.com/kubernetes-sigs/kueue/pull/2006
 
 To see your work locally, you can run `make site-server`
 
-### Comment by [@ivange94](https://github.com/ivange94) — 2024-05-30T14:05:26Z
+### 2024-05-30T14:05:26Z · @ivange94 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2139634396)
 
 /assign
 
-### Comment by [@ivange94](https://github.com/ivange94) — 2024-06-03T05:10:53Z
+- 2024-05-30T14:05:28Z · @k8s-ci-robot assigned @ivange94
+- 2024-06-03T05:07:37Z · @ivange94 referenced in PR [#2342](https://github.com/kubernetes-sigs/kueue/pull/2342)
+
+### 2024-06-03T05:10:53Z · @ivange94 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2144293846)
 
 @alculquicondor is there somewhere that we need to use this block right now? To test this I just added it to a random page but didn't commit this change. This is how it looks like. 
 <img width="806" alt="Screenshot 2024-06-01 at 6 05 09 PM" src="https://github.com/kubernetes-sigs/kueue/assets/11330494/17c039b4-96d0-4e9a-8ce6-f459c5fc30b4">
 
 It also looks like I didn't configure my git properly so it didn't use my actual email address and the bots say I didn't sign the license agreement. Would it be okay to edit that commit and force push to my branch or should I close the current PR and create a new one?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-03T15:16:35Z
+### 2024-06-03T15:16:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2145480536)
 
 > It also looks like I didn't configure my git properly so it didn't use my actual email address and the bots say I didn't sign the license agreement. Would it be okay to edit that commit and force push to my branch or should I close the current PR and create a new one?
 
 @ivange94 We're ok with either way.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-03T15:18:29Z
+### 2024-06-03T15:18:29Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2325#issuecomment-2145488522)
 
 > @alculquicondor is there somewhere that we need to use this block right now? To test this I just added it to a random page but didn't commit this change. This is how it looks like.
 
 We aim to replace the warnings/notes like the ones below.
 
 https://kueue.sigs.k8s.io/docs/tasks/manage/setup_sequential_admission/#requeuing-strategy
+
+- 2024-07-09T14:59:05Z · @k8s-ci-robot closed this (completed)

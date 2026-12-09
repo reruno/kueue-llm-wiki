@@ -1,27 +1,32 @@
-# Issue #2349: Provide a way to implement a MultiKueue support for the custom Jobs
-
-**Summary**: Provide a way to implement a MultiKueue support for the custom Jobs
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2349
-
-**Last updated**: 2025-09-19T13:57:29Z
-
+---
+kind: issue
+number: 2349
+title: "Provide a way to implement a MultiKueue support for the custom Jobs"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2349"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-06-03T16:54:15Z
+updated: 2025-09-19T13:57:29Z
+closed: 2025-09-19T13:57:28Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["alculquicondor", "dgrove-oss", "kannon92", "mimowo", "mszadkow", "pramodbindal", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "khrm", "khurram", "mimowo", "mszadkow", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 43
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-06-03T16:54:15Z
-- **Updated**: 2025-09-19T13:57:29Z
-- **Closed**: 2025-09-19T13:57:28Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 43
+# Issue #2349: Provide a way to implement a MultiKueue support for the custom Jobs
 
 ## Description
 
-<!-- Please only use this template for submitting enhancement requests -->
 This is blocked by 
 
 - [x] #2331 
@@ -40,7 +45,6 @@ In many company, they have company specific CustomResources, and we should give 
 
 **Completion requirements**:
 
-
 This enhancement requires the following artifacts:
 
 - [x] Design doc
@@ -49,37 +53,39 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-03T16:54:41Z
+- 2024-06-03T16:54:15Z · @tenzen-y labels: added `kind/feature`
+
+### 2024-06-03T16:54:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2145696589)
 
 cc: @trasc @mimowo @alculquicondor
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-03T17:01:09Z
+### 2024-06-03T17:01:09Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2145708253)
 
 +1
 Is this something you want to give a first try to?
 
 We've had requests to support kubeflow TFJobs
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-03T17:36:32Z
+### 2024-06-03T17:36:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2145770729)
 
 > Is this something you want to give a first try to?
 
 I will try this issue after I finish #2175.
 So, feel free to assign this issue to anyone.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2024-06-03T18:03:54Z
+### 2024-06-03T18:03:54Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2145817563)
 
 We should design this to support external integrations as well.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-03T18:45:28Z
+### 2024-06-03T18:45:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2145891016)
 
 > We should design this to support external integrations as well.
 
 Yes, we can do it. But I think starting things as a minimum required is better. So, I want to take the external integrations as a separate issue.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-04T05:35:05Z
+### 2024-06-04T05:35:05Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2146649932)
 
 For other jobs with built-in support in kueue it is fairly easy to do.
 
@@ -87,11 +93,13 @@ For fully external implementation it might be a bit harder, the multikueue admis
 
 For now I wold suggest to do the builtin jobs support and create a follow-up  for the external usage.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-04T05:35:28Z
+### 2024-06-04T05:35:28Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2146650301)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-04T05:38:52Z
+- 2024-06-04T05:35:30Z · @k8s-ci-robot assigned @trasc
+
+### 2024-06-04T05:38:52Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2146653712)
 
 > For other jobs with built-in support in kueue it is fairly easy to do.
 > 
@@ -101,13 +109,15 @@ For now I wold suggest to do the builtin jobs support and create a follow-up  fo
 
 @trasc This issue motivation is supporting in-house/external jobs. So, if you work only on built-in jobs like TFJob, could you open another issue?
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-04T05:55:15Z
+- 2024-06-04T05:54:29Z · @trasc referenced in issue [#2350](https://github.com/kubernetes-sigs/kueue/issues/2350)
+
+### 2024-06-04T05:55:15Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2146670724)
 
 > @trasc This issue motivation is supporting in-house/external jobs. So, if you work only on built-in jobs like TFJob, could you open another issue?
 
 Done #2350
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-04T05:57:07Z
+### 2024-06-04T05:57:07Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2146672714)
 
 > > @trasc This issue motivation is supporting in-house/external jobs. So, if you work only on built-in jobs like TFJob, could you open another issue?
 > 
@@ -115,7 +125,7 @@ Done #2350
 
 @trasc Thank you. I'm guessing that we can work on this after #2350 is done because we will implement a mechanism to support more bilt-in Jobs in #2350, right?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-04T06:56:20Z
+### 2024-06-04T06:56:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2146750167)
 
 I synced supporting MultiKueue for the custom Jobs with @trasc.
 In conclusion, we need to have 2 phases to support it in the following:
@@ -125,11 +135,16 @@ In conclusion, we need to have 2 phases to support it in the following:
 
 In #2350, @trasc tries the first phase, and then he will try the second phase in this issue.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-06-10T12:12:19Z
+- 2024-06-10T10:20:10Z · @trasc referenced in PR [#2373](https://github.com/kubernetes-sigs/kueue/pull/2373)
+
+### 2024-06-10T12:12:19Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2158179629)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-12T17:38:11Z
+- 2024-06-10T12:12:21Z · @k8s-ci-robot assigned @mszadkow
+- 2024-06-12T13:59:44Z · @mszadkow referenced in PR [#2405](https://github.com/kubernetes-sigs/kueue/pull/2405)
+
+### 2024-06-12T17:38:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2163580673)
 
 > Implement a mechanism to specify AdmissionCheck ControllerName for the MultiKueue via JobFramwork.
 
@@ -139,7 +154,7 @@ If those two things are tightly coupled, they should be decoupled.
 
 @trasc can you actually write a short description of the components involved in MultiKueue and put it in https://github.com/kubernetes-sigs/kueue/tree/main/keps/693-multikueue
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-13T20:27:22Z
+### 2024-06-13T20:27:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2166705707)
 
 @alculquicondor @trasc TBH, as an external contributor (non Googler), I'm feeling that the MultiKueue specifications is not clearing.
 Because even though the current MultuKueue is significantly evolving different from the design phase, the KEP is too outdated (actually, we don't have the `MultiKueueConfig` resource in the implementations level): https://github.com/kubernetes-sigs/kueue/tree/main/keps/693-multikueue#design-details.
@@ -148,7 +163,7 @@ So, before we apply the something enhancements into the MultiKueue, shouldn't we
 
 After that, can we add new enhancements to the MultiKueue?
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-14T05:36:26Z
+### 2024-06-14T05:36:26Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2167246105)
 
 Hi @tenzen-y , indeed the KEP does not contain all the implementation details, but I don't think it should,  and I don't see any significant deviations from the design. 
 
@@ -161,7 +176,7 @@ https://github.com/search?q=repo%3Akubernetes-sigs%2Fkueue+%22MultiKueueConfig%2
 
 `<site>/docs/concepts/multikueue` and `<site>/docs/tasks/manage/setup_multikueue` are also providing additional information about MultiKueue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-14T15:48:36Z
+### 2024-06-14T15:48:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2168307324)
 
 > To be specific MultiKueueConfig is defined here:
 
@@ -173,25 +188,25 @@ That is user documentation, so I still think updating the MultiKueue proposal wo
 
 Additionally, the latest KEP (not outdated) allows us to clear the place where the rabbit hole is and could reduce the risks of generating traps by being reviewed by multiple contributors.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-14T16:40:08Z
+### 2024-06-14T16:40:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2168392481)
 
 Personally, I think this is a distinguished feature which justifies a dedicated KEP (even though I would be acceptive of MultiKueue KEP update). I would like to see the chosen approach outlined, and indicated alternatives, along with pros and cons. Additionally, the KEP process creates space for early feedback from users who are not code reviewers.
 
 My ask is motivated by difficulty understanding design choices taken in the pending PRs (https://github.com/kubernetes-sigs/kueue/pull/2373 and https://github.com/kubernetes-sigs/kueue/pull/2405). Getting the decisions discussed and agreed early on could avoid the confusion, and potentially dropping a significant amount of code in case we decide to change the approach.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-14T16:54:46Z
+### 2024-06-14T16:54:46Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2168422103)
 
 > I meant the MultiKueueCluster.
 
 https://github.com/kubernetes-sigs/kueue/blob/8b217c67c6cfb2a588a90107a63d3cf19182b191/apis/kueue/v1alpha1/multikueue_types.go#L57-L85
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-14T16:58:37Z
+### 2024-06-14T16:58:37Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2168427306)
 
 > Additionally, the latest KEP (not outdated) allows us to clear the place where the rabbit hole is and could reduce the risks of generating traps by being reviewed by multiple contributors.
 
 The KEP cannot cover all the implementation details, The details in all the KEPs are limited, take the provisioning admission check controller , a very similar component, there is no mentioning of it's internal components.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-17T19:00:08Z
+### 2024-06-17T19:00:08Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2174215938)
 
 I synced with @trasc offline.
 
@@ -199,15 +214,17 @@ We agreed that there are quite a few mini-components in MultiKueue that it is a 
 
 I agree that most features don't require such level of detail, but the complexity in MultiKueue is a bit higher.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-18T11:57:15Z
+### 2024-06-18T11:57:15Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2175924438)
 
 #2436 opened, but on hold pending the merge of #2373
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-18T21:50:13Z
+### 2024-06-18T21:50:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2177137765)
 
 #2373 looks like a simple refactoring overall to me. I'm ok merging it and have the documentation match those changes.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-20T06:26:43Z
+- 2024-06-19T16:51:39Z · @trasc unassigned @trasc
+
+### 2024-06-20T06:26:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2179913506)
 
 > > Additionally, the latest KEP (not outdated) allows us to clear the place where the rabbit hole is and could reduce the risks of generating traps by being reviewed by multiple contributors.
 > 
@@ -215,7 +232,9 @@ I agree that most features don't require such level of detail, but the complexit
 
 Actually, I synced with @trasc regarding to MultiKueue previous KEP, In conclusion, I agree with the current proposal, basically.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-20T15:01:42Z
+- 2024-06-20T13:58:10Z · @mszadkow referenced in PR [#2458](https://github.com/kubernetes-sigs/kueue/pull/2458)
+
+### 2024-06-20T15:01:42Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2180926751)
 
 > Actually, I synced with @trasc regarding to MultiKueue previous KEP, In conclusion, I agree with the current proposal, basically.
 
@@ -228,129 +247,66 @@ Specifically:
 
 Can we at least consider a design where we still have a single MultiKueue admission check, but the custom jobs adapters are registered to it. I think it will make life on OnCall easier to have a single MutliKueue admission check that can be quickly identified by its name rather than a zoo of AdmissionChecks. It would also make admin users life easier to have a global configuration for the MK AC plugins, rather than doing this per ClusterQueue.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-20T15:04:15Z
+### 2024-06-20T15:04:15Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2180932104)
 
 We are preparing a KEP for that.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-06-20T15:35:54Z
+### 2024-06-20T15:35:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2180998264)
 
 Ok great!
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-28T13:59:14Z
+### 2024-06-28T13:59:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2196994343)
 
 > We are preparing a KEP for that.
 
 That sounds great to me. I will review the submitted design soon.
 Thank you.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-09-26T14:33:22Z
+- 2024-09-26T14:33:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2377151499)
+- 2024-09-26T14:33:24Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-26T15:22:30Z
+### 2024-09-26T15:22:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2377279156)
 
 /remove-lifecycle stale
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-26T15:22:50Z
+- 2024-09-26T15:22:32Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-09-26T15:22:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2377279986)
 
 @mszadkow Is there any progressing on your KEP?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-26T15:38:39Z
+### 2024-09-26T15:38:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2377318783)
 
 We will probably postpone the KEP effort until after MK goes beta
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-26T15:44:27Z
+### 2024-09-26T15:44:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2377333160)
 
 > We will probably postpone the KEP effort until after MK goes beta
 
 That makes sense. The KEP could move forward during the MK beta graduation if @mszadkow has time.
 But, we can prioritize the MK beta beta graduation rather than this feature.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-25T16:15:56Z
+- 2024-12-25T16:15:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2561941912)
+- 2024-12-25T16:15:58Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-28T19:45:18Z
+### 2024-12-28T19:45:18Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2564416513)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-28T20:14:15Z
+- 2024-12-28T19:45:20Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-01-13T08:47:57Z · @mimowo referenced in PR [#3953](https://github.com/kubernetes-sigs/kueue/pull/3953)
+- 2025-03-28T20:14:15Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2762353723)
+- 2025-03-28T20:14:18Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-04-27T20:57:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2833637325)
+- 2025-04-27T20:57:47Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-27T20:57:45Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-28T00:35:20Z
+### 2025-04-28T00:35:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-2833733234)
 
 /remove-lifecycle rotten
 
-### Comment by [@pramodbindal](https://github.com/pramodbindal) — 2025-07-07T09:11:48Z
+- 2025-04-28T00:35:22Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+
+### 2025-07-07T09:11:48Z · @pramodbindal commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-3044109201)
 
 Hi,
 We at RedHat are adding MultiKueue feature in Tekton Pipelines.
@@ -379,41 +335,33 @@ Please let me know the process I need to follow to be able to admit my PipelineR
 
 > _FYI: I am able to admit PipelineRun workloads to single cluster setup._
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-08T15:14:08Z
+### 2025-07-08T15:14:08Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-3049360756)
 
 IIRC, this is pending at https://github.com/kubernetes-sigs/kueue/pull/2458 due to deprioritization.
 However, I think this is still a valid feature request.
 
 /remove-lifecycle rotten
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-08T07:27:37Z
+- 2025-07-09T07:12:11Z · @mimowo referenced in issue [#5141](https://github.com/kubernetes-sigs/kueue/issues/5141)
+- 2025-07-15T09:48:15Z · @khrm referenced in PR [#5981](https://github.com/kubernetes-sigs/kueue/pull/5981)
+- 2025-08-08T07:24:32Z · @mimowo referenced in issue [#6498](https://github.com/kubernetes-sigs/kueue/issues/6498)
+
+### 2025-09-08T07:27:37Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-3264963432)
 
 FYI we have decided to go with the design merged in: https://github.com/kubernetes-sigs/kueue/pull/5981
 
 ~cc @Khurram~
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-08T07:28:02Z
+### 2025-09-08T07:28:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-3264964784)
 
 @khrm
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-09-19T13:57:23Z
+### 2025-09-19T13:57:23Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-3312309161)
 
 With https://github.com/kubernetes-sigs/kueue/pull/6760, I think we can mark this as done.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-19T13:57:29Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-3312309161):
-
->With https://github.com/kubernetes-sigs/kueue/pull/6760, I think we can mark this as done.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-09-19T13:57:28Z · @k8s-ci-robot closed this (completed)
+- 2025-09-19T13:57:29Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2349#issuecomment-3312309476)
+- 2025-11-04T09:33:05Z · @khrm referenced in issue [#7245](https://github.com/kubernetes-sigs/kueue/issues/7245)

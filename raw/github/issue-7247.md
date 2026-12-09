@@ -1,27 +1,31 @@
-# Issue #7247: v1beta2: Drop APIs deprecated for long
-
-**Summary**: v1beta2: Drop APIs deprecated for long
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7247
-
-**Last updated**: 2025-11-04T09:38:40Z
-
+---
+kind: issue
+number: 7247
+title: "v1beta2: Drop APIs deprecated for long"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7247"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-13T13:03:04Z
+updated: 2025-11-04T09:38:40Z
+closed: 2025-11-04T09:38:39Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["nerdeveloper"]
+participants: ["mimowo", "nerdeveloper"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-13T13:03:04Z
-- **Updated**: 2025-11-04T09:38:40Z
-- **Closed**: 2025-11-04T09:38:39Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@nerdeveloper](https://github.com/nerdeveloper)
-- **Comments**: 7
+# Issue #7247: v1beta2: Drop APIs deprecated for long
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -34,17 +38,22 @@
 
 To cleanup the API before reaching v1beta2.
 
-## Discussion
+## Timeline
 
-### Comment by [@nerdeveloper](https://github.com/nerdeveloper) — 2025-10-14T20:21:15Z
+- 2025-10-13T13:03:05Z · @mimowo labels: added `kind/cleanup`
+- 2025-10-13T13:04:36Z · @mimowo changed the title from "Drop APIs deprecated for long before v1beta2"
+
+### 2025-10-14T20:21:15Z · @nerdeveloper commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3403483210)
 
 /assign
 
-### Comment by [@nerdeveloper](https://github.com/nerdeveloper) — 2025-10-14T20:21:42Z
+- 2025-10-14T20:21:17Z · @k8s-ci-robot assigned @nerdeveloper
+
+### 2025-10-14T20:21:42Z · @nerdeveloper commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3403485005)
 
 I would like to work on this if that’s okay
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-15T07:34:01Z
+### 2025-10-15T07:34:01Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3404980593)
 
 Yes, that is great. Let's review the work TODO:
 - for "Queue-name annotation" I think you could just submit a PR
@@ -53,32 +62,29 @@ Yes, that is great. Let's review the work TODO:
 
 You can also consider related issue https://github.com/kubernetes-sigs/kueue/issues/6777. In the first PR we will just deprecate the field.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-24T14:53:15Z
+- 2025-10-20T07:57:52Z · @bobsongplus referenced in PR [#7319](https://github.com/kubernetes-sigs/kueue/pull/7319)
+
+### 2025-10-24T14:53:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3443586794)
 
 The first one is done with https://github.com/kubernetes-sigs/kueue/pull/7271
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-31T14:37:02Z
+- 2025-10-27T02:48:19Z · @nerdeveloper referenced in PR [#7391](https://github.com/kubernetes-sigs/kueue/pull/7391)
+- 2025-10-27T11:16:29Z · @nerdeveloper referenced in PR [#7404](https://github.com/kubernetes-sigs/kueue/pull/7404)
+- 2025-10-27T11:45:35Z · @nerdeveloper referenced in PR [#7406](https://github.com/kubernetes-sigs/kueue/pull/7406)
+- 2025-10-27T11:49:27Z · @nerdeveloper referenced in PR [#7407](https://github.com/kubernetes-sigs/kueue/pull/7407)
+- 2025-10-28T10:01:27Z · @bobsongplus referenced in PR [#7417](https://github.com/kubernetes-sigs/kueue/pull/7417)
+- 2025-10-30T13:12:02Z · @mbobrovskyi referenced in PR [#7449](https://github.com/kubernetes-sigs/kueue/pull/7449)
+
+### 2025-10-31T14:37:02Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3473376210)
 
 I just marked QueueVisibility and retryDelayMinutes completed based on the PRs: 
 - https://github.com/kubernetes-sigs/kueue/pull/7319 and https://github.com/kubernetes-sigs/kueue/pull/7447
 - https://github.com/kubernetes-sigs/kueue/pull/7407
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-04T09:38:34Z
+### 2025-11-04T09:38:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3484909357)
 
 /close
 The last one is done in https://github.com/kubernetes-sigs/kueue/pull/7406
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-04T09:38:40Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3484909357):
-
->/close
->The last one is done in https://github.com/kubernetes-sigs/kueue/pull/7406
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-04T09:38:39Z · @k8s-ci-robot closed this (completed)
+- 2025-11-04T09:38:40Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/7247#issuecomment-3484909667)

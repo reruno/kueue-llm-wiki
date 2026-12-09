@@ -1,23 +1,29 @@
-# Issue #2213: Plain Pod gets deleted once admitted via ProvisioningRequest (DWS)
-
-**Summary**: Plain Pod gets deleted once admitted via ProvisioningRequest (DWS)
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2213
-
-**Last updated**: 2024-05-22T18:23:00Z
-
+---
+kind: issue
+number: 2213
+title: "Plain Pod gets deleted once admitted via ProvisioningRequest (DWS)"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2213"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-16T18:12:06Z
+updated: 2024-05-22T18:23:00Z
+closed: 2024-05-22T18:23:00Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["alculquicondor", "trasc", "vladikkuzn"]
+mentioned: ["mimowo", "trasc", "vladikkuzn"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2239, 2261]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-16T18:12:06Z
-- **Updated**: 2024-05-22T18:23:00Z
-- **Closed**: 2024-05-22T18:23:00Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 7
+# Issue #2213: Plain Pod gets deleted once admitted via ProvisioningRequest (DWS)
 
 ## Description
 
@@ -84,17 +90,21 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-16T18:12:16Z
+- 2024-05-16T18:12:06Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-05-16T18:12:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2213#issuecomment-2115900091)
 
 /assign @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-16T19:35:20Z
+- 2024-05-16T18:12:18Z · @k8s-ci-robot assigned @trasc
+
+### 2024-05-16T19:35:20Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2213#issuecomment-2116042676)
 
 cc @mimowo
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T14:10:10Z
+### 2024-05-17T14:10:10Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2213#issuecomment-2117697073)
 
 This seems to be specific to `queued-provisioning.gke.io`.
 
@@ -401,17 +411,17 @@ status:
     SelectedZone: us-central1-a
 ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T15:14:42Z
+### 2024-05-17T15:14:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2213#issuecomment-2117822426)
 
 I confirmed with a customer that `v0.5.x` is unaffected.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-17T16:35:26Z
+### 2024-05-17T16:35:26Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2213#issuecomment-2117969715)
 
 > I confirmed with a customer that `v0.5.x` is unaffected. 
 
 The tolerations are not part of the equivalency check in v0.5.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-17T19:50:57Z
+### 2024-05-17T19:50:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2213#issuecomment-2118287310)
 
 IIRC, this changed with a combination of #1223 and https://github.com/kubernetes-sigs/kueue/pull/1304
 
@@ -421,6 +431,14 @@ For a long term solution, I would like the ProvisioningRequest status to tell us
 
 Another alternative that @trasc proposed offline was to add some configuration to the pod integration to ignore certain tolerations and nodeSelectors. But this adds configuration overhead to users, for something that the system should figure out.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-20T07:52:18Z
+- 2024-05-20T07:27:18Z · @tenzen-y referenced in issue [#2231](https://github.com/kubernetes-sigs/kueue/issues/2231)
+
+### 2024-05-20T07:52:18Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2213#issuecomment-2119878162)
 
 /assign @vladikkuzn
+
+- 2024-05-20T07:52:20Z · @k8s-ci-robot assigned @vladikkuzn
+- 2024-05-20T07:52:33Z · @trasc unassigned @trasc
+- 2024-05-20T16:03:18Z · @vladikkuzn referenced in PR [#2239](https://github.com/kubernetes-sigs/kueue/pull/2239)
+- 2024-05-22T18:23:00Z · @k8s-ci-robot closed this (completed)
+- 2024-05-22T20:37:18Z · @vladikkuzn referenced in PR [#2261](https://github.com/kubernetes-sigs/kueue/pull/2261)

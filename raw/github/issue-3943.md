@@ -1,31 +1,31 @@
-# Issue #3943: Disabling VisibilityOnDemand feature gate blocks namespace deletion
-
-**Summary**: Disabling VisibilityOnDemand feature gate blocks namespace deletion
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3943
-
-**Last updated**: 2025-01-13T09:52:34Z
-
+---
+kind: issue
+number: 3943
+title: "Disabling VisibilityOnDemand feature gate blocks namespace deletion"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3943"
+state: closed
+state_reason: completed
+author: "dgrove-oss"
+author_association: MEMBER
+created: 2025-01-08T17:04:47Z
+updated: 2025-01-13T09:52:34Z
+closed: 2025-01-13T09:52:34Z
+labels: ["kind/support"]
+milestone: null
+assignees: []
+participants: ["dgrove-oss", "tenzen-y"]
+mentioned: ["varshaprasad96"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3947]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@dgrove-oss](https://github.com/dgrove-oss)
-- **Created**: 2025-01-08T17:04:47Z
-- **Updated**: 2025-01-13T09:52:34Z
-- **Closed**: 2025-01-13T09:52:34Z
-- **Labels**: `kind/support`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #3943: Disabling VisibilityOnDemand feature gate blocks namespace deletion
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -98,17 +98,19 @@ status:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-01-08T17:05:04Z
+- 2025-01-08T17:04:47Z · @dgrove-oss labels: added `kind/bug`
+
+### 2025-01-08T17:05:04Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3943#issuecomment-2578182973)
 
 /cc @varshaprasad96
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-08T20:38:20Z
+### 2025-01-08T20:38:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3943#issuecomment-2578615637)
 
 I suspect that you installed the APIService resource (https://github.com/kubernetes-sigs/kueue/blob/main/config/components/visibility/apiservice_v1beta1.yaml). Could you check if your cluster has Kueue APIService resources. If your cluster has it, what if you remove that?
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-01-08T20:44:35Z
+### 2025-01-08T20:44:35Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3943#issuecomment-2578628756)
 
 Good guess :)
 
@@ -125,7 +127,7 @@ After I do `kubectl delete APIService v1beta1.visibility.kueue.x-k8s.io`, then n
 
 I guess this is mainly a documentation issue then?   Disabling the feature requires more than just setting the feature flag to false.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-08T20:52:49Z
+### 2025-01-08T20:52:49Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3943#issuecomment-2578643596)
 
 Thank you for checking that.
 
@@ -135,7 +137,12 @@ I think so, too. Would you mind opening PR to add notifications for APIService m
 
 After we remove the VisibilityOnDemand feature gate, we can remove the notification as well. We typically remove the GA feature gates after the GA feature has been two minor releases.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-01-08T20:53:21Z
+### 2025-01-08T20:53:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3943#issuecomment-2578645278)
 
 /remove-kind bug
 /kind support
+
+- 2025-01-08T20:53:24Z · @k8s-ci-robot labels: added `kind/support`; removed `kind/bug`
+- 2025-01-08T21:07:51Z · @dgrove-oss referenced in PR [#3947](https://github.com/kubernetes-sigs/kueue/pull/3947)
+- 2025-01-13T09:52:34Z · @k8s-ci-robot closed this (completed)
+- 2025-06-10T17:11:50Z · @xiongzubiao referenced in issue [#5610](https://github.com/kubernetes-sigs/kueue/issues/5610)

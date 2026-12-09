@@ -1,23 +1,29 @@
-# Issue #4360: Move off of gcr for distroless base image
-
-**Summary**: Move off of gcr for distroless base image
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4360
-
-**Last updated**: 2025-02-24T14:31:03Z
-
+---
+kind: issue
+number: 4360
+title: "Move off of gcr for distroless base image"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4360"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-02-23T21:57:24Z
+updated: 2025-02-24T14:31:03Z
+closed: 2025-02-24T13:58:05Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["kannon92", "loosebazooka", "mbobrovskyi", "mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-02-23T21:57:24Z
-- **Updated**: 2025-02-24T14:31:03Z
-- **Closed**: 2025-02-24T13:58:05Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #4360: Move off of gcr for distroless base image
 
 ## Description
 
@@ -27,13 +33,15 @@ Kueue (and JobSet also) uses `BASE_IMAGE ?= gcr.io/distroless/static:nonroot`.
 
 We should switch to using a registry that is not being deprecated.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-02-24T08:03:36Z
+### 2025-02-24T08:03:36Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2677673490)
 
 /assign @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-24T08:25:53Z
+- 2025-02-24T08:03:38Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-02-24T08:25:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2677714130)
 
 FYI this was raised as a question also here: https://github.com/GoogleContainerTools/distroless/issues/1320.
 
@@ -41,7 +49,7 @@ PTAL: https://github.com/GoogleContainerTools/distroless/issues/1630#issuecommen
 
 So it seems like maybe we could stay using gcr.io/distroless, but I'm not entirely sure.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-24T12:12:23Z
+### 2025-02-24T12:12:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2678239185)
 
 > FYI this was raised as a question also here: [GoogleContainerTools/distroless#1320](https://github.com/GoogleContainerTools/distroless/issues/1320).
 > 
@@ -55,11 +63,11 @@ I know this works fine. We could find Google Cloud documentation:
 
 https://cloud.google.com/container-registry/docs/deprecations/container-registry-deprecation#shutdown
 
-### Comment by [@loosebazooka](https://github.com/loosebazooka) — 2025-02-24T13:18:18Z
+### 2025-02-24T13:18:18Z · @loosebazooka commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2678394865)
 
 Distroless is running on AR but serving from gcr.io. we've done a full migration.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-24T13:57:59Z
+### 2025-02-24T13:57:59Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2678493041)
 
 > Distroless is running on AR but serving from gcr.io. we've done a full migration.
 
@@ -68,31 +76,17 @@ Let's close this for now.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-02-24T13:58:06Z
+- 2025-02-24T13:58:05Z · @k8s-ci-robot closed this (completed)
+- 2025-02-24T13:58:06Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2678493360)
 
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2678493041):
-
->> Distroless is running on AR but serving from gcr.io. we've done a full migration.
->
->Thank you for confirming that!
->Let's close this for now.
->
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-02-24T14:22:37Z
+### 2025-02-24T14:22:37Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2678571418)
 
 Sorry for the noise! I saw this last night and I was concerned. Good to know that it is not a big deal.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-24T14:30:58Z
+### 2025-02-24T14:30:58Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4360#issuecomment-2678604623)
 
 /unassign @mszadkow 
 /kind cleanup
+
+- 2025-02-24T14:31:02Z · @k8s-ci-robot unassigned @mszadkow
+- 2025-02-24T14:31:03Z · @k8s-ci-robot labels: added `kind/cleanup`

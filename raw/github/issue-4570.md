@@ -1,27 +1,31 @@
-# Issue #4570: TAS: Add TAS profiles that allows to pick a desired algorithm
-
-**Summary**: TAS: Add TAS profiles that allows to pick a desired algorithm
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4570
-
-**Last updated**: 2025-10-10T09:46:27Z
-
+---
+kind: issue
+number: 4570
+title: "TAS: Add TAS profiles that allows to pick a desired algorithm"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4570"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-03-12T14:21:40Z
+updated: 2025-10-10T09:46:27Z
+closed: 2025-10-10T09:46:26Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mimowo", "olekzabl", "PBundyra"]
+mentioned: ["mimowo", "mwysokin", "pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 28
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-03-12T14:21:40Z
-- **Updated**: 2025-10-10T09:46:27Z
-- **Closed**: 2025-10-10T09:46:26Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 28
+# Issue #4570: TAS: Add TAS profiles that allows to pick a desired algorithm
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I'd like to have a TAS configuration that would allow user to pick a desired algorithm, and maybe even set approriate parameters if they're any.
@@ -40,61 +44,34 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-12T14:22:30Z
+- 2025-03-12T14:21:40Z · @PBundyra labels: added `kind/feature`
+- 2025-03-12T14:22:09Z · @PBundyra referenced in PR [#4542](https://github.com/kubernetes-sigs/kueue/pull/4542)
+
+### 2025-03-12T14:22:30Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-2718067941)
 
 cc @mimowo
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-10T15:01:16Z
+- 2025-03-12T16:35:23Z · @PBundyra referenced in PR [#4576](https://github.com/kubernetes-sigs/kueue/pull/4576)
+- 2025-06-10T15:01:16Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-2959604785)
+- 2025-06-10T15:01:19Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-10T15:09:43Z
+### 2025-06-10T15:09:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-2959635240)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-08T15:29:51Z
+- 2025-06-10T15:09:45Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-09-08T15:29:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3266854323)
+- 2025-09-08T15:29:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-08T18:18:01Z
+### 2025-09-08T18:18:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3267402808)
 
 /remove-lifecycle stale
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-26T12:46:12Z
+- 2025-09-08T18:18:03Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-09-26T12:46:12Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3338569772)
 
 May I ask what's the current status of this request?
 
@@ -108,7 +85,7 @@ So I guess this task is about this. \
 But then - have we already collected the feedback? Do we understand what sorts of profiles would be useful? \
 (And am I right that this task is not actionable without this knowledge?)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-26T12:55:25Z
+### 2025-09-26T12:55:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3338605466)
 
 > May I ask what's the current status of this request?
 
@@ -123,29 +100,31 @@ We also hear feedback from users requesting "balanced" mode: https://github.com/
 
 So the config should be flexible enough to cover: Default, TASProfileMixed, and Balanced. We need to agree on the details of the API and naming. Once we conclude the design (in the KEP) and implement, then we can drop the feature gates.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-26T12:56:58Z
+### 2025-09-26T12:56:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3338610924)
 
 I guess we could even consider deprecation of TASProfileLeastFreeCapacity still for 0.14, wdyt @mwysokin ?
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-29T09:45:16Z
+### 2025-09-29T09:45:16Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3346008384)
 
 We know about users that actually use LeastFreeCapacity algorithm, so I'd like to be careful about deprecating the `TASProfileLeastFreeCapacity`
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-29T09:53:22Z
+### 2025-09-29T09:53:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3346038281)
 
 Actually, IIUC the users who providing this feedback are using TASProfileMixed. So while the algorithm is in use for the "unconstrained", I think we don't have any indication of the `TASProfileLeastFreeCapacity` to be useful as a config knob for "preferred and required".
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-09-29T10:03:30Z
+### 2025-09-29T10:03:30Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3346079820)
 
 > Actually, IIUC the users who providing this feedback are using TASProfileMixed. So while the algorithm is in use for the "unconstrained", I think we don't have any indication of the `TASProfileLeastFreeCapacity` to be useful as a config knob for "preferred and required".
 
 Yes, I didn't mean we shouldn't drop the FG. I wanted to double check if anybody uses the FG itself, as there are users that use the algorithm
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-30T20:56:32Z
+### 2025-09-30T20:56:32Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3353779484)
 
 /assign
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-09-30T21:12:53Z
+- 2025-09-30T20:56:34Z · @k8s-ci-robot assigned @olekzabl
+
+### 2025-09-30T21:12:53Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3353825352)
 
 Before proceeding, I'd like to consult _where_ (on which object) this config should be defined.
 
@@ -178,19 +157,19 @@ Some alternatives I considered (and rejected):
 
 Does this make sense, so far?
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-10-01T13:31:10Z
+### 2025-10-01T13:31:10Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356348132)
 
 I agree with what you've said about alternatives, and I think there are better options than any of these 3. When it comes to where to place the API, `Topology` was my first thought, to keep all the whole topology-related API in one place.
 
 Nevertheless, this change definitely deserves changes to KEP, and I think it's the best place to keep all the proposal and alternatives
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-10-01T13:33:12Z
+### 2025-10-01T13:33:12Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356359003)
 
 > Yes, I didn't mean we shouldn't drop the FG. I wanted to double check if anybody uses the FG itself, as there are users that use the algorithm
 
 I've done it and the user doesnt use the FG, they use `Mixed` profile just like mimowo had said before. Hence, we're good to go with removing the `LeastFreeCapacity` profile
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T13:40:52Z
+### 2025-10-01T13:40:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356391114)
 
 I like simplicity, so I would like to reconsider thee global configuration option which was rejected so far. 
 
@@ -198,7 +177,7 @@ I like simplicity, so I would like to reconsider thee global configuration optio
 
 These can be expressed by the annotations too. So, I don't think it undermines the global config as default.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T13:44:33Z
+### 2025-10-01T13:44:33Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356412066)
 
 > When it comes to where to place the API, Topology was my first thought, to keep all the whole topology-related API in one place
 
@@ -206,7 +185,7 @@ Actually, Topology is the last option I'm thinking about :). I think Topology na
 
 My first thought is global Mixed, but overridable by Workloads.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-01T13:45:19Z
+### 2025-10-01T13:45:19Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356418478)
 
 @mimowo So your proposal would be to have it _both_ 
 
@@ -215,11 +194,11 @@ My first thought is global Mixed, but overridable by Workloads.
 
 Am I getting it right?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T13:45:52Z
+### 2025-10-01T13:45:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356422470)
 
 My  second choice is  probably ResourceFlavor level, next to spec.TopologyName field we could maybe have `spec.tasConfig`, but I'm not sure  if this is not overkill.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T13:46:41Z
+### 2025-10-01T13:46:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356429121)
 
 > [@mimowo](https://github.com/mimowo) So your proposal would be to have it _both_
 > 
@@ -230,20 +209,20 @@ My  second choice is  probably ResourceFlavor level, next to spec.TopologyName f
 
 Exactly, this is already happening in the Mixed mode - required and preferred is using BestFit, while unconstrained is using LeastFreeCapacity.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-01T13:53:36Z
+### 2025-10-01T13:53:36Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3356467868)
 
 As a nice-to-have I would like to freeze introducing new APIs for 0.15. So that  we can just graduate all v1beta1 to v1beta2 for simplicity. Still, if we have a good reason to introduce TASConfig API as Alpha this is possible, but would like like to consider this as a "fallback" option if the global Configuration is not enough.
 
 EDIT: but overall +1 for deeper discussion of available  options
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-02T09:09:41Z
+### 2025-10-02T09:09:41Z · @olekzabl commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3360036960)
 
 > _Still, if we have a good reason to introduce TASConfig API as Alpha this is possible, but would like like to consider this as a "fallback" option if the global Configuration is not enough._
 
 I'm not sure how to understand this. \
 Wouldn't "[adding a field to] the global Configuration" already count as "introducing TASConfig API"?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T11:50:24Z
+### 2025-10-02T11:50:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3360803511)
 
 Actually Confguration API is just golang struct that is serialized into the configMap as text, and saved onto the Kueue's Pod volume. In that case TASConfig is just a struct inside. In other words this Configuration API is not represented as CRD.
 
@@ -263,7 +242,9 @@ For (2.) in 0.15 we can go with feature gate. Long term either Topology API or C
 
 cc @mwysokin @PBundyra for thoughts
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-02T14:30:53Z
+- 2025-10-02T14:24:21Z · @olekzabl referenced in PR [#7144](https://github.com/kubernetes-sigs/kueue/pull/7144)
+
+### 2025-10-02T14:30:53Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3361487625)
 
 > 1. make TASPofileMixed as the new default and deprecate all other currently existing
 > 
@@ -271,36 +252,27 @@ cc @mwysokin @PBundyra for thoughts
 
 I'm focusing on this part. For the start, PTAL at #7144 if such an interface change would make sense.
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-09T07:41:57Z
+- 2025-10-09T07:40:56Z · @olekzabl referenced in issue [#7214](https://github.com/kubernetes-sigs/kueue/issues/7214)
+
+### 2025-10-09T07:41:57Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3384562828)
 
 I created #7214 to track step 1 (switch the default profile).
 
 Then, this issue can track step 2 (which it was originally about).
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2025-10-10T09:17:45Z
+### 2025-10-10T09:17:45Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3389026570)
 
 /unassign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-10T09:46:21Z
+- 2025-10-10T09:17:48Z · @k8s-ci-robot unassigned @olekzabl
+
+### 2025-10-10T09:46:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3389118357)
 
 /close
 To avoid distractions, as with https://github.com/kubernetes-sigs/kueue/issues/7214 we don't have any indication that the configuration is currently needed. Sure, we are going to work on balanced placement, but we can think of the dedicated configuration for that problem: https://github.com/kubernetes-sigs/kueue/issues/6554. 
 
 I don't see a need for now for "rule them all" configuration.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-10T09:46:27Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3389118357):
-
->/close
->To avoid distractions, as with https://github.com/kubernetes-sigs/kueue/issues/7214 we don't have any indication that the configuration is currently needed. Sure, we are going to work on balanced placement, but we can think of the dedicated configuration for that problem: https://github.com/kubernetes-sigs/kueue/issues/6554. 
->
->I don't see a need for now for "rule them all" configuration.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-10-10T09:46:26Z · @k8s-ci-robot closed this (completed)
+- 2025-10-10T09:46:27Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4570#issuecomment-3389118624)
+- 2026-08-28T08:41:36Z · @varunsyal referenced in issue [#14850](https://github.com/kubernetes-sigs/kueue/issues/14850)

@@ -1,27 +1,31 @@
-# Issue #1150: [RayJob] Update the workload status when suspended
-
-**Summary**: [RayJob] Update the workload status when suspended
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1150
-
-**Last updated**: 2023-10-09T10:27:57Z
-
+---
+kind: issue
+number: 1150
+title: "[RayJob] Update the workload status when suspended"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1150"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-09-22T03:51:47Z
+updated: 2023-10-09T10:27:57Z
+closed: 2023-10-09T10:27:57Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kerthcet"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1156]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-09-22T03:51:47Z
-- **Updated**: 2023-10-09T10:27:57Z
-- **Closed**: 2023-10-09T10:27:57Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #1150: [RayJob] Update the workload status when suspended
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -46,14 +50,22 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-09-22T07:22:10Z
+- 2023-09-22T03:51:47Z · @kerthcet labels: added `kind/feature`
+- 2023-09-22T07:07:54Z · @kerthcet changed the title from "Update the workload status when suspended"
+
+### 2023-09-22T07:22:10Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1150#issuecomment-1730930400)
 
 I guess this is a bug because batch job is worked as expected.
 /remove-kind feature
 /kind bug
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-09-22T09:03:39Z
+- 2023-09-22T07:22:12Z · @k8s-ci-robot labels: added `kind/bug`; removed `kind/feature`
+
+### 2023-09-22T09:03:39Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1150#issuecomment-1731072576)
 
 This is somehow related to https://github.com/kubernetes-sigs/kueue/issues/1146
+
+- 2023-09-23T02:00:58Z · @kerthcet referenced in PR [#1156](https://github.com/kubernetes-sigs/kueue/pull/1156)
+- 2023-10-09T10:27:57Z · @k8s-ci-robot closed this (completed)

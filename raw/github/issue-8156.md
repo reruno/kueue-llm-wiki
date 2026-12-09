@@ -1,27 +1,30 @@
-# Issue #8156: MultiKueue: Support label selector in MultiKueueConfig
-
-**Summary**: MultiKueue: Support label selector in MultiKueueConfig
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8156
-
-**Last updated**: 2026-04-18T09:13:56Z
-
+---
+kind: issue
+number: 8156
+title: "MultiKueue: Support label selector in MultiKueueConfig"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8156"
+state: open
+author: "hdp617"
+author_association: CONTRIBUTOR
+created: 2025-12-09T19:25:44Z
+updated: 2026-04-18T09:13:56Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["hdp617", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@hdp617](https://github.com/hdp617)
-- **Created**: 2025-12-09T19:25:44Z
-- **Updated**: 2026-04-18T09:13:56Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`, `lifecycle/rotten`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #8156: MultiKueue: Support label selector in MultiKueueConfig
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Currently, MultiKueueConfig requires a list of clusters. 
@@ -55,7 +58,6 @@ spec:
               - production
 ```
 
-
 **Why is this needed**:
 This feature will address worker cluster inventory management.
 
@@ -69,9 +71,11 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T07:24:14Z
+- 2025-12-09T19:25:45Z · @hdp617 labels: added `kind/feature`
+
+### 2025-12-10T07:24:14Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8156#issuecomment-3635738888)
 
 I think managing clusters with label selector is a good idea, but the clusterAffinity API looks like too complex for the use-case. IIUC this is by analogy to nodeAffinity in Pod.
 
@@ -79,53 +83,19 @@ So I would rather start with something lightweight like `clusterSelector` which 
 
 In Pod we have both `nodeSelector` and `nodeAffinity`, but `nodeSelector` is preferred for simple use case like this one. If we have complex use cases we can later add `clusterAffinity`, but I don't see this justified yet.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-10T08:52:37Z
+### 2025-12-10T08:52:37Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8156#issuecomment-3636018467)
 
 Instead of referencing directly ClusterProfile instances it seems to make sense to use MultiKueueCluster as the proxy layer where additional configuration can be added. 
 
 I understand the desire to improve UX, but maybe better idea is to do https://github.com/kubernetes-sigs/kueue/issues/7716, because I imagine some users may want to use label selectors and use kubeconfigs via secrets instead of the ClusterProfiles.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:19:19Z
+### 2025-12-19T08:19:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8156#issuecomment-3674052957)
 
 /area multikueue
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T08:44:19Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T09:13:53Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2025-12-19T08:19:21Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-longterm`
+- 2026-03-19T08:44:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8156#issuecomment-4088640927)
+- 2026-03-19T08:44:23Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T09:13:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8156#issuecomment-4273308860)
+- 2026-04-18T09:13:55Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`

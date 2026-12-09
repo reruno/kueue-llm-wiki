@@ -1,27 +1,31 @@
-# Issue #9454: [flaky unit test] in pkg/controller/admissionchecks/multikueue
-
-**Summary**: [flaky unit test] in pkg/controller/admissionchecks/multikueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9454
-
-**Last updated**: 2026-02-25T09:59:44Z
-
+---
+kind: issue
+number: 9454
+title: "[flaky unit test] in pkg/controller/admissionchecks/multikueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9454"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-24T14:02:49Z
+updated: 2026-02-25T09:59:44Z
+closed: 2026-02-25T09:59:44Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo", "mszadkow"]
+mentioned: ["mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9459]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-24T14:02:49Z
-- **Updated**: 2026-02-25T09:59:44Z
-- **Closed**: 2026-02-25T09:59:44Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 4
+# Issue #9454: [flaky unit test] in pkg/controller/admissionchecks/multikueue
 
 ## Description
-
-
 
 **Which test is flaking?**:
 
@@ -68,13 +72,18 @@ make: *** [Makefile-test.mk:77: test] Error 1
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-24T14:06:23Z
+- 2026-02-24T14:02:50Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-02-24T14:03:01Z · @mimowo referenced in PR [#9433](https://github.com/kubernetes-sigs/kueue/pull/9433)
+
+### 2026-02-24T14:06:23Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9454#issuecomment-3952149919)
 
 /assign
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-24T15:05:06Z
+- 2026-02-24T14:06:25Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2026-02-24T15:05:06Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9454#issuecomment-3952707654)
 
 I was able to reproduce the issue locally by running:
 
@@ -143,10 +152,14 @@ This issue also occurs in #9132.
 
 /cc @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-24T15:08:08Z
+### 2026-02-24T15:08:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9454#issuecomment-3952741518)
 
 Great news  that we have a repro 👍
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2026-02-24T17:45:18Z
+### 2026-02-24T17:45:18Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9454#issuecomment-3953723008)
 
 So not related to my change, thanks!
+
+- 2026-02-24T17:45:35Z · @IrvingMg referenced in PR [#9459](https://github.com/kubernetes-sigs/kueue/pull/9459)
+- 2026-02-25T06:49:51Z · @pajakd referenced in PR [#9132](https://github.com/kubernetes-sigs/kueue/pull/9132)
+- 2026-02-25T09:59:44Z · @k8s-ci-robot closed this (completed)

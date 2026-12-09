@@ -1,26 +1,31 @@
-# Issue #786: Cluster queue creation can result in a panic
-
-**Summary**: Cluster queue creation can result in a panic
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/786
-
-**Last updated**: 2023-05-23T19:00:51Z
-
+---
+kind: issue
+number: 786
+title: "Cluster queue creation can result in a panic"
+url: "https://github.com/kubernetes-sigs/kueue/issues/786"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2023-05-20T14:35:06Z
+updated: 2023-05-23T19:00:51Z
+closed: 2023-05-23T19:00:51Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["kannon92"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [787]
+reactions: 0
+comments: 0
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2023-05-20T14:35:06Z
-- **Updated**: 2023-05-23T19:00:51Z
-- **Closed**: 2023-05-23T19:00:51Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 0
+# Issue #786: Cluster queue creation can result in a panic
 
 ## Description
-
 
 **What happened**:
 
@@ -95,3 +100,9 @@ If you have covered resources specified but not a match in flavors you do get a 
 - Kernel (e.g. `uname -a`):
 - Install tools:
 - Others:
+
+## Timeline
+
+- 2023-05-20T14:35:06Z · @kannon92 labels: added `kind/bug`
+- 2023-05-20T15:07:01Z · @kannon92 referenced in PR [#787](https://github.com/kubernetes-sigs/kueue/pull/787)
+- 2023-05-23T19:00:51Z · @k8s-ci-robot closed this (completed)

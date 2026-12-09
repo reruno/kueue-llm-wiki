@@ -1,30 +1,34 @@
-# Issue #3302: Release v0.9.0
-
-**Summary**: Release v0.9.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3302
-
-**Last updated**: 2024-11-05T23:36:18Z
-
+---
+kind: issue
+number: 3302
+title: "Release v0.9.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3302"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-10-24T10:58:29Z
+updated: 2024-11-05T23:36:18Z
+closed: 2024-11-05T23:36:16Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "mimowo", "tenzen-y"]
+participants: ["alculquicondor", "mimowo", "tenzen-y"]
+mentioned: ["andrewsykim", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 2
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-10-24T10:58:29Z
-- **Updated**: 2024-11-05T23:36:18Z
-- **Closed**: 2024-11-05T23:36:16Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 6
+# Issue #3302: Release v0.9.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -71,7 +75,7 @@ Please do not remove items from the checklist
   - [x] Cherry-pick the pull request onto the `website` branch
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] For a major or minor release, prepare the repo for the next version:
   - [x] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -83,8 +87,7 @@ Please do not remove items from the checklist
   - [x] Create the presubmits jobs for the next patch release:
         https://github.com/kubernetes/test-infra/pull/33760
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.8.0`:
@@ -199,45 +202,44 @@ Changes since `v0.8.0`:
 - Add a jobframework.BaseWebhook that can be used for custom job integrations (#3102, @alculquicondor)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-24T13:49:32Z
+- 2024-10-24T10:58:29Z · @mimowo assigned @alculquicondor
+- 2024-10-24T10:58:29Z · @mimowo assigned @mimowo
+- 2024-10-24T10:58:29Z · @mimowo assigned @tenzen-y
+
+### 2024-10-24T13:49:32Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3302#issuecomment-2435353383)
 
 +1
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-24T13:53:25Z
+### 2024-10-24T13:53:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3302#issuecomment-2435362703)
 
 We have the release candidate: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.9.0-rc.1
 
 Please test, report issues and propose fixes :) we are aiming for the full release 4th Nov.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-10-24T15:42:34Z
+- 2024-10-24T13:54:48Z · @mimowo referenced in issue [#3192](https://github.com/kubernetes-sigs/kueue/issues/3192)
+
+### 2024-10-24T15:42:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3302#issuecomment-2435642405)
 
 +1
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T15:07:50Z
+### 2024-11-05T15:07:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3302#issuecomment-2457423142)
 
 I've updated the release notes, compared to v0.9.0-rc.1 the new entries are:
 - ProvisioningRequestConfig API has now `RetryStrategy` field that allows users to configure retries per ProvisioningRequest class. By default retry releases allocated quota in Kueue. (#3375, @PBundyra)
 - Account for NumOfHosts when calculating PodSet assignments for RayJob and RayCluster (#3384, @andrewsykim)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-05T23:36:12Z
+- 2024-11-05T15:35:31Z · @mimowo referenced in PR [#3458](https://github.com/kubernetes-sigs/kueue/pull/3458)
+- 2024-11-05T15:55:58Z · @mimowo referenced in kubernetes/k8s.io PR [#7486](https://github.com/kubernetes/k8s.io/pull/7486)
+- 2024-11-05T16:17:00Z · @mimowo referenced in PR [#3461](https://github.com/kubernetes-sigs/kueue/pull/3461)
+- 2024-11-05T21:07:51Z · @mimowo referenced in kubernetes/test-infra PR [#33759](https://github.com/kubernetes/test-infra/pull/33759)
+- 2024-11-05T21:18:58Z · @mimowo referenced in kubernetes/test-infra PR [#33760](https://github.com/kubernetes/test-infra/pull/33760)
+
+### 2024-11-05T23:36:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3302#issuecomment-2458412462)
 
 All has been completed. Thank you!
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-05T23:36:17Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3302#issuecomment-2458412462):
-
->All has been completed. Thank you!
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-11-05T23:36:16Z · @k8s-ci-robot closed this (completed)
+- 2024-11-05T23:36:17Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3302#issuecomment-2458412690)

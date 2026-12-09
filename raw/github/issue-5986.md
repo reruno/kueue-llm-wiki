@@ -1,27 +1,31 @@
-# Issue #5986: [Feature Request] Kueue Dashboard resources support View YAML
-
-**Summary**: [Feature Request] Kueue Dashboard resources support View YAML
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5986
-
-**Last updated**: 2025-07-24T16:28:29Z
-
+---
+kind: issue
+number: 5986
+title: "[Feature Request] Kueue Dashboard resources support View YAML"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5986"
+state: closed
+state_reason: completed
+author: samzong
+author_association: MEMBER
+created: 2025-07-16T01:02:05Z
+updated: 2025-07-24T16:28:29Z
+closed: 2025-07-24T16:28:29Z
+labels: ["kind/feature", "area/dashboard"]
+milestone: null
+assignees: []
+participants: ["mimowo", "samzong", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5992]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@samzong](https://github.com/samzong)
-- **Created**: 2025-07-16T01:02:05Z
-- **Updated**: 2025-07-24T16:28:29Z
-- **Closed**: 2025-07-24T16:28:29Z
-- **Labels**: `kind/feature`, `area/dashboard`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #5986: [Feature Request] Kueue Dashboard resources support View YAML
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -44,12 +48,18 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-16T07:50:59Z
+- 2025-07-16T01:02:06Z · @samzong labels: added `kind/feature`
+- 2025-07-16T06:59:06Z · @samzong referenced in PR [#5992](https://github.com/kubernetes-sigs/kueue/pull/5992)
+
+### 2025-07-16T07:50:59Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5986#issuecomment-3077414491)
 
 +1 for the feature known from k9s, we could also add an option to see describe, based on the k9s inspiration (might be separate issue)
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-17T06:42:44Z
+### 2025-07-17T06:42:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5986#issuecomment-3082782936)
 
 /area dashboard
+
+- 2025-07-17T06:42:46Z · @k8s-ci-robot labels: added `area/dashboard`
+- 2025-07-24T16:28:29Z · @k8s-ci-robot closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #7753: Refactor updating workload via PatchAdmissionStatus to make sure update is not saved on error
-
-**Summary**: Refactor updating workload via PatchAdmissionStatus to make sure update is not saved on error
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7753
-
-**Last updated**: 2025-11-25T15:06:41Z
-
+---
+kind: issue
+number: 7753
+title: "Refactor updating workload via PatchAdmissionStatus to make sure update is not saved on error"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7753"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-19T09:40:41Z
+updated: 2025-11-25T15:06:41Z
+closed: 2025-11-25T15:06:41Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7757]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-19T09:40:41Z
-- **Updated**: 2025-11-25T15:06:41Z
-- **Closed**: 2025-11-25T15:06:41Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #7753: Refactor updating workload via PatchAdmissionStatus to make sure update is not saved on error
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -35,15 +39,22 @@ To achieve that we could have a new helper dedicated to Workloads which, say `wo
 
 Alternatively, return the new version of the object on succeessful request (but this is more code changes). 
 
-
 **Why is this needed**:
 
 To avoid modifying the cached valued of the Workload in case the update fails. This inconsistency may result in subtle issues.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-19T09:41:22Z
+- 2025-11-19T09:40:52Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-11-19T09:41:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7753#issuecomment-3551765520)
 
 /assign @mbobrovskyi 
 cc @mszadkow 
 tentatively as a continuation of https://github.com/kubernetes-sigs/kueue/pull/7709
+
+- 2025-11-19T09:41:24Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-11-19T09:41:33Z · @mimowo referenced in PR [#7709](https://github.com/kubernetes-sigs/kueue/pull/7709)
+- 2025-11-19T10:26:48Z · @mimowo referenced in PR [#7600](https://github.com/kubernetes-sigs/kueue/pull/7600)
+- 2025-11-19T10:56:29Z · @mbobrovskyi referenced in PR [#7757](https://github.com/kubernetes-sigs/kueue/pull/7757)
+- 2025-11-25T15:06:41Z · @k8s-ci-robot closed this (completed)

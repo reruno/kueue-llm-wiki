@@ -1,23 +1,29 @@
-# Issue #6384: ElasticJob scale-down does not trigger re-scheduling of pending inadmissible workloads
-
-**Summary**: ElasticJob scale-down does not trigger re-scheduling of pending inadmissible workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6384
-
-**Last updated**: 2025-08-04T08:37:47Z
-
+---
+kind: issue
+number: 6384
+title: "ElasticJob scale-down does not trigger re-scheduling of pending inadmissible workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6384"
+state: closed
+state_reason: completed
+author: ichekrygin
+author_association: MEMBER
+created: 2025-08-03T23:18:31Z
+updated: 2025-08-04T08:37:47Z
+closed: 2025-08-04T08:37:47Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["ichekrygin"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6395]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2025-08-03T23:18:31Z
-- **Updated**: 2025-08-04T08:37:47Z
-- **Closed**: 2025-08-04T08:37:47Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #6384: ElasticJob scale-down does not trigger re-scheduling of pending inadmissible workloads
 
 ## Description
 
@@ -97,9 +103,11 @@ This issue stems from the fact that ElasticJob does not update the `reclaimableP
 
 /bug
 
-## Discussion
+## Timeline
 
-### Comment by [@ichekrygin](https://github.com/ichekrygin) — 2025-08-03T23:43:53Z
+- 2025-08-03T23:18:32Z · @ichekrygin labels: added `kind/bug`
+
+### 2025-08-03T23:43:53Z · @ichekrygin commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6384#issuecomment-3148781102)
 
 **Root Cause**:
 
@@ -109,7 +117,7 @@ To address this, we could consider two possible approaches:
 
 ---
 
-### **1. Workload-Scope Solution**
+#### **1. Workload-Scope Solution**
 
 * Detect scale-down changes in the workload controller and trigger requeueing of pending workloads in the scheduler.
 * This would follow a similar mechanism to the logic already used here:
@@ -128,7 +136,7 @@ To address this, we could consider two possible approaches:
 
 ---
 
-### **2. Reclaimed Pods Update During Scale-Down**
+#### **2. Reclaimed Pods Update During Scale-Down**
 
 * In addition to updating the workload spec to reflect a lower pod count (as is currently done), also update the workload **status** to include reclaimable pod counts corresponding to the scaled-down pods.
 
@@ -153,3 +161,6 @@ To address this, we could consider two possible approaches:
 * Instead of validating reclaimable pods against the *spec* count, consider validating against the **admitted** count, as recorded in `status.admission.podSetAssignments`.
 * This field reflects the original pod set admission and remains unchanged during scale-down.
 * Additionally, this approach introduces a useful implicit check: only *admitted* workloads can have reclaimable pods, which aligns with our intended semantics.
+
+- 2025-08-04T06:42:06Z · @ichekrygin referenced in PR [#6395](https://github.com/kubernetes-sigs/kueue/pull/6395)
+- 2025-08-04T08:37:47Z · @k8s-ci-robot closed this (completed)

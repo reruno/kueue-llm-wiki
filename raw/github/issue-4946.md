@@ -1,23 +1,29 @@
-# Issue #4946: Security scanner flagging "Command Injection" for kueuectl
-
-**Summary**: Security scanner flagging "Command Injection" for kueuectl
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4946
-
-**Last updated**: 2026-10-25T15:24:54Z
-
+---
+kind: issue
+number: 4946
+title: "Security scanner flagging \"Command Injection\" for kueuectl"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4946"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2025-04-13T16:23:17Z
+updated: 2026-10-25T15:24:54Z
+closed: 2026-10-25T15:24:53Z
+labels: ["lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "soltysh", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mimowo", "soltysh"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 18
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2025-04-13T16:23:17Z
-- **Updated**: 2026-10-25T15:24:54Z
-- **Closed**: 2026-10-25T15:24:53Z
-- **Labels**: `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 18
+# Issue #4946: Security scanner flagging "Command Injection" for kueuectl
 
 ## Description
 
@@ -35,20 +41,20 @@ Code in question:
 
 https://github.com/kubernetes-sigs/kueue/blob/main/cmd/kueuectl/app/passthrough/passthrough.go#L88
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-14T06:05:21Z
+### 2025-04-14T06:05:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-2800563702)
 
 I think that this is intended behavior. What are your expected fixes?
 cc @mbobrovskyi @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-14T06:10:01Z
+### 2025-04-14T06:10:01Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-2800571061)
 
 Maybe there is a way to sanitize the arguments before passing  further.Maybe k8s exposes some utility function for that, but im not sure. ptal @mbobrovskyi 
 
 EDIT: but if there is nothing exposed, then I would assume we can just rely on the validation inside kubectl.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-14T14:37:34Z
+### 2025-04-14T14:37:34Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-2801939928)
 
 I don't know if it would resolve the warning but I think we have some requirements on the passthrough.
 
@@ -56,8 +62,7 @@ Maybe rather than just pass the entire arguments we can parse it and fail if the
 
 Anything else we don't allow?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-14T14:38:32Z
-
+### 2025-04-14T14:38:32Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-2801942969)
 
 > get workload|wl|clusterqueue|cq|localqueue|lq|resourceflavor|rf
 > describe workload|wl|clusterqueue|cq|localqueue|lq|resourceflavor|rf
@@ -68,7 +73,7 @@ Anything else we don't allow?
 
 Maybe patch would be tricky actually?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-04-21T12:50:38Z
+### 2025-04-21T12:50:38Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-2818349565)
 
 > Maybe there is a way to sanitize the arguments before passing further.Maybe k8s exposes some utility function for that, but im not sure. ptal [@mbobrovskyi](https://github.com/mbobrovskyi)
 > 
@@ -77,7 +82,7 @@ Maybe patch would be tricky actually?
 Good point.
 @soltysh any ideas on validation we can do as a pass through to kubectl?
 
-### Comment by [@soltysh](https://github.com/soltysh) — 2025-04-29T12:03:20Z
+### 2025-04-29T12:03:20Z · @soltysh commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-2838555798)
 
 > [@soltysh](https://github.com/soltysh) any ideas on validation we can do as a pass through to kubectl?
 
@@ -85,200 +90,37 @@ We don't have any logic around that anywhere in kubectl code. What I can suggest
 
 Out of curiosity I found [this article](https://semgrep.dev/docs/cheat-sheets/go-command-injection) specifically discussing the use of `cmd.Exec` but I don't see any sanitation inside there which I could suggest you do, other than just limit the potential commands you allow passing through.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-28T13:02:53Z
+- 2025-07-28T13:02:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3127151947)
+- 2025-07-28T13:02:55Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-08-27T13:12:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3228159571)
+- 2025-08-27T13:12:31Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-09-26T13:29:56Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3338741866)
+- 2025-09-26T13:30:00Z · @k8s-ci-robot closed this (not_planned)
+- 2025-09-26T13:30:01Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3338742210)
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-08-27T13:12:29Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-26T13:29:56Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-09-26T13:30:01Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3338741866):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-10-23T23:31:30Z
+### 2025-10-23T23:31:30Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3439770262)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-10-23T23:31:35Z
+- 2025-10-23T23:31:34Z · @k8s-ci-robot reopened this
+- 2025-10-23T23:31:35Z · @k8s-ci-robot (bot): @kannon92: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3439770604)
+- 2025-11-23T00:12:18Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3567180749)
+- 2025-11-23T00:12:22Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3567180856)
+- 2025-11-23T00:12:22Z · @k8s-ci-robot closed this (not_planned)
 
-@kannon92: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3439770262):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-23T00:12:18Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-23T00:12:22Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-3567180749):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-10-25T15:06:40Z
+### 2026-10-25T15:06:40Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-6399286407)
 
 /reopen
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-10-25T15:06:48Z
+- 2026-10-25T15:06:47Z · @kubernetes-prow reopened this
+- 2026-10-25T15:06:48Z · @kubernetes-prow (bot): @kannon92: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-6399287723)
+- 2026-10-25T15:08:42Z · @kannon92 referenced in issue [#17707](https://github.com/kubernetes-sigs/kueue/issues/17707)
 
-@kannon92: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-6399286407):
-
->/reopen
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-10-25T15:24:47Z
+### 2026-10-25T15:24:47Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-6399482863)
 
 Hmm. I actually can't reproduce this with snyk anymore. Doesn't look like much changed here but maybe snyk filtered this out as a false positive.
 
 /close
 
-### Comment by [@kubernetes-prow[bot]](https://github.com/apps/kubernetes-prow) — 2026-10-25T15:24:54Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-6399482863):
-
->Hmm. I actually can't reproduce this with snyk anymore. Doesn't look like much changed here but maybe snyk filtered this out as a false positive.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-10-25T15:24:53Z · @kubernetes-prow closed this (completed)
+- 2026-10-25T15:24:54Z · @kubernetes-prow (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4946#issuecomment-6399484181)

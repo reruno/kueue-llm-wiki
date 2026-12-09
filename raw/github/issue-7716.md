@@ -1,27 +1,30 @@
-# Issue #7716: MultiKueue: support generating MultiKueueCluster from ClusterProfile
-
-**Summary**: MultiKueue: support generating MultiKueueCluster from ClusterProfile
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7716
-
-**Last updated**: 2026-06-13T15:27:21Z
-
+---
+kind: issue
+number: 7716
+title: "MultiKueue: support generating MultiKueueCluster from ClusterProfile"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7716"
+state: open
+author: "hdp617"
+author_association: CONTRIBUTOR
+created: 2025-11-17T18:25:28Z
+updated: 2026-07-13T16:05:36Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["andrewseif", "hdp617", "mimowo", "yashnib"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 5
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@hdp617](https://github.com/hdp617)
-- **Created**: 2025-11-17T18:25:28Z
-- **Updated**: 2026-06-13T15:27:21Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `lifecycle/stale`, `priority/important-longterm`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #7716: MultiKueue: support generating MultiKueueCluster from ClusterProfile
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 This is a follow up enhancement for #6714 as discussed [here](https://github.com/kubernetes-sigs/kueue/pull/6786#discussion_r2528480646). We want to automate cluster management by autogenerating MultiKueueCluster objects from ClusterProfile objects. Alternatively, we can also use ClusterProfile as the standardized representation of a cluster.
@@ -39,39 +42,31 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:20:54Z
+- 2025-11-17T18:25:30Z · @hdp617 labels: added `kind/feature`
+- 2025-11-17T19:02:13Z · @hdp617 referenced in PR [#6786](https://github.com/kubernetes-sigs/kueue/pull/6786)
+- 2025-11-20T14:09:05Z · @hdp617 referenced in PR [#7570](https://github.com/kubernetes-sigs/kueue/pull/7570)
+- 2025-12-10T08:52:38Z · @mimowo referenced in issue [#8156](https://github.com/kubernetes-sigs/kueue/issues/8156)
+
+### 2025-12-19T08:20:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7716#issuecomment-3674057859)
 
 /area multikueue
 /priority important-longterm
 
-### Comment by [@yashnib](https://github.com/yashnib) — 2026-01-23T05:27:21Z
+- 2025-12-19T08:20:57Z · @k8s-ci-robot labels: added `area/multikueue`, `priority/important-longterm`
+
+### 2026-01-23T05:27:21Z · @yashnib commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7716#issuecomment-3788349382)
 
 Hi! I’d be happy to work on this enhancement.
 
 I’ll take a look at the current behavior and see how we can extend it in the way described here. Let me know if there’s any context or constraints I should be aware of.
 
-### Comment by [@andrewseif](https://github.com/andrewseif) — 2026-03-15T15:15:41Z
+### 2026-03-15T15:15:41Z · @andrewseif commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7716#issuecomment-4063204448)
 
 is there any updates on this? 😄
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-13T15:27:19Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-06-13T15:27:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7716#issuecomment-4698947638)
+- 2026-06-13T15:27:21Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-07-13T16:05:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7716#issuecomment-4959992504)
+- 2026-07-13T16:05:35Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

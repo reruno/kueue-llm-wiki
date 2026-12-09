@@ -1,23 +1,29 @@
-# Issue #2948: Pods lose 1.31 fields during creation
-
-**Summary**: Pods lose 1.31 fields during creation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2948
-
-**Last updated**: 2024-09-03T17:13:12Z
-
+---
+kind: issue
+number: 2948
+title: "Pods lose 1.31 fields during creation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2948"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2024-09-01T04:16:44Z
+updated: 2024-09-03T17:13:12Z
+closed: 2024-09-03T17:12:38Z
+labels: []
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kannon92", "pohly"]
+mentioned: ["pohly"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2402]
+reactions: 0
+comments: 13
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2024-09-01T04:16:44Z
-- **Updated**: 2024-09-03T17:13:12Z
-- **Closed**: 2024-09-03T17:12:38Z
-- **Labels**: _none_
-- **Assignees**: _none_
-- **Comments**: 13
+# Issue #2948: Pods lose 1.31 fields during creation
 
 ## Description
 
@@ -56,23 +62,23 @@ Error from server (Invalid): error when creating "gpu-test1.yaml": Pod "pod1" is
 
 Not really sure what is going wrong here.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-01T04:43:37Z
+### 2024-09-01T04:43:37Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2323165151)
 
 I even tried https://github.com/kubernetes-sigs/kueue/pull/2402 to see if maybe we were picking up old APIs somewhere in Kueue. I get the same error if I install kueue.
 
-### Comment by [@pohly](https://github.com/pohly) — 2024-09-02T15:21:41Z
+### 2024-09-02T15:21:41Z · @pohly commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2324977337)
 
 Does Kueue install a mutating pod webhook?
 
 If yes, then it seems to strip out the fields added for DRA in 1.31 (`spec.resourceClaims[0].resourceClaimTemplateName`).
 
-### Comment by [@pohly](https://github.com/pohly) — 2024-09-02T15:22:21Z
+### 2024-09-02T15:22:21Z · @pohly commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2324978468)
 
 Rebuilding Kueue against the 1.31 client-go might fix this.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-02T16:25:34Z
+### 2024-09-02T16:25:34Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2325066922)
 
 Kueue does have a pod webhook but it doesn’t seem to do anything with these fields.
 
@@ -82,7 +88,7 @@ I’ll see what is going on here.
 
 I did try building with 1.31 and that didn’t seem to fix the issue.
 
-### Comment by [@pohly](https://github.com/pohly) — 2024-09-02T16:42:06Z
+### 2024-09-02T16:42:06Z · @pohly commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2325088291)
 
 > Kueue does have a pod webhook but it doesn’t seem to do anything with these fields.
 
@@ -96,52 +102,43 @@ I would add log output that dumps the entire pod before/after to debug further.
 
 Did you double-check that your modified Kueue was running in the cluster?
 
-### Comment by [@pohly](https://github.com/pohly) — 2024-09-02T16:43:36Z
+### 2024-09-02T16:43:36Z · @pohly commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2325089768)
 
 Note that the unknown fields will already have been dropped on the incoming `v1.Pod`.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-03T12:04:39Z
+### 2024-09-03T12:04:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2326352998)
 
 This sounds like the same as #2878. It's a problem coming down from controller-runtime.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-03T14:12:58Z
+### 2024-09-03T14:12:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2326635903)
 
 /retitle Pods loses 1.31 fields during creation
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-03T14:25:50Z
+- 2024-09-03T14:13:00Z · @k8s-ci-robot changed the title from "Interesting problem with testing DRA and Kind"
+- 2024-09-03T14:13:16Z · @alculquicondor changed the title from "Pods loses 1.31 fields during creation"
+
+### 2024-09-03T14:25:50Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2326667572)
 
 I'll test this again but I still saw this problem with https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2323165151.
 
 I would think that if we used 1.31 apis for Kueue this would be resolved.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-03T16:13:15Z
+### 2024-09-03T16:13:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2326917487)
 
 Sounds good, please do report your findings. Make sure to use better titles than "interesting problem" :)
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-03T17:12:06Z
+### 2024-09-03T17:12:06Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2327037035)
 
 Okay. @pohly was correct. I was picking up the main kueue image and not the build one.
 
 If I force kueue to use the branch image in kind, I no longer see this problem.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-09-03T17:12:34Z
+### 2024-09-03T17:12:34Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2327037779)
 
 /close
 
 This isn't a bug but will be resolved once https://github.com/kubernetes-sigs/kueue/pull/2402 is merged.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-09-03T17:12:39Z
-
-@kannon92: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2327037779):
-
->/close
->
->This isn't a bug but will be resolved once #2948 is merged and released.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-09-03T17:12:38Z · @k8s-ci-robot closed this (completed)
+- 2024-09-03T17:12:39Z · @k8s-ci-robot (bot): @kannon92: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2948#issuecomment-2327037896)
+- 2024-09-12T12:13:29Z · @mimowo referenced in PR [#2402](https://github.com/kubernetes-sigs/kueue/pull/2402)

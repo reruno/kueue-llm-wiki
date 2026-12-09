@@ -1,23 +1,29 @@
-# Issue #5559: [Deflake] TAS integration test "should evict workload when multiple assigned nodes are deleted"
-
-**Summary**: [Deflake] TAS integration test "should evict workload when multiple assigned nodes are deleted"
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5559
-
-**Last updated**: 2025-06-09T13:00:31Z
-
+---
+kind: issue
+number: 5559
+title: "[Deflake] TAS integration test \"should evict workload when multiple assigned nodes are deleted\""
+url: "https://github.com/kubernetes-sigs/kueue/issues/5559"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-06-09T08:03:56Z
+updated: 2025-06-09T13:00:31Z
+closed: 2025-06-09T13:00:31Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["mimowo", "pajakd"]
+mentioned: ["mbobrovskyi", "mszadkow", "pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5576]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-06-09T08:03:56Z
-- **Updated**: 2025-06-09T13:00:31Z
-- **Closed**: 2025-06-09T13:00:31Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 4
+# Issue #5559: [Deflake] TAS integration test "should evict workload when multiple assigned nodes are deleted"
 
 ## Description
 
@@ -66,23 +72,33 @@ Failures requiring 1s sleep can easily happen on CI under load or when repeating
 
 The additional flakiness in the test makes it really hard to debug https://github.com/kubernetes-sigs/kueue/issues/5511
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T08:04:13Z
+- 2025-06-09T08:03:57Z · @mimowo labels: added `kind/bug`
+
+### 2025-06-09T08:04:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5559#issuecomment-2955007603)
 
 cc @PBundyra @pajakd @mbobrovskyi @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T08:04:19Z
+### 2025-06-09T08:04:19Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5559#issuecomment-2955007814)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-06-09T08:26:46Z
+- 2025-06-09T08:04:21Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-06-09T08:04:58Z · @mimowo referenced in issue [#5558](https://github.com/kubernetes-sigs/kueue/issues/5558)
+- 2025-06-09T08:11:12Z · @mimowo referenced in issue [#5511](https://github.com/kubernetes-sigs/kueue/issues/5511)
+
+### 2025-06-09T08:26:46Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/5559#issuecomment-2955059957)
 
 I think we should make sure there is no replacement for the first node, so that the second node, when failed triggers eviciton. To make sure there is no replacement for the first node, we could (some ideas, maybe there are other): 
 1. use nodeSelectors in the workload so that it restricts TAS to only x1 or x2; 
 2. increase the workload size so that it would use all nodes anyway (probably simplest), 
 3. reduce the number of nodes so that there is no replacement.
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-06-09T10:53:53Z
+### 2025-06-09T10:53:53Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5559#issuecomment-2955439749)
 
 /assign
+
+- 2025-06-09T10:53:54Z · @k8s-ci-robot assigned @pajakd
+- 2025-06-09T12:08:51Z · @pajakd referenced in PR [#5576](https://github.com/kubernetes-sigs/kueue/pull/5576)
+- 2025-06-09T13:00:31Z · @k8s-ci-robot closed this (completed)

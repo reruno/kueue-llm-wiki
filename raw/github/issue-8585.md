@@ -1,23 +1,29 @@
-# Issue #8585: MultiKueue: workloads from worker clusters are deleted prematurely
-
-**Summary**: MultiKueue: workloads from worker clusters are deleted prematurely
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8585
-
-**Last updated**: 2026-01-15T08:07:38Z
-
+---
+kind: issue
+number: 8585
+title: "MultiKueue: workloads from worker clusters are deleted prematurely"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8585"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-14T12:08:47Z
+updated: 2026-01-15T08:07:38Z
+closed: 2026-01-15T08:07:37Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mszadkow", "mwielgus", "olekzabl", "yaroslava-serdiuk"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8592]
+reactions: 0
+comments: 9
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-14T12:08:47Z
-- **Updated**: 2026-01-15T08:07:38Z
-- **Closed**: 2026-01-15T08:07:37Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 9
+# Issue #8585: MultiKueue: workloads from worker clusters are deleted prematurely
 
 ## Description
 
@@ -39,48 +45,64 @@ I consider it a bug, becuase it was stated in the [KEP](https://github.com/kuber
 
 If a remote workload is **admitted** first, the job will be created in the remote cluster with a kueue.x-k8s.io/prebuilt-workload-name label pointing to that clone. Then it will remove the workloads from the remaining worker clusters and allow the single instance of the job to proceed. The workload will be also admitted in the management cluster.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T12:11:47Z
+- 2026-01-14T12:08:48Z · @mimowo labels: added `kind/bug`
+
+### 2026-01-14T12:11:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749280929)
 
 /assign @mbobrovskyi 
 tentatively
 cc @mszadkow @olekzabl @mwielgus @yaroslava-serdiuk
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-01-14T13:16:21Z
+- 2026-01-14T12:11:49Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2026-01-14T13:16:21Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749523987)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-14T13:20:10Z
+- 2026-01-14T13:16:23Z · @k8s-ci-robot assigned @IrvingMg
+
+### 2026-01-14T13:20:10Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749538524)
 
 /unassign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T13:30:27Z
+- 2026-01-14T13:20:12Z · @k8s-ci-robot unassigned @mbobrovskyi
+
+### 2026-01-14T13:30:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749577927)
 
 /priority important-soon
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-14T14:20:38Z
+- 2026-01-14T13:30:30Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-14T14:20:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749786733)
 
 Should this feature be in Alpha stage?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T14:22:25Z
+### 2026-01-14T14:22:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749794277)
 
 I think this is a bug. IIUC the current implementation is inconsistent with the KEP, and I don't see a need for new API. Let me know if I'm missing something.
 
 Since this behavior was for long we can use a feature gate for safety.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T14:38:44Z
+### 2026-01-14T14:38:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749872535)
 
 Using Admitted rather than QuotaReserved should not have a difference for clusters which are not using custom admission checks.  
 
 However, the current behavior of looking into QuotaReserved is currently broken when using provisioning requests, because we prefer to look for the capacity at the same time on all clusters, still first one wins. If one can limit the number of clusters to be checked in parallel, they can use the status.nominatedClusterNames.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-01-14T14:51:45Z
+### 2026-01-14T14:51:45Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749930455)
 
 I think the question for Alpha was in regards to the feature gate. 
 
 IIUC, we need to add a new feature gate, e.g.`MultiKueueWaitForWorkloadAdmitted`, which changes the condition to check from QuotaReserved to Admitted before cleaning up non-selected worker workloads. Should this start as Alpha?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-14T14:53:11Z
+### 2026-01-14T14:53:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8585#issuecomment-3749936939)
 
 I see, but I  think with Beta, unless the. implementation proves to be very complex and risky
+
+- 2026-01-14T16:04:58Z · @IrvingMg referenced in PR [#8592](https://github.com/kubernetes-sigs/kueue/pull/8592)
+- 2026-01-15T08:07:38Z · @k8s-ci-robot closed this (completed)
+- 2026-02-04T14:29:26Z · @mimowo referenced in PR [#8922](https://github.com/kubernetes-sigs/kueue/pull/8922)
+- 2026-05-20T20:36:13Z · @olekzabl referenced in PR [#10784](https://github.com/kubernetes-sigs/kueue/pull/10784)
+- 2026-10-23T23:11:46Z · @prash2512 referenced in issue [#17701](https://github.com/kubernetes-sigs/kueue/issues/17701)

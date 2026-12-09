@@ -1,31 +1,31 @@
-# Issue #688: Flaky test: Workload controller with scheduler when When LimitRanges are defined Should use the range defined default requests, if provided
-
-**Summary**: Flaky test: Workload controller with scheduler when When LimitRanges are defined Should use the range defined default requests, if provided
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/688
-
-**Last updated**: 2023-04-25T12:40:58Z
-
+---
+kind: issue
+number: 688
+title: "Flaky test: Workload controller with scheduler when When LimitRanges are defined Should use the range defined default requests, if provided"
+url: "https://github.com/kubernetes-sigs/kueue/issues/688"
+state: closed
+state_reason: not_planned
+author: mcariatm
+author_association: CONTRIBUTOR
+created: 2023-04-07T07:13:04Z
+updated: 2023-04-25T12:40:58Z
+closed: 2023-04-25T12:40:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mcariatm"]
+participants: ["alculquicondor", "mcariatm"]
+mentioned: ["alculquicondor", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@mcariatm](https://github.com/mcariatm)
-- **Created**: 2023-04-07T07:13:04Z
-- **Updated**: 2023-04-25T12:40:58Z
-- **Closed**: 2023-04-25T12:40:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mcariatm](https://github.com/mcariatm)
-- **Comments**: 6
+# Issue #688: Flaky test: Workload controller with scheduler when When LimitRanges are defined Should use the range defined default requests, if provided
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Flaky integration test: : Workload controller with scheduler when When LimitRanges are defined Should use the range defined default requests, if provided
@@ -171,35 +171,43 @@ UBUNTU_CODENAME=jammy
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-04-07T07:55:38Z
+- 2023-04-07T07:13:04Z · @mcariatm labels: added `kind/bug`
+
+### 2023-04-07T07:55:38Z · @mcariatm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/688#issuecomment-1500041838)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-11T12:17:56Z
+- 2023-04-07T07:55:39Z · @k8s-ci-robot assigned @mcariatm
+
+### 2023-04-11T12:17:56Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/688#issuecomment-1503225598)
 
 @trasc any theories for this?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-11T13:56:03Z
+- 2023-04-11T13:54:40Z · @alculquicondor referenced in issue [#485](https://github.com/kubernetes-sigs/kueue/issues/485)
+
+### 2023-04-11T13:56:03Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/688#issuecomment-1503403786)
 
 One option suggested by @trasc is to implement #485.
 
 Another option would be to manually preempt the workload in the test and let it be readmitted, until it satisfies all requirements.
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-04-13T08:11:40Z
+### 2023-04-13T08:11:40Z · @mcariatm commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/688#issuecomment-1506538874)
 
 I tried to wait for limitRange to be ready, but this didn't fix the issue.
 BUT I found something interesting. I run the test in Linux using WSL and I use mounted project from my windows NTFS disk.
 When I move the project from mounted to native path the issue disappear.
 @alculquicondor do you have any ideas why it is happening? May I close this issue?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-13T12:26:57Z
+### 2023-04-13T12:26:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/688#issuecomment-1506877426)
 
 The disk characteristics could only affect etcd performance. If etcd is slow, it's possible that the client is taking a while to receive the notification for the new LimitRange.
 Still, I'm curious why waiting for the LimitRange to be available in the client wasn't enough.
 But if we can't reproduce in the bots (which in general are already slow), then I'm ok closing this.
 
-### Comment by [@mcariatm](https://github.com/mcariatm) — 2023-04-25T12:40:58Z
+### 2023-04-25T12:40:58Z · @mcariatm commented · [link](https://github.com/kubernetes-sigs/kueue/issues/688#issuecomment-1521722425)
 
 Happens only on mounted project in WSL from windows NTFS disk.
+
+- 2023-04-25T12:40:58Z · @mcariatm closed this (not_planned)

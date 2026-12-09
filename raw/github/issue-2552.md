@@ -1,23 +1,29 @@
-# Issue #2552: Support Kubeflow Jobs in MultiKueue
-
-**Summary**: Support Kubeflow Jobs in MultiKueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2552
-
-**Last updated**: 2025-02-14T10:04:23Z
-
+---
+kind: issue
+number: 2552
+title: "Support Kubeflow Jobs in MultiKueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2552"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-07-08T15:06:31Z
+updated: 2025-02-14T10:04:23Z
+closed: 2025-02-14T10:04:23Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["alculquicondor", "kannon92", "mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mimowo", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2880, 4254]
+reactions: 0
+comments: 18
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-07-08T15:06:31Z
-- **Updated**: 2025-02-14T10:04:23Z
-- **Closed**: 2025-02-14T10:04:23Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 18
+# Issue #2552: Support Kubeflow Jobs in MultiKueue
 
 ## Description
 
@@ -42,82 +48,70 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-08T15:07:10Z
+- 2024-07-08T15:06:31Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-07-08T15:07:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2214386705)
 
 /assign @mszadkow
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-07-15T12:33:49Z
+- 2024-07-08T15:07:12Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-07-15T12:33:49Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2228400016)
 
 The hope is to implement a new version of Trainingoperator called TrainJob that would use JobSet as the base.
 
 I think if rhat is done then one could use the ManagedField in JobSet for this.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-15T15:24:58Z
+### 2024-07-15T15:24:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2228772028)
 
 Right, but we have users requesting this feature today.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-07-15T15:45:29Z
+### 2024-07-15T15:45:29Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2228818608)
 
 Should there be some work done to add managedField to the KubeFlow API? Or are we trying to avoid that to satisfy a solution that bypasses KubeFlow releases?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-07-15T17:00:49Z
+### 2024-07-15T17:00:49Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2228980585)
 
 We don't need it in the current version of MultiKueue. We can just recommend users not to install the operator in the dispatcher cluster.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-09-12T07:06:04Z
+- 2024-07-16T13:27:21Z · @mszadkow referenced in PR [#2626](https://github.com/kubernetes-sigs/kueue/pull/2626)
+- 2024-07-31T15:53:20Z · @mszadkow referenced in PR [#2735](https://github.com/kubernetes-sigs/kueue/pull/2735)
+- 2024-08-01T12:00:43Z · @mszadkow referenced in PR [#2744](https://github.com/kubernetes-sigs/kueue/pull/2744)
+- 2024-08-01T14:37:16Z · @mszadkow referenced in PR [#2746](https://github.com/kubernetes-sigs/kueue/pull/2746)
+- 2024-08-05T08:09:43Z · @mimowo referenced in kubeflow/mpi-operator issue [#646](https://github.com/kubeflow/mpi-operator/issues/646)
+- 2024-08-05T08:10:24Z · @mimowo referenced in kubeflow/trainer issue [#2193](https://github.com/kubeflow/trainer/issues/2193)
+- 2024-08-07T15:27:10Z · @mszadkow referenced in PR [#2795](https://github.com/kubernetes-sigs/kueue/pull/2795)
+- 2024-08-21T08:30:10Z · @mszadkow referenced in PR [#2869](https://github.com/kubernetes-sigs/kueue/pull/2869)
+- 2024-08-23T11:34:50Z · @mszadkow referenced in PR [#2880](https://github.com/kubernetes-sigs/kueue/pull/2880)
+- 2024-09-12T02:03:14Z · @k8s-ci-robot closed this (completed)
+
+### 2024-09-12T07:06:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2345435267)
 
 /reopen
 Let's close it when the ongoing effort of supporting `managedBy` is complete for the `training-operator` and MPIJob.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-09-12T07:06:08Z
+- 2024-09-12T07:06:07Z · @k8s-ci-robot reopened this
+- 2024-09-12T07:06:08Z · @k8s-ci-robot (bot): @mimowo: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2345435386)
 
-@mimowo: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2345435267):
-
->/reopen
->Let's close it when the ongoing effort of supporting `managedBy` is complete for the `training-operator` and MPIJob.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-18T18:15:44Z
+### 2024-09-18T18:15:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2359121789)
 
 FYI: https://github.com/kubeflow/training-operator/pull/2203 was merged right now.
 We will include the feature in the next training-operator minor release.
 
 RC.0 with the managedBy feature will be released on January 20th, 2025.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-17T19:13:51Z
+- 2024-12-17T19:13:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2549394743)
+- 2024-12-17T19:13:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-18T07:33:47Z
+### 2024-12-18T07:33:47Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2550565485)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-18T07:34:38Z
+- 2024-12-18T07:33:50Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-12-18T07:34:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2550566756)
 
 > RC.0 with the managedBy feature will be released on January 20th, 2025.
 
@@ -125,13 +119,13 @@ Please send feedback to sig-contributor-experience at [kubernetes/community](htt
 
 cc @mszadkow
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-18T15:10:30Z
+### 2024-12-18T15:10:30Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2551575655)
 
 > /reopen Let's close it when the ongoing effort of supporting `managedBy` is complete for the `training-operator` and MPIJob.
 
 We plan to release the final Kubeflow v1 API release within this year.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-23T10:44:23Z
+### 2025-01-23T10:44:23Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2609472952)
 
 FYI we already have the training-operator rc1 with the managedBy field: https://github.com/kubeflow/training-operator/releases/tag/v1.9.0-rc.0. 
 
@@ -139,7 +133,9 @@ So, we can prepare the PR for the integration already. Depending on the timeline
 
 cc @mszadkow
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-01-27T09:06:27Z
+- 2025-01-23T11:34:27Z · @mimowo referenced in kubeflow/website PR [#3956](https://github.com/kubeflow/website/pull/3956)
+
+### 2025-01-27T09:06:27Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2615191821)
 
 > FYI we already have the training-operator rc1 with the managedBy field: https://github.com/kubeflow/training-operator/releases/tag/v1.9.0-rc.0.
 > 
@@ -149,20 +145,29 @@ cc @mszadkow
 
 ACK
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-12T17:58:20Z
+- 2025-01-27T11:11:20Z · @mszadkow referenced in PR [#4066](https://github.com/kubernetes-sigs/kueue/pull/4066)
+- 2025-01-28T12:10:33Z · @mszadkow referenced in PR [#4077](https://github.com/kubernetes-sigs/kueue/pull/4077)
+- 2025-01-31T15:49:58Z · @mszadkow referenced in PR [#4116](https://github.com/kubernetes-sigs/kueue/pull/4116)
+- 2025-02-12T15:05:14Z · @mimowo referenced in issue [#4249](https://github.com/kubernetes-sigs/kueue/issues/4249)
+
+### 2025-02-12T17:58:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2654466163)
 
 I guess that this has already been completed. @mszadkow @mimowo Do you have any remaining tasks?
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-02-13T08:03:45Z
+### 2025-02-13T08:03:45Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2655801613)
 
 I think only documentation left, I will push PR today.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-13T08:11:41Z
+### 2025-02-13T08:11:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2655818680)
 
 Please also x-ref the documentation in Kueue with the pending PR for the documentation in kubeflow: https://github.com/kubeflow/website/pull/3956
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-13T08:13:19Z
+### 2025-02-13T08:13:19Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2552#issuecomment-2655821923)
 
 > I think only documentation left, I will push PR today.
 
 Thank you!
+
+- 2025-02-13T16:12:19Z · @mszadkow referenced in PR [#4254](https://github.com/kubernetes-sigs/kueue/pull/4254)
+- 2025-02-14T10:04:23Z · @k8s-ci-robot closed this (completed)
+- 2026-06-22T08:19:15Z · @vtj-ttanaka referenced in kubeflow/trainer issue [#3632](https://github.com/kubeflow/trainer/issues/3632)

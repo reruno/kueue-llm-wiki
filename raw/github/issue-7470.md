@@ -1,23 +1,29 @@
-# Issue #7470: [flaky test] Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit
-
-**Summary**: [flaky test] Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7470
-
-**Last updated**: 2025-11-12T17:09:42Z
-
+---
+kind: issue
+number: 7470
+title: "[flaky test] Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7470"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-31T06:48:11Z
+updated: 2025-11-12T17:09:42Z
+closed: 2025-11-12T17:09:42Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "pajakd"]
+mentioned: ["pajakd"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7604]
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-31T06:48:11Z
-- **Updated**: 2025-11-12T17:09:42Z
-- **Closed**: 2025-11-12T17:09:42Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 8
+# Issue #7470: [flaky test] Scheduler when ClusterQueue head has inadmissible workload sticky workload deleted, next workload can admit
 
 ## Description
 
@@ -47,9 +53,14 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/s
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-11-03T19:49:15Z
+- 2025-10-31T06:48:12Z · @mimowo labels: added `kind/bug`
+- 2025-10-31T06:48:14Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-10-31T06:48:30Z · @mimowo referenced in PR [#7447](https://github.com/kubernetes-sigs/kueue/pull/7447)
+- 2025-10-31T08:02:33Z · @mimowo referenced in issue [#7471](https://github.com/kubernetes-sigs/kueue/issues/7471)
+
+### 2025-11-03T19:49:15Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3482247584)
 
 So, https://github.com/kubernetes-sigs/kueue/pull/7325 did not solve the flakiness of this integration test. 
 
@@ -71,20 +82,24 @@ was to allow for any number of preemptions  and check the metrics every second. 
 
 To solve this we could for example directly check the metrics in the Eventually block instead of using the ExpectClusterQueueWeightedShareMetric and ExpectAdmittedWorkloadsTotalMetric helper functions.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-04T07:32:00Z
+### 2025-11-04T07:32:00Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3484262359)
 
 @pajakd do you want to fix it?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-04T07:52:10Z
+### 2025-11-04T07:52:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3484356296)
 
 Thank you for the summary @pajakd. It seems to me that the code just didn't wait for the second preemption, and I can see an explanation which is simple to fix. Basically use the set in FinishEvictionOfWorkloadsInCQ for `finished` (FinishEvictionsOfAnyWorkloadsInCq should also return set). Currently we only have a counter, and as a result we may double-count the same workload. We may double-count because the event handler in the test code may not yet get the updated Workload, even though the patch already succeeded.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-04T09:21:01Z
+### 2025-11-04T09:21:01Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3484832798)
 
 /assign
 Let me try
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-04T13:22:22Z
+- 2025-11-04T09:21:03Z · @k8s-ci-robot assigned @mimowo
+- 2025-11-04T09:26:11Z · @mimowo referenced in PR [#7520](https://github.com/kubernetes-sigs/kueue/pull/7520)
+- 2025-11-04T09:28:53Z · @mimowo referenced in PR [#7521](https://github.com/kubernetes-sigs/kueue/pull/7521)
+
+### 2025-11-04T13:22:22Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3485987404)
 
 /unassign
 in case someone wants to pick it up.
@@ -92,16 +107,24 @@ I tried this approach: https://github.com/kubernetes-sigs/kueue/pull/7521, but i
 
 EDIT: oh maybe the issue is that the first of the preempted workloads has time to get re-admitted before the other gets preempted...
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-04T15:43:28Z
+- 2025-11-04T13:22:24Z · @k8s-ci-robot unassigned @mimowo
+- 2025-11-04T15:42:35Z · @mimowo referenced in PR [#7528](https://github.com/kubernetes-sigs/kueue/pull/7528)
+
+### 2025-11-04T15:43:28Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3486657157)
 
 For now I just submit https://github.com/kubernetes-sigs/kueue/pull/7528 which seems reasonable anyway to make sure we are not double-counting.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-10T08:33:15Z
+### 2025-11-10T08:33:15Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3510153146)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-11-12T07:50:53Z
+- 2025-11-10T08:33:17Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-11-11T12:38:27Z · @mbobrovskyi referenced in PR [#7604](https://github.com/kubernetes-sigs/kueue/pull/7604)
+
+### 2025-11-12T07:50:53Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7470#issuecomment-3520510622)
 
 > EDIT: oh maybe the issue is that the first of the preempted workloads has time to get re-admitted before the other gets preempted...
 
 That’s exactly what happens. The priority of the workloads in `cq2` and the expected workload is the same. We could increase the priority of the expected workload, but I’m not sure that would reflect the correct behavior for this test case.
+
+- 2025-11-12T17:09:42Z · @k8s-ci-robot closed this (completed)

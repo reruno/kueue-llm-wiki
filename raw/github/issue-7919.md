@@ -1,23 +1,29 @@
-# Issue #7919: [flaky test] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and LocalQueueDefaulting=false should suspend a job
-
-**Summary**: [flaky test] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and LocalQueueDefaulting=false should suspend a job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7919
-
-**Last updated**: 2025-11-26T19:54:23Z
-
+---
+kind: issue
+number: 7919
+title: "[flaky test] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and LocalQueueDefaulting=false should suspend a job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7919"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-26T17:20:28Z
+updated: 2025-11-26T19:54:23Z
+closed: 2025-11-26T19:54:23Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7925]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-26T17:20:28Z
-- **Updated**: 2025-11-26T19:54:23Z
-- **Closed**: 2025-11-26T19:54:23Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 2
+# Issue #7919: [flaky test] ManageJobsWithoutQueueName when manageJobsWithoutQueueName=true and LocalQueueDefaulting=false should suspend a job
 
 ## Description
 
@@ -73,9 +79,13 @@ In [AfterEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/customconfigs/ma
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-26T18:21:08Z
+- 2025-11-26T17:20:29Z · @mimowo labels: added `kind/bug`
+- 2025-11-26T17:20:31Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-11-26T17:20:52Z · @mimowo referenced in PR [#7899](https://github.com/kubernetes-sigs/kueue/pull/7899)
+
+### 2025-11-26T18:21:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7919#issuecomment-3582670787)
 
 I have analyzed the logs, and I think the reason is that while the Deployment is ready, the old pods may be still terminating, and sometimes receive still traffic, leading to errors. I think we should wait for `Status.TerminatingReplicas` to be 0.
 
@@ -87,6 +97,10 @@ here we see the order of events:
 - `16:41:21.30` (test code) reports failure
 - `16:41:22.043663` (kubelet)  the old Pod termination completes
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-26T18:21:17Z
+### 2025-11-26T18:21:17Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7919#issuecomment-3582671173)
 
 /assign
+
+- 2025-11-26T18:21:19Z · @k8s-ci-robot assigned @mimowo
+- 2025-11-26T18:39:24Z · @mimowo referenced in PR [#7925](https://github.com/kubernetes-sigs/kueue/pull/7925)
+- 2025-11-26T19:54:23Z · @k8s-ci-robot closed this (completed)

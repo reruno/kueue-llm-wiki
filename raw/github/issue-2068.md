@@ -1,23 +1,29 @@
-# Issue #2068: Support for sidecar containers
-
-**Summary**: Support for sidecar containers
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2068
-
-**Last updated**: 2024-05-07T15:11:51Z
-
+---
+kind: issue
+number: 2068
+title: "Support for sidecar containers"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2068"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-04-25T17:15:39Z
+updated: 2024-05-07T15:11:51Z
+closed: 2024-05-07T15:11:50Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["IrvingMg", "trasc"]
+participants: ["alculquicondor", "IrvingMg", "trasc"]
+mentioned: ["trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2099]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-04-25T17:15:39Z
-- **Updated**: 2024-05-07T15:11:51Z
-- **Closed**: 2024-05-07T15:11:50Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg), [@trasc](https://github.com/trasc)
-- **Comments**: 3
+# Issue #2068: Support for sidecar containers
 
 ## Description
 
@@ -48,16 +54,24 @@ We could, in parallel, start a different effort to move this function to some ot
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-25T17:15:56Z
+- 2024-04-25T17:15:39Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-04-25T17:15:56Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2068#issuecomment-2077780680)
 
 /assign @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-04-25T17:26:10Z
+- 2024-04-25T17:15:58Z · @k8s-ci-robot assigned @trasc
+
+### 2024-04-25T17:26:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2068#issuecomment-2077796560)
 
 I opened the issue upstream https://github.com/kubernetes/kubernetes/issues/124537
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-04-26T11:52:06Z
+### 2024-04-26T11:52:06Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2068#issuecomment-2079236630)
 
 /assign
+
+- 2024-04-26T11:52:07Z · @k8s-ci-robot assigned @IrvingMg
+- 2024-04-29T14:42:24Z · @IrvingMg referenced in PR [#2099](https://github.com/kubernetes-sigs/kueue/pull/2099)
+- 2024-05-07T15:11:51Z · @k8s-ci-robot closed this (completed)

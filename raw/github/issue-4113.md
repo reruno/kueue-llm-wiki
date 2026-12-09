@@ -1,23 +1,29 @@
-# Issue #4113: [Flaky test] Pod controller when manageJobsWithoutQueueName is disabled when Using pod group Should ungate pods with prebuild workload
-
-**Summary**: [Flaky test] Pod controller when manageJobsWithoutQueueName is disabled when Using pod group Should ungate pods with prebuild workload
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4113
-
-**Last updated**: 2025-02-20T16:48:29Z
-
+---
+kind: issue
+number: 4113
+title: "[Flaky test] Pod controller when manageJobsWithoutQueueName is disabled when Using pod group Should ungate pods with prebuild workload"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4113"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-01-31T10:29:36Z
+updated: 2025-02-20T16:48:29Z
+closed: 2025-02-20T16:48:29Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4208]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-01-31T10:29:36Z
-- **Updated**: 2025-02-20T16:48:29Z
-- **Closed**: 2025-02-20T16:48:29Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #4113: [Flaky test] Pod controller when manageJobsWithoutQueueName is disabled when Using pod group Should ungate pods with prebuild workload
 
 ## Description
 
@@ -69,14 +75,24 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-31T10:29:50Z
+- 2025-01-31T10:29:36Z · @mimowo labels: added `kind/bug`
+- 2025-01-31T10:29:38Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-01-31T10:29:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4113#issuecomment-2626871099)
 
 /assign @mbobrovskyi
 PTAL
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-11T09:21:54Z
+- 2025-01-31T10:29:52Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-02-06T13:22:52Z · @mbobrovskyi referenced in PR [#4075](https://github.com/kubernetes-sigs/kueue/pull/4075)
+- 2025-02-07T22:36:03Z · @dgrove-oss referenced in PR [#4174](https://github.com/kubernetes-sigs/kueue/pull/4174)
+- 2025-02-09T11:22:51Z · @tenzen-y referenced in PR [#4177](https://github.com/kubernetes-sigs/kueue/pull/4177)
+- 2025-02-10T16:12:51Z · @mbobrovskyi referenced in PR [#4208](https://github.com/kubernetes-sigs/kueue/pull/4208)
+- 2025-02-10T16:45:15Z · @dgrove-oss referenced in PR [#3992](https://github.com/kubernetes-sigs/kueue/pull/3992)
+
+### 2025-02-11T09:21:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4113#issuecomment-2650232745)
 
 I'm looking at the [failure](https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-main/1885028152829284352). Downloaded the build-log and grep it by `grep -e s7lrj -e STEP` I see:
 
@@ -144,3 +160,6 @@ Some observations:
 - the last reconcile log is `2025-01-30T18:22:17.1073829Z	LEVEL(-3)	jobframework/reconciler.go:530	Job is suspended and workload not yet admitted by a clusterQueue, nothing to do` which returned without error
 
 I'm not yet sure what exactly the problem is, but I suspect this is some race condition when using prebuilt-workload with Pod Groups which needs to be understood better.
+
+- 2025-02-19T08:58:45Z · @mimowo referenced in PR [#4171](https://github.com/kubernetes-sigs/kueue/pull/4171)
+- 2025-02-20T16:48:29Z · @k8s-ci-robot closed this (completed)

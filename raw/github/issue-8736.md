@@ -1,30 +1,31 @@
-# Issue #8736: [flaky integration test] Job Controller Suite: [It] Interacting with scheduler Shouldn't admit deactivated Workload after manager restart [slow]
-
-**Summary**: [flaky integration test] Job Controller Suite: [It] Interacting with scheduler Shouldn't admit deactivated Workload after manager restart [slow]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8736
-
-**Last updated**: 2026-01-27T17:27:52Z
-
+---
+kind: issue
+number: 8736
+title: "[flaky integration test] Job Controller Suite: [It] Interacting with scheduler Shouldn't admit deactivated Workload after manager restart [slow]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8736"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-22T08:15:17Z
+updated: 2026-01-27T17:27:52Z
+closed: 2026-01-27T17:27:52Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo"]
+mentioned: ["irvingmg", "mbobrovskyi", "mszadkow"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8790]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-22T08:15:17Z
-- **Updated**: 2026-01-27T17:27:52Z
-- **Closed**: 2026-01-27T17:27:52Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 3
+# Issue #8736: [flaky integration test] Job Controller Suite: [It] Interacting with scheduler Shouldn't admit deactivated Workload after manager restart [slow]
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 Job Controller Suite: [It] Interacting with scheduler Shouldn't admit deactivated Workload after manager restart [slow] 
@@ -84,18 +85,25 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 
 I think we might need to make sure the webhooks are working fine before checking the consistently. Probably using Eventually to first read the workload and check Admitted would help.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-22T08:24:11Z
+- 2026-01-22T08:15:19Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-01-22T08:24:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8736#issuecomment-3783143066)
 
 cc @mbobrovskyi @IrvingMg @mszadkow
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-22T08:24:42Z
+### 2026-01-22T08:24:42Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8736#issuecomment-3783144758)
 
 > {Failed after 0.025s.
 
 suggests it very early on - just after restart before the webhooks were initialized. I guess adding some Eventually to make sure the webhooks are running could help. Maybe list all Workloads even inside the `restartManager` helper.
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-01-22T08:35:02Z
+### 2026-01-22T08:35:02Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8736#issuecomment-3783182074)
 
 /assign
+
+- 2026-01-22T08:35:05Z · @k8s-ci-robot assigned @IrvingMg
+- 2026-01-26T12:31:32Z · @IrvingMg referenced in PR [#8790](https://github.com/kubernetes-sigs/kueue/pull/8790)
+- 2026-01-27T13:31:57Z · @mimowo referenced in issue [#8819](https://github.com/kubernetes-sigs/kueue/issues/8819)
+- 2026-01-27T17:27:52Z · @k8s-ci-robot closed this (completed)

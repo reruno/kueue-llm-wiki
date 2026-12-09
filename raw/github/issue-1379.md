@@ -1,23 +1,29 @@
-# Issue #1379: Confusing QueueingStrategy API description
-
-**Summary**: Confusing QueueingStrategy API description
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1379
-
-**Last updated**: 2024-02-27T13:57:35Z
-
+---
+kind: issue
+number: 1379
+title: "Confusing QueueingStrategy API description"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1379"
+state: closed
+state_reason: completed
+author: "yaroslava-serdiuk"
+author_association: MEMBER
+created: 2023-11-29T11:01:09Z
+updated: 2024-02-27T13:57:35Z
+closed: 2024-02-27T13:57:35Z
+labels: ["kind/support", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["aleksandra-malinowska", "tenzen-y", "yaroslava-serdiuk"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk)
-- **Created**: 2023-11-29T11:01:09Z
-- **Updated**: 2024-02-27T13:57:35Z
-- **Closed**: 2024-02-27T13:57:35Z
-- **Labels**: `kind/support`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #1379: Confusing QueueingStrategy API description
 
 ## Description
 
@@ -43,9 +49,11 @@ https://github.com/kubernetes-sigs/kueue/blob/main/pkg/queue/cluster_queue_stric
 
 I found it confusing and doesn't correspond to the API description.
 
-## Discussion
+## Timeline
 
-### Comment by [@aleksandra-malinowska](https://github.com/aleksandra-malinowska) — 2023-11-29T11:06:01Z
+- 2023-11-29T11:01:09Z · @yaroslava-serdiuk labels: added `kind/support`
+
+### 2023-11-29T11:06:01Z · @aleksandra-malinowska commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1379#issuecomment-1831682704)
 
 +1, also got confused by this. If we can't change strategy names, maybe sth like this would help?
 
@@ -55,35 +63,20 @@ I found it confusing and doesn't correspond to the API description.
 	// BestEffortFIFO means that workloads of the same priority are ordered by creation time,
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-29T11:18:22Z
+### 2023-11-29T11:18:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1379#issuecomment-1831702010)
 
 We mention priority in this document: https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/#queueing-strategy
 So, I guess that we missed to update the API description.
 
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2023-11-29T12:04:36Z
+### 2023-11-29T12:04:36Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1379#issuecomment-1831767719)
 
 If we can't change names, maybe worth introduce the new proper names and depreciate those ones?
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-02-27T13:02:26Z
+- 2024-02-27T13:02:26Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1379#issuecomment-1966500000)
+- 2024-02-27T13:02:28Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@yaroslava-serdiuk](https://github.com/yaroslava-serdiuk) — 2024-02-27T13:57:35Z
+### 2024-02-27T13:57:35Z · @yaroslava-serdiuk commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1379#issuecomment-1966609661)
 
 The comments were updated in https://github.com/kubernetes-sigs/kueue/pull/1399
+
+- 2024-02-27T13:57:35Z · @yaroslava-serdiuk closed this (completed)

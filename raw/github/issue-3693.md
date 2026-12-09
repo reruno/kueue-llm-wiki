@@ -1,23 +1,29 @@
-# Issue #3693: TAS: Kueue crashes with panic when the node running a workload is deleted
-
-**Summary**: TAS: Kueue crashes with panic when the node running a workload is deleted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3693
-
-**Last updated**: 2024-12-03T10:57:01Z
-
+---
+kind: issue
+number: 3693
+title: "TAS: Kueue crashes with panic when the node running a workload is deleted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3693"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-29T18:39:48Z
+updated: 2024-12-03T10:57:01Z
+closed: 2024-12-03T10:57:01Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo"]
+mentioned: ["mbobrovskyi", "mwysokin", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3715]
+reactions: 1
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-29T18:39:48Z
-- **Updated**: 2024-12-03T10:57:01Z
-- **Closed**: 2024-12-03T10:57:01Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 3
+# Issue #3693: TAS: Kueue crashes with panic when the node running a workload is deleted
 
 ## Description
 
@@ -77,31 +83,22 @@ E1129 18:33:53.869062       1 panic.go:262] "Observed a panic" panic="runtime er
 
 The reason is [here](https://github.com/kubernetes-sigs/kueue/blob/cac26f0b8fba6fae0da089ca3f8d04106bbe16de/pkg/cache/tas_flavor_snapshot.go#L192-L194). If the node is deleted, then we didn't initialize the domainID, then we try to addUsage coming from workload in cache. I believe the simplest fix is to just skip adding usage for such domains. This will prevent panic and allow the workloads to schedule on existing nodes.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-29T18:40:14Z
+- 2024-11-29T18:39:48Z · @mimowo labels: added `kind/bug`
+
+### 2024-11-29T18:40:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3693#issuecomment-2508311504)
 
 cc @PBundyra @mwysokin @mbobrovskyi
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-02T07:14:09Z
+- 2024-11-30T09:04:47Z · @swastik959 referenced in PR [#3694](https://github.com/kubernetes-sigs/kueue/pull/3694)
+
+### 2024-12-02T07:14:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3693#issuecomment-2510744079)
 
 /assign swastik959
 /assign mimowo
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-02T07:14:12Z
-
-@mimowo: GitHub didn't allow me to assign the following users: swastik959.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3693#issuecomment-2510744079):
-
->/assign swastik959
->/assign mimowo
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-12-02T07:14:11Z · @k8s-ci-robot assigned @mimowo
+- 2024-12-02T07:14:12Z · @k8s-ci-robot (bot): @mimowo: GitHub didn't allow me to assign the following users: swastik959. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on… · [link](https://github.com/kubernetes-sigs/kueue/issues/3693#issuecomment-2510744120)
+- 2024-12-03T08:50:39Z · @mimowo referenced in PR [#3715](https://github.com/kubernetes-sigs/kueue/pull/3715)
+- 2024-12-03T10:57:02Z · @k8s-ci-robot closed this (completed)

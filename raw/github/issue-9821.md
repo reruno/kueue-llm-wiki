@@ -1,23 +1,29 @@
-# Issue #9821: integration tests fail to start due to "failed to start the controlplane. retried 5 times: exec: "etcd": executable file not found in $PATH"
-
-**Summary**: integration tests fail to start due to "failed to start the controlplane. retried 5 times: exec: "etcd": executable file not found in $PATH"
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9821
-
-**Last updated**: 2026-05-11T07:29:10Z
-
+---
+kind: issue
+number: 9821
+title: "integration tests fail to start due to \"failed to start the controlplane. retried 5 times: exec: \"etcd\": executable file not found in $PATH\""
+url: "https://github.com/kubernetes-sigs/kueue/issues/9821"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-03-12T08:20:08Z
+updated: 2026-05-11T07:29:10Z
+closed: 2026-05-11T07:29:09Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["PannagaRao"]
+participants: ["mimowo", "PannagaRao", "sohankunkerkar"]
+mentioned: ["mbobrovskyi", "mszadkow", "pannagarao", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-03-12T08:20:08Z
-- **Updated**: 2026-05-11T07:29:10Z
-- **Closed**: 2026-05-11T07:29:09Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@PannagaRao](https://github.com/PannagaRao)
-- **Comments**: 6
+# Issue #9821: integration tests fail to start due to "failed to start the controlplane. retried 5 times: exec: "etcd": executable file not found in $PATH"
 
 ## Description
 
@@ -53,9 +59,11 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 
 would it help if we increased the number of retries to 10? Maybe we could experiment lowering the number of retries to see if then the error is more common.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-12T08:20:49Z
+- 2026-03-12T08:20:09Z · @mimowo labels: added `kind/bug`, `kind/flake`
+
+### 2026-03-12T08:20:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9821#issuecomment-4044847855)
 
 Some thought: would it help if we increased the number of retries to 10? Maybe we could experiment lowering the number of retries to see if then the error is more common.
 
@@ -63,13 +71,13 @@ cc @mszadkow who I think was already looking into something similar
 
 cc @mbobrovskyi @sohankunkerkar who may also have some ideas
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-16T17:22:18Z
+### 2026-03-16T17:22:18Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9821#issuecomment-4069320747)
 
 This looks like this was a transient GitHub issue. `setup-envtest` failed to download `envtest-v1.34.1-linux-amd64.tar.gz`, which left `KUBEBUILDER_ASSETS=""`, so etcd wasn't in PATH. The "retried 5 times" in the error is envtest retrying to start the control plane, not retrying the download. The 4 runs after this one all passed fine.                                                               
               
 We could add a guard in the Makefile to fail fast when KUBEBUILDER_ASSETS is empty instead of running all suites just to blow up in BeforeSuite. That'd at least save CI time when this happens again.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-03-16T17:35:44Z
+### 2026-03-16T17:35:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9821#issuecomment-4069441702)
 
 > We could add a guard in the Makefile to fail fast when KUBEBUILDER_ASSETS is empty instead of running all suites just to blow up in BeforeSuite. That'd at least save CI time when this happens again.
 
@@ -77,26 +85,19 @@ Good idea, I like fail fast.
 
 On the related topic I think we could do better also retrying connections to external servers which are temporarily unavailable. For example, to repeat fetching from GH with backoff, but this is a separate improvement.
 
-### Comment by [@PannagaRao](https://github.com/PannagaRao) — 2026-03-20T20:48:37Z
+### 2026-03-20T20:48:37Z · @PannagaRao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9821#issuecomment-4100875429)
 
 /assign @PannagaRao
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-05-11T07:29:04Z
+- 2026-03-20T20:48:40Z · @k8s-ci-robot assigned @PannagaRao
+- 2026-03-20T21:13:15Z · @PannagaRao referenced in PR [#10059](https://github.com/kubernetes-sigs/kueue/pull/10059)
+- 2026-03-26T04:16:19Z · @PannagaRao referenced in PR [#10114](https://github.com/kubernetes-sigs/kueue/pull/10114)
+- 2026-03-26T04:22:17Z · @PannagaRao referenced in PR [#10115](https://github.com/kubernetes-sigs/kueue/pull/10115)
+
+### 2026-05-11T07:29:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9821#issuecomment-4418434301)
 
 /close
 Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-05-11T07:29:10Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9821#issuecomment-4418434301):
-
->/close
->Closing stale tickets which haven't re-occur in 2 months, because maybe some of them are already fixed along the way. We will re-open when they re-occur again.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-05-11T07:29:09Z · @k8s-ci-robot closed this (completed)
+- 2026-05-11T07:29:10Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9821#issuecomment-4418434977)

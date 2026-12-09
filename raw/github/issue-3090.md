@@ -1,27 +1,31 @@
-# Issue #3090: Add the reason why my Jobs are infinity restarting to troubleshooting guide
-
-**Summary**: Add the reason why my Jobs are infinity restarting to troubleshooting guide
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3090
-
-**Last updated**: 2025-12-25T08:05:16Z
-
+---
+kind: issue
+number: 3090
+title: "Add the reason why my Jobs are infinity restarting to troubleshooting guide"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3090"
+state: closed
+state_reason: not_planned
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-09-18T17:08:03Z
+updated: 2025-12-25T08:05:16Z
+closed: 2025-12-25T08:05:15Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "dgrove-oss", "tenzen-y"]
+mentioned: ["alculquicondor", "dgrove-oss", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 23
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-09-18T17:08:03Z
-- **Updated**: 2025-12-25T08:05:16Z
-- **Closed**: 2025-12-25T08:05:15Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 23
+# Issue #3090: Add the reason why my Jobs are infinity restarting to troubleshooting guide
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 I would like to add hints to investigate the reason why my jobs are restarting at infinity.
@@ -71,19 +75,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-18T17:09:56Z
+- 2024-09-18T17:08:03Z · @tenzen-y labels: added `kind/feature`
+
+### 2024-09-18T17:09:56Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2359003083)
 
 @alculquicondor @mimowo, please let me know what you think.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-18T17:25:52Z
+### 2024-09-18T17:25:52Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2359031362)
 
 Ah, the good ol' webhooks!
 
 We have encountered a set of problems with webhooks too. They typically cause problems when they do mutations during Pod updates. I'd be happy to review a doc, although I'm not sure how generically useful we can make it. They are likely to be obscure bugs most of the times.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-18T17:31:36Z
+### 2024-09-18T17:31:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2359042026)
 
 > Ah, the good ol' webhooks!
 
@@ -93,13 +99,13 @@ I guess that such webhooks are running In typically long-running clusters :( Act
 
 Yeah, indeed, that was my hesitation whether or not we should add the document to this repository...
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-18T17:41:06Z
+### 2024-09-18T17:41:06Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2359058962)
 
 Maybe, we can generalize and say the following:
 
 When you observe the infinity of Job admission and requeuing, you can check if there are any webhooks to mutate Pods triggered by Pods update event. Such webhook sometimes leads to differences between admitted Pod and deployed Pod, and then the Kueue missing the exact Workload and Pod combination.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2024-09-18T17:44:37Z
+### 2024-09-18T17:44:37Z · @dgrove-oss commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2359064806)
 
 We encountered a similar infinite loop in the process of developing AppWrappers and using them to wrap RayClusters.   The test of deep semantic equality applied in `equality.comparePodTemplate` as invoked from `jobframework.equivalentToWorkload` was also the sticking point. 
 
@@ -109,14 +115,14 @@ We worked around this by doing a custom selective copy of information from the P
 
 Is a deep equality of PodSpec really required?   Could a more selective function that only looked at a subset of the PodSpec that was relevant to scheduling be used instead?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-18T17:51:46Z
+### 2024-09-18T17:51:46Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2359076667)
 
 > Is a deep equality of PodSpec really required? Could a more selective function that only looked at a subset of the PodSpec that was relevant to scheduling be used instead?
 
 That's something that can be considered. For the most part, we care about resource requests, node selectors and tolerations.
 But the landscape could change. DRA fields are probably the next thing to watch for on the horizon.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-19T13:06:52Z
+### 2024-09-19T13:06:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2360938262)
 
 > Strictly checking PodSpec differences instead of comparing a whole of PodSpec there
 
@@ -124,17 +130,17 @@ Actually, I evaluated the comparing only scheduling directives when I faced this
 
 But, I gues that we may want to reevaluate the solution in the future.
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2024-09-19T13:24:28Z
+### 2024-09-19T13:24:28Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2360979937)
 
 I think it's a tradeoff of non-ideal solutions.  A selective equality test has to be updated within Kueue each time there is a new addition to the PodSpec that Kueue is interested in.  A non-selective equality test has been shown to have recurring problems interacting with other components that mutate PodSpecs and have older definitions of the type.   
 
 My instinct is that the first (selective test) is less error-prone overall, mainly because it is entirely contained within Kueue and there is a clear point to check/update it (when Kueue updates its Kubernetes version dependency and there is a new field we care about, the equality function is updated).
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-09-19T13:31:42Z
+### 2024-09-19T13:31:42Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2360999058)
 
 Yeah, I agree with @dgrove-oss
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-19T21:09:54Z
+### 2024-09-19T21:09:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2362203518)
 
 > I think it's a tradeoff of non-ideal solutions. A selective equality test has to be updated within Kueue each time there is a new addition to the PodSpec that Kueue is interested in. A non-selective equality test has been shown to have recurring problems interacting with other components that mutate PodSpecs and have older definitions of the type.
 > 
@@ -144,195 +150,49 @@ Your claim sounds reasonable. But, I'm wondering if we should compare image, vol
 
 So, I would propose to summarize the fields that we need to care modifications before we move this.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-19T21:11:38Z
+### 2024-09-19T21:11:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2362206276)
 
 However, I think that evaluating the selective test factors is out of the scope of this issue.
 So, I will try to create a dedicated one.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-09-19T21:20:00Z
+- 2024-09-19T21:18:26Z · @tenzen-y referenced in issue [#3103](https://github.com/kubernetes-sigs/kueue/issues/3103)
+
+### 2024-09-19T21:20:00Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2362219071)
 
 > However, I think that evaluating the selective test factors is out of the scope of this issue. So, I will try to create a dedicated one.
 
 Opened: #3103
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-12-18T21:29:49Z
+- 2024-12-18T21:29:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2552302660)
+- 2024-12-18T21:29:51Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-18T23:12:14Z
+### 2024-12-18T23:12:14Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2552441920)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-03-18T23:41:47Z
+- 2024-12-18T23:12:16Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-03-18T23:41:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2734962718)
+- 2025-03-18T23:41:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-04-18T00:36:39Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2814259988)
+- 2025-04-18T00:36:41Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-04-18T00:36:39Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-29T05:42:43Z
+### 2025-04-29T05:42:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-2837523572)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-07-28T05:58:52Z
+- 2025-04-29T05:42:45Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2025-07-28T05:58:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-3125654974)
+- 2025-07-28T05:58:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-07-28T06:13:36Z
+### 2025-07-28T06:13:36Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-3125686291)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-26T06:50:31Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-25T07:46:20Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-25T08:05:10Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-25T08:05:16Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-3691110597):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-07-28T06:13:38Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-10-26T06:50:31Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-3448068093)
+- 2025-10-26T06:50:34Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-11-25T07:46:20Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-3574177233)
+- 2025-11-25T07:46:22Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-12-25T08:05:10Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-3691110597)
+- 2025-12-25T08:05:15Z · @k8s-ci-robot closed this (not_planned)
+- 2025-12-25T08:05:16Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/3090#issuecomment-3691110718)

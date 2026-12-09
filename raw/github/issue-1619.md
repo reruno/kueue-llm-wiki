@@ -1,27 +1,31 @@
-# Issue #1619: Add the possibility to add custom annotations to manager pods via helm chart
-
-**Summary**: Add the possibility to add custom annotations to manager pods via helm chart
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1619
-
-**Last updated**: 2024-04-24T11:58:11Z
-
+---
+kind: issue
+number: 1619
+title: "Add the possibility to add custom annotations to manager pods via helm chart"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1619"
+state: closed
+state_reason: completed
+author: "woehrl01"
+author_association: CONTRIBUTOR
+created: 2024-01-19T11:50:46Z
+updated: 2024-04-24T11:58:11Z
+closed: 2024-04-24T11:58:11Z
+labels: ["kind/feature", "good first issue", "help wanted"]
+milestone: null
+assignees: ["tozastation"]
+participants: ["tenzen-y", "tozastation", "woehrl01"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2030]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@woehrl01](https://github.com/woehrl01)
-- **Created**: 2024-01-19T11:50:46Z
-- **Updated**: 2024-04-24T11:58:11Z
-- **Closed**: 2024-04-24T11:58:11Z
-- **Labels**: `kind/feature`, `good first issue`, `help wanted`
-- **Assignees**: [@tozastation](https://github.com/tozastation)
-- **Comments**: 5
+# Issue #1619: Add the possibility to add custom annotations to manager pods via helm chart
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -49,66 +53,29 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-18T12:18:57Z
+- 2024-01-19T11:50:46Z · @woehrl01 labels: added `kind/feature`
+- 2024-04-18T12:18:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1619#issuecomment-2063733880)
+- 2024-04-18T12:18:59Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-19T06:09:57Z
+### 2024-04-19T06:09:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1619#issuecomment-2065828363)
 
 /remove-lifecycle stale
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-19T06:10:39Z
+- 2024-04-19T06:09:59Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-04-19T06:10:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1619#issuecomment-2065829068)
 
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-19T06:10:41Z
+- 2024-04-19T06:10:41Z · @k8s-ci-robot (bot): @tenzen-y: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any… · [link](https://github.com/kubernetes-sigs/kueue/issues/1619#issuecomment-2065829112)
+- 2024-04-19T06:10:42Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`
 
-@tenzen-y: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1619):
-
->/good-first-issue
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tozastation](https://github.com/tozastation) — 2024-04-22T12:04:36Z
+### 2024-04-22T12:04:36Z · @tozastation commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1619#issuecomment-2069223397)
 
 /assign
+
+- 2024-04-22T12:04:38Z · @k8s-ci-robot assigned @tozastation
+- 2024-04-22T13:26:06Z · @tozastation referenced in PR [#2030](https://github.com/kubernetes-sigs/kueue/pull/2030)
+- 2024-04-24T11:58:11Z · @k8s-ci-robot closed this (completed)

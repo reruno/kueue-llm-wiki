@@ -1,33 +1,33 @@
-# Issue #6128: [Flaky E2E] ObjectRetentionPolicies should delete the Workload after enabling the ObjectRetentionPolicies feature gate
-
-**Summary**: [Flaky E2E] ObjectRetentionPolicies should delete the Workload after enabling the ObjectRetentionPolicies feature gate
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6128
-
-**Last updated**: 2025-08-04T09:05:48Z
-
+---
+kind: issue
+number: 6128
+title: "[Flaky E2E] ObjectRetentionPolicies should delete the Workload after enabling the ObjectRetentionPolicies feature gate"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6128"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-07-22T07:19:03Z
+updated: 2025-08-04T09:05:48Z
+closed: 2025-08-04T09:05:48Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6405]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-07-22T07:19:03Z
-- **Updated**: 2025-08-04T09:05:48Z
-- **Closed**: 2025-08-04T09:05:48Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #6128: [Flaky E2E] ObjectRetentionPolicies should delete the Workload after enabling the ObjectRetentionPolicies feature gate
 
 ## Description
 
 /kind flake
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 End To End Custom Configs handling Suite: kindest/node:v1.33.1: [It] ObjectRetentionPolicies should delete the Workload after enabling the ObjectRetentionPolicies feature gate
@@ -63,9 +63,13 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-22T12:29:09Z
+- 2025-07-22T07:19:04Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-07-22T07:19:05Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-07-22T07:20:48Z · @mbobrovskyi referenced in PR [#6114](https://github.com/kubernetes-sigs/kueue/pull/6114)
+
+### 2025-07-22T12:29:09Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6128#issuecomment-3102506961)
 
 I looked up the issue at bit, it seems it manifests a real issue with handling Kueue restart (which we know is not ideal).
 
@@ -108,3 +112,6 @@ after restart `kueue-controller-manager-cd7f485c7-88bzk`:
 2025-07-21T15:26:07.353311025Z stderr F 2025-07-21T15:26:07.353048771Z	LEVEL(-2)	workload-reconciler	core/workload_controller.go:701	Workload delete event	{"workload": {"name":"job-job-4e743","namespace":"orp-kmqzh"}, "queue": "lq", "status": "pending"}
 ```
 It seems all the logs before restart are fine, but it surprises me there are no logs from reconciler.go for the Job after restart.  I suppose it might be related to "Workload will not be queued because the workload is not active", but I'm not sure.
+
+- 2025-08-04T08:04:42Z · @mykysha referenced in PR [#6405](https://github.com/kubernetes-sigs/kueue/pull/6405)
+- 2025-08-04T09:05:49Z · @k8s-ci-robot closed this (completed)

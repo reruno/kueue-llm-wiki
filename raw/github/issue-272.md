@@ -1,30 +1,34 @@
-# Issue #272: Release v0.1.1
-
-**Summary**: Release v0.1.1
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/272
-
-**Last updated**: 2022-06-13T21:13:33Z
-
+---
+kind: issue
+number: 272
+title: "Release v0.1.1"
+url: "https://github.com/kubernetes-sigs/kueue/issues/272"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2022-06-08T17:04:06Z
+updated: 2022-06-13T21:13:33Z
+closed: 2022-06-13T21:13:33Z
+labels: []
+milestone: null
+assignees: ["alculquicondor", "denkensk", "ArangoGutierrez", "ahg-g"]
+participants: ["ahg-g", "alculquicondor", "ArangoGutierrez", "denkensk", "kerthcet"]
+mentioned: ["ahg-g", "arangogutierrez", "denkensk", "kerthcet"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 23
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2022-06-08T17:04:06Z
-- **Updated**: 2022-06-13T21:13:33Z
-- **Closed**: 2022-06-13T21:13:33Z
-- **Labels**: _none_
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor), [@denkensk](https://github.com/denkensk), [@ArangoGutierrez](https://github.com/ArangoGutierrez), [@ahg-g](https://github.com/ahg-g)
-- **Comments**: 23
+# Issue #272: Release v0.1.1
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] All [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal
 - [x] Verify that the changelog in this issue is up-to-date
 - [x] For major or minor releases (v$MAJ.$MIN.0), create a new release branch.
@@ -33,7 +37,7 @@ Please do not remove items from the checklist
   - [x] An OWNER pushes the new release branch with
         `git push release-$MAJ.$MIN`
 - [x] Update things like README, deployment templates, docs, configuration, test/e2e flags.
-      Submit a PR against the release branch: <!-- example #211 #214 -->
+      Submit a PR against the release branch: 
 - [x] An OWNER [prepares a draft release](https://github.com/kubernetes-sigs/kueue/releases)
   - [x] Write the change log into the draft release.
   - [x] Run
@@ -51,14 +55,14 @@ Please do not remove items from the checklist
 - [x] Submit a PR against [k8s.io](https://github.com/kubernetes/k8s.io), 
       updating `k8s.gcr.io/images/k8s-staging-kueue/images.yaml` to
       [promote the container images](https://github.com/kubernetes/k8s.io/tree/main/k8s.gcr.io#image-promoter)
-      to production: <!-- example kubernetes/k8s.io#3612-->
+      to production: 
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [Github releases page](https://github.com/kubernetes-sigs/kueue/releases).
 - [x] Add a link to the tagged release in this issue: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.1
 - [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`
 - [x] Add a link to the release announcement in this issue: https://groups.google.com/a/kubernetes.io/g/wg-batch/c/7Ayju9Lfg2s
 - [x] For a major or minor release, update `README.md` and `docs/setup/install.md`
-      in `main` branch: <!-- example #215 -->
+      in `main` branch: 
 - [x] For a major or minor release, create an unannotated _devel_ tag in the
       `main` branch, on the first commit that gets merged after the release
        branch has been created (presumably the README update commit above), and, push the tag:
@@ -66,8 +70,7 @@ Please do not remove items from the checklist
       This ensures that the devel builds on the `main` branch will have a meaningful version number.
 - [x] Close this issue
 
-
-## Changelog
+#### Changelog
 
 - Fixed number of pending workloads in a BestEffortFIFO ClusterQueue.
 - Fixed bug in a BestEffortFIFO ClusterQueue where a workload might not be
@@ -76,23 +79,28 @@ Please do not remove items from the checklist
 - Fixed bug in a BestEffortFIFO ClusterQueue where unadmissible workloads
   were not removed from the ClusterQueue when removing the corresponding Queue.
 
-## Discussion
+## Timeline
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-08T17:12:12Z
+- 2022-06-08T17:04:06Z · @alculquicondor assigned @alculquicondor
+- 2022-06-08T17:04:06Z · @alculquicondor assigned @denkensk
+- 2022-06-08T17:04:06Z · @alculquicondor assigned @ArangoGutierrez
+- 2022-06-08T17:04:06Z · @alculquicondor assigned @ahg-g
+
+### 2022-06-08T17:12:12Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1150180399)
 
 Changelog ?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-08T17:13:22Z
+### 2022-06-08T17:13:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1150181418)
 
 The PRs haven't merged yet. I will add the changelog in a bit.
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-08T18:11:49Z
+### 2022-06-08T18:11:49Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1150236599)
 
 Bugfixes are always welcomed! 
 
 /lgtm
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-08T19:41:19Z
+### 2022-06-08T19:41:19Z · @ArangoGutierrez commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1150326419)
 
 - https://github.com/kubernetes-sigs/kueue/pull/271
 - https://github.com/kubernetes-sigs/kueue/pull/273
@@ -100,91 +108,68 @@ Bugfixes are always welcomed!
 - https://github.com/kubernetes-sigs/kueue/pull/275
 /lgtm
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-08T19:54:30Z
+### 2022-06-08T19:54:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1150341077)
 
 and #273
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-09T03:43:40Z
+### 2022-06-09T03:43:40Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1150635689)
 
 https://github.com/kubernetes-sigs/kueue/pull/245 and https://github.com/kubernetes-sigs/kueue/pull/248 ?
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-09T12:41:54Z
+### 2022-06-09T12:41:54Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1151071424)
 
 I think #245 is a good candidate for cherry-picking
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-09T13:07:57Z
+### 2022-06-09T13:07:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1151097781)
 
 yeah, they would be great. Can you create the cherry-picks, @kerthcet? please include a release note.
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-09T14:38:41Z
+### 2022-06-09T14:38:41Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1151206502)
 
 Both 245 and 248 or only 245 as @ArangoGutierrez suggested, I think both of them would be great.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-09T15:16:30Z
+### 2022-06-09T15:16:30Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1151256770)
 
 both make sense
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-09T18:07:44Z
+### 2022-06-09T18:07:44Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1151441269)
 
 I think we are all set with cherry-picks.
 
 @ahg-g @denkensk any concerns with the release?
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-10T17:00:19Z
+### 2022-06-10T17:00:19Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1152560619)
 
 /woof
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-06-10T17:00:20Z
+- 2022-06-10T17:00:20Z · @k8s-ci-robot (bot): @ArangoGutierrez: [![dog image](https://random.dog/d034bd3f-4f5a-4d45-92b8-0bc8c314022a.jpg)](https://random.dog/d034bd3f-4f5a-4d45-92b8-0bc8c314022a.jpg) · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1152560635)
 
-@ArangoGutierrez: [![dog image](https://random.dog/d034bd3f-4f5a-4d45-92b8-0bc8c314022a.jpg)](https://random.dog/d034bd3f-4f5a-4d45-92b8-0bc8c314022a.jpg)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1152560619):
-
->/woof
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-10T17:00:29Z
+### 2022-06-10T17:00:29Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1152560713)
 
 @ahg-g @denkensk
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-06-13T10:43:38Z
+### 2022-06-13T10:43:38Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1153760506)
 
 where can one look at the list of cherrypicked PRs for this release?
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2022-06-13T10:48:25Z
+### 2022-06-13T10:48:25Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1153764813)
 
 list by @ArangoGutierrez https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1150326419
 
-### Comment by [@ahg-g](https://github.com/ahg-g) — 2022-06-13T12:38:02Z
+### 2022-06-13T12:38:02Z · @ahg-g commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1153862698)
 
 /lgtm
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-13T20:19:11Z
+- 2022-06-13T19:03:59Z · @alculquicondor referenced in kubernetes/k8s.io PR [#3830](https://github.com/kubernetes/k8s.io/pull/3830)
+
+### 2022-06-13T20:19:11Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1154388633)
 
 Merged!!! woof woof
 /woof
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2022-06-13T20:19:13Z
+- 2022-06-13T20:19:13Z · @k8s-ci-robot (bot): @ArangoGutierrez: [![dog image](https://random.dog/19059-18910-199.jpg)](https://random.dog/19059-18910-199.jpg) · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1154388653)
 
-@ArangoGutierrez: [![dog image](https://random.dog/19059-18910-199.jpg)](https://random.dog/19059-18910-199.jpg)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1154388633):
-
->Merged!!! woof woof
->/woof 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-06-13T20:21:25Z
+### 2022-06-13T20:21:25Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1154390407)
 
 I still can't pull the image though
 
@@ -192,7 +177,7 @@ I still can't pull the image though
 docker pull registry.k8s.io/kueue/kueue:v0.1.1
 ```
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-13T20:23:25Z
+### 2022-06-13T20:23:25Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1154392053)
 
 uh it's taking some time 
 ```bash
@@ -207,7 +192,7 @@ uh it's taking some time
 }
 ```
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-13T20:41:56Z
+### 2022-06-13T20:41:56Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1154419302)
 
 ```bash
 [eduardo@fedora-workstation render]$ skopeo list-tags docker://gcr.io/k8s-staging-kueue/kueue |grep v0.1
@@ -222,6 +207,9 @@ uh it's taking some time
         "v20220609-v0.1.1"
 ```
 
-### Comment by [@ArangoGutierrez](https://github.com/ArangoGutierrez) — 2022-06-13T20:42:08Z
+### 2022-06-13T20:42:08Z · @ArangoGutierrez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/272#issuecomment-1154419464)
 
 weird... never saw it taking so much time
+
+- 2022-06-13T20:50:59Z · @alculquicondor referenced in kubernetes/k8s.io PR [#3834](https://github.com/kubernetes/k8s.io/pull/3834)
+- 2022-06-13T21:13:33Z · @alculquicondor closed this (completed)

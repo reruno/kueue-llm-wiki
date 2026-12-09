@@ -1,31 +1,31 @@
-# Issue #7903: [Flake E2E Test] Pod groups when Single CQ should admit group that fits
-
-**Summary**: [Flake E2E Test] Pod groups when Single CQ should admit group that fits
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7903
-
-**Last updated**: 2025-11-27T06:46:22Z
-
+---
+kind: issue
+number: 7903
+title: "[Flake E2E Test] Pod groups when Single CQ should admit group that fits"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7903"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2025-11-26T10:37:38Z
+updated: 2025-11-27T06:46:22Z
+closed: 2025-11-27T06:46:21Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mbobrovskyi", "sohankunkerkar"]
+mentioned: ["sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7917]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2025-11-26T10:37:38Z
-- **Updated**: 2025-11-27T06:46:22Z
-- **Closed**: 2025-11-27T06:46:21Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 1
+# Issue #7903: [Flake E2E Test] Pod groups when Single CQ should admit group that fits
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -78,8 +78,17 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-11-26T14:05:35Z
+- 2025-11-26T10:37:40Z · @mbobrovskyi labels: added `kind/bug`
+- 2025-11-26T10:37:41Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-11-26T10:37:51Z · @mbobrovskyi referenced in PR [#7900](https://github.com/kubernetes-sigs/kueue/pull/7900)
+
+### 2025-11-26T14:05:35Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7903#issuecomment-3581475343)
 
 /assign @sohankunkerkar
+
+- 2025-11-26T14:05:38Z · @k8s-ci-robot assigned @sohankunkerkar
+- 2025-11-26T14:52:25Z · @mykysha referenced in PR [#7646](https://github.com/kubernetes-sigs/kueue/pull/7646)
+- 2025-11-26T16:56:37Z · @sohankunkerkar referenced in PR [#7917](https://github.com/kubernetes-sigs/kueue/pull/7917)
+- 2025-11-27T06:46:22Z · @k8s-ci-robot closed this (completed)

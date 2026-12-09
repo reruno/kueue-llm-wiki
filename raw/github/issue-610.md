@@ -1,35 +1,37 @@
-# Issue #610: WaitForPodsReady: a mode where jobs don't block the queue head
-
-**Summary**: WaitForPodsReady: a mode where jobs don't block the queue head
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/610
-
-**Last updated**: 2023-05-16T19:01:39Z
-
+---
+kind: issue
+number: 610
+title: "WaitForPodsReady: a mode where jobs don't block the queue head"
+url: "https://github.com/kubernetes-sigs/kueue/issues/610"
+state: closed
+state_reason: completed
+author: "ahg-g"
+author_association: MEMBER
+created: 2023-03-06T20:48:55Z
+updated: 2023-05-16T19:01:39Z
+closed: 2023-05-16T19:01:38Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["KunWuLuan"]
+participants: ["ahg-g", "alculquicondor", "KunWuLuan", "trasc"]
+mentioned: ["ahg-g", "alculquicondor", "kunwuluan", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@ahg-g](https://github.com/ahg-g)
-- **Created**: 2023-03-06T20:48:55Z
-- **Updated**: 2023-05-16T19:01:39Z
-- **Closed**: 2023-05-16T19:01:38Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@KunWuLuan](https://github.com/KunWuLuan)
-- **Comments**: 8
+# Issue #610: WaitForPodsReady: a mode where jobs don't block the queue head
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 A mode of operation for WaitForPodsReady where jobs don't block the head of the queue, but still get suspended if they aren't ready after a while.
 
-
 **Why is this needed**:
 Blocking the queue until a Job is ready guarantees all-or-nothing scheduling, but it is slow at scale. Consider the case where a large number of jobs are awaiting to be scheduled and suddenly lots of resources become available (e.g., a large job finishes, releasing significant amount of resources).
-
 
 **Completion requirements**:
 
@@ -41,9 +43,12 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-12T18:52:20Z
+- 2023-03-06T20:48:55Z · @ahg-g labels: added `kind/feature`
+- 2023-03-15T15:59:24Z · @alculquicondor referenced in issue [#636](https://github.com/kubernetes-sigs/kueue/issues/636)
+
+### 2023-04-12T18:52:20Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1505767779)
 
 We probably would start optimistically admitting every workload and then setting some kind of backoff when resources are unavailable.
 
@@ -51,7 +56,7 @@ Should the backoff be per flavor?
 
 Note: not expecting an answer... just dumping my current open questions :)
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-04-18T07:28:55Z
+### 2023-04-18T07:28:55Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1512588976)
 
 Hi, I think we can do two more things to help solve the problem:
 1. continue admitting more workloads until there is no more resources in cohort
@@ -59,11 +64,13 @@ Hi, I think we can do two more things to help solve the problem:
 
 How do you think? @alculquicondor @ahg-g
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-04-18T07:37:03Z
+### 2023-04-18T07:37:03Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1512599474)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-04-19T14:26:48Z
+- 2023-04-18T07:37:04Z · @k8s-ci-robot assigned @KunWuLuan
+
+### 2023-04-19T14:26:48Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1514837287)
 
 Hi @KunWuLuan,
 
@@ -76,7 +83,7 @@ https://github.com/kubernetes-sigs/kueue/blob/9ca57c86cf06c11a94a2d5b7badf60233a
 
 and continue from there.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-04-20T01:45:57Z
+### 2023-04-20T01:45:57Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1515595978)
 
 Hi, @trasc  I think you are right. 💯 
 
@@ -87,29 +94,21 @@ https://github.com/kubernetes-sigs/kueue/blob/9ca57c86cf06c11a94a2d5b7badf60233a
 
 @alculquicondor If you have time, you can also participate in the discussion, which will be of great help. Thank you very much. 😆 👍
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-04-20T14:48:00Z
+- 2023-04-20T02:22:50Z · @KunWuLuan referenced in PR [#708](https://github.com/kubernetes-sigs/kueue/pull/708)
+
+### 2023-04-20T14:48:00Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1516464334)
 
 @KunWuLuan thanks for your feedback. I'm currently with limited availability as I'm attending kubecon. I'll get back to this thread next week.
 If you have some time, feel free to review the open PRs listed above.
 
 But in general, this feature should be optional.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-05-16T19:01:34Z
+- 2023-04-27T12:18:18Z · @alculquicondor referenced in PR [#689](https://github.com/kubernetes-sigs/kueue/pull/689)
+
+### 2023-05-16T19:01:34Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1550203715)
 
 /close
 Fixed in #708
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-05-16T19:01:39Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1550203715):
-
->/close
->Fixed in #708
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-05-16T19:01:38Z · @k8s-ci-robot closed this (completed)
+- 2023-05-16T19:01:39Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/610#issuecomment-1550203806)

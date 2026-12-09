@@ -1,31 +1,31 @@
-# Issue #2920: Flaky End To End Suite: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job
-
-**Summary**: Flaky End To End Suite: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2920
-
-**Last updated**: 2024-08-28T15:43:04Z
-
+---
+kind: issue
+number: 2920
+title: "Flaky End To End Suite: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2920"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-08-28T05:05:27Z
+updated: 2024-08-28T15:43:04Z
+closed: 2024-08-28T15:43:04Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2922]
+reactions: 1
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-08-28T05:05:27Z
-- **Updated**: 2024-08-28T15:43:04Z
-- **Closed**: 2024-08-28T15:43:04Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2920: Flaky End To End Suite: Kueue visibility server when There are pending workloads due to capacity maxed by the admitted job
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -66,12 +66,21 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-e2e-main
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-28T05:05:35Z
+- 2024-08-28T05:05:28Z · @tenzen-y labels: added `kind/bug`
+
+### 2024-08-28T05:05:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2920#issuecomment-2314324131)
 
 /kind flake
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-08-28T06:08:23Z
+- 2024-08-28T05:05:37Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2024-08-28T06:08:23Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2920#issuecomment-2314394540)
 
 /assign
+
+- 2024-08-28T06:08:25Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-08-28T07:11:00Z · @mbobrovskyi referenced in PR [#2922](https://github.com/kubernetes-sigs/kueue/pull/2922)
+- 2024-08-28T12:07:02Z · @mbobrovskyi referenced in issue [#2924](https://github.com/kubernetes-sigs/kueue/issues/2924)
+- 2024-08-28T15:43:04Z · @k8s-ci-robot closed this (completed)

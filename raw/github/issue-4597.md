@@ -1,23 +1,29 @@
-# Issue #4597: High-Priority Workload Fails to Preempt Lower-Priority Workload Using Borrowed Resources
-
-**Summary**: High-Priority Workload Fails to Preempt Lower-Priority Workload Using Borrowed Resources
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4597
-
-**Last updated**: 2025-11-16T02:08:17Z
-
+---
+kind: issue
+number: 4597
+title: "High-Priority Workload Fails to Preempt Lower-Priority Workload Using Borrowed Resources"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4597"
+state: closed
+state_reason: not_planned
+author: "dora-zhang"
+author_association: NONE
+created: 2025-03-13T19:59:57Z
+updated: 2025-11-16T02:08:17Z
+closed: 2025-11-16T02:08:16Z
+labels: ["kind/support", "lifecycle/rotten"]
+milestone: null
+assignees: ["xiongzubiao"]
+participants: ["dora-zhang", "mimowo", "tenzen-y", "xiongzubiao"]
+mentioned: ["gabesaba", "mimowo", "xiongzubiao"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4662]
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@dora-zhang](https://github.com/dora-zhang)
-- **Created**: 2025-03-13T19:59:57Z
-- **Updated**: 2025-11-16T02:08:17Z
-- **Closed**: 2025-11-16T02:08:16Z
-- **Labels**: `kind/support`, `lifecycle/rotten`
-- **Assignees**: [@xiongzubiao](https://github.com/xiongzubiao)
-- **Comments**: 16
+# Issue #4597: High-Priority Workload Fails to Preempt Lower-Priority Workload Using Borrowed Resources
 
 ## Description
 
@@ -238,9 +244,11 @@ spec:
   stopPolicy: None
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-03-17T22:20:11Z
+- 2025-03-13T19:59:57Z · @dora-zhang labels: added `kind/support`
+
+### 2025-03-17T22:20:11Z · @xiongzubiao commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2731067018)
 
 This seems a bug that can happen whenever 2+ resourceflavors are used, even there is only 1 queue (no borrowing). 
 
@@ -269,7 +277,7 @@ Now let's submit the third workload `wl-medium` with medium priority. It is expe
 
 cc @gabesaba @mimowo
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-03-17T23:01:59Z
+### 2025-03-17T23:01:59Z · @xiongzubiao commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2731142675)
 
 I think this is because the tried flavor index is not properly tracked. 
 
@@ -277,28 +285,31 @@ During the first scheduling iteration, although both resourceflavors are evaluat
 
 I think the `TriedFlavorIdx` should be 0 after the 1st iteration because it was the first flavor that was selected. In this way, the 2nd iteration will skip flavor `rf1` and start from `rf2`. An assignment of `rf2` will be returned, and the preemption candidate `ws-low` will be properly preempted.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-03-17T23:27:18Z
+### 2025-03-17T23:27:18Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2731181155)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-18T07:44:06Z
+- 2025-03-17T23:27:20Z · @k8s-ci-robot assigned @xiongzubiao
+- 2025-03-17T23:54:13Z · @xiongzubiao referenced in PR [#4662](https://github.com/kubernetes-sigs/kueue/pull/4662)
+
+### 2025-03-18T07:44:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2731978127)
 
 @xiongzubiao Thank you for the investigation and the PR. I will check it. In the meanwhile can you also check you face the problem when using `flavorFungibility.whenCanPreempt: Preempt`.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-18T07:57:31Z
+### 2025-03-18T07:57:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2732009855)
 
 > [@xiongzubiao](https://github.com/xiongzubiao) Thank you for the investigation and the PR. I will check it. In the meanwhile can you also check you face the problem when using `flavorFungibility.whenCanPreempt: Preempt`.
 
 If `{"flavorFungibility": {"whenCanPreempt": "Preempt"}}` resolves this situation, this is expected behavior, I guess.
 As we can see https://github.com/kubernetes-sigs/kueue/tree/main/keps/582-preempt-based-on-flavor-order,  flavorFungibility aims to resolve such requirements.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-03-18T20:12:22Z
+### 2025-03-18T20:12:22Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2734596964)
 
 The problem is gone if using `flavorFungibility.whenCanPreempt: Preempt`. But we prefer using `flavorFungibility.whenCanPreempt: TryNextFlavor` to avoid unnecessary preemption in the first flavor when the next flavor has enough resources.
 
 I think this is a valid use case that, when none of the flavors can fit the workload, `flavorFungibility.whenCanPreempt: TryNextFlavor` should allow to preempt the candidates not just in the first flavor.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T09:20:22Z
+### 2025-03-19T09:20:22Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2735856850)
 
 I see, this makes sense. 
 
@@ -308,17 +319,17 @@ However I agree I've if TryNextFlavor is used and we exhaust options then we Pre
 
 Still I think we should start with extending the test coverage at the scheduler_test level, so that we don't break the other scenario by the refactoring.
 
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-03-19T16:57:18Z
+### 2025-03-19T16:57:18Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2737398047)
 
 > Still I think we should start with extending the test coverage at the scheduler_test level, so that we don't break the other scenario by the refactoring.
 
 Agreed! Is there anyone working #4663 ?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T17:04:07Z
+### 2025-03-19T17:04:07Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2737417208)
 
 I think no, noone is assigned
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-20T06:26:23Z
+### 2025-03-20T06:26:23Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2739339656)
 
 > The problem is gone if using `flavorFungibility.whenCanPreempt: Preempt`. But we prefer using `flavorFungibility.whenCanPreempt: TryNextFlavor` to avoid unnecessary preemption in the first flavor when the next flavor has enough resources.
 > 
@@ -328,116 +339,18 @@ I think this is a useful feature, actually that can improve cluster resource usa
 
 We might want to add new fungibility, `PreemptAfterTryNextFlavor` or something. In any case, let's add functional test cases, first.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-06-18T08:08:23Z
+- 2025-06-18T08:08:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2983150967)
+- 2025-06-18T08:08:25Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@xiongzubiao](https://github.com/xiongzubiao) — 2025-06-18T23:53:09Z
+### 2025-06-18T23:53:09Z · @xiongzubiao commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-2986066552)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-09-17T00:48:39Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-17T01:35:03Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-16T02:08:11Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-11-16T02:08:17Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-3537380565):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-06-18T23:53:11Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2025-09-17T00:48:39Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-3300804475)
+- 2025-09-17T00:48:41Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-10-17T01:35:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-3413458114)
+- 2025-10-17T01:35:06Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2025-11-16T02:08:11Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-3537380565)
+- 2025-11-16T02:08:16Z · @k8s-ci-robot closed this (not_planned)
+- 2025-11-16T02:08:17Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4597#issuecomment-3537380707)

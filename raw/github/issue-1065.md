@@ -1,26 +1,31 @@
-# Issue #1065: [website] Add download icon next to file names
-
-**Summary**: [website] Add download icon next to file names
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1065
-
-**Last updated**: 2023-09-20T14:14:04Z
-
+---
+kind: issue
+number: 1065
+title: "[website] Add download icon next to file names"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1065"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-08-16T20:06:39Z
+updated: 2023-09-20T14:14:04Z
+closed: 2023-09-20T14:14:04Z
+labels: ["kind/feature", "good first issue"]
+milestone: null
+assignees: ["FZhg"]
+participants: ["alculquicondor", "FZhg"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1118]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-08-16T20:06:39Z
-- **Updated**: 2023-09-20T14:14:04Z
-- **Closed**: 2023-09-20T14:14:04Z
-- **Labels**: `kind/feature`, `good first issue`
-- **Assignees**: [@FZhg](https://github.com/FZhg)
-- **Comments**: 1
+# Issue #1065: [website] Add download icon next to file names
 
 ## Description
-
 
 **What would you like to be added**:
 
@@ -47,8 +52,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@FZhg](https://github.com/FZhg) — 2023-09-06T01:39:33Z
+- 2023-08-16T20:06:39Z · @alculquicondor labels: added `kind/feature`
+- 2023-08-16T20:07:01Z · @alculquicondor labels: added `good first issue`
+- 2023-08-16T20:07:29Z · @alculquicondor referenced in PR [#1063](https://github.com/kubernetes-sigs/kueue/pull/1063)
+
+### 2023-09-06T01:39:33Z · @FZhg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1065#issuecomment-1707522294)
 
 /assign
+
+- 2023-09-06T01:39:34Z · @k8s-ci-robot assigned @FZhg
+- 2023-09-10T02:39:04Z · @FZhg referenced in PR [#1106](https://github.com/kubernetes-sigs/kueue/pull/1106)
+- 2023-09-14T04:25:34Z · @FZhg referenced in PR [#1118](https://github.com/kubernetes-sigs/kueue/pull/1118)
+- 2023-09-20T14:14:04Z · @k8s-ci-robot closed this (completed)

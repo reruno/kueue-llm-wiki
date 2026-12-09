@@ -1,27 +1,31 @@
-# Issue #1195: [clusterQueue] Keep different counters of `reserved` and `in use` resources in the queues status.
-
-**Summary**: [clusterQueue] Keep different counters of `reserved` and `in use` resources in the queues status.
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1195
-
-**Last updated**: 2023-10-20T17:28:49Z
-
+---
+kind: issue
+number: 1195
+title: "[clusterQueue] Keep different counters of `reserved` and `in use` resources in the queues status."
+url: "https://github.com/kubernetes-sigs/kueue/issues/1195"
+state: closed
+state_reason: completed
+author: trasc
+author_association: MEMBER
+created: 2023-10-11T14:04:03Z
+updated: 2023-10-20T17:28:49Z
+closed: 2023-10-20T17:28:49Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["trasc"]
+participants: ["trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1206]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@trasc](https://github.com/trasc)
-- **Created**: 2023-10-11T14:04:03Z
-- **Updated**: 2023-10-20T17:28:49Z
-- **Closed**: 2023-10-20T17:28:49Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@trasc](https://github.com/trasc)
-- **Comments**: 4
+# Issue #1195: [clusterQueue] Keep different counters of `reserved` and `in use` resources in the queues status.
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Different counters of `reserved` and `in use` resources in the queues status.
@@ -40,31 +44,27 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-11T14:06:37Z
+- 2023-10-11T14:04:03Z · @trasc labels: added `kind/feature`
+
+### 2023-10-11T14:06:37Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1195#issuecomment-1757772904)
 
 /assign
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-11T15:10:15Z
+- 2023-10-11T14:06:37Z · @trasc closed this (completed)
+
+### 2023-10-11T15:10:15Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1195#issuecomment-1757913142)
 
 /reopen
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-10-11T15:10:20Z
+- 2023-10-11T15:10:20Z · @k8s-ci-robot (bot): @trasc: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1195#issuecomment-1757913326)
+- 2023-10-11T15:10:20Z · @k8s-ci-robot reopened this
 
-@trasc: Reopened this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1195#issuecomment-1757913142):
-
->/reopen
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@trasc](https://github.com/trasc) — 2023-10-11T17:54:32Z
+### 2023-10-11T17:54:32Z · @trasc commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1195#issuecomment-1758194861)
 
 /assign
+
+- 2023-10-11T17:54:34Z · @k8s-ci-robot assigned @trasc
+- 2023-10-13T10:24:45Z · @trasc referenced in PR [#1206](https://github.com/kubernetes-sigs/kueue/pull/1206)
+- 2023-10-20T17:28:49Z · @k8s-ci-robot closed this (completed)

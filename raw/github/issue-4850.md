@@ -1,31 +1,31 @@
-# Issue #4850: Facing TLS error for Topology webhook
-
-**Summary**: Facing TLS error for Topology webhook
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4850
-
-**Last updated**: 2025-04-07T07:10:46Z
-
+---
+kind: issue
+number: 4850
+title: "Facing TLS error for Topology webhook"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4850"
+state: closed
+state_reason: completed
+author: "hy00nc"
+author_association: NONE
+created: 2025-04-01T02:07:31Z
+updated: 2025-04-07T07:10:46Z
+closed: 2025-04-07T07:10:46Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["GonzaloSaez", "hy00nc", "mbobrovskyi", "mimowo"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4866]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@hy00nc](https://github.com/hy00nc)
-- **Created**: 2025-04-01T02:07:31Z
-- **Updated**: 2025-04-07T07:10:46Z
-- **Closed**: 2025-04-07T07:10:46Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #4850: Facing TLS error for Topology webhook
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -63,21 +63,25 @@ Install Kueue v0.11.2 via Helm chart (using internalcert) and try to get Topolog
 - Kubernetes version (use `kubectl version`): v1.29.4
 - Kueue version (use `git describe --tags --dirty --always`): v0.11.2
 
-## Discussion
+## Timeline
 
-### Comment by [@GonzaloSaez](https://github.com/GonzaloSaez) — 2025-04-03T06:36:45Z
+- 2025-04-01T02:07:31Z · @hy00nc labels: added `kind/bug`
+
+### 2025-04-03T06:36:45Z · @GonzaloSaez commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4850#issuecomment-2774634475)
 
 I saw the same issue. I had to use the beta API to avoid these TLS errors
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-03T08:13:14Z
+- 2025-04-03T08:06:11Z · @GonzaloSaez referenced in issue [#4861](https://github.com/kubernetes-sigs/kueue/issues/4861)
+
+### 2025-04-03T08:13:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4850#issuecomment-2774840884)
 
 I'm wondering if this issue is maybe related to https://github.com/kubernetes-sigs/kueue/pull/4858. Are you in position to check that?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-03T09:31:37Z
+### 2025-04-03T09:31:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4850#issuecomment-2775076316)
 
 Oh, this might be all related to the fact that somehow you end up with v1beta1 version of the topology API, as also discussed in https://github.com/kubernetes-sigs/kueue/issues/4861.
 
-### Comment by [@GonzaloSaez](https://github.com/GonzaloSaez) — 2025-04-03T09:55:00Z
+### 2025-04-03T09:55:00Z · @GonzaloSaez commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4850#issuecomment-2775145077)
 
 This is probably happening because the helm charts have conversion enabled for the topology CRD. Setting the strategy to None could fix this. There's no webhook for topologies being installed.
 
@@ -94,7 +98,9 @@ This is probably happening because the helm charts have conversion enabled for t
       - v1
 ```
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-04T07:06:19Z
+- 2025-04-03T10:26:07Z · @GonzaloSaez referenced in PR [#4862](https://github.com/kubernetes-sigs/kueue/pull/4862)
+
+### 2025-04-04T07:06:19Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4850#issuecomment-2777734027)
 
 It also interesting that on `kubectl api-resources` topologies using `kueue.x-k8s.io/v1beta1` API version.
 
@@ -103,3 +109,8 @@ kubectl api-resources
 NAME                                SHORTNAMES          APIVERSION                        NAMESPACED   KIND
 topologies                                              kueue.x-k8s.io/v1beta1            false        Topology
 ```
+
+- 2025-04-04T07:31:01Z · @mbobrovskyi referenced in PR [#4866](https://github.com/kubernetes-sigs/kueue/pull/4866)
+- 2025-04-07T07:10:46Z · @k8s-ci-robot closed this (completed)
+- 2025-05-07T11:17:21Z · @mimowo referenced in issue [#5186](https://github.com/kubernetes-sigs/kueue/issues/5186)
+- 2026-10-15T23:20:15Z · @HsiuChuanHsu referenced in issue [#5145](https://github.com/kubernetes-sigs/kueue/issues/5145)

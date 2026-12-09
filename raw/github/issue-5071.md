@@ -1,23 +1,29 @@
-# Issue #5071: Create a metric to track the number of workloads evicted due to PodsReady timeouts
-
-**Summary**: Create a metric to track the number of workloads evicted due to PodsReady timeouts
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/5071
-
-**Last updated**: 2025-05-20T09:23:18Z
-
+---
+kind: issue
+number: 5071
+title: "Create a metric to track the number of workloads evicted due to PodsReady timeouts"
+url: "https://github.com/kubernetes-sigs/kueue/issues/5071"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-04-23T10:50:58Z
+updated: 2025-05-20T09:23:18Z
+closed: 2025-05-20T09:23:17Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "mwielgus", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5259]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-04-23T10:50:58Z
-- **Updated**: 2025-05-20T09:23:18Z
-- **Closed**: 2025-05-20T09:23:17Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #5071: Create a metric to track the number of workloads evicted due to PodsReady timeouts
 
 ## Description
 
@@ -51,12 +57,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-23T10:51:10Z
+- 2025-04-23T10:50:58Z · @mimowo labels: added `kind/feature`
+
+### 2025-04-23T10:51:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5071#issuecomment-2823886345)
 
 cc @mwielgus @mwysokin @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-04-23T11:06:04Z
+### 2025-04-23T11:06:04Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5071#issuecomment-2823923505)
 
 /assign
+
+- 2025-04-23T11:06:06Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-04-25T15:41:39Z · @mbobrovskyi referenced in PR [#5127](https://github.com/kubernetes-sigs/kueue/pull/5127)
+- 2025-05-09T08:19:09Z · @mbobrovskyi referenced in PR [#5211](https://github.com/kubernetes-sigs/kueue/pull/5211)
+- 2025-05-13T07:30:40Z · @mszadkow referenced in PR [#5238](https://github.com/kubernetes-sigs/kueue/pull/5238)
+- 2025-05-15T15:45:52Z · @mszadkow referenced in PR [#5259](https://github.com/kubernetes-sigs/kueue/pull/5259)
+- 2025-05-20T09:23:18Z · @k8s-ci-robot closed this (completed)

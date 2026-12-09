@@ -1,23 +1,29 @@
-# Issue #4645: HierarchicalCohorts: Introduce a helper function to iterate to the root
-
-**Summary**: HierarchicalCohorts: Introduce a helper function to iterate to the root
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4645
-
-**Last updated**: 2025-03-17T10:24:00Z
-
+---
+kind: issue
+number: 4645
+title: "HierarchicalCohorts: Introduce a helper function to iterate to the root"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4645"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-03-17T10:22:09Z
+updated: 2025-03-17T10:24:00Z
+closed: 2025-03-17T10:23:58Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["mimowo"]
+mentioned: ["gabesaba"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-03-17T10:22:09Z
-- **Updated**: 2025-03-17T10:24:00Z
-- **Closed**: 2025-03-17T10:23:58Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #4645: HierarchicalCohorts: Introduce a helper function to iterate to the root
 
 ## Description
 
@@ -35,28 +41,20 @@ To make the "business logic" code not be mixed with technical iteration over the
 
 In some cases like [this](https://github.com/kubernetes-sigs/kueue/blob/f82aae0ba5a16cd6e3346d5d8d6b87772eba14f7/pkg/scheduler/fair_sharing_iterator.go#L207-L217) it also leads to a small duplication of code (DRY principle).
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T10:22:24Z
+- 2025-03-17T10:22:09Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-03-17T10:22:24Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4645#issuecomment-2728964776)
 
 cc @gabesaba
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T10:23:53Z
+- 2025-03-17T10:23:20Z · @mimowo referenced in PR [#4572](https://github.com/kubernetes-sigs/kueue/pull/4572)
+
+### 2025-03-17T10:23:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4645#issuecomment-2728969543)
 
 /close
 as duplicate of https://github.com/kubernetes-sigs/kueue/issues/4644
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-17T10:23:58Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4645#issuecomment-2728969543):
-
->/close
->as duplicate of https://github.com/kubernetes-sigs/kueue/issues/4644
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-17T10:23:58Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4645#issuecomment-2728969821)
+- 2025-03-17T10:23:58Z · @k8s-ci-robot closed this (completed)

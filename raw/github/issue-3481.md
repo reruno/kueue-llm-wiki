@@ -1,35 +1,34 @@
-# Issue #3481: [Bug] [Doc] TAS's document is wrong
-
-**Summary**: [Bug] [Doc] TAS's document is wrong
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3481
-
-**Last updated**: 2024-11-13T07:18:49Z
-
+---
+kind: issue
+number: 3481
+title: "[Bug] [Doc] TAS's document is wrong"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3481"
+state: closed
+state_reason: completed
+author: "KunWuLuan"
+author_association: MEMBER
+created: 2024-11-07T12:36:34Z
+updated: 2024-11-13T07:18:49Z
+closed: 2024-11-13T07:18:49Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["KunWuLuan", "mimowo"]
+mentioned: ["kunwuluan", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3488]
+reactions: 2
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@KunWuLuan](https://github.com/KunWuLuan)
-- **Created**: 2024-11-07T12:36:34Z
-- **Updated**: 2024-11-13T07:18:49Z
-- **Closed**: 2024-11-13T07:18:49Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #3481: [Bug] [Doc] TAS's document is wrong
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
-
 **What happened**:
 ![image](https://github.com/user-attachments/assets/2969b96b-990a-4e0a-b06d-5c355c31355d)
-
 
 **What you expected to happen**:
 I think this should be `cloud.provider.com/topology-block`
@@ -47,9 +46,12 @@ I think this should be `cloud.provider.com/topology-block`
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-07T12:52:38Z
+- 2024-11-07T12:36:34Z · @KunWuLuan labels: added `kind/bug`
+- 2024-11-07T12:36:56Z · @KunWuLuan changed the title from "[Bug] [Doc ]"
+
+### 2024-11-07T12:52:38Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3481#issuecomment-2462164673)
 
 Yeah, this is corrupted :) , but it should not be `cloud.provider.com/topology-block`.
 
@@ -59,18 +61,20 @@ This may depend on the cloud provider and your use case. For example, on GKE you
 
 Surely we should adjust the docs, by renaming it to, for example: `cloud.provider.com/node-group: tas-node-group` + we can better explain the role of the label in the text.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-07T12:52:58Z
+### 2024-11-07T12:52:58Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3481#issuecomment-2462165402)
 
 @KunWuLuan feel free to submit a PR
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2024-11-08T01:30:36Z
+### 2024-11-08T01:30:36Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3481#issuecomment-2463573482)
 
 > The role of the nodeLabel is to restrict TAS nodes to a dedicated subset of nodes. You may want to do that to for example use TAS only on GPU nodes, or exclude control plane nodes. Or have two disjoint TAS pools.
 
 Thanks mimowo. Let me understand, if I set `cloud.provider.com/topology-block=tas-node-group` in RF, then the podSet will only be scheduled on node with `cloud.provider.com/topology-block=tas-node-group`, right? 
 What if only some of the labels are set on nodes?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-08T09:40:57Z
+- 2024-11-08T01:37:39Z · @KunWuLuan referenced in PR [#3488](https://github.com/kubernetes-sigs/kueue/pull/3488)
+
+### 2024-11-08T09:40:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3481#issuecomment-2464248854)
 
 > if I set cloud.provider.com/topology-block=tas-node-group in RF, then the podSet will only be scheduled on node with cloud.provider.com/topology-block=tas-node-group, right?
 
@@ -85,3 +89,5 @@ TAS only considers nodes which:
 - have the same key as in Topology, `spec.levels.nodeLabel[*]`
 
 cc @mwysokin
+
+- 2024-11-13T07:18:49Z · @k8s-ci-robot closed this (completed)

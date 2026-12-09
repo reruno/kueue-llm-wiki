@@ -1,26 +1,31 @@
-# Issue #9398: [failing test] periodic-kueue-test-e2e-k8s-main-was fails on     statefulsets.apps "prometheus-prometheus" not found
-
-**Summary**: [failing test] periodic-kueue-test-e2e-k8s-main-was fails on     statefulsets.apps "prometheus-prometheus" not found
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9398
-
-**Last updated**: 2026-02-20T20:19:24Z
-
+---
+kind: issue
+number: 9398
+title: "[failing test] periodic-kueue-test-e2e-k8s-main-was fails on     statefulsets.apps \"prometheus-prometheus\" not found"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9398"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-20T14:30:52Z
+updated: 2026-02-20T20:19:24Z
+closed: 2026-02-20T17:11:43Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["IrvingMg"]
+participants: ["IrvingMg", "mimowo", "tenzen-y"]
+mentioned: ["irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [9403]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-20T14:30:52Z
-- **Updated**: 2026-02-20T20:19:24Z
-- **Closed**: 2026-02-20T17:11:43Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@IrvingMg](https://github.com/IrvingMg)
-- **Comments**: 3
+# Issue #9398: [failing test] periodic-kueue-test-e2e-k8s-main-was fails on     statefulsets.apps "prometheus-prometheus" not found
 
 ## Description
-
 
 **What happened**:
 failure https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-k8s-main-was/2024806519459024896
@@ -90,16 +95,24 @@ Expected success, but got an error:
 In [BeforeSuite] at: /home/prow/go/src/kubernetes-sigs/kueue/test/e2e/singlecluster/suite_test.go:97 @ 02/20/26 11:37:45.257
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-20T15:12:46Z
+- 2026-02-20T14:30:53Z · @mimowo labels: added `kind/bug`
+
+### 2026-02-20T15:12:46Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9398#issuecomment-3935518795)
 
 cc @IrvingMg ptal
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2026-02-20T15:16:32Z
+### 2026-02-20T15:16:32Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9398#issuecomment-3935538470)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-02-20T20:19:22Z
+- 2026-02-20T15:16:34Z · @k8s-ci-robot assigned @IrvingMg
+- 2026-02-20T16:43:48Z · @IrvingMg referenced in PR [#9403](https://github.com/kubernetes-sigs/kueue/pull/9403)
+- 2026-02-20T17:11:43Z · @k8s-ci-robot closed this (completed)
+
+### 2026-02-20T20:19:22Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9398#issuecomment-3936954612)
 
 /kind flake
+
+- 2026-02-20T20:19:24Z · @k8s-ci-robot labels: added `kind/flake`

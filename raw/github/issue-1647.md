@@ -1,23 +1,29 @@
-# Issue #1647: Website does not have the correct trademark disclaimer
-
-**Summary**: Website does not have the correct trademark disclaimer
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1647
-
-**Last updated**: 2024-06-05T09:30:59Z
-
+---
+kind: issue
+number: 1647
+title: "Website does not have the correct trademark disclaimer"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1647"
+state: closed
+state_reason: completed
+author: thisisobate
+author_association: NONE
+created: 2024-01-25T20:53:44Z
+updated: 2024-06-05T09:30:59Z
+closed: 2024-06-05T09:30:59Z
+labels: ["good first issue", "help wanted", "kind/documentation"]
+milestone: null
+assignees: ["mariasalcedo"]
+participants: ["mariasalcedo", "omerap12", "tenzen-y", "thisisobate"]
+mentioned: ["mariasalcedo", "omerap12", "thisisobate"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2352]
+reactions: 0
+comments: 10
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@thisisobate](https://github.com/thisisobate)
-- **Created**: 2024-01-25T20:53:44Z
-- **Updated**: 2024-06-05T09:30:59Z
-- **Closed**: 2024-06-05T09:30:59Z
-- **Labels**: `good first issue`, `help wanted`, `kind/documentation`
-- **Assignees**: [@mariasalcedo](https://github.com/mariasalcedo)
-- **Comments**: 10
+# Issue #1647: Website does not have the correct trademark disclaimer
 
 ## Description
 
@@ -44,90 +50,58 @@ Head to the source code of the website. In the `<footer>` section, add a **discl
  </footer>
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-26T20:26:51Z
+- 2024-01-25T20:59:47Z · @thisisobate referenced in cncf/techdocs issue [#198](https://github.com/cncf/techdocs/issues/198)
+
+### 2024-01-26T20:26:51Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-1912653574)
 
 /kind documentation
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-25T21:17:45Z
+- 2024-01-26T20:26:53Z · @k8s-ci-robot labels: added `kind/documentation`
+- 2024-04-25T21:17:45Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2078192156)
+- 2024-04-25T21:17:47Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-26T11:18:28Z
+### 2024-04-26T11:18:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2079190389)
 
 /remove-lifecycle stale
 /good-first-issue
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-26T11:18:30Z
+- 2024-04-26T11:18:30Z · @k8s-ci-robot (bot): @tenzen-y: This request has been marked as suitable for new contributors. ### Guidelines Please ensure that the issue body includes answers to the following questions: - Why are we solving this issue? - To address this issue, are there any… · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2079190447)
+- 2024-04-26T11:18:30Z · @k8s-ci-robot labels: added `good first issue`, `help wanted`; removed `lifecycle/stale`
 
-@tenzen-y: 
-	This request has been marked as suitable for new contributors.
-
-### Guidelines
-Please ensure that the issue body includes answers to the following questions:
-- Why are we solving this issue?
-- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?
-- Does this issue have zero to low barrier of entry?
-- How can the assignee reach out to you for help?
-
-
-For more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md#good-first-issue) and ensure that they are met.
-
-If this request no longer meets these requirements, the label can be removed
-by commenting with the `/remove-good-first-issue` command.
-
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1647):
-
->/remove-lifecycle stale
->/good-first-issue
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@omerap12](https://github.com/omerap12) — 2024-05-01T18:39:44Z
+### 2024-05-01T18:39:44Z · @omerap12 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2088902959)
 
 Ill take it
 /assign
 
-### Comment by [@mariasalcedo](https://github.com/mariasalcedo) — 2024-06-04T11:42:28Z
+- 2024-05-01T18:39:45Z · @k8s-ci-robot assigned @omerap12
+
+### 2024-06-04T11:42:28Z · @mariasalcedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2147321090)
 
 Hi @omerap12 , are you still working on this? If not, I am interested to take it over.
 
-### Comment by [@omerap12](https://github.com/omerap12) — 2024-06-04T11:52:52Z
+### 2024-06-04T11:52:52Z · @omerap12 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2147340641)
 
 Hey, sure you can take it :) @mariasalcedo
 
-### Comment by [@mariasalcedo](https://github.com/mariasalcedo) — 2024-06-04T12:05:57Z
+- 2024-06-04T11:52:57Z · @omerap12 unassigned @omerap12
+
+### 2024-06-04T12:05:57Z · @mariasalcedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2147368601)
 
 /assign
 
-### Comment by [@mariasalcedo](https://github.com/mariasalcedo) — 2024-06-04T12:06:32Z
+- 2024-06-04T12:05:59Z · @k8s-ci-robot assigned @mariasalcedo
+
+### 2024-06-04T12:06:32Z · @mariasalcedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2147369698)
 
 @omerap12 thanks!
 
-### Comment by [@mariasalcedo](https://github.com/mariasalcedo) — 2024-06-04T12:47:45Z
+- 2024-06-04T12:41:29Z · @mariasalcedo referenced in PR [#2352](https://github.com/kubernetes-sigs/kueue/pull/2352)
+
+### 2024-06-04T12:47:45Z · @mariasalcedo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1647#issuecomment-2147451895)
 
 @thisisobate I've just sent a PR on this! 
 This is my first ever contribution, so I look forward for your feedback, though there isn't much probably to be said.
+
+- 2024-06-05T09:30:59Z · @k8s-ci-robot closed this (completed)

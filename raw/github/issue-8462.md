@@ -1,30 +1,34 @@
-# Issue #8462: Release v0.16.0
-
-**Summary**: Release v0.16.0
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8462
-
-**Last updated**: 2026-01-27T04:06:58Z
-
+---
+kind: issue
+number: 8462
+title: "Release v0.16.0"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8462"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-01-08T08:02:12Z
+updated: 2026-01-27T04:06:58Z
+closed: 2026-01-27T04:06:57Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["gabesaba", "kannon92", "mbobrovskyi", "mimowo", "sohankunkerkar", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 16
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-01-08T08:02:12Z
-- **Updated**: 2026-01-27T04:06:58Z
-- **Closed**: 2026-01-27T04:06:57Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 16
+# Issue #8462: Release v0.16.0
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -38,7 +42,7 @@ Please do not remove items from the checklist
 - [x] Update the release branch:
   - [x] Update `RELEASE_BRANCH` and `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Update the `CHANGELOG`
-  - [x] Submit a pull request with the changes: #8792 <!-- example #211 #214 -->
+  - [x] Submit a pull request with the changes: #8792 
 - [x] An OWNER creates a signed tag running
      `git tag -s $VERSION`
       and inserts the changelog into the tag description.
@@ -57,21 +61,21 @@ Please do not remove items from the checklist
       via UI or `gh release --repo kubernetes-sigs/kueue upload $VERSION artifacts/*`.
 - [x] Submit a PR against [k8s.io](https://github.com/kubernetes/k8s.io) to
       [promote the container images and Helm Chart](https://github.com/kubernetes/k8s.io/tree/main/registry.k8s.io#image-promoter)
-      to production: <!-- K8S_IO_PULL --> <!-- example kubernetes/k8s.io#7899 -->
+      to production:  
   - [x] Update `registry.k8s.io/images/k8s-staging-kueue/images.yaml`.
 - [x] Wait for the PR to be merged and verify that the image `registry.k8s.io/kueue/kueue:$VERSION` is available.
 - [x] Publish the draft release prepared at the [GitHub releases page](https://github.com/kubernetes-sigs/kueue/releases).
-      Link: <!-- example https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0 -->
+      Link: 
 - [x] Run the [openvex action](https://github.com/kubernetes-sigs/kueue/actions/workflows/openvex.yaml) to generate openvex data. The action will add the file to the release artifacts.
 - [x] Run the [SBOM action](https://github.com/kubernetes-sigs/kueue/actions/workflows/sbom.yaml) to generate the SBOM and add it to the release.
 - [x] Update the `main` branch :
   - [x] Update `RELEASE_VERSION` in `Makefile` and run `make prepare-release-branch`
   - [x] Release notes in the `CHANGELOG`
   - [x] `SECURITY-INSIGHTS.yaml` values by running `make update-security-insights GIT_TAG=$VERSION`
-  - [x] Submit a pull request with the changes: <!-- example #3007 -->
+  - [x] Submit a pull request with the changes: 
   - [x] Cherry-pick the pull request onto the `website` branch
 - [x] For major or minor releases, merge the `main` branch into the `website` branch to publish the updated documentation.
-- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   <!--Link: example https://groups.google.com/a/kubernetes.io/g/wg-batch/c/-gZOrSnwDV4 -->
+- [x] Send an announcement email to `sig-scheduling@kubernetes.io` and `wg-batch@kubernetes.io` with the subject `[ANNOUNCE] kueue $VERSION is released`.   
 - [x] For a major or minor release, prepare the repo for the next version:
   - [x] Create an unannotated _devel_ tag in the
         `main` branch, on the first commit that gets merged after the release
@@ -81,12 +85,11 @@ Please do not remove items from the checklist
   - [x] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
         https://github.com/kubernetes/test-infra/pull/36309
   - [x] Create the presubmits and the periodic jobs for the next patch release: kubernetes/test-infra#36310
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34561 -->
+        
   - [x] Drop CI Jobs for testing the out-of-support branch: kubernetes/test-infra#36310
-        <!-- example: https://github.com/kubernetes/test-infra/pull/34562 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 Changes since `v0.15.0`:
@@ -226,33 +229,36 @@ Changes since `v0.15.0`:
 
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-08T08:04:30Z
+- 2026-01-08T08:02:13Z · @mimowo assigned @mimowo
+- 2026-01-08T08:02:13Z · @mimowo assigned @tenzen-y
+
+### 2026-01-08T08:04:30Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3722626545)
 
 Referencing the tentative plan: https://github.com/kubernetes-sigs/kueue/issues/8019
 
 The tentative release date is Jan 19th, but it may slip up to two weeks if we decide to wait for some important work nearing completion.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-12T16:34:49Z
+### 2026-01-12T16:34:49Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3739448981)
 
 The tentative release date is 22nd Jan
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-15T14:02:25Z
+### 2026-01-15T14:02:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3755044778)
 
 Folks, as we are approaching v0.16.0 I have prepared the RC0: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.16.0-rc.0
 
 Please give it a round of testing
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-01-22T14:49:47Z
+### 2026-01-22T14:49:47Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3784805515)
 
 @mimowo Are we planning to push the release date to next week?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-22T14:59:52Z
+### 2026-01-22T14:59:52Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3784874549)
 
 Yes, we are moving the release date for Monday.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2026-01-23T03:37:46Z
+### 2026-01-23T03:37:46Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3788012749)
 
 We probably should update the release notes for v1beta1 deprecation. Based on our discussions in the storage version  issue.
 
@@ -260,7 +266,7 @@ V1beta2: Use v1beta2 as storage version in v0.16
   
  https://github.com/kubernetes-sigs/kueue/issues/8018. (#8020, @mbobrovskyi)
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2026-01-23T05:33:38Z
+### 2026-01-23T05:33:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3788389354)
 
 > We probably should update the release notes for v1beta1 deprecation. Based on our discussions in the storage version issue.
 > 
@@ -270,16 +276,21 @@ V1beta2: Use v1beta2 as storage version in v0.16
 
 Thank you! Fixed.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-01-26T12:52:18Z
+- 2026-01-23T07:16:48Z · @mimowo referenced in issue [#8019](https://github.com/kubernetes-sigs/kueue/issues/8019)
+
+### 2026-01-26T12:52:18Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3799463067)
 
 release lgtm
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-26T13:02:53Z
+### 2026-01-26T13:02:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3799501308)
 
 LGTM Releae note
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-01-26T15:13:13Z
+- 2026-01-26T13:22:26Z · @gabesaba referenced in PR [#8792](https://github.com/kubernetes-sigs/kueue/pull/8792)
+- 2026-01-26T14:42:13Z · @mimowo referenced in kubernetes/k8s.io PR [#9013](https://github.com/kubernetes/k8s.io/pull/9013)
+- 2026-01-26T15:11:01Z · @gabesaba referenced in PR [#8795](https://github.com/kubernetes-sigs/kueue/pull/8795)
 
+### 2026-01-26T15:13:13Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3800097265)
 
 ```
 .$ ./hack/releasing/wait_for_images.sh -p v0.16.0
@@ -312,7 +323,9 @@ Charts:
     sha256:c2a20e63549f6e0a2b65ea9fea2ac100068fa0d0aed41d2690253b117c018263
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T16:07:45Z
+- 2026-01-26T15:55:30Z · @gabesaba referenced in PR [#8798](https://github.com/kubernetes-sigs/kueue/pull/8798)
+
+### 2026-01-26T16:07:45Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3800395297)
 
 Highlights:
 * **API Version Graduation** :up:  The v1beta2 API is now used for CRD serving and storage. While v1beta1 remains supported for now, we plan to discontinue it in version 0.18. The migration script is provided to help you smoothly transition existing objects. This is a major milestone towards v1!
@@ -321,22 +334,25 @@ Highlights:
 * **Serving Workload Integrations**:electric_plug: based on StatefulSet and LeaderWorkerSet are now enabled by default. The Pod integration is also now enabled by default.
 * **Enhanced Observability** :hammer_and_wrench: TAS event messages we now include information about nodes excluded from scheduling. Additionally, logs and metrics with the replica-role (leader / follower).
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2026-01-26T16:09:02Z
+### 2026-01-26T16:09:02Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3800402574)
 
 > Highlights:
 
 Thank you, @mimowo
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-26T16:59:08Z
+### 2026-01-26T16:59:08Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3800646854)
 
 After this has been finalized, we should add the following PRs to the v0.17 milestone with `/milestone v0.17`:
 - https://github.com/kubernetes-sigs/kueue/pull/8789
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-26T17:16:57Z
+- 2026-01-26T17:09:35Z · @mimowo referenced in kubernetes/test-infra PR [#36309](https://github.com/kubernetes/test-infra/pull/36309)
+- 2026-01-26T17:12:18Z · @mimowo referenced in kubernetes/test-infra PR [#36310](https://github.com/kubernetes/test-infra/pull/36310)
+
+### 2026-01-26T17:16:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3800729645)
 
 Just Created the 0.17 milestone in kueue, and tagged the PR. We also have the pending PR for the automation in test-infra: https://github.com/kubernetes/test-infra/pull/36309
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2026-01-27T04:06:52Z
+### 2026-01-27T04:06:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3802979939)
 
 > Just Created the 0.17 milestone in kueue, and tagged the PR. We also have the pending PR for the automation in test-infra: https://github.com/kubernetes/test-infra/pull/36309
 
@@ -344,20 +360,5 @@ Thank you, I think that all tasks has been completed.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-27T04:06:58Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3802979939):
-
->> Just Created the 0.17 milestone in kueue, and tagged the PR. We also have the pending PR for the automation in test-infra: https://github.com/kubernetes/test-infra/pull/36309
->
->Thank you, I think that all tasks has been completed.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-27T04:06:57Z · @k8s-ci-robot closed this (completed)
+- 2026-01-27T04:06:58Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8462#issuecomment-3802980184)

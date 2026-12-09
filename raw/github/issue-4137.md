@@ -1,23 +1,29 @@
-# Issue #4137: Problem serializing some Kueue types for logging
-
-**Summary**: Problem serializing some Kueue types for logging
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4137
-
-**Last updated**: 2025-03-04T13:07:44Z
-
+---
+kind: issue
+number: 4137
+title: "Problem serializing some Kueue types for logging"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4137"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2025-02-03T14:26:18Z
+updated: 2025-03-04T13:07:44Z
+closed: 2025-03-04T13:07:44Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["nasedil"]
+participants: ["gabesaba", "mimowo", "nasedil", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4420]
+reactions: 2
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-02-03T14:26:18Z
-- **Updated**: 2025-03-04T13:07:44Z
-- **Closed**: 2025-03-04T13:07:44Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@nasedil](https://github.com/nasedil)
-- **Comments**: 8
+# Issue #4137: Problem serializing some Kueue types for logging
 
 ## Description
 
@@ -51,21 +57,26 @@ The scope of this bug includes identifying other types we fail to serialize - th
 **Environment**:
 - Kueue version (use `git describe --tags --dirty --always`): v0.10.0
 
-## Discussion
+## Timeline
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-02-26T13:34:09Z
+- 2025-02-03T14:26:18Z · @gabesaba labels: added `kind/bug`
+- 2025-02-26T07:25:49Z · @gabesaba referenced in PR [#4295](https://github.com/kubernetes-sigs/kueue/pull/4295)
+
+### 2025-02-26T13:34:09Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2684973096)
 
 /assign
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-02-26T14:30:36Z
+- 2025-02-26T13:34:11Z · @k8s-ci-robot assigned @nasedil
+
+### 2025-02-26T14:30:36Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2685199090)
 
 I've changed verbosity for integration tests in Makefile to '-vv' and ran `make test-integration | grep "unsupported"` but output is empty.  Could it be that I search for logs in a wrong place or run the tests incorrectly?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-26T14:33:17Z
+### 2025-02-26T14:33:17Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2685211560)
 
 Maybe try to adjust log level at the framework level (eg. -3 -> -5): https://github.com/kubernetes-sigs/kueue/blob/f8015cb273f9115c34f9be32b35f7e1308c16459/test/integration/framework/framework.go#L72
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-02-26T16:50:28Z
+### 2025-02-26T16:50:28Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2685631167)
 
 Thanks @mimowo that worked.
 
@@ -75,13 +86,13 @@ For "sets.Set[sigs.k8s.io/kueue/pkg/resources.FlavorResource]" to be serializeba
 
 I've created an issue there to sync: https://github.com/kubernetes/apimachinery/issues/187
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-26T16:52:38Z
+### 2025-02-26T16:52:38Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2685637776)
 
 Ok, but until done upstream we can probably just convert the set to slice easily.
 
 EDIT: I other words I think we can just have the String function on our type which will do the custom serialization. I think logger checks on the object if its type implements the custom String.
 
-### Comment by [@nasedil](https://github.com/nasedil) — 2025-02-26T17:45:13Z
+### 2025-02-26T17:45:13Z · @nasedil commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2685771731)
 
 For example, here is a place where it's logged:
 https://github.com/kubernetes-sigs/kueue/blob/main/pkg/scheduler/preemption/preemption.go#L362 — here it unsuccessfully tries to serialize `preemptionCtx.frsNeedPreemption`
@@ -95,7 +106,7 @@ Do you suggest passing to logger something like `preemptionCtx.getFrsNeedPreempt
 > 
 > EDIT: I other words I think we can just have the String function on our type which will do the custom serialization. I think logger checks on the object if its type implements the custom String.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-02-26T17:56:14Z
+### 2025-02-26T17:56:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2685795910)
 
 > Do you suggest passing to logger something like preemptionCtx.getFrsNeedPreemptionString() which converts preemptionCtx.frsNeedPreemption to a serializable format?
 
@@ -109,7 +120,9 @@ func (s *FlavorResourceSet) String() string {
 
 would this work? I haven't tried, so it might not actually work, dunno.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-02-26T18:10:54Z
+- 2025-02-26T17:56:56Z · @nasedil referenced in kubernetes/kubernetes issue [#130452](https://github.com/kubernetes/kubernetes/issues/130452)
+
+### 2025-02-26T18:10:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4137#issuecomment-2685827392)
 
 > Thanks [@mimowo](https://github.com/mimowo) that worked.
 > 
@@ -120,3 +133,7 @@ would this work? I haven't tried, so it might not actually work, dunno.
 > I've created an issue there to sync: [kubernetes/apimachinery#187](https://github.com/kubernetes/apimachinery/issues/187)
 
 NOTE: The library issue was migrated to https://github.com/kubernetes/kubernetes/issues/130452
+
+- 2025-02-26T19:17:18Z · @nasedil referenced in PR [#4420](https://github.com/kubernetes-sigs/kueue/pull/4420)
+- 2025-03-02T19:30:54Z · @ayushpatil2122 referenced in kubernetes/kubernetes PR [#130528](https://github.com/kubernetes/kubernetes/pull/130528)
+- 2025-03-04T13:07:44Z · @k8s-ci-robot closed this (completed)

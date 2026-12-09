@@ -1,23 +1,29 @@
-# Issue #999: Integrate with cluster-autoscaler's ProvisioningRequest
-
-**Summary**: Integrate with cluster-autoscaler's ProvisioningRequest
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/999
-
-**Last updated**: 2024-01-25T16:24:32Z
-
+---
+kind: issue
+number: 999
+title: "Integrate with cluster-autoscaler's ProvisioningRequest"
+url: "https://github.com/kubernetes-sigs/kueue/issues/999"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-07-18T16:59:20Z
+updated: 2024-01-25T16:24:32Z
+closed: 2024-01-25T16:24:30Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "tenzen-y"]
+mentioned: ["alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-07-18T16:59:20Z
-- **Updated**: 2024-01-25T16:24:32Z
-- **Closed**: 2024-01-25T16:24:30Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #999: Integrate with cluster-autoscaler's ProvisioningRequest
 
 ## Description
 
@@ -39,33 +45,17 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-01-24T19:06:06Z
+- 2023-07-18T16:59:20Z · @alculquicondor labels: added `kind/feature`
+- 2024-01-24T19:06:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/999#issuecomment-1908750962)
+- 2024-01-24T19:06:08Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-01-25T16:12:57Z
+### 2024-01-25T16:12:57Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/999#issuecomment-1910527774)
 
 @alculquicondor Is this still needed? I think this already done.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-25T16:24:26Z
+### 2024-01-25T16:24:26Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/999#issuecomment-1910549641)
 
 oh yes, the PR is #1154
 
@@ -73,20 +63,5 @@ I guess we duplicated this issue here #1136
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-01-25T16:24:31Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/999#issuecomment-1910549641):
-
->oh yes, the PR is #1154
->
->I guess we duplicated this issue here #1136
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-01-25T16:24:30Z · @k8s-ci-robot closed this (completed)
+- 2024-01-25T16:24:31Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/999#issuecomment-1910549859)

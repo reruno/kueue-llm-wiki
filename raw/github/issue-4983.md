@@ -1,27 +1,31 @@
-# Issue #4983: Implement generic strings Join util
-
-**Summary**: Implement generic strings Join util
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4983
-
-**Last updated**: 2025-04-30T12:49:57Z
-
+---
+kind: issue
+number: 4983
+title: "Implement generic strings Join util"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4983"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-04-15T13:50:56Z
+updated: 2025-04-30T12:49:57Z
+closed: 2025-04-30T12:49:57Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["vladikkuzn"]
+participants: ["tenzen-y", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [5135]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-04-15T13:50:56Z
-- **Updated**: 2025-04-30T12:49:57Z
-- **Closed**: 2025-04-30T12:49:57Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@vladikkuzn](https://github.com/vladikkuzn)
-- **Comments**: 1
+# Issue #4983: Implement generic strings Join util
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -42,8 +46,16 @@ We have a lot of strings type alias and join those for messaging like:
 
 So, we want to generalize those.
 
-## Discussion
+## Timeline
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-04-17T16:30:56Z
+- 2025-04-15T13:50:56Z · @tenzen-y labels: added `kind/cleanup`
+- 2025-04-15T13:51:48Z · @tenzen-y referenced in PR [#4911](https://github.com/kubernetes-sigs/kueue/pull/4911)
+
+### 2025-04-17T16:30:56Z · @vladikkuzn commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4983#issuecomment-2813497900)
 
 /assign
+
+- 2025-04-17T16:30:58Z · @k8s-ci-robot assigned @vladikkuzn
+- 2025-04-28T13:10:38Z · @vladikkuzn referenced in PR [#5135](https://github.com/kubernetes-sigs/kueue/pull/5135)
+- 2025-04-30T12:49:57Z · @k8s-ci-robot closed this (completed)
+- 2025-07-24T19:49:47Z · @vladikkuzn referenced in kubernetes/org issue [#5731](https://github.com/kubernetes/org/issues/5731)

@@ -1,23 +1,29 @@
-# Issue #7138: Support mutating workload priority class while running without disruption
-
-**Summary**: Support mutating workload priority class while running without disruption
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7138
-
-**Last updated**: 2025-10-28T16:32:03Z
-
+---
+kind: issue
+number: 7138
+title: "Support mutating workload priority class while running without disruption"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7138"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-10-02T12:22:45Z
+updated: 2025-10-28T16:32:03Z
+closed: 2025-10-28T16:32:03Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mwielgus", "mwysokin"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7289]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-10-02T12:22:45Z
-- **Updated**: 2025-10-28T16:32:03Z
-- **Closed**: 2025-10-28T16:32:03Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #7138: Support mutating workload priority class while running without disruption
 
 ## Description
 
@@ -35,18 +41,25 @@ Once the priority is lowered we should make sure the scheduling is triggered as 
 
 Sometimes users may want change priority of a running workload. They are ok if the workload gets interrupted (preempted) by the inflow of incoming workloads, but would like to avoid preemption if not needed.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-02T12:22:56Z
+- 2025-10-02T12:22:46Z · @mimowo labels: added `kind/feature`
+
+### 2025-10-02T12:22:56Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7138#issuecomment-3360956874)
 
 cc @mwielgus @mwysokin @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-02T13:03:21Z
+### 2025-10-02T13:03:21Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7138#issuecomment-3361142622)
 
 /assign
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-02T14:07:44Z
+- 2025-10-02T13:03:23Z · @k8s-ci-robot assigned @mbobrovskyi
+
+### 2025-10-02T14:07:44Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7138#issuecomment-3361384563)
 
 I like this enhancement, which allows us to construct the budget-based workload management.
 Let's say that we have a billing and usage management system separate from Kueue.
 The external costom controllers watches the budget (billing) monitoring system, then it automatically change the WorkloadPriorityClass if the tenants use the quota with exceeding the pre-defined ones in a external Custom Resource.
+
+- 2025-10-16T08:22:49Z · @mbobrovskyi referenced in PR [#7289](https://github.com/kubernetes-sigs/kueue/pull/7289)
+- 2025-10-28T16:32:03Z · @k8s-ci-robot closed this (completed)

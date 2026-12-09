@@ -1,23 +1,29 @@
-# Issue #2483: Flaky integration test for provisioning AdmissionCheck
-
-**Summary**: Flaky integration test for provisioning AdmissionCheck
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2483
-
-**Last updated**: 2024-06-27T15:57:18Z
-
+---
+kind: issue
+number: 2483
+title: "Flaky integration test for provisioning AdmissionCheck"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2483"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-06-26T18:10:22Z
+updated: 2024-06-27T15:57:18Z
+closed: 2024-06-27T15:57:18Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["alculquicondor", "PBundyra", "trasc"]
+mentioned: ["pbundyra", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2490]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-06-26T18:10:22Z
-- **Updated**: 2024-06-27T15:57:18Z
-- **Closed**: 2024-06-27T15:57:18Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 2
+# Issue #2483: Flaky integration test for provisioning AdmissionCheck
 
 ## Description
 
@@ -60,14 +66,23 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-26T18:10:29Z
+- 2024-06-26T18:10:22Z · @alculquicondor labels: added `kind/bug`
+
+### 2024-06-26T18:10:29Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2483#issuecomment-2192343179)
 
 /assign @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-26T18:11:15Z
+- 2024-06-26T18:10:31Z · @k8s-ci-robot assigned @trasc
+
+### 2024-06-26T18:11:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2483#issuecomment-2192346982)
 
 actually
 /unassign trasc
 /assign @PBundyra
+
+- 2024-06-26T18:11:17Z · @k8s-ci-robot unassigned @trasc
+- 2024-06-26T18:11:18Z · @k8s-ci-robot assigned @PBundyra
+- 2024-06-27T12:24:27Z · @PBundyra referenced in PR [#2490](https://github.com/kubernetes-sigs/kueue/pull/2490)
+- 2024-06-27T15:57:18Z · @k8s-ci-robot closed this (completed)

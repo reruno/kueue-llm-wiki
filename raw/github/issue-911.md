@@ -1,23 +1,29 @@
-# Issue #911: Flaky E2E test: when Creating a Job With Queueing Should unsuspend a job and set nodeSelectors
-
-**Summary**: Flaky E2E test: when Creating a Job With Queueing Should unsuspend a job and set nodeSelectors
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/911
-
-**Last updated**: 2023-06-27T21:26:19Z
-
+---
+kind: issue
+number: 911
+title: "Flaky E2E test: when Creating a Job With Queueing Should unsuspend a job and set nodeSelectors"
+url: "https://github.com/kubernetes-sigs/kueue/issues/911"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-06-27T20:05:18Z
+updated: 2023-06-27T21:26:19Z
+closed: 2023-06-27T21:26:19Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["alculquicondor", "tenzen-y", "trasc"]
+mentioned: ["tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-06-27T20:05:18Z
-- **Updated**: 2023-06-27T21:26:19Z
-- **Closed**: 2023-06-27T21:26:19Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 11
+# Issue #911: Flaky E2E test: when Creating a Job With Queueing Should unsuspend a job and set nodeSelectors
 
 ## Description
 
@@ -36,21 +42,26 @@ Flaky test https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernete
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-27T20:06:06Z
+- 2023-06-27T20:05:18Z · @alculquicondor labels: added `kind/bug`
+- 2023-06-27T20:05:58Z · @alculquicondor referenced in PR [#903](https://github.com/kubernetes-sigs/kueue/pull/903)
+
+### 2023-06-27T20:06:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610142297)
 
 /assign @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-27T20:21:57Z
+- 2023-06-27T20:06:08Z · @k8s-ci-robot assigned @trasc
+
+### 2023-06-27T20:21:57Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610161490)
 
 cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-27T20:31:42Z
+### 2023-06-27T20:31:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610172282)
 
 We need to check which verification failed. `workload.IsAdmitted(createdWorkload)` vs `apimeta.IsStatusConditionTrue(createdWorkload.Status.Conditions, kueue.WorkloadFinished)`.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-27T20:36:09Z
+### 2023-06-27T20:36:09Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610176842)
 
 kueue logs:
 ```
@@ -65,7 +76,7 @@ I0626 19:01:13.242968       1 event.go:294] "Event occurred" object="e2e-rh7w4/t
 
 That's more than 30s later. I think the test just timed out.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-27T20:39:28Z
+### 2023-06-27T20:39:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610180483)
 
 > kueue logs:
 > 
@@ -83,39 +94,32 @@ That's more than 30s later. I think the test just timed out.
 
 I see. Maybe the kube-apiserver's load is heavy.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-27T20:42:39Z
+### 2023-06-27T20:42:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610183718)
 
 Ah, we didn't increase resource requests in https://github.com/kubernetes/test-infra/blob/1c382cce4cc1d6970d19294d13d9294cb999c9d6/config/jobs/kubernetes-sigs/kueue/kueue-presubmits-main.yaml#L162-L168 although we increase kind nodes from 1 to 3.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-27T20:43:40Z
+### 2023-06-27T20:43:40Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610184742)
 
 Previously, we had only a control-plan. But currently we have 3 nodes, a control-plan, and two workers.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-27T20:43:41Z
+### 2023-06-27T20:43:41Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610184751)
 
 Yes, I was going to say the same thing :)
 Let's increase that
 /assign @tenzen-y 
 /unassign @trasc
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-06-27T20:57:50Z
+- 2023-06-27T20:43:42Z · @k8s-ci-robot unassigned @trasc
+- 2023-06-27T20:43:42Z · @k8s-ci-robot assigned @tenzen-y
+- 2023-06-27T20:56:06Z · @tenzen-y referenced in kubernetes/test-infra PR [#29948](https://github.com/kubernetes/test-infra/pull/29948)
+
+### 2023-06-27T20:57:50Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610202562)
 
 I created: https://github.com/kubernetes/test-infra/pull/29948
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-06-27T21:26:15Z
+### 2023-06-27T21:26:15Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610242062)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-06-27T21:26:19Z
-
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610242062):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-06-27T21:26:19Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/911#issuecomment-1610242128)
+- 2023-06-27T21:26:19Z · @k8s-ci-robot closed this (completed)

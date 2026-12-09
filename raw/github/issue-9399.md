@@ -1,27 +1,31 @@
-# Issue #9399: Flaky test  Job with elastic jobs via workload-slices support Should mark old pending workload-slice evicted by scheduler as finished
-
-**Summary**: Flaky test  Job with elastic jobs via workload-slices support Should mark old pending workload-slice evicted by scheduler as finished
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9399
-
-**Last updated**: 2026-02-23T22:05:41Z
-
+---
+kind: issue
+number: 9399
+title: "Flaky test  Job with elastic jobs via workload-slices support Should mark old pending workload-slice evicted by scheduler as finished"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9399"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2026-02-20T15:14:16Z
+updated: 2026-02-23T22:05:41Z
+closed: 2026-02-23T22:05:40Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: ["sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2026-02-20T15:14:16Z
-- **Updated**: 2026-02-23T22:05:41Z
-- **Closed**: 2026-02-23T22:05:40Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #9399: Flaky test  Job with elastic jobs via workload-slices support Should mark old pending workload-slice evicted by scheduler as finished
 
 ## Description
-
-
 
 **Which test is flaking?**:
  Job with elastic jobs via workload-slices support Should mark old pending workload-slice evicted by scheduler as finished 
@@ -40,31 +44,21 @@ In [It] at: /home/prow/go/src/kubernetes-sigs/kueue/test/integration/singleclust
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-20T15:20:44Z
+- 2026-02-20T15:14:17Z · @mimowo labels: added `kind/bug`, `kind/flake`
+- 2026-02-20T15:20:22Z · @mimowo referenced in PR [#9331](https://github.com/kubernetes-sigs/kueue/pull/9331)
+
+### 2026-02-20T15:20:44Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9399#issuecomment-3935560438)
 
 Oh I think this is fixed on the main branch by: https://github.com/kubernetes-sigs/kueue/pull/9331
 cc @sohankunkerkar , cherrypicking
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-02-23T22:05:35Z
+### 2026-02-23T22:05:35Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9399#issuecomment-3947586022)
 
 https://github.com/kubernetes-sigs/kueue/pull/9400 and https://github.com/kubernetes-sigs/kueue/pull/9401 are merged.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-02-23T22:05:41Z
-
-@sohankunkerkar: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/9399#issuecomment-3947586022):
-
->https://github.com/kubernetes-sigs/kueue/pull/9400 and https://github.com/kubernetes-sigs/kueue/pull/9401 are merged.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-02-23T22:05:40Z · @k8s-ci-robot closed this (completed)
+- 2026-02-23T22:05:41Z · @k8s-ci-robot (bot): @sohankunkerkar: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/9399#issuecomment-3947586400)

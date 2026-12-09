@@ -1,27 +1,31 @@
-# Issue #3196: Running `make test`  on MacOS Sonoma with golang go1.22.5 errors with `has malformed LC_DYSYMTAB` error
-
-**Summary**: Running `make test`  on MacOS Sonoma with golang go1.22.5 errors with `has malformed LC_DYSYMTAB` error
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3196
-
-**Last updated**: 2024-10-09T11:12:26Z
-
+---
+kind: issue
+number: 3196
+title: "Running `make test`  on MacOS Sonoma with golang go1.22.5 errors with `has malformed LC_DYSYMTAB` error"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3196"
+state: closed
+state_reason: completed
+author: akram
+author_association: MEMBER
+created: 2024-10-07T21:24:24Z
+updated: 2024-10-09T11:12:26Z
+closed: 2024-10-09T11:12:26Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["akram", "IrvingMg", "mbobrovskyi"]
+mentioned: ["akram", "irvingmg"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3202]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@akram](https://github.com/akram)
-- **Created**: 2024-10-07T21:24:24Z
-- **Updated**: 2024-10-09T11:12:26Z
-- **Closed**: 2024-10-09T11:12:26Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 5
+# Issue #3196: Running `make test`  on MacOS Sonoma with golang go1.22.5 errors with `has malformed LC_DYSYMTAB` error
 
 ## Description
-
-
 
 **What happened**:
 run `make test` it will crash with the following error:
@@ -51,9 +55,11 @@ run `make test`
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@akram](https://github.com/akram) — 2024-10-07T21:26:21Z
+- 2024-10-07T21:24:24Z · @akram labels: added `kind/bug`
+
+### 2024-10-07T21:26:21Z · @akram commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3196#issuecomment-2397929304)
 
 Setting GOFLAGS to the following value make it run properly.
 
@@ -61,10 +67,9 @@ Setting GOFLAGS to the following value make it run properly.
 GOFLAGS=-ldflags=-extldflags=-Wl,-ld_classic make test
 ``` 
 
-
 seen on the following issue: https://github.com/golang/go/issues/61229#issuecomment-1952798326
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-10-08T00:10:19Z
+### 2024-10-08T00:10:19Z · @IrvingMg commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3196#issuecomment-2398244510)
 
 As mentioned in https://github.com/golang/go/issues/61229#issue-1793742809 as well, those are **just warnings, not errors**. Therefore,  even if you see those messages in Kueue, they are not crashing the tests.
 
@@ -73,7 +78,7 @@ As mentioned in https://github.com/golang/go/issues/61229#issue-1793742809 as we
 > 
 > See [#61229 (comment)](https://github.com/golang/go/issues/61229#issuecomment-1988965927) for more notes about `malformed LC_DYSYMTAB` warning. Thanks.
 
-### Comment by [@akram](https://github.com/akram) — 2024-10-08T12:40:09Z
+### 2024-10-08T12:40:09Z · @akram commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3196#issuecomment-2399735832)
 
 thanks @IrvingMg 
 
@@ -88,7 +93,6 @@ ld: warning: '/private/var/folders/36/kbjrd7bn4cbgz8dpt50n5k5w0000gp/T/go-link-2
 DONE 1585 tests, 4 errors in 50.377s
 ```
 where, if I run the case with the mentioned parameters they will run without any erro
-
 
 ```
 (base) akram@wadez-m1 kueue % GOFLAGS=-ldflags=-extldflags=-Wl,-ld_classic make test
@@ -107,7 +111,9 @@ where, if I run the case with the mentioned parameters they will run without any
 DONE 1585 tests in 22.354s
 ```
 
-### Comment by [@IrvingMg](https://github.com/IrvingMg) — 2024-10-08T17:25:21Z
+- 2024-10-08T12:42:25Z · @akram changed the title from "Running `make test` crashes on MacOS Sonoma with golang go1.22.5"
+
+### 2024-10-08T17:25:21Z · @IrvingMg commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3196#issuecomment-2400432450)
 
 @akram Yes,  the `malformed LC_DYSYMTAB` warning has been discussed by Go team https://github.com/golang/go/issues/61229#issuecomment-1988965927 as well. 
 
@@ -129,6 +135,12 @@ DONE 1585 tests in 22.354s
 
 So, as this is a non-issue, I wouldn't consider it as a Kueue bug.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-10-09T09:49:52Z
+- 2024-10-09T08:47:34Z · @mbobrovskyi referenced in PR [#3202](https://github.com/kubernetes-sigs/kueue/pull/3202)
+
+### 2024-10-09T09:49:52Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3196#issuecomment-2401857405)
 
 /assign
+
+- 2024-10-09T09:49:54Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-10-09T11:12:26Z · @k8s-ci-robot closed this (completed)
+- 2025-03-07T20:11:53Z · @tenzen-y referenced in PR [#4523](https://github.com/kubernetes-sigs/kueue/pull/4523)

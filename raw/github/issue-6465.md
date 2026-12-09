@@ -1,23 +1,29 @@
-# Issue #6465: [Cohort] Consider deprecating implicit Cohorts
-
-**Summary**: [Cohort] Consider deprecating implicit Cohorts
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6465
-
-**Last updated**: 2026-01-02T16:33:20Z
-
+---
+kind: issue
+number: 6465
+title: "[Cohort] Consider deprecating implicit Cohorts"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6465"
+state: closed
+state_reason: not_planned
+author: gabesaba
+author_association: MEMBER
+created: 2025-08-05T10:12:00Z
+updated: 2026-01-02T16:33:20Z
+closed: 2026-01-02T16:33:19Z
+labels: ["kind/cleanup", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["gabesaba", "mimowo", "tenzen-y"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (not_planned)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2025-08-05T10:12:00Z
-- **Updated**: 2026-01-02T16:33:20Z
-- **Closed**: 2026-01-02T16:33:19Z
-- **Labels**: `kind/cleanup`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #6465: [Cohort] Consider deprecating implicit Cohorts
 
 ## Description
 
@@ -30,16 +36,19 @@ https://github.com/kubernetes-sigs/kueue/pull/6379#discussion_r2250426506
 e.g. complexity introduced in code:
 https://github.com/kubernetes-sigs/kueue/blob/22e4502335b0116300b3dcc63d237cf8b7ac759a/pkg/hierarchy/manager.go#L117-L136
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-05T11:01:28Z
+- 2025-08-05T10:12:01Z · @gabesaba labels: added `kind/cleanup`
+- 2025-08-05T10:29:01Z · @gabesaba referenced in PR [#6379](https://github.com/kubernetes-sigs/kueue/pull/6379)
+
+### 2025-08-05T11:01:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3154727731)
 
 Basically, LGTM
 The point is how to provide the migration.
 
 We might need to remove the implicit Cohort in the v1beta2 since ClusterQueue cohort specification is already a long-running one, which means ClusterQueue v1beta1 still supports implicit Cohort.
 
-### Comment by [@gabesaba](https://github.com/gabesaba) — 2025-08-05T11:16:02Z
+### 2025-08-05T11:16:02Z · @gabesaba commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3154775133)
 
 > Basically, LGTM The point is how to provide the migration.
 > 
@@ -47,7 +56,7 @@ We might need to remove the implicit Cohort in the v1beta2 since ClusterQueue co
 
 Could we have that as part of ClusterQueue/Cohort webhook to create an empty Cohort during the migration phase?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-05T14:40:02Z
+### 2025-08-05T14:40:02Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3155509832)
 
 It is probably better to use controller rather than webhook. 
 
@@ -57,97 +66,15 @@ Still:
 
 TBH, I think it is not too bad to live with the design as is, but I'm open to be convinced otherwise if we somehow solve the above
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-05T14:58:37Z
+### 2025-08-05T14:58:37Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3155575176)
 
 In my experience, manifests are typycally managed by any automation system like GitOps or in-house controllers.
 If we automatically create Cohort, there are some drawbacks. I can imagine the automated Cohort will go outdated soon, then uncontrollable situation.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-11-03T15:14:31Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-12-03T16:04:27Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-02T16:33:14Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
-
-This bot triages issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Reopen this issue with `/reopen`
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/close not-planned
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-02T16:33:20Z
-
-@k8s-triage-robot: Closing this issue, marking it as "Not Planned".
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3705735408):
-
->The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.
->
->This bot triages issues according to the following rules:
->- After 90d of inactivity, `lifecycle/stale` is applied
->- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
->- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
->
->You can:
->- Reopen this issue with `/reopen`
->- Mark this issue as fresh with `/remove-lifecycle rotten`
->- Offer to help out with [Issue Triage][1]
->
->Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
->
->/close not-planned
->
->[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-11-03T15:14:31Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3481053818)
+- 2025-11-03T15:14:33Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-12-03T16:04:27Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3607591116)
+- 2025-12-03T16:04:31Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-01-02T16:33:14Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3705735408)
+- 2026-01-02T16:33:20Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/6465#issuecomment-3705735565)
+- 2026-01-02T16:33:20Z · @k8s-ci-robot closed this (not_planned)

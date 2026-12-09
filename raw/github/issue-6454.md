@@ -1,23 +1,29 @@
-# Issue #6454: Support ElasticJobsViaWorkloadSlices for RayClusters
-
-**Summary**: Support ElasticJobsViaWorkloadSlices for RayClusters
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6454
-
-**Last updated**: 2025-09-04T14:25:19Z
-
+---
+kind: issue
+number: 6454
+title: "Support ElasticJobsViaWorkloadSlices for RayClusters"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6454"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-08-05T06:35:48Z
+updated: 2025-09-04T14:25:19Z
+closed: 2025-09-04T14:25:19Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["VassilisVassiliadis"]
+participants: ["mimowo", "tenzen-y", "VassilisVassiliadis"]
+mentioned: ["ichekrygin", "mwysokin", "tenzen-y", "vassilisvassiliadis"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [6662]
+reactions: 1
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-08-05T06:35:48Z
-- **Updated**: 2025-09-04T14:25:19Z
-- **Closed**: 2025-09-04T14:25:19Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@VassilisVassiliadis](https://github.com/VassilisVassiliadis)
-- **Comments**: 7
+# Issue #6454: Support ElasticJobsViaWorkloadSlices for RayClusters
 
 ## Description
 
@@ -29,51 +35,44 @@ I would like to add the support for ElasticJobs for RayClusters.
 
 We have users requesting that feature as RayClusters are often long-living and may be handling varying load over time.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-08-05T06:36:03Z
+- 2025-08-05T06:35:48Z · @mimowo labels: added `kind/feature`
+
+### 2025-08-05T06:36:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3153690533)
 
 cc @ichekrygin @mwysokin @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T09:44:46Z
+- 2025-08-08T07:24:32Z · @mimowo referenced in issue [#6498](https://github.com/kubernetes-sigs/kueue/issues/6498)
+
+### 2025-08-26T09:44:46Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3223440691)
 
 /assign @VassilisVassiliadis
 
 @VassilisVassiliadis This is a tracking issue.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-08-26T09:44:49Z
+- 2025-08-26T09:44:49Z · @k8s-ci-robot (bot): @tenzen-y: GitHub didn't allow me to assign the following users: VassilisVassiliadis. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have co… · [link](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3223440857)
 
-@tenzen-y: GitHub didn't allow me to assign the following users: VassilisVassiliadis.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3223440691):
-
->/assign @VassilisVassiliadis
->
->@VassilisVassiliadis This is a tracking issue.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T09:45:17Z
+### 2025-08-26T09:45:17Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3223442298)
 
 @VassilisVassiliadis Could you leave a comment with `/assign @VassilisVassiliadis`?
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-08-26T09:45:56Z
+### 2025-08-26T09:45:56Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3223444569)
 
 /assign @VassilisVassiliadis
 
-### Comment by [@VassilisVassiliadis](https://github.com/VassilisVassiliadis) — 2025-08-26T09:47:18Z
+- 2025-08-26T09:45:58Z · @k8s-ci-robot assigned @VassilisVassiliadis
+
+### 2025-08-26T09:47:18Z · @VassilisVassiliadis commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3223449269)
 
 I didn't spot this issue when I opened my PR the other day, sorry about that. I'm going to link it to this issue now.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-08-26T09:49:21Z
+- 2025-08-26T09:48:03Z · @VassilisVassiliadis referenced in PR [#6662](https://github.com/kubernetes-sigs/kueue/pull/6662)
+
+### 2025-08-26T09:49:21Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6454#issuecomment-3223455993)
 
 > I didn't spot this issue when I opened my PR the other day, sorry about that. I'm going to link it to this issue now.
 
 Don't say sorry, thank you for your work!
+
+- 2025-09-04T14:25:19Z · @k8s-ci-robot closed this (completed)

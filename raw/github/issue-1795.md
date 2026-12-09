@@ -1,27 +1,31 @@
-# Issue #1795: Address all the disabled warnings given by shell check
-
-**Summary**: Address all the disabled warnings given by shell check
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1795
-
-**Last updated**: 2024-08-05T16:36:34Z
-
+---
+kind: issue
+number: 1795
+title: "Address all the disabled warnings given by shell check"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1795"
+state: closed
+state_reason: completed
+author: "Vandit1604"
+author_association: CONTRIBUTOR
+created: 2024-03-04T17:04:56Z
+updated: 2024-08-05T16:36:34Z
+closed: 2024-08-05T16:36:32Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["Vandit1604"]
+participants: ["tenzen-y", "Vandit1604"]
+mentioned: ["tenzen-y", "vandit1604"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 14
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@Vandit1604](https://github.com/Vandit1604)
-- **Created**: 2024-03-04T17:04:56Z
-- **Updated**: 2024-08-05T16:36:34Z
-- **Closed**: 2024-08-05T16:36:32Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@Vandit1604](https://github.com/Vandit1604)
-- **Comments**: 14
+# Issue #1795: Address all the disabled warnings given by shell check
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 In https://github.com/kubernetes-sigs/kueue/pull/1552, We added shell check to the repository. Currently, we are ignoring a lot of shell check warnings.
@@ -42,47 +46,37 @@ The goals of Shell Check and addressing all the warnings are:
 
 - To point out subtle caveats, corner cases and pitfalls that may cause an advanced user's otherwise working script to fail under future circumstances.
 
-## Discussion
+## Timeline
 
-### Comment by [@Vandit1604](https://github.com/Vandit1604) — 2024-03-04T17:05:35Z
+- 2024-03-04T17:04:56Z · @Vandit1604 labels: added `kind/cleanup`
+
+### 2024-03-04T17:05:35Z · @Vandit1604 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-1977062794)
 
 /assign
 
-### Comment by [@Vandit1604](https://github.com/Vandit1604) — 2024-03-04T18:08:09Z
+- 2024-03-04T17:05:38Z · @k8s-ci-robot assigned @Vandit1604
+- 2024-03-04T17:06:19Z · @Vandit1604 referenced in PR [#1552](https://github.com/kubernetes-sigs/kueue/pull/1552)
+
+### 2024-03-04T18:08:09Z · @Vandit1604 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-1977172832)
 
 https://github.com/kubernetes-sigs/kueue/pull/1552#issuecomment-1976589359 
 
 Leaving this here so I don't forget this.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-06-06T23:36:31Z
+- 2024-06-06T23:36:31Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2153568163)
+- 2024-06-06T23:36:33Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-07T06:58:42Z
+### 2024-06-07T06:58:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2154214078)
 
 /remove-lifecycle stale
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-07T06:58:53Z
+- 2024-06-07T06:58:44Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-06-07T06:58:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2154214312)
 
 @Vandit1604 Still working on this?
 
-### Comment by [@Vandit1604](https://github.com/Vandit1604) — 2024-06-07T11:07:05Z
+### 2024-06-07T11:07:05Z · @Vandit1604 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2154612317)
 
 Hi @tenzen-y 
 Most of the disabled errors and warnings are already solved and taken care of, see https://github.com/kubernetes-sigs/kueue/pull/1840#discussion_r1542880280
@@ -118,7 +112,7 @@ disable=SC2046
 I checked and disabled all of these and ran `make shell-lint` and there were no errors 🎆 
 should I go ahead and remove the [configuration where we are disabling them](https://github.com/kubernetes-sigs/kueue/blob/main/.shellcheckrc#L9-L31) in shell check?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-12T12:12:39Z
+### 2024-06-12T12:12:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2162855350)
 
 > Hi @tenzen-y Most of the disabled errors and warnings are already solved and taken care of, see [#1840 (comment)](https://github.com/kubernetes-sigs/kueue/pull/1840#discussion_r1542880280)
 > 
@@ -155,45 +149,36 @@ should I go ahead and remove the [configuration where we are disabling them](htt
 Oh, thank you for investigating it!
 Yeah, could you open PR to disable ignoring settings?
 
-### Comment by [@Vandit1604](https://github.com/Vandit1604) — 2024-06-13T18:47:23Z
+### 2024-06-13T18:47:23Z · @Vandit1604 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2166544308)
 
 Sure [Done: #2410] @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-13T20:10:53Z
+- 2024-06-13T18:56:31Z · @Vandit1604 referenced in PR [#2410](https://github.com/kubernetes-sigs/kueue/pull/2410)
+
+### 2024-06-13T20:10:53Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2166681025)
 
 Uhm, I'm suspecting that the shellcheck doesn't work fine in this repository since I can see some lint errors once I manually perform the shellcheck against https://github.com/kubernetes-sigs/kueue/blob/main/hack/multikueue-e2e-test.sh in the https://www.shellcheck.net/.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-06-13T20:13:52Z
+### 2024-06-13T20:13:52Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2166685223)
 
 @Vandit1604 could you investigate the reason why shellcheck doesn't work fine?
 
-### Comment by [@Vandit1604](https://github.com/Vandit1604) — 2024-06-15T16:23:33Z
+### 2024-06-15T16:23:33Z · @Vandit1604 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2170140079)
 
 @tenzen-y here, `scripts_to_check`  variable was holding only 1 file https://github.com/kubernetes-sigs/kueue/blob/main/hack/verify-shellcheck.sh#L24 because it was not an array and shell check was running only over it on single file. That's why it was not working.
 
 I have pushed the changes in https://github.com/kubernetes-sigs/kueue/pull/2410 to fix it.
 
-### Comment by [@Vandit1604](https://github.com/Vandit1604) — 2024-06-16T10:47:43Z
+### 2024-06-16T10:47:43Z · @Vandit1604 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2171429197)
 
 I have updated the PR to only solve shellcheck not working. Addressing all shellcheck disabled warnings will be done in another seperate PR.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-05T16:36:28Z
+- 2024-08-05T16:36:14Z · @tenzen-y referenced in PR [#2763](https://github.com/kubernetes-sigs/kueue/pull/2763)
+
+### 2024-08-05T16:36:28Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2269476406)
 
 Resolved by https://github.com/kubernetes-sigs/kueue/pull/2763
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-08-05T16:36:32Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2269476406):
-
->Resolved by https://github.com/kubernetes-sigs/kueue/pull/2763
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-08-05T16:36:32Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1795#issuecomment-2269476554)
+- 2024-08-05T16:36:32Z · @k8s-ci-robot closed this (completed)

@@ -1,23 +1,29 @@
-# Issue #2691: JobSet fails to suspend if nodeSelectors are added on admission
-
-**Summary**: JobSet fails to suspend if nodeSelectors are added on admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2691
-
-**Last updated**: 2024-10-24T06:52:03Z
-
+---
+kind: issue
+number: 2691
+title: "JobSet fails to suspend if nodeSelectors are added on admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2691"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-07-25T08:14:03Z
+updated: 2024-10-24T06:52:03Z
+closed: 2024-10-24T06:52:01Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-07-25T08:14:03Z
-- **Updated**: 2024-10-24T06:52:03Z
-- **Closed**: 2024-10-24T06:52:01Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 12
+# Issue #2691: JobSet fails to suspend if nodeSelectors are added on admission
 
 ## Description
 
@@ -137,21 +143,28 @@ suspend first, then restore the PodTemplate, but I prefer to avoid it. This is s
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-25T08:14:14Z
+- 2024-07-25T08:14:03Z · @mimowo labels: added `kind/bug`
+
+### 2024-07-25T08:14:14Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2249731355)
 
 /assign
 /cc @tenzen-y
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-25T11:05:25Z
+- 2024-07-25T08:14:16Z · @k8s-ci-robot assigned @mimowo
+- 2024-07-25T08:14:43Z · @mimowo referenced in kubernetes-sigs/jobset issue [#624](https://github.com/kubernetes-sigs/jobset/issues/624)
+- 2024-07-25T08:19:13Z · @mimowo referenced in kubernetes-sigs/jobset PR [#625](https://github.com/kubernetes-sigs/jobset/pull/625)
+- 2024-07-25T08:23:33Z · @mimowo referenced in kubernetes-sigs/jobset PR [#623](https://github.com/kubernetes-sigs/jobset/pull/623)
+
+### 2024-07-25T11:05:25Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2250063163)
 
 I think that this is a little big deal for the GPU workload since some users inject the tolerations for the GPU Node via resourceFlavor.
 
 By this limitation, we can not preempt or deactivate the Jobs with tolerations inserted by the ResourceFlavor, right?
 If so, https://github.com/kubernetes/kubernetes/issues/113221 is a higher priority for the Kueue.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-25T11:20:48Z
+### 2024-07-25T11:20:48Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2250088650)
 
 > By this limitation, we can not preempt or deactivate the Jobs with tolerations inserted by the ResourceFlavor, right?
 If so, https://github.com/kubernetes/kubernetes/issues/113221 is a higher priority for the Kueue.
@@ -163,11 +176,11 @@ To workaround this problem we have implemented a custom stop in Kueue, which tak
 
 So, while it is not very performant it works. So it is a high priority, but I would not call it urgent. We could follow a similar pattern for JobSet (one request to suspend, and one to restore PodTemplate), but I hope we can fix it in JobSet itself.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-25T11:22:48Z
+### 2024-07-25T11:22:48Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2250091813)
 
 I think it didn't surface until now because JobSet is mostly used with DWS ProvisioningRequests, where the quota is set very high, so evictions are rare.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-25T11:31:13Z
+### 2024-07-25T11:31:13Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2250108045)
 
 > > By this limitation, we can not preempt or deactivate the Jobs with tolerations inserted by the ResourceFlavor, right?
 > > If so, [kubernetes/kubernetes#113221](https://github.com/kubernetes/kubernetes/issues/113221) is a higher priority for the Kueue.
@@ -182,20 +195,20 @@ I think it didn't surface until now because JobSet is mostly used with DWS Provi
 
 Yeah, that is the reason why we introduced the `JobWithCustomStop` interface...
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-25T11:35:38Z
+### 2024-07-25T11:35:38Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2250115059)
 
 > So, while it is not very performant it works. So it is a high priority, but I would not call it urgent. We could follow a similar pattern for JobSet (one request to suspend, and one to restore PodTemplate), but I hope we can fix it in JobSet itself.
 
 One thing is preemption or deactivation throughput, this 3 step stop mechanism obviously would bring us lower throughput preemption.
 I guess that this may be a little bit of a deal in the big cluster. But, I'm not sure if this could be one of the use cases of https://github.com/kubernetes/kubernetes/issues/113221.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-25T11:41:27Z
+### 2024-07-25T11:41:27Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2250124195)
 
 IIUC https://github.com/kubernetes/kubernetes/issues/113221 is about it - to give us an "official" API to do what we do in Kueue. The fact that Kueue sets `status.startTime=nil` is hacky - external controllers should not mutate Status of objects managed by another controller, in principle. 
 
 I think the idea "We could implement mutable scheduling directives after suspension if we set .status.startTime to nil when when we are confident that there all the running pods are at least terminating. " is that `.status.startTime` is set to nil by the k8s Job controller, not an external controller.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-07-25T11:50:31Z
+### 2024-07-25T11:50:31Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2250138971)
 
 > IIUC [kubernetes/kubernetes#113221](https://github.com/kubernetes/kubernetes/issues/113221) is about it - to give us an "official" API to do what we do in Kueue. The fact that Kueue sets `status.startTime=nil` is hacky - external controllers should not mutate Status of objects managed by another controller, in principle.
 > 
@@ -204,46 +217,19 @@ I think the idea "We could implement mutable scheduling directives after suspens
 I agree with you. Additionally, nice to have verifications if the `.status.active` and `.status.terminating` are 0.
 Anyway, if we can discuss this in the sig-apps or wg-batch meeting for the next kubernetes release iteration, it sounds attractive.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-10-23T16:55:47Z
+- 2024-10-23T16:55:47Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2432853984)
+- 2024-10-23T16:55:49Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-23T20:24:23Z
+### 2024-10-23T20:24:23Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2433368342)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-24T06:51:57Z
+- 2024-10-23T20:24:25Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-10-24T06:51:57Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2434443801)
 
 I think this is already addressed by the fix in JobSet: https://github.com/kubernetes-sigs/jobset/pull/644, followed up by the merge of e2e test in Kueue: https://github.com/kubernetes-sigs/kueue/pull/2700 (the e2e test covers to the scenario in the issue). 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-10-24T06:52:02Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2434443801):
-
->I think this is already addressed by the fix in JobSet: https://github.com/kubernetes-sigs/jobset/pull/644, followed up by the merge of e2e test in Kueue: https://github.com/kubernetes-sigs/kueue/pull/2700 (the e2e test covers to the scenario in the issue). 
->/close 
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-10-24T06:52:01Z · @k8s-ci-robot closed this (completed)
+- 2024-10-24T06:52:02Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2691#issuecomment-2434443945)

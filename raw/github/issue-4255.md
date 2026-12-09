@@ -1,27 +1,31 @@
-# Issue #4255: [TAS] Remove the TASProfileMostFreeCapacity FG or replace with API configuration
-
-**Summary**: [TAS] Remove the TASProfileMostFreeCapacity FG or replace with API configuration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4255
-
-**Last updated**: 2026-01-29T15:14:21Z
-
+---
+kind: issue
+number: 4255
+title: "[TAS] Remove the TASProfileMostFreeCapacity FG or replace with API configuration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4255"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-02-13T16:46:49Z
+updated: 2026-01-29T15:14:21Z
+closed: 2026-01-29T15:14:05Z
+labels: ["kind/feature", "lifecycle/stale"]
+milestone: null
+assignees: []
+participants: ["mbobrovskyi", "mimowo", "PBundyra"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 1
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-02-13T16:46:49Z
-- **Updated**: 2026-01-29T15:14:21Z
-- **Closed**: 2026-01-29T15:14:05Z
-- **Labels**: `kind/feature`, `lifecycle/stale`
-- **Assignees**: _none_
-- **Comments**: 8
+# Issue #4255: [TAS] Remove the TASProfileMostFreeCapacity FG or replace with API configuration
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Since we introduced `BestFit` algorithm to TAS, we decided to deprecate `MostFreeCapacity`/`LeastFreeCapacity' algorithms, see (KEP)[https://github.com/kubernetes-sigs/kueue/pull/4542/files]
@@ -42,98 +46,41 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-05-14T17:32:24Z
+- 2025-02-13T16:46:49Z · @PBundyra labels: added `kind/feature`
+- 2025-05-14T17:32:24Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-2881016577)
+- 2025-05-14T17:32:26Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2025-05-15T10:53:34Z · @PBundyra changed the title from "[TAS] Remove `LeastAllocatedTAS` feature gate"
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-05-15T10:55:32Z
+### 2025-05-15T10:55:32Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-2883402149)
 
 /remove-lifecycle stale
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-07-28T09:49:25Z
+- 2025-05-15T10:55:34Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2025-07-28T09:49:25Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-3126436461)
 
 /retitle [TAS] Remove the TASProfileMostFreeCapacity FG or replace with API configuration
 
 Since the mode MostFreeCapacity is gone anyway in 0.13: https://github.com/kubernetes-sigs/kueue/pull/5536
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2025-10-26T09:50:33Z
+- 2025-07-28T09:49:27Z · @k8s-ci-robot changed the title from "[TAS] Remove `MostFreeCapacity`/`LeastFreeCapacity` algorithms"
+- 2025-10-26T09:50:33Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-3448294091)
+- 2025-10-26T09:50:36Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-26T11:05:28Z
+### 2025-10-26T11:05:28Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-3448423290)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-01-24T11:16:39Z
+- 2025-10-26T11:05:31Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2026-01-24T11:16:39Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-3794485627)
+- 2026-01-24T11:16:42Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-01-29T15:14:00Z
+### 2026-01-29T15:14:00Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-3818324854)
 
 /close
 Lets handle as part of https://github.com/kubernetes-sigs/kueue/issues/8855
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2026-01-29T15:14:06Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-3818324854):
-
->/close
->This is part of https://github.com/kubernetes-sigs/kueue/issues/8855
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2026-01-29T15:14:05Z · @k8s-ci-robot closed this (completed)
+- 2026-01-29T15:14:06Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4255#issuecomment-3818325365)

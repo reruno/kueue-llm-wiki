@@ -1,23 +1,29 @@
-# Issue #1568: Admitted RayJobs remain in pending state when `manageJobsWithoutQueueName` is true
-
-**Summary**: Admitted RayJobs remain in pending state when `manageJobsWithoutQueueName` is true
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1568
-
-**Last updated**: 2024-12-17T08:57:57Z
-
+---
+kind: issue
+number: 1568
+title: "Admitted RayJobs remain in pending state when `manageJobsWithoutQueueName` is true"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1568"
+state: closed
+state_reason: completed
+author: astefanutti
+author_association: MEMBER
+created: 2024-01-11T11:21:46Z
+updated: 2024-12-17T08:57:57Z
+closed: 2024-12-17T08:57:37Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["kaisoz"]
+participants: ["andrewsykim", "astefanutti", "dgrove-oss", "kaisoz", "mimowo", "tenzen-y"]
+mentioned: ["andrewsykim", "dgrove-oss", "kaisoz"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 15
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@astefanutti](https://github.com/astefanutti)
-- **Created**: 2024-01-11T11:21:46Z
-- **Updated**: 2024-12-17T08:57:57Z
-- **Closed**: 2024-12-17T08:57:37Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@kaisoz](https://github.com/kaisoz)
-- **Comments**: 15
+# Issue #1568: Admitted RayJobs remain in pending state when `manageJobsWithoutQueueName` is true
 
 ## Description
 
@@ -44,124 +50,65 @@ Relates to #1434.
 - Kubernetes version (use `kubectl version`): v1.25.3
 - Kueue version (use `git describe --tags --dirty --always`): v0.6.0-devel-146-ged81667f-dirty
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-10T11:30:05Z
+- 2024-01-11T11:21:47Z · @astefanutti labels: added `kind/bug`
+- 2024-01-18T14:25:01Z · @astefanutti referenced in PR [#1520](https://github.com/kubernetes-sigs/kueue/pull/1520)
+- 2024-04-10T11:30:05Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2047285343)
+- 2024-04-10T11:30:07Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-04-10T12:48:24Z
+### 2024-04-10T12:48:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2047452449)
 
 /remove-lifecycle stale
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-07-09T13:40:46Z
+- 2024-04-10T12:48:26Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-07-09T13:40:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2217778703)
+- 2024-07-09T13:40:48Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-08-08T14:03:46Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2275917232)
+- 2024-08-08T14:03:49Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-08-08T14:03:46Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-08-14T16:22:54Z
+### 2024-08-14T16:22:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2289238085)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-11-12T16:52:02Z
+- 2024-08-14T16:22:56Z · @k8s-ci-robot labels: removed `lifecycle/rotten`
+- 2024-11-12T16:52:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2471063319)
+- 2024-11-12T16:52:04Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-12T14:38:04Z
+### 2024-12-12T14:38:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2539135246)
 
 I'm wondering if this is more related to https://github.com/kubernetes-sigs/kueue/issues/1434 or to the child-owner management. I think there has been numerous changes in Kueue to the child-parent management so would be good to re-test e2e if this remains a problem.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-12T14:39:31Z
+### 2024-12-12T14:39:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2539138893)
 
 cc @dgrove-oss @andrewsykim who recently worked on related aspects of the problem.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-12T14:40:36Z
+### 2024-12-12T14:40:36Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2539141363)
 
 /remove-lifecycle stale 
 The issue is looking for a contributor to re-test it e2e
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2024-12-12T14:52:23Z
+- 2024-12-12T14:40:38Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+
+### 2024-12-12T14:52:23Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2539175302)
 
 /assign
 
 I can take care of this, but if any other contributor also wants to have a look is more than fine for me 😊
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2024-12-12T21:50:57Z
+- 2024-12-12T14:52:25Z · @k8s-ci-robot assigned @kaisoz
+
+### 2024-12-12T21:50:57Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2540082846)
 
 Assuming kuberay links the RayJob and the RayCluster via a controller ref, then I agree this should work now.
 
-### Comment by [@andrewsykim](https://github.com/andrewsykim) — 2024-12-12T23:38:56Z
+### 2024-12-12T23:38:56Z · @andrewsykim commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2540222610)
 
 The submitter Job, that runs "ray job submit" may not be accounted for. But a reasonable workaround is adding labels to map that submitter Job to a specific local queue
 
-### Comment by [@kaisoz](https://github.com/kaisoz) — 2024-12-17T08:41:53Z
+- 2024-12-13T07:34:42Z · @mimowo referenced in issue [#3829](https://github.com/kubernetes-sigs/kueue/issues/3829)
+
+### 2024-12-17T08:41:53Z · @kaisoz commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2547821095)
 
 I've tested this on both `main` and `v0.9.1` and I can confirm that this works now. For each version I've:
 
@@ -246,22 +193,10 @@ Events:
   Normal  SuccessfulCreate  8s    job-controller  Created pod: rayjob-sample-fg7zv
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-17T08:57:32Z
+### 2024-12-17T08:57:32Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2547854257)
 
 sgtm, thank you for testing @kaisoz . Still the automated sanity tests for Ray will be useful: https://github.com/kubernetes-sigs/kueue/issues/3829
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-17T08:57:37Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2547854257):
-
->sgtm, thank you for testing @kaisoz .
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-12-17T08:57:37Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1568#issuecomment-2547854469)
+- 2024-12-17T08:57:37Z · @k8s-ci-robot closed this (completed)

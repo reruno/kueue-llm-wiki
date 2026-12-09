@@ -1,30 +1,34 @@
-# Issue #3670: Release v0.9.2
-
-**Summary**: Release v0.9.2
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3670
-
-**Last updated**: 2024-12-16T13:15:42Z
-
+---
+kind: issue
+number: 3670
+title: "Release v0.9.2"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3670"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2024-11-27T15:42:50Z
+updated: 2024-12-16T13:15:42Z
+closed: 2024-12-16T13:15:40Z
+labels: []
+milestone: null
+assignees: ["mimowo", "tenzen-y"]
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 8
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2024-11-27T15:42:50Z
-- **Updated**: 2024-12-16T13:15:42Z
-- **Closed**: 2024-12-16T13:15:40Z
-- **Labels**: _none_
-- **Assignees**: [@mimowo](https://github.com/mimowo), [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 8
+# Issue #3670: Release v0.9.2
 
 ## Description
 
-## Release Checklist
-<!--
-Please do not remove items from the checklist
--->
+#### Release Checklist
+
 - [x] [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/main/OWNERS) must LGTM the release proposal.
   At least two for minor or major releases. At least one for a patch release.
 - [x] Verify that the changelog in this issue and the CHANGELOG folder is up-to-date
@@ -81,12 +85,11 @@ Please do not remove items from the checklist
         `DEVEL=v0.$(($MAJ+1)).0-devel; git tag $DEVEL main && git push $DEVEL`
         This ensures that the devel builds on the `main` branch will have a meaningful version number.
   - [ ] Create a milestone for the next minor release and update prow to set it automatically for new PRs:
-        <!-- example https://github.com/kubernetes/test-infra/pull/30222 -->
+        
   - [ ] Create the presubmits jobs for the next patch release:
-        <!-- example https://github.com/kubernetes/test-infra/pull/33107 -->
+        
 
-
-## Changelog
+#### Changelog
 
 ```markdown
 ## Changes by Kind
@@ -118,33 +121,40 @@ Please do not remove items from the checklist
 - Replace deprecated gcr.io/kubebuilder/kube-rbac-proxy with registry.k8s.io/kubebuilder/kube-rbac-proxy. (#3749, @mbobrovskyi)
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-27T15:43:33Z
+- 2024-11-27T15:42:51Z · @tenzen-y assigned @mimowo
+- 2024-11-27T15:42:51Z · @tenzen-y assigned @tenzen-y
+
+### 2024-11-27T15:43:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2504199963)
 
 This will be released as a patch version for December.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-27T15:43:39Z
+### 2024-11-27T15:43:39Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2504200232)
 
 cc: @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-27T16:16:15Z
+### 2024-11-27T16:16:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2504278908)
 
 +1, please generate the release notes already, we can update them on the release date
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-28T16:48:42Z
+### 2024-11-28T16:48:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2506503456)
 
 > +1, please generate the release notes already, we can update them on the release date
 
 Yes, sure
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-11-28T16:58:25Z
+### 2024-11-28T16:58:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2506517139)
 
 > +1, please generate the release notes already, we can update them on the release date
 
 Done.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-16T12:25:20Z
+- 2024-12-16T11:10:35Z · @tenzen-y referenced in PR [#3862](https://github.com/kubernetes-sigs/kueue/pull/3862)
+- 2024-12-16T12:01:35Z · @tenzen-y referenced in kubernetes/k8s.io PR [#7614](https://github.com/kubernetes/k8s.io/pull/7614)
+- 2024-12-16T12:18:13Z · @tenzen-y referenced in PR [#3865](https://github.com/kubernetes-sigs/kueue/pull/3865)
+
+### 2024-12-16T12:25:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2545493597)
 
 ```shell
 $ docker run --rm -it registry.k8s.io/kueue/kueue:v0.9.2 
@@ -156,21 +166,9 @@ Status: Downloaded newer image for registry.k8s.io/kueue/kueue:v0.9.2
 {"level":"info","ts":"2024-12-16T12:23:57.557624967Z","logger":"setup","caller":"kueue/main.go:122","msg":"Initializing","gitVersion":"v0.9.2","gitCommit":"174aaa75c252f3785b424e877186cd42263b2314"}
 ```
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-16T13:15:34Z
+### 2024-12-16T13:15:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2545606978)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-12-16T13:15:41Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2545606978):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-12-16T13:15:40Z · @k8s-ci-robot closed this (completed)
+- 2024-12-16T13:15:41Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/3670#issuecomment-2545607240)

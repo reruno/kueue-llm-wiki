@@ -1,27 +1,31 @@
-# Issue #2258: Show fair share of a CQ in status and a metric
-
-**Summary**: Show fair share of a CQ in status and a metric
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2258
-
-**Last updated**: 2024-05-27T17:13:30Z
-
+---
+kind: issue
+number: 2258
+title: "Show fair share of a CQ in status and a metric"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2258"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2024-05-22T14:58:20Z
+updated: 2024-05-27T17:13:30Z
+closed: 2024-05-27T17:13:30Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["alculquicondor", "mbobrovskyi", "trasc"]
+mentioned: ["alculquicondor", "gabesaba", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2276]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2024-05-22T14:58:20Z
-- **Updated**: 2024-05-27T17:13:30Z
-- **Closed**: 2024-05-27T17:13:30Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 11
+# Issue #2258: Show fair share of a CQ in status and a metric
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -52,21 +56,28 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-22T14:58:28Z
+- 2024-05-22T14:58:20Z · @alculquicondor labels: added `kind/feature`
+
+### 2024-05-22T14:58:28Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2125018740)
 
 /assign @trasc
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-22T14:58:33Z
+- 2024-05-22T14:58:30Z · @k8s-ci-robot assigned @trasc
+
+### 2024-05-22T14:58:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2125018966)
 
 cc @gabesaba
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-23T08:05:06Z
+### 2024-05-23T08:05:06Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2126484539)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-23T12:11:59Z
+- 2024-05-23T08:05:07Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-05-23T11:07:35Z · @trasc unassigned @trasc
+
+### 2024-05-23T12:11:59Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2126955368)
 
 @alculquicondor Is I correct understood that in the context of 
 
@@ -74,34 +85,37 @@ https://github.com/kubernetes-sigs/kueue/blob/a7ca2acc2042b047137a769bfcb1e6b749
 
 drs before L720 is rawShare and after that it's the weightedShare?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-23T15:16:13Z
+### 2024-05-23T15:16:13Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2127399277)
 
 correct.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-23T15:16:36Z
+### 2024-05-23T15:16:36Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2127400290)
 
 That said, I'm not convinced that `rawShare` is the best name for it. I'm open to suggestions.
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-05-23T16:34:40Z
+### 2024-05-23T16:34:40Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2127597559)
 
 > That said, I'm not convinced that `rawShare` is the best name for it. I'm open to suggestions.
 
 In my opinion, if there is no  plan to change the weight algorithm, one of the two fields can be skipped ,one multiply and one division  (with 1000 and a spec field) should not be that hard to extract the one from the other.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-23T16:56:55Z
+### 2024-05-23T16:56:55Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2127641950)
 
 The only value that is actually used in algorithms is `weightedShare`, so that would have to definitely be included.
 
 The other one just increases debuggability, as it directly summarizes what the "usage" of a ClusterQueue is. But we can skip it for now and wait for user feedback if it's needed in the future.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-23T18:08:07Z
+### 2024-05-23T18:08:07Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2127760594)
 
 @alculquicondor should we add this metric only if `metrics.enableClusterQueueResources` is enabled?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-23T18:14:06Z
+### 2024-05-23T18:14:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2127770271)
 
 Yes, that sounds like a good call
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-23T18:14:59Z
+### 2024-05-23T18:14:59Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2258#issuecomment-2127771642)
 
 Also, if fairSharing is enabled.
+
+- 2024-05-24T15:14:46Z · @mbobrovskyi referenced in PR [#2276](https://github.com/kubernetes-sigs/kueue/pull/2276)
+- 2024-05-27T17:13:30Z · @k8s-ci-robot closed this (completed)

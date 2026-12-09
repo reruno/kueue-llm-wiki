@@ -1,26 +1,31 @@
-# Issue #8200: [flaky test] MultiKueue when Connection via ClusterProfile no plugins Should be able to use ClusterProfile as way to connect worker cluster
-
-**Summary**: [flaky test] MultiKueue when Connection via ClusterProfile no plugins Should be able to use ClusterProfile as way to connect worker cluster
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8200
-
-**Last updated**: 2025-12-12T18:21:17Z
-
+---
+kind: issue
+number: 8200
+title: "[flaky test] MultiKueue when Connection via ClusterProfile no plugins Should be able to use ClusterProfile as way to connect worker cluster"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8200"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-12-12T10:28:39Z
+updated: 2025-12-12T18:21:17Z
+closed: 2025-12-12T18:21:17Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["sohankunkerkar"]
+participants: ["mimowo", "sohankunkerkar"]
+mentioned: ["mszadkow", "sohankunkerkar"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-12-12T10:28:39Z
-- **Updated**: 2025-12-12T18:21:17Z
-- **Closed**: 2025-12-12T18:21:17Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Comments**: 4
+# Issue #8200: [flaky test] MultiKueue when Connection via ClusterProfile no plugins Should be able to use ClusterProfile as way to connect worker cluster
 
 ## Description
-
 
 **What happened**:
 
@@ -74,38 +79,33 @@ In [AfterEach] at: /home/prow/go/src/sigs.k8s.io/kueue/test/e2e/multikueue/e2e_t
 }
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-12T10:28:54Z
+- 2025-12-12T10:28:40Z · @mimowo labels: added `kind/bug`
+
+### 2025-12-12T10:28:54Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8200#issuecomment-3645893127)
 
 /kind flake
 cc @mszadkow @sohankunkerkar ptal
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-12T15:18:23Z
+- 2025-12-12T10:28:56Z · @k8s-ci-robot labels: added `kind/flake`
+- 2025-12-12T10:43:03Z · @mimowo referenced in PR [#8198](https://github.com/kubernetes-sigs/kueue/pull/8198)
+- 2025-12-12T15:12:05Z · @sohankunkerkar referenced in PR [#8220](https://github.com/kubernetes-sigs/kueue/pull/8220)
+
+### 2025-12-12T15:18:23Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8200#issuecomment-3646964321)
 
 I think https://github.com/kubernetes-sigs/kueue/pull/8220 should address this issue as well.
 I'm assigning this issue o myself for now.
 
 /assign @sohankunkerkar
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2025-12-12T18:21:11Z
+- 2025-12-12T15:18:25Z · @k8s-ci-robot assigned @sohankunkerkar
+
+### 2025-12-12T18:21:11Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8200#issuecomment-3647629443)
 
 https://github.com/kubernetes-sigs/kueue/pull/8220 has merged now.
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-12-12T18:21:17Z
-
-@sohankunkerkar: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/8200#issuecomment-3647629443):
-
->https://github.com/kubernetes-sigs/kueue/pull/8220 has merged now.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-12-12T18:21:17Z · @k8s-ci-robot (bot): @sohankunkerkar: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8200#issuecomment-3647629877)
+- 2025-12-12T18:21:17Z · @k8s-ci-robot closed this (completed)

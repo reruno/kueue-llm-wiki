@@ -1,27 +1,31 @@
-# Issue #7143: Manage tools version via dependabot
-
-**Summary**: Manage tools version via dependabot
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7143
-
-**Last updated**: 2025-10-03T14:43:01Z
-
+---
+kind: issue
+number: 7143
+title: "Manage tools version via dependabot"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7143"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-10-02T14:12:29Z
+updated: 2025-10-03T14:43:01Z
+closed: 2025-10-03T14:43:01Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: []
+participants: ["tenzen-y", "vladikkuzn"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7158]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-10-02T14:12:29Z
-- **Updated**: 2025-10-03T14:43:01Z
-- **Closed**: 2025-10-03T14:43:01Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #7143: Manage tools version via dependabot
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 I would like to investigate how to manage tool versions via dependabot.
@@ -33,15 +37,21 @@ Go tool directive: https://github.com/kubernetes-sigs/kueue/blob/f6b867fd6095af8
 
 Thus, if we can manage tool versions via depandabot (automatically updates), same as the root go.mod, it would be really helpful.
 
-## Discussion
+## Timeline
 
-### Comment by [@vladikkuzn](https://github.com/vladikkuzn) — 2025-10-02T21:42:34Z
+- 2025-10-02T14:12:31Z · @tenzen-y labels: added `kind/cleanup`
+
+### 2025-10-02T21:42:34Z · @vladikkuzn commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/7143#issuecomment-3363293119)
 
 Let's wait for the support first
 https://github.com/dependabot/dependabot-core/issues/12050
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-10-03T13:30:02Z
+- 2025-10-03T12:47:09Z · @mbobrovskyi referenced in PR [#7158](https://github.com/kubernetes-sigs/kueue/pull/7158)
+
+### 2025-10-03T13:30:02Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7143#issuecomment-3365693056)
 
 > Let's wait for the support first [dependabot/dependabot-core#12050](https://github.com/dependabot/dependabot-core/issues/12050)
 
 Thank you for letting us know!
+
+- 2025-10-03T14:43:01Z · @k8s-ci-robot closed this (completed)

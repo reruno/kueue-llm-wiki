@@ -1,35 +1,34 @@
-# Issue #418: Webhook failure when trying to install dev kueue into Kind
-
-**Summary**: Webhook failure when trying to install dev kueue into Kind
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/418
-
-**Last updated**: 2022-10-13T22:22:03Z
-
+---
+kind: issue
+number: 418
+title: "Webhook failure when trying to install dev kueue into Kind"
+url: "https://github.com/kubernetes-sigs/kueue/issues/418"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2022-10-13T12:29:47Z
+updated: 2022-10-13T22:22:03Z
+closed: 2022-10-13T22:22:03Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "kannon92", "tenzen-y"]
+mentioned: ["alculquicondor", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2022-10-13T12:29:47Z
-- **Updated**: 2022-10-13T22:22:03Z
-- **Closed**: 2022-10-13T22:22:03Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 6
+# Issue #418: Webhook failure when trying to install dev kueue into Kind
 
 ## Description
 
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
-
 **What happened**:
 Hello, I’m going to work on the e2e tests for kueue.  I am running into some trouble trying to build from source and running the sample files.
-
 
 **What you expected to happen**:
 I can build kueue, install the CRD/Controller and then be able to install CQ and workloads without any errors.
@@ -59,23 +58,25 @@ All other tests pass: unit, integration.
 - OS (e.g: `cat /etc/os-release`): ec2-linux
 - Kernel (e.g. `uname -a`):
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-10-13T13:41:50Z
+- 2022-10-13T12:29:47Z · @kannon92 labels: added `kind/bug`
+
+### 2022-10-13T13:41:50Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/418#issuecomment-1277635968)
 
 Is the controller running? I wonder whether you missed uploading the images to the kind cluster.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-10-13T13:44:05Z
+### 2022-10-13T13:44:05Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/418#issuecomment-1277638971)
 
 Nvm my question about uploading the image. By default the Makefile uses k8s staging gcr.
 
 Still, my first guess would be that the controller is not actually running, for some reason.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2022-10-13T13:46:20Z
+### 2022-10-13T13:46:20Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/418#issuecomment-1277642066)
 
 Probably, [this doc](https://github.com/kubernetes-sigs/kueue/blob/main/docs/setup/install.md#build-and-install-from-source) will help you.
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2022-10-13T15:03:35Z
+### 2022-10-13T15:03:35Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/418#issuecomment-1277761433)
 
 > Nvm my question about uploading the image. By default the Makefile uses k8s staging gcr.
 > 
@@ -88,13 +89,13 @@ You are correct.
 ```
 Any ideas why this fails?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2022-10-13T15:16:39Z
+### 2022-10-13T15:16:39Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/418#issuecomment-1277781925)
 
 The tag `81a6305-dirty` is not something that is available in `k8s-staging-kueue`. `-dirty` means that you have uncommitted changes. But in general `k8s-staging-kueue` only contains the commits that are already merged.
 
 E2E tests need to run before merge, so the appropriate thing to do is to build the image locally and upload it to the kind cluster https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2022-10-13T22:22:03Z
+### 2022-10-13T22:22:03Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/418#issuecomment-1278240399)
 
 @alculquicondor and @tenzen-y: Thank you both for your help.  
 
@@ -105,3 +106,5 @@ On amazon linux, I ran into this [issue](https://github.com/docker/buildx/issues
 1) I need to change the ImagePullPolicy if I load my image onto kind.
 
 I will go ahead and close.
+
+- 2022-10-13T22:22:03Z · @kannon92 closed this (completed)

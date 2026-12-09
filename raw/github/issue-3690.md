@@ -1,23 +1,29 @@
-# Issue #3690: Rolling update does not work for StatefulSet integration
-
-**Summary**: Rolling update does not work for StatefulSet integration
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3690
-
-**Last updated**: 2024-12-04T13:43:02Z
-
+---
+kind: issue
+number: 3690
+title: "Rolling update does not work for StatefulSet integration"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3690"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-11-29T13:34:46Z
+updated: 2024-12-04T13:43:02Z
+closed: 2024-12-04T13:43:02Z
+labels: ["kind/bug", "kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["gabesaba", "mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3684]
+reactions: 1
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-11-29T13:34:46Z
-- **Updated**: 2024-12-04T13:43:02Z
-- **Closed**: 2024-12-04T13:43:02Z
-- **Labels**: `kind/bug`, `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 4
+# Issue #3690: Rolling update does not work for StatefulSet integration
 
 ## Description
 
@@ -91,21 +97,32 @@ nginx-statefulset-1   1/1     Running           0          5m48s
 nginx-statefulset-2   0/1     SchedulingGated   0          3s
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-29T13:34:53Z
+- 2024-11-29T13:34:46Z · @mimowo labels: added `kind/bug`
+
+### 2024-11-29T13:34:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3690#issuecomment-2507834058)
 
 /assign @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-11-29T13:37:00Z
+- 2024-11-29T13:34:56Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-11-29T13:35:47Z · @mbobrovskyi referenced in PR [#3684](https://github.com/kubernetes-sigs/kueue/pull/3684)
+
+### 2024-11-29T13:37:00Z · @mbobrovskyi commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3690#issuecomment-2507838171)
 
 @mimowo thanks!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-29T13:52:43Z
+- 2024-11-29T13:46:49Z · @mimowo referenced in issue [#3683](https://github.com/kubernetes-sigs/kueue/issues/3683)
+
+### 2024-11-29T13:52:43Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3690#issuecomment-2507864395)
 
 cc @gabesaba who recently is getting familiar with the inference support
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-29T14:47:51Z
+### 2024-11-29T14:47:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3690#issuecomment-2507958135)
 
 /kind feature
 I mark it both as bug and feature. As bug, because from the end-user perspective this is a bug, but since the fix requires new API (the serving annotation), I would also call it a feature.
+
+- 2024-11-29T14:47:54Z · @k8s-ci-robot labels: added `kind/feature`
+- 2024-11-29T18:03:32Z · @mimowo referenced in PR [#3692](https://github.com/kubernetes-sigs/kueue/pull/3692)
+- 2024-12-04T13:43:02Z · @k8s-ci-robot closed this (completed)

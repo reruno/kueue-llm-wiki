@@ -1,27 +1,31 @@
-# Issue #2133: [kueuectl] Add resume Workload command
-
-**Summary**: [kueuectl] Add resume Workload command
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2133
-
-**Last updated**: 2024-05-13T00:33:17Z
-
+---
+kind: issue
+number: 2133
+title: "[kueuectl] Add resume Workload command"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2133"
+state: closed
+state_reason: completed
+author: mbobrovskyi
+author_association: MEMBER
+created: 2024-05-06T06:26:12Z
+updated: 2024-05-13T00:33:17Z
+closed: 2024-05-13T00:33:15Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Created**: 2024-05-06T06:26:12Z
-- **Updated**: 2024-05-13T00:33:17Z
-- **Closed**: 2024-05-13T00:33:15Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 3
+# Issue #2133: [kueuectl] Add resume Workload command
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 Add resume Workload command on kueuectl.
@@ -41,26 +45,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-06T06:26:22Z
+- 2024-05-06T06:26:12Z · @mbobrovskyi labels: added `kind/feature`
+
+### 2024-05-06T06:26:22Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2133#issuecomment-2095275402)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-05-13T00:33:11Z
+- 2024-05-06T06:26:25Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-05-06T06:47:32Z · @mbobrovskyi referenced in PR [#2134](https://github.com/kubernetes-sigs/kueue/pull/2134)
+- 2024-05-06T06:48:54Z · @mbobrovskyi referenced in issue [#2076](https://github.com/kubernetes-sigs/kueue/issues/2076)
+
+### 2024-05-13T00:33:11Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2133#issuecomment-2106434943)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-05-13T00:33:15Z
-
-@mbobrovskyi: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2133#issuecomment-2106434943):
-
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-05-13T00:33:15Z · @k8s-ci-robot (bot): @mbobrovskyi: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2133#issuecomment-2106434968)
+- 2024-05-13T00:33:15Z · @k8s-ci-robot closed this (completed)

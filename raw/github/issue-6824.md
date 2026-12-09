@@ -1,31 +1,31 @@
-# Issue #6824: Flaky Integration Test: Scheduler when Preemption is enabled in fairsharing and there are large values of quota and weights Queue can reclaim its nominal quota
-
-**Summary**: Flaky Integration Test: Scheduler when Preemption is enabled in fairsharing and there are large values of quota and weights Queue can reclaim its nominal quota
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/6824
-
-**Last updated**: 2025-10-03T13:01:07Z
-
+---
+kind: issue
+number: 6824
+title: "Flaky Integration Test: Scheduler when Preemption is enabled in fairsharing and there are large values of quota and weights Queue can reclaim its nominal quota"
+url: "https://github.com/kubernetes-sigs/kueue/issues/6824"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-09-15T05:49:12Z
+updated: 2025-10-03T13:01:07Z
+closed: 2025-10-03T13:01:07Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["pajakd"]
+participants: ["mbobrovskyi", "mimowo", "pajakd", "tenzen-y"]
+mentioned: ["pajakd", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7155]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-09-15T05:49:12Z
-- **Updated**: 2025-10-03T13:01:07Z
-- **Closed**: 2025-10-03T13:01:07Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@pajakd](https://github.com/pajakd)
-- **Comments**: 7
+# Issue #6824: Flaky Integration Test: Scheduler when Preemption is enabled in fairsharing and there are large values of quota and weights Queue can reclaim its nominal quota
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -70,9 +70,11 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-09-15T05:49:43Z
+- 2025-09-15T05:49:13Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-09-15T05:49:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6824#issuecomment-3290583088)
 
 /kind flake
 
@@ -80,23 +82,31 @@ IIUC, we added this case in https://github.com/kubernetes-sigs/kueue/pull/6617
 
 cc @pajakd @PBundyra
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-09-22T07:52:32Z
+- 2025-09-15T05:49:45Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-09-22T07:52:32Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6824#issuecomment-3317419619)
 
 https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integration-release-0-12/1969848044652335104
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-09-22T07:54:30Z
+### 2025-09-22T07:54:30Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6824#issuecomment-3317426548)
 
 /assign
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-01T16:09:38Z
+- 2025-09-22T07:54:32Z · @k8s-ci-robot assigned @pajakd
+- 2025-09-23T09:22:35Z · @pajakd referenced in PR [#6953](https://github.com/kubernetes-sigs/kueue/pull/6953)
+- 2025-10-01T16:08:53Z · @mbobrovskyi referenced in PR [#7122](https://github.com/kubernetes-sigs/kueue/pull/7122)
+
+### 2025-10-01T16:09:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6824#issuecomment-3357121942)
 
 It also happens in main: https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/7122/pull-kueue-test-integration-extended-main/1973390165825032192.
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2025-10-01T16:13:18Z
+### 2025-10-01T16:13:18Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6824#issuecomment-3357134440)
 
 /retitle Flaky Integration Test: Scheduler when Preemption is enabled in fairsharing and there are large values of quota and weights Queue can reclaim its nominal quota
 
-### Comment by [@pajakd](https://github.com/pajakd) — 2025-10-03T11:20:55Z
+- 2025-10-01T16:13:21Z · @k8s-ci-robot changed the title from "release-0.12: Flaky Integration Test: Scheduler when Preemption is enabled in fairsharing and there are large values of quota and weights Queue can reclaim its nominal quota"
+
+### 2025-10-03T11:20:55Z · @pajakd commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6824#issuecomment-3365317484)
 
 I looked at the logs and I think there is the following race condition:
 https://github.com/kubernetes-sigs/kueue/blob/0d6a4aee95cb221f172cb82b88d6ebb68f1c57e0/test/integration/singlecluster/scheduler/fairsharing/fair_sharing_test.go#L837-L846
@@ -107,7 +117,7 @@ https://github.com/kubernetes-sigs/kueue/blob/0d6a4aee95cb221f172cb82b88d6ebb68f
 
 IMO to deflake the test we should wait for the actual admission of the 10 workloads.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-10-03T11:41:10Z
+### 2025-10-03T11:41:10Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6824#issuecomment-3365371873)
 
 Is it becuase the metric `ReservingActiveWorkloadsMetric` is bumped before the workloads are actually reserving the quota? 
 
@@ -116,3 +126,6 @@ If this is the case, then it looks like an issue on its own, as we try to bump m
 Still, the metrics fix may not be trivial and the issue is likely low priority. Finally, testing the metric is not the intention of the test.
 
 So, +1 on the pragmatic flakiness fix.
+
+- 2025-10-03T12:01:44Z · @pajakd referenced in PR [#7155](https://github.com/kubernetes-sigs/kueue/pull/7155)
+- 2025-10-03T13:01:07Z · @k8s-ci-robot closed this (completed)

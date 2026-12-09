@@ -1,31 +1,31 @@
-# Issue #1451: Unable to delete pod group before admission
-
-**Summary**: Unable to delete pod group before admission
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1451
-
-**Last updated**: 2024-03-08T15:37:14Z
-
+---
+kind: issue
+number: 1451
+title: "Unable to delete pod group before admission"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1451"
+state: closed
+state_reason: completed
+author: achernevskii
+author_association: NONE
+created: 2023-12-13T21:03:38Z
+updated: 2024-03-08T15:37:14Z
+closed: 2024-03-08T15:36:52Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["alculquicondor"]
+participants: ["achernevskii", "alculquicondor"]
+mentioned: ["achernevskii", "alculquicondor"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1573]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@achernevskii](https://github.com/achernevskii)
-- **Created**: 2023-12-13T21:03:38Z
-- **Updated**: 2024-03-08T15:37:14Z
-- **Closed**: 2024-03-08T15:36:52Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor)
-- **Comments**: 6
+# Issue #1451: Unable to delete pod group before admission
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -77,43 +77,38 @@ If all of the pods in the group have a deletion timestamp, the group is not fini
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@achernevskii](https://github.com/achernevskii) — 2023-12-13T21:03:50Z
+- 2023-12-13T21:03:38Z · @achernevskii labels: added `kind/bug`
+
+### 2023-12-13T21:03:50Z · @achernevskii commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1451#issuecomment-1854697272)
 
 cc @alculquicondor
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-12-13T21:13:33Z
+### 2023-12-13T21:13:33Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1451#issuecomment-1854709236)
 
 I think if a Pod is deleted before the number of pods equals the group size and a Workload doesn't exist, we might be ok finalizing it.
 
-### Comment by [@achernevskii](https://github.com/achernevskii) — 2023-12-14T02:35:16Z
+### 2023-12-14T02:35:16Z · @achernevskii commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1451#issuecomment-1855016151)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-08T15:36:48Z
+- 2023-12-14T02:35:18Z · @k8s-ci-robot assigned @achernevskii
+- 2024-03-08T15:36:35Z · @alculquicondor referenced in PR [#1573](https://github.com/kubernetes-sigs/kueue/pull/1573)
+
+### 2024-03-08T15:36:48Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1451#issuecomment-1985910352)
 
 /close
 
 Fixed by https://github.com/kubernetes-sigs/kueue/pull/1573
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-03-08T15:36:53Z
+- 2024-03-08T15:36:52Z · @k8s-ci-robot closed this (completed)
+- 2024-03-08T15:36:53Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1451#issuecomment-1985910484)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1451#issuecomment-1985910352):
-
->/close
->
->Fixed by https://github.com/kubernetes-sigs/kueue/pull/1573
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-03-08T15:37:11Z
+### 2024-03-08T15:37:11Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1451#issuecomment-1985911009)
 
 /unassign @achernevskii 
 /assign
+
+- 2024-03-08T15:37:13Z · @k8s-ci-robot unassigned @achernevskii
+- 2024-03-08T15:37:14Z · @k8s-ci-robot assigned @alculquicondor

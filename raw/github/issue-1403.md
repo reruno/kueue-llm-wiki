@@ -1,27 +1,31 @@
-# Issue #1403: Respect NS ResourceQuota in Kueue
-
-**Summary**: Respect NS ResourceQuota in Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1403
-
-**Last updated**: 2023-12-05T06:24:43Z
-
+---
+kind: issue
+number: 1403
+title: "Respect NS ResourceQuota in Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1403"
+state: closed
+state_reason: completed
+author: kerthcet
+author_association: MEMBER
+created: 2023-12-05T06:21:34Z
+updated: 2023-12-05T06:24:43Z
+closed: 2023-12-05T06:24:42Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["kerthcet", "tenzen-y"]
+mentioned: ["b1f030"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kerthcet](https://github.com/kerthcet)
-- **Created**: 2023-12-05T06:21:34Z
-- **Updated**: 2023-12-05T06:24:43Z
-- **Closed**: 2023-12-05T06:24:42Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #1403: Respect NS ResourceQuota in Kueue
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,31 +51,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kerthcet](https://github.com/kerthcet) — 2023-12-05T06:23:35Z
+- 2023-12-05T06:21:34Z · @kerthcet labels: added `kind/feature`
+
+### 2023-12-05T06:23:35Z · @kerthcet commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1403#issuecomment-1840085458)
 
 cc @B1F030
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-05T06:24:35Z
+### 2023-12-05T06:24:35Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1403#issuecomment-1840086752)
 
 This is duplicated with #696
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-05T06:24:38Z
+### 2023-12-05T06:24:38Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1403#issuecomment-1840086818)
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2023-12-05T06:24:43Z
-
-@tenzen-y: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1403#issuecomment-1840086818):
-
->/close
->
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2023-12-05T06:24:42Z · @k8s-ci-robot closed this (completed)
+- 2023-12-05T06:24:43Z · @k8s-ci-robot (bot): @tenzen-y: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1403#issuecomment-1840086935)

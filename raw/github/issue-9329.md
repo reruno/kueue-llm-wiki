@@ -1,23 +1,29 @@
-# Issue #9329: ElasticJobsViaWorkloadSlices: Disallow bidirectional scaling updates for multi-PodSet workloads
-
-**Summary**: ElasticJobsViaWorkloadSlices: Disallow bidirectional scaling updates for multi-PodSet workloads
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9329
-
-**Last updated**: 2026-06-17T20:16:35Z
-
+---
+kind: issue
+number: 9329
+title: "ElasticJobsViaWorkloadSlices: Disallow bidirectional scaling updates for multi-PodSet workloads"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9329"
+state: closed
+state_reason: not_planned
+author: ichekrygin
+author_association: MEMBER
+created: 2026-02-17T18:43:26Z
+updated: 2026-07-17T20:42:49Z
+closed: 2026-07-17T20:42:48Z
+labels: ["kind/bug", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["ichekrygin"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@ichekrygin](https://github.com/ichekrygin)
-- **Created**: 2026-02-17T18:43:26Z
-- **Updated**: 2026-06-17T20:16:35Z
-- **Closed**: —
-- **Labels**: `kind/bug`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 2
+# Issue #9329: ElasticJobsViaWorkloadSlices: Disallow bidirectional scaling updates for multi-PodSet workloads
 
 ## Description
 
@@ -36,7 +42,7 @@ ElasticJobsViaWorkloadSlices-enabled Jobs with multiple PodSets should reject bi
   - PodSet B = 1 replica
 - Observe the result.
 
-## Summary
+#### Summary
 
 ElasticJobsViaWorkloadSlices currently supports scaling-enabled workloads by detecting scale-up or scale-down events and adjusting Workload PodSets and quota usage accordingly.
 
@@ -46,7 +52,7 @@ However, for workloads with multiple PodSets, the current detection logic can in
 
 This issue proposes to explicitly disallow bidirectional scaling updates for ElasticJobsViaWorkloadSlices workloads with multiple PodSets, requiring users to perform directional scaling updates separately.
 
-## Current behavior
+#### Current behavior
 
 ElasticJobsViaWorkloadSlices determines scale direction by comparing PodSet replica counts between the existing Workload and the updated Job spec.
 
@@ -61,7 +67,7 @@ This behavior works correctly when scaling is strictly unidirectional:
 * All PodSets scale up, OR
 * All PodSets scale down
 
-## Where this behavior fails
+#### Where this behavior fails
 
 With multiple PodSets, it is possible for an update to include both:
 
@@ -99,7 +105,7 @@ Under the current logic:
 
 This leads to incorrect quota accounting and breaks the core ElasticJobsViaWorkloadSlices invariant that quota increases must be admission-controlled.
 
-## Expected behavior
+#### Expected behavior
 
 ElasticJobsViaWorkloadSlices should reject bidirectional scaling updates where:
 
@@ -108,7 +114,7 @@ ElasticJobsViaWorkloadSlices should reject bidirectional scaling updates where:
 
 These updates should be rejected explicitly to preserve quota correctness and admission semantics.
 
-## Proposed change
+#### Proposed change
 
 For workloads with ElasticJobsViaWorkloadSlices enabled and multiple PodSets:
 
@@ -119,7 +125,7 @@ Disallow updates where both of the following conditions are true:
 
 Such updates should be rejected with a clear validation error, or ignored with an appropriate Event explaining that bidirectional scaling is not supported.
 
-## Recommended user workflow
+#### Recommended user workflow
 
 Users should break bidirectional updates into two distinct updates, each with a single direction.
 
@@ -150,7 +156,7 @@ The order of operations is not important, as long as each update is strictly uni
 
 ---
 
-## Rationale
+#### Rationale
 
 ElasticJobsViaWorkloadSlices relies on clear directional scaling semantics:
 
@@ -166,7 +172,7 @@ Explicitly disallowing bidirectional updates ensures:
 * Clear and consistent scaling semantics
 * Alignment with ElasticJobsViaWorkloadSlices lifecycle guarantees
 
-## Scope
+#### Scope
 
 This change applies only to workloads with:
 
@@ -175,7 +181,7 @@ This change applies only to workloads with:
 
 Single-PodSet workloads are unaffected.
 
-## Additional context
+#### Additional context
 
 ElasticJobsViaWorkloadSlices assumes directional scaling semantics and admission-controlled quota changes. Supporting bidirectional updates would require more complex admission coordination across PodSets, which is outside the scope of the current model.
 
@@ -188,44 +194,14 @@ ElasticJobsViaWorkloadSlices assumes directional scaling semantics and admission
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-18T19:37:51Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-17T20:16:31Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-02-17T18:43:27Z · @ichekrygin labels: added `kind/bug`
+- 2026-02-17T18:44:04Z · @ichekrygin referenced in PR [#9322](https://github.com/kubernetes-sigs/kueue/pull/9322)
+- 2026-05-18T19:37:51Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9329#issuecomment-4481336356)
+- 2026-05-18T19:37:54Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-17T20:16:31Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9329#issuecomment-4734864912)
+- 2026-06-17T20:16:35Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-07-17T20:42:43Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9329#issuecomment-5007309310)
+- 2026-07-17T20:42:48Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9329#issuecomment-5007309864)
+- 2026-07-17T20:42:48Z · @kubernetes-prow closed this (not_planned)

@@ -1,31 +1,31 @@
-# Issue #4525: Flaky E2E Test: TopologyAwareScheduling when Creating a JobSet requesting TAS should admit a [Pod|PodGroup|JobSet] via TAS
-
-**Summary**: Flaky E2E Test: TopologyAwareScheduling when Creating a JobSet requesting TAS should admit a [Pod|PodGroup|JobSet] via TAS
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4525
-
-**Last updated**: 2025-03-19T08:13:09Z
-
+---
+kind: issue
+number: 4525
+title: "Flaky E2E Test: TopologyAwareScheduling when Creating a JobSet requesting TAS should admit a [Pod|PodGroup|JobSet] via TAS"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4525"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-07T20:43:09Z
+updated: 2025-03-19T08:13:09Z
+closed: 2025-03-19T08:13:07Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["mimowo", "mszadkow", "tenzen-y"]
+mentioned: ["mbobrovskyi", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-07T20:43:09Z
-- **Updated**: 2025-03-19T08:13:09Z
-- **Closed**: 2025-03-19T08:13:07Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 12
+# Issue #4525: Flaky E2E Test: TopologyAwareScheduling when Creating a JobSet requesting TAS should admit a [Pod|PodGroup|JobSet] via TAS
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 The following cases failed in unrelated branch:
@@ -222,16 +222,20 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-16T11:09:43Z
+- 2025-03-07T20:43:09Z · @tenzen-y labels: added `kind/bug`, `kind/flake`
+- 2025-03-07T20:43:58Z · @tenzen-y referenced in issue [#4505](https://github.com/kubernetes-sigs/kueue/issues/4505)
+- 2025-03-07T20:44:33Z · @tenzen-y referenced in PR [#4511](https://github.com/kubernetes-sigs/kueue/pull/4511)
+- 2025-03-08T08:40:10Z · @tenzen-y referenced in PR [#4523](https://github.com/kubernetes-sigs/kueue/pull/4523)
+
+### 2025-03-16T11:09:43Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2727336345)
 
 The same failure happened in periodic Jobs: https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-e2e-main-1-29/1901206729471823872
 
-
 <img width="1479" alt="Image" src="https://github.com/user-attachments/assets/d2b891f2-a66f-4789-bd0a-5a37cce44c3a" />
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T10:55:51Z
+### 2025-03-17T10:55:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2729062726)
 
 Ok, I looked into this flake too. The first failure corresponds to JobSet in namespace `e2e-tas-54snf`. Looking into kubelet logs:
 ```
@@ -257,17 +261,17 @@ Extending the grep (not requiring Running) we see the Pod terminated gracefully 
 Mar 07 20:29:45 kind-worker kubelet[253]: I0307 20:29:45.955725     253 kuberuntime_container.go:817] "Container exited normally" pod="e2e-tas-54snf/test-jobset-rj1-0-0-pcc5k" podUID="0d8ccfd6-6cf7-4e27-a31f-9f789c71d2da" containerName="c" containerID="containerd://cc23d0385ca627e88a6101180b6a73be4c0a6d100b8b9878670c0e1b294cdfd2"
 ```
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T10:56:50Z
+### 2025-03-17T10:56:50Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2729065191)
 
 cc @tenzen-y @mbobrovskyi @mszadkow seems like most of the flakes currently are due to long graceful termination of Pods. Maybe for TAS it is more likely as we also started to run the Ray operator there, which is heavy and takes the node resources.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-17T11:20:33Z
+### 2025-03-17T11:20:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2729124410)
 
 > cc [@tenzen-y](https://github.com/tenzen-y) [@mbobrovskyi](https://github.com/mbobrovskyi) [@mszadkow](https://github.com/mszadkow) seems like most of the flakes currently are due to long graceful termination of Pods. Maybe for TAS it is more likely as we also started to run the Ray operator there, which is heavy and takes the node resources.
 
 IIUC, we were considering leveraging terminationGracePeriodSeconds. Could we see the result if we apply it to all?
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T11:29:05Z
+### 2025-03-17T11:29:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2729144617)
 
 > IIUC, we were considering leveraging terminationGracePeriodSeconds. Could we see the result if we apply it to all?
 
@@ -275,7 +279,7 @@ Well, it is not so easy as the flakes are mostly reproducible only on CI, so we 
 
 I think this is likely to help, and we already use it in some tests. The only downside is that then the end state of the pod might be 0 or 137 (after sigkill), but we don't assert on the end result for the Pods in most cases anyway. So, I'm fine to set `terminationGracePeriodSeconds=1` for tests where we don't assert the end state of the pod.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-17T11:30:27Z
+### 2025-03-17T11:30:27Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2729147857)
 
 > > IIUC, we were considering leveraging terminationGracePeriodSeconds. Could we see the result if we apply it to all?
 > 
@@ -285,16 +289,18 @@ I think this is likely to help, and we already use it in some tests. The only do
 
 SGTM
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-17T12:49:26Z
+### 2025-03-17T12:49:26Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2729376910)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2025-03-17T15:48:19Z
+- 2025-03-17T12:49:28Z · @k8s-ci-robot assigned @mszadkow
+
+### 2025-03-17T15:48:19Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2730019837)
 
 Hmm, there is little we can do for JobSet as `terminationGracePeriodSeconds` is already set by default to 0...
 Also all containers in this test suite (test/e2e/singlecluster/tas_test.go) are "exiting fast", meaning they go straight to finished state, but sure maybe adding `terminationGracePeriodSeconds` to pod and job could help
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T16:01:53Z
+### 2025-03-17T16:01:53Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2730061696)
 
 > Hmm, there is little we can do for JobSet as terminationGracePeriodSeconds is already set by default to 0...
 
@@ -302,11 +308,13 @@ Can you provide reference for that? I'm surprised since our pods complete with S
 
 However, as mentioned in the  [comment](https://github.com/kubernetes-sigs/kueue/issues/4626#issuecomment-2729681268)  (and discussion around) I would not use sigkill if we use `BehaviorExitFast`.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-17T16:02:59Z
+### 2025-03-17T16:02:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2730065133)
 
 Since the JobSet only creates 2 pods I think we can start by bumping 200m to 500m.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-19T08:13:03Z
+- 2025-03-18T08:03:07Z · @mszadkow referenced in PR [#4664](https://github.com/kubernetes-sigs/kueue/pull/4664)
+
+### 2025-03-19T08:13:03Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2735675701)
 
 /close
 Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
@@ -319,25 +327,5 @@ If the failure re-occurs feel free to re-open or open a new one.
 
 Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-19T08:13:08Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2735675701):
-
->/close
->Doing reset of e2e-related flakes as agreed in https://github.com/kubernetes-sigs/kueue/issues/4674#issuecomment-2734095182.
->
->The reason is that we recently bumped up the job resources, and it is expected to help for most of the flakes were attributed to long termination of a job. So, this way we can avoid people looking into an already solved problem.
->
->For more details check the PR [kubernetes/test-infra#34529](https://github.com/kubernetes/test-infra/pull/34529) as discussed here: [#4669](https://github.com/kubernetes-sigs/kueue/issues/4669).
->
->If the failure re-occurs feel free to re-open or open a new one.
->
->Also, feel free to re-open if you have some evidence / hints that constrained resources is not the reason for the failure.
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-19T08:13:08Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4525#issuecomment-2735675919)
+- 2025-03-19T08:13:08Z · @k8s-ci-robot closed this (completed)

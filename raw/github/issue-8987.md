@@ -1,23 +1,28 @@
-# Issue #8987: Can "Cannot specify MultiKueue AdmissionCheck per flavor" constraint be relaxed?
-
-**Summary**: Can "Cannot specify MultiKueue AdmissionCheck per flavor" constraint be relaxed?
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8987
-
-**Last updated**: 2026-11-29T22:19:08Z
-
+---
+kind: issue
+number: 8987
+title: "Can \"Cannot specify MultiKueue AdmissionCheck per flavor\" constraint be relaxed?"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8987"
+state: open
+author: "fg91"
+author_association: CONTRIBUTOR
+created: 2026-02-04T14:49:22Z
+updated: 2026-11-29T22:19:08Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+milestone: null
+assignees: []
+participants: ["Dasmat13", "fg91", "mimowo", "olekzabl"]
+mentioned: ["ichekrygin", "kshalot", "olekzabl", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@fg91](https://github.com/fg91)
-- **Created**: 2026-02-04T14:49:22Z
-- **Updated**: 2026-11-29T22:19:08Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`, `lifecycle/rotten`, `area/multikueue`
-- **Assignees**: _none_
-- **Comments**: 12
+# Issue #8987: Can "Cannot specify MultiKueue AdmissionCheck per flavor" constraint be relaxed?
 
 ## Description
 
@@ -71,14 +76,15 @@ However, when modifying the controller code as follows ...
 * Quota in manager cluster 0, launch 4 pods, all go for worker clusters
 * ...
 
-
 I would like to understand whether this constraint might not be necessary anymore, hence a "Clean Up Request" issue, or whether I'm overlooking something else.
 
 If this can in fact be relaxed, I'd be happy to make a PR.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-04T15:33:34Z
+- 2026-02-04T14:49:24Z · @fg91 labels: added `kind/cleanup`
+
+### 2026-02-04T15:33:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3848148821)
 
 Hopefully, but it is not that easy because the 'managedBy' field on a Job is immutable, and this field is injected at the job creation time based on the targeted CQ.
 
@@ -92,11 +98,11 @@ Both 1. and 2. are actually some form of role sharing by the manager.
 
 cc @tenzen-y @olekzabl @kshalot
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-04T15:34:06Z
+### 2026-02-04T15:34:06Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3848151667)
 
 cc @ichekrygin
 
-### Comment by [@fg91](https://github.com/fg91) — 2026-02-04T17:35:27Z
+### 2026-02-04T17:35:27Z · @fg91 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3848798567)
 
 >  it is not that easy because the 'managedBy' field on a Job is immutable, and this field is injected at the job creation time based on the targeted CQ.
 
@@ -106,107 +112,41 @@ When I try the same with e.g. a RayJobs, the ones the manager cluster has quota 
 
 Thanks for explaining what I overlooked!
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-04T19:07:59Z
+### 2026-02-04T19:07:59Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3849242445)
 
 Nice so it shows that (1.) can work, and we already do it for Pod groups.
 
 Maybe we could make it configurable to use scheduling gates for MultiKueue, then I believe it should be possible. It requires some more discussion, if you need it then I would suggest proposing the topic for wg-batch
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-04T20:37:32Z
+### 2026-02-04T20:37:32Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3849626841)
 
 Nit on metadata: for me, it feels like a feature request, not a cleanup.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2026-02-04T21:33:59Z
+### 2026-02-04T21:33:59Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3849856138)
 
 For sure
 /remove-kind cleanup
 /kind feature
 /priority important-longterm
 
-### Comment by [@olekzabl](https://github.com/olekzabl) — 2026-02-16T10:48:47Z
+- 2026-02-04T21:34:02Z · @k8s-ci-robot labels: added `kind/feature`, `priority/important-longterm`; removed `kind/cleanup`
+
+### 2026-02-16T10:48:47Z · @olekzabl commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3907762523)
 
 /area multikueue
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-05-17T11:20:50Z
+- 2026-02-16T10:48:50Z · @k8s-ci-robot labels: added `area/multikueue`
+- 2026-05-17T11:20:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-4470413608)
+- 2026-05-17T11:20:52Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-06-16T12:01:22Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-4718492410)
+- 2026-06-16T12:01:24Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-06-16T12:01:22Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@Dasmat13](https://github.com/Dasmat13) — 2026-08-01T21:26:57Z
+### 2026-08-01T21:26:57Z · @Dasmat13 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-5153516656)
 
 /remove-lifecycle rotten
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-10-30T21:34:39Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-11-29T22:19:04Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2026-08-01T21:26:59Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+- 2026-10-30T21:34:39Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-6533939104)
+- 2026-10-30T21:34:42Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-11-29T22:19:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-7263577590)
+- 2026-11-29T22:19:07Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

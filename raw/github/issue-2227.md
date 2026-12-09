@@ -1,23 +1,29 @@
-# Issue #2227: Jobsets having replicas = 0 for their replicatedJob are not handled in Kueue
-
-**Summary**: Jobsets having replicas = 0 for their replicatedJob are not handled in Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2227
-
-**Last updated**: 2024-05-29T18:25:52Z
-
+---
+kind: issue
+number: 2227
+title: "Jobsets having replicas = 0 for their replicatedJob are not handled in Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2227"
+state: closed
+state_reason: completed
+author: shrinandj
+author_association: NONE
+created: 2024-05-17T21:02:20Z
+updated: 2024-05-29T18:25:52Z
+closed: 2024-05-29T11:04:22Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mszadkow"]
+participants: ["alculquicondor", "danielvegamyhre", "kannon92", "mszadkow", "shrinandj", "tenzen-y", "trasc"]
+mentioned: ["alculquicondor", "danielvegamyhre", "kannon92", "shrinandj", "tenzen-y", "trasc"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2268, 2315]
+reactions: 0
+comments: 12
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@shrinandj](https://github.com/shrinandj)
-- **Created**: 2024-05-17T21:02:20Z
-- **Updated**: 2024-05-29T18:25:52Z
-- **Closed**: 2024-05-29T11:04:22Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mszadkow](https://github.com/mszadkow)
-- **Comments**: 12
+# Issue #2227: Jobsets having replicas = 0 for their replicatedJob are not handled in Kueue
 
 ## Description
 
@@ -70,13 +76,10 @@ Kueue's workload CRD shows that the podSet's count has a minimum value of 1:
                         minCount is the minimum number of pods for the spec acceptable
                         if the workload supports partial admission.
 
-
                         If not provided, partial admission for the current PodSet is not
                         enabled.
 
-
                         Only one podSet within the workload can use this.
-
 
                         This is an alpha field and requires enabling PartialAdmission feature gate.
                       format: int32
@@ -94,24 +97,28 @@ sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2
 	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.17.0/pkg/internal/controller/controller.go:227"}
 ```
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-05-18T03:31:40Z
+- 2024-05-17T21:02:20Z · @shrinandj labels: added `kind/bug`
+
+### 2024-05-18T03:31:40Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2118621375)
 
 @shrinandj Which version do you use JobSet?
 If you use v0.5.0, please update the JobSet version to resolve JobSet regression.
 
 https://github.com/kubernetes-sigs/kueue/issues/2096
 
-### Comment by [@shrinandj](https://github.com/shrinandj) — 2024-05-19T16:24:39Z
+### 2024-05-19T16:24:39Z · @shrinandj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2119292086)
 
 Is that a different error where the `managed-by` label is being modified on suspension? In this case, there is a discrepancy in the expectations of `workload.podSet.count` which has to be > 0 and `jobset.replicatedJob.count` which can be 0.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-05-22T11:38:03Z
+### 2024-05-22T11:38:03Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2124579922)
 
 /assign
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-05-22T12:28:26Z
+- 2024-05-22T11:38:05Z · @k8s-ci-robot assigned @mszadkow
+
+### 2024-05-22T12:28:26Z · @mszadkow commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2124671568)
 
 The source of issue was correctly identified, because exactly` jobset.replicatedJob` gets translated to `workload.podSet`. 
 While former allows count 0 the latter does not.
@@ -126,19 +133,19 @@ Kueue option allows 2 solutions:
 
 @shrinandj seems that option 2 is your expected behaviour. May I ask what is the rationale behind `jobset.replicatedJob.count` equals 0 ?
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-22T14:28:47Z
+### 2024-05-22T14:28:47Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2124946743)
 
 I guess we could do option 2.
 
 However, it sounds surprising to me that jobset allows 0 replicas. @danielvegamyhre @kannon92 is this expected?
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2024-05-22T14:54:13Z
+### 2024-05-22T14:54:13Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2125008619)
 
 I think most workloads allow 0 replicas. I know that you can downscale deployments to 0.
 
 When we implement elastic jobsets I think 0 should be a valid value.
 
-### Comment by [@shrinandj](https://github.com/shrinandj) — 2024-05-22T15:16:52Z
+### 2024-05-22T15:16:52Z · @shrinandj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2125062517)
 
 > ... May I ask what is the rationale behind jobset.replicatedJob.count equals 0 ?
 
@@ -148,11 +155,11 @@ The scenario where we ran into this is:
 - The jobset is created with two replicatedJobs: `control` and `worker` (similar to the example of `driver` and `worker`).
 - The `control` replicatedJob has replicas = 1 always. And `worker` has N - 1 where N is the total parallelism requested by the user. N itself can be based on some external system: E.g. N is the total number of files to process and each Job was supposed to process 1 file. If N == 1, the `worker` replicatedJob could have replicas = 0.
 
-### Comment by [@shrinandj](https://github.com/shrinandj) — 2024-05-22T15:20:14Z
+### 2024-05-22T15:20:14Z · @shrinandj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2125069956)
 
 Option 2 works best IMO as well. Failing the workload will make that users will have to factor that in and change their upstream logic (or job submission processes if submitting manually) which just adds that much more complications.
 
-### Comment by [@mszadkow](https://github.com/mszadkow) — 2024-05-22T15:43:13Z
+### 2024-05-22T15:43:13Z · @mszadkow commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2125119428)
 
 > > ... May I ask what is the rationale behind jobset.replicatedJob.count equals 0 ?
 > 
@@ -165,7 +172,7 @@ Option 2 works best IMO as well. Failing the workload will make that users will 
 
 Makes perfect sense, thanks!
 
-### Comment by [@danielvegamyhre](https://github.com/danielvegamyhre) — 2024-05-22T16:15:16Z
+### 2024-05-22T16:15:16Z · @danielvegamyhre commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2125188997)
 
 > I guess we could do option 2.
 > 
@@ -173,7 +180,7 @@ Makes perfect sense, thanks!
 
 Yes I think we should allow 0 since we want to support [elastic JobSets](https://github.com/kubernetes-sigs/jobset/issues/463) which may scale replicas up/down (perhaps even to 0).
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-05-22T17:46:22Z
+### 2024-05-22T17:46:22Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2125413774)
 
 In that case, we should change the validation of Workload to allow count=0 (as opposed to not adding it to the list of podsets).
 
@@ -181,6 +188,17 @@ And we need to make sure nothing else assumes like the value is not zero, like d
 
 /assign @trasc
 
-### Comment by [@shrinandj](https://github.com/shrinandj) — 2024-05-29T18:25:50Z
+- 2024-05-22T17:46:23Z · @k8s-ci-robot assigned @trasc
+- 2024-05-23T15:01:59Z · @mszadkow referenced in PR [#2268](https://github.com/kubernetes-sigs/kueue/pull/2268)
+- 2024-05-23T15:15:37Z · @trasc unassigned @trasc
+- 2024-05-27T07:01:52Z · @tenzen-y referenced in issue [#2231](https://github.com/kubernetes-sigs/kueue/issues/2231)
+- 2024-05-29T11:04:22Z · @k8s-ci-robot closed this (completed)
+- 2024-05-29T12:51:58Z · @mszadkow referenced in PR [#2315](https://github.com/kubernetes-sigs/kueue/pull/2315)
+
+### 2024-05-29T18:25:50Z · @shrinandj commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2227#issuecomment-2138017624)
 
 Thanks a lot for doing this! 🙏
+
+- 2024-08-13T07:17:37Z · @mimowo referenced in PR [#2826](https://github.com/kubernetes-sigs/kueue/pull/2826)
+- 2026-07-06T09:11:11Z · @dkaluza referenced in PR [#12728](https://github.com/kubernetes-sigs/kueue/pull/12728)
+- 2026-07-08T08:30:56Z · @dkaluza referenced in PR [#12807](https://github.com/kubernetes-sigs/kueue/pull/12807)

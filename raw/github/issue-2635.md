@@ -1,23 +1,29 @@
-# Issue #2635: Flaky Unit Test: deleted_unschedulable_pods_are_finalized
-
-**Summary**: Flaky Unit Test: deleted_unschedulable_pods_are_finalized
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2635
-
-**Last updated**: 2024-07-19T10:58:06Z
-
+---
+kind: issue
+number: 2635
+title: "Flaky Unit Test: deleted_unschedulable_pods_are_finalized"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2635"
+state: closed
+state_reason: completed
+author: gabesaba
+author_association: MEMBER
+created: 2024-07-18T12:02:24Z
+updated: 2024-07-19T10:58:06Z
+closed: 2024-07-19T10:58:06Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["gabesaba", "mbobrovskyi", "mimowo"]
+mentioned: ["alculquicondor", "mbobrovskyi", "mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [2643]
+reactions: 0
+comments: 2
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@gabesaba](https://github.com/gabesaba)
-- **Created**: 2024-07-18T12:02:24Z
-- **Updated**: 2024-07-19T10:58:06Z
-- **Closed**: 2024-07-19T10:58:06Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 2
+# Issue #2635: Flaky Unit Test: deleted_unschedulable_pods_are_finalized
 
 ## Description
 
@@ -52,12 +58,18 @@ When fixing this bug, we should fix other places where this error could occur in
 
 cc @mimowo
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-07-18T12:07:04Z
+- 2024-07-18T12:02:24Z · @gabesaba labels: added `kind/bug`
+
+### 2024-07-18T12:07:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2635#issuecomment-2236333480)
 
 /cc @alculquicondor @mbobrovskyi
 
-### Comment by [@mbobrovskyi](https://github.com/mbobrovskyi) — 2024-07-18T14:04:40Z
+### 2024-07-18T14:04:40Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2635#issuecomment-2236624701)
 
 /assign
+
+- 2024-07-18T14:04:44Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2024-07-18T17:18:49Z · @mbobrovskyi referenced in PR [#2643](https://github.com/kubernetes-sigs/kueue/pull/2643)
+- 2024-07-19T10:58:06Z · @k8s-ci-robot closed this (completed)

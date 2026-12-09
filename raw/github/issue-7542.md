@@ -1,27 +1,30 @@
-# Issue #7542: waitForPodsReady feature takes effect in  different scope
-
-**Summary**: waitForPodsReady feature takes effect in  different scope
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7542
-
-**Last updated**: 2026-04-18T12:16:56Z
-
+---
+kind: issue
+number: 7542
+title: "waitForPodsReady feature takes effect in  different scope"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7542"
+state: open
+author: "olderTaoist"
+author_association: CONTRIBUTOR
+created: 2025-11-05T11:46:16Z
+updated: 2026-04-18T12:16:56Z
+closed: null
+labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "olderTaoist"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: open
-- **Author**: [@olderTaoist](https://github.com/olderTaoist)
-- **Created**: 2025-11-05T11:46:16Z
-- **Updated**: 2026-04-18T12:16:56Z
-- **Closed**: —
-- **Labels**: `kind/feature`, `priority/important-longterm`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 5
+# Issue #7542: waitForPodsReady feature takes effect in  different scope
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -30,11 +33,9 @@ the `waitForPodsReady` feature takes effect globally, and I think it should be a
 - cohort scope 
 - clusterqueue scope (e.g. categorized using labels).
 
-
 **Why is this needed**:
 
 In a GPU cluster, there are many heterogeneous GPU resources. When the resources of one type of GPU are insufficient, resulting in job's pod scheduling fail,  jobs that use other types of GPUs should not be blocked.
-
 
 **Completion requirements**:
 
@@ -46,13 +47,15 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@kannon92](https://github.com/kannon92) — 2025-11-05T14:42:47Z
+- 2025-11-05T11:46:17Z · @olderTaoist labels: added `kind/feature`
+
+### 2025-11-05T14:42:47Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7542#issuecomment-3491606773)
 
 This is also related https://github.com/kubernetes-sigs/kueue/issues/4803.
 
-### Comment by [@olderTaoist](https://github.com/olderTaoist) — 2025-11-06T02:09:04Z
+### 2025-11-06T02:09:04Z · @olderTaoist commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7542#issuecomment-3494531508)
 
 I have reviewed the relevant discussions and kep. Below is our scenario:
 1. A team's training tasks are divided into high-priority and low-priority jobs.
@@ -72,46 +75,14 @@ The aforementioned `Cohort` and `ClusterQueue` both belong to the same `Resource
 
 Therefore, I believe it is more appropriate to enable `waitPodsReady` feature based on the ClusterQueue or ResourceFlavor dimension.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T10:36:51Z
+- 2025-11-10T06:25:31Z · @olderTaoist referenced in kubernetes/org issue [#5975](https://github.com/kubernetes/org/issues/5975)
+
+### 2025-12-19T10:36:51Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7542#issuecomment-3674543542)
 
 /priority important-longterm
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-03-19T11:47:19Z
-
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2026-04-18T12:16:53Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
+- 2025-12-19T10:36:54Z · @k8s-ci-robot labels: added `priority/important-longterm`
+- 2026-03-19T11:47:19Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7542#issuecomment-4089571103)
+- 2026-03-19T11:47:22Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2026-04-18T12:16:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7542#issuecomment-4273622085)
+- 2026-04-18T12:16:56Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`

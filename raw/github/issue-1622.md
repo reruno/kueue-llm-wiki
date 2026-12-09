@@ -1,27 +1,31 @@
-# Issue #1622: Add the possibility to define bucket sizes for kueue_admission_wait_time_seconds_bucket
-
-**Summary**: Add the possibility to define bucket sizes for kueue_admission_wait_time_seconds_bucket
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1622
-
-**Last updated**: 2024-05-29T06:04:50Z
-
+---
+kind: issue
+number: 1622
+title: "Add the possibility to define bucket sizes for kueue_admission_wait_time_seconds_bucket"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1622"
+state: closed
+state_reason: completed
+author: "woehrl01"
+author_association: CONTRIBUTOR
+created: 2024-01-19T17:18:14Z
+updated: 2024-05-29T06:04:50Z
+closed: 2024-05-29T06:04:50Z
+labels: ["kind/feature", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "woehrl01"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@woehrl01](https://github.com/woehrl01)
-- **Created**: 2024-01-19T17:18:14Z
-- **Updated**: 2024-05-29T06:04:50Z
-- **Closed**: 2024-05-29T06:04:50Z
-- **Labels**: `kind/feature`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #1622: Add the possibility to define bucket sizes for kueue_admission_wait_time_seconds_bucket
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,54 +51,23 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-01-19T19:11:14Z
+- 2024-01-19T17:18:14Z · @woehrl01 labels: added `kind/feature`
+
+### 2024-01-19T19:11:14Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1622#issuecomment-1900965398)
 
 Uhmm... I think we choose the current buckets poorly. In most job queuing scenarios, anything under 100ms is probably useless.
 
 I would be happy to accept a configuration option for this, but also to change the defaults to something more reasonable.
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-18T20:23:48Z
+- 2024-04-18T20:23:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1622#issuecomment-2065240483)
+- 2024-04-18T20:23:50Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-05-18T20:52:23Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1622#issuecomment-2119000176)
+- 2024-05-18T20:52:25Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-05-18T20:52:23Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@woehrl01](https://github.com/woehrl01) — 2024-05-29T06:04:50Z
+### 2024-05-29T06:04:50Z · @woehrl01 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1622#issuecomment-2136582873)
 
 Fixed by having better default values via #1977
+
+- 2024-05-29T06:04:50Z · @woehrl01 closed this (completed)

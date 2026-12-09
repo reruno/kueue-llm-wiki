@@ -1,27 +1,31 @@
-# Issue #4024: Add AppWrapper to the lists of integrations consistently
-
-**Summary**: Add AppWrapper to the lists of integrations consistently
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4024
-
-**Last updated**: 2025-01-21T13:56:39Z
-
+---
+kind: issue
+number: 4024
+title: "Add AppWrapper to the lists of integrations consistently"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4024"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-01-21T07:44:10Z
+updated: 2025-01-21T13:56:39Z
+closed: 2025-01-21T13:56:39Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["mimowo"]
+participants: ["dgrove-oss", "mimowo"]
+mentioned: ["dgrove-oss"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4026]
+reactions: 0
+comments: 5
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-01-21T07:44:10Z
-- **Updated**: 2025-01-21T13:56:39Z
-- **Closed**: 2025-01-21T13:56:39Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@mimowo](https://github.com/mimowo)
-- **Comments**: 5
+# Issue #4024: Add AppWrapper to the lists of integrations consistently
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 
@@ -35,24 +39,31 @@ Potentially more, but these I found with quick search.
 
 For discoverability by users and consistency in code.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-21T07:45:04Z
+- 2025-01-21T07:44:10Z · @mimowo labels: added `kind/cleanup`
+
+### 2025-01-21T07:45:04Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4024#issuecomment-2603874471)
 
 Ah, I missed it is already in the first link uncommented. That's ok. In this case only the second place.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-21T07:46:31Z
+### 2025-01-21T07:46:31Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4024#issuecomment-2603876724)
 
 /assign
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-21T07:49:25Z
+- 2025-01-21T07:46:34Z · @k8s-ci-robot assigned @mimowo
+
+### 2025-01-21T07:49:25Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4024#issuecomment-2603881772)
 
 Ah, it is not enabled by default in here: https://github.com/kubernetes-sigs/kueue/blob/74dd940fdf264f44b2680a4b1bb508a278c98a9b/charts/kueue/values.yaml#L101-L114 which creates an inconsistency. cc @dgrove-oss 
 
 EDIT: Seeing that the integration is enabled in the main manager config I will tentatively also enable it for the helm config. 
 The [PR](https://github.com/kubernetes-sigs/kueue/pull/4026)
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-21T08:46:13Z
+- 2025-01-21T07:51:52Z · @mimowo changed the title from "Add AppWrapper to the commented out lists of integrations"
+- 2025-01-21T07:56:21Z · @mimowo referenced in PR [#4026](https://github.com/kubernetes-sigs/kueue/pull/4026)
+
+### 2025-01-21T08:46:13Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4024#issuecomment-2603997388)
 
 @dgrove-oss actually we usually prefix the integrations with the API group name, which in case of AppWrapper would be `workload.codeflare.dev` rather than `codeflare.dev` (looking at https://github.com/project-codeflare/appwrapper/blob/3de3fa7808e3055c562a2ba6fbdfde287f0ab1d1/config/crd/bases/workload.codeflare.dev_appwrappers.yaml#L9C10-L9C32). 
 
@@ -67,6 +78,10 @@ Reconciller. One way to do this is by doing
 ```
 from https://kueue.sigs.k8s.io/docs/tasks/run/appwrappers/. WDYT?
 
-### Comment by [@dgrove-oss](https://github.com/dgrove-oss) — 2025-01-21T13:04:36Z
+- 2025-01-21T08:50:51Z · @mimowo referenced in PR [#3992](https://github.com/kubernetes-sigs/kueue/pull/3992)
+
+### 2025-01-21T13:04:36Z · @dgrove-oss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4024#issuecomment-2604682311)
 
 I'm a big fan of consistency.  Let's use  `workload.codeflare.dev` and enable it by default in both the config and the helm chart..
+
+- 2025-01-21T13:56:39Z · @k8s-ci-robot closed this (completed)

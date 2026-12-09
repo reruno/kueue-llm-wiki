@@ -1,30 +1,31 @@
-# Issue #9699: Scheduler Fair Sharing Suite: [It] Scheduler when Using AdmissionFairSharing at Cohort level should promote a workload from LQ with lower recent usage [feature:fairsharing, feature:admissionfairsharing, slow]
-
-**Summary**: Scheduler Fair Sharing Suite: [It] Scheduler when Using AdmissionFairSharing at Cohort level should promote a workload from LQ with lower recent usage [feature:fairsharing, feature:admissionfairsharing, slow]
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9699
-
-**Last updated**: 2026-03-06T20:52:54Z
-
+---
+kind: issue
+number: 9699
+title: "Scheduler Fair Sharing Suite: [It] Scheduler when Using AdmissionFairSharing at Cohort level should promote a workload from LQ with lower recent usage [feature:fairsharing, feature:admissionfairsharing, slow]"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9699"
+state: closed
+state_reason: completed
+author: sohankunkerkar
+author_association: MEMBER
+created: 2026-03-06T06:49:08Z
+updated: 2026-03-06T20:52:54Z
+closed: 2026-03-06T20:52:54Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: []
+participants: ["sohankunkerkar"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@sohankunkerkar](https://github.com/sohankunkerkar)
-- **Created**: 2026-03-06T06:49:08Z
-- **Updated**: 2026-03-06T20:52:54Z
-- **Closed**: 2026-03-06T20:52:54Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: _none_
-- **Comments**: 1
+# Issue #9699: Scheduler Fair Sharing Suite: [It] Scheduler when Using AdmissionFairSharing at Cohort level should promote a workload from LQ with lower recent usage [feature:fairsharing, feature:admissionfairsharing, slow]
 
 ## Description
-
-<!--
-Please use this template for reporting flaky tests.
-Links to specific failures in Prow are appreciated.
--->
 
 **Which test is flaking?**:
 
@@ -64,8 +65,13 @@ In [It] at: /home/prow/go/src/sigs.k8s.io/kueue/test/integration/singlecluster/s
 
 **Anything else we need to know?**:
 
-## Discussion
+## Timeline
 
-### Comment by [@sohankunkerkar](https://github.com/sohankunkerkar) — 2026-03-06T20:52:54Z
+- 2026-03-06T06:49:10Z · @sohankunkerkar labels: added `kind/bug`, `kind/flake`
+
+### 2026-03-06T20:52:54Z · @sohankunkerkar commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9699#issuecomment-4014085302)
 
 Fixed in https://github.com/kubernetes-sigs/kueue/pull/9698
+
+- 2026-03-06T20:52:54Z · @sohankunkerkar closed this (completed)
+- 2026-07-10T14:54:28Z · @Singularity23x0 referenced in issue [#12847](https://github.com/kubernetes-sigs/kueue/issues/12847)

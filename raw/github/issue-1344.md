@@ -1,31 +1,31 @@
-# Issue #1344: ClusterQueue not considering next ResourceFlavor when whenCanPreempt: Preempt is set
-
-**Summary**: ClusterQueue not considering next ResourceFlavor when whenCanPreempt: Preempt is set
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1344
-
-**Last updated**: 2023-11-27T20:43:26Z
-
+---
+kind: issue
+number: 1344
+title: "ClusterQueue not considering next ResourceFlavor when whenCanPreempt: Preempt is set"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1344"
+state: closed
+state_reason: completed
+author: nstogner
+author_association: CONTRIBUTOR
+created: 2023-11-17T22:47:27Z
+updated: 2023-11-27T20:43:26Z
+closed: 2023-11-27T20:43:26Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["alculquicondor"]
+participants: ["alculquicondor", "KunWuLuan", "nstogner"]
+mentioned: ["alculquicondor", "kunwuluan"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1366]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@nstogner](https://github.com/nstogner)
-- **Created**: 2023-11-17T22:47:27Z
-- **Updated**: 2023-11-27T20:43:26Z
-- **Closed**: 2023-11-27T20:43:26Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@alculquicondor](https://github.com/alculquicondor)
-- **Comments**: 6
+# Issue #1344: ClusterQueue not considering next ResourceFlavor when whenCanPreempt: Preempt is set
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -81,28 +81,36 @@ Server Version: version.Info{Major:"1", Minor:"27", GitVersion:"v1.27.3-gke.100"
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@nstogner](https://github.com/nstogner) — 2023-11-17T22:51:06Z
+- 2023-11-17T22:47:28Z · @nstogner labels: added `kind/bug`
+
+### 2023-11-17T22:51:06Z · @nstogner commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1344#issuecomment-1817219372)
 
 I will plan on submitting a test case reproducing this issue if nobody has gotten to it at my next chance - might be Monday.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-20T14:24:54Z
+### 2023-11-20T14:24:54Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1344#issuecomment-1819164059)
 
 /assign
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-20T15:09:09Z
+- 2023-11-20T14:24:55Z · @k8s-ci-robot assigned @alculquicondor
+
+### 2023-11-20T15:09:09Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1344#issuecomment-1819246237)
 
 cc @KunWuLuan if you have any ideas.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-11-21T01:34:00Z
+### 2023-11-21T01:34:00Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1344#issuecomment-1820072637)
 
 I will try to reproduce the case today.
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-11-21T12:04:31Z
+### 2023-11-21T12:04:31Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1344#issuecomment-1820792223)
 
 There is some problem in cq.AllocatableResourceGeneration and wl.LastAssignment.ClusterQueueGeneration. I am working on it. cc @alculquicondor
 
-### Comment by [@KunWuLuan](https://github.com/KunWuLuan) — 2023-11-21T12:28:01Z
+### 2023-11-21T12:28:01Z · @KunWuLuan commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1344#issuecomment-1820832179)
 
 It seem that cluster queue is updated and cq.AllocatableResourceGeneration is added after the third job is scheduled. After I add a check about RGs, the problem is solved.
+
+- 2023-11-22T01:48:36Z · @KunWuLuan referenced in PR [#1356](https://github.com/kubernetes-sigs/kueue/pull/1356)
+- 2023-11-24T18:54:36Z · @alculquicondor referenced in PR [#1366](https://github.com/kubernetes-sigs/kueue/pull/1366)
+- 2023-11-27T20:43:27Z · @k8s-ci-robot closed this (completed)

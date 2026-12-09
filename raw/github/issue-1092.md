@@ -1,23 +1,29 @@
-# Issue #1092: An alternate implementation of pod support with taints/tolerations
-
-**Summary**: An alternate implementation of pod support with taints/tolerations
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1092
-
-**Last updated**: 2023-10-06T19:31:46Z
-
+---
+kind: issue
+number: 1092
+title: "An alternate implementation of pod support with taints/tolerations"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1092"
+state: closed
+state_reason: completed
+author: alculquicondor
+author_association: MEMBER
+created: 2023-08-31T19:56:59Z
+updated: 2023-10-06T19:31:46Z
+closed: 2023-10-06T19:31:46Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["nstogner"]
+participants: ["alculquicondor", "nstogner", "tenzen-y"]
+mentioned: ["alculquicondor", "kerthcet", "nstogner", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1111]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@alculquicondor](https://github.com/alculquicondor)
-- **Created**: 2023-08-31T19:56:59Z
-- **Updated**: 2023-10-06T19:31:46Z
-- **Closed**: 2023-10-06T19:31:46Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@nstogner](https://github.com/nstogner)
-- **Comments**: 6
+# Issue #1092: An alternate implementation of pod support with taints/tolerations
 
 ## Description
 
@@ -27,7 +33,7 @@ Provide an alternate implementation for Pod support based on taints and tolerati
 
 I would not want to support this long term, as we have the alternate implementation using scheduling gates, which can reduce stress in kube-scheduler. Then, there should be a way for us to face out this implementation.
 
-### Cluster Pre-requisites
+#### Cluster Pre-requisites
 
 In order to prevent the Pods from being scheduled, the cluster administrator needs to configure:
 - The pod dispatcher to include a queue name label.
@@ -35,7 +41,7 @@ In order to prevent the Pods from being scheduled, the cluster administrator nee
   - A configurable taint, for example company.com/kueue-admission. This taint mimics the behavior of a node selector.
   - NoSchedule taints with the same key and value as the nodelabels defined for the ResourceFlavor. The ResourceFlavor specs should not include these taints.
 
-### Pod Reconciler
+#### Pod Reconciler
 
 - For each Pod that should be managed by kueue, create a Workload object owned by the Pod.
 - To implement admission, the reconciler adds:
@@ -43,7 +49,7 @@ In order to prevent the Pods from being scheduled, the cluster administrator nee
   - a toleration for each node label in the ResourceFlavor where the Pod is admitted
 - To implement preemption, the reconciler issues a Delete.
 
-### Implementation alternatives
+#### Implementation alternatives
 
 1. As a separate binary, based on #1087. This should be very easy to deprecate, but might lead to some duplicated code. It can be a great example of how people can write out-of-tree integrations.
 2. As an alternate implementation of the `pkg/controller/jobs/pod`, as implemented by #1072. We can use a different build tag, so that this is not built as part of the official release. Users would need to build from source. The benefit is that we don't have to write and maintain an additional main.go
@@ -55,13 +61,17 @@ My take: I'm more inclined to do option 1, but maybe option 3 is not too bad if 
 
 The long term support, through scheduling gates, would only be usable in k8s clusters v1.27 or newer, limiting the adoption of Kueue.
 
-## Discussion
+## Timeline
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-08-31T19:57:17Z
+- 2023-08-31T19:56:59Z · @alculquicondor labels: added `kind/feature`
+
+### 2023-08-31T19:57:17Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1092#issuecomment-1701699846)
 
 cc @tenzen-y @kerthcet WDYT?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-12T18:59:34Z
+- 2023-09-11T21:04:08Z · @nstogner referenced in PR [#1111](https://github.com/kubernetes-sigs/kueue/pull/1111)
+
+### 2023-09-12T18:59:34Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1092#issuecomment-1716261363)
 
 @alculquicondor Sorry for the delay in checking this. The idea sounds good to me.
 I have a few concerns:
@@ -69,7 +79,7 @@ I have a few concerns:
 1. What happens if both pod integration with the schedulingGate and pod integration with toleration are enabled? I guess race conditions happen. So, we need to mention those integrations are exclusive in the doc.
 2. What happens if the `kueue.x-k8s.io/kueue-admission` is used in the flavor nodeTaint? I guess it will cause unintended behavior for flavors. So maybe we must prohibit the same taint in flavors and admission or mention it in the doc.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-12T19:30:27Z
+### 2023-09-12T19:30:27Z · @alculquicondor commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1092#issuecomment-1716300496)
 
 > What happens if both pod integration with the schedulingGate and pod integration with toleration are enabled?
 
@@ -79,11 +89,11 @@ Yes there would be races. But this can only happen in 1.27. Before 1.27, enablin
 
 I think we should just put it in the documentation, as a limitation.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-09-12T19:31:06Z
+### 2023-09-12T19:31:06Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1092#issuecomment-1716301240)
 
 cc @nstogner
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-09-12T19:36:42Z
+### 2023-09-12T19:36:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1092#issuecomment-1716307857)
 
 > > What happens if both pod integration with the schedulingGate and pod integration with toleration are enabled?
 > 
@@ -95,6 +105,10 @@ cc @nstogner
 
 SGTM for adding the documentation.
 
-### Comment by [@nstogner](https://github.com/nstogner) — 2023-10-06T19:14:47Z
+### 2023-10-06T19:14:47Z · @nstogner commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1092#issuecomment-1751293825)
 
 /assign
+
+- 2023-10-06T19:14:49Z · @k8s-ci-robot assigned @nstogner
+- 2023-10-06T19:31:46Z · @k8s-ci-robot closed this (completed)
+- 2024-03-27T14:40:15Z · @alculquicondor referenced in issue [#1087](https://github.com/kubernetes-sigs/kueue/issues/1087)

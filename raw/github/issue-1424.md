@@ -1,31 +1,31 @@
-# Issue #1424: Flaky admission checks integration tests
-
-**Summary**: Flaky admission checks integration tests
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1424
-
-**Last updated**: 2024-04-24T08:19:34Z
-
+---
+kind: issue
+number: 1424
+title: "Flaky admission checks integration tests"
+url: "https://github.com/kubernetes-sigs/kueue/issues/1424"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2023-12-08T09:57:15Z
+updated: 2024-04-24T08:19:34Z
+closed: 2024-04-24T08:19:33Z
+labels: ["kind/bug", "kind/flake", "lifecycle/rotten"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra", "tenzen-y", "trasc"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2023-12-08T09:57:15Z
-- **Updated**: 2024-04-24T08:19:34Z
-- **Closed**: 2024-04-24T08:19:33Z
-- **Labels**: `kind/bug`, `kind/flake`, `lifecycle/rotten`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #1424: Flaky admission checks integration tests
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Admission checks provisioning integration tests failed
@@ -46,17 +46,21 @@ https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueu
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-08T15:25:26Z
+- 2023-12-08T09:57:15Z · @PBundyra labels: added `kind/bug`
+
+### 2023-12-08T15:25:26Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-1847370756)
 
 /kind flake
 
-### Comment by [@trasc](https://github.com/trasc) — 2023-12-12T15:06:46Z
+- 2023-12-08T15:25:29Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2023-12-12T15:06:46Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-1852223408)
 
 This seems to be a test runner issue.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-12-19T09:30:12Z
+### 2023-12-19T09:30:12Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-1862411758)
 
 > https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/kubernetes-sigs_kueue/1415/pull-kueue-test-integration-main/1733054915275657216
 
@@ -64,66 +68,17 @@ It seems right. It seems that CPU throttling sometimes happens (limit 4core, use
 
 https://monitoring-eks.prow.k8s.io/d/96Q8oOOZk/builds?orgId=1&from=now-7d&to=now&var-org=kubernetes-sigs&var-repo=kueue&var-job=pull-kueue-test-integration-main&var-build=All&refresh=30s
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-03-18T09:41:58Z
+- 2024-03-18T09:41:58Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-2003349768)
+- 2024-03-18T09:42:01Z · @k8s-ci-robot labels: added `lifecycle/stale`
+- 2024-04-17T10:02:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-2060889697)
+- 2024-04-17T10:02:59Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-04-17T10:02:57Z
-
-The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle rotten`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle rotten
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-04-24T08:19:29Z
+### 2024-04-24T08:19:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-2074364463)
 
 /close
 we probably don't have any logs from this run anyway, let's open a new one if re-occurs. 
 
 For the runner we bumped the resources recently: https://github.com/kubernetes/test-infra/pull/32150
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-04-24T08:19:33Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-2074364463):
-
->/close
->we probably don't have any logs from this run anyway, let's open a new one if re-occurs. 
->
->For the runner we bumped the resources recently: https://github.com/kubernetes/test-infra/pull/32150
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2024-04-24T08:19:33Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/1424#issuecomment-2074364759)
+- 2024-04-24T08:19:33Z · @k8s-ci-robot closed this (completed)

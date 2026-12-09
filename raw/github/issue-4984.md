@@ -1,31 +1,31 @@
-# Issue #4984: [0.11] Flaky Test: Job controller interacting with Workload controller when waitForPodsReady is enabled
-
-**Summary**: [0.11] Flaky Test: Job controller interacting with Workload controller when waitForPodsReady is enabled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4984
-
-**Last updated**: 2025-04-16T08:39:07Z
-
+---
+kind: issue
+number: 4984
+title: "[0.11] Flaky Test: Job controller interacting with Workload controller when waitForPodsReady is enabled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4984"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-04-15T14:03:00Z
+updated: 2025-04-16T08:39:07Z
+closed: 2025-04-16T08:39:07Z
+labels: ["kind/bug", "kind/flake"]
+milestone: null
+assignees: ["PBundyra"]
+participants: ["mimowo", "PBundyra", "tenzen-y"]
+mentioned: ["mbobrovskyi", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [4994]
+reactions: 0
+comments: 6
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-04-15T14:03:00Z
-- **Updated**: 2025-04-16T08:39:07Z
-- **Closed**: 2025-04-16T08:39:07Z
-- **Labels**: `kind/bug`, `kind/flake`
-- **Assignees**: [@PBundyra](https://github.com/PBundyra)
-- **Comments**: 6
+# Issue #4984: [0.11] Flaky Test: Job controller interacting with Workload controller when waitForPodsReady is enabled
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 
@@ -96,17 +96,21 @@ https://prow.k8s.io/view/gs/kubernetes-ci-logs/logs/periodic-kueue-test-integrat
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-04-15T14:03:47Z
+- 2025-04-15T14:03:00Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-04-15T14:03:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4984#issuecomment-2805210222)
 
 /kind flake
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-15T15:12:08Z
+- 2025-04-15T14:03:50Z · @k8s-ci-robot labels: added `kind/flake`
+
+### 2025-04-15T15:12:08Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4984#issuecomment-2806024288)
 
 cc @PBundyra @mbobrovskyi in case you have some ideas about the root cause.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-04-16T07:21:34Z
+### 2025-04-16T07:21:34Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4984#issuecomment-2808634650)
 
 Oh ,  I grepped the logs by the namespace
 
@@ -183,28 +187,18 @@ And as you can see the entire test finished in less than 1s (since the creation 
 
 I think this is likely because we used `gomega` rather than the local `g` variable when calling the `gomega.Expect`.
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-04-16T08:05:12Z
+- 2025-04-16T08:05:12Z · @k8s-ci-robot (bot): @PBundyra: GitHub didn't allow me to assign the following users: me. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this i… · [link](https://github.com/kubernetes-sigs/kueue/issues/4984#issuecomment-2808744474)
 
-@PBundyra: GitHub didn't allow me to assign the following users: me.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4984#issuecomment-2808744347):
-
->/assign me
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-04-16T08:05:46Z
+### 2025-04-16T08:05:46Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4984#issuecomment-2808746084)
 
 Let me fix that,
 /assign pbundyra
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-04-16T08:11:13Z
+- 2025-04-16T08:05:49Z · @k8s-ci-robot assigned @PBundyra
+- 2025-04-16T08:11:05Z · @PBundyra referenced in PR [#4994](https://github.com/kubernetes-sigs/kueue/pull/4994)
+
+### 2025-04-16T08:11:13Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4984#issuecomment-2808759596)
 
 https://github.com/kubernetes-sigs/kueue/pull/4994
+
+- 2025-04-16T08:39:07Z · @k8s-ci-robot closed this (completed)

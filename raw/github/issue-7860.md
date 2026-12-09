@@ -1,27 +1,31 @@
-# Issue #7860: v1beta2: add ClusterProfile to v1beta1 becaue it is not persisted
-
-**Summary**: v1beta2: add ClusterProfile to v1beta1 becaue it is not persisted
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/7860
-
-**Last updated**: 2025-11-25T00:48:37Z
-
+---
+kind: issue
+number: 7860
+title: "v1beta2: add ClusterProfile to v1beta1 becaue it is not persisted"
+url: "https://github.com/kubernetes-sigs/kueue/issues/7860"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-11-24T18:56:42Z
+updated: 2025-11-25T00:48:37Z
+closed: 2025-11-25T00:48:37Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["hdp617"]
+participants: ["hdp617", "mimowo"]
+mentioned: ["hdp617", "mszadkow", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [7863]
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-11-24T18:56:42Z
-- **Updated**: 2025-11-25T00:48:37Z
-- **Closed**: 2025-11-25T00:48:37Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@hdp617](https://github.com/hdp617)
-- **Comments**: 4
+# Issue #7860: v1beta2: add ClusterProfile to v1beta1 becaue it is not persisted
 
 ## Description
-
-
 
 **What happened**:
 
@@ -73,20 +77,26 @@ metadata:
 
 This is in RC1. I will prepare RC2 once fixed.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T18:57:27Z
+- 2025-11-24T18:56:44Z · @mimowo labels: added `kind/bug`
+
+### 2025-11-24T18:57:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7860#issuecomment-3572261831)
 
 cc @hdp617 @mszadkow ptal
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T18:57:41Z
+### 2025-11-24T18:57:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7860#issuecomment-3572262551)
 
 cc @tenzen-y
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-11-24T18:58:21Z
+### 2025-11-24T18:58:21Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7860#issuecomment-3572264771)
 
 I think while it is ok to reorganize v1beta2 we still need to add the ClusterProfileRef to v1beta1 as a ptr, so that it can be stored, and not dropped.
 
-### Comment by [@hdp617](https://github.com/hdp617) — 2025-11-24T19:19:35Z
+### 2025-11-24T19:19:35Z · @hdp617 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7860#issuecomment-3572348606)
 
 /assign @hdp617
+
+- 2025-11-24T19:19:37Z · @k8s-ci-robot assigned @hdp617
+- 2025-11-24T19:29:23Z · @hdp617 referenced in PR [#7863](https://github.com/kubernetes-sigs/kueue/pull/7863)
+- 2025-11-25T00:48:37Z · @k8s-ci-robot closed this (completed)

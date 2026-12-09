@@ -1,27 +1,31 @@
-# Issue #4474: TAS: Add an algorithm that minimizes the fragmentation
-
-**Summary**: TAS: Add an algorithm that minimizes the fragmentation
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4474
-
-**Last updated**: 2025-03-18T14:04:07Z
-
+---
+kind: issue
+number: 4474
+title: "TAS: Add an algorithm that minimizes the fragmentation"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4474"
+state: closed
+state_reason: completed
+author: "PBundyra"
+author_association: MEMBER
+created: 2025-03-04T13:37:23Z
+updated: 2025-03-18T14:04:07Z
+closed: 2025-03-18T14:04:07Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["mimowo", "PBundyra", "tenzen-y"]
+mentioned: ["mimowo", "mwielgus", "pbundyra"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@PBundyra](https://github.com/PBundyra)
-- **Created**: 2025-03-04T13:37:23Z
-- **Updated**: 2025-03-18T14:04:07Z
-- **Closed**: 2025-03-18T14:04:07Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 7
+# Issue #4474: TAS: Add an algorithm that minimizes the fragmentation
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 A new TAS algorithm that assigns pods to domains that will completely minimize resource fragmentation.
@@ -51,19 +55,21 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-04T13:37:35Z
+- 2025-03-04T13:37:23Z · @PBundyra labels: added `kind/feature`
+
+### 2025-03-04T13:37:35Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4474#issuecomment-2697615905)
 
 cc @mwielgus @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-04T13:58:41Z
+### 2025-03-04T13:58:41Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4474#issuecomment-2697707180)
 
 > E.g. if we wanted to schedule 2 pods with 1 GPU each on three nodes that can have 2, 1, 1 GPUs available, both of the available algorithms will choose the first node
 
 Is this accurate? IIUC the new algorithm chooses the node with the least amount of free resources, meaning with 1 GPU, and both workloads will eat together nodes two and three.
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-04T14:06:14Z
+### 2025-03-04T14:06:14Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4474#issuecomment-2697740646)
 
 > > E.g. if we wanted to schedule 2 pods with 1 GPU each on three nodes that can have 2, 1, 1 GPUs available, both of the available algorithms will choose the first node
 > 
@@ -71,7 +77,7 @@ Is this accurate? IIUC the new algorithm chooses the node with the least amount 
 
 I've clarified the description, now it should be more clear
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-04T19:08:33Z
+### 2025-03-04T19:08:33Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4474#issuecomment-2698651742)
 
 I think the key point is whether or not we handle the workload as a gang.
 The current algorithm recognizes a Workload as a gang, but as you described here, some cases want to handle it as not a gang.
@@ -80,17 +86,27 @@ I think both (current and new algorithms) are valuable. I'm wondering if we shou
 
 @PBundyra My first question is about use case. Which scope (cluster-scope, workload-scope, cq-scope) in your case?
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-10T10:23:31Z
+### 2025-03-10T10:23:31Z · @PBundyra commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/4474#issuecomment-2710091368)
 
 > [@PBundyra](https://github.com/PBundyra) My first question is about use case. Which scope (cluster-scope, workload-scope, cq-scope) in your case?
 
 My proposal is to introduce a new binary PodSet annotation `kueue.x-k8s.io/podset-unconstrained-topology`, that impacts the algorithm choice. At the same time, to simplify adoption of this annotation, I'd like to add a feature gate that would default this annotation's value to `true`. I'll add changes to the KEP describing that
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-10T11:16:48Z
+- 2025-03-10T11:11:10Z · @mimowo referenced in issue [#4249](https://github.com/kubernetes-sigs/kueue/issues/4249)
+- 2025-03-10T11:16:33Z · @PBundyra referenced in PR [#4542](https://github.com/kubernetes-sigs/kueue/pull/4542)
+
+### 2025-03-10T11:16:48Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4474#issuecomment-2710241340)
 
 Changes are described here:
 https://github.com/kubernetes-sigs/kueue/pull/4542
 
-### Comment by [@PBundyra](https://github.com/PBundyra) — 2025-03-18T14:04:06Z
+- 2025-03-11T20:19:10Z · @PBundyra referenced in PR [#4560](https://github.com/kubernetes-sigs/kueue/pull/4560)
+- 2025-03-12T11:05:30Z · @PBundyra referenced in PR [#4565](https://github.com/kubernetes-sigs/kueue/pull/4565)
+- 2025-03-12T12:47:28Z · @PBundyra referenced in PR [#4567](https://github.com/kubernetes-sigs/kueue/pull/4567)
+- 2025-03-12T16:35:23Z · @PBundyra referenced in PR [#4576](https://github.com/kubernetes-sigs/kueue/pull/4576)
+
+### 2025-03-18T14:04:06Z · @PBundyra commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4474#issuecomment-2733378518)
 
 The issue is addressed and the PRs are linked above
+
+- 2025-03-18T14:04:07Z · @PBundyra closed this (completed)

@@ -1,27 +1,31 @@
-# Issue #9854: Consolidate gauge metric cleanup mechanisms
-
-**Summary**: Consolidate gauge metric cleanup mechanisms
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/9854
-
-**Last updated**: 2026-05-18T10:13:53Z
-
+---
+kind: issue
+number: 9854
+title: "Consolidate gauge metric cleanup mechanisms"
+url: "https://github.com/kubernetes-sigs/kueue/issues/9854"
+state: closed
+state_reason: completed
+author: "IrvingMg"
+author_association: MEMBER
+created: 2026-03-13T11:30:26Z
+updated: 2026-05-18T10:13:53Z
+closed: 2026-05-18T10:13:53Z
+labels: ["kind/cleanup"]
+milestone: null
+assignees: ["MatteoFari"]
+participants: ["IrvingMg", "MatteoFari"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [10552]
+reactions: 0
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@IrvingMg](https://github.com/IrvingMg)
-- **Created**: 2026-03-13T11:30:26Z
-- **Updated**: 2026-05-18T10:13:53Z
-- **Closed**: 2026-05-18T10:13:53Z
-- **Labels**: `kind/cleanup`
-- **Assignees**: [@MatteoFari](https://github.com/MatteoFari)
-- **Comments**: 1
+# Issue #9854: Consolidate gauge metric cleanup mechanisms
 
 ## Description
-
-<!-- Please only use this template for submitting clean up requests -->
 
 **What would you like to be cleaned**:
 There are two different mechanisms used to clean up stale Prometheus gauge series when a label value changes.
@@ -38,8 +42,16 @@ Aligning these two patterns could reduce duplicated logic and make it easier to 
 
 See https://github.com/kubernetes-sigs/kueue/pull/9774#discussion_r2924664021.
 
-## Discussion
+## Timeline
 
-### Comment by [@MatteoFari](https://github.com/MatteoFari) — 2026-04-02T08:28:06Z
+- 2026-03-13T11:30:27Z · @IrvingMg labels: added `kind/cleanup`
+- 2026-03-13T11:31:37Z · @IrvingMg referenced in PR [#9774](https://github.com/kubernetes-sigs/kueue/pull/9774)
+
+### 2026-04-02T08:28:06Z · @MatteoFari commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9854#issuecomment-4175574484)
 
 /assign
+
+- 2026-04-02T08:28:09Z · @k8s-ci-robot assigned @MatteoFari
+- 2026-04-02T08:58:15Z · @MatteoFari referenced in PR [#10276](https://github.com/kubernetes-sigs/kueue/pull/10276)
+- 2026-04-17T08:56:09Z · @MatteoFari referenced in PR [#10552](https://github.com/kubernetes-sigs/kueue/pull/10552)
+- 2026-05-18T10:13:53Z · @k8s-ci-robot closed this (completed)

@@ -1,31 +1,31 @@
-# Issue #4731: release-0.10 branch: failed to detect containerd snapshotter in CI
-
-**Summary**: release-0.10 branch: failed to detect containerd snapshotter in CI
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/4731
-
-**Last updated**: 2025-03-21T07:08:34Z
-
+---
+kind: issue
+number: 4731
+title: "release-0.10 branch: failed to detect containerd snapshotter in CI"
+url: "https://github.com/kubernetes-sigs/kueue/issues/4731"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2025-03-21T05:45:45Z
+updated: 2025-03-21T07:08:34Z
+closed: 2025-03-21T07:08:32Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["mimowo", "tenzen-y"]
+mentioned: ["mimowo"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2025-03-21T05:45:45Z
-- **Updated**: 2025-03-21T07:08:34Z
-- **Closed**: 2025-03-21T07:08:32Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #4731: release-0.10 branch: failed to detect containerd snapshotter in CI
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 Our release-0.10 CI was broken by upgrading Kind cluster version in https://github.com/kubernetes/test-infra/pull/34564
@@ -63,28 +63,20 @@ The error reason could be considered https://github.com/kubernetes-sigs/kind/iss
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2025-03-21T05:46:42Z
+- 2025-03-21T05:45:45Z · @tenzen-y labels: added `kind/bug`
+
+### 2025-03-21T05:46:42Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4731#issuecomment-2742364111)
 
 cc: @mimowo
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-03-21T07:08:27Z
+- 2025-03-21T05:56:01Z · @tenzen-y referenced in PR [#4732](https://github.com/kubernetes-sigs/kueue/pull/4732)
+
+### 2025-03-21T07:08:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/4731#issuecomment-2742533319)
 
 /close
 As addressed in https://github.com/kubernetes-sigs/kueue/pull/4732
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2025-03-21T07:08:33Z
-
-@mimowo: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/4731#issuecomment-2742533319):
-
->/close
->As addressed in https://github.com/kubernetes-sigs/kueue/pull/4732
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
+- 2025-03-21T07:08:32Z · @k8s-ci-robot closed this (completed)
+- 2025-03-21T07:08:33Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/4731#issuecomment-2742533441)

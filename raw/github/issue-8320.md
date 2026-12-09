@@ -1,23 +1,29 @@
-# Issue #8320: Adding a priority class to a workload (none -> some) is not reconciled
-
-**Summary**: Adding a priority class to a workload (none -> some) is not reconciled
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/8320
-
-**Last updated**: 2026-01-13T08:05:39Z
-
+---
+kind: issue
+number: 8320
+title: "Adding a priority class to a workload (none -> some) is not reconciled"
+url: "https://github.com/kubernetes-sigs/kueue/issues/8320"
+state: closed
+state_reason: completed
+author: olekzabl
+author_association: MEMBER
+created: 2025-12-18T10:34:51Z
+updated: 2026-01-13T08:05:39Z
+closed: 2026-01-13T08:05:39Z
+labels: ["kind/bug", "priority/important-soon"]
+milestone: null
+assignees: ["andrewseif"]
+participants: ["andrewseif", "mimowo", "olekzabl"]
+mentioned: []
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [8480]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@olekzabl](https://github.com/olekzabl)
-- **Created**: 2025-12-18T10:34:51Z
-- **Updated**: 2026-01-13T08:05:39Z
-- **Closed**: 2026-01-13T08:05:39Z
-- **Labels**: `kind/bug`, `priority/important-soon`
-- **Assignees**: [@andrewseif](https://github.com/andrewseif)
-- **Comments**: 3
+# Issue #8320: Adding a priority class to a workload (none -> some) is not reconciled
 
 ## Description
 
@@ -61,17 +67,28 @@ Ideas how to fix: either of:
 
 Note: once #8321 is fixed, I expect the same problem will affect _removing_ workload priority class labels.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-18T10:39:13Z
+- 2025-12-18T10:34:52Z · @olekzabl labels: added `kind/bug`
+
+### 2025-12-18T10:39:13Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8320#issuecomment-3669625950)
 
 +1, if we haven't covered this with validation then we should fix it by supporting the operation
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-12-19T08:30:39Z
+- 2025-12-18T14:24:50Z · @olekzabl referenced in PR [#8332](https://github.com/kubernetes-sigs/kueue/pull/8332)
+
+### 2025-12-19T08:30:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8320#issuecomment-3674091140)
 
 /priority important-soon
 
-### Comment by [@andrewseif](https://github.com/andrewseif) — 2026-01-05T10:01:38Z
+- 2025-12-19T08:30:42Z · @k8s-ci-robot labels: added `priority/important-soon`
+
+### 2026-01-05T10:01:38Z · @andrewseif commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8320#issuecomment-3709747209)
 
 I would like to work on this issue 😄 
 /assign
+
+- 2026-01-05T10:01:40Z · @k8s-ci-robot assigned @andrewseif
+- 2026-01-08T22:48:23Z · @andrewseif referenced in PR [#8479](https://github.com/kubernetes-sigs/kueue/pull/8479)
+- 2026-01-08T23:53:36Z · @andrewseif referenced in PR [#8480](https://github.com/kubernetes-sigs/kueue/pull/8480)
+- 2026-01-13T08:05:39Z · @k8s-ci-robot closed this (completed)

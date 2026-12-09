@@ -1,31 +1,31 @@
-# Issue #1345: Failed to perform "go list -modfile=./go.mod -m all"
-
-**Summary**: Failed to perform "go list -modfile=./go.mod -m all"
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/1345
-
-**Last updated**: 2024-03-25T20:57:58Z
-
+---
+kind: issue
+number: 1345
+title: "Failed to perform \"go list -modfile=./go.mod -m all\""
+url: "https://github.com/kubernetes-sigs/kueue/issues/1345"
+state: closed
+state_reason: completed
+author: "tenzen-y"
+author_association: MEMBER
+created: 2023-11-20T03:00:29Z
+updated: 2024-03-25T20:57:58Z
+closed: 2024-03-25T20:57:58Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["tenzen-y"]
+participants: ["alculquicondor", "B1F030", "tenzen-y", "x13n"]
+mentioned: ["alculquicondor", "b1f030", "kerthcet", "kisieland", "mimowo", "tenzen-y", "trasc", "x13n"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [1872]
+reactions: 0
+comments: 11
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@tenzen-y](https://github.com/tenzen-y)
-- **Created**: 2023-11-20T03:00:29Z
-- **Updated**: 2024-03-25T20:57:58Z
-- **Closed**: 2024-03-25T20:57:58Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@tenzen-y](https://github.com/tenzen-y)
-- **Comments**: 11
+# Issue #1345: Failed to perform "go list -modfile=./go.mod -m all"
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
-
 
 **What happened**:
 I could not perform `go list -modfile=./go.mod -m all` to get all dependencies list, and I faced the following errors:
@@ -75,9 +75,11 @@ require (
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-20T03:18:09Z
+- 2023-11-20T03:00:29Z · @tenzen-y labels: added `kind/bug`
+
+### 2023-11-20T03:18:09Z · @tenzen-y commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1818164133)
 
 If you use Goland (JetBrains), you could face this error, and your local gopls and definition jumpings will stop working since Goland automatically runs the following commands every time:
 
@@ -110,7 +112,7 @@ replace (
 
 and then run `go list -modfile=${GOPATH}/src/sigs.k8s.io/kueue/go.mod -m -json -mod=mod all` to gather indexes for modules, then remove the added modules in the above.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-20T03:22:16Z
+### 2023-11-20T03:22:16Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1818166810)
 
 I'm on the fence about whether or not we should have kubernetes dependency versions in our go modules only for "go list".
 @alculquicondor @trasc @kerthcet @mimowo WDYT?
@@ -125,7 +127,7 @@ I'm on the fence about whether or not we should have kubernetes dependency versi
 > )
 > ```
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-20T14:04:58Z
+### 2023-11-20T14:04:58Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1819124484)
 
 The dependency is coming from cluster-autoscaler, which imports k/k to reuse the scheduler logic.
 
@@ -134,15 +136,15 @@ cc @x13n @kisieland
 
 I thought maybe we could put the provisioning-request controller in a separate go module, but that would lead to the same dependency tree.
 
-### Comment by [@x13n](https://github.com/x13n) — 2023-11-20T15:59:05Z
+### 2023-11-20T15:59:05Z · @x13n commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1819341566)
 
 Yeah, if CA APIs are imported in other components, it makes sense to extract them to a separate module with trimmed-down dependencies. We'd still keep CA & API modules versioning in sync, but it would address the dependency problem.
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2023-11-20T16:01:10Z
+### 2023-11-20T16:01:10Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1819345363)
 
 @tenzen-y is this something you could work on in k/autoscaling?
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-21T03:50:25Z
+### 2023-11-21T03:50:25Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1820178129)
 
 > @tenzen-y is this something you could work on in k/autoscaling?
 
@@ -152,42 +154,34 @@ Yeah, if CA APIs are imported in other components, it makes sense to extract the
 
 @x13n That makes sense.
 
-### Comment by [@B1F030](https://github.com/B1F030) — 2023-11-21T08:45:58Z
+### 2023-11-21T08:45:58Z · @B1F030 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1820473671)
 
 I'm facing the same problem in GoLand too.
 Hope this could be fixed soon.
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-21T09:22:15Z
+- 2023-11-21T09:20:27Z · @tenzen-y referenced in kubernetes/autoscaler issue [#6307](https://github.com/kubernetes/autoscaler/issues/6307)
+
+### 2023-11-21T09:22:15Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1820531164)
 
 > I'm facing the same problem in GoLand too. Hope this could be fixed soon.
 
 @B1F030  I'm starting now: https://github.com/kubernetes/autoscaler/issues/6307
 You can temporary avoid this issue by this workaround: https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1818164133
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2023-11-21T20:33:24Z
+### 2023-11-21T20:33:24Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1821635590)
 
 /assign
 
-### Comment by [@k8s-triage-robot](https://github.com/k8s-triage-robot) — 2024-02-19T21:23:13Z
+- 2023-11-21T20:33:26Z · @k8s-ci-robot assigned @tenzen-y
+- 2024-02-04T03:20:19Z · @B1F030 referenced in kubernetes/org issue [#4732](https://github.com/kubernetes/org/issues/4732)
+- 2024-02-19T21:23:13Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1953173678)
+- 2024-02-19T21:23:15Z · @k8s-ci-robot labels: added `lifecycle/stale`
 
-The Kubernetes project currently lacks enough contributors to adequately respond to all issues.
-
-This bot triages un-triaged issues according to the following rules:
-- After 90d of inactivity, `lifecycle/stale` is applied
-- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied
-- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed
-
-You can:
-- Mark this issue as fresh with `/remove-lifecycle stale`
-- Close this issue with `/close`
-- Offer to help out with [Issue Triage][1]
-
-Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).
-
-/lifecycle stale
-
-[1]: https://www.kubernetes.dev/docs/guide/issue-triage/
-
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-02-20T04:04:54Z
+### 2024-02-20T04:04:54Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/1345#issuecomment-1953454454)
 
 /remove-lifecycle stale
+
+- 2024-02-20T04:04:57Z · @k8s-ci-robot labels: removed `lifecycle/stale`
+- 2024-03-09T10:07:55Z · @tenzen-y referenced in PR [#1807](https://github.com/kubernetes-sigs/kueue/pull/1807)
+- 2024-03-20T16:54:44Z · @tenzen-y referenced in PR [#1872](https://github.com/kubernetes-sigs/kueue/pull/1872)
+- 2024-03-25T20:57:59Z · @k8s-ci-robot closed this (completed)

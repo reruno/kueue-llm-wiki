@@ -1,27 +1,31 @@
-# Issue #3804: Allow for feature gates to be configured via the configuration API
-
-**Summary**: Allow for feature gates to be configured via the configuration API
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3804
-
-**Last updated**: 2024-12-11T14:28:05Z
-
+---
+kind: issue
+number: 3804
+title: "Allow for feature gates to be configured via the configuration API"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3804"
+state: closed
+state_reason: completed
+author: "kannon92"
+author_association: MEMBER
+created: 2024-12-10T20:47:46Z
+updated: 2024-12-11T14:28:05Z
+closed: 2024-12-11T14:28:05Z
+labels: ["kind/feature"]
+milestone: null
+assignees: []
+participants: ["kannon92", "mimowo", "tenzen-y"]
+mentioned: ["dgrove-oss", "mbobrovskyi"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3805]
+reactions: 0
+comments: 3
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@kannon92](https://github.com/kannon92)
-- **Created**: 2024-12-10T20:47:46Z
-- **Updated**: 2024-12-11T14:28:05Z
-- **Closed**: 2024-12-11T14:28:05Z
-- **Labels**: `kind/feature`
-- **Assignees**: _none_
-- **Comments**: 3
+# Issue #3804: Allow for feature gates to be configured via the configuration API
 
 ## Description
-
-<!-- Please only use this template for submitting enhancement requests -->
 
 **What would you like to be added**:
 
@@ -47,17 +51,23 @@ This enhancement requires the following artifacts:
 
 The artifacts should be linked in subsequent comments.
 
-## Discussion
+## Timeline
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-12-11T07:54:41Z
+- 2024-12-10T20:47:46Z · @kannon92 labels: added `kind/feature`
+- 2024-12-10T21:51:22Z · @kannon92 referenced in PR [#3805](https://github.com/kubernetes-sigs/kueue/pull/3805)
+
+### 2024-12-11T07:54:41Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3804#issuecomment-2534417920)
 
 This is the generic K8s way. For example, the kubeadm [ClusterConfiguration](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/#kubeadm-k8s-io-v1beta4-ClusterConfiguration) has similar field.
 So, we can accept this feature request.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-11T08:07:07Z
+### 2024-12-11T08:07:07Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/3804#issuecomment-2534631913)
 
 I can also see this useful. Currently adding the feature-gates to the Kueue Deployment in a script is a bit hacky, because it requires editing the command line "feature-gates" argument, which is not structured - so tricky to do with jq or yq.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-12-11T09:27:29Z
+### 2024-12-11T09:27:29Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3804#issuecomment-2535294464)
 
 This change can also be used to adjust e2e configuration between suites, which can be helpful to finally e2e test manageJobsWithoutQueueName. cc @mbobrovskyi @dgrove-oss . In reference to https://github.com/kubernetes-sigs/kueue/issues/3767.
+
+- 2024-12-11T14:28:05Z · @k8s-ci-robot closed this (completed)
+- 2024-12-12T06:39:27Z · @mimowo referenced in issue [#3767](https://github.com/kubernetes-sigs/kueue/issues/3767)

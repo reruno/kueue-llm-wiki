@@ -1,30 +1,31 @@
-# Issue #2389: ProvisioningRequestNotSchedulableInNodepool for Pod with Generic Ephemeral Volume
-
-**Summary**: ProvisioningRequestNotSchedulableInNodepool for Pod with Generic Ephemeral Volume
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/2389
-
-**Last updated**: 2025-03-06T12:40:00Z
-
+---
+kind: issue
+number: 2389
+title: "ProvisioningRequestNotSchedulableInNodepool for Pod with Generic Ephemeral Volume"
+url: "https://github.com/kubernetes-sigs/kueue/issues/2389"
+state: closed
+state_reason: completed
+author: mruoss
+author_association: NONE
+created: 2024-06-10T13:52:18Z
+updated: 2025-03-06T12:40:00Z
+closed: 2024-06-25T21:16:20Z
+labels: ["kind/bug"]
+milestone: null
+assignees: []
+participants: ["alculquicondor", "mruoss", "trasc"]
+mentioned: ["mruoss"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: []
+reactions: 0
+comments: 4
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mruoss](https://github.com/mruoss)
-- **Created**: 2024-06-10T13:52:18Z
-- **Updated**: 2025-03-06T12:40:00Z
-- **Closed**: 2024-06-25T21:16:20Z
-- **Labels**: `kind/bug`
-- **Assignees**: _none_
-- **Comments**: 4
+# Issue #2389: ProvisioningRequestNotSchedulableInNodepool for Pod with Generic Ephemeral Volume
 
 ## Description
-
-<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!
-
-If the matter is security related, please disclose it privately via https://kubernetes.io/security/
--->
 
 **What happened**:
 
@@ -139,13 +140,17 @@ spec:
 - Install tools:
 - Others:
 
-## Discussion
+## Timeline
 
-### Comment by [@trasc](https://github.com/trasc) — 2024-06-11T06:17:30Z
+- 2024-06-10T13:52:18Z · @mruoss labels: added `kind/bug`
+
+### 2024-06-11T06:17:30Z · @trasc commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/2389#issuecomment-2159882750)
 
 This looks to be related to [cluster-autoscaler/provisioningrequest](https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler/provisioningrequest).
 
-### Comment by [@alculquicondor](https://github.com/alculquicondor) — 2024-06-25T21:16:16Z
+- 2024-06-11T11:27:30Z · @mruoss referenced in kubernetes/autoscaler issue [#6710](https://github.com/kubernetes/autoscaler/issues/6710)
+
+### 2024-06-25T21:16:16Z · @alculquicondor commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2389#issuecomment-2189984200)
 
 Hi @mruoss, indeed Kueue is not responsible for satisfying the ProvisioningRequest.
 
@@ -153,25 +158,11 @@ In addition to the issue in cluster-autoscaler, I would suggest you reach out to
 
 /close
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-06-25T21:16:21Z
+- 2024-06-25T21:16:20Z · @k8s-ci-robot closed this (completed)
+- 2024-06-25T21:16:21Z · @k8s-ci-robot (bot): @alculquicondor: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/2389#issuecomment-2189984311)
+- 2024-10-02T13:58:54Z · @mruoss referenced in kubernetes/autoscaler issue [#7321](https://github.com/kubernetes/autoscaler/issues/7321)
 
-@alculquicondor: Closing this issue.
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/2389#issuecomment-2189984200):
-
->Hi @mruoss, indeed Kueue is not responsible for satisfying the ProvisioningRequest.
->
->In addition to the issue in cluster-autoscaler, I would suggest you reach out to your Google Cloud representative to file a feature request.
->
->/close
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mruoss](https://github.com/mruoss) — 2025-03-06T12:39:59Z
+### 2025-03-06T12:39:59Z · @mruoss commented · [link](https://github.com/kubernetes-sigs/kueue/issues/2389#issuecomment-2703736315)
 
 Some additional info: Here's the storageClass resource:
 

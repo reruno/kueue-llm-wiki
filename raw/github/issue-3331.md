@@ -1,23 +1,29 @@
-# Issue #3331: Use DeactivationTarget to improve message when deactivating due to Rejected AdmissionChecks
-
-**Summary**: Use DeactivationTarget to improve message when deactivating due to Rejected AdmissionChecks
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3331
-
-**Last updated**: 2024-11-12T14:30:50Z
-
+---
+kind: issue
+number: 3331
+title: "Use DeactivationTarget to improve message when deactivating due to Rejected AdmissionChecks"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3331"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2024-10-28T07:57:56Z
+updated: 2024-11-12T14:30:50Z
+closed: 2024-11-12T14:30:49Z
+labels: ["kind/feature"]
+milestone: null
+assignees: ["KPostOffice"]
+participants: ["KPostOffice", "mimowo", "tenzen-y"]
+mentioned: ["kpostoffice", "mbobrovskyi", "pbundyra", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3350]
+reactions: 0
+comments: 7
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2024-10-28T07:57:56Z
-- **Updated**: 2024-11-12T14:30:50Z
-- **Closed**: 2024-11-12T14:30:49Z
-- **Labels**: `kind/feature`
-- **Assignees**: [@KPostOffice](https://github.com/KPostOffice)
-- **Comments**: 7
+# Issue #3331: Use DeactivationTarget to improve message when deactivating due to Rejected AdmissionChecks
 
 ## Description
 
@@ -34,46 +40,39 @@ The message candidate: `The workload is deactivated due to rejected AdmissionChe
 
 To inform the end user about the reason of deactivation.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-10-28T07:58:27Z
+- 2024-10-28T07:57:56Z · @mimowo labels: added `kind/feature`
+
+### 2024-10-28T07:58:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2440798095)
 
 cc @PBundyra @tenzen-y @mbobrovskyi
 
-### Comment by [@tenzen-y](https://github.com/tenzen-y) — 2024-10-28T08:03:47Z
+### 2024-10-28T08:03:47Z · @tenzen-y commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2440807956)
 
 I was supposed to improve this mechanism in https://github.com/kubernetes-sigs/kueue/issues/1353.
 So, I guess that @PBundyra is implementing this improvement now.
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T06:47:39Z
+### 2024-11-05T06:47:39Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2456368924)
 
 I see @KPostOffice is already working on this under https://github.com/kubernetes-sigs/kueue/pull/3350/
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T06:48:15Z
+### 2024-11-05T06:48:15Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2456369676)
 
 /assign @KPostOffice
 
-### Comment by [@k8s-ci-robot](https://github.com/k8s-ci-robot) — 2024-11-05T06:48:18Z
+- 2024-11-05T06:48:18Z · @k8s-ci-robot (bot): @mimowo: GitHub didn't allow me to assign the following users: KPostOffice. Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on… · [link](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2456369735)
 
-@mimowo: GitHub didn't allow me to assign the following users: KPostOffice.
-
-Note that only [kubernetes-sigs members](https://github.com/orgs/kubernetes-sigs/people) with read permissions, repo collaborators and people who have commented on this issue/PR can be assigned. Additionally, issues/PRs can only have 10 assignees at the same time.
-For more information please see [the contributor guide](https://git.k8s.io/community/contributors/guide/first-contribution.md#issue-assignment-in-github)
-
-<details>
-
-In response to [this](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2456369676):
-
->/assign @KPostOffice
-
-
-Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.
-</details>
-
-### Comment by [@mimowo](https://github.com/mimowo) — 2024-11-05T06:49:20Z
+### 2024-11-05T06:49:20Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2456371094)
 
 @KPostOffice you should be able to assign yourself
 
-### Comment by [@KPostOffice](https://github.com/KPostOffice) — 2024-11-05T15:26:11Z
+- 2024-11-05T12:37:33Z · @PBundyra referenced in PR [#3456](https://github.com/kubernetes-sigs/kueue/pull/3456)
+
+### 2024-11-05T15:26:11Z · @KPostOffice commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3331#issuecomment-2457470429)
 
 /assign
+
+- 2024-11-05T15:26:14Z · @k8s-ci-robot assigned @KPostOffice
+- 2024-11-12T14:15:51Z · @KPostOffice referenced in PR [#3350](https://github.com/kubernetes-sigs/kueue/pull/3350)
+- 2024-11-12T14:30:50Z · @k8s-ci-robot closed this (completed)

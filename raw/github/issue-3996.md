@@ -1,26 +1,31 @@
-# Issue #3996: Kueue prevents scaling StatefulSets which aren't managed by Kueue
-
-**Summary**: Kueue prevents scaling StatefulSets which aren't managed by Kueue
-
-**Sources**: https://github.com/kubernetes-sigs/kueue/issues/3996
-
-**Last updated**: 2025-01-17T13:02:36Z
-
+---
+kind: issue
+number: 3996
+title: "Kueue prevents scaling StatefulSets which aren't managed by Kueue"
+url: "https://github.com/kubernetes-sigs/kueue/issues/3996"
+state: closed
+state_reason: completed
+author: mimowo
+author_association: MEMBER
+created: 2025-01-17T10:40:49Z
+updated: 2025-01-17T13:02:36Z
+closed: 2025-01-17T13:02:36Z
+labels: ["kind/bug"]
+milestone: null
+assignees: ["mbobrovskyi"]
+participants: ["mbobrovskyi", "mimowo"]
+mentioned: ["mbobrovskyi", "tenzen-y"]
+issue_type: null
+parent: null
+sub_issues: []
+closed_by: [3991]
+reactions: 1
+comments: 1
 ---
 
-## Metadata
-
-- **State**: closed (completed)
-- **Author**: [@mimowo](https://github.com/mimowo)
-- **Created**: 2025-01-17T10:40:49Z
-- **Updated**: 2025-01-17T13:02:36Z
-- **Closed**: 2025-01-17T13:02:36Z
-- **Labels**: `kind/bug`
-- **Assignees**: [@mbobrovskyi](https://github.com/mbobrovskyi)
-- **Comments**: 1
+# Issue #3996: Kueue prevents scaling StatefulSets which aren't managed by Kueue
 
 ## Description
-
 
 **What happened**:
 
@@ -67,14 +72,19 @@ spec:
 ```
 3. Attempt to update the StatefulSet spec.replicas from 3 to 4.
 
-
 **Anything else we need to know?**:
 
 The issue is present on 0.10 and 0.9.
 
-## Discussion
+## Timeline
 
-### Comment by [@mimowo](https://github.com/mimowo) — 2025-01-17T10:41:27Z
+- 2025-01-17T10:40:49Z · @mimowo labels: added `kind/bug`
+
+### 2025-01-17T10:41:27Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/3996#issuecomment-2597973330)
 
 /assign @mbobrovskyi 
 cc @tenzen-y I would like to include the fix for it in 0.9 and 0.10
+
+- 2025-01-17T10:41:29Z · @k8s-ci-robot assigned @mbobrovskyi
+- 2025-01-17T10:44:27Z · @mimowo referenced in PR [#3991](https://github.com/kubernetes-sigs/kueue/pull/3991)
+- 2025-01-17T13:02:36Z · @k8s-ci-robot closed this (completed)
