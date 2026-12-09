@@ -60,7 +60,14 @@ gh auth login                          # or: echo 'GITHUB_TOKEN=...' > .env
 python3 scripts/lint_wiki.py           # check the format
 ```
 
-The first sync of all issues and PRs takes a few hours because of the GitHub rate limits. Later syncs take a few minutes.
+A fresh clone does not need to fetch all issues and PRs: `collect_data.sh` fetches only the items that changed after the last committed sync. If you change `scripts/render_gh.py` and want to render all items again, get the JSON cache first:
+
+```sh
+python3 scripts/collect_gh.py seed     # download the latest cache release
+python3 scripts/collect_gh.py render   # render all items from the cache
+```
+
+Without the cache release, `python3 scripts/collect_gh.py backfill` fetches all items. That takes a few hours because of the GitHub rate limits. The maintainer publishes the cache with `scripts/publish_cache.sh`.
 
 ## Help with the wiki
 

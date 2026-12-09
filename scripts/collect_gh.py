@@ -21,6 +21,11 @@ Commands:
   backfill  Fetches each known item that has no cache file of the current
             schema. You can stop it and start it again; it continues.
   render    Renders all Markdown files from the cache. Uses no network.
+  seed      Downloads the latest cache release (see `pack`) and takes from it
+            only the items that the local cache does not have, or has in an
+            older version. `backfill` runs it first. Set SEED=false to skip.
+  pack      Writes the cache as a release asset (a tar file and a manifest)
+            into .cache/github/release/. scripts/publish_cache.sh uploads it.
 
 Environment:
 
@@ -32,6 +37,9 @@ Environment:
   MAX_ITEMS                  Limit for one run (0 = no limit). A limited
                              sync does not move the high-water mark.
   REFRESH_OPEN               "false" stops the refresh of open PRs.
+  CACHE_RELEASE_REPO         The repo with the cache releases.
+                             Default: reruno/kueue-llm-wiki.
+  SEED                       "false" stops `backfill` from running `seed`.
 
 Example:
 
@@ -44,10 +52,12 @@ from __future__ import annotations
 
 import calendar
 import gzip
+import io
 import json
 import os
 import re
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.parse
@@ -93,6 +103,9 @@ WORKERS = int(os.environ.get("WORKERS", "2"))  # More workers hit the secondary 
 BATCH = int(os.environ.get("BATCH", "10"))
 MAX_ITEMS = int(os.environ.get("MAX_ITEMS", "0"))
 REFRESH_OPEN = os.environ.get("REFRESH_OPEN", "true").lower() != "false"
+CACHE_RELEASE_REPO = os.environ.get("CACHE_RELEASE_REPO", "reruno/kueue-llm-wiki")
+SEED = os.environ.get("SEED", "true").lower() != "false"
+RELEASE_PREFIX = "cache-"
 
 
 def log(msg: str) -> None:
@@ -408,18 +421,32 @@ class Store:
         with gzip.open(path, "rt") as f:
             return json.load(f)
 
-    def has_current(self, key: str) -> bool:
-        doc = self.load(key)
-        return bool(doc) and doc.get("schema") == SCHEMA
+    def versions(self) -> dict[str, tuple[int | None, str]]:
+        """Return {key: (schema, updatedAt)} for each file in the cache."""
+        out = {}
+        for path in self.cache.glob("*.json.gz"):
+            key = path.name.removesuffix(".json.gz")
+            doc = self.load(key)
+            out[key] = (doc.get("schema"), doc["item"]["updatedAt"])
+        return out
+
+    def write_cache(self, key: str, blob: bytes) -> None:
+        """Write a gzipped cache file. Skip the write if the bytes are equal."""
+        path = self.cache_path(key)
+        if path.exists() and path.read_bytes() == blob:
+            return
+        tmp = path.with_suffix(".tmp")
+        tmp.write_bytes(blob)
+        tmp.replace(path)
 
     def write(self, item: dict) -> bool:
         """Cache and render one item. Returns True if the Markdown changed."""
         key = key_of(item)
-        doc = {"schema": SCHEMA, "repo": self.repo, "fetched_at": now_iso(), "item": item}
-        tmp = self.cache_path(key).with_suffix(".tmp")
-        with gzip.open(tmp, "wt") as f:
-            json.dump(doc, f, separators=(",", ":"))
-        tmp.replace(self.cache_path(key))
+        # Sorted keys, no time stamp and a fixed gzip mtime: the same data
+        # always gives the same bytes, so cache releases can be compared.
+        doc = {"schema": SCHEMA, "repo": self.repo, "item": item}
+        data = json.dumps(doc, sort_keys=True, separators=(",", ":")).encode()
+        self.write_cache(key, gzip.compress(data, mtime=0))
         changed = self.render(item)
         self.items[key] = {"updated_at": item["updatedAt"], "state": item["state"].lower()}
         return changed
@@ -438,10 +465,6 @@ class Store:
     def known_numbers(self) -> dict[int, str]:
         keys = set(self.items) | {p.stem for p in self.out.glob("*-*.md")}
         return {int(k.split("-", 1)[1]): k for k in keys if re.fullmatch(r"(issue|pr)-\d+", k)}
-
-
-def now_iso() -> str:
-    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
 def fetch_all(store: Store, numbers: list[int]) -> tuple[int, int, list[int]]:
@@ -547,9 +570,13 @@ def cmd_sync(store: Store) -> int:
 
 
 def cmd_backfill(store: Store) -> int:
+    if SEED:
+        seed(store)
     known = store.known_numbers()
+    versions = store.versions()
     todo = sorted((n for n, k in known.items()
-                   if not store.items.get(k, {}).get("missing") and not store.has_current(k)), reverse=True)
+                   if not store.items.get(k, {}).get("missing")
+                   and versions.get(k, (None, ""))[0] != SCHEMA), reverse=True)
     if MAX_ITEMS:
         todo = todo[:MAX_ITEMS]
     log(f"Backfill: {len(todo)} of {len(known)} known items need a fetch.")
@@ -565,12 +592,114 @@ def cmd_render(store: Store) -> int:
         changed += store.render(doc["item"])
         count += 1
     log(f"Rendered {count} items, {changed} changed.")
+    if count < len(store.known_numbers()):
+        log("The cache does not have all items. Run `seed` or `backfill` to get them.")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# Cache releases
+# ---------------------------------------------------------------------------
+
+def asset_names(slug: str) -> tuple[str, str]:
+    return f"manifest-{slug}.json", f"cache-{slug}.tar"
+
+
+def download(url: str, dest: Path | None = None) -> bytes:
+    """Download a public release asset. Sends no token to the download host."""
+    req = urllib.request.Request(url, headers={"User-Agent": "kueue-llm-wiki-sync"})
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        if dest is None:
+            return resp.read()
+        with open(dest, "wb") as f:
+            while chunk := resp.read(1 << 20):
+                f.write(chunk)
+    return b""
+
+
+def latest_cache_release(slug: str) -> dict | None:
+    """Return the newest release that has the cache assets of this repo."""
+    for release in rest_paginate(f"/repos/{CACHE_RELEASE_REPO}/releases", {}):
+        names = {a["name"] for a in release["assets"]}
+        if release["tag_name"].startswith(RELEASE_PREFIX) and set(asset_names(slug)) <= names:
+            return release
+    return None
+
+
+def seed(store: Store) -> int:
+    """Fill the cache from the latest cache release. Returns the files added.
+
+    The script first downloads the small manifest and compares it with the
+    local cache. It downloads the tar file only if the release has items that
+    the local cache does not have, or has in an older version.
+    """
+    slug = store.cache.name
+    manifest_name, tar_name = asset_names(slug)
+    try:
+        release = latest_cache_release(slug)
+    except Exception as e:  # A seed is optional; fetching still works.
+        log(f"Seed: cannot list the releases of {CACHE_RELEASE_REPO}: {str(e)[:120]}")
+        return 0
+    if not release:
+        log(f"Seed: {CACHE_RELEASE_REPO} has no cache release for {store.repo}.")
+        return 0
+    assets = {a["name"]: a for a in release["assets"]}
+    manifest = json.loads(download(assets[manifest_name]["browser_download_url"]))
+    if manifest.get("schema") != SCHEMA:
+        log(f"Seed: {release['tag_name']} has schema {manifest.get('schema')}, not {SCHEMA}. Skipped.")
+        return 0
+    local = store.versions()
+    wanted = {key for key, updated in manifest["items"].items()
+              if local.get(key, (None, ""))[0] != SCHEMA or local[key][1] < updated}
+    if not wanted:
+        log(f"Seed: the local cache already has all items of {release['tag_name']}.")
+        return 0
+    size = assets[tar_name]["size"] / 1e6
+    log(f"Seed: downloading {release['tag_name']} ({size:.0f} MB) for {len(wanted)} items…")
+    part = CACHE_ROOT / f".{tar_name}.part"
+    try:
+        download(assets[tar_name]["browser_download_url"], part)
+        added = 0
+        with tarfile.open(part) as tar:
+            for member in tar:
+                m = re.fullmatch(rf"{re.escape(slug)}/((?:issue|pr)-\d+)\.json\.gz", member.name)
+                if m and member.isfile() and m.group(1) in wanted:
+                    store.write_cache(m.group(1), tar.extractfile(member).read())
+                    added += 1
+    finally:
+        part.unlink(missing_ok=True)
+    log(f"Seed: added {added} items to the cache.")
+    return added
+
+
+def cmd_seed(store: Store) -> int:
+    seed(store)
+    return 0
+
+
+def cmd_pack(store: Store) -> int:
+    """Write the release assets: a tar of the cache files and a manifest."""
+    slug = store.cache.name
+    out = CACHE_ROOT / "release"
+    out.mkdir(parents=True, exist_ok=True)
+    manifest_name, tar_name = asset_names(slug)
+    items = {k: updated for k, (schema, updated) in sorted(store.versions().items()) if schema == SCHEMA}
+    with tarfile.open(out / tar_name, "w") as tar:
+        for key in items:
+            data = store.cache_path(key).read_bytes()
+            info = tarfile.TarInfo(f"{slug}/{key}.json.gz")
+            info.size, info.mtime, info.mode = len(data), 0, 0o644
+            tar.addfile(info, io.BytesIO(data))
+    manifest = {"schema": SCHEMA, "repo": store.repo, "items": items}
+    (out / manifest_name).write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    log(f"Packed {len(items)} items into {out / tar_name} and {out / manifest_name}.")
     return 0
 
 
 def main(argv: list[str]) -> int:
     command = argv[1] if len(argv) > 1 else "sync"
-    commands = {"sync": cmd_sync, "backfill": cmd_backfill, "render": cmd_render}
+    commands = {"sync": cmd_sync, "backfill": cmd_backfill, "render": cmd_render,
+                "seed": cmd_seed, "pack": cmd_pack}
     if command not in commands or "/" not in REPO:
         print(__doc__, file=sys.stderr)
         return 2

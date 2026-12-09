@@ -27,6 +27,7 @@ scripts/
   collect_cve.py       Fetches CVEs from NVD into raw/cve/.
   lint_wiki.py         Checks the wiki against the format rules below.
   okf_migrate.py       Converts pages in the old pre-OKF format.
+  publish_cache.sh     Publishes the JSON cache as a GitHub release (by hand only).
   prompts/             Prompts that gen_wiki.sh gives to the agent.
 raw/                   Source material. Scripts write it. Never edit it by hand.
   github/kubernetes-sigs__kueue/{issue,pr}-<n>.md
@@ -50,9 +51,12 @@ wiki/                  The OKF bundle.
 | Update the wiki with an agent | `./gen_wiki.sh` (`--agent claude\|codex\|opencode\|custom`) |
 | Check the wiki format | `python3 scripts/lint_wiki.py` |
 | Render raw/github again from the cache (no network) | `python3 scripts/collect_gh.py render` |
-| Fetch items that the cache does not have | `python3 scripts/collect_gh.py backfill` |
+| Get the cache from the latest cache release | `python3 scripts/collect_gh.py seed` |
+| Fetch items that the cache does not have (runs `seed` first) | `python3 scripts/collect_gh.py backfill` |
 
 `collect_gh.py` needs a GitHub token: `GITHUB_TOKEN`, `.env`, or `gh auth token`.
+
+The JSON cache in `.cache/` is not in git. A fresh clone does not need it for `sync`, because `raw/github/.../.sync-state.json` records the state of each item. The cache is necessary only to render all files again (`render`). `seed` downloads the newest GitHub release with a `cache-` tag from `CACHE_RELEASE_REPO` (default `reruno/kueue-llm-wiki`). It first compares the small manifest with the local cache, and downloads the tar file only if the release has newer items. Do not run `scripts/publish_cache.sh` unless a person tells you to: it makes a public release.
 
 ## The raw GitHub data
 
