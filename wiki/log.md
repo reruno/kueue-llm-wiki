@@ -4,6 +4,11 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of multikueue.md against kueue@631bb41e4: 45 claims checked, 3 fixed.
+
+- `multikueue.md`: the section "Manager quota automation" now reads as history. The `MultiKueueManagerQuotaAutomation` gate and `clusterqueue.go` are removed on `main` (PR #18382).
+- `multikueue.md`: the source link of `clusterqueue.go` pointed at a commit that does not have the file. It now points at the last commit that had it (`ba01cb6ba`).
+
 ### Cross-check against DeepWiki and the code
 
 Helper agents compared each page with the matching DeepWiki page and checked each difference in the Kueue code at `272f3f31d96bb09592f285fb2b36d5b6f29e3fb5`. The code decided each case. No DeepWiki text was copied: DeepWiki served only as a checklist of topics and claims.

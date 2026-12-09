@@ -100,7 +100,7 @@ sources:
   - id: pr-17157
     resource: https://github.com/kubernetes-sigs/kueue/pull/17157
   - id: pkg-controller-admissionchecks-multikueue-clusterqueue.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/admissionchecks/multikueue/clusterqueue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/ba01cb6ba72a33f83ef8f821cd1c717aaa7cb46e/pkg/controller/admissionchecks/multikueue/clusterqueue.go
   - id: pkg-controller-admissionchecks-multikueue-controllers.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/admissionchecks/multikueue/controllers.go
   - id: pkg-controller-jobs-ray-ray_multikueue_adapter.go
@@ -237,7 +237,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20451
   - id: issue-20446
     resource: https://github.com/kubernetes-sigs/kueue/issues/20446
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T22:11:26Z" }
+x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
 # MultiKueue
@@ -382,10 +383,10 @@ The `multikueuecluster` reconciler runs a **single worker**, and `Reconcile → 
 
 > **Removed on `main` (v0.21) by [PR #18382](https://github.com/kubernetes-sigs/kueue/pull/18382).** The `MultiKueueManagerQuotaAutomation` gate, the `MultiKueueManagerQuotaAutomation` ClusterQueue condition, the `cqReconciler` quota writer and the `multikueue_cluster_status` metric are gone. `MultiKueueConfig.spec.quotaManagement` is deprecated and **ignored**. The replacement is the MultiKueue `CapacityProvider` driven by [dynamic-quota-orchestration](dynamic-quota-orchestration.md): it writes the summed worker quota to `CapacityProvider.status.capacity`, DQO writes the manager ClusterQueue's `status.effectiveQuotas`, and the manager `spec` is never modified. ACTION REQUIRED: remove `MultiKueueManagerQuotaAutomation` from `--feature-gates` before upgrading (an unknown gate fails startup). The release-0.19/0.20 branches still carry the section below[^pr-18382][^pkg-features-kube_features.go]. The text below describes the removed v0.19/v0.20 behaviour.
 
-[PR #11141](https://github.com/kubernetes-sigs/kueue/pull/11141) implements the **Alpha1** scope of KEP-9988 behind the `MultiKueueManagerQuotaAutomation` feature gate (off by default). It keeps a manager [cluster-queue](cluster-queue.md)'s nominal quota equal to the **sum of the corresponding worker-cluster quotas**, so administrators don't hand-maintain the manager's quota to mirror the fleet.
+[PR #11141](https://github.com/kubernetes-sigs/kueue/pull/11141) implemented the **Alpha1** scope of KEP-9988 behind the `MultiKueueManagerQuotaAutomation` feature gate (off by default; the gate is removed on `main`). It kept a manager [cluster-queue](cluster-queue.md)'s nominal quota equal to the **sum of the corresponding worker-cluster quotas**, so administrators don't hand-maintain the manager's quota to mirror the fleet.
 
 - **Opt-in is per-config**: `MultiKueueConfig.spec.quotaManagement` is an enum (`Manual` | `Automated`). Unset means `Manual`. `Automated` takes effect only with the feature gate on[^apis-kueue-v1beta2-multikueue_types.go]. **Correction (2026-10-21)**: this page named the field `spec.quotaAutomation.mode` and said the default depends on the gate.
-- A new `CQReconciler` (`pkg/controller/admissionchecks/multikueue/clusterqueue.go`) watches manager ClusterQueues, finds the MultiKueue AdmissionCheck, resolves the `MultiKueueConfig`, and writes the summed `nominalQuota` into the CQ's single flavor (only when changed).
+- A `CQReconciler` (the file `clusterqueue.go` in the MultiKueue package, removed on `main` by PR #18382) watched manager ClusterQueues, found the MultiKueue AdmissionCheck, resolved the `MultiKueueConfig`, and wrote the summed `nominalQuota` into the CQ's single flavor (only when changed).
 - **Constraint**: the manager CQ must have **exactly one ResourceGroup with exactly one Flavor**, else the CQ gets condition `MultiKueueManagerQuotaAutomation=False` with reason `UnsupportedConfiguration`. Worker clusters that are still `connecting` are skipped in the sum.
 - New CQ status **condition** `MultiKueueManagerQuotaAutomation` (reasons: `QuotaAutomated`, `NotRequested`, `UnsupportedConfiguration`). Remote ClusterQueue/LocalQueue reads use a new `SelectivelyCachingClient` + informers so reconciles fire only on relevant remote changes.
 
@@ -707,7 +708,7 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pr-18382]: [PR #18382](https://github.com/kubernetes-sigs/kueue/pull/18382)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
 [^apis-kueue-v1beta2-multikueue_types.go]: [`apis/kueue/v1beta2/multikueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1beta2/multikueue_types.go)
-[^pkg-controller-admissionchecks-multikueue-clusterqueue.go]: [`pkg/controller/admissionchecks/multikueue/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/admissionchecks/multikueue/clusterqueue.go)
+[^pkg-controller-admissionchecks-multikueue-clusterqueue.go]: Removed file `clusterqueue.go` of the MultiKueue package, at the last commit that had it, before PR #18382 removed it: [`pkg/controller/admissionchecks/multikueue/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/ba01cb6ba72a33f83ef8f821cd1c717aaa7cb46e/pkg/controller/admissionchecks/multikueue/clusterqueue.go)
 [^issue-14973]: [issue #14973](https://github.com/kubernetes-sigs/kueue/issues/14973)
 [^pr-15280]: [PR #15280](https://github.com/kubernetes-sigs/kueue/pull/15280)
 [^pr-15387]: [PR #15387](https://github.com/kubernetes-sigs/kueue/pull/15387)
