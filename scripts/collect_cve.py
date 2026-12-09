@@ -32,7 +32,7 @@ import re
 import time
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -321,14 +321,14 @@ def _request_delay() -> float:
 
 
 def nvd_get(params: dict[str, str]) -> dict[str, Any]:
-    """Execute one NVD API request, honouring rate limits and retrying 403s."""
+    """Execute one NVD API request. Wait on rate limits, retry server and network errors."""
     query = "&".join(f"{k}={v}" for k, v in params.items())
     url = f"{NVD_BASE}?{query}"
     headers: dict[str, str] = {"Accept": "application/json"}
     if NVD_API_KEY:
         headers["apiKey"] = NVD_API_KEY
 
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             req = Request(url, headers=headers)
             with urlopen(req, timeout=30) as resp:
@@ -340,8 +340,17 @@ def nvd_get(params: dict[str, str]) -> dict[str, Any]:
                 time.sleep(wait)
             elif exc.code == 404:
                 return {}
+            elif exc.code >= 500:
+                # NVD often returns 503 for a short time under load.
+                wait = 15 * (attempt + 1)
+                print(f"    [retry] HTTP {exc.code}, waiting {wait}s …", flush=True)
+                time.sleep(wait)
             else:
                 raise
+        except (URLError, TimeoutError) as exc:
+            wait = 15 * (attempt + 1)
+            print(f"    [retry] {exc}, waiting {wait}s …", flush=True)
+            time.sleep(wait)
     raise RuntimeError(f"NVD API request failed after retries: {url}")
 
 
