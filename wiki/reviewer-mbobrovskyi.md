@@ -1,16 +1,48 @@
-# Reviewer: mbobrovskyi
-
-**Summary**: Profile of Kueue reviewer @mbobrovskyi — review philosophy, domain focus, and approval patterns. Specializes in test infrastructure, API consolidation, controller-runtime patterns, and code-reuse hygiene.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/` — analysis of PRs where @mbobrovskyi left substantive feedback. Representative examples: pr-10244, pr-10294, pr-10323, pr-10388, pr-10595; 2026-10-28 batch: pr-17708.md, pr-17613.md.; 2026-11-24 batch: pr-18191.md, pr-18284.md, pr-18478.md, pr-18712.md, pr-18707.md, pr-17965.md
-
-**Last updated**: 2026-11-24
-
 ---
+type: Reviewer Profile
+title: "Reviewer: mbobrovskyi"
+description: "Profile of Kueue reviewer @mbobrovskyi — review philosophy, domain focus, and approval patterns. Specializes in test infrastructure, API consolidation, controller-runtime patterns, and code-reuse hygiene."
+tags: [reviewers-and-code-quality]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: pr-10244
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10244
+  - id: pr-10294
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10294
+  - id: pr-10323
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10323
+  - id: pr-10388
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10388
+  - id: pr-10595
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10595
+  - id: pr-17708
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17708
+  - id: pr-17613
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17613
+  - id: pr-18191
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18191
+  - id: pr-18284
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18284
+  - id: pr-18478
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18478
+  - id: pr-18712
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18712
+  - id: pr-18707
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18707
+  - id: pr-17965
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17965
+  - id: pr-17614
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17614
+generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+---
+
+# Reviewer: mbobrovskyi
 
 ## Role changes (2026-11)
 
-Became approver for the Pod-based integrations (pod, deployment, statefulset, leaderworkerset; pr-18191), for the `jobframework` implementation excluding `interface.go` and `multikueue.go` (pr-18284), for kueuectl (pr-17846), and extended `infra-approvers` / added `infra-reviewers` coverage (pr-18478, pr-18712). Also authored most of the v0.20.x / v0.19.x patch backports and release-prep PRs of the period, and the `StartManagerForSpec` test-helper conversion (pr-18707). See [[reviewers]].
+Became approver for the Pod-based integrations (pod, deployment, statefulset, leaderworkerset; pr-18191), for the `jobframework` implementation excluding `interface.go` and `multikueue.go` (pr-18284), for kueuectl (pr-17846), and extended `infra-approvers` / added `infra-reviewers` coverage (pr-18478, pr-18712). Also authored most of the v0.20.x / v0.19.x patch backports and release-prep PRs of the period, and the `StartManagerForSpec` test-helper conversion (pr-18707). See [reviewers](reviewers.md).
 
 ## Identity and role
 
@@ -22,8 +54,8 @@ Role: Listed in `OWNERS_ALIASES` as a `kueue-reviewer`, and additionally in `dep
 
 - Test infrastructure: integration/e2e ginkgo conventions, CI performance, flake reduction
 - Server-Side Apply (SSA) migration and controller-runtime API patterns
-- Code consolidation / duplication removal across [[integrations|integrations]]
-- [[metrics|Metrics]] and observability code
+- Code consolidation / duplication removal across [integrations](integrations.md)
+- [Metrics](metrics.md) and observability code
 - Dependency management
 
 ---
@@ -62,7 +94,7 @@ Test optimization bundled with directory reorganization gets sent back. From pr-
 
 > "Can we move these changes into a separate PR to avoid mixing concerns?"
 
-This aligns with the project-wide preference (also held by [[reviewer-mimowo|mimowo]]) to keep PRs cherry-pick-clean.
+This aligns with the project-wide preference (also held by [mimowo](reviewer-mimowo.md)) to keep PRs cherry-pick-clean.
 
 ### Pragmatic Go idioms
 
@@ -88,11 +120,11 @@ mbobrovskyi looks for places where the same field is handled inconsistently acro
 
 This is the kind of bug that integration tests don't always catch; mbobrovskyi finds it by reading both paths side-by-side.
 
-The same habit applies to names that must match another source of truth. In pr-17708 (kueuectl pass-through for Cohort and Topology) the issue and PR proposed `ch` as the Cohort alias, but the code used `co`. mbobrovskyi confirmed `co` was correct because it matches the CRD `shortNames` in `apis/kueue/v1beta2/cohort_types.go`. Pass-through hands the arguments to `kubectl` unchanged, so only CRD-declared aliases work. He asked for the issue and description to be corrected, and for Cohort and Topology rows in the integration table `test/integration/singlecluster/kueuectl/passthrough_test.go`, not only in the unit test. He then rewrote the release note with `/set-release-note` using the `CLI:` prefix (source: pr-17708.md). See [[kueuectl#Pass-through commands]].
+The same habit applies to names that must match another source of truth. In pr-17708 (kueuectl pass-through for Cohort and Topology) the issue and PR proposed `ch` as the Cohort alias, but the code used `co`. mbobrovskyi confirmed `co` was correct because it matches the CRD `shortNames` in `apis/kueue/v1beta2/cohort_types.go`. Pass-through hands the arguments to `kubectl` unchanged, so only CRD-declared aliases work. He asked for the issue and description to be corrected, and for Cohort and Topology rows in the integration table `test/integration/singlecluster/kueuectl/passthrough_test.go`, not only in the unit test. He then rewrote the release note with `/set-release-note` using the `CLI:` prefix[^pr-17708]. See [kueuectl: Pass-through commands](kueuectl.md#pass-through-commands).
 
 ### Tests are a soft requirement
 
-Integration tests are expected but framed as a gap to fill, not a hard block (unlike [[reviewer-mimowo|mimowo]]):
+Integration tests are expected but framed as a gap to fill, not a hard block (unlike [mimowo](reviewer-mimowo.md)):
 
 > "Could you please add integration tests?" (pr-10323)
 
@@ -142,7 +174,7 @@ Read as: "code is clean, but the design decision needs a top-level approver."
 
 mbobrovskyi tracks which fixes belong on release branches and will request cherry-picks himself, especially for test-infrastructure or dependency fixes that don't carry feature risk.
 
-He is also on `release-team` and prepared v0.19.10 (pr-17613, merged 2026-10-22) and its main re-sync (pr-17615). Singularity23x0 prepared v0.20.3 (pr-17614, pr-17616) (source: pr-17613.md, pr-17614.md). See [[release-process]].
+He is also on `release-team` and prepared v0.19.10 (pr-17613, merged 2026-10-22) and its main re-sync (pr-17615). Singularity23x0 prepared v0.20.3 (pr-17614, pr-17616)[^pr-17613][^pr-17614]. See [release-process](release-process.md).
 
 ---
 
@@ -194,11 +226,15 @@ Direct, pragmatic, never preachy. Questions are short ("Do we need this?", "Why 
 
 ## Related pages
 
-- [[reviewer-mimowo]]
-- [[reviewer-tenzen-y]]
-- [[reviewer-pbundyra]]
-- [[reviewers]]
-- [[code-quality]]
-- [[testing]]
-- [[testing-integration]]
-- [[metrics]]
+- [reviewer-mimowo](reviewer-mimowo.md)
+- [reviewer-tenzen-y](reviewer-tenzen-y.md)
+- [reviewer-pbundyra](reviewer-pbundyra.md)
+- [reviewers](reviewers.md)
+- [code-quality](code-quality.md)
+- [testing](testing.md)
+- [testing-integration](testing-integration.md)
+- [metrics](metrics.md)
+
+[^pr-17708]: [PR #17708](https://github.com/kubernetes-sigs/kueue/pull/17708)
+[^pr-17613]: [PR #17613](https://github.com/kubernetes-sigs/kueue/pull/17613)
+[^pr-17614]: [PR #17614](https://github.com/kubernetes-sigs/kueue/pull/17614)

@@ -1,12 +1,22 @@
-# Queueing strategy
-
-**Summary**: Each [[cluster-queue]] has a `queueingStrategy` of `StrictFIFO` or `BestEffortFIFO`. The strategy controls whether a head-of-queue workload that can't be admitted blocks the rest of the queue (Strict) or gets skipped while subsequent workloads are tried (BestEffort).
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-18271.md, pr-18592.md
-
-**Last updated**: 2026-11-24
-
 ---
+type: Concept
+title: Queueing strategy
+description: "Each cluster-queue has a `queueingStrategy` of `StrictFIFO` or `BestEffortFIFO`. The strategy controls whether a head-of-queue workload that can't be admitted blocks the rest of the queue (Strict) or gets skipped while subsequent workloads are tried (BestEffort)."
+tags: [admission-and-scheduling]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: pr-18271
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18271
+  - id: pr-18592
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18592
+  - id: pr-19011
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19011
+generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+---
+
+# Queueing strategy
 
 ## StrictFIFO
 
@@ -14,7 +24,7 @@ The head of the queue is always considered first. If it can't be admitted — qu
 
 Tradeoff: a big workload that nobody can currently satisfy can starve the CQ. Fixes have layered on top (preemption while borrowing, reclaim-in-cohort) but the fundamental "head blocks" property is preserved.
 
-Known sharp edge: "StrictFIFO prevents borrowing when CQ has pending workloads" ([[issue-4809]]). This is working as intended — the pending head is why borrowing is suppressed — but surprising to operators until documented.
+Known sharp edge: "StrictFIFO prevents borrowing when CQ has pending workloads" ([issue #4809](https://github.com/kubernetes-sigs/kueue/issues/4809)). This is working as intended — the pending head is why borrowing is suppressed — but surprising to operators until documented.
 
 ## BestEffortFIFO
 
@@ -24,25 +34,29 @@ This is typically the better default for mixed workloads.
 
 ## Priority within a queue
 
-The queue heap is ordered by (priority descending, creation-time ascending). See [[workload-priority]]. Both strategies respect this — the difference is solely what happens when the current candidate can't be admitted.
+The queue heap is ordered by (priority descending, creation-time ascending). See [workload-priority](workload-priority.md). Both strategies respect this — the difference is solely what happens when the current candidate can't be admitted.
 
 ## Immutability
 
-`spec.queueingStrategy` was made immutable early on ([[issue-434]]); after user confusion ([[issue-1877]]) it became mutable again in v0.7 (#1934). The only remaining restriction is that `StrictFIFO` is rejected when `concurrentAdmissionPolicy` is set.
+`spec.queueingStrategy` was made immutable early on ([issue #434](https://github.com/kubernetes-sigs/kueue/issues/434)); after user confusion ([issue #1877](https://github.com/kubernetes-sigs/kueue/issues/1877)) it became mutable again in v0.7 (#1934). The only remaining restriction is that `StrictFIFO` is rejected when `concurrentAdmissionPolicy` is set.
 
 ## Flaky-test heritage
 
-StrictFIFO tests are often timing-sensitive — "should schedule workloads by their priority strictly" ([[issue-678]]) and related cohort+StrictFIFO flakes ([[issue-2020]]) are recurring. This reflects the tight race between preemption, quota release, and head-of-queue re-consideration.
+StrictFIFO tests are often timing-sensitive — "should schedule workloads by their priority strictly" ([issue #678](https://github.com/kubernetes-sigs/kueue/issues/678)) and related cohort+StrictFIFO flakes ([issue #2020](https://github.com/kubernetes-sigs/kueue/issues/2020)) are recurring. This reflects the tight race between preemption, quota release, and head-of-queue re-consideration.
 
 ## Requeue behaviour fixes (v0.21 main)
 
-- **Inadmissible retry after Namespace lookup failure.** The requeue worker retries failed Namespace lookups (incl. `NotFound`) with 5 s to 2 min exponential delay instead of dropping the notification (source: pr-18592.md).
-- **PreemptionConfig changes retry inadmissible Workloads.** Creating, deleting or editing a referenced `PreemptionConfig` retries the inadmissible Workloads of the ClusterQueues that reference it (see [[configurable-preemptions]]) (source: pr-19011.md).
-- **Timed retry** for `PreemptionNoCandidates`/`NoFit` entries when candidates become eligible at a known time (source: pr-18271.md).
+- **Inadmissible retry after Namespace lookup failure.** The requeue worker retries failed Namespace lookups (incl. `NotFound`) with 5 s to 2 min exponential delay instead of dropping the notification[^pr-18592].
+- **PreemptionConfig changes retry inadmissible Workloads.** Creating, deleting or editing a referenced `PreemptionConfig` retries the inadmissible Workloads of the ClusterQueues that reference it (see [configurable-preemptions](configurable-preemptions.md))[^pr-19011].
+- **Timed retry** for `PreemptionNoCandidates`/`NoFit` entries when candidates become eligible at a known time[^pr-18271].
 
 ## Related pages
 
-- [[cluster-queue]] — where the strategy is declared.
-- [[preemption]] — what the scheduler falls back to when head-of-queue can't fit.
-- [[workload-priority]] — how priorities affect queue order.
-- [[fair-sharing]] — an orthogonal option that changes *which CQ* goes next, not *which workload within a CQ*.
+- [cluster-queue](cluster-queue.md) — where the strategy is declared.
+- [preemption](preemption.md) — what the scheduler falls back to when head-of-queue can't fit.
+- [workload-priority](workload-priority.md) — how priorities affect queue order.
+- [fair-sharing](fair-sharing.md) — an orthogonal option that changes *which CQ* goes next, not *which workload within a CQ*.
+
+[^pr-18592]: [PR #18592](https://github.com/kubernetes-sigs/kueue/pull/18592)
+[^pr-19011]: [PR #19011](https://github.com/kubernetes-sigs/kueue/pull/19011)
+[^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)

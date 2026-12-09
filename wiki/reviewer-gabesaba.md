@@ -1,26 +1,50 @@
-# Reviewer: gabesaba
-
-**Summary**: Profile of Kueue emeritus approver @gabesaba — their review philosophy, algorithmic focus, and approval workflow. Specializes in scheduler internals, preemption, and performance.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/` — analysis of PRs where @gabesaba left substantive feedback. Representative examples: pr-7392, pr-8484, pr-8658, pr-8709, pr-9359, pr-10082, pr-10422, pr-10510, pr-10524.
-
-**Last updated**: 2026-10-28
-
 ---
+type: Reviewer Profile
+title: "Reviewer: gabesaba"
+description: "Profile of Kueue emeritus approver @gabesaba — their review philosophy, algorithmic focus, and approval workflow. Specializes in scheduler internals, preemption, and performance."
+tags: [reviewers-and-code-quality]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: pr-7392
+    resource: https://github.com/kubernetes-sigs/kueue/pull/7392
+  - id: pr-8484
+    resource: https://github.com/kubernetes-sigs/kueue/pull/8484
+  - id: pr-8658
+    resource: https://github.com/kubernetes-sigs/kueue/pull/8658
+  - id: pr-8709
+    resource: https://github.com/kubernetes-sigs/kueue/pull/8709
+  - id: pr-9359
+    resource: https://github.com/kubernetes-sigs/kueue/pull/9359
+  - id: pr-10082
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10082
+  - id: pr-10422
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10422
+  - id: pr-10510
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10510
+  - id: pr-10524
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10524
+  - id: OWNERS
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/OWNERS
+generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+---
+
+# Reviewer: gabesaba
 
 ## Identity and role
 
 GitHub handle: [@gabesaba](https://github.com/gabesaba)
 
-Role: **emeritus approver** since 2026-06-01, when they stepped down (#11834); listed under `emeritus_approvers` in the root `OWNERS` and no longer in `kueue-approvers` or `kueue-reviewers` (source: raw/kueue/OWNERS, raw/kueue/OWNERS_ALIASES at kueue@3bbb8cce4). **Correction (2026-10-21):** this page earlier called them one of three current top-level approvers. Their review patterns below remain a good guide to scheduler and preemption review.
+Role: **emeritus approver** since 2026-06-01, when they stepped down (#11834); listed under `emeritus_approvers` in the root `OWNERS` and no longer in `kueue-approvers` or `kueue-reviewers`[^OWNERS] (raw/kueue/OWNERS_ALIASES at kueue@3bbb8cce4). **Correction (2026-10-21):** this page earlier called them one of three current top-level approvers. Their review patterns below remain a good guide to scheduler and preemption review.
 
 **Primary domain expertise**:
 
-- [[scheduler-internals|Scheduler internals]]: queue management, [[cohort]] logic, BestEffortFIFO ordering
-- [[preemption|Preemption]]: sticky workloads, preemption loops, cross-flavor preemption
-- Performance: [[cache-architecture|cache]] optimization, non-TAS pod listing (pr-8484), workqueue batching (pr-8709)
-- [[multikueue|MultiKueue]]: admission-check coordination, manager/worker reconnection, resource visibility across clusters
-- [[admission-check|AdmissionChecks]] framework and state management
+- [Scheduler internals](scheduler-internals.md): queue management, [cohort](cohort.md) logic, BestEffortFIFO ordering
+- [Preemption](preemption.md): sticky workloads, preemption loops, cross-flavor preemption
+- Performance: [cache](cache-architecture.md) optimization, non-TAS pod listing (pr-8484), workqueue batching (pr-8709)
+- [MultiKueue](multikueue.md): admission-check coordination, manager/worker reconnection, resource visibility across clusters
+- [AdmissionChecks](admission-check.md) framework and state management
 
 ---
 
@@ -52,7 +76,7 @@ And the workqueue batching pattern (1 minute in production, 5 seconds in tests).
 
 ### Trust the rest of the review process
 
-gabesaba leaves style, naming, log levels, and most test-coverage detail to [[reviewer-mimowo|mimowo]] and area maintainers. Their own comments stay clustered around scheduler correctness and performance. As a result, gabesaba's review comments are often terse single-liners — and a `/lgtm /approve` from them is a strong correctness signal even if no style nits were flagged.
+gabesaba leaves style, naming, log levels, and most test-coverage detail to [mimowo](reviewer-mimowo.md) and area maintainers. Their own comments stay clustered around scheduler correctness and performance. As a result, gabesaba's review comments are often terse single-liners — and a `/lgtm /approve` from them is a strong correctness signal even if no style nits were flagged.
 
 ---
 
@@ -128,10 +152,10 @@ Collegial and never dismissive; concerns come paired with an alternative.
 
 ### Who they defer to
 
-- Style / naming / log levels: [[reviewer-mimowo|@mimowo]]
-- Release management & branches: [[reviewer-tenzen-y|@tenzen-y]]
-- API ergonomics: [[reviewer-pbundyra|@PBundyra]] (esp. on KEPs)
-- Test infrastructure detail: [[reviewer-mbobrovskyi|@mbobrovskyi]]
+- Style / naming / log levels: [@mimowo](reviewer-mimowo.md)
+- Release management & branches: [@tenzen-y](reviewer-tenzen-y.md)
+- API ergonomics: [@PBundyra](reviewer-pbundyra.md) (esp. on KEPs)
+- Test infrastructure detail: [@mbobrovskyi](reviewer-mbobrovskyi.md)
 
 ---
 
@@ -171,11 +195,13 @@ Things that do **not** block from gabesaba (deferred to others):
 
 ## Related pages
 
-- [[reviewer-mimowo]]
-- [[reviewer-tenzen-y]]
-- [[reviewers]]
-- [[code-quality]]
-- [[scheduler-internals]]
-- [[preemption]]
-- [[cache-architecture]]
-- [[multikueue]]
+- [reviewer-mimowo](reviewer-mimowo.md)
+- [reviewer-tenzen-y](reviewer-tenzen-y.md)
+- [reviewers](reviewers.md)
+- [code-quality](code-quality.md)
+- [scheduler-internals](scheduler-internals.md)
+- [preemption](preemption.md)
+- [cache-architecture](cache-architecture.md)
+- [multikueue](multikueue.md)
+
+[^OWNERS]: [`OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/OWNERS)

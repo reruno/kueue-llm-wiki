@@ -1,12 +1,56 @@
-# Code Quality in Kueue
-
-**Summary**: The shared technical quality bar that Kueue reviewers enforce, synthesized across [[reviewer-mimowo|mimowo]], [[reviewer-tenzen-y|tenzen-y]], [[reviewer-gabesaba|gabesaba]], [[reviewer-mbobrovskyi|mbobrovskyi]], and [[reviewer-pbundyra|PBundyra]]. Use this page to predict what will block a PR and what will earn quick approval.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/` PR review comments; `raw/kueue/CONTRIBUTING.md`; `raw/kueue/.golangci*.yaml`; `raw/kueue/hack/make/verify.mk`; `raw/kueue/pkg/features/kube_features.go`; the individual reviewer pages; pr-16725.md (logging policy), pr-10727.md (AI policy), pr-15264.md, pr-16633.md, issue-16866.md; `raw/kueue/site/content/en/community/contribution_guidelines/logging_policy.md`, `logging_reference.md`; `raw/kueue/AGENTS.md`.; pr-17148.md, pr-17377.md, pr-17304.md, pr-17283.md, pr-17352.md, pr-17431.md, pr-17162.md
-
-**Last updated**: 2026-10-28
-
 ---
+type: Guide
+title: Code Quality in Kueue
+description: The shared technical quality bar that Kueue reviewers enforce, synthesized across mimowo, tenzen-y, gabesaba, mbobrovskyi, and PBundyra. Use this page to predict what will block a PR and what will earn quick approval.
+tags: [reviewers-and-code-quality]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: CONTRIBUTING.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CONTRIBUTING.md
+  - id: hack-make-verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/verify.mk
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+  - id: pr-16725
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16725
+  - id: pr-10727
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10727
+  - id: pr-15264
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15264
+  - id: pr-16633
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16633
+  - id: issue-16866
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16866
+  - id: site-content-en-community-contribution_guidelines-logging_policy.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/content/en/community/contribution_guidelines/logging_policy.md
+  - id: AGENTS.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/AGENTS.md
+  - id: pr-17148
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17148
+  - id: pr-17377
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17377
+  - id: pr-17304
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17304
+  - id: pr-17283
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17283
+  - id: pr-17352
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17352
+  - id: pr-17431
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17431
+  - id: pr-17162
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17162
+  - id: pr-16723
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16723
+  - id: pr-16793
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16793
+  - id: CHANGELOG-CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+---
+
+# Code Quality in Kueue
 
 ## What matters most
 
@@ -27,7 +71,7 @@ These are blockers, not preferences. The remaining sections expand each one with
 
 **Rule**: code that any pre-existing cluster object depends on must stay for two release cycles.
 
-From [[reviewer-mimowo|mimowo]] on pr-8530:
+From [mimowo](reviewer-mimowo.md) on pr-8530:
 
 > "we cannot remove this code in the PR, because upgrading Kueue will not work — nothing will remove the finalizers from pre-existing workloads. So we need to keep this code for 2 releases."
 
@@ -75,7 +119,7 @@ When a change moves where a resource is managed (e.g., Workload ownership from R
 
 > "I would like to ask you to perform a manual test e2e on a live cluster to check what will happen if there is a pre-existing RayJob at the moment of upgrade."
 
-See also [[testing]], [[testing-integration]], [[testing-e2e]].
+See also [testing](testing.md), [testing-integration](testing-integration.md), [testing-e2e](testing-e2e.md).
 
 ---
 
@@ -99,7 +143,7 @@ A set called `noMoreBorrowingCohorts` that might actually contain cohorts curren
 
 ### Required vs optional in API markers
 
-From [[reviewer-pbundyra|PBundyra]] on pr-10244:
+From [PBundyra](reviewer-pbundyra.md) on pr-10244:
 
 ```suggestion
 Mode AdmissionMode `json:"mode"`
@@ -157,7 +201,7 @@ Why it matters: clean single-concern PRs are cherry-pickable. From mimowo on pr-
 
 > "We could yes, but in a dedicated PR so that we can cherrypick easily, I would not mix the changes to pre-existing metrics in this PR."
 
-[[reviewer-mbobrovskyi|mbobrovskyi]] applies the same rule on pr-10595:
+[mbobrovskyi](reviewer-mbobrovskyi.md) applies the same rule on pr-10595:
 
 > "Can we move these changes into a separate PR to avoid mixing concerns?"
 
@@ -171,17 +215,17 @@ Single clean commit → simpler cherry-picks.
 
 ### AI-assisted contributions
 
-Kueue follows the [Kubernetes AI Tool Usage Policy](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance), linked from `CONTRIBUTING.md` and the contribution-guidelines index since pr-10727.md (merged 2026-04-23). Maintainers chose to link the upstream policy rather than copy it, expecting it to change. The points mimowo highlighted in that PR: large AI-generated PRs and AI-generated commit messages are not allowed; verify AI-generated changes yourself (code review, tests) before asking for review, and be able to explain every change; answer review comments yourself, not through an AI tool. `AGENTS.md` adds Kueue-specific rules (source: `raw/kueue/AGENTS.md`):
+Kueue follows the [Kubernetes AI Tool Usage Policy](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance), linked from `CONTRIBUTING.md` and the contribution-guidelines index since pr-10727.md (merged 2026-04-23). Maintainers chose to link the upstream policy rather than copy it, expecting it to change. The points mimowo highlighted in that PR: large AI-generated PRs and AI-generated commit messages are not allowed; verify AI-generated changes yourself (code review, tests) before asking for review, and be able to explain every change; answer review comments yourself, not through an AI tool. `AGENTS.md` adds Kueue-specific rules[^AGENTS.md]:
 
-- Disclose AI use in the PR description, and when commenting or filing issues. In practice authors add a line such as "AI assisted, but mostly human driven" (source: pr-16725.md, pr-16723.md, pr-16793.md).
+- Disclose AI use in the PR description, and when commenting or filing issues. In practice authors add a line such as "AI assisted, but mostly human driven"[^pr-16725][^pr-16723][^pr-16793].
 - No AI authorship markers: no AI co-author, `assisted-by` or `co-developed` commit trailers.
 - No auto-close keywords (`Fixes #123`) or `#` mentions in commit messages. Prow adds `do-not-merge/invalid-commit-message`. Put issue references in the PR description.
 
-A standard `ai-assisted` label or Prow prompt was discussed but left as a follow-up (source: pr-10727.md).
+A standard `ai-assisted` label or Prow prompt was discussed but left as a follow-up[^pr-10727].
 
 ### Agent review skills
 
-The reviewer skills in `cmd/experimental/skills/reviewer/` encode recurring review feedback. The `multikueue` skill (pr-17162) says: minimise reads from remote worker clusters. Do not list on a worker when the manager-cluster Workload has the data (for example when requeueing), and keep only the remote reads needed for correctness. It came from repeated comments on MultiKueue PRs (source: pr-17162.md). See [[reviewers#Agent instructions and review skills]].
+The reviewer skills in `cmd/experimental/skills/reviewer/` encode recurring review feedback. The `multikueue` skill (pr-17162) says: minimise reads from remote worker clusters. Do not list on a worker when the manager-cluster Workload has the data (for example when requeueing), and keep only the remote reads needed for correctness. It came from repeated comments on MultiKueue PRs[^pr-17162]. See [reviewers: Agent instructions and review skills](reviewers.md#agent-instructions-and-review-skills).
 
 ### Respond to every review comment
 
@@ -193,7 +237,7 @@ When updating a PR, reply to each review thread instead of only pushing. Otherwi
 
 ### Map changes to invariants
 
-From [[reviewer-gabesaba|gabesaba]] on pr-10082:
+From [gabesaba](reviewer-gabesaba.md) on pr-10082:
 
 > "I'm concerned that this will invalidate the original sticky workload fix, as it was an inadmissible, high-priority workload at the front of the queue..."
 
@@ -213,7 +257,7 @@ For admission-check changes that span clusters, the manager-worker disconnect pa
 
 > "When this happened on a manager that had temporarily lost connection to a worker, the remote workload would keep running on the reconnected worker — invisible to the manager — risking double resource reservation."
 
-See [[scheduler-internals]], [[preemption]], [[cache-architecture]], [[multikueue]].
+See [scheduler-internals](scheduler-internals.md), [preemption](preemption.md), [cache-architecture](cache-architecture.md), [multikueue](multikueue.md).
 
 ---
 
@@ -240,7 +284,7 @@ Guidelines:
 - **Construction:** use the logger from the propagated context. Keys are stable lowerCamelCase: `workload`, `job`, `clusterQueue`, `resourceFlavor`.
 - **Security:** never log tokens, secrets or credentials at any level. client-go logs REST bodies at `V(8–10)` (about 1 KiB at V8, 10 KiB at V9, untruncated at V10), and they may contain confidential data.
 
-The companion `logging_reference.md` records dependency behaviour at controller-runtime v0.25.1 / client-go v0.37.1. controller-runtime logs errors returned from `Reconcile` at `Error`; manager Events at `V(1)`; API-server warning headers as plain `Info`; and `Reconcile` start/finish, webhook metadata and 10-second priority-queue snapshots at `V(5)`. client-go logs reflector diagnostics at `V(1–4)`, throttling at `V(3)` (rate-limited `V(2)`/`V(0)` for long waits) and Retry-After at `V(4)`. Kueue's `CustomLogProcessor` (`pkg/util/logging/logging.go`) matches concurrent-modification errors by message text, relabels them from `Error` to `V(3)` and drops the stack trace. The level check runs **before** relabeling, so these records appear whenever `Error` is enabled. The integration framework fails a suite if any Error-level record is a write conflict (see [[testing-integration]]).
+The companion `logging_reference.md` records dependency behaviour at controller-runtime v0.25.1 / client-go v0.37.1. controller-runtime logs errors returned from `Reconcile` at `Error`; manager Events at `V(1)`; API-server warning headers as plain `Info`; and `Reconcile` start/finish, webhook metadata and 10-second priority-queue snapshots at `V(5)`. client-go logs reflector diagnostics at `V(1–4)`, throttling at `V(3)` (rate-limited `V(2)`/`V(0)` for long waits) and Retry-After at `V(4)`. Kueue's `CustomLogProcessor` (`pkg/util/logging/logging.go`) matches concurrent-modification errors by message text, relabels them from `Error` to `V(3)` and drops the stack trace. The level check runs **before** relabeling, so these records appear whenever `Error` is enabled. The integration framework fails a suite if any Error-level record is a write conflict (see [testing-integration](testing-integration.md)).
 
 **Correction (2026-10-21)**: this section used to say per-reconcile logs belong at `V(4)` and coarse lifecycle at `V(2)`, based on mimowo's review on pr-8082 ("This might be very verbose if V(2), I would say this is V(4)"). The written policy (pr-16725.md) moves the main per-object reconcile diagnostics to **`V(3)`** and reserves `V(2)` for component-level summaries, not per-object transitions. Per-iteration detail inside a reconcile stays at `V(4)`/`V(5)`. Follow the policy for new code.
 
@@ -250,15 +294,15 @@ The companion `logging_reference.md` records dependency behaviour at controller-
 
 ## 8. Helper extraction across integrations
 
-When the same logic appears in multiple [[integrations|Job adapter implementations]] (batch/v1 Job, RayJob, JobSet, Kubeflow, AppWrapper, …), a shared helper is required. From mimowo on pr-8151:
+When the same logic appears in multiple [Job adapter implementations](integrations.md) (batch/v1 Job, RayJob, JobSet, Kubeflow, AppWrapper, …), a shared helper is required. From mimowo on pr-8151:
 
 > "it looks identical for all Job CRDs, so I would propose to introduce a helper like 'ShouldSyncStatus'."
 
-[[reviewer-mbobrovskyi|mbobrovskyi]] applies the same pattern within a single file. From pr-10323:
+[mbobrovskyi](reviewer-mbobrovskyi.md) applies the same pattern within a single file. From pr-10323:
 
 > "I think this function does too much. It would be helpful to add a `workload.WorkloadClusterQueue(oldWl)` helper and use it outside this function."
 
-See [[job-framework-interface]].
+See [job-framework-interface](job-framework-interface.md).
 
 ---
 
@@ -270,15 +314,15 @@ From mimowo on pr-8805:
 
 > "IIUC this is a production issue as mentioned in the comment, so please add a release note. I think we will need to cherrypick this one to 0.16.x."
 
-From [[reviewer-tenzen-y|tenzen-y]] on pr-10282, rewriting a vague note:
+From [tenzen-y](reviewer-tenzen-y.md) on pr-10282, rewriting a vague note:
 
 > "TAS: fix a bug that Pods which only contain the `kueue.x-k8s.io/podset-slice-required-topology` or `kueue.x-k8s.io/podset-slice-required-topology-constraints` are not ungated."
 
-Format: TAS / MultiKueue / Scheduler / etc. — the area prefix is preserved so operators can scan the changelog quickly. Established prefixes include `CLI:` for kueuectl, `KueueViz:`, `Importer:`, `Helm:`, `Observability:`, `FairSharing:`, `AFS:`, `TAS:`, `MultiKueue:` and `Scheduling:` (source: CHANGELOG-0.20.md).
+Format: TAS / MultiKueue / Scheduler / etc. — the area prefix is preserved so operators can scan the changelog quickly. Established prefixes include `CLI:` for kueuectl, `KueueViz:`, `Importer:`, `Helm:`, `Observability:`, `FairSharing:`, `AFS:`, `TAS:`, `MultiKueue:` and `Scheduling:`[^CHANGELOG-CHANGELOG-0.20.md].
 
 Since pr-15264.md the PR template tells authors to describe the change from the user's point of view, never leave the block blank (use `NONE` when there is no user-facing change), add a feature prefix, and include an `ACTION REQUIRED:` section when upgrade steps are needed. It points to the optional `cmd/experimental/skills/kueue-release-notes/SKILL.md` skill. Maintainers still rewrite notes with `/release-note-edit` or `/set-release-note`, typically into "Fixed a bug where X. Kueue now Y." form (for example pr-15376.md, pr-16850.md).
 
-**Static-analysis false positives.** Snyk reports `crypto/sha1` uses (Workload-name hashing in `jobframework/workload_names.go`, the provisioning controller, WAS virtual Pods) as "password hash with insufficient computational effort". Maintainers closed this as not a bug: the hashes only avoid name collisions and are not security-sensitive. Downstream forks filter them, for example in the OpenShift kueue-operator `.snyk` (source: issue-16866.md).
+**Static-analysis false positives.** Snyk reports `crypto/sha1` uses (Workload-name hashing in `jobframework/workload_names.go`, the provisioning controller, WAS virtual Pods) as "password hash with insufficient computational effort". Maintainers closed this as not a bug: the hashes only avoid name collisions and are not security-sensitive. Downstream forks filter them, for example in the OpenShift kueue-operator `.snyk`[^issue-16866].
 
 ---
 
@@ -303,7 +347,7 @@ New code under a feature gate must:
 - Have integration tests covering both gate states
 - Update `versioned_feature_list.yaml` via `make generate-featuregates`
 
-See [[feature-gates]].
+See [feature-gates](feature-gates.md).
 
 ---
 
@@ -319,7 +363,7 @@ Subsets:
 - `make ci-lint`, `make fmt-verify`, `make helm-verify`, `make shell-lint` — individual targets
 - `make verify-skills-lint`, `make verify-ray-version` — the standalone `skills-lint` / `ray-version-verify` targets were removed (pr-17431)
 
-On failure, `make verify` now ends with `ERROR: failed make targets:` listing each failed target (`hack/make-failure-summary.sh`, pr-17304), and noisy passing checks (`e2e-common_test.sh`, skillsaw) print nothing (pr-17283, pr-17352). Read the summary at the end of the log first. Details: [[testing#Presubmit verification (not tests, but co-gated)]].
+On failure, `make verify` now ends with `ERROR: failed make targets:` listing each failed target (`hack/make-failure-summary.sh`, pr-17304), and noisy passing checks (`e2e-common_test.sh`, skillsaw) print nothing (pr-17283, pr-17352). Read the summary at the end of the log first. Details: [testing: Presubmit verification (not tests, but co-gated)](testing.md#presubmit-verification-not-tests-but-co-gated).
 
 **Toolchain pins.** golangci-lint and its custom KAL build are pinned to v2.14.0 in `hack/tools/go.mod`, the first version that reads Go 1.27.2 export data; the bump fixed six new findings (pr-17148). The KAL linter is built with `GOTOOLCHAIN=$(go env GOVERSION)` so it matches the Go version Kueue selects (pr-17377). Both were backported to release-0.20/0.19.
 
@@ -358,22 +402,31 @@ A condensed pre-flight version of everything above:
 - [ ] Comments match what the code does, not what it intends to do.
 - [ ] Release note for any production-impacting fix, written in scenario/risk/fix form.
 - [ ] AI use disclosed in the PR description; no AI trailers or `Fixes #` in commit messages.
-- [ ] Tests follow the [[testing#Community test-writing guidelines|writing-tests guide]] (lowest sufficient level, wrappers, one `ginkgo.It` per scenario).
+- [ ] Tests follow the [writing-tests guide](testing.md#community-test-writing-guidelines) (lowest sufficient level, wrappers, one `ginkgo.It` per scenario).
 - [ ] `make verify` passes locally.
 
 ---
 
 ## Related pages
 
-- [[reviewers]]
-- [[reviewer-mimowo]]
-- [[reviewer-tenzen-y]]
-- [[reviewer-gabesaba]]
-- [[reviewer-mbobrovskyi]]
-- [[reviewer-pbundyra]]
-- [[testing]]
-- [[testing-integration]]
-- [[testing-e2e]]
-- [[feature-gates]]
-- [[release-process]]
-- [[job-framework-interface]]
+- [reviewers](reviewers.md)
+- [reviewer-mimowo](reviewer-mimowo.md)
+- [reviewer-tenzen-y](reviewer-tenzen-y.md)
+- [reviewer-gabesaba](reviewer-gabesaba.md)
+- [reviewer-mbobrovskyi](reviewer-mbobrovskyi.md)
+- [reviewer-pbundyra](reviewer-pbundyra.md)
+- [testing](testing.md)
+- [testing-integration](testing-integration.md)
+- [testing-e2e](testing-e2e.md)
+- [feature-gates](feature-gates.md)
+- [release-process](release-process.md)
+- [job-framework-interface](job-framework-interface.md)
+
+[^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/AGENTS.md)
+[^pr-16725]: [PR #16725](https://github.com/kubernetes-sigs/kueue/pull/16725)
+[^pr-16723]: [PR #16723](https://github.com/kubernetes-sigs/kueue/pull/16723)
+[^pr-16793]: [PR #16793](https://github.com/kubernetes-sigs/kueue/pull/16793)
+[^pr-10727]: [PR #10727](https://github.com/kubernetes-sigs/kueue/pull/10727)
+[^pr-17162]: [PR #17162](https://github.com/kubernetes-sigs/kueue/pull/17162)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^issue-16866]: [issue #16866](https://github.com/kubernetes-sigs/kueue/issues/16866)

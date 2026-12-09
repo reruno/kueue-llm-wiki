@@ -1,24 +1,115 @@
-# WaitForPodsReady: timeouts, per-workload overrides, unscheduled timeout, max not-ready
-
-**Summary**: Reference for the `waitForPodsReady` Configuration block and the four v0.19/v0.20 knobs around it: enabled-by-default with a 30 minute timeout, per-Workload overrides, a separate unscheduled-Pods timeout, and a not-ready Pod budget for Pod groups. Complements the conceptual description in [[gang-scheduling]].
-
-**Sources**: pr-19992.md, pr-15503.md, pr-15672.md, pr-15734.md, pr-16059.md, pr-15531.md, pr-15627.md, pr-16217.md, issue-13502.md, raw/kueue/apis/config/v1beta2/configuration_types.go, raw/kueue/apis/config/v1beta2/defaults.go, raw/kueue/pkg/util/waitforpodsready/waitforpodsready.go, raw/kueue/pkg/controller/core/workload_controller.go, raw/kueue/pkg/controller/jobframework/validation.go, raw/kueue/pkg/config/validation.go, raw/kueue/pkg/features/kube_features.go, pr-15372.md, pr-15402.md, issue-16366.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, issue-14811.md, pr-17147.md, pr-17643.md, pr-17765.md, pr-17772.md, pr-16754.md, pr-17816.md, pr-17874.md, pr-17591.md, pr-17603.md, pr-17604.md, pr-17451.md, pr-17576.md, pr-17610.md, pr-17618.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/controller/jobframework/interface.go, raw/kueue/pkg/controller/jobs/job/job_controller.go, raw/kueue/pkg/controller/jobs/raycluster/raycluster_controller.go, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-18446.md, pr-18547.md, pr-18772.md; 2026-12-01 batch: pr-19965.md
-
-**Last updated**: 2026-12-07
-
 ---
+type: Feature
+title: "WaitForPodsReady: timeouts, per-workload overrides, unscheduled timeout, max not-ready"
+description: "Reference for the `waitForPodsReady` Configuration block and the four v0.19/v0.20 knobs around it: enabled-by-default with a 30 minute timeout, per-Workload overrides, a separate unscheduled-Pods timeout, and a not-ready Pod budget for Pod groups. Complements the conceptual description in gang-scheduling."
+tags: [admission-and-scheduling]
+sources:
+  - id: pr-19992
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19992
+  - id: pr-15503
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15503
+  - id: pr-15672
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15672
+  - id: pr-15734
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15734
+  - id: pr-16059
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16059
+  - id: pr-15531
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15531
+  - id: pr-15627
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15627
+  - id: pr-16217
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16217
+  - id: issue-13502
+    resource: https://github.com/kubernetes-sigs/kueue/issues/13502
+  - id: apis-config-v1beta2-configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/configuration_types.go
+  - id: apis-config-v1beta2-defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/defaults.go
+  - id: pkg-util-waitforpodsready-waitforpodsready.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/waitforpodsready/waitforpodsready.go
+  - id: pkg-controller-core-workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/workload_controller.go
+  - id: pkg-controller-jobframework-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go
+  - id: pkg-config-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/config/validation.go
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+  - id: pr-15372
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15372
+  - id: pr-15402
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15402
+  - id: issue-16366
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16366
+  - id: CHANGELOG-CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+  - id: issue-14811
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14811
+  - id: pr-17147
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17147
+  - id: pr-17643
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17643
+  - id: pr-17765
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17765
+  - id: pr-17772
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17772
+  - id: pr-16754
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16754
+  - id: pr-17816
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17816
+  - id: pr-17874
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17874
+  - id: pr-17591
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17591
+  - id: pr-17603
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17603
+  - id: pr-17604
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17604
+  - id: pr-17451
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17451
+  - id: pr-17576
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17576
+  - id: pr-17610
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17610
+  - id: pr-17618
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17618
+  - id: pkg-controller-jobframework-reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go
+  - id: pkg-controller-jobframework-interface.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/interface.go
+  - id: pkg-controller-jobs-job-job_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/job/job_controller.go
+  - id: pkg-controller-jobs-raycluster-raycluster_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/raycluster/raycluster_controller.go
+  - id: CHANGELOG-CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+  - id: pr-18446
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18446
+  - id: pr-18547
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18547
+  - id: pr-18772
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18772
+  - id: pr-19965
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19965
+  - id: pr-20284
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20284
+generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+---
+
+# WaitForPodsReady: timeouts, per-workload overrides, unscheduled timeout, max not-ready
 
 ## Baseline behaviour (Configuration `waitForPodsReady`)
 
 - Docs (pr-19992): the v1beta2 API comments, generated config reference and setup page now state that the block is enabled with defaults when omitted and that `DisableWaitForPodsReady` turns it off. The generated reference still marks `timeout` as `[Required]`, but defaulting sets it to 30 minutes when it is 0.
-- The block is **defaulted even when omitted**: `Timeout` defaults to `30m` (`DefaultWaitForPodsReadyTimeout`), `BlockAdmission=false`, `RecoveryTimeout` defaults to the value of `timeout` (`0s` disables recovery checking), `requeuingStrategy` gets `timestamp`, `backoffBaseSeconds=60`, `backoffMaxSeconds=3600`, and `maxTimeoutOnWorkload=2h` (source: raw/kueue/apis/config/v1beta2/defaults.go).
-- `DisableWaitForPodsReady` (**Alpha, off by default, since 0.19, deprecated; formally announced in 0.21 (pr-19965), removal moved from 0.21 to 0.23**) is the migration escape hatch that turns the whole feature off again; `waitforpodsready.Enabled(cfg)` returns false when it is on (source: raw/kueue/pkg/features/kube_features.go). The deprecation had never been announced, so pr-19965 (merged 2026-11-30, release note **ACTION REQUIRED**) marked the gate deprecated in 0.21 and pushed the removal version to 0.23: anyone setting it must drop it from their configuration before then (source: pr-19965.md).
-- Timer start: `Admitted=True` transition time. Not-ready reasons on `PodsReady=False`: `WaitForStart`, `WaitForRecovery` (after a Pod failed post-start; measured from the last `PodsReady` transition against `recoveryTimeout`), and, with the unscheduled gate, `WaitForScheduling`. Expiry evicts with reason `PodsReadyTimeout` and requeues per `requeuingStrategy` (see [[gang-scheduling]], [[workload]]).
+- The block is **defaulted even when omitted**: `Timeout` defaults to `30m` (`DefaultWaitForPodsReadyTimeout`), `BlockAdmission=false`, `RecoveryTimeout` defaults to the value of `timeout` (`0s` disables recovery checking), `requeuingStrategy` gets `timestamp`, `backoffBaseSeconds=60`, `backoffMaxSeconds=3600`, and `maxTimeoutOnWorkload=2h`[^apis-config-v1beta2-defaults.go].
+- `DisableWaitForPodsReady` (**Alpha, off by default, since 0.19, deprecated; formally announced in 0.21 (pr-19965), removal moved from 0.21 to 0.23**) is the migration escape hatch that turns the whole feature off again; `waitforpodsready.Enabled(cfg)` returns false when it is on[^pkg-features-kube_features.go]. The deprecation had never been announced, so pr-19965 (merged 2026-11-30, release note **ACTION REQUIRED**) marked the gate deprecated in 0.21 and pushed the removal version to 0.23: anyone setting it must drop it from their configuration before then[^pr-19965].
+- Timer start: `Admitted=True` transition time. Not-ready reasons on `PodsReady=False`: `WaitForStart`, `WaitForRecovery` (after a Pod failed post-start; measured from the last `PodsReady` transition against `recoveryTimeout`), and, with the unscheduled gate, `WaitForScheduling`. Expiry evicts with reason `PodsReadyTimeout` and requeues per `requeuingStrategy` (see [gang-scheduling](gang-scheduling.md), [workload](workload.md)).
 - Doc defaults for `timeout`/`recoveryTimeout` examples were refined in pr-15672 (docs only).
 
 ## Succeeded Pods count as ready (pr-15734)
 
-The kubelet flips a Pod's `PodReady` to `False` once it completes, so the Pod integration reported `PodsReady=False` as soon as one member of a Pod group finished; with `recoveryTimeout` the Workload went to `WaitForRecovery` and was evicted, deleting the still-running Pods. `PodsReady` now treats a `Succeeded` Pod as ready, like the batch/Job integration. Gate `PodIntegrationCountSucceededPodsAsReady`: **Beta, default on, since 0.20**; disable it to restore the old behaviour. Cherry-picked to release-0.19 and 0.18 (pr-15910, pr-15912). See [[integration-plain-pod]].
+The kubelet flips a Pod's `PodReady` to `False` once it completes, so the Pod integration reported `PodsReady=False` as soon as one member of a Pod group finished; with `recoveryTimeout` the Workload went to `WaitForRecovery` and was evicted, deleting the still-running Pods. `PodsReady` now treats a `Succeeded` Pod as ready, like the batch/Job integration. Gate `PodIntegrationCountSucceededPodsAsReady`: **Beta, default on, since 0.20**; disable it to restore the old behaviour. Cherry-picked to release-0.19 and 0.18 (pr-15910, pr-15912). See [integration-plain-pod](integration-plain-pod.md).
 
 ## Per-Workload timeout: `WorkloadLevelWaitForPodsReady` (pr-15503)
 
@@ -28,15 +119,15 @@ The kubelet flips a Pod's `PodReady` to `False` once it completes, so the Pod in
 {"timeoutSeconds": 3600, "recoveryTimeoutSeconds": 600}
 ```
 
-Rules (source: raw/kueue/pkg/util/waitforpodsready/waitforpodsready.go, raw/kueue/pkg/controller/jobframework/validation.go, raw/kueue/pkg/controller/core/workload_controller.go):
+Rules[^pkg-util-waitforpodsready-waitforpodsready.go][^pkg-controller-jobframework-validation.go][^pkg-controller-core-workload_controller.go]:
 
-- `NewWorkload` copies the annotation onto the Workload only when the gate is enabled and the feature is not disabled. For Deployments the webhook mirrors the annotation into the Pod template (and deletes it there when removed from the Deployment). Unit tests added by pr-17451 (backport pr-17576/0.20; tests only) check that with the gate **off** the annotation is not propagated to the Workload on create or update, for batch Job, elastic Jobs, LeaderWorkerSet and StatefulSet (source: pr-17451.md).
+- `NewWorkload` copies the annotation onto the Workload only when the gate is enabled and the feature is not disabled. For Deployments the webhook mirrors the annotation into the Pod template (and deletes it there when removed from the Deployment). Unit tests added by pr-17451 (backport pr-17576/0.20; tests only) check that with the gate **off** the annotation is not propagated to the Workload on create or update, for batch Job, elastic Jobs, LeaderWorkerSet and StatefulSet[^pr-17451].
 - Webhook validation (create, and update only when the annotation changed): must be valid JSON; `timeoutSeconds > 0`; `recoveryTimeoutSeconds > 0` when present; both `<= waitForPodsReady.maxTimeoutOnWorkload` (default 2h). An unparsable annotation on the Workload at reconcile time is logged and the cluster-level values are used.
 - `determineTimeouts`: an annotation replaces the cluster `timeout`; `recoveryTimeoutSeconds` present and >0 replaces `recoveryTimeout`; absent falls back to the cluster value. (An explicit `0` cannot arrive through the webhook.)
 - Config validation refuses enabling the gate together with `DisableWaitForPodsReady`.
 - `maxTimeoutOnWorkload` has no effect on Workloads without an override.
-- The Configuration never lacks a `waitForPodsReady` block: v1beta2 defaulting always creates it (`cmp.Or(cfg.WaitForPodsReady, &WaitForPodsReady{})`) and defaults `timeout` to 30m. So `determineTimeouts` cannot hit a nil config when the annotation omits `recoveryTimeoutSeconds`. [[issue-16366]] (a feared nil-config panic) was closed for this reason (source: issue-16366.md, raw/kueue/apis/config/v1beta2/defaults.go).
-- **Adding a queue-name to an existing object re-validates the annotation (pr-19178; release-0.21 pick pr-20284, merged 2026-12-02).** Validation runs on update only when the annotation changed, so an object that was unmanaged (no `kueue.x-k8s.io/queue-name`) could carry an over-limit `kueue.x-k8s.io/wait-for-pods-ready` annotation and become managed when the label was added, bypassing `maxTimeoutOnWorkload`. The check now also runs when the queue-name label is added, even with an unchanged annotation. Affects unmanaged RayJob, RayCluster, RayService and SparkApplication that are later given a queue. Release note is **ACTION REQUIRED**: before adding the label to an object whose annotation exceeds the maximum, lower `timeoutSeconds` / `recoveryTimeoutSeconds` or raise `maxTimeoutOnWorkload`. An unchanged annotation on an object that already has the label is still accepted. Only relevant with `WorkloadLevelWaitForPodsReady` enabled (source: pr-20284.md). The release-0.20 pick (pr-20327) is still open and the first one (pr-20283) was closed unmerged.
+- The Configuration never lacks a `waitForPodsReady` block: v1beta2 defaulting always creates it (`cmp.Or(cfg.WaitForPodsReady, &WaitForPodsReady{})`) and defaults `timeout` to 30m. So `determineTimeouts` cannot hit a nil config when the annotation omits `recoveryTimeoutSeconds`. [issue #16366](https://github.com/kubernetes-sigs/kueue/issues/16366) (a feared nil-config panic) was closed for this reason[^issue-16366][^apis-config-v1beta2-defaults.go].
+- **Adding a queue-name to an existing object re-validates the annotation (pr-19178; release-0.21 pick pr-20284, merged 2026-12-02).** Validation runs on update only when the annotation changed, so an object that was unmanaged (no `kueue.x-k8s.io/queue-name`) could carry an over-limit `kueue.x-k8s.io/wait-for-pods-ready` annotation and become managed when the label was added, bypassing `maxTimeoutOnWorkload`. The check now also runs when the queue-name label is added, even with an unchanged annotation. Affects unmanaged RayJob, RayCluster, RayService and SparkApplication that are later given a queue. Release note is **ACTION REQUIRED**: before adding the label to an object whose annotation exceeds the maximum, lower `timeoutSeconds` / `recoveryTimeoutSeconds` or raise `maxTimeoutOnWorkload`. An unchanged annotation on an object that already has the label is still accepted. Only relevant with `WorkloadLevelWaitForPodsReady` enabled[^pr-20284]. The release-0.20 pick (pr-20327) is still open and the first one (pr-20283) was closed unmerged.
 - Known gap, open as of this snapshot: a huge `timeoutSeconds` in the annotation can wrap around and bypass validation (issue-16970).
 
 ## Separate timeout for unscheduled Pods: `WaitForPodsReadyUnscheduledTimeout` (KEP-13502)
@@ -46,12 +137,12 @@ Rules (source: raw/kueue/pkg/util/waitforpodsready/waitforpodsready.go, raw/kueu
 - Validation: non-negative, must not exceed `timeout`, and setting the field (even `0s`) **requires the gate**. `nil`/`0s` disables scheduling tracking entirely (`PodsScheduledTrackingEnabled`).
 - New condition `PodsScheduled` (`WaitForScheduling` / `AllRequiredPodsScheduled`); the deadline never exceeds `timeout` since admission; eviction needs a **current-admission** `PodsScheduled=False` observation, so a late observation does not restart the timer. Eviction reason stays `PodsReadyTimeout` with a `WaitForScheduling` underlying cause.
 - For elastic jobs the workload-slice tracker only tracks the *active* slice (pr-15531).
-- How the pieces landed: [[pr-15372]] added the config field `waitForPodsReady.unscheduledTimeout` to v1beta2. The v1beta1 Configuration type also got it, for the API reference docs. [[pr-15402]] added the `PodsScheduled` condition (`AllRequiredPodsScheduled` | `WaitForScheduling`) and `WaitForScheduling` as a `PodsReady` reason, and made that reason trigger eviction. In `admittedNotReadyWorkload`, a `PodsReady` reason of `WaitForScheduling` (with tracking enabled) uses `schedulingDeadline`. Otherwise the normal `WaitForStart` deadline (`admittedAt + timeout`) applies. The `WaitForScheduling` cause also appears in eviction events, metrics and scheduling statistics. The evicted Workload is requeued after the usual backoff. Release note: "Requires a positive timeout and the WaitForPodsReadyUnscheduledTimeout feature gate" (v0.20.0) (source: pr-15372.md, pr-15402.md, raw/kueue/pkg/controller/core/workload_controller.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md).
+- How the pieces landed: [PR #15372](https://github.com/kubernetes-sigs/kueue/pull/15372) added the config field `waitForPodsReady.unscheduledTimeout` to v1beta2. The v1beta1 Configuration type also got it, for the API reference docs. [PR #15402](https://github.com/kubernetes-sigs/kueue/pull/15402) added the `PodsScheduled` condition (`AllRequiredPodsScheduled` | `WaitForScheduling`) and `WaitForScheduling` as a `PodsReady` reason, and made that reason trigger eviction. In `admittedNotReadyWorkload`, a `PodsReady` reason of `WaitForScheduling` (with tracking enabled) uses `schedulingDeadline`. Otherwise the normal `WaitForStart` deadline (`admittedAt + timeout`) applies. The `WaitForScheduling` cause also appears in eviction events, metrics and scheduling statistics. The evicted Workload is requeued after the usual backoff. Release note: "Requires a positive timeout and the WaitForPodsReadyUnscheduledTimeout feature gate" (v0.20.0)[^pr-15372][^pr-15402][^pkg-controller-core-workload_controller.go][^CHANGELOG-CHANGELOG-0.20.md].
 - Enabling it with `DisableWaitForPodsReady` is rejected at startup.
 
 ## Not-ready budget for Pod groups: `WaitForPodsReadyMaxNotReady` (pr-16059)
 
-**Alpha, off by default, since 0.20** (KEP-15423, owner @j-skiba). Annotation `kueue.x-k8s.io/pod-group-max-not-ready-count: "M"` on the Pods of a plain Pod group lets `PodsReady` be satisfied once `notReady = pod-group-total-count - readyCount <= M`; it applies to both startup `timeout` and `recoveryTimeout` (source: pr-16059.md).
+**Alpha, off by default, since 0.20** (KEP-15423, owner @j-skiba). Annotation `kueue.x-k8s.io/pod-group-max-not-ready-count: "M"` on the Pods of a plain Pod group lets `PodsReady` be satisfied once `notReady = pod-group-total-count - readyCount <= M`; it applies to both startup `timeout` and `recoveryTimeout`[^pr-16059].
 
 - Valid `M` is an integer in `[0, total-count - 1]`; missing/invalid on any Pod falls back to `0` (all-or-nothing) for the group.
 - The group uses the **lowest** value across its Pods, so tightening takes effect when any Pod carries it, relaxing only when all do.
@@ -61,7 +152,7 @@ Rules (source: raw/kueue/pkg/util/waitforpodsready/waitforpodsready.go, raw/kueu
 
 ## Where the job reconciler writes `PodsReady`
 
-The `PodsReady` block of `JobReconciler.Reconcile` (`pkg/controller/jobframework/reconciler.go`) is the helper `reconcilePodsReadyCondition(ctx, job, wl) (updated bool, err error)`. It was extracted by pr-17610 (cleanup, release note NONE; backport pr-17618/0.20) (source: pr-17610.md). The helper:
+The `PodsReady` block of `JobReconciler.Reconcile` (`pkg/controller/jobframework/reconciler.go`) is the helper `reconcilePodsReadyCondition(ctx, job, wl) (updated bool, err error)`. It was extracted by pr-17610 (cleanup, release note NONE; backport pr-17618/0.20)[^pr-17610]. The helper:
 
 1. picks the target Workload with `podsReadyWorkload` (see next section; added by pr-17643);
 2. builds the condition with `generatePodsReadyCondition`, which calls `job.PodsReady(ctx, c, WithWorkload(target))` (option added by pr-16754);
@@ -71,38 +162,63 @@ The `PodsReady` block of `JobReconciler.Reconcile` (`pkg/controller/jobframework
 
 ## Elastic jobs: PodsReady stays on the admitted slice
 
-Applies with `ElasticJobsViaWorkloadSlices` and the `kueue.x-k8s.io/elastic-job` annotation. During a scale-up the replacement slice may wait for quota while the new Pods stay scheduling-gated. The job reconciler's selected Workload is then the pending replacement, but the workload controller runs the `PodsReady` timeout on the **admitted** slice. Before these fixes, the admitted slice could be evicted with `PodsReadyTimeout` even after its Pods became ready. The job was suspended; for a RayCluster used as a devbox, the head the user was working on was deleted (source: pr-17643.md, pr-17591.md).
+Applies with `ElasticJobsViaWorkloadSlices` and the `kueue.x-k8s.io/elastic-job` annotation. During a scale-up the replacement slice may wait for quota while the new Pods stay scheduling-gated. The job reconciler's selected Workload is then the pending replacement, but the workload controller runs the `PodsReady` timeout on the **admitted** slice. Before these fixes, the admitted slice could be evicted with `PodsReadyTimeout` even after its Pods became ready. The job was suspended; for a RayCluster used as a devbox, the head the user was working on was deleted[^pr-17643][^pr-17591].
 
-- **Target slice (pr-17643; backports pr-17765/0.20, pr-17772/0.19).** `podsReadyWorkload(ctx, job, wl)` returns `wl` unchanged when slicing is not enabled for the job or `wl` is admitted. Otherwise it returns `workloadslicing.FindLatestAdmittedWorkload(ctx, c, wl, true)`: the newest admitted, non-finished, non-evicted slice of the chain, excluding ConcurrentAdmission variants. If there is none, it falls back to `wl`. A lookup error is returned as `finding the admitted workload slice for PodsReady: ...`. The timeout is **not** suspended during a scale-up: if the Pods never become ready, the admitted slice is evicted as before. An earlier revision of the PR skipped the timeout while a replacement was pending; review reverted it because that removed PodsReady protection during scale-up (source: pr-17643.md, reconciler.go).
-- **Contract for integrations.** The `GenericJob.PodsReady` doc comment now says that, for an elastic job, it should consider only the Pods admitted by the latest admitted slice and ignore the Pods of a pending scale-up, such as scheduling-gated Pods. An integration whose `PodsReady` waits for gated Pods still reports `PodsReady=False` on the admitted slice and can be evicted (source: interface.go).
-- **batch/v1 Job (pr-16754; backports pr-17816/0.20, pr-17874/0.19).** The interface method is now `PodsReady(ctx, c, options ...PodsReadyOption) bool`, with `WithWorkload(wl)` and the reader `PodsReadyWorkload(options...)` (the last option wins). When slicing is enabled and the passed Workload is admitted, `Job.PodsReady` uses `min(podsCount(), granted)` as its target, where `granted` is the `main` PodSet count from `workload.ExtractGrantedPodSetCounts` and `podsCount()` is `min(parallelism, completions)`. Ready means `succeeded + ready + len(uncountedTerminatedPods.succeeded) >= target`. Only the Job integration reads the option; the others accept it and ignore it (source: pr-16754.md, job_controller.go). Out-of-tree `GenericJob` implementations must adopt the new variadic signature.
-- **RayCluster (pr-17591).** `RayCluster.PodsReady` uses the `HeadPodReady` condition behind `RayClusterHeadPodReady` (Beta, on, on main; Alpha, off, on release-0.20 and release-0.19). See [[integration-rayjob#RayCluster PodsReady uses the head Pod (`RayClusterHeadPodReady`)]]. pr-17591 alone did not cover the case where the pending replacement is the reconciler's target; pr-17643 covers it.
+- **Target slice (pr-17643; backports pr-17765/0.20, pr-17772/0.19).** `podsReadyWorkload(ctx, job, wl)` returns `wl` unchanged when slicing is not enabled for the job or `wl` is admitted. Otherwise it returns `workloadslicing.FindLatestAdmittedWorkload(ctx, c, wl, true)`: the newest admitted, non-finished, non-evicted slice of the chain, excluding ConcurrentAdmission variants. If there is none, it falls back to `wl`. A lookup error is returned as `finding the admitted workload slice for PodsReady: ...`. The timeout is **not** suspended during a scale-up: if the Pods never become ready, the admitted slice is evicted as before. An earlier revision of the PR skipped the timeout while a replacement was pending; review reverted it because that removed PodsReady protection during scale-up[^pr-17643][^pkg-controller-jobframework-reconciler.go].
+- **Contract for integrations.** The `GenericJob.PodsReady` doc comment now says that, for an elastic job, it should consider only the Pods admitted by the latest admitted slice and ignore the Pods of a pending scale-up, such as scheduling-gated Pods. An integration whose `PodsReady` waits for gated Pods still reports `PodsReady=False` on the admitted slice and can be evicted[^pkg-controller-jobframework-interface.go].
+- **batch/v1 Job (pr-16754; backports pr-17816/0.20, pr-17874/0.19).** The interface method is now `PodsReady(ctx, c, options ...PodsReadyOption) bool`, with `WithWorkload(wl)` and the reader `PodsReadyWorkload(options...)` (the last option wins). When slicing is enabled and the passed Workload is admitted, `Job.PodsReady` uses `min(podsCount(), granted)` as its target, where `granted` is the `main` PodSet count from `workload.ExtractGrantedPodSetCounts` and `podsCount()` is `min(parallelism, completions)`. Ready means `succeeded + ready + len(uncountedTerminatedPods.succeeded) >= target`. Only the Job integration reads the option; the others accept it and ignore it[^pr-16754][^pkg-controller-jobs-job-job_controller.go]. Out-of-tree `GenericJob` implementations must adopt the new variadic signature.
+- **RayCluster (pr-17591).** `RayCluster.PodsReady` uses the `HeadPodReady` condition behind `RayClusterHeadPodReady` (Beta, on, on main; Alpha, off, on release-0.20 and release-0.19). See [integration-rayjob: RayCluster PodsReady uses the head Pod (`RayClusterHeadPodReady`)](integration-rayjob.md#raycluster-podsready-uses-the-head-pod-rayclusterheadpodready). pr-17591 alone did not cover the case where the pending replacement is the reconciler's target; pr-17643 covers it.
 
-Release status: all of the above merged on main and was backported to release-0.20 and release-0.19 after v0.20.3 / v0.19.10 were prepared, so it is pending the next patch releases (source: CHANGELOG-0.20.md, CHANGELOG-0.19.md). See also [[elastic-jobs#PodsReady while a scale-up slice is pending]].
+Release status: all of the above merged on main and was backported to release-0.20 and release-0.19 after v0.20.3 / v0.19.10 were prepared, so it is pending the next patch releases[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. See also [elastic-jobs: PodsReady while a scale-up slice is pending](elastic-jobs.md#podsready-while-a-scale-up-slice-is-pending).
 
 ## Interactions found in the v0.20 line
 
-- **Pod groups with an oversized Pod.** With `PodIntegrationVerifyRoleRequests`, a group member that requests more than its role's PodSet stays gated. The group can then never become `PodsReady`, and `waitForPodsReady` evicts and requeues the Workload up to the requeue limit. See [[integration-plain-pod#Role-hash forgery: requests are verified before ungating]].
-- **SparkApplication `SUBMISSION_FAILED`** no longer finishes the Workload, so an application the operator resubmits stays under `waitForPodsReady` (see [[integration-spark]]).
-- **Recovery-timeout eviction left quota reserved (issue-14811, fixed by pr-17147; v0.20.2 / v0.19.9).** A JobSet `Recreate` restart recreated already-succeeded child Jobs, lowering the reclaimable count; a `PodsReadyTimeout` eviction with `underlyingCause: WaitForRecovery` then suspended the JobSet, but the job reconciler kept failing on the webhook-rejected `reclaimablePods` decrease before it reached the eviction step, so `Admitted`, `QuotaReserved` and `Evicted` stayed `True` and the Workload was never requeued. Details on [[workload#`reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)]].
+- **Pod groups with an oversized Pod.** With `PodIntegrationVerifyRoleRequests`, a group member that requests more than its role's PodSet stays gated. The group can then never become `PodsReady`, and `waitForPodsReady` evicts and requeues the Workload up to the requeue limit. See [integration-plain-pod: Role-hash forgery: requests are verified before ungating](integration-plain-pod.md#role-hash-forgery-requests-are-verified-before-ungating).
+- **SparkApplication `SUBMISSION_FAILED`** no longer finishes the Workload, so an application the operator resubmits stays under `waitForPodsReady` (see [integration-spark](integration-spark.md)).
+- **Recovery-timeout eviction left quota reserved (issue-14811, fixed by pr-17147; v0.20.2 / v0.19.9).** A JobSet `Recreate` restart recreated already-succeeded child Jobs, lowering the reclaimable count; a `PodsReadyTimeout` eviction with `underlyingCause: WaitForRecovery` then suspended the JobSet, but the job reconciler kept failing on the webhook-rejected `reclaimablePods` decrease before it reached the eviction step, so `Admitted`, `QuotaReserved` and `Evicted` stayed `True` and the Workload was never requeued. Details on [workload: `reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)](workload.md#reclaimablepods-must-not-block-eviction-pr-17147-fixes-issue-14811).
 - Known gap, open as of this snapshot: controller-manager memory grows during repeated JobSet `PodsReadyTimeout` / requeue cycles (issue-16629, reopened).
 
 ## `timeoutSeconds` is optional in the per-Workload annotation (pr-18446)
 
-In the `kueue.x-k8s.io/wait-for-pods-ready` annotation (`WorkloadLevelWaitForPodsReady`) the field `timeoutSeconds` became optional, so an object can override only `recoveryTimeoutSeconds` and keep the cluster-level startup `timeout`. This continues the alpha2 plan of KEP-4803 (source: pr-18446.md). The validation rules above ("`timeoutSeconds > 0`") now apply when the field is present; the exact handling in `determineTimeouts` for an absent value is not stated in the PR and is unverified.
+In the `kueue.x-k8s.io/wait-for-pods-ready` annotation (`WorkloadLevelWaitForPodsReady`) the field `timeoutSeconds` became optional, so an object can override only `recoveryTimeoutSeconds` and keep the cluster-level startup `timeout`. This continues the alpha2 plan of KEP-4803[^pr-18446]. The validation rules above ("`timeoutSeconds > 0`") now apply when the field is present; the exact handling in `determineTimeouts` for an absent value is not stated in the PR and is unverified.
 
 ## SparkApplication PodsReady
 
-SparkApplication counts ready executor Pods of the current submission (not `status.executorState`), and with dynamic allocation waits for the starting executors before falling back to `minExecutors`; see [[integration-spark#Elastic SparkApplication (main, not in a release as of v0.20)]] (source: pr-18547.md, pr-18772.md).
+SparkApplication counts ready executor Pods of the current submission (not `status.executorState`), and with dynamic allocation waits for the starting executors before falling back to `minExecutors`; see [integration-spark: Elastic SparkApplication (main, not in a release as of v0.20)](integration-spark.md#elastic-sparkapplication-main-not-in-a-release-as-of-v020)[^pr-18547][^pr-18772].
 
 ## Related pages
 
-- [[gang-scheduling]] — why all-or-nothing matters and the eviction flow.
-- [[failure-recovery]] — zombie Pod handling that interacts with `WaitForRecovery`.
-- [[integration-plain-pod]] — Pod-group readiness rules.
-- [[feature-gates]]
-- [[workload]]
-- [[integration-spark]]
-- [[elastic-jobs]] — slice selection for `PodsReady` during a scale-up.
-- [[integration-rayjob]] — `RayClusterHeadPodReady`.
-- [[job-framework-interface]] — `GenericJob.PodsReady` signature.
+- [gang-scheduling](gang-scheduling.md) — why all-or-nothing matters and the eviction flow.
+- [failure-recovery](failure-recovery.md) — zombie Pod handling that interacts with `WaitForRecovery`.
+- [integration-plain-pod](integration-plain-pod.md) — Pod-group readiness rules.
+- [feature-gates](feature-gates.md)
+- [workload](workload.md)
+- [integration-spark](integration-spark.md)
+- [elastic-jobs](elastic-jobs.md) — slice selection for `PodsReady` during a scale-up.
+- [integration-rayjob](integration-rayjob.md) — `RayClusterHeadPodReady`.
+- [job-framework-interface](job-framework-interface.md) — `GenericJob.PodsReady` signature.
+
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/defaults.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
+[^pr-19965]: [PR #19965](https://github.com/kubernetes-sigs/kueue/pull/19965)
+[^pkg-util-waitforpodsready-waitforpodsready.go]: [`pkg/util/waitforpodsready/waitforpodsready.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/waitforpodsready/waitforpodsready.go)
+[^pkg-controller-jobframework-validation.go]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/workload_controller.go)
+[^pr-17451]: [PR #17451](https://github.com/kubernetes-sigs/kueue/pull/17451)
+[^issue-16366]: [issue #16366](https://github.com/kubernetes-sigs/kueue/issues/16366)
+[^pr-20284]: [PR #20284](https://github.com/kubernetes-sigs/kueue/pull/20284)
+[^pr-15372]: [PR #15372](https://github.com/kubernetes-sigs/kueue/pull/15372)
+[^pr-15402]: [PR #15402](https://github.com/kubernetes-sigs/kueue/pull/15402)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^pr-16059]: [PR #16059](https://github.com/kubernetes-sigs/kueue/pull/16059)
+[^pr-17610]: [PR #17610](https://github.com/kubernetes-sigs/kueue/pull/17610)
+[^pr-17643]: [PR #17643](https://github.com/kubernetes-sigs/kueue/pull/17643)
+[^pr-17591]: [PR #17591](https://github.com/kubernetes-sigs/kueue/pull/17591)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go)
+[^pkg-controller-jobframework-interface.go]: [`pkg/controller/jobframework/interface.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/interface.go)
+[^pr-16754]: [PR #16754](https://github.com/kubernetes-sigs/kueue/pull/16754)
+[^pkg-controller-jobs-job-job_controller.go]: [`pkg/controller/jobs/job/job_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/job/job_controller.go)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
+[^pr-18446]: [PR #18446](https://github.com/kubernetes-sigs/kueue/pull/18446)
+[^pr-18547]: [PR #18547](https://github.com/kubernetes-sigs/kueue/pull/18547)
+[^pr-18772]: [PR #18772](https://github.com/kubernetes-sigs/kueue/pull/18772)

@@ -1,12 +1,78 @@
-# Security — Best Practices Checklist for Kueue
-
-**Summary**: Actionable checklist a Kueue contributor or reviewer can apply to a PR. Distilled from the `Mitigation` sections of `raw/cve/` and adapted to Kueue's code shape (controller-runtime, webhooks, scheduler cache).
-
-**Sources**: `raw/cve/CVE-*.md` mitigation blocks (which repeat per category); the category pages [[security-denial-of-service]], [[security-authn-authz]], [[security-information-disclosure]], [[security-injection-and-input-validation]], [[security-supply-chain]]; [[code-quality]] for the project's existing review bar; 2026-10 CVE additions (`CVE-2026-92393.md`, `CVE-2026-101919.md`, `CVE-2026-106487.md`, `CVE-2026-26287.md`, `CVE-2026-7767.md`, `CVE-2026-86671.md`, `CVE-2026-109358.md`). 2026-10-21 additions: pr-17143.md, pr-17249.md, pr-17246.md, pr-17088.md, pr-16035.md; 2026-10-28 additions: pr-17207.md, pr-14142.md, pr-17736.md, `CVE-2026-102649.md`, `CVE-2026-114638.md`, `CVE-2026-115356.md`; `CVE-2026-113727.md`, `CVE-2026-113708.md`, `CVE-2026-77524.md`. 2026-11-24 additions: CVE-2026-102340.md, CVE-2026-88984.md, CVE-2026-91168.md, CVE-2026-122310.md, CVE-2026-62284.md, CVE-2026-63121.md, CVE-2026-126643.md, CVE-2026-123047.md, CVE-2026-120306.md, CVE-2026-120307.md.
-
-**Last updated**: 2026-11-24
-
 ---
+type: Guide
+title: "Security — Best Practices Checklist for Kueue"
+description: "Actionable checklist a Kueue contributor or reviewer can apply to a PR. Distilled from the `Mitigation` sections of `raw/cve/` and adapted to Kueue's code shape (controller-runtime, webhooks, scheduler cache)."
+tags: [code-security]
+sources:
+  - id: cve-corpus
+    resource: CVE records of the Kubernetes ecosystem in raw/cve of the kueue-llm-wiki repository
+    title: Kubernetes ecosystem CVE corpus
+  - id: CVE-2026-92393
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-92393
+  - id: CVE-2026-101919
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-101919
+  - id: CVE-2026-106487
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-106487
+  - id: CVE-2026-26287
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-26287
+  - id: CVE-2026-7767
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-7767
+  - id: CVE-2026-86671
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-86671
+  - id: CVE-2026-109358
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-109358
+  - id: pr-17143
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17143
+  - id: pr-17249
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17249
+  - id: pr-17246
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17246
+  - id: pr-17088
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17088
+  - id: pr-16035
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16035
+  - id: pr-17207
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17207
+  - id: pr-14142
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14142
+  - id: pr-17736
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17736
+  - id: CVE-2026-102649
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-102649
+  - id: CVE-2026-114638
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-114638
+  - id: CVE-2026-115356
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-115356
+  - id: CVE-2026-113727
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-113727
+  - id: CVE-2026-113708
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-113708
+  - id: CVE-2026-77524
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-77524
+  - id: CVE-2026-102340
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-102340
+  - id: CVE-2026-88984
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-88984
+  - id: CVE-2026-91168
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-91168
+  - id: CVE-2026-122310
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-122310
+  - id: CVE-2026-62284
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-62284
+  - id: CVE-2026-63121
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-63121
+  - id: CVE-2026-126643
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-126643
+  - id: CVE-2026-123047
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-123047
+  - id: CVE-2026-120306
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-120306
+  - id: CVE-2026-120307
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-120307
+generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+---
+
+# Security — Best Practices Checklist for Kueue
 
 ## Pre-flight checklist (paste into PR review)
 
@@ -28,7 +94,7 @@
 ### Errors and logs
 
 - [ ] `klog.InfoS` / `klog.ErrorS` with `klog.KObj(obj)` for identifiers, never `%+v` of a Kubernetes object.
-- [ ] Log level discipline per [[code-quality#7. Logging policy and verbosity]]: V(2) default summaries; V(3) per-object reconcile and scheduler-cycle progress; V(4) decision details; V(5) traces; V(6+) state dumps.
+- [ ] Log level discipline per [code-quality: 7. Logging policy and verbosity](code-quality.md#7-logging-policy-and-verbosity): V(2) default summaries; V(3) per-object reconcile and scheduler-cycle progress; V(4) decision details; V(5) traces; V(6+) state dumps.
 - [ ] No webhook response includes a full request body. Error messages are user-actionable but field-scoped.
 - [ ] No event includes a secret-bearing field.
 
@@ -37,7 +103,7 @@
 - [ ] If a new CR or sub-resource is added, the bundled `config/components/rbac/role.yaml` change uses the minimum verbs needed. No wildcard verbs or resources.
 - [ ] New webhooks register with `failurePolicy: Fail` unless there's a documented reason for `Ignore`.
 - [ ] Any read of a `Secret` is via `resourceNames`, not a blanket verb on `secrets`.
-- [ ] [[multikueue]] kubeconfigs: never logged, never echoed in status, never with `insecure-skip-tls-verify: true`.
+- [ ] [multikueue](multikueue.md) kubeconfigs: never logged, never echoed in status, never with `insecure-skip-tls-verify: true`.
 
 ### Nil-safety and crash resistance
 
@@ -47,7 +113,7 @@
 
 ### Guard coverage and identity (added 2026-09-29)
 
-- [ ] Any cluster-scoped object created from a namespaced object includes the namespace or UID in its name; a name collision cannot overwrite another tenant's object ([[security-authn-authz]]).
+- [ ] Any cluster-scoped object created from a namespaced object includes the namespace or UID in its name; a name collision cannot overwrite another tenant's object ([security-authn-authz](security-authn-authz.md)).
 - [ ] Every path to a protected operation applies the same check: each integration adapter, each selector operator (`In`, `NotIn`, `!=`), each RPC kind. Negated and sibling forms have tests.
 - [ ] `ValidateUpdate(old, new)` validates `new`; a test with a valid old and invalid new value exists for each new field. Copy-pasted validators read the intended field.
 - [ ] Webhook rules name the exact plural resource and subresource; an integration test proves the webhook fires.
@@ -62,7 +128,7 @@
 
 ### Update path, credentials and defaults (added 2026-10-21)
 
-- [ ] Each `ValidateCreate` check on a queue, priority, prebuilt-workload or pod-group field has a `ValidateUpdate` twin, and "is this job managed?" on update considers the old object as well as the new one (CVE-2026-92393; Kueue #13293) ([[security-authn-authz]]).
+- [ ] Each `ValidateCreate` check on a queue, priority, prebuilt-workload or pod-group field has a `ValidateUpdate` twin, and "is this job managed?" on update considers the old object as well as the new one (CVE-2026-92393; Kueue #13293) ([security-authn-authz](security-authn-authz.md)).
 - [ ] Any new credential source (kubeconfig, ClusterProfile, token) is validated like MultiKueue's `validateKubeconfig`: no exec plugins, auth providers, token or CA file paths, basic auth, or `insecure-skip-tls-verify` (CVE-2026-101919).
 - [ ] A missing or unsupported credential configuration is an error. Nothing falls back to `rest.InClusterConfig()` (CVE-2026-106487).
 - [ ] Defaulting and multi-phase setup never overwrite a security-relevant value set earlier. A test asserts the final effective configuration (CVE-2026-26287).
@@ -93,15 +159,15 @@
 - [ ] No `replace` directive in `go.mod` without a tracked issue and target removal version.
 - [ ] No `curl | sh` in any added script or Dockerfile.
 - [ ] CI workflow additions pin actions to a SHA.
-- [ ] A workflow that runs repository code with a write token uses `pull_request` (not `pull_request_target`), keeps actor/author checks, and never serves forks (Kueue pr-17736; see [[security-supply-chain#CI workflows that write to PR branches (2026-10)]]).
+- [ ] A workflow that runs repository code with a write token uses `pull_request` (not `pull_request_target`), keeps actor/author checks, and never serves forks (Kueue pr-17736; see [security-supply-chain: CI workflows that write to PR branches (2026-10)](security-supply-chain.md#ci-workflows-that-write-to-pr-branches-2026-10)).
 
 ## Kueue-specific guardrails
 
 These are not in the CVE corpus mitigation text but follow from Kueue's design:
 
 1. **Status updates are at-least-once.** A bug that publishes secret-bearing data into status leaks every retry. Audit *before* you write to `.status`.
-2. **The scheduler cache is per-cycle.** A panic in cache construction wedges the entire scheduling loop. The [[scheduler-internals|6-phase cycle]] should fail closed on a single bad object, not abort the whole snapshot. This is also a [[reviewer-gabesaba|gabesaba]] concern in [[code-quality]].
-3. **Feature gates open new attack surface.** A feature gated to alpha should have its security-relevant assumptions documented. The [[feature-gates|feature-gate lifecycle]] doesn't currently require this; treat it as best practice.
+2. **The scheduler cache is per-cycle.** A panic in cache construction wedges the entire scheduling loop. The [6-phase cycle](scheduler-internals.md) should fail closed on a single bad object, not abort the whole snapshot. This is also a [gabesaba](reviewer-gabesaba.md) concern in [code-quality](code-quality.md).
+3. **Feature gates open new attack surface.** A feature gated to alpha should have its security-relevant assumptions documented. The [feature-gate lifecycle](feature-gates.md) doesn't currently require this; treat it as best practice.
 4. **Integrations import third-party SDKs.** Each adapter in `pkg/controller/jobs/<framework>/` brings the framework's CRD types. Audit when those types contain credential-like fields (`RayCluster` head-node secret refs, `SparkApplication` driver env).
 5. **The `kueue.x-k8s.io/` annotation namespace is reserved.** Anything reading or writing annotations should be specific about which keys it touches. Generic loops over `obj.Annotations` are a footgun.
 
@@ -126,7 +192,7 @@ grep -nE "verbs:\s*\['\*'\]|resources:\s*\['\*'\]" config/components/rbac/role.y
 grep -n 'failurePolicy' config/components/webhook/manifests.yaml
 ```
 
-These complement the [[testing|test pyramid]] — they don't replace integration tests but catch the patterns no test will exercise.
+These complement the [test pyramid](testing.md) — they don't replace integration tests but catch the patterns no test will exercise.
 
 ## When in doubt
 
@@ -153,11 +219,11 @@ Add these to the pre-flight list above.
 
 ## Related pages
 
-- [[security]]
-- [[security-code-patterns]]
-- [[security-denial-of-service]]
-- [[security-authn-authz]]
-- [[security-information-disclosure]]
-- [[security-injection-and-input-validation]]
-- [[security-supply-chain]]
-- [[code-quality]]
+- [security](security.md)
+- [security-code-patterns](security-code-patterns.md)
+- [security-denial-of-service](security-denial-of-service.md)
+- [security-authn-authz](security-authn-authz.md)
+- [security-information-disclosure](security-information-disclosure.md)
+- [security-injection-and-input-validation](security-injection-and-input-validation.md)
+- [security-supply-chain](security-supply-chain.md)
+- [code-quality](code-quality.md)

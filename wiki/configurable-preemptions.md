@@ -1,24 +1,111 @@
-# Configurable preemptions (PreemptionConfig)
-
-**Summary**: `PreemptionConfig` (KEP-13396, `kueue.x-k8s.io/v1alpha1`, cluster-scoped) lets an administrator declare extra preemption rules with triggers and candidate selectors; a [[cluster-queue]] opts in through an annotation. **Alpha, feature gate `ConfigurablePreemptions`, off by default, new in v0.20.** Rules add *fallback candidates* on top of the classical and fair-sharing algorithms; they never replace them.
-
-**Sources**: pr-15889.md, pr-15913.md, pr-15992.md, pr-16062.md, pr-16124.md, pr-16130.md, pr-16139.md, pr-16202.md, pr-16208.md, pr-16269.md, pr-16324.md, issue-15892.md, issue-15893.md, issue-16295.md, raw/kueue/apis/kueue/v1alpha1/preemptionconfig_types.go, raw/kueue/pkg/scheduler/preemption/config/, raw/kueue/keps/13396-configurable-preemptions/README.md, pr-16374.md, pr-16390.md, pr-16598.md, pr-17091.md, pr-16695.md, pr-16343.md, pr-17216.md, pr-17128.md, pr-16684.md, pr-17019.md, pr-17746.md, raw/kueue/pkg/scheduler/preemption/config/filters/priority_filters.go, raw/kueue/pkg/scheduler/preemption/config/filters/factory.go, raw/kueue/pkg/scheduler/preemption/config/evaluator.go, pr-18271.md, pr-19011.md, pr-17600.md, pr-19673.md, pr-19686.md
-
-**Last updated**: 2026-12-01
-
 ---
+type: Feature
+title: Configurable preemptions (PreemptionConfig)
+description: "`PreemptionConfig` (KEP-13396, `kueue.x-k8s.io/v1alpha1`, cluster-scoped) lets an administrator declare extra preemption rules with triggers and candidate selectors; a cluster-queue opts in through an annotation. **Alpha, feature gate `ConfigurablePreemptions`, off by default, new in v0.20.** Rules add *fallback candidates* on top of the classical and fair-sharing algorithms; they never replace them."
+tags: [admission-and-scheduling]
+sources:
+  - id: pr-15889
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15889
+  - id: pr-15913
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15913
+  - id: pr-15992
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15992
+  - id: pr-16062
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16062
+  - id: pr-16124
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16124
+  - id: pr-16130
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16130
+  - id: pr-16139
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16139
+  - id: pr-16202
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16202
+  - id: pr-16208
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16208
+  - id: pr-16269
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16269
+  - id: pr-16324
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16324
+  - id: issue-15892
+    resource: https://github.com/kubernetes-sigs/kueue/issues/15892
+  - id: issue-15893
+    resource: https://github.com/kubernetes-sigs/kueue/issues/15893
+  - id: issue-16295
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16295
+  - id: apis-kueue-v1alpha1-preemptionconfig_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1alpha1/preemptionconfig_types.go
+  - id: pkg-scheduler-preemption-config
+    resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config
+  - id: keps-13396-configurable-preemptions-README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/13396-configurable-preemptions/README.md
+  - id: pr-16374
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16374
+  - id: pr-16390
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16390
+  - id: pr-16598
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16598
+  - id: pr-17091
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17091
+  - id: pr-16695
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16695
+  - id: pr-16343
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16343
+  - id: pr-17216
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17216
+  - id: pr-17128
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17128
+  - id: pr-16684
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16684
+  - id: pr-17019
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17019
+  - id: pr-17746
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17746
+  - id: pkg-scheduler-preemption-config-filters-priority_filters.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/priority_filters.go
+  - id: pkg-scheduler-preemption-config-filters-factory.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/factory.go
+  - id: pkg-scheduler-preemption-config-evaluator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/evaluator.go
+  - id: pr-18271
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18271
+  - id: pr-19011
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19011
+  - id: pr-17600
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17600
+  - id: pr-19673
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19673
+  - id: pr-19686
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19686
+  - id: pkg-cache-scheduler-clusterqueue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/clusterqueue.go
+  - id: pkg-scheduler-preemption-preemption.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go
+  - id: pkg-scheduler-preemption-config-filters-numeric_label_filters.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/numeric_label_filters.go
+  - id: pkg-scheduler-flavorassigner-flavorassigner.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go
+  - id: issue-16147
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16147
+  - id: pkg-cache-scheduler-snapshot.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/snapshot.go
+  - id: pkg-scheduler-preemption-fair_strategy.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fair_strategy.go
+generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+---
+
+# Configurable preemptions (PreemptionConfig)
 
 ## Stage and gate
 
-- `ConfigurablePreemptions`: Alpha, default `false`, since 0.20. It has no gate dependency on `TopologyAwareScheduling`; a topology trigger used without TAS is meant to be an error on the trigger, not a gate dependency (source: pr-15889.md).
-- The gate was first added as a no-op (source: pr-15889.md), then the API (pr-15913), evaluator (pr-16062), selector filters (pr-16139), scheduler integration (pr-16130), eviction reasons (pr-16208) and RBAC (pr-15992, pr-16202) merged as separate PRs.
+- `ConfigurablePreemptions`: Alpha, default `false`, since 0.20. It has no gate dependency on `TopologyAwareScheduling`; a topology trigger used without TAS is meant to be an error on the trigger, not a gate dependency[^pr-15889].
+- The gate was first added as a no-op[^pr-15889], then the API (pr-15913), evaluator (pr-16062), selector filters (pr-16139), scheduler integration (pr-16130), eviction reasons (pr-16208) and RBAC (pr-15992, pr-16202) merged as separate PRs.
 - Beta graduation is tracked in issue-15892.md. Planned for Beta: a real `ClusterQueue` field instead of the annotation, and making configurable preemption **exclusive** with classical/fair-sharing preemption so the merge code can be deleted (issue-15893.md, the `TODO(#15893)` markers in `flavorassigner.go` and `fair_strategy.go`).
 
 ## Opting a ClusterQueue in
 
-In Alpha the link is an **annotation on the ClusterQueue**: `kueue.x-k8s.io/preemption-config-name: <PreemptionConfig name>` (`PreemptionConfigNameAnnotation`, to be removed when it becomes a field in Beta) (source: pr-15913.md). The cache reads it only when the gate is on and stores it as `ClusterQueueSnapshot.PreemptionConfigName`; ClusterQueue labels are also copied into the snapshot only when the gate is on, to avoid clone overhead otherwise (source: pr-16139.md, raw/kueue/pkg/cache/scheduler/clusterqueue.go).
+In Alpha the link is an **annotation on the ClusterQueue**: `kueue.x-k8s.io/preemption-config-name: <PreemptionConfig name>` (`PreemptionConfigNameAnnotation`, to be removed when it becomes a field in Beta)[^pr-15913]. The cache reads it only when the gate is on and stores it as `ClusterQueueSnapshot.PreemptionConfigName`; ClusterQueue labels are also copied into the snapshot only when the gate is on, to avoid clone overhead otherwise[^pr-16139][^pkg-cache-scheduler-clusterqueue.go].
 
-The `PreemptionConfig` is read with a client `Get` **once per preemption attempt** (`Preemptor.newConfigurableEvaluator` → `NewEvaluatorForPreemptionConfig`); if the gate is off, the annotation is absent, or the object cannot be read, the evaluator is `nil` and the classical/fair-sharing behaviour is untouched (source: raw/kueue/pkg/scheduler/preemption/config/evaluator.go, raw/kueue/pkg/scheduler/preemption/preemption.go).
+The `PreemptionConfig` is read with a client `Get` **once per preemption attempt** (`Preemptor.newConfigurableEvaluator` → `NewEvaluatorForPreemptionConfig`); if the gate is off, the annotation is absent, or the object cannot be read, the evaluator is `nil` and the classical/fair-sharing behaviour is untouched[^pkg-scheduler-preemption-config-evaluator.go][^pkg-scheduler-preemption-preemption.go].
 
 ## API shape (v1alpha1)
 
@@ -37,22 +124,22 @@ Each candidate selector (`PreemptionConfigPreemptionCandidateSelector`):
 - `clusterQueueSelector`: label selector on candidate ClusterQueues.
 - `labelSelector`: label selector on candidate Workloads.
 - `numericLabels[]` (max 32, AND-ed): `key`, optional `fallbackValue` (int32), optional `comparison`, `minValue`, `maxValue`.
-- `priority`: `mode` (`Base` = `spec.priority`; `Boosted` = effective priority including [[preemption-cost]] boost) and `comparison` against the preemptor.
+- `priority`: `mode` (`Base` = `spec.priority`; `Boosted` = effective priority including [preemption-cost](preemption-cost.md) boost) and `comparison` against the preemptor.
 - `priorityClassSelector` (main, v0.21 dev, pr-16684): priority-class selector on candidates, see below.
 
 `comparison` values are `LessThan`, `GreaterThan`, `LessThanOrEqual`, `GreaterThanOrEqual`, always "candidate value compared with preemptor value".
 
-Numeric-label semantics worth remembering (source: raw/kueue/pkg/scheduler/preemption/config/filters/numeric_label_filters.go):
+Numeric-label semantics worth remembering[^pkg-scheduler-preemption-config-filters-numeric_label_filters.go]:
 
 - Labels are parsed as int32 base 10. A missing or unparsable label uses `fallbackValue`; **without a fallback the candidate is excluded**. Kubernetes label values cannot start with `-`, so a negative `fallbackValue` is how you make unlabeled workloads compare smaller than every labeled one.
 - If the *preemptor* lacks the label and there is no fallback, a `comparison` matches no candidate. This is logged at V(2) on v0.20.x releases; on main pr-17746 moved it to V(4), with a parse failure at V(5) and an unsupported comparison at V(1) (backports pending the next patch).
 - Labels are not copied from the job to the Workload automatically; add them to the Kueue configuration's label-copy list first.
 - With none of `comparison`/`minValue`/`maxValue`, the constraint only requires the key to exist with a valid integer.
-- A CEL rule rejects `minValue > maxValue` ("minValue must be less than or equal to maxValue"); `minValue`/`maxValue` are `>= 0` (source: pr-16124.md). This validation is done by the API server (CRD), not a webhook.
+- A CEL rule rejects `minValue > maxValue` ("minValue must be less than or equal to maxValue"); `minValue`/`maxValue` are `>= 0`[^pr-16124]. This validation is done by the API server (CRD), not a webhook.
 
 ## Priority-class selectors (`PreemptionConfigPriorityClassSelector`, pr-16684)
 
-Merged on main 2026-10-27 (release note: "ConfigurablePreemptions: Added `preemptorPriorityClassSelector` and `priorityClassSelector` (`sourceRef` and `nameExpressions`) to `PreemptionConfig`..."), still behind `ConfigurablePreemptions` (Alpha, off). It has no backport, so it is not in v0.20.x. The KEP text was moved from `FUTURE_WORK.md` into the KEP README by pr-17019 (docs only, release note NONE). That PR describes both selectors as top-level on the rule, but in the API `priorityClassSelector` is on each candidate selector (source: pr-16684.md, pr-17019.md, raw/kueue/apis/kueue/v1alpha1/preemptionconfig_types.go).
+Merged on main 2026-10-27 (release note: "ConfigurablePreemptions: Added `preemptorPriorityClassSelector` and `priorityClassSelector` (`sourceRef` and `nameExpressions`) to `PreemptionConfig`..."), still behind `ConfigurablePreemptions` (Alpha, off). It has no backport, so it is not in v0.20.x. The KEP text was moved from `FUTURE_WORK.md` into the KEP README by pr-17019 (docs only, release note NONE). That PR describes both selectors as top-level on the rule, but in the API `priorityClassSelector` is on each candidate selector[^pr-16684][^pr-17019][^apis-kueue-v1alpha1-preemptionconfig_types.go].
 
 Both selectors match `Workload.spec.priorityClassRef`, which Kueue fills for WorkloadPriorityClass and Pod PriorityClass alike, so no `labelKeysToCopy` entry is needed:
 
@@ -60,7 +147,7 @@ Both selectors match `Workload.spec.priorityClassRef`, which Kueue fills for Wor
 - `nameExpressions` (optional, 1-16, atomic, AND-ed): `operator` `In` / `NotIn`, and `values` (1-16 names, a set, DNS-subdomain pattern). `In` requires `priorityClassRef.name` to be in `values`, so a Workload **without** a priority class never matches. `NotIn` requires it not to be in `values`, so a Workload without a priority class **always** matches.
 - `sourceRef` and `nameExpressions` are AND-ed. A selector with neither is treated as absent (`isEmptyPriorityClassSelector`, no filter built). A defaulted class (for example a `default` WorkloadPriorityClass under `WorkloadPriorityClassDefaulting`, or a `globalDefault` Pod PriorityClass) can be named in `nameExpressions` to match Workloads that did not set a class explicitly.
 
-Code: `filters.NewPriorityClassFilter` builds a `WorkloadFilter` for candidates (`buildPriorityClassFilter` in `factory.go`). An unsupported operator yields a `FilterBuildError` with reason `ReasonUnsupportedOperator` (`FilterPriorityClassSelector`), handled by the fail-fast path below. For the preemptor, `matchesPreemptor` first checks `preemptorSelector` and then `workloadMatchesPriorityClassSelector`, whose build errors are reported as `FilterPreemptorPriorityClassSelector` (source: raw/kueue/pkg/scheduler/preemption/config/filters/priority_filters.go, raw/kueue/pkg/scheduler/preemption/config/filters/factory.go, raw/kueue/pkg/scheduler/preemption/config/evaluator.go).
+Code: `filters.NewPriorityClassFilter` builds a `WorkloadFilter` for candidates (`buildPriorityClassFilter` in `factory.go`). An unsupported operator yields a `FilterBuildError` with reason `ReasonUnsupportedOperator` (`FilterPriorityClassSelector`), handled by the fail-fast path below. For the preemptor, `matchesPreemptor` first checks `preemptorSelector` and then `workloadMatchesPriorityClassSelector`, whose build errors are reported as `FilterPreemptorPriorityClassSelector`[^pkg-scheduler-preemption-config-filters-priority_filters.go][^pkg-scheduler-preemption-config-filters-factory.go][^pkg-scheduler-preemption-config-evaluator.go].
 
 ```yaml
 rules:
@@ -77,11 +164,11 @@ rules:
 
 ## Triggers and the evaluation order
 
-`PreemptionEvaluator.FindCandidates` yields candidates lazily in this order (source: raw/kueue/pkg/scheduler/preemption/config/evaluator.go):
+`PreemptionEvaluator.FindCandidates` yields candidates lazily in this order[^pkg-scheduler-preemption-config-evaluator.go]:
 
 1. **`Always`** rules: contribute unconditionally. Together with the CQ's own `spec.preemption` policy they form the *baseline*.
 2. **`InsufficientQuota`** rules: only if `workloadQuotaFits()` is still false after the baseline candidates were removed from the snapshot.
-3. **`QuotaFeasibleAndInsufficientTopology`** rules: only if quota now fits but the workload still does not fit, i.e. topology is what blocks it (see [[topology-aware-scheduling]]).
+3. **`QuotaFeasibleAndInsufficientTopology`** rules: only if quota now fits but the workload still does not fit, i.e. topology is what blocks it (see [topology-aware-scheduling](topology-aware-scheduling.md)).
 
 Candidates are deduplicated by Workload UID across rules and selectors of a trigger; the candidate remembers every `rule -> selector indexes` that selected it (used in the message). Each candidate must be **still admitted in the snapshot** and must **use a flavor/resource that needs preemption** (`classical.WorkloadUsesResources`). Ordering within a trigger uses the same `CandidatesOrdering` as classical preemption (priority, admission time, AFS usage). `HasRules()`/`hasConditionalRules()` inspect only the config so the expensive fit checks are skipped when no conditional rule exists.
 
@@ -90,8 +177,8 @@ Candidates are deduplicated by Workload UID across rules and selectors of a trig
 - **Classical** (`classicalPreemptionStrategy`): after the classical candidate iterator is exhausted (`cont == true`), the evaluator is run for each `allowBorrowing` attempt.
 - **Fair sharing** (`fairPreemptionStrategy`): run after both fair-sharing strategies fail and the simulation was reverted; `noCandidates()` does not short-circuit when the config has any rule.
 - The shared `getTargets` loop still applies: yielded candidates are removed from the snapshot, `workloadFits` (quota **and** topology) is checked after each, then `fillBackWorkloads` re-adds candidates that turned out unnecessary.
-- **KEP aligned with the code (pr-17128, docs only, merged 2026-10-16).** KEP-13396 used to say classical/fair-sharing and `PreemptionConfig` candidates are "gathered into two separate sets, merged, deduplicated, and ordered". The actual Alpha order is sequential: (1) the classical or fair-sharing algorithm yields its candidates first, unchanged; (2) only if the preemptor still does not fit, rules are evaluated tier by tier (`Always`, `InsufficientQuota`, `QuotaFeasibleAndInsufficientTopology`), deduplicated and ordered within each tier; (3) a Workload already yielded is never selected again, because each yielded candidate is removed from the snapshot; (4) classical preemption appends configurable candidates at the end of each borrowing / non-borrowing attempt, fair sharing after all its strategies; (5) reverse-order fill-back runs over the combined sequence. Beta parity is to be defined against this behaviour (source: pr-17128.md).
-- **Flavor assignment**: `canPreemptWhileBorrowing()` returns true whenever the gate is on and the CQ references a PreemptionConfig, so `FlavorAssigner` can enter `Preempt` mode even if the CQ would borrow afterwards and the classical policies (`borrowWithinCohort: Never`) would forbid it. Whether any rule fires is decided later by the preemption algorithm (source: raw/kueue/pkg/scheduler/flavorassigner/flavorassigner.go). This widening is scheduled for removal (issue-15893.md).
+- **KEP aligned with the code (pr-17128, docs only, merged 2026-10-16).** KEP-13396 used to say classical/fair-sharing and `PreemptionConfig` candidates are "gathered into two separate sets, merged, deduplicated, and ordered". The actual Alpha order is sequential: (1) the classical or fair-sharing algorithm yields its candidates first, unchanged; (2) only if the preemptor still does not fit, rules are evaluated tier by tier (`Always`, `InsufficientQuota`, `QuotaFeasibleAndInsufficientTopology`), deduplicated and ordered within each tier; (3) a Workload already yielded is never selected again, because each yielded candidate is removed from the snapshot; (4) classical preemption appends configurable candidates at the end of each borrowing / non-borrowing attempt, fair sharing after all its strategies; (5) reverse-order fill-back runs over the combined sequence. Beta parity is to be defined against this behaviour[^pr-17128].
+- **Flavor assignment**: `canPreemptWhileBorrowing()` returns true whenever the gate is on and the CQ references a PreemptionConfig, so `FlavorAssigner` can enter `Preempt` mode even if the CQ would borrow afterwards and the classical policies (`borrowWithinCohort: Never`) would forbid it. Whether any rule fires is decided later by the preemption algorithm[^pkg-scheduler-flavorassigner-flavorassigner.go]. This widening is scheduled for removal (issue-15893.md).
 
 ## Eviction reasons and observability (pr-16208, pr-16324)
 
@@ -100,24 +187,24 @@ A Workload preempted by a rule gets:
 - `Evicted` condition reason `Preempted` (unchanged, so requeue logic keeps working).
 - `Preempted` condition reason **`ConfigurablePreemption`** (`kueue.ConfigurablePreemptionReason`), alongside `InClusterQueue`, `InCohortReclamation`, `InCohortFairSharing`, `InCohortReclaimWhileBorrowing`.
 - Message `Preempted by <ns/name> because of preemption config <config> rule <rule>/<selectorIdx>[,<idx>...]` (multiple rules joined with `; `).
-- `status.schedulingStats.evictions[]` entry with `reason: Preempted` and **`underlyingCause` = the PreemptionConfig name**; `count` increments per preemption. The KEP originally said `reason: ConfigurablePreemption`; it was corrected to match the implementation (source: issue-16295.md, pr-16324.md).
-- The preemption metrics use the target's reason string, so the `ConfigurablePreemption` reason appears as a label value ([[metrics]]).
+- `status.schedulingStats.evictions[]` entry with `reason: Preempted` and **`underlyingCause` = the PreemptionConfig name**; `count` increments per preemption. The KEP originally said `reason: ConfigurablePreemption`; it was corrected to match the implementation[^issue-16295][^pr-16324].
+- The preemption metrics use the target's reason string, so the `ConfigurablePreemption` reason appears as a label value ([metrics](metrics.md)).
 
 If `ConfigurablePreemptionReasonData` is nil the code falls back to the generic message. Since pr-17746 (main) this is logged as a V(1) info, `Configurable preemption reason data is missing; using default message`, instead of an error, because it means a broken invariant with a safe fallback.
 
 ## Error handling for bad rules (pr-16269)
 
-Candidate-filter compilation used to return a `rejectAll` boolean and silently skip the selector. Now `NewCandidateFilters` returns typed `FilterBuildError`s (unsupported scope, invalid label selector, unsupported comparison or priority mode) and `PreemptionEvaluator.Candidates` **fails fast**: any build error for a matching rule makes that trigger return no candidates and logs the errors, consistent with an invalid `preemptorSelector` (source: pr-16269.md, issue-16147.md). Because the API has enums, this only triggers for objects that bypassed CRD validation.
+Candidate-filter compilation used to return a `rejectAll` boolean and silently skip the selector. Now `NewCandidateFilters` returns typed `FilterBuildError`s (unsupported scope, invalid label selector, unsupported comparison or priority mode) and `PreemptionEvaluator.Candidates` **fails fast**: any build error for a matching rule makes that trigger return no candidates and logs the errors, consistent with an invalid `preemptorSelector`[^pr-16269][^issue-16147]. Because the API has enums, this only triggers for objects that bypassed CRD validation.
 
-**Build errors now stop the whole evaluation (pr-16374, main 2026-09-30, release note NONE).** `orderedCandidates` still logged the error but returned `nil` candidates, so its caller could read a broken `Always` rule as "no Workloads matched" and go on to evaluate the `InsufficientQuota` / topology triggers under that wrong baseline. The error is now propagated and the configurable-preemption evaluation for that attempt stops. Example that reaches it: a `labelSelector.matchExpressions` entry with `operator: In` and `values: []`, which is detected only when the filter is built (source: pr-16374.md). pr-16390 only clarified the related tests (fixes issue-16386).
+**Build errors now stop the whole evaluation (pr-16374, main 2026-09-30, release note NONE).** `orderedCandidates` still logged the error but returned `nil` candidates, so its caller could read a broken `Always` rule as "no Workloads matched" and go on to evaluate the `InsufficientQuota` / topology triggers under that wrong baseline. The error is now propagated and the configurable-preemption evaluation for that attempt stops. Example that reaches it: a `labelSelector.matchExpressions` entry with `operator: In` and `values: []`, which is detected only when the filter is built[^pr-16374]. pr-16390 only clarified the related tests (fixes issue-16386).
 
 ## RBAC
 
-`PreemptionConfig` is cluster-scoped, so `preemptionconfig-editor-role` and `preemptionconfig-viewer-role` ClusterRoles aggregate into `kueue-batch-admin-role` (viewer also into the built-in `admin`), and carry no `batch-user` label (source: pr-15992.md). pr-16202 added the manager RBAC found missing on manual verification. The same wave added roles for `AdmissionCheck`, `MultiKueueCluster`, `MultiKueueConfig`, `ProvisioningRequestConfig`, `WorkloadPriorityClass` (pr-16028, fixes issue-15890) and `AppWrapper` (pr-16096), and `hack/testing/rbac/verify.sh` in `make verify` now fails when a manager resource lacks an editor and viewer role (pr-16240). `/status` get rules exist only for CRDs with a status subresource.
+`PreemptionConfig` is cluster-scoped, so `preemptionconfig-editor-role` and `preemptionconfig-viewer-role` ClusterRoles aggregate into `kueue-batch-admin-role` (viewer also into the built-in `admin`), and carry no `batch-user` label[^pr-15992]. pr-16202 added the manager RBAC found missing on manual verification. The same wave added roles for `AdmissionCheck`, `MultiKueueCluster`, `MultiKueueConfig`, `ProvisioningRequestConfig`, `WorkloadPriorityClass` (pr-16028, fixes issue-15890) and `AppWrapper` (pr-16096), and `hack/testing/rbac/verify.sh` in `make verify` now fails when a manager resource lacks an editor and viewer role (pr-16240). `/status` get rules exist only for CRDs with a status subresource.
 
 ## Topology trigger also selects Workloads of overlapping TAS flavors (pr-16695)
 
-With `TASHandleOverlappingFlavors`, TAS flavors whose lowest level is `kubernetes.io/hostname` count each other's usage on shared nodes, but candidate selection required the exact `{flavor, resource}` pair needing preemption, so a `QuotaFeasibleAndInsufficientTopology` rule could never evict a Workload of *another* flavor sitting on the nodes the preemptor needs. Now, for every trigger, a candidate also qualifies if `Snapshot.UsesTASNodesOf` reports that it holds TAS capacity, on a hostname-leaf flavor, on nodes of a flavor needing preemption (no resource-name match) (source: raw/kueue/pkg/scheduler/preemption/config/evaluator.go, raw/kueue/pkg/cache/scheduler/snapshot.go). The PR description's topology-trigger-only `UsesOverlappingTASCapacity` design was changed in review. The removal simulation and minimality pass are unchanged. Fixes issue-16141; backport pr-16919 (0.20) (source: pr-16695.md). TAS side: [[topology-aware-scheduling]].
+With `TASHandleOverlappingFlavors`, TAS flavors whose lowest level is `kubernetes.io/hostname` count each other's usage on shared nodes, but candidate selection required the exact `{flavor, resource}` pair needing preemption, so a `QuotaFeasibleAndInsufficientTopology` rule could never evict a Workload of *another* flavor sitting on the nodes the preemptor needs. Now, for every trigger, a candidate also qualifies if `Snapshot.UsesTASNodesOf` reports that it holds TAS capacity, on a hostname-leaf flavor, on nodes of a flavor needing preemption (no resource-name match)[^pkg-scheduler-preemption-config-evaluator.go][^pkg-cache-scheduler-snapshot.go]. The PR description's topology-trigger-only `UsesOverlappingTASCapacity` design was changed in review. The removal simulation and minimality pass are unchanged. Fixes issue-16141; backport pr-16919 (0.20)[^pr-16695]. TAS side: [topology-aware-scheduling](topology-aware-scheduling.md).
 
 ## Internal API cleanups
 
@@ -126,7 +213,7 @@ With `TASHandleOverlappingFlavors`, TAS flavors whose lowest level is `kubernete
 
 ## Interaction with fair-sharing final-target verification
 
-Targets with reason `ConfigurablePreemption` are exempt from the `FairSharingVerifyFinalTargets` check that fair sharing applies after fill-back ([[fair-sharing#Final-target verification stops the "own-workload" preemption loop (`FairSharingVerifyFinalTargets`)]]) (source: raw/kueue/pkg/scheduler/preemption/fair_strategy.go).
+Targets with reason `ConfigurablePreemption` are exempt from the `FairSharingVerifyFinalTargets` check that fair sharing applies after fill-back ([fair-sharing: Final-target verification stops the "own-workload" preemption loop (`FairSharingVerifyFinalTargets`)](fair-sharing.md#final-target-verification-stops-the-own-workload-preemption-loop-fairsharingverifyfinaltargets))[^pkg-scheduler-preemption-fair_strategy.go].
 
 ## Open follow-ups (not shipped)
 
@@ -138,11 +225,11 @@ Part 1 of the time-based-filter work (issue-13396): plumbing so a Workload is re
 
 - Within one `CandidateSelector`, `matchesWorkload` evaluates static `WLFilters` first, then takes the *latest* retry time across failing `WLTimeFilters` (all filters in a selector must hold simultaneously). Candidates already matched by another selector of the same trigger are ignored; `cmputil.EarliestTime` keeps the earliest across remaining candidates.
 - The retry time is recorded only when all strategies are exhausted without the caller stopping early, so a successful preemption leaves no stale timestamp; covers oracle flavor probes, `nativePlanner` and `wasPlanner`.
-- The delay is `max(delay, batchPeriod)` (source: pr-18271.md).
+- The delay is `max(delay, batchPeriod)`[^pr-18271].
 
 ## Retry inadmissible Workloads when a PreemptionConfig changes (pr-19011)
 
-A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`); label- and annotation-only updates are ignored. It only touches in-memory queues, so it runs on every replica (`NeedLeaderElection: false`) (source: pr-19011.md).
+A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`); label- and annotation-only updates are ignored. It only touches in-memory queues, so it runs on every replica (`NeedLeaderElection: false`)[^pr-19011].
 
 ## Time constraints (`timeConstraints`, Alpha, v0.21 development; pr-17600, pr-19673, docs pr-19686)
 
@@ -153,7 +240,7 @@ A candidate selector can carry `timeConstraints` with `execution` and/or `sinceC
 - Protection applies **only** to candidates selected by a config that sets `timeConstraints`. A peer ClusterQueue's rule with `scope: AnyClusterQueue` and no constraints can still pick a protected Workload, and `reclaimWithinCohort: Never` or `borrowWithinCohort.policy: Never` on the peer does not block that path. To protect across queues, every rule that can select the Workload must set the same constraints. To keep classical preemption from bypassing them, also set `spec.preemption.withinClusterQueue: Never` on the protected queue.
 - When time constraints (or exhausted `PreemptionLimit` windows) are the only thing blocking candidates, the scheduler computes the earliest `retryAt` across all evaluated flavors and skipped candidates and requeues the Workload then.
 
-The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `PreemptionConfig` candidates are appended tier by tier (`Always`, then `InsufficientQuota`, then `QuotaFeasibleAndInsufficientTopology`) **after** classical/fair-sharing candidates, not merged with them. `PreemptionLimit` (`ConfigurablePreemptionLimits`) was still being wired on main and is not described here (source: pr-19673.md, pr-19686.md).
+The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `PreemptionConfig` candidates are appended tier by tier (`Always`, then `InsufficientQuota`, then `QuotaFeasibleAndInsufficientTopology`) **after** classical/fair-sharing candidates, not merged with them. `PreemptionLimit` (`ConfigurablePreemptionLimits`) was still being wired on main and is not described here[^pr-19673][^pr-19686].
 
 ## `PreemptionLimit` wiring on main (Alpha, `ConfigurablePreemptionLimits`, off)
 
@@ -166,9 +253,38 @@ The runtime pieces merged on 2026-11-25..27 (KEP #16925; source: pr-19756.md, pr
 
 ## Related pages
 
-- [[preemption]] — classical triggers this feature extends.
-- [[fair-sharing]] — the other algorithm that merges configurable candidates.
-- [[preemption-cost]] — `Boosted` priority mode.
-- [[cluster-queue]] — the annotation lives here.
-- [[feature-gates]]
-- [[topology-aware-scheduling]] — `QuotaFeasibleAndInsufficientTopology`.
+- [preemption](preemption.md) — classical triggers this feature extends.
+- [fair-sharing](fair-sharing.md) — the other algorithm that merges configurable candidates.
+- [preemption-cost](preemption-cost.md) — `Boosted` priority mode.
+- [cluster-queue](cluster-queue.md) — the annotation lives here.
+- [feature-gates](feature-gates.md)
+- [topology-aware-scheduling](topology-aware-scheduling.md) — `QuotaFeasibleAndInsufficientTopology`.
+
+[^pr-15889]: [PR #15889](https://github.com/kubernetes-sigs/kueue/pull/15889)
+[^pr-15913]: [PR #15913](https://github.com/kubernetes-sigs/kueue/pull/15913)
+[^pr-16139]: [PR #16139](https://github.com/kubernetes-sigs/kueue/pull/16139)
+[^pkg-cache-scheduler-clusterqueue.go]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/clusterqueue.go)
+[^pkg-scheduler-preemption-config-evaluator.go]: [`pkg/scheduler/preemption/config/evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/evaluator.go)
+[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go)
+[^pkg-scheduler-preemption-config-filters-numeric_label_filters.go]: [`pkg/scheduler/preemption/config/filters/numeric_label_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/numeric_label_filters.go)
+[^pr-16124]: [PR #16124](https://github.com/kubernetes-sigs/kueue/pull/16124)
+[^pr-16684]: [PR #16684](https://github.com/kubernetes-sigs/kueue/pull/16684)
+[^pr-17019]: [PR #17019](https://github.com/kubernetes-sigs/kueue/pull/17019)
+[^apis-kueue-v1alpha1-preemptionconfig_types.go]: [`apis/kueue/v1alpha1/preemptionconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1alpha1/preemptionconfig_types.go)
+[^pkg-scheduler-preemption-config-filters-priority_filters.go]: [`pkg/scheduler/preemption/config/filters/priority_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/priority_filters.go)
+[^pkg-scheduler-preemption-config-filters-factory.go]: [`pkg/scheduler/preemption/config/filters/factory.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/factory.go)
+[^pr-17128]: [PR #17128](https://github.com/kubernetes-sigs/kueue/pull/17128)
+[^pkg-scheduler-flavorassigner-flavorassigner.go]: [`pkg/scheduler/flavorassigner/flavorassigner.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go)
+[^issue-16295]: [issue #16295](https://github.com/kubernetes-sigs/kueue/issues/16295)
+[^pr-16324]: [PR #16324](https://github.com/kubernetes-sigs/kueue/pull/16324)
+[^pr-16269]: [PR #16269](https://github.com/kubernetes-sigs/kueue/pull/16269)
+[^issue-16147]: [issue #16147](https://github.com/kubernetes-sigs/kueue/issues/16147)
+[^pr-16374]: [PR #16374](https://github.com/kubernetes-sigs/kueue/pull/16374)
+[^pr-15992]: [PR #15992](https://github.com/kubernetes-sigs/kueue/pull/15992)
+[^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/snapshot.go)
+[^pr-16695]: [PR #16695](https://github.com/kubernetes-sigs/kueue/pull/16695)
+[^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fair_strategy.go)
+[^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
+[^pr-19011]: [PR #19011](https://github.com/kubernetes-sigs/kueue/pull/19011)
+[^pr-19673]: [PR #19673](https://github.com/kubernetes-sigs/kueue/pull/19673)
+[^pr-19686]: [PR #19686](https://github.com/kubernetes-sigs/kueue/pull/19686)

@@ -1,26 +1,44 @@
-# Reviewer: tenzen-y
-
-**Summary**: Profile of Kueue core approver @tenzen-y — their review philosophy, domain expertise, recurring concerns, and approval workflow. Intended for LLMs and contributors so that review feedback in tenzen-y's areas is coherent with the project's implicit standards.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/` — analysis of PRs where @tenzen-y left substantive feedback. Representative examples: pr-10145, pr-10282, pr-10623, pr-10668, pr-10674, pr-10677, pr-10684.
-
-**Last updated**: 2026-10-28
-
 ---
+type: Reviewer Profile
+title: "Reviewer: tenzen-y"
+description: "Profile of Kueue core approver @tenzen-y — their review philosophy, domain expertise, recurring concerns, and approval workflow. Intended for LLMs and contributors so that review feedback in tenzen-y's areas is coherent with the project's implicit standards."
+tags: [reviewers-and-code-quality]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: pr-10145
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10145
+  - id: pr-10282
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10282
+  - id: pr-10623
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10623
+  - id: pr-10668
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10668
+  - id: pr-10674
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10674
+  - id: pr-10677
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10677
+  - id: pr-10684
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10684
+generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+---
+
+# Reviewer: tenzen-y
 
 ## Identity and role
 
 GitHub handle: [@tenzen-y](https://github.com/tenzen-y)
 
-Role: One of three top-level Kueue approvers (alongside `mimowo` and `sohankunkerkar`; `gabesaba` is emeritus since 2026-06), listed in `OWNERS_ALIASES` under both `kueue-approvers` and `kueue-reviewers`. Co-assigned with [[reviewer-mimowo|@mimowo]] to every new release issue (`.github/ISSUE_TEMPLATE/NEW_RELEASE.md`) and listed in `SECURITY_CONTACTS`. The de-facto release manager for Kueue.
+Role: One of three top-level Kueue approvers (alongside `mimowo` and `sohankunkerkar`; `gabesaba` is emeritus since 2026-06), listed in `OWNERS_ALIASES` under both `kueue-approvers` and `kueue-reviewers`. Co-assigned with [@mimowo](reviewer-mimowo.md) to every new release issue (`.github/ISSUE_TEMPLATE/NEW_RELEASE.md`) and listed in `SECURITY_CONTACTS`. The de-facto release manager for Kueue.
 
 **Primary domain expertise** (inferred from CHANGELOG and review activity):
 
 - Release management — cherry-picks across `release-0.x` branches, version targeting, release notes
-- [[topology-aware-scheduling|Topology-Aware Scheduling]] (TAS): rank-based ordering, node failure handling, pod-index evaluation, annotation semantics
+- [Topology-Aware Scheduling](topology-aware-scheduling.md) (TAS): rank-based ordering, node failure handling, pod-index evaluation, annotation semantics
 - Client-go and API plumbing: Cohort client, Config API connections
 - Cross-cutting backwards-compatibility concerns across release branches
-- Core integration with [[admission]] and workload state transitions
+- Core integration with [admission](admission.md) and workload state transitions
 
 ---
 
@@ -118,13 +136,13 @@ Direct, professional, solution-oriented. Positive feedback is short ("Thank you!
 
 ### Shorthand
 
-Standard k8s shorthand: `sgtm`, `wdyt`, `ptal`. Less prolific use of `nit:` than [[reviewer-mimowo|mimowo]] — tenzen-y tends to either block or approve, with fewer style-level comments.
+Standard k8s shorthand: `sgtm`, `wdyt`, `ptal`. Less prolific use of `nit:` than [mimowo](reviewer-mimowo.md) — tenzen-y tends to either block or approve, with fewer style-level comments.
 
 ### Who they defer to
 
-- Style / naming / log levels: [[reviewer-mimowo|@mimowo]]
+- Style / naming / log levels: [@mimowo](reviewer-mimowo.md)
 - Test coverage details: @mimowo or area reviewers
-- Cache/scheduler algorithmic concerns: [[reviewer-gabesaba|@gabesaba]]
+- Cache/scheduler algorithmic concerns: [@gabesaba](reviewer-gabesaba.md)
 
 This division is observable: tenzen-y's comments tend to cluster around release semantics, cherry-picks, and annotation/API correctness, not Go style.
 
@@ -163,9 +181,9 @@ This division is observable: tenzen-y's comments tend to cluster around release 
 
 ## Related pages
 
-- [[reviewer-mimowo]]
-- [[reviewer-gabesaba]]
-- [[reviewers]]
-- [[code-quality]]
-- [[topology-aware-scheduling]]
-- [[release-process]]
+- [reviewer-mimowo](reviewer-mimowo.md)
+- [reviewer-gabesaba](reviewer-gabesaba.md)
+- [reviewers](reviewers.md)
+- [code-quality](code-quality.md)
+- [topology-aware-scheduling](topology-aware-scheduling.md)
+- [release-process](release-process.md)

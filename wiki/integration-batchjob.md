@@ -1,12 +1,42 @@
-# Integration: batch/v1 Job
-
-**Summary**: The integration for Kubernetes' built-in `batch/v1.Job`. It's the simplest and most mature — a Job has one PodSet (or one plus a `parallelism`/`completions` count). Kueue suspends the Job at creation and unsuspends on admission.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-17059.md, pr-17569.md, pr-17574.md, issue-17047.md, raw/kueue/pkg/controller/jobs/job/job_multikueue_adapter.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-18010.md, pr-18218.md, issue-18217.md, pr-18503.md
-
-**Last updated**: 2026-11-24
-
 ---
+type: Integration
+title: "Integration: batch/v1 Job"
+description: "The integration for Kubernetes' built-in `batch/v1.Job`. It's the simplest and most mature — a Job has one PodSet (or one plus a `parallelism`/`completions` count). Kueue suspends the Job at creation and unsuspends on admission."
+tags: [integrations]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: pr-17059
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17059
+  - id: pr-17569
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17569
+  - id: pr-17574
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17574
+  - id: issue-17047
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17047
+  - id: pkg-controller-jobs-job-job_multikueue_adapter.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/job/job_multikueue_adapter.go
+  - id: CHANGELOG-CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+  - id: CHANGELOG-CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+  - id: pr-18010
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18010
+  - id: pr-18218
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18218
+  - id: issue-18217
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18217
+  - id: pr-18503
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18503
+  - id: pr-16111
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16111
+  - id: pr-15444
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15444
+generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+---
+
+# Integration: batch/v1 Job
 
 ## Mechanics
 
@@ -18,40 +48,51 @@
 
 ## Elastic parallelism
 
-With the `ElasticJobsViaWorkloadSlices` feature gate (see [[elastic-jobs]]), `parallelism` can be changed on an admitted Job. The integration observes the change and adjusts the Workload via WorkloadSlices. Flaky tests around this path are tracked ([[issue-6161]] — elastic Job scale-down/up flakes).
+With the `ElasticJobsViaWorkloadSlices` feature gate (see [elastic-jobs](elastic-jobs.md)), `parallelism` can be changed on an admitted Job. The integration observes the change and adjusts the Workload via WorkloadSlices. Flaky tests around this path are tracked ([issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161) — elastic Job scale-down/up flakes).
 
 ## MultiKueue
 
-The batch/v1 Job adapter is the canonical MultiKueue adapter: the manager creates a mirror Job on the worker; status is mirrored back. See [[multikueue]].
+The batch/v1 Job adapter is the canonical MultiKueue adapter: the manager creates a mirror Job on the worker; status is mirrored back. See [multikueue](multikueue.md).
 
-**Re-dispatch keeps `status.failed` from decreasing.** A re-dispatched worker Job starts at `status.failed=0`. On Kubernetes 1.35+ the API server rejects a status update that lowers `failed` on a `managedBy` Job. The rejected sync left the manager Job without the new worker's active and ready Pods, so the Workload hit the `PodsReady` timeout and was evicted again, in a loop ([[issue-17047]]). Since [[pr-17059]], `determineStatusUpdate` builds the status with `mergeJobStatus`. It copies the worker status but keeps `Failed = max(local, remote)`. `succeeded` is still copied verbatim. Shipped in **v0.20.3** and **v0.19.10** (source: pr-17059.md, raw/kueue/pkg/controller/jobs/job/job_multikueue_adapter.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, CHANGELOG-0.19.md). Details: [[multikueue#batch/Job: the manager's `status.failed` never decreases]].
+**Re-dispatch keeps `status.failed` from decreasing.** A re-dispatched worker Job starts at `status.failed=0`. On Kubernetes 1.35+ the API server rejects a status update that lowers `failed` on a `managedBy` Job. The rejected sync left the manager Job without the new worker's active and ready Pods, so the Workload hit the `PodsReady` timeout and was evicted again, in a loop ([issue #17047](https://github.com/kubernetes-sigs/kueue/issues/17047)). Since [PR #17059](https://github.com/kubernetes-sigs/kueue/pull/17059), `determineStatusUpdate` builds the status with `mergeJobStatus`. It copies the worker status but keeps `Failed = max(local, remote)`. `succeeded` is still copied verbatim. Shipped in **v0.20.3** and **v0.19.10**[^pr-17059][^pkg-controller-jobs-job-job_multikueue_adapter.go][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. Details: [multikueue: batch/Job: the manager's `status.failed` never decreases](multikueue.md#batchjob-the-managers-statusfailed-never-decreases).
 
 ## MultiKueue does not copy `spec.ttlSecondsAfterFinished`
 
-When a `batch/v1` Job is dispatched through [[multikueue]], the remote worker Job is created **without** `spec.ttlSecondsAfterFinished`, so the worker's TTL controller cannot delete the completed remote Job before its terminal status has been synced back to the manager. The manager Job keeps its own TTL and remains authoritative for cleanup. Behind `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` — Alpha/off on all branches (introduced Beta/on by pr-14734 but downgraded by #15126 before v0.20.0); enable it explicitly. See [[multikueue#Worker Job TTL]] ([[pr-14734]], [[pr-14827]], [[pr-14828]]).
+When a `batch/v1` Job is dispatched through [multikueue](multikueue.md), the remote worker Job is created **without** `spec.ttlSecondsAfterFinished`, so the worker's TTL controller cannot delete the completed remote Job before its terminal status has been synced back to the manager. The manager Job keeps its own TTL and remains authoritative for cleanup. Behind `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` — Alpha/off on all branches (introduced Beta/on by pr-14734 but downgraded by #15126 before v0.20.0); enable it explicitly. See [multikueue: Worker Job TTL](multikueue.md#worker-job-ttl) ([PR #14734](https://github.com/kubernetes-sigs/kueue/pull/14734), [PR #14827](https://github.com/kubernetes-sigs/kueue/pull/14827), [PR #14828](https://github.com/kubernetes-sigs/kueue/pull/14828)).
 
 ## Reclaimable pods when `parallelism > completions`
 
-The Workload PodSet reserves `min(parallelism, completions)` pods (`podsCount()`). `ReclaimablePods` used to measure the reclaimable count against `parallelism`, so with `parallelism: 10`, `completions: 5` and one succeeded Pod it reported 6, clamped to the PodSet count of 5, and the 4 still-running Pods no longer held quota (ClusterQueue could over-admit). It now measures against `podsCount()` for both Indexed and NonIndexed Jobs (source: pr-16111.md; backports pr-16132.md, pr-16138.md).
+The Workload PodSet reserves `min(parallelism, completions)` pods (`podsCount()`). `ReclaimablePods` used to measure the reclaimable count against `parallelism`, so with `parallelism: 10`, `completions: 5` and one succeeded Pod it reported 6, clamped to the PodSet count of 5, and the 4 still-running Pods no longer held quota (ClusterQueue could over-admit). It now measures against `podsCount()` for both Indexed and NonIndexed Jobs[^pr-16111] (backports [PR #16132](https://github.com/kubernetes-sigs/kueue/pull/16132), [PR #16138](https://github.com/kubernetes-sigs/kueue/pull/16138)).
 
 ## Zero-parallelism elastic Jobs
 
-A Job created at `parallelism: 0` used to be admitted on whichever flavor came first, and its `nodeLabels` were stamped into the pod template; see [[elastic-jobs#Zero-count PodSets and flavor selection]] (source: pr-15444.md).
+A Job created at `parallelism: 0` used to be admitted on whichever flavor came first, and its `nodeLabels` were stamped into the pod template; see [elastic-jobs: Zero-count PodSets and flavor selection](elastic-jobs.md#zero-count-podsets-and-flavor-selection)[^pr-15444].
 
 ## Concurrent reconciles: `AlreadyExists` on Workload create is success (pr-18010)
 
-Two quick reconciles of one Job can race: the second reads an informer cache that has not yet seen the Workload the first created, `ensureOneWorkload` finds nothing, `handleJobWithNoWorkload` calls `Create`, and the API server answers `AlreadyExists`. Since #12931 that error was returned as-is, so controller-runtime logged a `Reconciler error` each time. The generic reconciler now returns with no error and no requeue, for plain Jobs and for Jobs with workload slices; the Workload create event requeues the owning Job through the Workload watch (source: pr-18010.md). The LeaderWorkerSet reconciler got the same treatment, see [[integration-leaderworkerset]].
+Two quick reconciles of one Job can race: the second reads an informer cache that has not yet seen the Workload the first created, `ensureOneWorkload` finds nothing, `handleJobWithNoWorkload` calls `Create`, and the API server answers `AlreadyExists`. Since #12931 that error was returned as-is, so controller-runtime logged a `Reconciler error` each time. The generic reconciler now returns with no error and no requeue, for plain Jobs and for Jobs with workload slices; the Workload create event requeues the owning Job through the Workload watch[^pr-18010]. The LeaderWorkerSet reconciler got the same treatment, see [integration-leaderworkerset](integration-leaderworkerset.md).
 
 ## `max-exec-time-seconds` label is bounded by int32 (pr-18218)
 
-`kueue.x-k8s.io/max-exec-time-seconds` is validated at creation for every job integration (shared `validateCreateForMaxExecTime`). The reader `MaximumExecutionTimeSecondsForObject` parses the label as 32 bits and `Workload.spec.maximumExecutionTimeSeconds` is an `int32`, but the webhook used `strconv.Atoi` only, so a value above 2147483647 was admitted and then silently dropped, giving a Workload with no limit. Creation now fails with `should be less than or equal to 2147483647`. Objects created earlier are unaffected, and the update path still checks only immutability (source: pr-18218.md, issue-18217.md). See [[workload-max-execution-time]].
+`kueue.x-k8s.io/max-exec-time-seconds` is validated at creation for every job integration (shared `validateCreateForMaxExecTime`). The reader `MaximumExecutionTimeSecondsForObject` parses the label as 32 bits and `Workload.spec.maximumExecutionTimeSeconds` is an `int32`, but the webhook used `strconv.Atoi` only, so a value above 2147483647 was admitted and then silently dropped, giving a Workload with no limit. Creation now fails with `should be less than or equal to 2147483647`. Objects created earlier are unaffected, and the update path still checks only immutability[^pr-18218][^issue-18217]. See [workload-max-execution-time](workload-max-execution-time.md).
 
 ## Gotcha: TAS rollback does not stop Jobs admitted without TAS (pr-18503)
 
-The Job-to-Workload equivalence check added in #14585 compares the topology request. Jobs whose Workloads were admitted while `TopologyAwareScheduling` was disabled used to be stopped and requeued after the gate was re-enabled (reported on release-0.19 TAS rollouts). The topology-request validation is now skipped for Workloads admitted without TAS (source: pr-18503.md).
+The Job-to-Workload equivalence check added in #14585 compares the topology request. Jobs whose Workloads were admitted while `TopologyAwareScheduling` was disabled used to be stopped and requeued after the gate was re-enabled (reported on release-0.19 TAS rollouts). The topology-request validation is now skipped for Workloads admitted without TAS[^pr-18503].
 
 ## Related pages
 
-- [[workload]] — one PodSet per Job.
-- [[elastic-jobs]] — dynamic parallelism.
-- [[integrations]] — integration mechanics in general.
+- [workload](workload.md) — one PodSet per Job.
+- [elastic-jobs](elastic-jobs.md) — dynamic parallelism.
+- [integrations](integrations.md) — integration mechanics in general.
+
+[^pr-17059]: [PR #17059](https://github.com/kubernetes-sigs/kueue/pull/17059)
+[^pkg-controller-jobs-job-job_multikueue_adapter.go]: [`pkg/controller/jobs/job/job_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/job/job_multikueue_adapter.go)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
+[^pr-16111]: [PR #16111](https://github.com/kubernetes-sigs/kueue/pull/16111)
+[^pr-15444]: [PR #15444](https://github.com/kubernetes-sigs/kueue/pull/15444)
+[^pr-18010]: [PR #18010](https://github.com/kubernetes-sigs/kueue/pull/18010)
+[^pr-18218]: [PR #18218](https://github.com/kubernetes-sigs/kueue/pull/18218)
+[^issue-18217]: [issue #18217](https://github.com/kubernetes-sigs/kueue/issues/18217)
+[^pr-18503]: [PR #18503](https://github.com/kubernetes-sigs/kueue/pull/18503)

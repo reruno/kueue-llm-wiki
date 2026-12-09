@@ -1,30 +1,207 @@
-# Dynamic Resource Allocation (DRA)
-
-**Summary**: Kueue's beta integration (`KueueDRAIntegration`, on by default since v0.18) with Kubernetes Dynamic Resource Allocation (DRA) enables quota management, borrowing, and preemption for workloads that request devices via ResourceClaimTemplates or extended resources backed by DRA DeviceClasses.
-
-**Sources**: pr-19988.md, pr-19989.md, `raw/kueue/keps/2941-DRA/README.md`, `raw/kueue/keps/2941-DRA/kep.yaml`, `raw/kueue/pkg/dra/claims.go`, `raw/kueue/pkg/dra/extended_resources.go`, `raw/github/kubernetes-sigs__kueue/pr-14951.md`, `issue-14964.md`, pr-14200, pr-14367, pr-15577, pr-15888, pr-15961, pr-15983, pr-16081, pr-16098, pr-16169, pr-16317, issue-14393, issue-15769, pr-13642, pr-16469, issue-13599, issue-14035, pr-16625, pr-16652, pr-17141, pr-17434, pr-14562, pr-17208, pr-17211, issue-14535, pr-17093, pr-17294, pr-17445, pr-17447, pr-17314, pr-17368, pr-17424, pr-17443, pr-17444, issue-17422, issue-14372, pr-17649, pr-17706, pr-17751, issue-14573, pr-17803, pr-17864, pr-17867, pr-16857, issue-16855; `raw/kueue/pkg/dra/counters.go`, `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `raw/kueue/CHANGELOG/CHANGELOG-0.19.md`, `raw/kueue/pkg/cache/queue/manager.go`, `raw/kueue/pkg/controller/core/workload_controller.go`, `raw/kueue/pkg/features/kube_features.go`, `raw/kueue/pkg/cache/scheduler/dra/`, `raw/kueue/pkg/cache/scheduler/tas_dra.go`, issue-17705.md, issue-17769.md, issue-18171.md, pr-17916.md, pr-18133.md, pr-18632.md, pr-18749.md, pr-18809.md; pr-19620.md, pr-19634.md
-
-**Last updated**: 2026-12-01
-
+---
+type: Feature
+title: Dynamic Resource Allocation (DRA)
+description: "Kueue's beta integration (`KueueDRAIntegration`, on by default since v0.18) with Kubernetes Dynamic Resource Allocation (DRA) enables quota management, borrowing, and preemption for workloads that request devices via ResourceClaimTemplates or extended resources backed by DRA DeviceClasses."
+tags: [advanced-scheduling]
+sources:
+  - id: pr-19988
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19988
+  - id: pr-19989
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19989
+  - id: keps-2941-DRA-README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2941-DRA/README.md
+  - id: keps-2941-DRA-kep.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2941-DRA/kep.yaml
+  - id: pkg-dra-claims.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/dra/claims.go
+  - id: pkg-dra-extended_resources.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/dra/extended_resources.go
+  - id: pr-14951
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14951
+  - id: issue-14964
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14964
+  - id: pr-14200
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14200
+  - id: pr-14367
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14367
+  - id: pr-15577
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15577
+  - id: pr-15888
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15888
+  - id: pr-15961
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15961
+  - id: pr-15983
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15983
+  - id: pr-16081
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16081
+  - id: pr-16098
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16098
+  - id: pr-16169
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16169
+  - id: pr-16317
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16317
+  - id: issue-14393
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14393
+  - id: issue-15769
+    resource: https://github.com/kubernetes-sigs/kueue/issues/15769
+  - id: pr-13642
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13642
+  - id: pr-16469
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16469
+  - id: issue-13599
+    resource: https://github.com/kubernetes-sigs/kueue/issues/13599
+  - id: issue-14035
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14035
+  - id: pr-16625
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16625
+  - id: pr-16652
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16652
+  - id: pr-17141
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17141
+  - id: pr-17434
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17434
+  - id: pr-14562
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14562
+  - id: pr-17208
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17208
+  - id: pr-17211
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17211
+  - id: issue-14535
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14535
+  - id: pr-17093
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17093
+  - id: pr-17294
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17294
+  - id: pr-17445
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17445
+  - id: pr-17447
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17447
+  - id: pr-17314
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17314
+  - id: pr-17368
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17368
+  - id: pr-17424
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17424
+  - id: pr-17443
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17443
+  - id: pr-17444
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17444
+  - id: issue-17422
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17422
+  - id: issue-14372
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14372
+  - id: pr-17649
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17649
+  - id: pr-17706
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17706
+  - id: pr-17751
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17751
+  - id: issue-14573
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14573
+  - id: pr-17803
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17803
+  - id: pr-17864
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17864
+  - id: pr-17867
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17867
+  - id: pr-16857
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16857
+  - id: issue-16855
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16855
+  - id: pkg-dra-counters.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/dra/counters.go
+  - id: CHANGELOG-CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+  - id: CHANGELOG-CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+  - id: pkg-cache-queue-manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/queue/manager.go
+  - id: pkg-controller-core-workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/workload_controller.go
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+  - id: pkg-cache-scheduler-dra
+    resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/dra
+  - id: pkg-cache-scheduler-tas_dra.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/tas_dra.go
+  - id: issue-17705
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17705
+  - id: issue-17769
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17769
+  - id: issue-18171
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18171
+  - id: pr-17916
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17916
+  - id: pr-18133
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18133
+  - id: pr-18632
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18632
+  - id: pr-18749
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18749
+  - id: pr-18809
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18809
+  - id: pr-19620
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19620
+  - id: pr-19634
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19634
+  - id: pkg-dra-extended_resource_cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/dra/extended_resource_cache.go
+  - id: pkg-workload-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go
+  - id: claims.go
+    resource: "Kueue file claims.go; the page does not give its full path"
+  - id: CHANGELOG-CHANGELOG-0.18.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.18.md
+  - id: pr-17090
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17090
+  - id: pr-19172
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19172
+  - id: pr-19169
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19169
+  - id: pr-19296
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19296
+  - id: pr-19158
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19158
+  - id: issue-19161
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19161
+  - id: issue-18996
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18996
+  - id: pr-19695
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19695
+  - id: pr-19702
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19702
+  - id: pr-19703
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19703
+  - id: pr-19710
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19710
+  - id: pr-19729
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19729
+  - id: pr-19829
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19829
+  - id: issue-19728
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19728
+generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
 ---
 
-> **Stage (updated 2026-09-29): the banner below is historical.** In main (v0.20 development) `KueueDRAIntegration` is **Beta, on by default** (since v0.18) and `KueueDRAIntegrationExtendedResource` is Beta/on since v0.19 (Alpha/off in v0.18); see *Feature-gate stages* below (source: kube_features.go). Original text: **Stage: Alpha** — Feature gates `KueueDRAIntegration` (was `DynamicResourceAllocation`) and `KueueDRAIntegrationExtendedResource` (was `DRAExtendedResources`), both disabled by default. Not production-ready; API may change before beta. The gates were **renamed in v0.18** to avoid colliding with the upstream Kubernetes `DynamicResourceAllocation` gate; the old names are deprecated + `LockToDefault` and a migration helper maps old→new. See [[feature-gates]].
+# Dynamic Resource Allocation (DRA)
+
+> **Stage (updated 2026-09-29): the banner below is historical.** In main (v0.20 development) `KueueDRAIntegration` is **Beta, on by default** (since v0.18) and `KueueDRAIntegrationExtendedResource` is Beta/on since v0.19 (Alpha/off in v0.18); see *Feature-gate stages* below[^pkg-features-kube_features.go]. Original text: **Stage: Alpha** — Feature gates `KueueDRAIntegration` (was `DynamicResourceAllocation`) and `KueueDRAIntegrationExtendedResource` (was `DRAExtendedResources`), both disabled by default. Not production-ready; API may change before beta. The gates were **renamed in v0.18** to avoid colliding with the upstream Kubernetes `DynamicResourceAllocation` gate; the old names are deprecated + `LockToDefault` and a migration helper maps old→new. See [feature-gates](feature-gates.md).
 
 ## What is DRA?
 
 Dynamic Resource Allocation (DRA) is Kubernetes' evolution of the extended-resource model for managing devices such as GPUs, FPGAs, and network cards. Instead of opaque integer counts (`nvidia.com/gpu: 1`), DRA uses structured `ResourceClaim` and `ResourceClaimTemplate` objects that let drivers express richer allocation semantics — partitioning, time-slicing, sharing across pods — that the old extended-resource model could not represent.
 
-(source: keps/2941-DRA/README.md)
+[^keps-2941-DRA-README.md]
 
 ## Two integration paths
 
-**Path separation (pr-19989, docs only).** The old warning that one `DeviceClass` used on both paths "may result in incorrect quota accounting" was stale: the KEP moved from one quota per path to one logical device count. Container extended-resource requests for a `DeviceClass` with a `deviceClassMappings` entry are charged on purpose to the mapping's logical name, to unify quota with the ResourceClaimTemplate path (`pkg/dra/extended_resources.go`). If the mapping uses `counter` or `capacity` sources, Kueue **rejects** the extended-resource requests for that DeviceClass and marks the Workload inadmissible (workload controller). Pod overhead and transformation outputs under the extended resource name are still charged to that name; transformations naming a DRA-backed extended resource remain an open issue (#14160) (source: pr-19989.md).
+**Path separation (pr-19989, docs only).** The old warning that one `DeviceClass` used on both paths "may result in incorrect quota accounting" was stale: the KEP moved from one quota per path to one logical device count. Container extended-resource requests for a `DeviceClass` with a `deviceClassMappings` entry are charged on purpose to the mapping's logical name, to unify quota with the ResourceClaimTemplate path (`pkg/dra/extended_resources.go`). If the mapping uses `counter` or `capacity` sources, Kueue **rejects** the extended-resource requests for that DeviceClass and marks the Workload inadmissible (workload controller). Pod overhead and transformation outputs under the extended resource name are still charged to that name; transformations naming a DRA-backed extended resource remain an open issue (#14160)[^pr-19989].
 
 Kueue's DRA support (KEP-2941, beta since v0.18) handles two distinct request styles:
 
 ### Path 1 — ResourceClaimTemplates
 
-The pod spec directly references a `ResourceClaimTemplate`, which the kube-scheduler uses to create a `ResourceClaim` per pod. Kueue reads the template, counts devices per `DeviceClass`, maps them to logical resource names via `deviceClassMappings` in the Kueue Configuration, and enforces quota against those logical names. (source: keps/2941-DRA/README.md)
+The pod spec directly references a `ResourceClaimTemplate`, which the kube-scheduler uses to create a `ResourceClaim` per pod. Kueue reads the template, counts devices per `DeviceClass`, maps them to logical resource names via `deviceClassMappings` in the Kueue Configuration, and enforces quota against those logical names.[^keps-2941-DRA-README.md]
 
 ```yaml
 # Pod references a ResourceClaimTemplate
@@ -35,9 +212,9 @@ resourceClaims:
 
 ### Path 2 — Extended resources backed by DRA
 
-Pods use the familiar `resources.requests: {example.com/gpu: 1}` syntax. When a `DeviceClass` sets `spec.extendedResourceName`, the kube-scheduler automatically creates `ResourceClaims`. Kueue accounts for quota using the extended resource name directly — no `deviceClassMappings` entry is needed, but the Kubernetes `DRAExtendedResource` feature gate (alpha in k8s 1.35) must be enabled. (source: keps/2941-DRA/README.md)
+Pods use the familiar `resources.requests: {example.com/gpu: 1}` syntax. When a `DeviceClass` sets `spec.extendedResourceName`, the kube-scheduler automatically creates `ResourceClaims`. Kueue accounts for quota using the extended resource name directly — no `deviceClassMappings` entry is needed, but the Kubernetes `DRAExtendedResource` feature gate (alpha in k8s 1.35) must be enabled.[^keps-2941-DRA-README.md]
 
-**Implicit name `deviceclass.resource.kubernetes.io/<class>`** (source: pr-17141.md; backport pr-17434/0.20, shipped in **v0.20.3** per CHANGELOG-0.20.md; no 0.19 backport). Every DeviceClass can also be requested by this implicit extended resource name, whether or not it sets `spec.extendedResourceName`, and KEP-2941 says Kueue supports both. But the workload controller's DeviceClass handler registered only `spec.extendedResourceName` in the DRA-backed resource cache (`dra.ExtendedResourceCache`). A Pod requesting the implicit name was therefore treated as an ordinary extended resource: it never reached `ResolveDeviceClass` (which already handled the name), was not charged to the `deviceClassMappings` logical resource, and could stay pending. Now the handler adds and removes `resourcev1.ResourceDeviceClassPrefix + dc.Name` on DeviceClass create and delete, and requeues pending Workloads that request either name. Update leaves the implicit name alone, because a DeviceClass name cannot change. Because every DeviceClass now writes to the cache, `ExtendedResourceCache.Add`/`Remove` are no-ops on a nil cache, which means DRA extended resources are not configured, the same as `NeedsDRAReconcile` already assumed (source: workload_controller.go, extended_resource_cache.go).
+**Implicit name `deviceclass.resource.kubernetes.io/<class>`**[^pr-17141] (backport [PR #17434](https://github.com/kubernetes-sigs/kueue/pull/17434)/0.20, shipped in **v0.20.3** per CHANGELOG-0.20.md; no 0.19 backport). Every DeviceClass can also be requested by this implicit extended resource name, whether or not it sets `spec.extendedResourceName`, and KEP-2941 says Kueue supports both. But the workload controller's DeviceClass handler registered only `spec.extendedResourceName` in the DRA-backed resource cache (`dra.ExtendedResourceCache`). A Pod requesting the implicit name was therefore treated as an ordinary extended resource: it never reached `ResolveDeviceClass` (which already handled the name), was not charged to the `deviceClassMappings` logical resource, and could stay pending. Now the handler adds and removes `resourcev1.ResourceDeviceClassPrefix + dc.Name` on DeviceClass create and delete, and requeues pending Workloads that request either name. Update leaves the implicit name alone, because a DeviceClass name cannot change. Because every DeviceClass now writes to the cache, `ExtendedResourceCache.Add`/`Remove` are no-ops on a nil cache, which means DRA extended resources are not configured, the same as `NeedsDRAReconcile` already assumed[^pkg-controller-core-workload_controller.go][^pkg-dra-extended_resource_cache.go].
 
 ## Feature gates
 
@@ -48,15 +225,15 @@ Two Kueue feature gates control DRA support (shown with their post-v0.18 names):
 | `KueueDRAIntegration` (was `DynamicResourceAllocation`) | Enables ResourceClaimTemplate-based quota accounting; uses `deviceClassMappings` |
 | `KueueDRAIntegrationExtendedResource` (was `DRAExtendedResources`) | Enables extended-resource path; requires `KueueDRAIntegration` also enabled |
 
-Both are Beta/on on main (`KueueDRAIntegration` since v0.18, `KueueDRAIntegrationExtendedResource` since v0.19). (source: keps/2941-DRA/kep.yaml, raw/kueue/pkg/features/kube_features.go)
+Both are Beta/on on main (`KueueDRAIntegration` since v0.18, `KueueDRAIntegrationExtendedResource` since v0.19).[^keps-2941-DRA-kep.yaml][^pkg-features-kube_features.go]
 
 ## Startup safety: DeviceClass index is conditional
 
-The manager registers a field index over `DeviceClass` objects for DRA accounting. If the cluster does not expose the DRA **v1** APIs, that index registration would fail and crash `kueue-controller-manager` at startup. [[pr-11405]] makes the registration conditional — the DeviceClass index is **skipped** (disabled) when the DRA v1 API is unavailable, so the manager starts cleanly on clusters without DRA (release note: "DRA: Disable the DeviceClass indexing when DRA v1 APIs are not available"). The cherry-pick to release-0.17 was deliberately skipped due to conflicts (DRA is alpha on 0.17). **Invariant**: DRA-dependent indexers/controllers must be wired conditionally on API discovery.
+The manager registers a field index over `DeviceClass` objects for DRA accounting. If the cluster does not expose the DRA **v1** APIs, that index registration would fail and crash `kueue-controller-manager` at startup. [PR #11405](https://github.com/kubernetes-sigs/kueue/pull/11405) makes the registration conditional — the DeviceClass index is **skipped** (disabled) when the DRA v1 API is unavailable, so the manager starts cleanly on clusters without DRA (release note: "DRA: Disable the DeviceClass indexing when DRA v1 APIs are not available"). The cherry-pick to release-0.17 was deliberately skipped due to conflicts (DRA is alpha on 0.17). **Invariant**: DRA-dependent indexers/controllers must be wired conditionally on API discovery.
 
 ## Scheduling-equivalence hash and DRA
 
-DRA preprocessing rewrites a device-class resource (e.g. `example.com/gpu`) into its `deviceClassMappings`-mapped logical resource (e.g. `gpu`) in the Workload's `TotalRequests` **without** mutating the pod spec. Because the `SchedulingEquivalenceHashing` optimization originally hashed only the PodSet *spec* shape, two DRA Workloads with different effective device requests could hash identically and wrongly share an equivalence-cache result. [[pr-11399]] folds each PodSet's effective `TotalRequests.Requests` into `computeSchedulingHash`. See [[scheduler-internals]] / [[feature-gates]].
+DRA preprocessing rewrites a device-class resource (e.g. `example.com/gpu`) into its `deviceClassMappings`-mapped logical resource (e.g. `gpu`) in the Workload's `TotalRequests` **without** mutating the pod spec. Because the `SchedulingEquivalenceHashing` optimization originally hashed only the PodSet *spec* shape, two DRA Workloads with different effective device requests could hash identically and wrongly share an equivalence-cache result. [PR #11399](https://github.com/kubernetes-sigs/kueue/pull/11399) folds each PodSet's effective `TotalRequests.Requests` into `computeSchedulingHash`. See [scheduler-internals](scheduler-internals.md) / [feature-gates](feature-gates.md).
 
 ## Configuration: deviceClassMappings
 
@@ -74,49 +251,49 @@ resources:
     - sp-shared-gpus.example.com
 ```
 
-The logical names (`whole-gpus`, `shared-gpus`) are then used as `coveredResources` in a [[cluster-queue]]. Each DeviceClass may appear in at most one mapping entry — duplicate entries are rejected at configuration load time. (source: keps/2941-DRA/README.md)
+The logical names (`whole-gpus`, `shared-gpus`) are then used as `coveredResources` in a [cluster-queue](cluster-queue.md). Each DeviceClass may appear in at most one mapping entry — duplicate entries are rejected at configuration load time.[^keps-2941-DRA-README.md]
 
 ### Qualified-name validation: more than one slash is now rejected
 
-`validateQualifiedName` (`pkg/config/validation.go`) — a port of upstream Kubernetes' DRA resource validation, and today reached only from `DeviceClassMapping.Sources[].Capacity.Name` — switched on the number of `/`-separated parts and handled **only** `len(parts) == 1` and `len(parts) == 2`. A name with two or more slashes (`a/b/c`) matched neither case, so `allErrs` stayed empty and the value was **silently accepted**, producing a mapping that could never match any device. [[pr-14951]] (fixes [[issue-14846]], cherry-picked to release-0.19 as [[pr-14953]]) adds a `default:` case emitting `field.Invalid`. **Correction to an earlier reading in this wiki**: [[issue-14846]] was previously logged as closed-not-a-bug on the assumption the `IsLabelKey` refactor already covered it; the merged fix and its release note ("Fixed config validation silently accepting capacity names with more than one slash, which produced a mapping that never matched any device") show the gap was real.
+`validateQualifiedName` (`pkg/config/validation.go`) — a port of upstream Kubernetes' DRA resource validation, and today reached only from `DeviceClassMapping.Sources[].Capacity.Name` — switched on the number of `/`-separated parts and handled **only** `len(parts) == 1` and `len(parts) == 2`. A name with two or more slashes (`a/b/c`) matched neither case, so `allErrs` stayed empty and the value was **silently accepted**, producing a mapping that could never match any device. [PR #14951](https://github.com/kubernetes-sigs/kueue/pull/14951) (fixes [issue #14846](https://github.com/kubernetes-sigs/kueue/issues/14846), cherry-picked to release-0.19 as [PR #14953](https://github.com/kubernetes-sigs/kueue/pull/14953)) adds a `default:` case emitting `field.Invalid`. **Correction to an earlier reading in this wiki**: [issue #14846](https://github.com/kubernetes-sigs/kueue/issues/14846) was previously logged as closed-not-a-bug on the assumption the `IsLabelKey` refactor already covered it; the merged fix and its release note ("Fixed config validation silently accepting capacity names with more than one slash, which produced a mapping that never matched any device") show the gap was real.
 
-Note the ratcheting argument that made failing fast acceptable here: this field lives in Kueue's own `Configuration` file, re-validated from scratch on every controller-manager start, not in a persisted CRD — so there are no existing non-compliant stored objects to grandfather in. Contrast [[feature-gates]]' `ReservedResourceNameValidation`, where the same *kind* of tightening did need an escape hatch because config-validation failure calls `os.Exit`. The equivalent gap in `k8s.io/apimachinery`'s declarative-validation helper (`resourcesQualifiedName` in `strfmt.go`) was deliberately left to be fixed upstream.
+Note the ratcheting argument that made failing fast acceptable here: this field lives in Kueue's own `Configuration` file, re-validated from scratch on every controller-manager start, not in a persisted CRD — so there are no existing non-compliant stored objects to grandfather in. Contrast [feature-gates](feature-gates.md)' `ReservedResourceNameValidation`, where the same *kind* of tightening did need an escape hatch because config-validation failure calls `os.Exit`. The equivalent gap in `k8s.io/apimachinery`'s declarative-validation helper (`resourcesQualifiedName` in `strfmt.go`) was deliberately left to be fixed upstream.
 
 ## Workload processing flow
 
 1. Job is submitted with a `ResourceClaimTemplate` reference.
-2. Kueue's job reconciler creates a [[workload]] from the job.
+2. Kueue's job reconciler creates a [workload](workload.md) from the job.
 3. The `pkg/dra` package reads the `ResourceClaimSpec`, counts devices per DeviceClass, and maps them to logical resource names.
-4. The workload controller passes the logical resource quantities to the queue as preprocessed DRA resources; they are merged into the Workload's in-memory `TotalRequests` (the spec is not changed) (source: raw/kueue/pkg/controller/core/workload_controller.go, raw/kueue/pkg/workload/workload.go).
-5. [[admission]] proceeds against ClusterQueue quota as normal.
+4. The workload controller passes the logical resource quantities to the queue as preprocessed DRA resources; they are merged into the Workload's in-memory `TotalRequests` (the spec is not changed)[^pkg-controller-core-workload_controller.go][^pkg-workload-workload.go].
+5. [admission](admission.md) proceeds against ClusterQueue quota as normal.
 6. After admission, the unsuspend toggle lets kube-scheduler create the actual `ResourceClaim` objects.
 
-(source: pkg/dra/claims.go)
+[^pkg-dra-claims.go]
 
 ## Alpha limitations
 
-- **ResourceClaims not supported** — only `ResourceClaimTemplates`. Pods with direct `ResourceClaim` references result in an inadmissible workload. (source: keps/2941-DRA/README.md)
-- **No Topology-Aware Scheduling** — TAS + DRA is a future body of work. (source: keps/2941-DRA/README.md)
-- ~~**No CEL selectors**~~ / ~~**No AdminAccess or device constraints**~~ — **Correction (2026-10-21)**: these two bullets are outdated. In the snapshot code (`pkg/dra/claims.go` at kueue@8922c563e), CEL selectors are compiled (`validateCELSelectors`) and checked against devices (`validateCELSelectorsAgainstDevices`). The CHANGELOG dates CEL support to v0.18.0 (#9742) and acceptance of `devices.constraints` / device config to v0.19 (#12451). `adminAccess: true` has been accepted with zero charge since v0.20.0 (pr-13642.md), and `firstAvailable` is supported behind `KueueDRAIntegrationPrioritizedList` (see *Prioritized lists* below). The earlier text cited the same file at an older revision (source: claims.go, CHANGELOG-0.18.md, CHANGELOG-0.19.md, pr-13642.md).
-- **Docs correction (pr-19988, 2026-11-30).** The concept page still listed device `constraints`, `config` and `adminAccess: true` as unsupported. `constraints` and `config` have been accepted since v0.19.0 (#12451) and are charged like any other claim: the quota check does not read constraints, and the TAS device check passes the whole claim spec to the kube-scheduler allocator (`pkg/cache/scheduler/dra/claims.go`). `adminAccess: true` requests are skipped ahead of the `allocationMode: All` check since v0.20.0 (#13642), in the counter and capacity paths too, so the exceptions to "`All` is not supported" also include `adminAccess` requests. Kueue still checks CEL selectors of an `adminAccess` request (a MultiKueue manager skips that check) (source: pr-19988.md).
-- **AllocationMode=All not supported** — worst-case counting for `All` mode is deferred. (source: pkg/dra/claims.go)
+- **ResourceClaims not supported** — only `ResourceClaimTemplates`. Pods with direct `ResourceClaim` references result in an inadmissible workload.[^keps-2941-DRA-README.md]
+- **No Topology-Aware Scheduling** — TAS + DRA is a future body of work.[^keps-2941-DRA-README.md]
+- ~~**No CEL selectors**~~ / ~~**No AdminAccess or device constraints**~~ — **Correction (2026-10-21)**: these two bullets are outdated. In the snapshot code (`pkg/dra/claims.go` at kueue@8922c563e), CEL selectors are compiled (`validateCELSelectors`) and checked against devices (`validateCELSelectorsAgainstDevices`). The CHANGELOG dates CEL support to v0.18.0 (#9742) and acceptance of `devices.constraints` / device config to v0.19 (#12451). `adminAccess: true` has been accepted with zero charge since v0.20.0 (pr-13642.md), and `firstAvailable` is supported behind `KueueDRAIntegrationPrioritizedList` (see *Prioritized lists* below). The earlier text cited the same file at an older revision[^claims.go][^CHANGELOG-CHANGELOG-0.18.md][^CHANGELOG-CHANGELOG-0.19.md][^pr-13642].
+- **Docs correction (pr-19988, 2026-11-30).** The concept page still listed device `constraints`, `config` and `adminAccess: true` as unsupported. `constraints` and `config` have been accepted since v0.19.0 (#12451) and are charged like any other claim: the quota check does not read constraints, and the TAS device check passes the whole claim spec to the kube-scheduler allocator (`pkg/cache/scheduler/dra/claims.go`). `adminAccess: true` requests are skipped ahead of the `allocationMode: All` check since v0.20.0 (#13642), in the counter and capacity paths too, so the exceptions to "`All` is not supported" also include `adminAccess` requests. Kueue still checks CEL selectors of an `adminAccess` request (a MultiKueue manager skips that check)[^pr-19988].
+- **AllocationMode=All not supported** — worst-case counting for `All` mode is deferred.[^pkg-dra-claims.go]
 - **GPU time-slicing / MPS not supported** in alpha extended-resources path.
 
 ## TOCTOU risk for extended resources
 
-Between Kueue admitting a workload and kube-scheduler scheduling it, a DeviceClass may be created or updated, causing the two components to pick different DeviceClasses for the same `extendedResourceName`. Mitigation: enable `waitForPodsReady` so that a scheduling failure surfaces as a timeout and triggers re-queue. (source: keps/2941-DRA/README.md)
+Between Kueue admitting a workload and kube-scheduler scheduling it, a DeviceClass may be created or updated, causing the two components to pick different DeviceClasses for the same `extendedResourceName`. Mitigation: enable `waitForPodsReady` so that a scheduling failure surfaces as a timeout and triggers re-queue.[^keps-2941-DRA-README.md]
 
 ## Interaction with admission fair sharing
 
-DRA resources participate in [[admission-fair-sharing]] calculations the same way extended resources do — usage is counted at quota-accounting time when the workload is admitted. (source: keps/2941-DRA/README.md)
+DRA resources participate in [admission-fair-sharing](admission-fair-sharing.md) calculations the same way extended resources do — usage is counted at quota-accounting time when the workload is admitted.[^keps-2941-DRA-README.md]
 
 ## Comparison with resource-transformer
 
-For how DRA differs from [[resource-transformer]] (and when to use each), see the canonical comparison in [[resource-transformer#comparison-with-dra]].
+For how DRA differs from [resource-transformer](resource-transformer.md) (and when to use each), see the canonical comparison in [resource-transformer: comparison-with-dra](resource-transformer.md#comparison-with-dra).
 
 ## The reserved `pods` resource name
 
-`pods` is reserved for Kueue's own Pod-count accounting. The Workload webhook already refused it (`validateResourceList` in `pkg/webhooks/workload_webhook.go` returns `"the key is reserved for internal kueue use"`), but the **operator Configuration** did not: `validateDeviceClassMappings` only checked the mapping name for label-key syntax, length and uniqueness, so a DeviceClass could be mapped to a logical resource named `pods` — and a [[resource-transformer]] could name it too.
+`pods` is reserved for Kueue's own Pod-count accounting. The Workload webhook already refused it (`validateResourceList` in `pkg/webhooks/workload_webhook.go` returns `"the key is reserved for internal kueue use"`), but the **operator Configuration** did not: `validateDeviceClassMappings` only checked the mapping name for label-key syntax, length and uniqueness, so a DeviceClass could be mapped to a logical resource named `pods` — and a [resource-transformer](resource-transformer.md) could name it too.
 
 **Why it is silently wrong.** `totalRequestsFromPodSets` merges the preprocessed DRA resources into the PodSet's requests without filtering reserved names, and `dropExcludedResources` only removes administrator-configured prefixes. Then flavor assignment overwrites the key:
 
@@ -132,7 +309,7 @@ if a.cq.RGByResource(corev1.ResourcePods) != nil {
 
 `Set` **replaces** rather than adds, in `MapRequests` and `SliceRequests` alike. So on a ClusterQueue that tracks `pods` quota, one Pod claiming eight devices of a mapped class is charged **one**. This is not specific to prioritized lists — the `ExactCount` path charges through the same merge.
 
-[[pr-13989]] (fixes [[issue-13988]]; cherry-picks [[pr-14756]], [[pr-14758]]) refuses the name in the four Configuration positions that reach this accounting path:
+[PR #13989](https://github.com/kubernetes-sigs/kueue/pull/13989) (fixes [issue #13988](https://github.com/kubernetes-sigs/kueue/issues/13988); cherry-picks [PR #14756](https://github.com/kubernetes-sigs/kueue/pull/14756), [PR #14758](https://github.com/kubernetes-sigs/kueue/pull/14758)) refuses the name in the four Configuration positions that reach this accounting path:
 
 | Position | Why |
 |---|---|
@@ -145,19 +322,19 @@ Nothing else in the Configuration is touched: `admissionFairSharing.resourceWeig
 
 **Where the refusal lives.** Only the *mapping-name* check moved behind `KueueDRAIntegration`: the mapper is built inside that gate check in `main.go`, so with the gate off nothing reads the name and a mapping carrying it is dormant — and Configuration validation failure is `os.Exit`, so refusing it unconditionally would have crashed an upgrade over something inert. Count limits, name syntax and length, duplicate names, device-class syntax and per-class conflicts stay **unconditional** (a mapping that is malformed while dormant is malformed the day it is switched on), following the shape #12134 already used for `sources`. The three transformation positions are also unconditional, because `main.go` installs transformations with no gate above them.
 
-**Upgrade escape hatch.** Because no released version refused the name (verified absent from `pkg/config/validation.go` in v0.18.6 and v0.19.2), the refusal is gated behind **`ReservedResourceNameValidation`** — Alpha/off on release-0.18 and release-0.19 ([[pr-14773]], [[pr-14774]], fixes [[issue-14763]]), Beta/on from v0.20 ([[pr-14778]]). Registering the name on `main` too is mandatory: `Set`/`SetFromMap` return `unrecognized feature gate` for an unregistered name and `main.go` exits, so an operator who used the branch mitigation would crash-loop one release later. Renaming a mapping name or an `outputs` key also requires updating the matching ClusterQueue resource name.
+**Upgrade escape hatch.** Because no released version refused the name (verified absent from `pkg/config/validation.go` in v0.18.6 and v0.19.2), the refusal is gated behind **`ReservedResourceNameValidation`** — Alpha/off on release-0.18 and release-0.19 ([PR #14773](https://github.com/kubernetes-sigs/kueue/pull/14773), [PR #14774](https://github.com/kubernetes-sigs/kueue/pull/14774), fixes [issue #14763](https://github.com/kubernetes-sigs/kueue/issues/14763)), Beta/on from v0.20 ([PR #14778](https://github.com/kubernetes-sigs/kueue/pull/14778)). Registering the name on `main` too is mandatory: `Set`/`SetFromMap` return `unrecognized feature gate` for an unregistered name and `main.go` exits, so an operator who used the branch mitigation would crash-loop one release later. Renaming a mapping name or an `outputs` key also requires updating the matching ClusterQueue resource name.
 
-Out of scope of this fix: `template.spec.overhead`, which `PodRequests` also adds to the charge. The Workload webhook did not reach it (#13991) until pr-17090, which now rejects negative overhead under `WorkloadValidateResourcesAreNonNegative` (v0.20.2 #17201, v0.19.9 #17202); see [[workload#Negative Pod overhead is rejected (pr-17090, fixes issue-13991)]] (source: pr-17090.md).
+Out of scope of this fix: `template.spec.overhead`, which `PodRequests` also adds to the charge. The Workload webhook did not reach it (#13991) until pr-17090, which now rejects negative overhead under `WorkloadValidateResourcesAreNonNegative` (v0.20.2 #17201, v0.19.9 #17202); see [workload: Negative Pod overhead is rejected (pr-17090, fixes issue-13991)](workload.md#negative-pod-overhead-is-rejected-pr-17090-fixes-issue-13991)[^pr-17090].
 
 ## Stale DRA resource names after DeviceClass deletion
 
-A Workload kept its DRA-mapped resource names after the referenced DeviceClass was deleted, so requeue re-evaluated it against resources that no longer existed. Fixed in [[pr-14085]] (original #11927).
+A Workload kept its DRA-mapped resource names after the referenced DeviceClass was deleted, so requeue re-evaluated it against resources that no longer existed. Fixed in [PR #14085](https://github.com/kubernetes-sigs/kueue/pull/14085) (original #11927).
 
-Still open: a DeviceClass **change** never reaches a Workload that has already reserved quota ([[issue-14563]]).
+Still open: a DeviceClass **change** never reaches a Workload that has already reserved quota ([issue #14563](https://github.com/kubernetes-sigs/kueue/issues/14563)).
 
 ## Feature-gate stages (main / v0.20 development)
 
-From `pkg/features/kube_features.go` (source: kube_features.go). Contradiction with the older text on this page (Alpha/off): the code marks the first three as Beta and default-on.
+From `pkg/features/kube_features.go`[^pkg-features-kube_features.go]. Contradiction with the older text on this page (Alpha/off): the code marks the first three as Beta and default-on.
 
 | Gate | Stage / default | Depends on |
 |---|---|---|
@@ -175,30 +352,30 @@ The "No Topology-Aware Scheduling" alpha limitation above is superseded for feas
 
 ## Per-node device feasibility (`KueueDRADeviceFeasibility`)
 
-**Problem.** Quota bounds how many devices a ClusterQueue admits, not where they are. A Workload whose ResourceClaims no single node can satisfy was admitted on quota alone; Kueue ungated the Pods, kube-scheduler found no node, and the Workload sat Pending holding quota ([[pr-15577]], part of [[issue-10548]]).
+**Problem.** Quota bounds how many devices a ClusterQueue admits, not where they are. A Workload whose ResourceClaims no single node can satisfy was admitted on quota alone; Kueue ungated the Pods, kube-scheduler found no node, and the Workload sat Pending holding quota ([PR #15577](https://github.com/kubernetes-sigs/kueue/pull/15577), part of [issue #10548](https://github.com/kubernetes-sigs/kueue/issues/10548)).
 
-**Behaviour.** Kueue evaluates device availability per node before admission and treats a node that cannot satisfy the claims as unavailable, so a Workload no node can serve stays queued with quota free. It covers `ResourceClaimTemplate`s and DRA-backed extended resources. Implementation shape (source: `pkg/cache/scheduler/dra/`, `tas_dra.go`):
+**Behaviour.** Kueue evaluates device availability per node before admission and treats a node that cannot satisfy the claims as unavailable, so a Workload no node can serve stays queued with quota free. It covers `ResourceClaimTemplate`s and DRA-backed extended resources. Implementation shape[^pkg-cache-scheduler-dra][^pkg-cache-scheduler-tas_dra.go]:
 
 - `dra.Checker` wraps a `simulator.SchedulerSimulator`: it lets the inner simulator pick feasible nodes, then drops candidates whose devices cannot satisfy the Pod's claims. It allocates with the same structured-allocation engine kube-scheduler uses (`k8s.io/dynamic-resource-allocation/structured`), so both reach the same answer. The allocator is built lazily **once per snapshot** from ResourceClaims/ResourceSlices/DeviceClasses as they stand, so device state cannot shift mid-cycle. Compiled CEL selectors live in a shared `CELCache` that outlives snapshots.
 - **Extended-resource delegation** (`DRADelegation`): extended resources a DeviceClass can supply are zeroed out of the domain capacity request and left to the per-node device check (`Undelegated` keeps the original request). A leaf whose Node itself publishes a delegated resource (device plugin) counts that resource normally (originally all-or-nothing via `advertisesAll`; per resource via `advertises` since pr-19729); domains above the leaf cannot ask a node and keep the delegated request. The leader and workers each have their own delegation.
 - **Preemption limitation (superseded, see *preemption, ordering, snapshot cache and mixed extended resources*)**: `Checker.PreemptWorkload` originally freed the victim's Pods but **not the devices its claims hold**; pr-19702 now releases them, except for victims owned through a child object (JobSet, TrainJob, RayJob). Releasing devices is Beta work in the KEP.
-- Because TAS also uses the simulator to ask "what fits if everything is preempted", the fix in [[pr-15436]] (see [[topology-aware-scheduling]]) was motivated by exactly this case, a device held by a preemption candidate.
-- Leader PodSet DRA feasibility is checked when picking a domain (`TASLeaderPodSetFeasibility`, [[pr-15447]]). `TASNodeFeasibilityForAllLevels` makes per-node checks apply to Topologies whose lowest level is not `kubernetes.io/hostname`; without it "a rack of CPU-only nodes passes for a Workload requesting devices".
+- Because TAS also uses the simulator to ask "what fits if everything is preempted", the fix in [PR #15436](https://github.com/kubernetes-sigs/kueue/pull/15436) (see [topology-aware-scheduling](topology-aware-scheduling.md)) was motivated by exactly this case, a device held by a preemption candidate.
+- Leader PodSet DRA feasibility is checked when picking a domain (`TASLeaderPodSetFeasibility`, [PR #15447](https://github.com/kubernetes-sigs/kueue/pull/15447)). `TASNodeFeasibilityForAllLevels` makes per-node checks apply to Topologies whose lowest level is not `kubernetes.io/hostname`; without it "a rack of CPU-only nodes passes for a Workload requesting devices".
 - TAS reports node exclusions with reasons (per-node exclusion stats) so a rejected Workload's message shows why nodes were dropped.
 
-**Device taints** ([[pr-16081]], gate added in [[pr-16169]], fixes [[issue-15621]], [[issue-16112]]): the check ignored `DeviceTaintRule` taints, so Kueue could admit onto a device kube-scheduler rejects. `applyDeviceTaintRules` overlays matching rule taints onto the ResourceSlices (equivalent to kube-scheduler's `resourceslice/tracker`, but without a second typed-informer cache of every slice). It only applies when the `DeviceTaintRules` API is served (decided once at startup, to avoid a discovery request per list), `KueueDRAIntegrationDeviceTaints` is on **and** Kubernetes' own `DRADeviceTaintRules` gate is on. Claims that tolerate the taint may still use the device. The separate gate mirrors Kubernetes' `DRADeviceTaints` so taints graduate independently of feasibility; it covers taints in ResourceSlices as well as rules, including the rule watch.
+**Device taints** ([PR #16081](https://github.com/kubernetes-sigs/kueue/pull/16081), gate added in [PR #16169](https://github.com/kubernetes-sigs/kueue/pull/16169), fixes [issue #15621](https://github.com/kubernetes-sigs/kueue/issues/15621), [issue #16112](https://github.com/kubernetes-sigs/kueue/issues/16112)): the check ignored `DeviceTaintRule` taints, so Kueue could admit onto a device kube-scheduler rejects. `applyDeviceTaintRules` overlays matching rule taints onto the ResourceSlices (equivalent to kube-scheduler's `resourceslice/tracker`, but without a second typed-informer cache of every slice). It only applies when the `DeviceTaintRules` API is served (decided once at startup, to avoid a discovery request per list), `KueueDRAIntegrationDeviceTaints` is on **and** Kubernetes' own `DRADeviceTaintRules` gate is on. Claims that tolerate the taint may still use the device. The separate gate mirrors Kubernetes' `DRADeviceTaints` so taints graduate independently of feasibility; it covers taints in ResourceSlices as well as rules, including the rule watch.
 
-**Requeue** ([[pr-16098]], fixes [[issue-15769]]): Workloads rejected by the check are requeued when a ResourceSlice, DeviceClass, ResourceClaim (deallocated or deleted) or DeviceTaintRule change may free devices. The ResourceSlice watch is not limited to drivers named in `deviceClassMappings`, since the check reads every slice. Alongside, the TAS ResourceFlavor reconciler now requeues only ClusterQueues using the flavor ([[pr-16152]]). Perf: a TAS+DRA scheduler-performance config measures the check's per-cycle cost ([[pr-16317]], part of [[issue-14994]]). Its pass/fail thresholds were then set from 10 CI runs (source: pr-16652.md, fixes issue-16352, closes issue-14994).
+**Requeue** ([PR #16098](https://github.com/kubernetes-sigs/kueue/pull/16098), fixes [issue #15769](https://github.com/kubernetes-sigs/kueue/issues/15769)): Workloads rejected by the check are requeued when a ResourceSlice, DeviceClass, ResourceClaim (deallocated or deleted) or DeviceTaintRule change may free devices. The ResourceSlice watch is not limited to drivers named in `deviceClassMappings`, since the check reads every slice. Alongside, the TAS ResourceFlavor reconciler now requeues only ClusterQueues using the flavor ([PR #16152](https://github.com/kubernetes-sigs/kueue/pull/16152)). Perf: a TAS+DRA scheduler-performance config measures the check's per-cycle cost ([PR #16317](https://github.com/kubernetes-sigs/kueue/pull/16317), part of [issue #14994](https://github.com/kubernetes-sigs/kueue/issues/14994)). Its pass/fail thresholds were then set from 10 CI runs[^pr-16652] (fixes [issue #16352](https://github.com/kubernetes-sigs/kueue/issues/16352), closes [issue #14994](https://github.com/kubernetes-sigs/kueue/issues/14994)).
 
-**PodSets of one Workload now see each other's devices** (source: pr-16625.md; backport pr-16809, shipped v0.20.1; 0.20-only). Usage recorded between PodSets used `SinglePodRequests`, where delegated extended resources are zeroed, so two PodSets could share a node's single device-plugin device, and an elastic scale-up could stay pending. Recording now goes through `TASFlavorSnapshot.RequestsForDomain`, the same rule `forLeaf` uses. Remaining gaps: rack-level usage is not charged per node, and a node counts delegated resources only if it publishes all of them. Details: [[topology-aware-scheduling#DRA-backed extended resources counted between PodSets]].
+**PodSets of one Workload now see each other's devices**[^pr-16625] (backport [PR #16809](https://github.com/kubernetes-sigs/kueue/pull/16809), shipped v0.20.1; 0.20-only). Usage recorded between PodSets used `SinglePodRequests`, where delegated extended resources are zeroed, so two PodSets could share a node's single device-plugin device, and an elastic scale-up could stay pending. Recording now goes through `TASFlavorSnapshot.RequestsForDomain`, the same rule `forLeaf` uses. Remaining gaps: rack-level usage is not charged per node, and a node counts delegated resources only if it publishes all of them. Details: [topology-aware-scheduling: DRA-backed extended resources counted between PodSets](topology-aware-scheduling.md#dra-backed-extended-resources-counted-between-podsets).
 
 ## AdminAccess requests are not charged
 
-A device request with `exactly.adminAccess: true` gives shared, read-only access to devices that are already allocated, for example to a monitoring agent. Charging quota for it would count the device twice, once for the real owner and once for the monitor. kube-scheduler likewise leaves AdminAccess out of `allocatedDevices`. Since v0.20.0, such requests are accepted and **skipped** in every DRA quota path: `isAdminAccessRequest` in `claims.go`, the capacity path (`capacity.go`) and the counter path (`counters.go`). Other requests in the same claim are counted normally. This is a behaviour change, so it was not cherry-picked (source: pr-13642.md, claims.go).
+A device request with `exactly.adminAccess: true` gives shared, read-only access to devices that are already allocated, for example to a monitoring agent. Charging quota for it would count the device twice, once for the real owner and once for the monitor. kube-scheduler likewise leaves AdminAccess out of `allocatedDevices`. Since v0.20.0, such requests are accepted and **skipped** in every DRA quota path: `isAdminAccessRequest` in `claims.go`, the capacity path (`capacity.go`) and the counter path (`counters.go`). Other requests in the same claim are counted normally. This is a behaviour change, so it was not cherry-picked[^pr-13642][^claims.go].
 
 ## Prioritized lists (`firstAvailable`, `KueueDRAIntegrationPrioritizedList`, Alpha in v0.20, Beta on main)
 
-With the gate off, a request with `firstAvailable` is still refused with `FirstAvailable device selection is not supported`, and the Workload is inadmissible. With the gate on, `chargeForFirstAvailable` charges the request **only when the charge equals whatever alternative kube-scheduler will pick** (source: claims.go; CHANGELOG-0.20.md):
+With the gate off, a request with `firstAvailable` is still refused with `FirstAvailable device selection is not supported`, and the Workload is inadmissible. With the gate on, `chargeForFirstAvailable` charges the request **only when the charge equals whatever alternative kube-scheduler will pick**[^claims.go][^CHANGELOG-CHANGELOG-0.20.md]:
 
 - every alternative must map, through `deviceClassMappings`, to the **same logical resource** (otherwise `every alternative must map to "<r>", this one maps to "<r2>"`);
 - every alternative must ask for the **same count** (`every alternative must have count N, this one has M`);
@@ -208,11 +385,11 @@ With the gate off, a request with `firstAvailable` is still refused with `FirstA
 
 The request is then charged that count once, on the logical resource. The design issue (issue-13599.md) first proposed a looser **component-wise maximum envelope** over alternatives that map to different resources (e.g. a GPU alternative and a CPU alternative charge both). The shipped Alpha contract is the stricter rule above, from the KEP-2941 update in #13601, which "refuses a charge no active representation can hold exactly rather than saturating it". Treat the envelope text in the issue as historical.
 
-User docs (source: pr-16469.md, docs only; website cherry-pick pr-16523). The Workload does **not** record which alternative a Pod received. Read it from the Pod's generated ResourceClaim: `status.allocation.devices.results[*].request` reads `<request>/<alternative>`, e.g. `gpu/a100`. Mismatched counts and unmapped classes are refused with `DRAResourcesUnresolved`. If **any** alternative's DeviceClass does not exist, the kube-scheduler allocator fails the whole claim even when an earlier alternative could be satisfied, and the Pod stays Pending (`device class ... does not exist`). This was verified on kind during review.
+User docs[^pr-16469] (docs only; website cherry-pick [PR #16523](https://github.com/kubernetes-sigs/kueue/pull/16523)). The Workload does **not** record which alternative a Pod received. Read it from the Pod's generated ResourceClaim: `status.allocation.devices.results[*].request` reads `<request>/<alternative>`, e.g. `gpu/a100`. Mismatched counts and unmapped classes are refused with `DRAResourcesUnresolved`. If **any** alternative's DeviceClass does not exist, the kube-scheduler allocator fails the whole claim even when an earlier alternative could be satisfied, and the Pod stays Pending (`device class ... does not exist`). This was verified on kind during review.
 
 ## CEL device check: backtracking search, `allowMultipleAllocations`, mode `All` (2026-11, v0.21 main)
 
-Four changes to `pkg/dra/claims.go` since the check was greedy (source: pr-19172.md, pr-19169.md, pr-19296.md, pr-19158.md, issue-19161.md, issue-18996.md):
+Four changes to `pkg/dra/claims.go` since the check was greedy[^pr-19172][^pr-19169][^pr-19296][^pr-19158][^issue-19161][^issue-18996]:
 
 - **Search instead of greedy matching (pr-19172, fixes issue-19161).** The first pass still gives each request the first matching unused devices. When a request falls short, the check now tries other device choices before reporting a shortage. It walks requests, `firstAvailable` alternatives and devices in the kube-scheduler allocator's order, tries each device set for a request only once, and drops a choice as soon as too few unused matching devices remain. Previously an earlier request that took a device a later request needed produced a false "insufficient matching devices" even when another assignment satisfied every request.
   - **Stops at the first CEL evaluation error**; the claim keeps its shortage and the error is reported.
@@ -233,16 +410,16 @@ Four changes to `pkg/dra/claims.go` since the check was greedy (source: pr-19172
 
 `ResolveExtendedResourceQuota` (`pkg/dra/extended_resources.go`) charges DRA-backed extended resources to a logical `deviceClassMappings` quota key.
 
-- **Aggregate before mapping** ([[pr-14200]]; backports [[pr-14396]], [[pr-14397]]): Pod-level aggregation (max over init containers, sum over regular containers, then max of the two) is non-linear, and it used to run *after* mapping each name to its quota key, so two names mapped to one key collapsed: init `vendor.example/a: 5` plus regular `vendor.example/b: 5` charged `gpu-claims: 5` instead of 10. Now aggregation runs per original name and `charge[key] = sum(PodAggregation(R) for R mapped to key)`. Each name's mapping is resolved once per PodSet (not once per container occurrence), closing a window where a DeviceClass created/deleted between reads gave inconsistent results. The integer-quantity check on extended resources now applies only once a matching DeviceClass is found (a fractional request such as `other.example/d: 1500m` with no DeviceClass is fine on the normal quota path), and still runs per container so two fractional requests cannot sum to a whole one.
-- **Negative requests dropped** ([[pr-14367]], fixes #14216): `extendedResourceRequests` skipped only zero quantities; it now skips `Sign() <= 0`, so a negative request cannot cancel a legitimate charge on the same key. Defence in depth: `WorkloadValidateResourcesAreNonNegative` (default since v0.20) already rejects negatives at write time, but the webhook is not run on reconcile, so pre-existing or gate-off objects could reach this path. `NeedsDRAReconcile` still uses `!IsZero()`, so a negative-only request triggers a reconcile that resolves to nothing.
-- **Init containers** ([[pr-15983]], fixes [[issue-15937]]): collection/charge helpers were extracted and accounting corrected: restartable (sidecar) init containers *add* to regular-container requests; non-restartable ones use max-based accounting. Backports [[pr-16102]], [[pr-16103]].
-- **Preprocessing trigger**: `NeedsDRAReconcile` reads raw container `requests` before `AdjustResources` runs, so an extended resource that appears only via a limit or a LimitRange default skipped DRA preprocessing and reached quota under its raw name ([[issue-14393]], closed; see also [[workload-resource-adjustment]]).
-- **DeviceClass events reach LimitRange-defaulted requests** (source: pr-17803.md; backports pr-17864/0.20, pr-17867/0.19; merged 2026-10-28, pending the next patch releases). Suppose a Workload's extended-resource request comes only from a namespace LimitRange `default` or `defaultRequest`, and no DeviceClass backs that name yet, so the raw name has no quota. Creating the DeviceClass should move the charge to the mapped logical resource. Instead the Workload stayed `Pending` until some unrelated event reprocessed it. The cause: `deviceClassHandler.reconcileWorkloads` (`pkg/controller/core/workload_controller.go`) finds affected Workloads through the `WorkloadExtendedResourceKey` index (`spec.extendedResources`) combined with `QuotaReserved=False`, and that index is built from the raw spec, so it never sees LimitRange defaults. Now the handler also calls `namespacesWithDefaultedResources`. It lists LimitRanges through the `LimitRangeHasContainerOrPodType` index and collects the namespaces with a **container**-type item whose `defaultRequest` or `default` sets a non-zero value for one of the affected names. On DeviceClass create and delete, the affected names are `spec.extendedResourceName` and the implicit `deviceclass.resource.kubernetes.io/<class>`; on update, the old and new `extendedResourceName`. For each such namespace, `resourceUpdatesHandler.queueReconcileForPending` re-reconciles pending Workloads that need DRA processing and re-queues the other admissible pending ones. Pod-type LimitRange items are not consulted. The 0.19 backport has the same production change; its tests use `spec.extendedResourceName` because the release-0.19 handler does not track implicit names (source: pr-17867.md).
-- **Per-event cost of the check** (source: pr-17424.md, fixes issue-17422.md; backports pr-17444/0.20, pr-17443/0.19; shipped in **v0.20.3** (#17444) and **v0.19.10** (#17443) per the CHANGELOGs). Since #15284 the workload controller's `needsDRAReconcile` built a full `workload.Info` (LimitRange and RuntimeClass reads, effective specs, total requests, scheduling hash) on every Workload event when the DRA extended-resource gates were on. It now builds it only when a DeviceClass backs an extended resource, because otherwise `NeedsDRAReconcile` returns false anyway. `effectivePodSpecs` also compares only the fields the adjustments change (`Overhead`, container and Pod `Resources`) instead of deep-comparing whole PodSpecs. No behaviour change; in `make run-performance-scheduler`, `needsDRAReconcile` went from 3.03s to 0.05s of CPU and `Info.Update` from 8.49s to 4.98s.
+- **Aggregate before mapping** ([PR #14200](https://github.com/kubernetes-sigs/kueue/pull/14200); backports [PR #14396](https://github.com/kubernetes-sigs/kueue/pull/14396), [PR #14397](https://github.com/kubernetes-sigs/kueue/pull/14397)): Pod-level aggregation (max over init containers, sum over regular containers, then max of the two) is non-linear, and it used to run *after* mapping each name to its quota key, so two names mapped to one key collapsed: init `vendor.example/a: 5` plus regular `vendor.example/b: 5` charged `gpu-claims: 5` instead of 10. Now aggregation runs per original name and `charge[key] = sum(PodAggregation(R) for R mapped to key)`. Each name's mapping is resolved once per PodSet (not once per container occurrence), closing a window where a DeviceClass created/deleted between reads gave inconsistent results. The integer-quantity check on extended resources now applies only once a matching DeviceClass is found (a fractional request such as `other.example/d: 1500m` with no DeviceClass is fine on the normal quota path), and still runs per container so two fractional requests cannot sum to a whole one.
+- **Negative requests dropped** ([PR #14367](https://github.com/kubernetes-sigs/kueue/pull/14367), fixes #14216): `extendedResourceRequests` skipped only zero quantities; it now skips `Sign() <= 0`, so a negative request cannot cancel a legitimate charge on the same key. Defence in depth: `WorkloadValidateResourcesAreNonNegative` (default since v0.20) already rejects negatives at write time, but the webhook is not run on reconcile, so pre-existing or gate-off objects could reach this path. `NeedsDRAReconcile` still uses `!IsZero()`, so a negative-only request triggers a reconcile that resolves to nothing.
+- **Init containers** ([PR #15983](https://github.com/kubernetes-sigs/kueue/pull/15983), fixes [issue #15937](https://github.com/kubernetes-sigs/kueue/issues/15937)): collection/charge helpers were extracted and accounting corrected: restartable (sidecar) init containers *add* to regular-container requests; non-restartable ones use max-based accounting. Backports [PR #16102](https://github.com/kubernetes-sigs/kueue/pull/16102), [PR #16103](https://github.com/kubernetes-sigs/kueue/pull/16103).
+- **Preprocessing trigger**: `NeedsDRAReconcile` reads raw container `requests` before `AdjustResources` runs, so an extended resource that appears only via a limit or a LimitRange default skipped DRA preprocessing and reached quota under its raw name ([issue #14393](https://github.com/kubernetes-sigs/kueue/issues/14393), closed; see also [workload-resource-adjustment](workload-resource-adjustment.md)).
+- **DeviceClass events reach LimitRange-defaulted requests**[^pr-17803] (backports [PR #17864](https://github.com/kubernetes-sigs/kueue/pull/17864)/0.20, [PR #17867](https://github.com/kubernetes-sigs/kueue/pull/17867)/0.19; merged 2026-10-28, pending the next patch releases). Suppose a Workload's extended-resource request comes only from a namespace LimitRange `default` or `defaultRequest`, and no DeviceClass backs that name yet, so the raw name has no quota. Creating the DeviceClass should move the charge to the mapped logical resource. Instead the Workload stayed `Pending` until some unrelated event reprocessed it. The cause: `deviceClassHandler.reconcileWorkloads` (`pkg/controller/core/workload_controller.go`) finds affected Workloads through the `WorkloadExtendedResourceKey` index (`spec.extendedResources`) combined with `QuotaReserved=False`, and that index is built from the raw spec, so it never sees LimitRange defaults. Now the handler also calls `namespacesWithDefaultedResources`. It lists LimitRanges through the `LimitRangeHasContainerOrPodType` index and collects the namespaces with a **container**-type item whose `defaultRequest` or `default` sets a non-zero value for one of the affected names. On DeviceClass create and delete, the affected names are `spec.extendedResourceName` and the implicit `deviceclass.resource.kubernetes.io/<class>`; on update, the old and new `extendedResourceName`. For each such namespace, `resourceUpdatesHandler.queueReconcileForPending` re-reconciles pending Workloads that need DRA processing and re-queues the other admissible pending ones. Pod-type LimitRange items are not consulted. The 0.19 backport has the same production change; its tests use `spec.extendedResourceName` because the release-0.19 handler does not track implicit names[^pr-17867].
+- **Per-event cost of the check**[^pr-17424] (fixes [issue #17422](https://github.com/kubernetes-sigs/kueue/issues/17422); backports [PR #17444](https://github.com/kubernetes-sigs/kueue/pull/17444)/0.20, [PR #17443](https://github.com/kubernetes-sigs/kueue/pull/17443)/0.19; shipped in **v0.20.3** ([#17444](https://github.com/kubernetes-sigs/kueue/issues/17444)) and **v0.19.10** ([#17443](https://github.com/kubernetes-sigs/kueue/issues/17443)) per the CHANGELOGs). Since #15284 the workload controller's `needsDRAReconcile` built a full `workload.Info` (LimitRange and RuntimeClass reads, effective specs, total requests, scheduling hash) on every Workload event when the DRA extended-resource gates were on. It now builds it only when a DeviceClass backs an extended resource, because otherwise `NeedsDRAReconcile` returns false anyway. `effectivePodSpecs` also compares only the fields the adjustments change (`Overhead`, container and Pod `Resources`) instead of deep-comparing whole PodSpecs. No behaviour change; in `make run-performance-scheduler`, `needsDRAReconcile` went from 3.03s to 0.05s of CPU and `Info.Update` from 8.49s to 4.98s.
 
 ## CEL feature set used to compile device selectors
 
-Kueue compiles DRA selectors with `dracel.NewCache(..., dracel.Features{})` in `pkg/dra/claims.go` and in Configuration validation (`pkg/config/validation.go`). With `k8s.io/dynamic-resource-allocation` v0.36 that empty feature set narrowed the CEL environment, so a selector the apiserver accepted (e.g. `exists()` or `includes()` over a list attribute) could be refused by Kueue. Since v0.20.0 (Kubernetes 1.37 libraries, #15448) the stored-expressions environment uses the newest `device` type whatever `Features` says, so this no longer applies. Kueue 0.19 still uses v0.36.2 and refuses such selectors, but ResourceSlices only carry list attributes while the apiserver's alpha `DRAListTypeAttributes` gate is on, so no backport is planned (source: issue-14372.md, closed; claims.go).
+Kueue compiles DRA selectors with `dracel.NewCache(..., dracel.Features{})` in `pkg/dra/claims.go` and in Configuration validation (`pkg/config/validation.go`). With `k8s.io/dynamic-resource-allocation` v0.36 that empty feature set narrowed the CEL environment, so a selector the apiserver accepted (e.g. `exists()` or `includes()` over a list attribute) could be refused by Kueue. Since v0.20.0 (Kubernetes 1.37 libraries, #15448) the stored-expressions environment uses the newest `device` type whatever `Features` says, so this no longer applies. Kueue 0.19 still uses v0.36.2 and refuses such selectors, but ResourceSlices only carry list attributes while the apiserver's alpha `DRAListTypeAttributes` gate is on, so no backport is planned[^issue-14372][^claims.go] (closed).
 
 ## CEL availability checks count only complete, latest-generation pools
 
@@ -250,63 +427,63 @@ Source: pr-17649.md (fixes issue-14573.md); backports pr-17706 (0.20) and pr-177
 
 When a ResourceClaimTemplate request has CEL selectors, `validateCELSelectorsAgainstDevices` (`pkg/dra/claims.go`) lists ResourceSlices and checks that enough devices match each request. It lists all slices, or only the drivers of the counter- or capacity-backed mappings when every CEL request uses one. If too few devices match, the Workload is treated as unsatisfiable and does not reserve quota. `buildDeviceListFromSlices` used to flatten every listed slice. The ResourceSlice API, however, requires consumers to use only a pool's highest `spec.pool.generation` and to skip a pool that has fewer slices than `spec.pool.resourceSliceCount`. The DRA allocator does this. The resourceslice controller updates a multi-slice pool one slice at a time, so during an update Kueue could count an old-generation device together with one from an incomplete newer generation. It then charged quota for devices the allocator cannot use. Repro (issue-14573.md): a request for two devices, one generation-1 slice, and one visible slice of a two-slice generation 2. Kueue returned `gpu: 2` with no error.
 
-Now (source: claims.go, counters.go):
+Now[^claims.go][^pkg-dra-counters.go]:
 
 - Slices are grouped by driver, then by pool, with the `groupSlicesByPool` / `poolInfo.isComplete` helpers that the counter path already used. A newer generation replaces older slices of the same pool, and a pool is eligible only when its slice count equals `resourceSliceCount`. Pools with the same name under different drivers stay separate.
 - An incomplete pool is skipped with the V(4) log `Skipping incomplete pool` (driver, pool). There is no fallback to the older generation.
 - Devices from eligible slices are emitted in the original listing order, because matching reserves devices greedily across requests.
-- If too few eligible devices remain, the existing error path keeps the Workload inadmissible and retries it with backoff (source: pr-17649.md).
+- If too few eligible devices remain, the existing error path keeps the Workload inadmissible and retries it with backoff[^pr-17649].
 
 ## Requeue keeps charges only for the same generation
 
 DRA charges cannot be rebuilt from the Workload object: the spec carries `resourceClaims`, not the quota keys they translate to, and only the workload controller resolves them. So `Manager.RequeueWorkload` (`pkg/cache/queue/manager.go`) re-reads the object but keeps the preprocessed `TotalRequests` (`workload.WithPreserveTotalRequests()`). Meanwhile `PushOrUpdate` drops updates for a Workload that is inflight in the scheduler. A DRA Workload whose spec changed while inflight was therefore requeued as the new object paired with the old charges, and its scheduling-equivalence hash was computed from that mix, giving at least one cycle of over- or under-admission (issue-14535.md).
 
-Fix (source: pr-14562.md, fixes issue-14535.md; backports pr-17208 in v0.20.2, pr-17211 in v0.19.9 per the CHANGELOGs): with `KueueDRAIntegration` on, if the requeued object's `metadata.generation` differs from the inflight `Info`'s, `requeueWorkloadLocked` does **not** requeue it. It returns a copy that `RequeueWorkload` sends to the workload controller through `draReconcileChannel` **after** releasing `m.Lock()` (as `AddLocalQueue` does), logging `Sent DRA workload to reconcile channel due to a generation change while inflight` at V(4). The controller recomputes the charges and pushes the Workload again. With the same generation, the charges are kept as before. The gate check matters: with it off, `NeedsDRAReconcile` can still be true through `KueueDRARejectWorkloadsWhenDRADisabled`, but no channel is wired, so a send would block. Limitation: a DeviceClass change moves an extended-resource charge without bumping the generation; that case relies on the reconcile the DeviceClass change triggers. Re-running preprocessing inside requeue was rejected because it needs the client, ResourceSlice cache and DeviceClass mapper while `RequeueWorkload` holds the lock (source: manager.go).
+Fix[^pr-14562] (fixes [issue #14535](https://github.com/kubernetes-sigs/kueue/issues/14535); backports [PR #17208](https://github.com/kubernetes-sigs/kueue/pull/17208) in v0.20.2, [PR #17211](https://github.com/kubernetes-sigs/kueue/pull/17211) in v0.19.9 per the CHANGELOGs): with `KueueDRAIntegration` on, if the requeued object's `metadata.generation` differs from the inflight `Info`'s, `requeueWorkloadLocked` does **not** requeue it. It returns a copy that `RequeueWorkload` sends to the workload controller through `draReconcileChannel` **after** releasing `m.Lock()` (as `AddLocalQueue` does), logging `Sent DRA workload to reconcile channel due to a generation change while inflight` at V(4). The controller recomputes the charges and pushes the Workload again. With the same generation, the charges are kept as before. The gate check matters: with it off, `NeedsDRAReconcile` can still be true through `KueueDRARejectWorkloadsWhenDRADisabled`, but no channel is wired, so a send would block. Limitation: a DeviceClass change moves an extended-resource charge without bumping the generation; that case relies on the reconcile the DeviceClass change triggers. Re-running preprocessing inside requeue was rejected because it needs the client, ResourceSlice cache and DeviceClass mapper while `RequeueWorkload` holds the lock[^pkg-cache-queue-manager.go].
 
 ## Requeued condition persistence
 
-When a DRA Workload is marked inadmissible (`Requeued=False`, reason `Inadmissible`) and the cause is later resolved, `handleDRA` used to clear the stale conditions **in memory only**, never calling `PatchAdmissionStatus`, so the Workload stayed excluded ([[issue-13969]]). [[pr-15888]] persists `Requeued=True` with reason `DRAResourcesResolved` (backports [[pr-15959]], [[pr-15960]]). [[pr-15961]] (fixes [[issue-15936]], [[issue-14035]]; folds in #14791) removes the remaining in-memory-only condition mutations: the DRA reconciler preprocesses Workloads before queueing and persists `Requeued` transitions so queue/cache decisions match persisted state, including when a Workload leaves backoff. Invariant: DRA controller state changes must be written through the API, never only to the in-memory copy that is queued. Open: dedicated DRA reasons for `WorkloadQuotaReserved=False` ([[issue-15953]]).
+When a DRA Workload is marked inadmissible (`Requeued=False`, reason `Inadmissible`) and the cause is later resolved, `handleDRA` used to clear the stale conditions **in memory only**, never calling `PatchAdmissionStatus`, so the Workload stayed excluded ([issue #13969](https://github.com/kubernetes-sigs/kueue/issues/13969)). [PR #15888](https://github.com/kubernetes-sigs/kueue/pull/15888) persists `Requeued=True` with reason `DRAResourcesResolved` (backports [PR #15959](https://github.com/kubernetes-sigs/kueue/pull/15959), [PR #15960](https://github.com/kubernetes-sigs/kueue/pull/15960)). [PR #15961](https://github.com/kubernetes-sigs/kueue/pull/15961) (fixes [issue #15936](https://github.com/kubernetes-sigs/kueue/issues/15936), [issue #14035](https://github.com/kubernetes-sigs/kueue/issues/14035); folds in #14791) removes the remaining in-memory-only condition mutations: the DRA reconciler preprocesses Workloads before queueing and persists `Requeued` transitions so queue/cache decisions match persisted state, including when a Workload leaves backoff. Invariant: DRA controller state changes must be written through the API, never only to the in-memory copy that is queued. Open: dedicated DRA reasons for `WorkloadQuotaReserved=False` ([issue #15953](https://github.com/kubernetes-sigs/kueue/issues/15953)).
 
-**`Requeued=False` is re-asserted on a repeated failure** (source: pr-17093.md, pr-17294.md, workload_controller.go). The DRA paths set `Requeued=False` only when the `QuotaReserved` update itself changed something (`if updated && SetRequeuedCondition(...)`). So when the same validation error was already recorded, a Workload could keep `Requeued=True` after DRA validation failed again. The `Requeued` change is now evaluated on its own (`changed = updated || requeuedChanged`). pr-17093 also stopped error-logging DRA validation failures on every reconcile. pr-17294 then replaced the Warning/Normal events that pr-17093 had added (never released) with `V(3)` logs `Workload status updated` (reason, message) and `Updated previous inadmissible conditions after successful DRA processing`, written only after the status update succeeds. pr-17093 was backported as pr-17332/0.20 and pr-17410/0.19. Both shipped in **v0.20.3** / **v0.19.10**, as an Observability entry in each CHANGELOG that also covers the `Requeued=False` fix and the V(3) logging (source: CHANGELOG-0.20.md, CHANGELOG-0.19.md). Backports of pr-17294: pr-17445/0.20, pr-17447/0.19. To make the 0.19 cherry-pick of pr-17093 possible, the DRA reconciler refactor #13549 (pr-17314) and pr-15961 (pr-17368) were backported to release-0.19 as well, all with release note NONE.
+**`Requeued=False` is re-asserted on a repeated failure**[^pr-17093][^pr-17294][^pkg-controller-core-workload_controller.go]. The DRA paths set `Requeued=False` only when the `QuotaReserved` update itself changed something (`if updated && SetRequeuedCondition(...)`). So when the same validation error was already recorded, a Workload could keep `Requeued=True` after DRA validation failed again. The `Requeued` change is now evaluated on its own (`changed = updated || requeuedChanged`). pr-17093 also stopped error-logging DRA validation failures on every reconcile. pr-17294 then replaced the Warning/Normal events that pr-17093 had added (never released) with `V(3)` logs `Workload status updated` (reason, message) and `Updated previous inadmissible conditions after successful DRA processing`, written only after the status update succeeds. pr-17093 was backported as pr-17332/0.20 and pr-17410/0.19. Both shipped in **v0.20.3** / **v0.19.10**, as an Observability entry in each CHANGELOG that also covers the `Requeued=False` fix and the V(3) logging[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. Backports of pr-17294: pr-17445/0.20, pr-17447/0.19. To make the 0.19 cherry-pick of pr-17093 possible, the DRA reconciler refactor #13549 (pr-17314) and pr-15961 (pr-17368) were backported to release-0.19 as well, all with release note NONE.
 
-**Warning event when DRA resources cannot be resolved** (source: pr-16857.md, fixes issue-16855.md, workload_controller.go). Main only. The maintainer declined a cherry-pick because the event is new, so it first ships in the next minor release. Before, `kubectl describe workload` showed no event when DRA preprocessing failed, for example when a ResourceClaimTemplate used a DeviceClass missing from `deviceClassMappings`. `markDRAInadmissible` now emits a `Warning` event on the Workload:
+**Warning event when DRA resources cannot be resolved**[^pr-16857] (fixes [issue #16855](https://github.com/kubernetes-sigs/kueue/issues/16855), workload_controller.go). Main only. The maintainer declined a cherry-pick because the event is new, so it first ships in the next minor release. Before, `kubectl describe workload` showed no event when DRA preprocessing failed, for example when a ResourceClaimTemplate used a DeviceClass missing from `deviceClassMappings`. `markDRAInadmissible` now emits a `Warning` event on the Workload:
 
 - reason: the `Requeued` reason from `draConditionReasonsWithLegacyFallback()`, i.e. `DRAResourcesUnresolved` with `UnadmittedWorkloadsObservability` (Beta, on since v0.20), otherwise `Inadmissible`;
 - message: the aggregated field errors, truncated with `api.TruncateEventMessage`;
 - emitted only **after** the status patch succeeds, and only when the failure is new: there is no `QuotaReserved` condition, or it is not `False` with the same reason and the same truncated message, or `Requeued` is `True` (a failure that recurs after an earlier successful DRA resolution). A Workload reconciled again with the same recorded failure gets no duplicate event.
 
-The original PR description also made `SetRequeuedCondition` independent of `updated`. That part had already landed through pr-17093 before this PR was rebased (source: pr-16857.md).
+The original PR description also made `SetRequeuedCondition` independent of `updated`. That part had already landed through pr-17093 before this PR was rebased[^pr-16857].
 
 ## `excludeDeviceClassNames` for companion devices (Alpha, `KueueDRAExcludeDeviceClasses`, off)
 
-Configuration lists `excludeDeviceClassNames`. Kueue skips DRA requests on those DeviceClasses: no quota is charged, and they are not rejected for `allocationMode: All` or a missing mapping. An extended resource backed by a listed class is not charged either. Use it for companion devices such as RDMA NICs that ride along with accelerators charged another way. A `firstAvailable` request that mixes listed and unlisted classes is still rejected (source: pr-18632.md, fixes issue-18171.md).
+Configuration lists `excludeDeviceClassNames`. Kueue skips DRA requests on those DeviceClasses: no quota is charged, and they are not rejected for `allocationMode: All` or a missing mapping. An extended resource backed by a listed class is not charged either. Use it for companion devices such as RDMA NICs that ride along with accelerators charged another way. A `firstAvailable` request that mixes listed and unlisted classes is still rejected[^pr-18632] (fixes [issue #18171](https://github.com/kubernetes-sigs/kueue/issues/18171)).
 
 ## When the CEL device-availability check is skipped
 
 The workload controller counts matching devices in ResourceSlices for CEL selectors and marks the Workload inadmissible (`QuotaReserved=False`, `DRAResourcesUnresolved`, "insufficient matching devices for CEL selector in DeviceClass ...") when too few exist. CEL compilation always runs first, so invalid selectors are always rejected. The *present-device count* is skipped when:
 
-- the target ClusterQueue has a **MultiKueue** admission check: the manager has no worker ResourceSlices; availability is evaluated on the worker. Also applies when the check is added after the Workload was already inadmissible (source: pr-17916.md, fixes issue-17769.md);
+- the target ClusterQueue has a **MultiKueue** admission check: the manager has no worker ResourceSlices; availability is evaluated on the worker. Also applies when the check is added after the Workload was already inadmissible[^pr-17916] (fixes [issue #17769](https://github.com/kubernetes-sigs/kueue/issues/17769));
 
 ## Pool eligibility is one shared helper
 
-CEL availability, counter and capacity paths share one pool-eligibility helper. A pool counts only when complete and valid at its highest observed generation (grouped by driver and pool name). As in the allocator (`k8s.io/dynamic-resource-allocation/structured`) a pool is invalid when two devices share a name, two counter sets share a name, or a device consumes a counter set/counter missing from the pool's `sharedCounters`. Invalid pools are skipped (logged at V(4)); listing order is preserved so overlapping CEL requests still reserve greedily in the same order; too few eligible devices keeps the existing internal-error path (inadmissible, retry with backoff) (source: pr-18133.md, fixes issue-17705.md).
+CEL availability, counter and capacity paths share one pool-eligibility helper. A pool counts only when complete and valid at its highest observed generation (grouped by driver and pool name). As in the allocator (`k8s.io/dynamic-resource-allocation/structured`) a pool is invalid when two devices share a name, two counter sets share a name, or a device consumes a counter set/counter missing from the pool's `sharedCounters`. Invalid pools are skipped (logged at V(4)); listing order is preserved so overlapping CEL requests still reserve greedily in the same order; too few eligible devices keeps the existing internal-error path (inadmissible, retry with backoff)[^pr-18133] (fixes [issue #17705](https://github.com/kubernetes-sigs/kueue/issues/17705)).
 
 ## Missing DeviceClass rejects the Workload
 
-kube-scheduler fails a whole claim if any named class is missing (in a request or a `firstAvailable` alternative), so admitting such a Workload left Pods unscheduled while holding quota. `GetResourceRequestsForResourceClaimTemplates` now checks every DeviceClass (in `exactly` requests and `firstAvailable` alternatives, empty names skipped) before the CEL check and returns a `NotFound` field error; QuotaReserved reports `DeviceClass does not exist`. The DeviceClass watcher is now registered whenever `KueueDRAIntegration` is on (previously required `KueueDRAIntegrationExtendedResource`); on DeviceClass creation it requeues, after one second, Workloads with claim templates, `QuotaReserved=False`, held back by DRA. Extended-resource processing in that handler still needs `KueueDRAIntegrationExtendedResource` (source: pr-18809.md).
+kube-scheduler fails a whole claim if any named class is missing (in a request or a `firstAvailable` alternative), so admitting such a Workload left Pods unscheduled while holding quota. `GetResourceRequestsForResourceClaimTemplates` now checks every DeviceClass (in `exactly` requests and `firstAvailable` alternatives, empty names skipped) before the CEL check and returns a `NotFound` field error; QuotaReserved reports `DeviceClass does not exist`. The DeviceClass watcher is now registered whenever `KueueDRAIntegration` is on (previously required `KueueDRAIntegrationExtendedResource`); on DeviceClass creation it requeues, after one second, Workloads with claim templates, `QuotaReserved=False`, held back by DRA. Extended-resource processing in that handler still needs `KueueDRAIntegrationExtendedResource`[^pr-18809].
 
 ## Note on device tests and LimitRange
 
-A LimitRange-derived device request depends on the Workload and LimitRange watches; they are unordered, so the scheduler can admit from empty requests before the LimitRange reaches the manager cache (a test flake, not a product bug) (source: pr-18749.md).
+A LimitRange-derived device request depends on the Workload and LimitRange watches; they are unordered, so the scheduler can admit from empty requests before the LimitRange reaches the manager cache (a test flake, not a product bug)[^pr-18749].
 
 ## `KueueDRADeviceFeasibility`: per-node Pod counts and unbound devices (main, Alpha)
 
-- **Pods per node (pr-19620, part of #17753).** The device check only said whether *one* Pod fits on a node, so TAS could place more GPU Pods on a node than it had GPUs. TAS now counts how many of a PodSet's Pods each node's devices can take and places no more than that. A PodSet group sees the devices that earlier groups of the same Workload take (source: pr-19620.md).
-- **Admitted but unbound Pods (pr-19634).** Until kube-scheduler binds an admitted Workload's Pods, their devices look free, so another Workload could be admitted onto them. The allocator, checker, snapshot and scheduler now hold those devices as taken until the Pods are bound; replacement and fit checks use the same holds (source: pr-19634.md).
+- **Pods per node (pr-19620, part of #17753).** The device check only said whether *one* Pod fits on a node, so TAS could place more GPU Pods on a node than it had GPUs. TAS now counts how many of a PodSet's Pods each node's devices can take and places no more than that. A PodSet group sees the devices that earlier groups of the same Workload take[^pr-19620].
+- **Admitted but unbound Pods (pr-19634).** Until kube-scheduler binds an admitted Workload's Pods, their devices look free, so another Workload could be admitted onto them. The allocator, checker, snapshot and scheduler now hold those devices as taken until the Pods are bound; replacement and fit checks use the same holds[^pr-19634].
 
 ## `KueueDRADeviceFeasibility`: preemption, ordering, snapshot cache and mixed extended resources (main, Alpha, 2026-11-25..26)
 
-Five follow-ups to the per-node check (source: pr-19695.md, pr-19702.md, pr-19703.md, pr-19710.md, pr-19729.md, pr-19829.md; issue-19728.md). All are behind `KueueDRADeviceFeasibility` (Alpha, off); part of #17753. They supersede the *Preemption limitation* bullet above and the "leaf publishes every delegated resource" wording of the *Extended-resource delegation* bullet.
+Five follow-ups to the per-node check[^pr-19695][^pr-19702][^pr-19703][^pr-19710][^pr-19729][^pr-19829][^issue-19728]. All are behind `KueueDRADeviceFeasibility` (Alpha, off); part of #17753. They supersede the *Preemption limitation* bullet above and the "leaf publishes every delegated resource" wording of the *Extended-resource delegation* bullet.
 
 - **Preemption gives devices back (pr-19702).** The preemption simulation used to keep a victim's devices taken, so a Workload needing them stayed pending even when preemption would free them. The simulation now releases the victim's devices. Limit: a JobSet, TrainJob or RayJob owns its Pods through a child object, so preempting the Workload frees no devices in the simulation yet (the KEP lists this for Beta; the docs list it as a limitation).
 - **Devices of PodSets moved off a failed node (pr-19695).** During node replacement Kueue moves a Workload's Pods one PodSet at a time. It booked their CPU and memory but not their DRA devices, so a PodSet moved afterwards could land on the same GPU. Each moved PodSet's devices are now taken, leader first.
@@ -317,13 +494,66 @@ Five follow-ups to the per-node check (source: pr-19695.md, pr-19702.md, pr-1970
 
 ## Related pages
 
-- [[resource-flavor]]
-- [[cluster-queue]]
-- [[workload]]
-- [[admission]]
-- [[resource-transformer]]
-- [[provisioning-request]]
-- [[feature-gates]]
-- [[admission-fair-sharing]]
-- [[topology-aware-scheduling]]
-- [[workload-resource-adjustment]] — DRA detection and DRA processing can run against different (raw vs adjusted) request views.
+- [resource-flavor](resource-flavor.md)
+- [cluster-queue](cluster-queue.md)
+- [workload](workload.md)
+- [admission](admission.md)
+- [resource-transformer](resource-transformer.md)
+- [provisioning-request](provisioning-request.md)
+- [feature-gates](feature-gates.md)
+- [admission-fair-sharing](admission-fair-sharing.md)
+- [topology-aware-scheduling](topology-aware-scheduling.md)
+- [workload-resource-adjustment](workload-resource-adjustment.md) — DRA detection and DRA processing can run against different (raw vs adjusted) request views.
+
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
+[^keps-2941-DRA-README.md]: [`keps/2941-DRA/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2941-DRA/README.md)
+[^pr-19989]: [PR #19989](https://github.com/kubernetes-sigs/kueue/pull/19989)
+[^pr-17141]: [PR #17141](https://github.com/kubernetes-sigs/kueue/pull/17141)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/workload_controller.go)
+[^pkg-dra-extended_resource_cache.go]: [`pkg/dra/extended_resource_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/dra/extended_resource_cache.go)
+[^keps-2941-DRA-kep.yaml]: [`keps/2941-DRA/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2941-DRA/kep.yaml)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go)
+[^pkg-dra-claims.go]: [`pkg/dra/claims.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/dra/claims.go)
+[^claims.go]: [`claims.go`](Kueue file claims.go; the page does not give its full path)
+[^CHANGELOG-CHANGELOG-0.18.md]: [`CHANGELOG/CHANGELOG-0.18.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.18.md)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
+[^pr-13642]: [PR #13642](https://github.com/kubernetes-sigs/kueue/pull/13642)
+[^pr-19988]: [PR #19988](https://github.com/kubernetes-sigs/kueue/pull/19988)
+[^pr-17090]: [PR #17090](https://github.com/kubernetes-sigs/kueue/pull/17090)
+[^pkg-cache-scheduler-dra]: [`pkg/cache/scheduler/dra`](https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/dra)
+[^pkg-cache-scheduler-tas_dra.go]: [`pkg/cache/scheduler/tas_dra.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/tas_dra.go)
+[^pr-16652]: [PR #16652](https://github.com/kubernetes-sigs/kueue/pull/16652)
+[^pr-16625]: [PR #16625](https://github.com/kubernetes-sigs/kueue/pull/16625)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^pr-16469]: [PR #16469](https://github.com/kubernetes-sigs/kueue/pull/16469)
+[^pr-19172]: [PR #19172](https://github.com/kubernetes-sigs/kueue/pull/19172)
+[^pr-19169]: [PR #19169](https://github.com/kubernetes-sigs/kueue/pull/19169)
+[^pr-19296]: [PR #19296](https://github.com/kubernetes-sigs/kueue/pull/19296)
+[^pr-19158]: [PR #19158](https://github.com/kubernetes-sigs/kueue/pull/19158)
+[^issue-19161]: [issue #19161](https://github.com/kubernetes-sigs/kueue/issues/19161)
+[^issue-18996]: [issue #18996](https://github.com/kubernetes-sigs/kueue/issues/18996)
+[^pr-17803]: [PR #17803](https://github.com/kubernetes-sigs/kueue/pull/17803)
+[^pr-17867]: [PR #17867](https://github.com/kubernetes-sigs/kueue/pull/17867)
+[^pr-17424]: [PR #17424](https://github.com/kubernetes-sigs/kueue/pull/17424)
+[^issue-14372]: [issue #14372](https://github.com/kubernetes-sigs/kueue/issues/14372)
+[^pkg-dra-counters.go]: [`pkg/dra/counters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/dra/counters.go)
+[^pr-17649]: [PR #17649](https://github.com/kubernetes-sigs/kueue/pull/17649)
+[^pr-14562]: [PR #14562](https://github.com/kubernetes-sigs/kueue/pull/14562)
+[^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/queue/manager.go)
+[^pr-17093]: [PR #17093](https://github.com/kubernetes-sigs/kueue/pull/17093)
+[^pr-17294]: [PR #17294](https://github.com/kubernetes-sigs/kueue/pull/17294)
+[^pr-16857]: [PR #16857](https://github.com/kubernetes-sigs/kueue/pull/16857)
+[^pr-18632]: [PR #18632](https://github.com/kubernetes-sigs/kueue/pull/18632)
+[^pr-17916]: [PR #17916](https://github.com/kubernetes-sigs/kueue/pull/17916)
+[^pr-18133]: [PR #18133](https://github.com/kubernetes-sigs/kueue/pull/18133)
+[^pr-18809]: [PR #18809](https://github.com/kubernetes-sigs/kueue/pull/18809)
+[^pr-18749]: [PR #18749](https://github.com/kubernetes-sigs/kueue/pull/18749)
+[^pr-19620]: [PR #19620](https://github.com/kubernetes-sigs/kueue/pull/19620)
+[^pr-19634]: [PR #19634](https://github.com/kubernetes-sigs/kueue/pull/19634)
+[^pr-19695]: [PR #19695](https://github.com/kubernetes-sigs/kueue/pull/19695)
+[^pr-19702]: [PR #19702](https://github.com/kubernetes-sigs/kueue/pull/19702)
+[^pr-19703]: [PR #19703](https://github.com/kubernetes-sigs/kueue/pull/19703)
+[^pr-19710]: [PR #19710](https://github.com/kubernetes-sigs/kueue/pull/19710)
+[^pr-19729]: [PR #19729](https://github.com/kubernetes-sigs/kueue/pull/19729)
+[^pr-19829]: [PR #19829](https://github.com/kubernetes-sigs/kueue/pull/19829)
+[^issue-19728]: [issue #19728](https://github.com/kubernetes-sigs/kueue/issues/19728)

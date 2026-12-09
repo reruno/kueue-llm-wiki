@@ -1,632 +1,567 @@
-# Wiki operations log
+# Wiki Update Log
+
+Entries are grouped by date, with the newest date first.
+
+## 2026-12-09
+
+### Migration to OKF v0.3
+
+- The wiki now uses the Open Knowledge Format (OKF) v0.3.
+- Each page starts with YAML frontmatter: `type`, `title`, `description`, `tags`, `sources` and `generated`. The frontmatter replaces the old bold header block.
+- Links are standard Markdown links. Links to issues and PRs go to GitHub.
+- Each old `(source: ...)` citation is now a footnote. The footnote label is the `id` of a `sources` entry.
+- This log groups entries by date, with the newest date first.
+- `scripts/okf_migrate.py` does the conversion, and `scripts/lint_wiki.py` checks the result.
 
-Append-only. Most recent entries at the bottom.
+## 2026-12-07
 
----
+### Ingest of data-collection a21da2ff8055a901ab3abf121770e070e4405ea8: 8 CVEs, 43 issues, ~130 PRs
+
+- **Date**: 2026-12-07
+- **Data-collection commit**: a21da2ff8055a901ab3abf121770e070e4405ea8
+- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/cve/CVE-2026-119101, 129109, 145237, 145369, 145372, 16789, 61830, 62360; raw/github/kubernetes-sigs__kueue/issue-15255, 20340, 20354, 20362, 20372, 20385, 20401, 20403, 20407, 20415, 20417, 20420, 20423, 20431, 20440, 20446, 20448, 20452, 20454, 20475-20477, 20480, 20481, 20487, 20488, 20505, 20507, 20508, 20512, 20518, 20526, 20527, 20537, 20538, 20544; pr-20333 through pr-20552 (all files in the batch list; those with shipped behaviour: pr-20333, 20373, 20392, 20405, 20406, 20408, 20437, 20438, 20460, 20468, 20469, 20483, 20484, 20489, 20490, 20510, 20539, 20541, 20547, 20550, 20552).
+
+**Pages updated (no new pages created)**
+- `provisioning-request.md`: new section: `IdenticalWorkloadSchedulingRequirements` now also compares `spec.overhead` and init-container sidecar-ness (pr-20406, pr-19828 picks); unbacked `volumeDevices` dropped for block-mode volumeClaimTemplates (pr-17853 picks).
+- `topology-aware-scheduling.md`: three sections: elastic from-zero leader panic fix (pr-20392, closes issue-20266); requeue when a replacement non-TAS Pod drops a resource request (pr-19155 picks); shallow copy of the PodSet template in `buildPodRequirements` (pr-20405).
+- `elastic-jobs.md`: pointer to the from-zero leader panic fix.
+- `integration-spark.md`: PodsReady counts running and ready executor Pods (pr-18547 pick pr-20460).
+- `dashboard.md`: implicit Cohorts are shown in KueueViz (pr-17778 picks).
+- `integration-leaderworkerset.md`: `FailedCreateWorkload` Warning events on the LWS (pr-19974 picks); open LWS bugs noted as not shipped.
+- `index.md`: one-line descriptions of the five pages refreshed.
 
-## 2026-04-23 — Initial bulk ingest
+**Excluded**
+- CVEs (runc checkpoint/restore, Calico x2, Istio x3, RabbitMQ operator x2) are not Kueue code or dependencies of Kueue behaviour.
+- Alpha: pr-20373/pr-20408 (`ValidateEffectiveRequestsOnPodTemplateUpdate` gate, off by default), pr-20398 (`TASIndependentPodSetGroups`).
+- Test/CI/cleanup/flake: issue-20304, 20314, 20322, 20354, 20362, 20385, 20403, 20417, 20420, 20431, 20475-20477, 20480, 20481, 20487, 20488, 20507, 20508, 20512, 20518, 20526, 20537, 20538; merged PRs with release note NONE (pr-20342, 20368-20370, 20453, 20455, 20463, 20464, 20504, 20516, 20523, 20525, etc.).
+- **Open or unmerged, not recorded as shipped**: issue-20340 / 20372 / 20401 / 20407 / 20415 / 20423 / 20446 / 20448 / 20452 / 20454 / 20505 / 20544 (bugs) and issue-20440 / 20527 (feature requests); pr-20336, 20375, 20391, 20411, 20416, 20425, 20426, 20443, 20444, 20447, 20449, 20450, 20451, 20462, 20467, 20479, 20492, 20493, 20498, 20501, 20506 (open fixes: PreemptionLimit determinism, TAS TopologyPlacementFailed, elastic minCount, DRA claim-template requeue, StatefulSet scale validation, PodGroup deadline recheck, cohort reclaim, Cohort-deletion requeue, Variant delete ordering). Record each once merged. pr-20548 was closed unmerged.
+
+### Ingest of data-collection 80826e8ec1eac2a62be986a45ff6607d60eeda82: 2 CVEs, 10 issues, 46 PRs
+
+- **Date**: 2026-12-07
+- **Data-collection commit**: 80826e8ec1eac2a62be986a45ff6607d60eeda82
+- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/cve/CVE-2026-13438, CVE-2026-88943; raw/github/kubernetes-sigs__kueue/issue-20277, 20278, 20279, 20280, 20296, 20299, 20304, 20314, 20317, 20322; pr-20276, 20281 through 20295, 20297, 20298, 20300 through 20303, 20305 through 20313, 20315, 20316, 20318 through 20331 (all files in the batch list).
+
+**Pages updated (no new pages created)**
+- `wait-for-pods-ready.md`: bullet on re-validating the `wait-for-pods-ready` annotation against `maxTimeoutOnWorkload` when a queue-name is added to an existing object (pr-19178, release-0.21 pick pr-20284; ACTION REQUIRED).
+- `multikueue.md`: ClusterProfile section notes that `updateStatus` always updates status, so `Active` reflects a deleted ClusterProfile (pr-20246, pick pr-20294). This closes the item left open in the 2026-12-02 log entry.
+- `importer.md`: `End pods list` is logged per namespace as listing finishes (pr-18183, picks pr-20293, pr-20295).
+- `index.md`: one-line descriptions of the three pages refreshed.
 
-**Source**: `raw/github/kubernetes-sigs__kueue/` — 2,427 issues + 8,229 pull requests scraped from `kubernetes-sigs/kueue` (through April 2026).
+**Excluded**
+- CVE-2026-13438 and CVE-2026-88943 are Grafana (ShortURL and snapshot API authorization), not Kueue code or a dependency.
+- CI, test, release and dependency bumps: issue-20296, 20322; pr-20276, 20285-20292 (release-0.20/0.21 picks of refactors and test-runtime work, release note NONE), 20297, 20301-20302, 20305-20310, 20316, 20318-20319, 20325-20326, 20328-20331. Cleanup issues: 20277, 20278, 20279, 20280, 20304, 20314; pr-20303, 20313, 20315.
+- Docs or KEP: pr-20281 (DRA site docs, on hold), pr-20282 (KEP), pr-20311 (MultiKueue worker-side preemption docs, open).
+- **Open or unmerged, not recorded as shipped**: issue-20299 and pr-20300 (TAS: waiting for residual Pods blocks the ClusterQueue); issue-20317 (ProvisioningRequest merges PodSets with differing RuntimeClass overhead); pr-20298 (MultiKueue: reset manager Job status copied from a lost remote Job); pr-20312 (MultiKueue: requeue pending workloads for reconnected worker clusters); pr-20320 (release-0.20 pick of the DQO requeue fix); pr-20321 (release-0.21 pick of PreemptionConfig label-change retry); pr-20323, 20324 (Helm default image tags with `--reuse-values`, ACTION REQUIRED); pr-20327 (release-0.20 WaitForPodsReady pick). Record each once merged. pr-20283 was closed unmerged.
+
+## 2026-12-02
+
+### Ingest of data-collection 7b8460a8a80a81b1070cc6bae7c9cf1a4dfd54eb: 1 CVE, 7 issues, 21 PRs
+
+- **Date**: 2026-12-02
+- **Data-collection commit**: 7b8460a8a80a81b1070cc6bae7c9cf1a4dfd54eb
+- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/cve/CVE-2026-142136; raw/github/kubernetes-sigs__kueue/issue-20253, 20255, 20261, 20263, 20265, 20266, 20267; pr-20248 through pr-20275 (all files in the batch list; only pr-20270 contributed).
+
+**Pages updated (no new pages created)**
+- `dynamic-quota-orchestration.md`: new short section on the fix that requeues orchestrators blocked with `EffectiveQuotasConflict` when an external controller releases the effective quota of a ClusterQueue or Cohort in their subtree (pr-19936, release-0.21 pick pr-20270). Mechanics limited to the release note.
+
+**Excluded**
+- CVE-2026-142136 (Keycloak Operator `KeycloakRealmImport`) is not Kueue code or a dependency.
+- CI/test/docs/cleanup: issue-20253, 20261, 20267; pr-20248, 20250, 20251, 20252, 20254, 20259, 20260, 20262, 20264, 20269, 20271, 20272, 20273, 20274, 20275; pr-20257/20258 (release-0.21/0.20 picks of the AdmissionFairSharing internal resource-type refactor, release note NONE).
+- **Open, not recorded as shipped**: pr-20268 (release-0.21 pick of pr-19909: AdmissionChecks match managed resources declared only at pod level; record once merged), pr-20256 and issue-20255 (CapacityBuffer reuse of ProvisioningRequest PodTemplate fixes), pr-20249 (KEP), issue-20263 (MultiKueue DisaggregatedSet request), issue-20265 and issue-20266 (scheduler panics in TAS: planner placing a pod on a Node outside the topology; elastic PodSet group scaling the leader from 0).
 
-**Operator**: Claude Code, per the `/ultraplan` executed on 2026-04-23.
+### Ingest of data-collection ace1a05f881cc854fddc3713ea17516114c4f584: 4 issues, 15 PRs
 
-**What was created**:
+- **Date**: 2026-12-02
+- **Data-collection commit**: ace1a05f881cc854fddc3713ea17516114c4f584
+- **Method**: metadata, descriptions and release notes read for every file; diffs not read.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20229, 20230, 20238, 20247; pr-20231 through pr-20246 (all files in the batch list).
 
-- `wiki/index.md` — table of contents with 30+ entries, organized into seven sections (Start here, Core API objects, Admission and scheduling, Advanced scheduling, Integrations, Operator tooling, Lifecycle and performance).
-- Core concept pages: `kueue-overview`, `architecture`, `cluster-queue`, `local-queue`, `cohort`, `resource-flavor`, `workload`.
-- Admission and scheduling: `admission`, `admission-check`, `queueing-strategy`, `preemption`, `fair-sharing`, `borrowing-and-lending`, `workload-priority`, `gang-scheduling`, `elastic-jobs`.
-- Advanced scheduling: `topology-aware-scheduling`, `multikueue`.
-- Integrations: `integrations` + `integration-batchjob`, `integration-jobset`, `integration-kubeflow`, `integration-rayjob`, `integration-leaderworkerset`, `integration-appwrapper`, `integration-argo-workflow`, `integration-plain-pod`.
-- Operator tooling: `kueuectl`, `visibility-api`, `metrics`, `dashboard`, `webhooks`, `importer`.
-- Lifecycle: `feature-gates`, `release-process`, `performance-and-scale`.
+**Pages created or updated**: none. Nothing in the batch is merged, shipped, user-visible Kueue behaviour that the wiki lacks.
 
-**Method**: For each concept, representative issues and PRs were located by grepping title lines in `raw/github/kubernetes-sigs__kueue/*.md` (e.g. foundational KEPs, graduation trackers, and representative bug reports). Pages cite those files inline as Obsidian wiki-links — `[[issue-NNN]]` or `[[pr-NNN]]` — which resolve to the corresponding files under `raw/github/kubernetes-sigs__kueue/`.
-
-**Out of scope**:
-
-- The `raw/kueue/` submodule (Kueue Go source) was not initialized, so code-level detail (file paths, function names in `pkg/`) is not covered.
-- The 10,656 raw issue/PR files are not individually summarized; they are cited only where they substantiate a conceptual claim.
-
----
-
-## 2026-04-23 — Lint pass (citations + ProvisioningRequest page)
-
-**Operator**: Claude Code, per the `/ultraplan` executed on 2026-04-23 (lint the wiki).
-
-**What was changed**:
-
-- `wiki/feature-gates.md` — corrected `LocalQueueDefaulting` GA citation from [[pr-3652]] (KEP design PR, merged 2024-12-03) to [[issue-9633]] (confirms v0.17 GA). Softened the `AdmissionCheckRetry` bullet: dropped the [[issue-10618]] citation (that issue is about surface-message improvements, not the feature gate), marked the retry-across-flavors semantics claim as needing verification.
-- `wiki/admission-check.md` — rewrote the `Retry` bullet to accurately cite [[issue-10618]] as "improving the surfaced reason for Retry"; slimmed the ProvisioningRequest bullet and `admissionCheckStrategy` paragraph to summaries that link to the new `[[provisioning-request]]` page; added the new page to Related pages.
-- `wiki/provisioning-request.md` — NEW concept page covering controller + API object, `ProvisioningRequestConfig` (with `managedResources`), per-flavor gating via `admissionCheckStrategy`, tolerations/nodeSelectors flow-through, DWS (Dynamic Workload Scheduler) mode, and Retry interaction. Cites [[issue-2572]], [[issue-2213]], [[issue-2260]], [[issue-10660]].
-- `wiki/index.md` — added `[[provisioning-request]]` under "Admission and scheduling" after `[[admission-check]]`.
-
-**Also flagged (not fixed)**:
-
-- Weakly connected operator-tooling pages (`dashboard`, `importer`, `kueuectl`, `release-process`) each have only one non-index inbound link. They are not orphans per CLAUDE.md's definition; improvement deferred.
-- DRA / `DynamicResourceAllocation` (KEP-2941) does not yet warrant its own page (3 references total, no dedicated source ingested into `raw/`). Deferred.
-
----
-
-## 2026-04-23 — Convert citations to Obsidian wiki-link style
-
-**Operator**: Claude Code, per a follow-up request to the `/ultraplan` lint pass.
-
-**What was changed**:
-
-Converted all 300 inline source citations across 36 wiki pages from `(source: issue-NNN.md)` / `(source: pr-NNN.md)` form to Obsidian wiki-links `[[issue-NNN]]` / `[[pr-NNN]]`. Descriptive text after the em-dash is preserved, e.g. `([[issue-9633]] — confirms v0.17 GA)`. Bare in-prose references like `issue-3450.md` were also converted. The style-description sentence on line 23 of this log was updated to reflect the new convention.
-
-**Rationale**: Obsidian-style wiki-links render as clickable references in Obsidian (and compatible viewers), let the existing `[[wiki-page]]` (placeholder) convention extend uniformly to raw sources, and make it trivial to navigate from any claim to its source file under `raw/github/kubernetes-sigs__kueue/`.
-
----
-
-## 2026-04-23 — Developer-workflow (testing) section
-
-**Operator**: Claude Code, per the `/ultraplan` executed on 2026-04-23 (developer testing wiki).
-
-**What was created**:
-
-- `wiki/testing.md` — landing page for the new Developer-workflow section. Test pyramid (unit / integration / e2e), prerequisites, `make kind-image-build` vs `make image-build` ([[pr-5414]]), per-tier run commands, four focus strategies (label filter, `--focus`, `ginkgo.FIt`, narrowed package), CI job map (attested subset), `TEST_LOG_LEVEL`, bot commands (`/retest`, `/test <job>`, `/retitle`), flake-debugging playbook, `make verify` / `make lint-fix` / `make update-helm` / `make generate manifests` notes.
-- `wiki/testing-integration.md` — `envtest` suites under `test/integration/`; directory map (singlecluster, multikueue, framework); four CI variants (main/baseline/extended/multikueue); label taxonomy (controllers, jobs, features, areas, slow/redundant); Ginkgo conventions (`Ordered`, `ContinueOnFailure`, `DescribeTable`, `DeferCleanup`, builders in `pkg/util/testing`, helpers in `test/util/util.go`); timeout-constant table from `test/util/constants.go`; three flake patterns citing [[issue-9952]] and [[issue-9954]].
-- `wiki/testing-e2e.md` — full suite matrix (singlecluster, multikueue, multikueue-sequential, multikueue-dra, tas, dra, certmanager, sequential/baseline, sequential/extended, upgrade, kueueviz, k8s-main-was); `E2E_MODE=ci|dev` lifecycle from `hack/testing/e2e-common.sh`; dev-mode speedup vars (`E2E_SKIP_REINSTALL`, `E2E_SKIP_IMAGE_RELOAD`, `E2E_ENFORCE_OPERATOR_UPDATE`); the verbatim MultiKueue invocation from [[issue-10200]]; parallelization defaults; legacy `E2E_RUN_ONLY_ENV` attach mode; flake patterns from [[issue-6525]], [[issue-3044]], [[issue-10200]].
-- `wiki/testing-performance.md` — scheduler perf targets and configs (baseline, TAS); `SCALABILITY_*` env vars; `hack/testing/compare-performance.sh`; primary metric signals; explicit note that Prow job names for perf are not individually attested in the raw/github corpus.
-
-**Also changed**:
-
-- `wiki/index.md` — added a "Developer workflow" section after "Lifecycle and performance" with the four new pages.
-- `wiki/performance-and-scale.md` — reciprocal link to [[testing-performance]] under Related pages.
-
-**Sources cited inline**: [[issue-9952]], [[issue-9954]], [[issue-3044]], [[issue-6525]], [[issue-10200]], [[pr-2415]], [[pr-5414]], [[pr-6906]]. Authoritative repo files cited by path: `Makefile-test.mk`, `hack/testing/e2e-common.sh`, `hack/testing/e2e-test.sh`, `hack/testing/e2e-multikueue-test.sh`, `hack/testing/performance-test.sh`, `hack/testing/compare-performance.sh`, `test/util/constants.go`, `test/util/util.go`, `site/content/en/docs/contribution_guidelines/testing.md`, and the `test/integration/`, `test/e2e/`, `test/performance/` trees.
-
-**Correction noted**: The 2026-04-23 bulk-ingest entry above stated that `raw/kueue/` was uninitialized. That is no longer true — the submodule is populated, so this section could cite `Makefile-test.mk`, the `hack/testing/*.sh` runners, and the `test/` tree directly.
-
----
-
-## 2026-04-27 — Triage-only batch (no wiki changes)
-
-**Data-collection commit**: `663bb2a2f206bf7f721aebef491d25ac8efb21ee`
-
-**Source files reviewed**:
-
-- Issues: `issue-10766.md`, `issue-10786.md`, `issue-10792.md`, `issue-10795.md`
-- PRs: `pr-10725.md`, `pr-10752.md`, `pr-10753.md`, `pr-10760.md`, `pr-10775.md`, `pr-10780.md`, `pr-10782.md`, `pr-10783.md`, `pr-10788.md`, `pr-10793.md`, `pr-10794.md`, `pr-10796.md`
-
-**Outcome**: No wiki pages created or updated. All items fall under the exclusion rules:
-
-- `issue-10766` — KEP discussion ("Composable dispatcher" for MultiKueue); proposal-stage.
-- `issue-10786`, `issue-10792` — flaky-test report and E2E cleanup task; admin/test-infra.
-- `issue-10795` — open RayService bug ("Redis cleanup jobs enter Suspended"); not yet fixed.
-- `pr-10725` — open MultiKueue past-execution-time bug fix; unmerged.
-- `pr-10752` — open TAS test fix; unmerged + test-infra.
-- `pr-10753` — merged but `kind/flake` only; the bug analysis surfaced a real CQ-cleanup race (CQ may stick around if last evicting workloads + LQ are deleted in a narrow window) which the maintainers explicitly deferred to a separate issue rather than fixing in shipped code. No behaviour change to record.
-- `pr-10760` — open TAS NodeHotSwap "late pods" UnhealthyNodes pollution fix; unmerged.
-- `pr-10775` — open Dockerfile multi-arch fix; release/build infra.
-- `pr-10780` — open additional perf tests; test infra.
-- `pr-10782` — open indexer-test addition; test infra.
-- `pr-10783` — open TAS `stateWithLeader` aggregation fix for grouped PodSets; unmerged.
-- `pr-10788` — merged backport (release-0.17) of an MK e2e flake timeout bump; admin/test-infra.
-- `pr-10793`, `pr-10794` — zh-CN doc translations; localization, no behaviour.
-- `pr-10796` — open KEP-10765 (`WorkloadPriorityClassDefaulting` feature gate proposal); proposal-stage.
-
-**Note for future ingests**: PR #10725 (MultiKueue past-execution-time), #10760 (TAS late-pods/UnhealthyNodes), #10783 (TAS grouped-PodSet `stateWithLeader`), and the KEP-10765 implementation should be revisited once merged — they each refine non-obvious controller invariants worth documenting in `[[multikueue]]`, `[[topology-aware-scheduling]]`, or `[[workload-priority]]`.
-
----
-
-## 2026-04-28 — Gap analysis and bulk wiki expansion (19 new pages)
-
-**Data-collection commit**: `663bb2a2f206bf7f721aebef491d25ac8efb21ee`
-
-**Operator**: Claude Code, driven by a gap analysis of KEPs in `raw/kueue/keps/` and job types in `raw/kueue/pkg/controller/jobs/` that lacked wiki coverage.
-
-**What was created** (19 new pages):
-
-### Features and scheduling
-- `wiki/dra.md` — **Alpha** DRA support (KEP-2941): ResourceClaimTemplate and extended-resource paths, `deviceClassMappings` config, feature gates `DynamicResourceAllocation` + `DRAExtendedResources`.
-- `wiki/resource-transformer.md` — **GA** Configurable resource transformers (KEP-2937): Replace/Retain modes, MIG GPU slicing, budget credits use case, `multiplyBy` field.
-- `wiki/admission-fair-sharing.md` — **Beta** Admission fair sharing (KEP-4136): usage-decay, entry penalty, AdmissionScope, weight config; distinct from preemption-based fair sharing.
-- `wiki/concurrent-admission.md` — **Alpha** Concurrent admission (KEP-8691): Parent/Variant Workload model, flavor racing, migration policies.
-- `wiki/admission-gated-by-annotation.md` — **Alpha** `kueue.x-k8s.io/admission-gated-by` annotation (KEP-6915): delay admission for external controllers patching resource requests.
-- `wiki/preemption-cost.md` — **Alpha** `kueue.x-k8s.io/priority-boost` annotation (KEP-7990): dynamic effective priority for scheduling and preemption candidate ordering.
-- `wiki/multikueue-orchestrated-preemption.md` — **Alpha** MultiKueue orchestrated preemption (KEP-8303): PreemptionGate API, serialized ungating, 5-min timeout.
-- `wiki/failure-recovery.md` — **Alpha** Failure recovery (KEP-6757): zombie pod force-delete, `safe-to-forcefully-delete` annotation, `FailureRecovery` gate.
-- `wiki/workload-max-execution-time.md` — **Beta** Maximum execution time (KEP-3125): `spec.maximumExecutionTimeSeconds`, accumulation across preemption cycles, deactivation outcome.
-
-### Operator tooling
-- `wiki/workload-garbage-collection.md` — **Stable** GC of finished/deactivated Workloads (KEP-1618): `objectRetentionPolicies` config, cascade deletion warning.
-- `wiki/local-queue-defaulting.md` — **Stable** LocalQueue defaulting (KEP-2936): auto-inject `queue-name: default` when a `default` LQ exists in the namespace.
-- `wiki/manage-jobs-selectively.md` — **Stable** Selective job management (KEP-3589): `manageJobsWithoutQueueName` + `managedJobsNamespaceSelector`, namespace-selector patterns.
-
-### New integrations
-- `wiki/integration-spark.md` — **Alpha** SparkApplication (Spark Operator v2): driver+executor PodSets, no dynamic allocation, no MultiKueue support.
-- `wiki/integration-statefulset.md` — **Beta** StatefulSet: pod scheduling gates (no spec.suspend), MultiKueue adapter with limited status sync.
-- `wiki/integration-trainjob.md` — **Alpha** TrainJob (Training Operator v2): delegates PodSets to child JobSet, reclaimable pods, full MultiKueue status sync.
-
-### Developer and debugging
-- `wiki/job-framework-interface.md` — **Stable** GenericJob interface (KEP-369): all required methods, optional interfaces, base reconciler, webhook scaffolding, integration registration.
-- `wiki/debugging-guide.md` — Synthesized from source code and GitHub issues: workload condition table, 6 root cause categories (quota, flavor mismatch, admission check, PodsReady timeout, TAS, deactivation), kueuectl commands, Prometheus metrics.
-- `wiki/scheduler-internals.md` — The 6-phase scheduling cycle (Heads → Snapshot → Nominate → Iterator → processEntry → Requeue), FlavorAssigner modes (Fit/Preempt/NoFit), quota tiers, fair-sharing iterator.
-- `wiki/cache-architecture.md` — Scheduler cache vs queue manager, per-cycle snapshot, `hierarchy.Manager`, cycle detection, informer-based consistency model.
-
-**Also changed**:
-- `wiki/index.md` — 19 new entries added under existing and new subsections; alpha/beta/stable labels added to relevant entries.
-- `wiki/dra.md` — added prominent alpha callout block after the stage reminder from user.
-
-**Sources**: `raw/kueue/keps/` (KEPs 2941, 2937, 4136, 8691, 6915, 7990, 8303, 6757, 3125, 1618, 2936, 3589, 369), `raw/kueue/pkg/scheduler/`, `raw/kueue/pkg/cache/`, `raw/kueue/pkg/controller/jobframework/`, `raw/kueue/pkg/controller/jobs/{sparkapplication,statefulset,trainjob}/`, `raw/kueue/pkg/dra/`, `raw/github/kubernetes-sigs__kueue/` (selected issues for debugging patterns).
-
----
-
-## 2026-04-28 — Lint pass on the bulk-expansion entry
-
-**Operator**: Claude Code, follow-up to the same-day gap-analysis ingest.
-
-**What changed**:
-
-- Inline source citations on the 19 new pages stripped of the redundant `raw/kueue/` prefix; paths are now repo-relative (e.g. `(source: keps/4136-admission-fair-sharing/README.md)`), matching the convention already in use on the testing pages.
-- Stage labels normalized: every new page that documents a single feature now carries a top-of-page `> **Stage: X** — feature-gate \`Name\`, …` blockquote. Pages that previously held a separate `## Stage` or `## Feature gate` section have had it folded into the top callout. Pages without a single owning feature (`scheduler-internals`, `cache-architecture`, `debugging-guide`) intentionally have no callout.
-- `wiki/index.md` — `**[Stable/GA]**` on `[[resource-transformer]]` collapsed to `**[Stable]**`; `Last updated` bumped.
-- `wiki/feature-gates.md` — extended the "Gates that have shipped" list to cover `AdmissionFairSharing`, `ConcurrentAdmission`, `MultiKueueOrchestratedPreemption`, `AdmissionGatedBy`, `WorkloadPriorityBoost`, `FailureRecovery`, `MaxExecTime`, `ManagedJobsNamespaceSelectorAlwaysRespected`, `DRAExtendedResources`, `SparkApplicationIntegration`. Existing `LocalQueueDefaulting` bullet repointed at `[[local-queue-defaulting]]`. Added a config-only-knobs callout for `objectRetentionPolicies` and `integrations.frameworks`.
-- Wired the eight orphan pages: `[[concurrent-admission]]` from `admission-check`, `scheduler-internals`, `workload`; `[[debugging-guide]]` from `architecture`, `kueuectl`, `metrics`, `scheduler-internals`; `[[integration-spark]]`, `[[integration-statefulset]]`, `[[integration-trainjob]]` from `integrations`; `[[multikueue-orchestrated-preemption]]` from `multikueue`, `preemption`; `[[preemption-cost]]` from `preemption`, `workload-priority`; `[[workload-garbage-collection]]` and `[[workload-max-execution-time]]` from `workload`.
-- `[[kueue-overview]]` cross-linked from `integrations`, `kueuectl`, `debugging-guide` (it was previously only linked from `architecture`).
-- `wiki/dra.md` — Related-pages list now includes `[[provisioning-request]]`. The duplicated DRA-vs-resource-transformer comparison was collapsed to a one-line cross-link to the canonical version on `[[resource-transformer]]`.
-- `wiki/log.md` — annotated the `[[wiki-page]]` literal (line 58) as a placeholder so readers don't mistake it for a broken link.
-
-**Not changed**: the `**Sources**:` headers on individual pages still carry the full `raw/kueue/...` paths, since those serve as a self-contained "where this came from" reference and the redundancy is one-line, not per-paragraph.
-
----
-
-## 2026-04-30 — Reviewer profile: mimowo
-
-**Data-collection commit**: `663bb2a2f206bf7f721aebef491d25ac8efb21ee`
-
-**Operator**: Claude Code, driven by user request to analyze maintainer review style for LLM code-review agents.
-
-**What was created**:
-
-- `wiki/reviewer-mimowo.md` — NEW page profiling @mimowo's review philosophy, patterns, communication style, and a checklist for LLM reviewers. Drawn from analysis of review comments across 6,000+ PRs where @mimowo participated, with representative deep reads of [[pr-4444]], [[pr-8082]], [[pr-8151]], [[pr-8186]], [[pr-8341]], [[pr-8464]], [[pr-8530]], [[pr-8805]], [[pr-9311]], [[pr-9619]].
-
-**What changed**:
-
-- `wiki/index.md` — added "Reviewer profiles" section at the bottom; linked [[reviewer-mimowo]].
-
-**Scope and method**:
-
-Grepped all 8,241 PR files for `@mimowo` comments; identified PRs with 5+ comments from them; read 10 representative PRs spanning 2025-03 through 2026-04 to collect inline review comments, prose feedback, and approval patterns. Synthesized into categories: backwards compatibility, naming, API design, test requirements, log verbosity, helper extraction, communication vocabulary, approval workflow.
-
----
-
-## 2026-05-06 — MultiKueueCluster reconnect mechanics
-
-**Source**: `pkg/controller/admissionchecks/multikueue/multikueuecluster.go` (read directly), prompted by user question about a multikueue e2e log showing two `setting client config` errors 6 ms apart with `retryAfter: 5s` and `retryAfter: 10s`.
-
-**What changed**:
-
-- `wiki/multikueue.md` — added "MultiKueueCluster reconnect mechanics" section documenting the `2^(n-1) * 5s` backoff (capped at ~5m20s, `retryMaxSteps=7`), the `failedConnAttempts` / `connecting` state, and why the condition flip `True/Connected → False/ClientConnectionFailed` causes a self-triggered second reconcile (status-update event re-enqueues the cluster before `RequeueAfter` fires; the cascade stops after one extra cycle because the second status write is a no-op via `cmpConditionState`).
-
-**Why it's worth a wiki entry**: not visible from the [[multikueue]] high-level flow; the "double error in the same second" pattern is a real operational footgun when reading manager logs.
-
----
-
-## 2026-05-11 — v0.16.7 / v0.17.2 / v0.18.0 ingest
-
-**Data-collection commit**: `b8776e3175da41ba110c3213e5b7aebdd7f5422e`
-
-**Operator**: Claude Code, per the standing wiki ingest workflow.
-
-**Source files analysed** (283 new + 184 updated raw files in this collection run; the new files are listed in full below):
-
-- Issues (61): `issue-10705`, `issue-10706`, `issue-10750`, `issue-10751`, `issue-10759`, `issue-10773`, `issue-10777`, `issue-10778`, `issue-10802`, `issue-10807`, `issue-10812`, `issue-10813`, `issue-10814`, `issue-10815`, `issue-10816`, `issue-10822`, `issue-10824`, `issue-10827`, `issue-10831`, `issue-10847`, `issue-10848`, `issue-10852`, `issue-10861`, `issue-10865`, `issue-10866`, `issue-10872`, `issue-10876`, `issue-10880`, `issue-10897`, `issue-10901`, `issue-10902`, `issue-10904`, `issue-10911`, `issue-10912`, `issue-10913`, `issue-10918`, `issue-10920`, `issue-10926`, `issue-10929`, `issue-10932`, `issue-10933`, `issue-10934`, `issue-10938`, `issue-10939`, `issue-10942`, `issue-10946`, `issue-10953`, `issue-10960`, `issue-10965`, `issue-10968`, `issue-10986`, `issue-10988`, `issue-10991`, `issue-10995`, `issue-11000`, `issue-11003`, `issue-11006`, `issue-11024`, `issue-11029`, `issue-11055`, `issue-11061`.
-- PRs (222): `pr-10686`, `pr-10707`, `pr-10723`, `pr-10744`, `pr-10745`, `pr-10747`, `pr-10754`, `pr-10755`, `pr-10779`, `pr-10784`, `pr-10785`, `pr-10797`–`pr-10801`, `pr-10803`–`pr-10806`, `pr-10808`–`pr-10811`, `pr-10817`–`pr-10821`, `pr-10823`, `pr-10825`, `pr-10826`, `pr-10828`–`pr-10830`, `pr-10832`–`pr-10846`, `pr-10849`–`pr-10851`, `pr-10853`–`pr-10860`, `pr-10862`–`pr-10864`, `pr-10867`–`pr-10871`, `pr-10873`–`pr-10875`, `pr-10877`–`pr-10895`, `pr-10898`–`pr-10900`, `pr-10903`, `pr-10905`–`pr-10910`, `pr-10914`–`pr-10917`, `pr-10919`, `pr-10921`–`pr-10925`, `pr-10927`, `pr-10928`, `pr-10930`, `pr-10931`, `pr-10935`–`pr-10937`, `pr-10940`, `pr-10941`, `pr-10943`–`pr-10945`, `pr-10947`–`pr-10952`, `pr-10954`–`pr-10959`, `pr-10961`–`pr-10964`, `pr-10966`, `pr-10967`, `pr-10969`–`pr-10985`, `pr-10987`, `pr-10989`, `pr-10990`, `pr-10992`–`pr-10994`, `pr-10996`–`pr-10999`, `pr-11001`, `pr-11002`, `pr-11004`, `pr-11005`, `pr-11007`–`pr-11023`, `pr-11025`–`pr-11028`, `pr-11030`–`pr-11054`, `pr-11056`–`pr-11060`.
-
-**Triage outcome**: of the 283 new files, ~75 carry merged behaviour worth documenting. The remainder are open issues, open/draft PRs, KEPs, flaky-test reports, release-tracking issues, dependency bumps, and test-infra cleanups — all excluded by the "merged, shipped behaviour only" rule from CLAUDE.md.
-
-**Wiki pages updated** (no new pages — depth on existing pages favoured per the prompt):
-
-- `wiki/cluster-queue.md` — NEW sections: "Finalizer (`kueue.x-k8s.io/cluster-queue`)" documenting the scheduler-cleanup race and its fix in [[pr-10821]] (cherry-picked to release-0.16, release-0.17 in v0.16.7 / v0.17.2; tracked in [[issue-10759]]); "Configuration: `quotaCheckStrategy` (alpha, v0.18)" covering the new field gated by the `QuotaCheckStrategy` feature gate, with `IgnoreUndeclared` mode (v0.18.0 release note from [[issue-10861]]).
-- `wiki/concurrent-admission.md` — NEW "Implementation details (v0.18 hardening)" section covering: scheduling-equivalence hash for Variants ([[pr-10910]]), parent → Variant indexer ([[pr-10921]] / [[issue-10904]]), skip-less-favorable-Variant guard ([[pr-10917]] / [[issue-10913]]), Variant lifecycle Events ([[pr-10951]]), comma-separated annotation parsing cleanup ([[pr-10957]]), `preemption.Target` wrapping cleanup ([[pr-10954]]); also updated the StrictFIFO constraint to note the new webhook rejection in [[pr-11022]].
-- `wiki/failure-recovery.md` — NEW "Pods already in a terminal phase" subsection: terminal-phase (Failed/Succeeded) pods on unreachable nodes are now also force-deleted when annotated, fixing JobSet cascade-deletion deadlocks ([[pr-10853]] cherry-picked in v0.16.7 / v0.17.2, KEP follow-up [[pr-10854]], tracked in [[issue-10847]]).
-- `wiki/fair-sharing.md` — NEW: "Where you can set `fairSharing.weight` — CQ vs Cohort" clarifying the per-level semantics and the documentation gap in [[issue-10872]]; "`SubtreeQuota` invalidation on cohort deletion" describing the cache-staleness fix in [[pr-10797]]; "Nil-pointer panic on cohort-less CQs" describing the [[pr-10891]] fix.
-- `wiki/feature-gates.md` — Three new bullets (`FinishOrphanedWorkloads` downgrade with full root-cause writeup citing [[pr-11010]] / [[pr-11014]] / [[issue-10901]]; new alpha `QuotaCheckStrategy`; new alpha action-required `RejectUpdatesToCQWithInvalidOnFlavors`); new "v0.18 graduations" subsection listing `MultiKueueRedoAdmissionOnEvictionInWorker`, `MultiKueueWaitForWorkloadAdmitted`, `SkipFinalizersForPodsSuspendedByParent`.
-- `wiki/integration-appwrapper.md` — NEW "AppWrapper version pin" section: v0.18.0 ships against AppWrapper v1.2.1 ([[pr-10898]]); dependency-only patch.
-- `wiki/integration-leaderworkerset.md` — NEW "v0.18.0 behaviour changes" with four subsections: `nodeSelector` mutability on running LWS (#10275, cherry-picks [[pr-10944]] / [[pr-10930]]), `queue-name` mutable while idle (#4932), `WorkloadKeyForLeaderWorkerSet` helper unification (#8843, cherry-pick [[pr-10945]]), PodTemplate metadata propagation (#10330, closes [[issue-10326]]).
-- `wiki/integration-rayjob.md` — NEW "Ray version pin (v0.18.0)" section: Ray bumped 2.41.0 → 2.53.0 ([[pr-10707]] with cherry-picks [[pr-10958]] / [[pr-10959]]) due to opencensus SIGABRT in 2.41.0; resource baseline implications.
-- `wiki/integration-trainjob.md` — NEW "Mutating webhook scope (v0.18.0)" section: webhook no longer patches the referenced TrainingRuntime, only the TrainJob itself ([[pr-10829]] / fixes #10099); avoids race when one runtime is shared across namespaces.
-- `wiki/metrics.md` — NEW "Cohort CPU unit fix" subsection ([[pr-10747]] / [[issue-10746]]) explaining the `kueue_cohort_subtree_*` milliCPU-vs-CPU-units bug; "Stale cohort metrics after subtree change" cross-link to [[fair-sharing]]; new "v0.18.0 metric changes" listing `workload_eviction_latency_seconds` (new histogram, #10323) and the `evicted_workloads_once_total` `detailed_reason` → `underlying_cause` rename (#10637, action-required).
-- `wiki/release-process.md` — Updated representative release tracking with v0.16.7 ([[issue-10706]]), v0.17.2 ([[issue-10705]]), v0.18.0 ([[issue-10861]]); NEW "v0.18.0 highlights" section summarising the action-required items, new features, stable graduations, and notable bug fixes from the v0.18.0 changelog.
-- `wiki/scheduler-internals.md` — NEW "Inadmissible-workload requeue guard" subsection covering [[pr-11014]] and the `FinishOrphanedWorkloads` regression motivation; NEW "Second-pass seeding (multi-resource workloads)" subsection covering [[pr-11005]] / fixes #9048 (multi-resource second-pass double-counting bug).
-- `wiki/topology-aware-scheduling.md` — NEW "Snapshot internals (`tas_flavor_snapshot.go`)" with three deep subsections: empty-children over-estimation in `stateWithLeader` ([[pr-10841]] cherry-pick of #10783, prep [[pr-10843]], tracked in [[issue-10778]] and [[issue-10812]]); negative state propagation into `TopologyAssignment.podCounts.individual` ([[pr-10949]]); multi-resource second-pass double-counting ([[pr-11005]]); NEW "Performance: incremental non-TAS usage cache" describing the per-node aggregation cache in #10366 (cherry-pick [[pr-11041]]); NEW "NodeHotSwap 'late pods'" subsection covering #10760 (cherry-picks [[pr-10837]] / [[pr-10838]]).
-
-**Excluded items of note** (not documented; visible in this batch but not yet shipped behaviour):
-
-- Open ConcurrentAdmission proposals: `HoldFirstAdmission` mode ([[issue-10911]]), mutable `concurrentAdmissionPolicy` API ([[issue-10912]]), reaction to ClusterQueue `resourceGroups` changes ([[issue-10918]]), single-Variant-eviction policy ([[issue-10920]]).
-- Open TAS/preemption bug reports: TAS preemption skipped for Deployment-backed workloads ([[issue-10929]]), `flavorFungibility: TryNextFlavor` ghost-quota deadlock ([[issue-10824]]), FairSharing + TAS conflict ([[issue-10815]]), TAS `preferredDuringSchedulingIgnoredDuringExecution` support ([[issue-10902]] / open [[pr-10903]]), Decouple non-leader TAS from `stateWithLeader` ([[issue-10812]]).
-- Open MultiKueue / admission bugs: Workload `Admitted` condition not flipped on AdmissionCheck Rejection ([[issue-10807]]), MultiKueue Prebuilt Preemption Event clarity ([[issue-10968]]), FeatureGates not validated on configMap/CLI input ([[issue-10866]] / open fix [[pr-10931]]).
-- Open features/proposals: scheduling-goodput metric ([[issue-10813]] / WIP [[pr-10987]]), per-Workload metrics ([[issue-10876]]), Inadmissible-Workloads metrics ([[issue-10852]] / open [[pr-10899]]), pending-resource metric for head-of-queue ([[issue-10897]]), workload/job dependencies API ([[issue-11024]]), Kueue + Grove integration ([[issue-10831]]), `WorkloadPriorityClassDefaulting` (open [[pr-10798]]), composable MultiKueue dispatcher (open [[pr-10784]] / [[pr-10937]]), TAS LFC fragmentation reduction ([[pr-10878]]), DRA → Beta ([[pr-10996]]), Extended Resources → Beta ([[pr-10973]]).
-- Documentation/skills/test-infra/release plumbing: numerous merged docs (ConcurrentAdmission docs, Quick Start guide, KubeCon talk update, multikueue-e2e docs), agent-skills additions and skill-tooling work, Helm-test deduplication, test wrappers / labels (`GroupNameLabel`, `PrebuiltWorkloadLabel`), Eventually-wrapping for flake reduction, e2e timeout/recovery bumps, Dockerfile multi-arch fixes, controller-runtime Event Recorder migration ([[pr-10971]] open), HA follower-cache regression test ([[pr-10811]] — test only; the underlying fix was #10518/#10529, already shipped).
-
-**Note for future ingests**: many of the open items above are in active development and will likely land in a future patch or v0.19; revisit when their PRs merge. In particular [[pr-10996]] (DRA → Beta), [[pr-10973]] (Extended Resources → Beta), [[pr-10798]] (WorkloadPriorityClassDefaulting), [[pr-10878]] (TAS fragmentation), and the open MultiKueue dispatcher refactors will each warrant page updates when shipped.
-
----
-
-## 2026-05-12 — Reviewers and code-quality pages
-
-**Source**: `raw/github/kubernetes-sigs__kueue/` review comments across multiple PRs; `raw/kueue/OWNERS`, `OWNERS_ALIASES`, `CONTRIBUTING.md`, `.golangci.yaml`, `Makefile-verify.mk`.
-
-**Operator**: Claude Code.
-
-**Data-collection commit this analysis is based on**: `b8776e3` (`[data-collection] 283 new,184 updated items from kubernetes-sigs/kueue, kueue@f23b3bf06`).
-
-**What was created**:
-
-- `wiki/reviewers.md` — NEW: overview of OWNERS structure (top-level approvers, path-filter overrides for dependency/test/agent paths, emeritus approvers, security/release contacts), reviewer roster table, Prow command reference (`/lgtm`, `/approve`, `/hold`, `/cherrypick`, `/release-note-edit`, etc.), division-of-responsibility matrix across the five most active reviewers, and a "how to get a PR reviewed quickly" checklist.
-- `wiki/code-quality.md` — NEW: synthesized cross-reviewer quality bar in 12 themes (upgrade safety, integration tests, naming, API versioning, scope/hygiene, scheduler performance, logging verbosity, helper extraction, release notes, feature-gate lifecycle, tooling, and a pre-flight checklist). Quotes from mimowo (pr-8530, pr-8186, pr-9619, pr-8341, pr-8151, pr-8082, pr-6297, pr-10013, pr-8805), tenzen-y (pr-10282), gabesaba (pr-10082, pr-8709, pr-9359), mbobrovskyi (pr-10595, pr-10323), and PBundyra (pr-10244).
-- `wiki/reviewer-tenzen-y.md` — NEW: profile of @tenzen-y as the project's de-facto release manager; release-branch thinking, semantic correctness on annotation pairs, release-note rewriting, conflict-resolution discipline; representative PRs pr-10145, pr-10282, pr-10623, pr-10668, pr-10674, pr-10677, pr-10684.
-- `wiki/reviewer-gabesaba.md` — NEW: profile of @gabesaba focused on scheduler invariants, preemption-loop avoidance, cache coherency, performance regressions in event/workqueue paths, MultiKueue manager-worker disconnect scenarios; representative PRs pr-7392, pr-8484, pr-8658, pr-8709, pr-9359, pr-10082, pr-10422, pr-10510, pr-10524.
-- `wiki/reviewer-mbobrovskyi.md` — NEW: profile of @mbobrovskyi as test-approver and dependency-approver; "do we need this?" pattern, duplication/helper extraction, multi-concern PR splitting, suggestion-block Go idioms, delegation to top approvers via `/assign`; representative PRs pr-10244, pr-10294, pr-10323, pr-10388, pr-10595.
-- `wiki/reviewer-pbundyra.md` — NEW: profile of @PBundyra focused on API design and Kubernetes versioning practices (no in-place removal of beta fields, `+required` vs `omitempty` markers, deprecation migration paths, KEP-first workflow); representative PRs pr-8861, pr-10244, pr-10388.
-
-**Index updates**:
-
-- Renamed "Reviewer profiles" section to "Reviewers and code quality" with entries for all new pages.
-- Bumped `Last updated` to 2026-05-12.
-
-**Method**: parallel research agents extracted recurring patterns and direct quotes from PR comment threads per reviewer; `OWNERS_ALIASES` consulted to confirm roles and path-filter responsibilities; `CONTRIBUTING.md` and `.golangci.yaml` checked to ground the formal-tooling sections in code-quality.md.
-
-**Cross-linking**: each reviewer page links to the others, to `reviewers.md`, and to `code-quality.md`. `code-quality.md` links into the technical pages (`testing`, `feature-gates`, `scheduler-internals`, `preemption`, `cache-architecture`, `multikueue`, `job-framework-interface`, `release-process`). Pre-existing `reviewer-mimowo.md` is referenced but not modified.
-
-**Out of scope**: dedicated profile pages for the second-tier reviewers (kannon92, pajakd, olekzabl, kshalot, sohankunkerkar) — listed in `reviewers.md` only with focus areas.
-
----
-
-## 2026-05-18 — Security ingest from CVE corpus
-
-**Source**: `raw/cve/` — 515 CVE files (2018-2026) covering Kubernetes, kubernetes-sigs, Flux, Argo, Jenkins, Red Hat, Fedora, etc. Each file has a fixed structure with a `Category` field and a `Security Code Patterns` checklist that repeats per category.
-
-**Data-collection commit**: `a5d7eec [data-collection] 736 new,219 updated items from kubernetes-sigs/kueue, kueue@a7ba93ed4` (most recent `[data-collection]` commit; the `raw/cve/` files were added in `6a83ef2 Add collect cve` / `6a3d3f6 update collect_cve`).
-
-**Operator**: Claude Code, in response to "based on these please create wiki pages dedicated to code security and best practices".
-
-**What was created**:
-
-- `wiki/security.md` — NEW: landing page. Threat model for Kueue, CVE corpus shape (counts by Category and severity), and pointer index to the six topic pages.
-- `wiki/security-code-patterns.md` — NEW: master checklist of patterns to flag in code review, grouped by Category and cross-referenced by CWE. Single-pane reference distilling the `Security Code Patterns` block that repeats across the corpus.
-- `wiki/security-denial-of-service.md` — NEW: DoS-class patterns from 83 CVEs. CWE-400/770/476/1284 with Kueue-specific mappings to the scheduler, webhooks, cache, and workqueue.
-- `wiki/security-authn-authz.md` — NEW: combined Authentication Bypass (23), RBAC Misconfiguration (7), Privilege Escalation (48), Unauthorized Write Access (30). Covers Kueue controller SA, webhook handlers, and MultiKueue manager→worker credential boundary.
-- `wiki/security-information-disclosure.md` — NEW: 110 Info-Disclosure CVEs. Log hygiene (CWE-532), exposure (CWE-200), credentials (CWE-522), file/dir access (CWE-552). Concrete `git grep` checks for review.
-- `wiki/security-injection-and-input-validation.md` — NEW: combined Injection (11), Path Traversal (7), Code Execution (139). CWE-20/22/74/77/78/89/94/502/918/79/352/601. Kueue surface is narrow (no `os/exec`) but constructed API requests and dashboard XSS apply.
-- `wiki/security-supply-chain.md` — NEW: 6 Supply-Chain CVEs plus CWE-295/494. Image digest pinning, signature verification, `go.mod` hygiene, CI action SHA pinning.
-- `wiki/security-best-practices.md` — NEW: actionable checklist for Kueue contributors and reviewers, organized by topic (input handling, resource bounds, errors/logs, authn/RBAC, nil-safety, supply chain) with suggested `git grep` commands.
-
-**Index updates**:
-
-- Added new "Code security" section in `index.md` after "Reviewers and code quality" with one-line blurbs for all eight new pages.
-- Bumped `Last updated` to 2026-05-18.
-
-**Method**: read a stratified sample of CVEs across all 11 categories to confirm the corpus is template-driven (per-category `Security Code Patterns` and `Mitigation` blocks repeat verbatim). The eight pages are therefore organized by *vulnerability class*, not per-CVE — each page synthesizes one or more categories and grounds patterns in Kueue's actual code surface (scheduler, webhooks, controller SA, MultiKueue, dashboard).
-
-**Cross-linking**: every page links back to `security.md` and `security-code-patterns.md`; topic pages link to the relevant existing concept pages (`scheduler-internals`, `webhooks`, `admission`, `multikueue`, `metrics`, `visibility-api`, `dashboard`, `cache-architecture`, `release-process`); `security-best-practices.md` links to all six topic pages and to `code-quality.md` and `testing.md`.
-
-**Out of scope**:
-
-- No per-CVE wiki pages — 515 entries with templated content would not add information beyond the category synthesis. The `raw/cve/` files remain the authoritative per-CVE source.
-- Code-level grounding in `pkg/` requires the `raw/kueue/` Go-source submodule (not initialized at the time of this ingest, per the 2026-04-23 entry above). The new pages reference Kueue's design surface by name but do not cite specific files or line numbers. A follow-up ingest with the submodule available could resolve the suggested `git grep` checks into concrete file references.
-- No Kueue-specific CVE exists as of 2026-05; the corpus is used to teach patterns, not to document Kueue history.
-
----
-
-## 2026-06-29 — GitHub PR ingest (v0.18 behaviour) + CVE corpus refresh
-
-**Data-collection commit**: `a5d7eec57cd66cb48f85db72e9dad6a78557e706`
-
-**Operator**: Claude Code, "wiki ingest workflow" for the latest data-collection batch.
-
-**Source files analysed**:
-
-- `raw/github/kubernetes-sigs__kueue/` — issue-10761 and issues 11062–11279; PRs 11064–11281 (~220 PR files, ~50 issue files). Only **merged** PRs with shipped behaviour were used; open KEPs/proposals (e.g. pr-11064 WorkloadDependency, pr-11242), draft PRs, dependency bumps, agent-skill changes, doc reorgs, and CI/test-infra/release-bookkeeping PRs were read but excluded as out-of-scope.
-- `raw/cve/CVE-*.md` — full corpus, now **569** entries (was 515 at the 2026-05-18 ingest; ~54 new files in this batch). Templated, per-category teaching material; no new vulnerability classes. Used only to refresh the counts on the existing security pages.
-
-**Wiki pages updated** (no new pages — favoured depth on existing pages):
-
-- `feature-gates.md` — DRA gate **rename** (`DynamicResourceAllocation`→`KueueDRAIntegration`, `DRAExtendedResources`→`KueueDRAIntegrationExtendedResource`; old gates deprecated+LockToDefault in v0.18, migration helper) (pr-11255); added `SchedulingEquivalenceHashing` (Beta, v0.18, pr-11097), `TASHandleOverlappingFlavors` (Alpha, pr-11210), `TASReplaceNodeOnNodeTaints` (pr-11185), `MultiKueueManagerQuotaAutomation` (Alpha, pr-11141), `MultiKueueIncrementalDispatcherConfig` (Beta, pr-11208), `KubeRayAccountForRedisCleanup` (Beta, pr-11260).
-- `concurrent-admission.md` — new "Migration policy" section: `TryPreferredFlavors` vs new `RetainFirstAdmission` mode (pr-11236), `minPreferredFlavorName`/`lastAcceptableFlavor` flavor floor + `isMigrationAllowed` (pr-11125) and its webhook validation (pr-11126); noted SchedulingEquivalenceHashing beta graduation.
-- `topology-aware-scheduling.md` — Balanced-placement → BestFit fallback (pr-11136); NodeHotSwap node-taint relocation now uses *effective* tolerations (pr-11185); overlapping-ResourceFlavor usage aggregation behind `TASHandleOverlappingFlavors` (pr-11210, resolves issue-10659); non-TAS terminal-Pod cache-cleanup fix (pr-11145/11146).
-- `multikueue.md` — manager quota automation KEP-9988 (pr-11141); Incremental Dispatcher `stepSize` KEP-9270 (pr-11208); hung-remote-watch establish-timeout (pr-11207); reconnect-backoff guardrail (pr-11275/10990); `clustersReconciler` predicate + replica-role logging (pr-11153).
-- `scheduler-internals.md` — WorkloadSlice "admit-first, finish-old-after" ordering in processEntry (pr-11195); SchedulingEquivalenceHashing requeue-reason narrowing in Phase 6 (pr-11097); new "Quota arithmetic and integer-overflow safety" section (pr-11137/11139/11182, points to Amount).
-- `cache-architecture.md` — new "Quota amount type and overflow safety" section: `resources.Amount` + `Unlimited` sentinel, `ResourceQuota` field migration, DeepEqual panic gotcha (pr-11156).
-- `elastic-jobs.md` — WorkloadSlice replacement correctness: admit-then-finish (pr-11195) and sort-comparator antisymmetry fix (pr-11198).
-- `webhooks.md` — integration webhooks now default-exclude `kube-system` + install namespace (pr-11192, action-required).
-- `dashboard.md` — KueueViz LocalQueue page filters by `spec.queueName` (pr-11199).
-- `job-framework-interface.md` — new optional `JobWithCustomQueueNameChange` interface for serving workloads (pr-11191/11215), queue-name-change logging (pr-11148).
-- `integration-leaderworkerset.md` — **corrected**: the "relaxed PodSpec validation / mutable nodeSelector" entry was the #10275 change that pr-11214 **reverted**; strict PodSpec equality is restored. Added manual-queue-name-edit race fix (pr-11191).
-- `integration-rayjob.md` — KubeRay Redis-cleanup Job quota accounting folded into the head PodSet (pr-11260, `KubeRayAccountForRedisCleanup`).
-- `resource-flavor.md` — toleration dedup bug when `Operator:""` vs `Operator:"Equal"` (pr-11147).
-- `workload-garbage-collection.md` — WorkloadSlices stuck after retention because the scheduler-set Finished condition didn't drop the finalizer; new `workload.Delete` helper (pr-11181).
-- `manage-jobs-selectively.md` — webhook namespace-exclusion default (pr-11192) and kueue-populator inheriting `managedJobsNamespaceSelector` (pr-11218).
-- `security-authn-authz.md` — per-resource ClusterRole aggregation label `rbac.kueue.x-k8s.io/role` (pr-11205); refreshed category counts.
-- `security.md` + `security-{denial-of-service,information-disclosure,injection-and-input-validation,supply-chain}.md` — refreshed corpus totals/category counts to 569 (recomputed from `raw/cve/`).
-- `index.md` — bumped Last updated and broadened the Sources note to include the CVE corpus.
-
-**Confirmed latest patch releases** from this batch: v0.17.3 and v0.16.8 (both 2026-05-15; pr-11233/pr-11234).
-
-**Out of scope**: pr-11064 (WorkloadDependency KEP — proposal/open), pr-11242 (KEP graduation-criteria doc), pure refactors with no behaviour change (pr-11144 ClusterQueueReference wrappers, pr-11179 constants alias, pr-11217 jobframework package reorg, pr-11156's mechanics beyond the Amount summary), test-infra/e2e-split/flake-timeout PRs, dependency bumps, and agent-skill/website PRs. No per-CVE pages (templated corpus).
-
----
-
-## 2026-06-29 — GitHub ingest (v0.17.4 / v0.16.9 patch fixes) + CVE corpus check
-
-**Data-collection commit**: `4c9f1d12da22d98ddb568b46d6e82ee779226f40`
-
-**Operator**: Claude Code, standing wiki ingest workflow for the 224-file data-collection batch (189 PRs + 33 issues + 2 CVEs).
-
-**Source files analysed**:
-
-- `raw/github/kubernetes-sigs__kueue/` — PRs `pr-10688` and `pr-11282`–`pr-11502` (189 merged/closed PR files); issues `issue-11283`, `issue-11287`, `issue-11297`, `issue-11303`, `issue-11311`, `issue-11315`, `issue-11321`, `issue-11330`, `issue-11335`, `issue-11340`, `issue-11346`, `issue-11351`, `issue-11354`, `issue-11359`, `issue-11360`, `issue-11366`, `issue-11369`, `issue-11372`, `issue-11374`, `issue-11375`, `issue-11377`, `issue-11379`, `issue-11414`, `issue-11426`, `issue-11452`, `issue-11453`, `issue-11458`, `issue-11470`, `issue-11480`, `issue-11491`, `issue-11493`, `issue-11495`, `issue-11496` (33 issue files). All four PR chunks + the issue set were read in full by parallel sub-agents; only **merged, shipped** behaviour was carried into the wiki.
-- `raw/cve/CVE-2026-27173.md` (Apache Airflow JWT-token exposure → Information Disclosure, CWE-538) and `raw/cve/CVE-2026-45760.md` (Apache Camel K user-controlled Build resource → Authentication Bypass, CWE-610/639). Both are ecosystem CVEs with the standard templated per-category content; neither introduces a new vulnerability class.
-
-**Triage outcome**: of the 189 PRs, ~20 carry documentable merged behaviour (the rest are `ginkgo.Ordered` test-cleanup / e2e-split, flake fixes, dependency bumps, OWNERS/governance, website/docs, agent-skills, WIP/closed-unmerged, or pure refactors). Of the 33 issues, four document confirmed-fixed bugs worth invariants (`issue-11287`, `issue-11297`+`issue-11303`, `issue-11480`) plus the PodSet-limit feature (`issue-11379`); the rest are flaky-test fixes, release-tracking issues, open feature requests/proposals, or CI/tooling.
-
-**Wiki pages updated** (no new pages — depth on existing pages favoured):
-
-- `multikueue.md` — extended the hung-remote section with the **per-cluster reconcile lock** (one slow remote no longer stalls all clusters; `findOrCreateRemoteClient` + per-cluster `setConfigLock`; [[pr-11305]]/[[pr-11332]]/[[pr-11333]], issue-11297) and the **exponential watch-establish timeout** (1m→10m, detect a hung remote in 1 min; [[pr-11304]]/[[pr-11328]]/[[pr-11329]], issue-11303); new "AllAtOnce dispatcher correctness" section (wait-for-eviction-before-re-nomination [[pr-11378]]/[[pr-11472]]/[[pr-11473]]; order-insensitive `nominatedClusterSetsEqual` [[pr-11497]]/[[pr-11507]]/[[pr-11508]], issue-11453); new "RBAC: RayService on worker clusters" ([[pr-11400]]).
-- `scheduler-internals.md` — new "Admitted workloads must leave `preemptionExpectations`" subsection (the SSA-admission-overwrites-eviction race causing head-of-line blocking / quota oversubscription; [[pr-11502]]/[[pr-11648]]/[[pr-11647]], issue-11480); Phase-2 note that `Snapshot()` is read-only; updated the FinishOrphanedWorkloads paragraph to record the structural fix [[pr-11296]] (re-graduated to Beta/default-on).
-- `preemption.md` — new "The `preemptionExpectations` store" section (issue-11480 / [[pr-11502]]); bumped date.
-- `cache-architecture.md` — new "Snapshot is strictly read-only" subsection: `skipInactiveCQReason()` + `inactiveCQReasonTASUsageNotSynced`, TAS sync moved off the read-lock path ([[pr-11286]]).
-- `topology-aware-scheduling.md` — new "Cumulative Pod-count across PodSets (`addAssumedUsage`)" subsection: per-node `pods` capacity now respected across all PodSets of one Workload ([[pr-11293]]/[[pr-11326]]/[[pr-11331]], issue-11287).
-- `feature-gates.md` — `FinishOrphanedWorkloads` re-graduated to **Beta/default-on** via [[pr-11296]]; `ElasticJobsViaWorkloadSlices` Beta-graduation webhook validations ([[pr-11300]]) + slice normalization ([[pr-11327]]); new **`WorkloadIdentifierAnnotations`** gate ([[pr-11409]]); `SchedulingEquivalenceHashing` effective-requests refinement for DRA ([[pr-11399]]); new "User-specified gate parameters are validated" section ([[pr-11288]]/[[pr-11291]]).
-- `elastic-jobs.md` — annotation-keyed enablement + immutability path fix ([[pr-11342]]); third replacement-correctness bullet `normalizeActiveSlices` ([[pr-11327]]).
-- `workload.md` — max PodSets per Workload raised 8→10 ([[pr-11388]], issue-11379 requested 16); bumped date.
-- `concurrent-admission.md` — flavor-floor field renamed `minPreferredFlavorName` → `lastAcceptableFlavorName` ([[pr-11317]]).
-- `dra.md` — gate names updated to `KueueDRAIntegration` / `KueueDRAIntegrationExtendedResource`; new "Startup safety: DeviceClass index is conditional" ([[pr-11405]]) and "Scheduling-equivalence hash and DRA" ([[pr-11399]]) sections; bumped date.
-- `visibility-api.md` — new "Configuration: bind port and address" section: `--visibility-server-port` flag removed ([[pr-11309]], action-required) and `bindAddress` regression fix ([[pr-11341]]); bumped date.
-- `job-framework-interface.md` — signature-change callout: `RunWithPodSetsInfo` / `PodSets` / `PodsReady` / `ReclaimablePods` now take a `client.Client` argument ([[pr-11310]], action-required for out-of-tree integrations).
-- `integration-leaderworkerset.md` — expanded "Name length": >39-char LWS names failed because PodGroup identifiers were labels; `WorkloadIdentifierAnnotations` raises the limit to 52 ([[pr-11409]]).
-- `integration-rayjob.md` — worker-group cap up to 9 (PodSet limit 8→10, [[pr-11388]]); RayService worker RBAC ([[pr-11400]]).
-- `workload-garbage-collection.md` — patch-release delivery of the finalizer-GC fix ([[pr-11307]]/[[pr-11308]]); new "don't *finish* a Workload right after creation" note ([[pr-11296]]).
-- `release-process.md` — added paired patch releases **v0.16.9** ([[issue-11360]]) / **v0.17.4** ([[issue-11359]]) with their headline fixes; bumped date.
-
-**CVE corpus**: no security-page change. The two new CVE files are already within the 569-file corpus total recorded at the 2026-05-18 / a5d7eec ingests; both map to already-covered categories (Information Disclosure / Authentication Bypass) and add no new pattern.
-
-**Out of scope** (read, excluded): the large `ginkgo.Ordered`/e2e-split and flake-fix test-infra wave (≈100 PRs across the batch), dependency bumps (containerd, k8s.io, vite/vitest, ginkgo, gomega, appwrapper v1.2.2), Helm v3→v4 tooling, OWNERS/infra-approvers governance, website/Hugo/Netlify CI, KueueViz navbar UI, agent-skill PRs, WIP/closed-unmerged PRs, pure refactors (pr-11355 RayJob global-state, pr-11356 SetMultiKueueMeta, pr-11367 MK adapter signature, pr-11323 visibility port refactor), pr-11334 (priority-booster Helm packaging), and pr-11460/pr-11490 ("Unblock ray version update" #11184 — no release note/body in the batch; low-confidence). Open items to revisit when fixed: issue-11372 (orphaned gated Pod when Workload creation fails), issue-11366 (`waitForPodsReady` default-on proposal), issue-11375 (MultiKueue cross-cluster preemption KEP).
-
----
-
-## 2026-09-01 — GitHub ingest (v0.18.6 / v0.19.2 / v0.20 pre-release) + CVE corpus refresh
-
-**Data-collection commit**: `8714655e810262a1913b044ad88ceaaf2fe2cf52` (`[data-collection] 579 new,141 updated items from kubernetes-sigs/kueue, kueue@80042b1a0`)
-
-**Operator**: Claude Code, standing wiki ingest workflow.
-
-**Source files analysed** (the 579-item new set: 467 GitHub files + 112 CVE files):
-
-- `raw/github/kubernetes-sigs__kueue/` — **371 PR files** spanning `pr-12645` … `pr-14934`, and **96 issue files** spanning `issue-12692` … `issue-14935`. Every PR was triaged by state, labels, changed-file count and `release-note` block; the 223 merged PRs were deduplicated by release note (main PR + its cherry-picks collapsed into one entry), and the ~45 carrying documentable merged behaviour were read in full together with the closed/completed issues they fix.
-- `raw/cve/` — **112 new CVE files**: `CVE-2026-8590`, `CVE-2026-8715`, `CVE-2026-9165`, `CVE-2026-9181`, `CVE-2026-9182`, `CVE-2026-10059`, `CVE-2026-10079`, `CVE-2026-10090`, `CVE-2026-12564`, `CVE-2026-13019`, `CVE-2026-13020`, `CVE-2026-14450`, `CVE-2026-15228`, `CVE-2026-15378`, `CVE-2026-15416`, `CVE-2026-15687`, `CVE-2026-16543`, `CVE-2026-16745`, `CVE-2026-17107`, `CVE-2026-18381`, `CVE-2026-18608`, `CVE-2026-18942`, `CVE-2026-18951`, `CVE-2026-18982`, `CVE-2026-20770`, `CVE-2026-32637`, `CVE-2026-41579`, `CVE-2026-44180`–`44182`, `CVE-2026-44949`, `CVE-2026-45737`, `CVE-2026-45738`, `CVE-2026-46680`, `CVE-2026-47237`, `CVE-2026-47262`, `CVE-2026-49478`, `CVE-2026-50149`, `CVE-2026-50195`, `CVE-2026-50516`, `CVE-2026-53487`–`53489`, `CVE-2026-53492`, `CVE-2026-53572`, `CVE-2026-53657`, `CVE-2026-54526`, `CVE-2026-54680`, `CVE-2026-54725`, `CVE-2026-54745`, `CVE-2026-54765`, `CVE-2026-55723`, `CVE-2026-55761`, `CVE-2026-55765`, `CVE-2026-55769`, `CVE-2026-55848`, `CVE-2026-55882`–`55884`, `CVE-2026-55997`, `CVE-2026-56163`, `CVE-2026-56743`, `CVE-2026-59269`, `CVE-2026-59818`, `CVE-2026-60401`–`60410`, `CVE-2026-61459`, `CVE-2026-62246`, `CVE-2026-62290`, `CVE-2026-62440`, `CVE-2026-62845`, `CVE-2026-62994`, `CVE-2026-64378`, `CVE-2026-65601`, `CVE-2026-65602`, `CVE-2026-65834`, `CVE-2026-65835`, `CVE-2026-65956`, `CVE-2026-66297`, `CVE-2026-66781`–`66783`, `CVE-2026-66787`, `CVE-2026-66793`, `CVE-2026-66794`, `CVE-2026-67309`, `CVE-2026-69129`, `CVE-2026-71208`, `CVE-2026-71327`, `CVE-2026-72640`, `CVE-2026-72648`, `CVE-2026-73263`, `CVE-2026-73298`, `CVE-2026-73499`, `CVE-2026-73500`, `CVE-2026-73666`, `CVE-2026-73667`, `CVE-2026-73834`, `CVE-2026-73840`–`73843`, `CVE-2026-75485`, `CVE-2026-75889`.
-
-**Pages created (1)**
-
-- `api-versions.md` — **new**. `v1beta1` set `served: false` in v0.20 and v1beta1 conversion support removed ([[pr-14558]], part of #13957, `+42/−9114` across 58 files); the `hack/migrate-to-v1beta2.sh` no-op-update migration script and what else has to change (Helm values, GitOps repos, CI fixtures, scheme registration); the "deprecate on promotion boundaries, not in place" policy; the cross-version CEL gotcha.
-
-**Pages updated (33, plus 8 security pages below)**
-
-- `feature-gates.md` — new "Gates added or changed in v0.19/v0.20" section covering `PrioritizePreemptorWorkloads`, `RecomputeAssignmentUponPreemptionTargetsOverlap`, `TASRecomputeAssignmentWithinSchedulingCycle` (now depends on TAS, action required), `FairSharingReevaluatePreemptionCandidates`, `SchedulingEquivalenceHashingIgnorePodSetName`, `TASCacheTopologyTree`, `ValidateRayAndSparkJobUpdates`, `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster`, `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`, `ReservedResourceNameValidation`, `RejectUpdatesToCQWithInvalidOnFlavors`→Beta, `LendingLimit` removed, and the `SchedulerLibraryIntegration` (WAS) pieces; plus a new "Registering a gate on a release branch" section documenting the **emulation-version trap** (a `{0.20, Beta, Default:true}` spec is still selected on a 0.19 build) and the main-vs-branch gate-dependency mechanisms.
-- `scheduler-internals.md` — new sections: preemptor prioritization (`preemptorWorkload` + strict generation match, iterator ordering, `cq.AddUsage` snapshot and TAS-domain locking); recompute-on-overlapping-preemption-targets; popped heads surviving a snapshot failure (`SnapshotFailed`, inflight cleanup moved into `RequeueWorkload`, accepted tight-retry trade-off); what the scheduling-equivalence hash excludes; the shipped WAS pieces.
-- `fair-sharing.md` — strategies restated in terms of **`AlmostLCA`** rather than "the preempting ClusterQueue" (wrong for hierarchies deeper than two levels); `fsStrategyUnsatisfiable` `+Inf` tournament skip and why zero-vs-zero is *not* skipped; `ZeroWeightBorrows` reuse; the reevaluate-candidates gate and its documented preemption-loop caveat; per-CQ log collapse.
-- `topology-aware-scheduling.md` — cached topology trees + benchmark table; elastic leader-assignment preservation on scale-up/same-count/scale-down; `ComputeTASNetUsage` shrinking-domain guard; cross-cycle topology-domain locking for preemptors; TAS gate dependency; node-health delegation under `SchedulerLibraryIntegration`.
-- `preemption.md` — preemptor tracking on the ClusterQueue; pointers to the fair-sharing and rejected-check changes.
-- `admission-fair-sharing.md` — LocalQueue identity must be namespace-qualified (`team-a/default` vs `team-b/default`).
-- `cluster-queue.md` — "shrinking capacity never evicts admitted Workloads" (four pinned scenarios); `RejectUpdatesToCQWithInvalidOnFlavors` Beta; the new `scheduling.quotaReleaseStrategy` Configuration field (`OnTermination` vs `OnTerminalBestEffort`, API-only scope so far).
-- `borrowing-and-lending.md` — `LendingLimit` gate removed; capacity-shrink invariant.
-- `admission.md` — when quota is released; the two "Admitted ≠ checks passed" fixes.
-- `workload.md` — `minCount >= 0`; `priorityClassRef` frozen once quota is reserved; prefix matching for derived `DeactivatedDueTo<Cause>` reactivation; extended resources declared only in `limits` are now indexed.
-- `workload-priority.md` — the refused-transition skip and its `V(4)` demotion; bounded/cancellable `parallelize.Until` sweep (≤8 workers, one error).
-- `admission-check.md` — `Rejected` check during an in-flight eviction (before/after table, why the guard moved rather than being deleted); `observedGeneration` refresh.
-- `multikueue.md` — `MutatingAdmissionPolicy` clearing of `status.nominatedClusterNames` (why MAP and not a webhook); preemption gates treated independently; worker Job TTL clearing and its 5-step lifecycle; AdmissionCheck `observedGeneration`.
-- `metrics.md` — new recovery-wait histograms; readiness metrics no longer emitted after recovery; the two `kueue_pod_scheduling_gate_removal_seconds` fixes (negative clamp — including *why* a negative observation breaks `rate()` — and the `replica_role` label, a series-identity change); overflow/`+Inf`.
-- `dra.md` — the reserved `pods` resource name: the `Set`-overwrites-in-`assignFlavors` mechanism, the four refused Configuration positions and why two of them are operands, why only the mapping-name check sits behind `KueueDRAIntegration`, and the `ReservedResourceNameValidation` upgrade escape hatch; stale DRA names after DeviceClass deletion.
-- `resource-transformer.md` — `pods` refused in `input` / `multiplyBy` / `outputs`.
-- `integration-plain-pod.md` — the pod-group **quota-bypass** in full (`Load` → `finalize` → `ListChildWorkloads` → `FinalizeOrphanedWorkload`, reachability via unmanaged Pods, the two-condition `is-group-workload` + controller-reference predicate and why the marker alone would regress prebuilt Workloads); finalizer removal on non-deletion eviction for serving groups and why batch groups keep the old behaviour; `role-hash` → PodSet name.
-- `integration-rayjob.md` — queue-name-removal rejection (`ValidateRayAndSparkJobUpdates`); KubeRay v1.7.0 and what derives from the module version; elastic RayCluster specifics.
-- `integration-spark.md` — same webhook validation.
-- `integration-leaderworkerset.md` — queue-name backfill on adoption (full failure chain to deactivation); the `||`/`&&` precedence bug in the revision guard and why narrowing it is safe.
-- `integration-statefulset.md` — `wlName` resolved once; why its legacy name fallback is *not* exploitable like the pod-group one; same-name replacement deadlock pointer.
-- `integration-trainjob.md` — merge patch instead of `Update`, and the unmodelled-field data-loss class.
-- `integration-batchjob.md` — MultiKueue does not copy `spec.ttlSecondsAfterFinished`.
-- `job-framework-interface.md` — merge-patch rule for integrations vendoring third-party CRDs; "ownership markers, not names" rule for Workload lookup.
-- `local-queue.md` — stale pending accounting when a LocalQueue moves; LocalQueue identity is `namespace/name`.
-- `cache-architecture.md` — cached TAS topology trees; `RequeueWorkload` owns inflight cleanup.
-- `elastic-jobs.md` — `minCount` 0; ungater counts admitted pods; Alpha partial scale-up gate + `elastic-job-scale-up-strategy` annotation; MultiKueue autoscaling rejection.
-- `kueuectl.md` — UID delete precondition; `list clusterqueue` chunking.
-- `webhooks.md` — MAP as a new mechanism alongside webhooks; the update-rejection webhooks added in v0.19/v0.20.
-- `dashboard.md` — WebSocket closed with a status; KueueViz cluster RBAC namespace omission.
-- `debugging-guide.md` — four new symptom→cause entries: permanently `SchedulingGated` Pods under `Admitted=True`; Pod stuck `Terminating` / missing replacement; Workload that stays inactive after reactivation; ClusterQueue that stops admitting after a snapshot error; plus the `V(4)` priority-skip log.
-- `release-process.md` — v0.18.6 / v0.19.2 paired patch releases and their contents; a consolidated "v0.20: action required" list; cherry-pick mechanics (feature-gate specs cannot be picked verbatim; manual picks on diverged `go.mod`).
-- `index.md` — added `api-versions`; refreshed the sources line and date.
-
-**Security pages** — corpus recomputed from `raw/cve/` (**682** files, up from 569): category table, severity distribution (Medium 264 / High 251 / Critical 102 / Low 24 / Unknown 38 / None 3) and per-page counts refreshed on `security.md`, `security-code-patterns.md`, `security-denial-of-service.md` (94), `security-information-disclosure.md` (137), `security-injection-and-input-validation.md` (Injection 22 / Path Traversal 11 / Code Execution 194), `security-authn-authz.md` (34/13/67/37), `security-supply-chain.md` (7, unchanged), `security-best-practices.md`. New content:
-
-- `security.md` — "The first confirmed instance in Kueue's own code": the pod-group quota bypass ([[pr-13960]]) plus three sibling fixes with the same shape (kueuectl UID precondition, AFS namespace qualification, role-hash-derived PodSet name).
-- `security-code-patterns.md` — new "Tenant-controlled identifiers as lookup keys" table pairing each ecosystem CVE with its Kueue counterpart (`CVE-2026-15228` Kong KIC ↔ pod-group name; `CVE-2026-65601` Traefik namespace confusion ↔ AFS LocalQueue identity; `CVE-2026-72640` ECK annotation confused-deputy; `CVE-2026-71208` / `CVE-2026-73263` CR-supplied endpoint SSRF ↔ MultiKueue kubeconfig; `CVE-2026-53572` KEDA connection-string injection; `CVE-2026-75889` Alloy CR-named file read; `CVE-2026-65834` regex `MustCompile` webhook panic; `CVE-2026-65835` incomplete-fix shape ↔ the #13014 gap).
-- `security-authn-authz.md` — namespace confusion / confused deputy / tenant-reachable hijack-by-name write-ups, plus the over-broad operator ClusterRole entries.
-- `security-denial-of-service.md` — admin-writable regex compiled with `MustCompile` inside a webhook.
-- `security-injection-and-input-validation.md` — connection strings and file paths built from CR fields.
-
-**Out of scope** (read, excluded): the very large test-infra wave in this batch (e2e stabilization, `ginkgo` restructuring, MultiKueue integration-spec splits, flake fixes, integration teardown bounding, indexer test refactors), all dependency bumps (Kubernetes group, containerd, Helm v4, Hugo, oras, vite/cypress, ray/redis/debian/distroless images, golangci-lint v2.13.2), release bookkeeping and CI/ChatOps automation, website/Hugo/Netlify and KueueViz UI-only work, OWNERS/governance, and every open or closed-unmerged PR. Notable **proposals/KEPs deliberately excluded**: `pr-13163` (KEP-10076 Quota Release Strategy — only the merged API surface from `pr-13224` is documented), `pr-14310` (KEP PartialScaleUp — only the merged Alpha gate from `pr-14909` is documented), `pr-12776` (waitForPodsReady-per-workload KEP), `pr-12645` / `pr-13028` (WIP POCs). Closed-as-not-a-bug: `issue-14846` (`validateQualifiedName` multi-slash — already fixed by the earlier `IsLabelKey` refactor) and `issue-14785` (reported Kustomize RBAC misname — reporter's own porting error).
-
-**Open items to revisit when fixed**: `issue-14543` (FairSharing infinite preemption loop — explicitly called out in the `FairSharingReevaluatePreemptionCandidates` release note), `issue-14736` and `issue-14935` (MultiKueue: manager Workload strands after a remote `OutOfSync` / `OwnerNotFound` finish), `issue-14811` (`waitForPodsReady` recovery eviction leaves admission populated so quota is never released), `issue-14802` (client-set role-hash controls PodSet order and therefore flavor assignment), `issue-14792` (fully reclaimed elastic Workload can switch ResourceFlavor at count zero), `issue-14563` (DeviceClass change never reaches a quota-reserved Workload), `issue-14231` (equivalence hashing vs `UsageBasedAdmissionFairSharing`), `issue-14917` and `issue-14304` (TAS node-replacement bugs), `issue-14698` (controller restart overwrites `.spec.priority`).
-
-**Coverage note**: two earlier data-collection commits — `b3ed9c2` and `f929f80` — have no corresponding entry in this log, so the wiki has a gap between `pr-11502` (the last PR of the 2026-06-29 ingest) and `pr-12645` (the first of this batch). This batch is a sparse sample of the `12645`–`14934` range; behaviour introduced by PRs in the gap is documented here only where a PR in this batch describes it.
-
----
-
-## 2026-09-01 — GitHub ingest (v0.18/0.19 backports + config validation) + one CVE
-
-**Data-collection commit**: `700ae3f74bacd01011799a9345b5c2c415c6f332` (`[data-collection] 52 new,86 updated items from kubernetes-sigs/kueue, kueue@6617ee8a5`)
-
-**Operator**: Claude Code, standing wiki ingest workflow.
-
-**Source files analysed** (52 files): `raw/cve/CVE-2025-15613.md`; `raw/github/kubernetes-sigs__kueue/` issues `12927`, `13414`, `13982`, `14105`, `14673`, `14936`, `14964`, `14965`, `14969`, `14973`; PRs `13571`, `14078`, `14149`, `14181`, `14442`, `14519`, `14562`, `14937`, `14938`, `14939`, `14940`, `14941`, `14942`, `14943`, `14944`, `14945`, `14946`, `14947`, `14948`, `14949`, `14950`, `14951`, `14952`, `14953`, `14954`, `14955`, `14956`, `14957`, `14958`, `14959`, `14960`, `14961`, `14962`, `14963`, `14966`, `14967`, `14968`, `14970`, `14971`, `14972`, `14974`.
-
-A small batch dominated by cherry-picks and CI-flake retries. Only four merged changes carry behaviour (two of them backports of already-documented fixes), so most of the new depth below comes from bug reports that *describe shipped code* precisely enough to be worth recording as gotchas — each is marked as an open bug where that is the case.
-
-**Created**
-
-- `workload-resource-adjustment.md` — new page on `workload.AdjustResources`: where the adjustment happens (`handlePodLimitRange` consumes only LimitRange `Default`/`DefaultRequest`; `mergeResourceList`; saturating `totalRequestsFromPodSets`), the deep-copy requirement, the raw-vs-adjusted consumer table with all seven call paths (DRA vs validation vs `NewInfo`/`Info.Update`), `ValidateAdmissibility` → `ValidateLimitRange` and its `RequeueReasonGeneric`, and the two LimitRange gotchas.
-
-**Updated**
-
-- `cache-architecture.md` — new "Workload usage can reach the `Unlimited` sentinel" section: the `Amount` invariant is enforced on the quota boundary only, saturating `Mul`/`AddInt64` make `math.MaxInt64` reachable from a Workload's own requests, and the resulting add/sub asymmetry drifts ClusterQueue usage *below* reality (measured `MaxInt64 → 0 → -7`); plus the hierarchy-manager ordering invariant that a part-way-failed `updateClusterQueue` leaves a nil `NamespaceSelector` and panics `MatchingClusterQueues`.
-- `workload-priority.md` — sweep fix backported to release-0.19/0.18; the unpaginated `List` + one-error-per-Workload signature of the old shape; the sweep does **not** filter terminal Workloads and is the only Workload-keyed writer that skips `workloadfinish.IsFinished` (with the list of writers that do check); and the MultiKueue hazard where a same-named worker-cluster `WorkloadPriorityClass` re-prices manager-owned remote Workloads.
-- `multikueue.md` — manager→worker clients are built without touching `restConfig.QPS`/`Burst`, so they run at client-go's QPS 5 / Burst 10 while Kueue's own client defaults to 300/500; measured 1000-Workload burst ~15 min vs ~1.5 min with the limit raised. Pointer to the priority-overwrite hazard.
-- `performance-and-scale.md` — new "Client-side rate limiting" section: `clientConnection` defaults, negative `qps` disables the limiter, MultiKueue's separate leg, and the unvalidated-zero gotcha (`burst: 0` fails every request; `qps: 0` grants the burst then blocks).
-- `dra.md` — `validateQualifiedName` silently accepted names with more than one slash (`switch` covered only 1 and 2 parts); fixed by `pr-14951` (+ `pr-14953` on 0.19), with the ratcheting argument for failing fast on a Configuration field and a **correction**: `issue-14846` was logged in the previous ingest as closed-not-a-bug, and the merged fix shows the gap was real.
-- `feature-gates.md` — the gate-cleanup umbrella (`issue-12927`) with a done/not-done table (`ManagedJobsNamespaceSelectorAlwaysRespected` Stable; `MultiKueueBatchJobWithManagedBy` / `HierarchicalCohorts` / `ObjectRetentionPolicies` removed; `MultiKueueKubeConfigPathValidation`, `QuotaCheckStrategy`, `WorkloadPriorityClassDefaulting` Beta; `PriorityBoost` deliberately deferred), plus when batching graduations is and is not appropriate.
-- `scheduler-internals.md` — snapshot-failure requeue backported to release-0.19 (`pr-14938`) and release-0.18 (`pr-14939`); regression test relocated to `scheduler_afs_test.go`.
-- `debugging-guide.md` — three new symptom→cause entries: Workload still pending after a LimitRange is raised; slow MultiKueue dispatch under a burst; ClusterQueue usage drifting below what is admitted.
-- `admission.md`, `workload.md` — `ValidateAdmissibility`/LimitRange rejection listed among the reasons a Workload cannot be admitted; cross-links to the new page.
-- `security-code-patterns.md`, `security-injection-and-input-validation.md` — `CVE-2025-15613` (Kyverno < 1.13.4 Service Call SSRF, CWE-918, CVSS 6.5, `PR:L`): a low-privilege `(Cluster)Policy` author points `apiCall`/`service` at an external URL and the policy context — Secrets included — is exfiltrated with the request. Rules drawn: an "in-cluster only" endpoint field must be enforced rather than documented, and object context must never ride on a request whose destination the requester chose.
-- `index.md` — added `workload-resource-adjustment`.
-
-**Out of scope** (read, excluded): the CI-flake wave that makes up most of this batch — e2e image-pull and `docker manifest inspect` retries (`pr-14940`, `pr-14941`, `pr-14946`–`pr-14948`), image-build oauth 502 retries (`pr-14942`, `pr-14949`, `pr-14950`), `GOTRACEBACK=system` for e2e (`pr-14181`), the kind-cluster-join flake `issue-14673`, and the WAS retention-test flake `pr-14974`; test-only moves (`pr-14956`, `pr-14959`, `pr-14960`); Helm chart work (`pr-14955` configurable controller-manager `affinity` — merged but no chart page exists to hold it; `pr-14957`, `pr-14961`, `pr-14962` doc-comment fixes); WAS cleanup umbrellas `issue-14936`, `issue-14969`; the `PriorityBoost`-scoping KEP `issue-13414`; `pr-14970` (KueueViz authorization KEP); and every open or closed-unmerged PR as *shipped* content — `pr-13571`, `pr-14078`, `pr-14149`, `pr-14442`, `pr-14519`, `pr-14562`, `pr-14937`, `pr-14943`, `pr-14952`, `pr-14954`, `pr-14958`, `pr-14963`, `pr-14966`–`pr-14968`, `pr-14971`, `pr-14972` — of which only `pr-13571`, `pr-14442`, `pr-14958` and `pr-14963` were mined for the *existing* behaviour they describe.
-
-**Open items to revisit when fixed**: `issue-14105` (workload usage reaching the `Unlimited` sentinel; `pr-14519` was the closed-unmerged first attempt), `issue-14965` / `pr-14967` (LimitRange relaxation never requeues), `issue-14964` (consolidate `AdjustResources` into one effective-resource view), `issue-14973` (configurable MultiKueue QPS/Burst), `pr-14442` (validate `clientConnection` `qps`/`burst`), `#13553` / `pr-13571` (nil `NamespaceSelector` panic on cyclic cohorts), `pr-14963` (worker-cluster priority sweep touching MultiKueue remote Workloads), `pr-14952` (JobSet TTL propagation, the JobSet counterpart of the shipped batch/v1 fix), `pr-14954` (parent/variant cleanup when `ConcurrentAdmission` is disabled), `pr-14078` (stale Workload on TAS second-pass retries).
-
----
-
-## 2026-09-29 — CVE wave, v0.20 configurable preemptions, TAS/DRA/elastic-job fixes
-
-**Data-collection commit**: `7a43850b8c91f2edf7645739eea2b3b61d643e14` (`[data-collection] 983 new,155 updated items from kubernetes-sigs/kueue, kueue@e60e95121`)
-
-**Operator**: Claude Code, standing wiki ingest, run as four parallel slices (TAS/WAS/DRA, integrations, core scheduling, CVEs).
-
-**Source files analysed** (983 new files): 67 CVE files in `raw/cve/` (CVE-2025-71422, CVE-2025-71423, CVE-2025-71424, CVE-2025-71425, CVE-2025-71426, CVE-2026-100704, CVE-2026-100833, CVE-2026-100838, CVE-2026-100839, CVE-2026-15140, CVE-2026-19274, CVE-2026-19283, CVE-2026-19444, CVE-2026-44300, CVE-2026-44778, CVE-2026-45720, CVE-2026-45723, CVE-2026-45726, CVE-2026-47680, CVE-2026-47701, CVE-2026-50125, CVE-2026-50166, CVE-2026-52724, CVE-2026-52831, CVE-2026-53493, CVE-2026-53495, CVE-2026-53713, CVE-2026-53714, CVE-2026-53715, CVE-2026-53716, CVE-2026-53717, CVE-2026-53718, CVE-2026-53719, CVE-2026-53941, CVE-2026-54246, CVE-2026-54247, CVE-2026-55225, CVE-2026-55226, CVE-2026-55636, CVE-2026-59341, CVE-2026-61549, CVE-2026-61672, CVE-2026-61682, CVE-2026-61794, CVE-2026-61795, CVE-2026-77180, CVE-2026-78600, CVE-2026-78609, CVE-2026-79754, CVE-2026-79767, CVE-2026-80352, CVE-2026-84721, CVE-2026-85594, CVE-2026-85596, CVE-2026-85781, CVE-2026-86332, CVE-2026-86464, CVE-2026-86503, CVE-2026-86590, CVE-2026-88877, CVE-2026-91164, CVE-2026-92568, CVE-2026-92574, CVE-2026-93537, CVE-2026-93539, CVE-2026-93991, CVE-2026-94611); 230 issues in `raw/github/kubernetes-sigs__kueue/` (`issue-N`: 12763, 13149, 13237, 13243, 13277, 13356, 13359, 13363, 13396, 13501, 13502, 13534, 13602, 13625, 13746, 13911, 13966, 13969, 14004, 14204, 14229, 14230, 14255, 14393, 14409, 14478, 14541, 14574, 14591, 14596, 14608, 14609, 14615, 14994, 15057, 15062, 15136, 15221, 15340, 15380, 15399, 15401, 15422, 15424, 15431, 15450, 15455, 15458, 15463, 15500, 15504, 15507, 15537, 15544, 15547, 15552, 15563, 15564, 15566, 15570, 15572, 15613, 15614, 15618, 15621, 15625, 15629, 15630, 15631, 15636, 15637, 15638, 15650, 15658, 15669, 15674, 15681, 15685, 15691, 15692, 15702, 15705, 15709, 15722, 15730, 15731, 15732, 15733, 15735, 15740, 15742, 15746, 15747, 15752, 15753, 15756, 15757, 15765, 15766, 15767, 15769, 15771, 15777, 15782, 15784, 15785, 15786, 15787, 15788, 15789, 15790, 15791, 15812, 15817, 15835, 15838, 15843, 15846, 15873, 15874, 15880, 15883, 15890, 15891, 15892, 15893, 15895, 15896, 15898, 15911, 15920, 15921, 15932, 15934, 15936, 15937, 15947, 15948, 15950, 15953, 15957, 15958, 15965, 15968, 15969, 15975, 15978, 15979, 15981, 16007, 16008, 16010, 16013, 16018, 16021, 16025, 16026, 16027, 16029, 16030, 16038, 16043, 16045, 16048, 16049, 16052, 16058, 16068, 16073, 16075, 16083, 16092, 16095, 16109, 16112, 16115, 16116, 16118, 16119, 16120, 16131, 16141, 16142, 16143, 16147, 16155, 16159, 16160, 16172, 16176, 16185, 16203, 16205, 16207, 16210, 16211, 16212, 16213, 16214, 16215, 16226, 16227, 16232, 16233, 16234, 16238, 16239, 16245, 16265, 16266, 16272, 16274, 16275, 16276, 16283, 16285, 16291, 16295, 16297, 16301, 16302, 16304, 16305, 16310, 16322, 16330, 16331, 16333, 16337, 16338); 686 PRs (`pr-N`: 12636, 12756, 13015, 13111, 13114, 13168, 13299, 13646, 13691, 13713, 13714, 13793, 13800, 13912, 14113, 14198, 14199, 14200, 14247, 14367, 14384, 14396, 14397, 14432, 14578, 14579, 14582, 14589, 14999, 15000, 15001, 15002, 15026, 15034, 15035, 15036, 15048, 15049, 15056, 15065, 15116, 15117, 15142, 15146, 15154, 15157, 15200, 15205, 15227, 15235, 15236, 15242, 15247, 15257, 15262, 15263, 15278, 15284, 15288, 15290, 15293, 15307, 15319, 15327, 15335, 15354, 15358, 15366, 15384, 15412, 15417, 15435, 15436, 15444, 15446, 15447, 15456, 15457, 15466, 15467, 15492, 15497, 15499, 15503, 15505, 15526, 15527, 15531, 15533, 15534, 15536, 15538, 15543, 15545, 15553, 15554, 15555, 15561, 15562, 15567, 15568, 15571, 15573, 15574, 15576, 15577, 15578, 15579, 15584, 15586, 15591, 15596, 15597, 15598, 15599, 15600, 15601, 15602, 15603, 15604, 15605, 15606, 15607, 15608, 15609, 15610, 15611, 15612, 15615, 15616, 15617, 15619, 15620, 15622, 15623, 15624, 15626, 15627, 15628, 15632, 15633, 15634, 15635, 15639, 15640, 15641, 15642, 15643, 15644, 15645, 15646, 15647, 15648, 15649, 15651, 15652, 15653, 15654, 15655, 15656, 15657, 15659, 15660, 15661, 15662, 15663, 15664, 15665, 15666, 15667, 15668, 15670, 15671, 15672, 15673, 15675, 15676, 15677, 15678, 15679, 15680, 15682, 15683, 15684, 15686, 15687, 15688, 15689, 15690, 15693, 15694, 15695, 15696, 15697, 15698, 15699, 15700, 15701, 15703, 15704, 15706, 15707, 15708, 15710, 15711, 15712, 15713, 15714, 15715, 15716, 15717, 15718, 15719, 15720, 15721, 15723, 15724, 15725, 15726, 15727, 15728, 15729, 15734, 15736, 15737, 15738, 15739, 15741, 15743, 15744, 15745, 15748, 15749, 15750, 15751, 15754, 15755, 15758, 15759, 15760, 15761, 15762, 15763, 15764, 15768, 15770, 15772, 15773, 15774, 15775, 15776, 15778, 15779, 15780, 15781, 15783, 15792, 15793, 15794, 15795, 15796, 15797, 15798, 15799, 15800, 15801, 15802, 15803, 15804, 15805, 15806, 15807, 15808, 15809, 15810, 15811, 15813, 15814, 15815, 15816, 15818, 15819, 15820, 15821, 15822, 15823, 15824, 15825, 15826, 15827, 15828, 15829, 15830, 15831, 15832, 15833, 15834, 15836, 15837, 15839, 15840, 15841, 15842, 15844, 15845, 15847, 15848, 15849, 15850, 15851, 15852, 15853, 15854, 15855, 15856, 15857, 15858, 15859, 15860, 15861, 15862, 15863, 15864, 15865, 15866, 15867, 15868, 15869, 15870, 15871, 15872, 15875, 15876, 15877, 15878, 15879, 15881, 15882, 15884, 15885, 15886, 15887, 15888, 15889, 15894, 15897, 15899, 15900, 15901, 15902, 15903, 15904, 15905, 15906, 15907, 15908, 15909, 15910, 15912, 15913, 15914, 15915, 15916, 15917, 15918, 15919, 15922, 15923, 15924, 15925, 15926, 15927, 15928, 15929, 15930, 15931, 15933, 15935, 15938, 15939, 15940, 15941, 15942, 15943, 15944, 15945, 15946, 15949, 15951, 15952, 15954, 15955, 15956, 15959, 15960, 15961, 15962, 15963, 15964, 15966, 15967, 15970, 15971, 15972, 15973, 15974, 15976, 15977, 15980, 15982, 15983, 15984, 15985, 15986, 15987, 15988, 15989, 15990, 15991, 15992, 15993, 15994, 15995, 15996, 15997, 15998, 15999, 16000, 16001, 16002, 16003, 16004, 16005, 16006, 16009, 16011, 16012, 16014, 16015, 16016, 16017, 16019, 16020, 16022, 16023, 16024, 16028, 16031, 16032, 16033, 16034, 16035, 16036, 16037, 16039, 16040, 16041, 16042, 16044, 16046, 16047, 16050, 16051, 16053, 16054, 16055, 16056, 16057, 16059, 16060, 16061, 16062, 16063, 16064, 16065, 16066, 16067, 16069, 16070, 16071, 16072, 16074, 16076, 16077, 16078, 16079, 16080, 16081, 16082, 16084, 16085, 16086, 16087, 16088, 16089, 16090, 16091, 16093, 16094, 16096, 16097, 16098, 16099, 16100, 16101, 16102, 16103, 16104, 16105, 16106, 16107, 16108, 16110, 16111, 16113, 16114, 16117, 16121, 16122, 16123, 16124, 16125, 16126, 16127, 16128, 16129, 16130, 16132, 16133, 16134, 16135, 16136, 16137, 16138, 16139, 16140, 16144, 16145, 16146, 16148, 16149, 16150, 16151, 16152, 16153, 16154, 16156, 16157, 16158, 16161, 16162, 16163, 16164, 16165, 16166, 16167, 16168, 16169, 16170, 16171, 16173, 16174, 16175, 16177, 16178, 16179, 16180, 16181, 16182, 16183, 16184, 16186, 16187, 16188, 16189, 16190, 16191, 16192, 16193, 16194, 16195, 16196, 16197, 16198, 16199, 16200, 16201, 16202, 16204, 16206, 16208, 16209, 16216, 16217, 16218, 16219, 16220, 16221, 16222, 16223, 16224, 16225, 16228, 16229, 16230, 16231, 16235, 16236, 16237, 16240, 16241, 16242, 16243, 16244, 16246, 16247, 16248, 16249, 16250, 16251, 16252, 16253, 16254, 16255, 16256, 16257, 16258, 16259, 16260, 16261, 16262, 16263, 16264, 16267, 16268, 16269, 16270, 16271, 16273, 16277, 16278, 16279, 16280, 16281, 16282, 16284, 16286, 16287, 16288, 16289, 16290, 16292, 16293, 16294, 16296, 16298, 16299, 16300, 16303, 16306, 16307, 16308, 16309, 16311, 16312, 16313, 16314, 16315, 16316, 16317, 16318, 16319, 16320, 16321, 16323, 16324, 16325, 16326, 16327, 16328, 16329, 16332, 16334, 16335, 16336, 16339). Most PRs were triaged by title/labels; about 300 merged PRs and about 60 issues were read closely, the rest are cherry-picks, CI/test/dependency/KEP/open items (cited only as backports or known gaps). The slices also cross-checked claims against `raw/kueue/` source.
-
-**Created**
-- `configurable-preemptions.md` — PreemptionConfig API, triggers, evaluator, candidate filters, eviction reasons, RBAC (Alpha).
-- `dynamic-quota-orchestration.md` — DQO / CapacityProvider (Alpha).
-- `wait-for-pods-ready.md` — config, defaults, per-workload override, unscheduled timeout, succeeded pods ready.
-- `unadmitted-workloads-observability.md` — tiered `QuotaReserved` reasons, gauges, gate stages.
-
-**Updated**
-- TAS/DRA: `topology-aware-scheduling.md` (gate table, spreading, partial slices, leader/worker groups, elastic-slice fixes, simulator/Planner), `dra.md` (per-node device feasibility, taints, charge fixes; gate-stage corrections).
-- Integrations: `elastic-jobs`, `integration-plain-pod`, `-statefulset`, `-leaderworkerset`, `-rayjob`, `-spark`, `-trainjob`, `-batchjob`, `-kubeflow`, `-jobset`, `job-framework-interface`, `integrations`, `workload-priority`, `local-queue-defaulting`, `provisioning-request`, `kueuectl`, `dashboard`, `importer` — partial scale-up model, group finalization, TAS validation, Ray/Spark fixes, `RestorePodSetsInfo` context, namespace-selector-aware priority defaulting, kueuectl fixes.
-- Core: `preemption`, `fair-sharing`, `admission-fair-sharing`, `concurrent-admission`, `multikueue`, `multikueue-orchestrated-preemption`, `cluster-queue`, `admission`, `workload`, `webhooks`, `borrowing-and-lending`, `api-versions`, `scheduler-internals`, `metrics`, `debugging-guide`, `performance-and-scale`, `failure-recovery`, `preemption-cost`, `feature-gates`, `cache-architecture`, `workload-resource-adjustment`, `resource-transformer`. Corrections: exact quota amounts (no `Unlimited` sentinel), `Info.EffectivePodSpecs` replaces `AdjustResources`, transformation-vs-`excludeResourcePrefixes` ordering, feature-gate stage table.
-- Security: `security`, `security-code-patterns`, `-injection-and-input-validation`, `-authn-authz`, `-denial-of-service`, `-information-disclosure`, `-supply-chain`, `-best-practices` — 67 non-Kueue CVEs distilled into guard-coverage / derived-identity / SSRF / operator-trusts-CR-author rules.
-- `gang-scheduling.md`, `index.md` — link to and list the new pages.
-
-**Contradictions flagged**: `dra.md` Alpha banner vs Beta gates in code; `TASHandleOverlappingFlavors` / `TASPartialSlices` stage (PR text says Alpha, code says Beta); LimitRange-requeue gotcha appears fixed in code while issue-14965 / pr-14967 still show open; `MaxExecTime` and `KubeRayAccountForRedisCleanup` missing from generated gate list (marked needs verification).
-
-**Open items**: some PR numbers cited in integration pages (14703, 15056, 13375, 13025, 7663, 15565) come from other PR descriptions and were not checked against raw files; `pr-16089` diff not verified.
-
----
-
-## 2026-10-21 — v0.20.0/v0.20.1 batch: fair-sharing loop fix, exact requests, flavor-scan state, TAS second-pass hardening, v1beta1 removal
-
-**Data-collection commit**: `ed17da0cb28971da805a91773281f434fb601a70` (`[data-collection] 978 new,491 updated items from kubernetes-sigs/kueue, kueue@8922c563e`)
-
-**Operator**: Claude Code, standing wiki ingest, run as four parallel slices with page ownership: core scheduling; TAS/DRA/elastic; integrations/MultiKueue; observability/API/tooling/CVEs. The observability slice forked a fifth agent for kueuectl, KueueViz, release and policy pages.
-
-**Provenance notes**: raw files were read from the `ed17da0c` snapshot (extracted with `git show`), not the newer working tree. Code and CHANGELOG facts were read at kueue@8922c563e via `git -C raw/kueue show 8922c563e:<path>`; `raw/kueue` is a submodule whose working tree is at kueue@3bbb8cce4. The release-prep PR files (pr-16439/16440/16442/16916/16917) carry no changelog text, so release attribution comes from `CHANGELOG/CHANGELOG-0.{18,19,20}.md`. Where a page says a fix ships in v0.20.2 or v0.19.9, it says so explicitly "per CHANGELOG at kueue@3bbb8cce4, released after this snapshot".
-
-**Source files analysed** (978 new files): 26 CVE files in `raw/cve/` (CVE-2026-101919, CVE-2026-103413, CVE-2026-103546, CVE-2026-105216, CVE-2026-105223, CVE-2026-105985, CVE-2026-106487, CVE-2026-106561, CVE-2026-106563, CVE-2026-107446, CVE-2026-108546, CVE-2026-108570, CVE-2026-109358, CVE-2026-18517, CVE-2026-18529, CVE-2026-18533, CVE-2026-18537, CVE-2026-26287, CVE-2026-55252, CVE-2026-55797, CVE-2026-71895, CVE-2026-7767, CVE-2026-86671, CVE-2026-92393, CVE-2026-95837, CVE-2026-95838); 176 issues in `raw/github/kubernetes-sigs__kueue/` (`issue-N`: 12944, 13055, 13151, 13357, 13599, 13781, 13866, 13957, 13991, 14007, 14013, 14015, 14035, 14134, 14186, 14274, 14317, 14371, 14373, 14438, 14486, 14978, 15172, 16346, 16352, 16353, 16354, 16356, 16359, 16363, 16366, 16367, 16368, 16373, 16384, 16386, 16391, 16393, 16405, 16427, 16443, 16445, 16450, 16451, 16453, 16454, 16455, 16457, 16471, 16475, 16477, 16478, 16486, 16497, 16498, 16499, 16504, 16513, 16515, 16517, 16518, 16525, 16526, 16529, 16530, 16534, 16536, 16547, 16559, 16573, 16588, 16590, 16604, 16610, 16615, 16623, 16624, 16629, 16638, 16639, 16643, 16644, 16645, 16646, 16649, 16657, 16661, 16664, 16665, 16666, 16673, 16676, 16680, 16694, 16708, 16729, 16732, 16733, 16734, 16736, 16748, 16749, 16769, 16775, 16782, 16783, 16784, 16785, 16786, 16789, 16794, 16802, 16806, 16825, 16827, 16832, 16840, 16855, 16861, 16862, 16866, 16867, 16872, 16873, 16875, 16876, 16877, 16885, 16887, 16896, 16899, 16900, 16901, 16902, 16906, 16909, 16920, 16924, 16925, 16929, 16938, 16958, 16959, 16970, 16974, 16980, 16983, 16985, 16990, 17011, 17020, 17022, 17026, 17033, 17040, 17043, 17044, 17045, 17047, 17054, 17061, 17066, 17073, 17074, 17085, 17096, 17099, 17102, 17103, 17106, 17112, 17113, 17115, 17120, 17122, 17125); 776 PRs (`pr-N`: 10727, 10774, 10776, 12640, 12678, 12680, 12683, 12684, 12714, 12728, 12767, 12774, 12786, 12839, 12840, 12946, 12948, 12961, 12962, 12963, 12964, 12965, 13014, 13026, 13062, 13063, 13064, 13108, 13244, 13271, 13294, 13316, 13375, 13420, 13433, 13469, 13477, 13481, 13525, 13546, 13555, 13559, 13564, 13616, 13621, 13622, 13635, 13642, 13668, 13671, 13672, 13673, 13706, 13719, 13754, 13755, 13761, 13763, 13775, 13795, 13805, 13844, 13851, 13853, 13896, 13903, 13920, 13945, 13956, 13970, 13995, 13996, 14027, 14036, 14094, 14095, 14110, 14150, 14193, 14283, 14293, 14295, 14296, 14334, 14340, 14343, 14344, 14348, 14405, 14410, 14411, 14414, 14415, 14416, 14439, 14440, 14441, 14443, 14444, 14445, 14446, 14448, 14449, 14520, 14990, 15040, 15092, 15106, 15107, 15111, 15199, 15215, 15222, 15228, 15264, 15265, 15269, 15280, 15281, 15282, 15283, 15286, 15316, 15318, 15320, 15355, 15365, 15371, 15372, 15376, 15387, 15391, 15402, 15403, 15413, 15427, 15432, 15454, 15518, 15520, 15551, 16340, 16341, 16342, 16343, 16344, 16345, 16347, 16348, 16349, 16350, 16351, 16355, 16357, 16358, 16360, 16361, 16362, 16364, 16365, 16369, 16370, 16371, 16372, 16374, 16375, 16376, 16377, 16378, 16379, 16380, 16381, 16382, 16383, 16385, 16387, 16388, 16389, 16390, 16392, 16394, 16395, 16396, 16397, 16398, 16399, 16400, 16401, 16402, 16403, 16404, 16406, 16407, 16408, 16409, 16410, 16411, 16412, 16413, 16414, 16415, 16416, 16417, 16418, 16419, 16420, 16421, 16422, 16423, 16424, 16425, 16426, 16428, 16429, 16430, 16431, 16432, 16433, 16434, 16435, 16436, 16437, 16438, 16439, 16440, 16441, 16442, 16444, 16446, 16447, 16448, 16449, 16452, 16456, 16458, 16459, 16460, 16461, 16462, 16463, 16464, 16465, 16466, 16467, 16468, 16469, 16470, 16472, 16473, 16474, 16476, 16479, 16480, 16481, 16482, 16483, 16484, 16485, 16487, 16488, 16489, 16490, 16491, 16492, 16493, 16494, 16495, 16496, 16500, 16501, 16502, 16503, 16505, 16506, 16507, 16508, 16509, 16510, 16511, 16512, 16514, 16516, 16519, 16520, 16521, 16522, 16523, 16524, 16527, 16528, 16531, 16532, 16533, 16535, 16537, 16538, 16539, 16540, 16541, 16542, 16543, 16544, 16545, 16546, 16548, 16549, 16550, 16551, 16552, 16553, 16554, 16555, 16556, 16557, 16558, 16560, 16561, 16562, 16563, 16564, 16565, 16566, 16567, 16568, 16569, 16570, 16571, 16572, 16574, 16575, 16576, 16577, 16578, 16579, 16580, 16581, 16582, 16583, 16584, 16585, 16586, 16587, 16589, 16591, 16592, 16593, 16594, 16595, 16596, 16597, 16598, 16599, 16600, 16601, 16602, 16603, 16605, 16606, 16607, 16608, 16609, 16611, 16612, 16613, 16614, 16616, 16617, 16618, 16619, 16620, 16621, 16622, 16625, 16626, 16627, 16628, 16630, 16631, 16632, 16633, 16634, 16635, 16636, 16637, 16641, 16642, 16647, 16648, 16650, 16651, 16652, 16653, 16654, 16655, 16656, 16658, 16659, 16660, 16662, 16663, 16667, 16668, 16669, 16670, 16671, 16672, 16674, 16675, 16677, 16678, 16679, 16681, 16682, 16683, 16684, 16685, 16686, 16687, 16688, 16689, 16690, 16691, 16692, 16693, 16695, 16696, 16697, 16698, 16699, 16700, 16701, 16702, 16703, 16704, 16705, 16706, 16707, 16709, 16710, 16711, 16712, 16713, 16714, 16715, 16716, 16717, 16718, 16719, 16720, 16721, 16722, 16723, 16724, 16725, 16726, 16727, 16728, 16730, 16731, 16735, 16737, 16738, 16739, 16740, 16741, 16742, 16743, 16744, 16745, 16746, 16747, 16750, 16751, 16752, 16753, 16754, 16755, 16756, 16757, 16758, 16759, 16760, 16761, 16762, 16763, 16764, 16765, 16766, 16767, 16768, 16770, 16771, 16772, 16773, 16774, 16776, 16777, 16778, 16779, 16780, 16781, 16787, 16788, 16790, 16791, 16792, 16793, 16795, 16796, 16797, 16798, 16799, 16800, 16801, 16803, 16804, 16805, 16807, 16808, 16809, 16810, 16811, 16812, 16813, 16814, 16815, 16816, 16817, 16818, 16819, 16820, 16821, 16822, 16823, 16824, 16826, 16828, 16829, 16830, 16831, 16833, 16834, 16835, 16836, 16837, 16838, 16839, 16841, 16842, 16843, 16844, 16845, 16846, 16847, 16848, 16849, 16850, 16851, 16852, 16853, 16854, 16856, 16857, 16858, 16859, 16860, 16863, 16864, 16865, 16868, 16869, 16870, 16871, 16874, 16878, 16879, 16880, 16881, 16882, 16883, 16884, 16886, 16888, 16889, 16890, 16891, 16892, 16893, 16894, 16895, 16897, 16898, 16903, 16904, 16905, 16907, 16908, 16910, 16911, 16912, 16913, 16914, 16915, 16916, 16917, 16918, 16919, 16921, 16922, 16923, 16926, 16927, 16928, 16930, 16931, 16932, 16933, 16934, 16935, 16936, 16937, 16939, 16940, 16941, 16942, 16943, 16944, 16945, 16946, 16947, 16948, 16949, 16950, 16951, 16952, 16953, 16954, 16955, 16956, 16957, 16960, 16961, 16962, 16963, 16964, 16965, 16966, 16967, 16968, 16969, 16971, 16972, 16973, 16975, 16976, 16977, 16978, 16979, 16981, 16982, 16984, 16986, 16987, 16988, 16989, 16991, 16992, 16993, 16994, 16995, 16996, 16997, 16998, 16999, 17000, 17001, 17002, 17003, 17004, 17005, 17006, 17007, 17008, 17009, 17010, 17012, 17013, 17014, 17015, 17016, 17017, 17018, 17019, 17021, 17023, 17024, 17025, 17027, 17028, 17029, 17030, 17031, 17032, 17034, 17035, 17036, 17037, 17038, 17039, 17041, 17042, 17046, 17048, 17049, 17050, 17051, 17052, 17053, 17055, 17056, 17057, 17058, 17059, 17060, 17062, 17063, 17064, 17065, 17067, 17068, 17069, 17070, 17071, 17072, 17075, 17076, 17077, 17078, 17079, 17080, 17081, 17082, 17083, 17084, 17086, 17087, 17088, 17089, 17090, 17091, 17092, 17093, 17094, 17095, 17097, 17098, 17100, 17101, 17104, 17105, 17107, 17108, 17109, 17110, 17111, 17114, 17116, 17117, 17118, 17119, 17121, 17123, 17124, 17126, 17127, 17128). About 600 are merged PRs, of which 314 are release-branch backports. Roughly 250 merged PRs and 60 issues were read closely; the rest (CI/flake/test-helper refactors, dependency bumps, release bookkeeping, website/agent-tooling, 221 open items) were triaged by title, labels and description.
+**Excluded**:
+- CI and test infrastructure: issue-20229 and pr-20236, 20240, 20241 (skillsaw image pull retry), pr-20239, 20243, 20244 (shellcheck image pull retry), issue-20230 (flake umbrella), pr-20233, 20245 (`cmp.Diff` in waitforpodsready tests), issue-20247 (umbrella for test-guidance fixes).
+- Dependency bumps: pr-20231, 20232, 20237 (kueueviz, site and e2e npm packages).
+- Docs: pr-20242 (adopters contact).
+- Behaviour-neutral refactor: pr-20234, 20235 (release-0.20 and release-0.21 picks of #20175, splitting `WorkloadReconciler.Reconcile` into helpers, release note NONE).
+- Open, not recorded as shipped: pr-20246 (MultiKueue: always call `Status().Update` in `clustersReconciler.updateStatus`, so the `Active` condition of a MultiKueueCluster updates to "not found" after its ClusterProfile is deleted) and its issue-20238 (flake). Record these once pr-20246 merges.
+
+### Ingest of data-collection 116cf1990ecfc4577fee508c1c4090f6eb26bfdf: 6 issues, 49 PRs, 2 CVEs
+
+- **Date**: 2026-12-02
+- **Data-collection commit**: 116cf1990ecfc4577fee508c1c4090f6eb26bfdf
+- **Method**: state, branch, labels and release notes read from each file's metadata; backports' originals (pr-18797, pr-18555, pr-19405) were read for the mechanics because the picks carry only release notes. Diffs were not read. Most of the batch was excluded (release-branch cherry-picks of refactors, test and CI changes, open items).
+- **Source files analysed**: raw/cve/CVE-2026-59434, CVE-2026-76630; raw/github/kubernetes-sigs__kueue/issue-14580, 15300, 20208, 20216, 20217, 20219; pr-20180 through pr-20228 (all files in the batch list; pr-20180, 20184, 20187, 20189, 20190, 20192, 20197, 20203, 20204, 20207, 20213 contributed).
+
+**Pages updated (no new pages created)**
+- `concurrent-admission.md`: new section on replacing stale reserved Variants when a queued Parent's request changes (pr-18797, pick pr-20189), incl. the ProvisioningRequest owner-UID selection and preemption-gate deferral; pr-17176 pick pr-20180 recorded.
+- `multikueue.md`: new section on terminal RayJob status sync through a replaced slice (pr-18555, pick pr-20187); new bullet on deferring cleanup through another MultiKueueCluster while the workload's own cluster is disconnected (pr-19405, picks pr-20204/20207); pr-19173 now has a merged release-0.20 pick (pr-20192).
+- `integration-rayjob.md`: elastic-topology rejection picks pr-20197/20203 recorded; link to the terminal-status section.
+- `topology-aware-scheduling.md`: second-pass preemptor fix pick pr-20190 recorded.
+- `provisioning-request.md`: v0.21 pick pr-20213 of the PodTemplate ownership fix recorded.
+- `kueuectl.md`: release-0.20 pick pr-20184 recorded.
+- `index.md`: `concurrent-admission` and `multikueue` blurbs extended.
+
+**Excluded**: CVE-2026-59434 (Spring Cloud Kubernetes) and CVE-2026-76630 (STACKIT Workflows) are not Kueue code or dependencies; pr-20181, 20183, 20186, 20188, 20191, 20193–20196, 20198–20202, 20205, 20209, 20210, 20218, 20220–20228 (lint/test/helper refactors, unit-test additions, CI); pr-20182 (LWS `defaultLeaderWorkerSetSize` cleanup, no release note); pr-20185 (DRA `markDRAInadmissible` cleanup); issue-20208, 20216 (e2e flake on release-0.20 Ray autoscaling), 20217, 20219, 15300 (chores/tests).
+**Left open, not recorded as shipped**: pr-20206 (closed unmerged), pr-20211 (KEP for Deployment), pr-20212 (MultiKueue child-job suspension with an unadopted admitted slice), pr-20214 (MultiKueue SparkApplication), pr-20215 (reconcile jobs on WorkloadPriorityClass creation), pr-20222 (cache index of covered slices), issue-14580 (indexing elastic jobs).
+
+## 2026-12-01
+
+### Ingest of data-collection ed540456ffee151d135ad7b22aabf3952a485ef2: 12 issues, 53 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: ed540456ffee151d135ad7b22aabf3952a485ef2
+- **Method**: state, branch, labels and release notes read from each file's metadata; pr-20119, pr-20148 and pr-20157 were read in full. Diffs were not read. About 95% of the batch was excluded: open items, cherry-pick bookkeeping for refactors, test and CI changes.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-14205, 14998, 20123, 20124, 20129, 20137, 20144, 20147, 20150, 20151, 20158, 20174; pr-20119, 20120, 20121, 20122, 20125, 20126, 20127, 20128, 20130, 20131, 20132, 20133, 20134, 20135, 20136, 20138, 20139, 20140, 20141, 20142, 20143, 20145, 20146, 20148, 20149, 20152, 20153, 20154, 20155, 20156, 20157, 20159, 20160, 20161, 20162, 20163, 20164, 20165, 20166, 20167, 20168, 20169, 20170, 20171, 20172, 20173, 20175, 20176, 20177, 20178, 20179.
+
+**Pages updated (no new pages created)**
+- `integration-spark.md`: new section: `RestorePodSetsInfo` compares tolerations with `equality.Semantic.DeepEqual` instead of pointer-comparing `slices.Equal` (pr-20148, pick pr-20156; fixes issue-20080).
+- `multikueue.md`: the held-LocalQueue `managedBy` defaulting section now records the merged v0.21 pick (pr-20119).
+- `provisioning-request.md`: the PodTemplate ownership-transfer section now records the merged v0.20 pick (pr-20157) and the still-open v0.21 pick (pr-20155).
+
+**Excluded**: pr-20120, 20127, 20128 (provisioning sync-helper refactor), pr-20121, 20131, 20135, 20145 (evict/finish moved to the workload package), pr-20126, 20130, 20134 (cache snapshot and `processEntry` refactors), pr-20149, 20152, 20176, 20177 (evaluator TODO and tests), pr-20139–20143, 20159–20166, 20172, 20173 (PodsReady integration-test restructuring), pr-20154, 20170 and issue-20144 (unused test field), pr-20122 (e2e NetworkPolicy flake), pr-20132, 20136 (dependency bumps), pr-20125 (community contact), pr-20169, 20178, 20179 (test/lint backports), pr-20171, issue-20151 and issue-20129 (CI/release tooling), issue-20147 and issue-20174 (chores).
+**Left open, not recorded as shipped**: pr-20133 and pr-20153 (elastic partial scale-up floors), pr-20138 and issue-20137 (PreemptionLimit retry time after the limit is lowered), pr-20146 (release ChatOps ordering), pr-20167 (KEP-2937), pr-20168 (limiter unit tests), pr-20175 and issues 20123 and 20124 (`WorkloadReconciler` simplification), issue-14205 (in-cycle recompute metric), issue-14998 (same-cycle commitments ignored by reserve placement and victim selection), issue-20150 (MultiKueue pending Workload not dispatched to a reconnecting worker), issue-20158 (partial preemption docs request).
+
+### Ingest of data-collection 1aec50fb4ab23a78530d48a9178f2bcbb3ee9619: 6 issues, 18 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 1aec50fb4ab23a78530d48a9178f2bcbb3ee9619
+- **Method**: state, labels and release notes read from each file's metadata; pr-20113 and its pick pr-20118 were read in full. Diffs were not read. Over 90% of the batch was excluded (open items, refactors, dependency bumps, test/CI changes).
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-13702, 15009, 20099, 20100, 20105, 20106; pr-20097, 20098, 20101, 20102, 20103, 20104, 20107, 20108, 20109, 20110, 20111, 20112, 20113, 20114, 20115, 20116, 20117, 20118.
+
+**Pages updated (no new pages created)**
+- `multikueue.md`: new section: job webhooks default `spec.managedBy` for a job created in a held LocalQueue by resolving the ClusterQueue through the scheduler cache (pr-20113, pick pr-20118; fixes issue-19706).
+- `job-framework-interface.md`: `ApplyDefaultForManagedBy` now resolves the ClusterQueue via the cache, not the queue manager.
+- `local-queue.md`: note that held LocalQueues are absent from the queue manager but present in the cache.
+- `cache-architecture.md`: new section on `Cache.ClusterQueueForLocalQueue`.
+- `index.md`: `multikueue` blurb extended.
+
+**Excluded**: pr-20098, 20107, 20110, 20112, 20114, 20115 (refactors: cache snapshot, flavor assigner, scheduler `processEntry`, moving evict/finish into the workload package, evaluator TODO), pr-20109 (evaluator test), pr-20101, 20102, 20103 (dependency bumps), pr-20108 (OWNERS), pr-20116 (docs for the Alpha CapacityBuffer admission check), pr-20117 and issue-20100 (e2e NetworkPolicy flake), pr-20104 (KueueViz test fixture, open), issue-20105 and 20106 (unit-test chores), issue-20099 (v0.21.1 release tracker).
+**Left open, not recorded as shipped**: pr-20097 (batching elastic-job scale-ups), pr-20111 (KEP), issue-13702 (WAS preemption-simulation tracking), issue-15009 (strict TAS prebuilt Workload equivalence gate request).
+
+### Ingest of data-collection f582e415d634e37af7eb73b9fb42e1d13de2795b: 1 CVE, 12 issues, 48 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: f582e415d634e37af7eb73b9fb42e1d13de2795b
+- **Method**: state and labels were read from each file's metadata; the release notes and descriptions of the merged bug-fix PRs and the CVE were read. Diffs were not read. About 90% of the batch was excluded: open items, cherry-pick bookkeeping, refactors, test/CI changes and docs for Alpha features.
+- **Source files analysed**: raw/cve/CVE-2026-102735.md; raw/github/kubernetes-sigs__kueue/issue-20046, 20049, 20059, 20062, 20071, 20080, 20081, 20083, 20089, 20092, 20093, 20096; pr-20047, 20048, 20050, 20051, 20052, 20053, 20054, 20055, 20056, 20057, 20058, 20060, 20061, 20063, 20064, 20065, 20066, 20067, 20068, 20069, 20070, 20072, 20073, 20074, 20075, 20076, 20077, 20078, 20079, 20082, 20084, 20085, 20086, 20087, 20088, 20090, 20091, 20094, 20095. For pr-20068, 20070, 20076 and 20077 the originals pr-19266 and issue-15463 / issue-20045 were also read.
+
+**Pages updated (no new pages created)**
+- `provisioning-request.md`: new section: `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements` now compares limits-derived requests before merging PodSets (picks pr-20068, pr-20070), plus the open gap that pending requests created before the fix are not repaired (issue-20045).
+- `integration-plain-pod.md`: follow-up to the pod-group foreign-Workload guard: the `is-group-workload` annotation no longer exempts a controller-owned Workload from `ListChildWorkloads` (pr-19266; picks pr-20076, pr-20077). The older "lacks marker and has controller reference" description is marked as superseded.
+- `scheduler-internals.md`: TAS spreading-in-hash fix cherry-picked to release-0.21 / 0.20 (pr-20053, pr-20054).
+- `security.md`: CVE-2026-102735 (mcp-server-kubernetes SSE DNS rebinding, CWE-346, High 7.5); corpus 881 → 882, High 330 → 331; no Kueue impact.
+- `index.md`: blurbs for the pages above and the new corpus count.
+
+**Excluded**: DRA docs picks pr-20066, 20067, 20074, 20078 (already recorded in the previous ingest from pr-19988/19989); pr-20051 (release-0.21 refactor of an Alpha PreemptionLimit matcher); pr-20057, 20058, 20085, 20086, 20091, 20090, 20072 (refactors, typos); pr-20047, 20050, 20055, 20056, 20082, 20087, 20088 (cleanup, release automation, flake and CI fixes); pr-20060 (docs for the Alpha CapacityBuffer admission check, gate `CapacityBufferACC`); release tracker issue-20093 (v0.20.10).
+**Left open, not recorded as shipped**: pr-20048 (`--cohort` flag for `list clusterqueue`), pr-20064 and issue-20062 (ConcurrentAdmission variants created after parent deletion), pr-20065 (kueuectl Forbidden on pendingworkloads), pr-20069 (configurable-preemption init errors in status), pr-20094, pr-20095 and issue-20096 (elastic-job slice and pod-template bugs), pr-20061 (PDB-aware preemption, WIP), pr-20052 (KEP), pr-20079 (DRA CEL docs), issue-20059 and issue-20092 (elastic batching request). The v0.20.10 / v0.21.1 release contents are not known, so no release-process row was added.
+
+### Ingest of data-collection ee454e3e09a6ff7ea9166d7c1120ed3955cd03c0: 2 issues, 13 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: ee454e3e09a6ff7ea9166d7c1120ed3955cd03c0
+- **Method**: all files were opened and their metadata and descriptions read. Diffs were not read. Nearly everything was excluded as cherry-pick bookkeeping, refactors, OWNERS or docs-site changes.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20042, issue-20045; pr-20031, pr-20032, pr-20033, pr-20034, pr-20035, pr-20036, pr-20037, pr-20038, pr-20039, pr-20040, pr-20041, pr-20043, pr-20044.
+
+**Pages updated (no new pages created)**
+- `kueuectl.md`: the mixed label/annotation Pod-group fix for `list pods --for pod/NAME` (pr-17909) is now merged and picked to release-0.21 (pr-20041). The earlier "unmerged" note was corrected.
+
+**Excluded**: pr-20031 (closed unmerged; duplicate of pr-20034), pr-20034 (release-0.20 `cmd/kueue/app` startup refactor, release-note-none), pr-20035/20037 (RayCluster `UpdatePodSets` refactor picks), pr-20036/20039 (`selectOptimalDomainSetToFit` refactor picks), pr-20040 (`findTopologyAssignment` refactor pick), pr-20038 (test feature-gate cleanup), pr-20032 (OWNERS alias for configurable-preemptions), pr-20033 (website pick of pr-19991, already recorded in the previous entry), pr-20044 (website docs on when best-effort-atomic sets `Provisioned=true`; the file holds no content beyond the title, so nothing was recorded).
+**Left open, not recorded as shipped**: issue-20045 (open bug: stale merged ProvisioningRequests after the pr-18627 fix; the PodSet merge fix itself was not read), issue-20042 and pr-20043 (open docs PR; its description says `partial-preemption` and `scheduling-assignment-planner` are Alpha-gated, so excluded).
+
+### Ingest of data-collection 21784fb8b4984b76185af80a627a646eba91ffac: 8 issues, 45 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 21784fb8b4984b76185af80a627a646eba91ffac
+- **Method**: state (open / merged) and labels were read from each file's metadata. Read in full: pr-20013, issue-20010, pr-20023, pr-20015, pr-19978 (description), pr-19988 to pr-19992. Everything else was classified from title, state and labels. Diffs were not read. About 85% of the batch was excluded: release-prep and "Update main with the latest ..." PRs, dependency bumps (pr-19975/19976/19977), test refactors and feature-gate cleanup in tests (pr-19983, 19993, 19996, 19998, 20017, 20018, 20022, 20027 to 20030), release-automation and OWNERS changes (pr-19987, 20000, 20002, 20008, 20011, 20012; issue-19986, 19994, 19999, 20001, 20007), open or unmerged items (pr-19997, 20006 partial preemption with TAS, 20009 closed unmerged, 20005 closed unmerged; issue-20004 partial-preemption feature request, issue-20014 Spark cleanup), and website copies of docs fixes (pr-19985, 19995, 20019, 20020, 20021).
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-19986, issue-19994, issue-19999, issue-20001, issue-20004, issue-20007, issue-20010, issue-20014; pr-19975, pr-19976, pr-19977, pr-19978, pr-19979, pr-19980, pr-19981, pr-19982, pr-19983, pr-19984, pr-19985, pr-19987, pr-19988, pr-19989, pr-19990, pr-19991, pr-19992, pr-19993, pr-19995, pr-19996, pr-19997, pr-19998, pr-20000, pr-20002, pr-20003, pr-20005, pr-20006, pr-20008, pr-20009, pr-20011, pr-20012, pr-20013, pr-20015, pr-20016, pr-20017, pr-20018, pr-20019, pr-20020, pr-20021, pr-20022, pr-20023, pr-20024, pr-20025, pr-20026, pr-20027, pr-20028, pr-20029, pr-20030.
+
+**Pages updated (no new pages created)**
+- `admission-check.md`: `truncateMessage` now cuts at a rune boundary, so truncated condition (32768 B) and event (1024 B) messages stay valid UTF-8; cherry-pick map for the `DeactivationTarget` and UTF-8 fixes (pr-20013, issue-20010, pr-20023..20026).
+- `metrics.md`: `kueue_cohort_subtree_quota` / `kueue_cohort_subtree_resource_reservations` written under the cache read lock; picks to 0.21 and 0.20 (pr-20015, pr-20016). Mechanism inferred from the release note.
+- `dynamic-quota-orchestration.md`: handoff-after-subtree-changes fix backported to release-0.20 (pr-19978).
+- `dra.md`: docs corrections: `constraints`/`config`/`adminAccess` are accepted; both-paths DeviceClass use is intentional; counter/capacity mappings reject extended-resource requests (pr-19988, pr-19989).
+- `multikueue.md`: `incrementalDispatcherConfig` requires `dispatcherName: kueue.x-k8s.io/multikueue-dispatcher-incremental`, otherwise Kueue fails startup validation; `MultiKueueAdaptersForCustomJobs` is Beta/on (pr-19991, pr-19990).
+- `admission-fair-sharing.md`: example field is `resourceGroups`, not `resources` (pr-19991).
+- `wait-for-pods-ready.md`: docs now state default-enabled behaviour and the `DisableWaitForPodsReady` escape hatch (pr-19992).
+- `feature-gates.md`: docs-stage corrections for `WorkloadPriorityClassDefaulting`, `MultiKueueAdaptersForCustomJobs`, `TASMultiLayerTopology` (pr-19990).
+- `release-process.md`: v0.20.9 and v0.21.0 rows (prepare PRs merged 2026-11-30).
+- `index.md`: blurbs for the pages above.
+
+**Left open / unverified**: the v0.20.9 and v0.21.0 changelogs are not in the wiki, so those rows list no contents; whether pr-19978 is in v0.20.9 and which release carries the release-0.21 picks is not confirmed; the original pr-18771 (Cohort gauges) and pr-18594 were not read here; open items (partial preemption with TAS, release chatops bugs) were not recorded as shipped behaviour.
+
+### Ingest of data-collection 1e4322c2a0ec84496be7281368c0b4ac9fe54c5c: 39 issues, 76 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 1e4322c2a0ec84496be7281368c0b4ac9fe54c5c
+- **Method**: state (open / merged) was read from each file's metadata. Only merged PRs with a user-facing release note, plus closed issues they fix, were used as shipped behaviour. About 85% of the batch was excluded: open PRs and issues (including open bug reports such as issue-19953/19954 partial preemption, 19971, 19933/19934, 19935/19936, 19937/19938, 19944/19945, 19946/19947, 19931/19932, 19907/19909, 19884/19885, 19970, 19972), test, flake, lint, Helm and CI PRs, refactors ("Simplify ...", "Split ... into helpers"), KEP/docs PRs, reviewer nominations, release-checklist mechanics, release-branch cherry-picks of fixes already recorded, and Alpha-only work (pr-19877 `scheduling-assignment-planner` annotation under `SchedulerLibraryDeepIntegration`; pr-19867/19870/19929/19927 `PreemptionLimit`).
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-15525, 19862, 19863, 19873, 19875, 19876, 19883, 19884, 19886, 19893, 19895, 19900, 19902, 19905, 19907, 19914, 19917, 19918, 19920, 19923, 19924, 19925, 19931, 19933, 19935, 19937, 19939, 19942, 19944, 19946, 19948, 19953, 19955, 19962, 19970, 19971, 19972, 19973; pr-19864 through pr-19969 and pr-19974 as listed in the task (all 76 PRs). Read in full: pr-19940, 19943, 19963, 19965, 19957, 19890; issue-19962, issue-19873 (changelog). pr-19877 read for its description. The rest were classified from title, state and labels only. Diffs were not read.
+
+**Pages updated (no new pages created)**
+- `scheduler-internals.md`: the scheduling hash now includes the resolved TAS spreading selector, namespace and PodSet group; failure scenario and the rule that any placement-relevant input must be hashed (pr-19963, issue-19962).
+- `topology-aware-scheduling.md`: cross-reference bullet for the spreading / `SchedulingEquivalenceHashing` interaction.
+- `admission-check.md`: `SetDeactivationTarget` truncates its message to the 32768-byte CRD limit; an over-long rejected-check message used to leave the Workload active and holding quota (pr-19940, issue-19939).
+- `kueuectl.md`: new `--for` format validation section (empty type or name rejected; one shared error for `list workload` and `list pods`; picks to 0.20 / 0.19) (pr-19943, issue-19942).
+- `wait-for-pods-ready.md`, `feature-gates.md`: `DisableWaitForPodsReady` deprecation announced in 0.21, removal moved from 0.21 to 0.23 (pr-19965, ACTION REQUIRED).
+- `release-process.md`: v0.19.16 (2026-11-30) row (issue-19873).
+- `index.md`: blurbs for the pages above.
+
+**Left open / unverified**: the v0.19.15 and v0.20.8 changelogs are not in the wiki, so those release rows are missing; the release carrying pr-19940 and pr-19963 on main is assumed to be v0.21 and not confirmed (pr-19943 is confirmed in v0.19.16); the `DeactivationTarget` UTF-8 truncation follow-up (#20013) was not in this batch; open bugs listed under Method were not recorded as shipped behaviour.
+
+### Ingest of data-collection 43d48c06fb653173fd42a8a43bec58cb03cdadd4: 5 CVEs, 35 issues, 140 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 43d48c06fb653173fd42a8a43bec58cb03cdadd4
+- **Method**: PR and issue states were read from each file's metadata. About 90 of the PRs are `Use maps for test cases` refactors, release-branch cherry-picks of them, test-gate cleanups, reviewer-skill and CI/Prow/CodeRabbit PRs, dependency bumps, release-prep PRs (`Prepare release v0.20.8`/`v0.19.15`, issue-19796), KEP/docs-only PRs, logging cleanup (pr-19778) and flakes. They were skimmed by title and excluded. Open PRs (19708, 19709, 19741, 19758, 19788, 19805, 19828, 19831, 19834, 19838, 19856, 19857, 19687, 19689) and open issues were not used as shipped behaviour, except that selected open bugs are recorded as labelled **known gaps** (issue-19773/19770, 19721, 19763, 19800, 19855 read in part; issue-19794 and 19799 from title and first lines only). The five CVEs are ecosystem advisories, none for Kueue.
+- **Source files analysed**: the 5 CVE files (CVE-2026-135150, 137480, 137566, 137573, 64845); issue-19693 … 19858 and pr-19687 … 19861 as listed in the task, all under `raw/github/kubernetes-sigs__kueue/`. Read for their description and release notes: pr-19694, 19695, 19702, 19703, 19710, 19711, 19712, 19729, 19738, 19756, 19762, 19777, 19787, 19801, 19803, 19806, 19816-19820, 19824, 19829, 19842, 19846, 19848, 19860, 19697, 19699; issue-19706, 19721, 19728, 19737, 19757, 19763, 19770, 19773, 19774, 19800, 19839. Diffs were not read.
+
+**Pages updated (no new pages created)**
+- `dra.md`: new section on `KueueDRADeviceFeasibility` follow-ups (preemption gives devices back, moved-PodSet devices, out-of-order Pod/claim counting, UID matching, per-snapshot count cache, per-resource extended-resource decisions); two older bullets marked superseded.
+- `configurable-preemptions.md`: `PreemptionLimit` controller, evaluator/`Preemptor` and scheduler wiring (Alpha `ConfigurablePreemptionLimits`), fail-closed behaviour, leader-only gap.
+- `preemption.md`: a target deleted while being evicted counts as preempted (pr-19268, picks pr-19801/19802).
+- `topology-aware-scheduling.md`: `TASReplaceNodeDueToNotReadyOverFixedTime` removed; NotReady node is failed immediately without `TASReplaceNodeOnPodTermination` (supersedes the 30 s statement from pr-18746); 30 s heuristic clarification.
+- `feature-gates.md`: removal of `TASReplaceNodeDueToNotReadyOverFixedTime` (table row and section).
+- `provisioning-request.md`: default-aware `CompareProvisioningPodTemplates`; PodTemplate ownership transfer made cache-safe and PodTemplates watched (pr-19803).
+- `importer.md`: `pods/finalizers` RBAC under `OwnerReferencesPermissionEnforcement`; UID/queue revalidation after update conflicts.
+- `multikueue.md`: no nomination while a Workload is `Evicted=True` (pr-19738); two open known gaps (rejected-check churn, shared remote Job on slice deletion).
+- `concurrent-admission.md`: queue-move fix (pr-19070) and `RetainFirstAdmission` migration fix (pr-19860); open PodsReady gap.
+- `cohort.md`: requeue when a borrowing member leaves (pr-18834, picks pr-19824/19826).
+- `metrics.md`: gauge resync for relabeled terminating ClusterQueues (pr-18770, picks pr-19820/19854); related refactors.
+- `admission-fair-sharing.md`: usage sampling continues while the ClusterQueue is inactive (pr-19307, picks pr-19697/19698).
+- `kueuectl.md`: `delete workload` confirmation keeps input order, no blank lines (pr-19848).
+- `security.md`: five ecosystem CVEs, corpus 876 → 881 (High 327 → 330, Medium 322 → 323, Unknown 68 → 69).
+- `index.md`: CVE count and updated blurbs for the pages above.
+
+**Left open / unverified**: the originals pr-19070, 18834, 18770, 19268, 19307 and 19302 were described from their release-branch cherry-picks, not read; issue-19706 (MultiKueue `managedBy` not set for a Job created while its LocalQueue is held) was closed on 2026-12-01 but its fix PR is not in this batch, so it is not recorded as shipped; the release carrying pr-19806/19818 is assumed to be v0.21 (main) and not confirmed; the `PreemptionLimit` API field names were not recorded because only controller and scheduler PRs were read.
+
+### Ingest of data-collection 6e8525385dc304a93671637e82119611ee4d23d4: 4 issues, 21 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 6e8525385dc304a93671637e82119611ee4d23d4
+- **Method**: Of 25 files, most are cherry-picks of test refactors (`Use maps for test cases`, `Reduce scheduler unit test overhead`), CI-skill PRs (pr-19662, 19674, 19675), a closed WIP scheduler-library bump (pr-19676), KEP-only edits (pr-19672, 19677), a logging cleanup issue (issue-19666), a flake (issue-19681, pr-19663) and a website docs cherry-pick (pr-19678, diff not in the file). These were skimmed by title and excluded. pr-19664 repeats the MultiKueue leak check already recorded in [multikueue](multikueue.md) (pr-19569). Open issues 19669 (elastic SparkApplication resource edit over-commits the ClusterQueue) and 19670 (`maximumExecutionTimeSeconds` restarts at each slice replacement) and open pr-19685 (stop elastic jobs on pod-template change) were not used as shipped behaviour.
+- **Source files analysed**: issue-19666, 19669, 19670, 19681; pr-19662 … 19665, 19667, 19668, 19671 … 19680, 19682 … 19686 (all `raw/github/kubernetes-sigs__kueue/`). Read in detail: pr-19665, 19667, 19668, 19673, 19686, and the originals pr-18838 and pr-18982 they backport or cite; the rest by metadata/title.
+
+**Pages updated (no new pages created)**
+- `admission-fair-sharing.md`: new section on sorting fair-preemption candidates by ClusterQueue before `CandidatesOrdering` (non-strict-weak ordering across ClusterQueues; pr-18838, backport pr-19665); classical preemption deliberately unchanged.
+- `topology-aware-scheduling.md`: `pod-index-offset` is now resolved in shared `ReadRanksForLabels`, fixing negative ranks and silent name-order fallback in `ElasticJobUngater` (pr-18982, backports pr-19667/0.19, pr-19668/0.20).
+- `configurable-preemptions.md`: new `timeConstraints` section (Alpha, v0.21 development): `execution` vs `sinceCreation` semantics, AND rules, cumulative-execution gotcha, cross-queue protection gotcha (pr-19673, docs pr-19686).
+- `index.md`: blurbs for the three pages above.
+
+**Left open / unverified**: pr-19686's `PreemptionLimit` text was not ingested (runtime wiring unmerged when it was written); the `timeConstraints` field names come from the docs PR and the filter PR description, not from the Go types; the release in which pr-19667/19668 ship is not confirmed.
+
+### Ingest of data-collection 357f08c85a56f3e8be2c02abca03973c23393047 (kueue@b75cd1fef): 1 CVE, 30 issues, 110 PRs
+
+- **Date**: 2026-12-01
+- **Data-collection commit**: 357f08c85a56f3e8be2c02abca03973c23393047 (`[data-collection] 141 new,144 updated items from kubernetes-sigs/kueue, kueue@b75cd1fef`)
+- **Method**: PR states were read from each file's metadata. Of the merged PRs, about 80 are `Use maps for test cases` refactors and their release-branch cherry-picks, dependency bumps, flake fixes, reviewer self-nominations, CI/doc tooling (kueuectl-docs `--cache-dir`, pr-19619) or test-only changes (pr-19569 aside from its note in [multikueue](multikueue.md)); they were skimmed by title. Unreleased work was left out: the CapacityBuffer admission check (pr-19550, 19557, 19570; in v0.21.0-rc.2 only), the PreemptionLimit family (pr-19548, 19635, 19644, 19660; issues 19530, 19531, 19541), the elastic TrainJob request (issue-19554) and the MultiKueue cordon proposal (issue-19573/19574). Open issues were not used as shipped behaviour (issue-19537 Pod loss on MultiKueue, issue-19636/19638 kueuectl validation, issue-19639 TAS priority-aware domain selection).
+- **Source files analysed**: all files in the list of the task, i.e. `raw/cve/CVE-2026-136451.md`, issue-15420, 15452, 19530-19532, 19535, 19537, 19541, 19544-19547, 19549, 19552, 19554, 19563, 19564, 19571-19574, 19593, 19606, 19608, 19616, 19636-19639, and pr-19187, pr-19525 … pr-19661 (the exact list given in the task). Read in full or by description: CVE-2026-136451; pr-19187, 19526, 19533, 19539, 19550, 19551, 19557, 19562, 19567, 19569, 19570, 19619, 19620, 19633, 19634, 19658, 19661; issue-19532, 19537, 19552, 19571, 19573, 19636, 19638.
+
+**Pages updated (no new pages created)**
+- `metrics.md`: `kueue_admitted_active_workloads` rebuild now clears and refills under the cache lock with a per-ClusterQueue mutex (pr-19533).
+- `debugging-guide.md`: four new symptom rows (gauge drift, TAS node-failure eviction panic, 403 on `/finalizers`, ownerless evicted Workload).
+- `multikueue.md`: kubeconfig load failure after restart now leaves the worker tracked as disconnected (pr-19539); elastic-job prebuilt-slice race and backports, leak check for unadopted slices (pr-19551/19555/19569, issue-19571).
+- `integration-spark.md`, `provisioning-request.md`: manager RBAC for `sparkapplications/finalizers` and `provisioningrequests/finalizers` under `OwnerReferencesPermissionEnforcement` (pr-19562, pr-19633).
+- `fair-sharing.md`: equal-share sibling Cohort tie-break by candidate ordering (pr-19658); flagged Alpha `FairSharingPreemptWithinClusterQueueFallback` on release-0.20 (pr-19567).
+- `dra.md`: per-node Pod counting and unbound-Pod device holds under `KueueDRADeviceFeasibility` (pr-19620, pr-19634).
+- `topology-aware-scheduling.md`: node-failure eviction with custom metric labels (pr-19187).
+- `workload.md`: ownerless evicted unadmitted Workloads release quota (pr-19661).
+- `security.md`: CVE-2026-136451 (Keycloak Operator secret-derived hashes), corpus 875 → 876, Medium 321 → 322.
+- `index.md`: snapshot header, CVE count, fair-sharing blurb.
+
+**Left open / unverified**: main-branch stage of `FairSharingPreemptWithinClusterQueueFallback` (only the release-0.20 Alpha pick was read); pr-19661 was read from its description and AI summary, not the diff; the `SkipChildJobSuspension` child-job race (issue-19571/19572) is closed but no fix PR is in this batch.
+
+## 2026-11-24
+
+### Ingest of data-collection 864538906803cee5ad05183d8917c495b4afafd8 (kueue@243782aff): 20 CVEs, ~670 issues/PRs
+
+- **Date**: 2026-11-24
+- **Data-collection commit**: 864538906803cee5ad05183d8917c495b4afafd8 (`[data-collection] 692 new,628 updated items from kubernetes-sigs/kueue, kueue@243782aff`)
+- **Method**: of the 692 new files, 20 are CVEs, 446 are merged PRs and 39 are closed-completed issues; 74 open issues, 96 open PRs and 17 closed-unmerged PRs were excluded. About 300 of the merged PRs are release-branch cherry-picks, test-table refactors (`Use maps for test cases`, `Remove redundant ... gate enabling`), logging-policy alignment, dependency bumps, release prep or CI/flake fixes; they were skimmed by title and not used. Many substantive fixes (kueuectl flags, importer, status guard, MultiKueue removal cleanup, LimitRange `max`) were already in the wiki from the previous ingest, so only the genuinely new details were added. Alpha/unreleased work (PreemptionLimit CRD and gate, time-based preemption filters API, `spec.priorityBoost`, WAS planner routing, CapacityBufferConfig backoff validation, PartialPreemption internals) was left out except for a short flagged note on partial preemption in [integration-spark](integration-spark.md).
+- **Source files analysed**: the 692 new files of that commit (`git show --name-only --diff-filter=A 86453890 -- raw`). Files read in full or by description: CVE files (all 20); pr-15237, 15484, 15490, 15565, 15299, 15336, 15433, 15514, 15248, 15348, 18895, 18921, 18931, 18949, 18959, 18977, 18984, 18997, 19001, 19011, 19014, 19026, 19048-19055, 19063, 19078, 19088, 19158, 19167, 19169, 19172, 19173, 19177, 19208, 19224, 19249, 19250, 19251, 19254, 19259, 19270, 19275, 19296, 19306, 19321, 19338, 19370, 19393, 19394, 19412; issue-14611, 14991, 15171, 18938, 18996, 19161, 19324, 19516. Full list: 692 files, `raw/cve/CVE-2026-100975` … `CVE-2026-97187`, issue-13416 … issue-19524, pr-15237 … pr-19523.
+
+**Pages updated (no new pages created)**
+- `dra.md`: new section on the CEL device check (backtracking search with 1,000,000-visit limit, `allowMultipleAllocations` input, `allocationMode: All` needs a match, `KueueDRAIntegrationPrioritizedList` Beta with its `KueueDRAIntegration` dependency), duplicate counter/capacity sources, DeviceClass create/delete requeue.
+- `feature-gates.md`: `KueueDRAIntegrationPrioritizedList` Beta/on in v0.21; new `AnnotationKeysToCopy` row (Beta/on).
+- `job-framework-interface.md`: `integrations.annotationKeysToCopy` semantics; `ApplyDefaultForSuspend` / `ApplyDefaultForManagedBy` respect `managedJobsNamespaceSelector`.
+- `elastic-jobs.md`, `integration-spark.md`: pending scale-up slice follows scale-down below `minCount`; Spark first slice all-or-nothing; flagged Alpha partial-preemption note (Spark, Ray).
+- `workload-resource-adjustment.md`: `maxLimitRequestRatio` now validated (replaces the "gap" note).
+- `scheduler-internals.md`: earliest `retryAt` preserved across assignment recomputation.
+- `metrics.md`: LocalQueue pending metrics with a missing ClusterQueue; LocalQueue gauge resync on combined label and `stopPolicy` update.
+- `importer.md`: flavor chosen by fit (nodeLabels, affinity, taints).
+- `multikueue.md`: JAXJob prebuilt-Workload allowlist.
+- `cluster-queue.md`: status-update guard fix (no writes when unchanged).
+- `architecture.md`: Helm `NOTES.txt` and `kueue.managerConfigSource`.
+- `dashboard.md`: LocalQueues without reservation data stay visible.
+- `release-process.md`: v0.20.7 and v0.19.14 rows.
+- `security.md`: second 2026-11-24 CVE wave (20 entries), corpus 855 → 875, severity recount.
+- `index.md`: CVE count, DRA blurb.
+
+**Left open / unverified**: the multikueue-Secret namespace rule in the new security section is not checked against code; `PartialPreemption` and PreemptionLimit remain Alpha/unreleased; the v0.19.14 row's "as far as release-0.19 has the code" is inferred from the cherry-pick PRs, not from CHANGELOG-0.19 line by line; DRA issue-19258 (search ignores other requests' device needs) is open.
+
+### Ingest of data-collection 188137fab (kueue@5cccc136e): 32 CVEs, ~1,000 issues/PRs
+
+- **Date**: 2026-11-24
+- **Data-collection commit**: 188137fab57e7db9ce838502f952d77f4ec4fed0 (`[data-collection] 1068 new,519 updated items from kubernetes-sigs/kueue, kueue@5cccc136e`)
+- **Method**: only PRs whose raw file shows `State: closed (merged)` were treated as shipped behaviour. Open, draft and closed-unmerged PRs and open issues were excluded (about 139 of the new PR files). The candidate list used at the start wrongly included such PRs, and a cleanup pass removed their claims from the TAS/scheduler/DRA pages. Some claims remain explicitly marked as unmerged or unverified (e.g. `PrioritySortingWithinCohort` GA, pr-18179; elastic replacement-Pod fix, pr-18099/pr-18530).
+- **Source files analysed**: the 32 CVE files (CVE-2026-102339, -102340, -103002, -103506, -109797, -116472, -118760, -119115, -119572, -119573, -120091, -120306, -120307, -121374, -122310, -122986, -123047, -123059, -123810, -126643, -126802, -127073, -127077, -127080, -59185, -62284, -63121, -88982, -88984, -91163, -91168, -97373); issues and PRs under `raw/github/kubernetes-sigs__kueue/` as added in that commit: issue-12701 … issue-18873 (about 261 files) and pr-15406, pr-17896 … pr-18878 (about 775 files). The full file list is the task's file list for this commit (`git show --name-only 188137fa -- raw`).
+
+**Pages updated (no new pages created)**
+- `security.md`: 2026-11-24 wave section (32 CVEs by theme, none a Kueue advisory); corpus 803 → 855.
+- `security-authn-authz.md`, `security-code-patterns.md`, `security-injection-and-input-validation.md`, `security-information-disclosure.md`, `security-denial-of-service.md`, `security-supply-chain.md`, `security-best-practices.md`: new patterns, Kueue-specific checks and review checklist items from the CVEs.
+- `multikueue.md`: quota automation removed in v0.21; ClusterProfile Beta and late CRD install; reconnect resync (skipped reads, low-priority requeue); retry with no cluster connected; worker removal; pending messages; DRA CEL skip on manager; `--cascade=orphan`; Ray slice repointing.
+- `dynamic-quota-orchestration.md`: opt-in effective quota expiration; `DistributionIncomplete`; subtree handoff; local-capacity and MultiKueue capacity providers.
+- `concurrent-admission.md`: Policy removal cleanup; no Variants for finished/deleting Parents; labels not shared; no re-eviction of evicted Variants; Parent-once pending counts.
+- `topology-aware-scheduling.md`: ancestor-capacity tie-break, preferred-affinity score fixes, node-label match, cordoned-node replacement, unhealthy-node cleanup, second-pass quota, elastic topology rejections, AppWrapper equivalence, StatefulSet refresh, GA gates.
+- `dra.md`: `excludeDeviceClassNames`, CEL check skips (MultiKueue), pool eligibility, missing-DeviceClass rejection.
+- `scheduler-internals.md`, `borrowing-and-lending.md`: FlavorFungibility preemption+borrowing merge across resources (pr-18823); toleration non-mutation; usage on flavors without quota counted as borrowed.
+- `cache-architecture.md`, `queueing-strategy.md`, `cohort.md`, `cluster-queue.md`, `local-queue.md`, `metrics.md`: elastic slice charged once, assumed-Workload deletion, Namespace-lookup retry, cohort notification rules, terminating-ClusterQueue and LocalQueue metric lifecycle, creation-latency histogram.
+- `preemption.md`, `fair-sharing.md`, `admission-fair-sharing.md`, `configurable-preemptions.md`: boost re-evaluation, second-pass quota, per-ClusterQueue entry iteration, timed requeue and requeue on PreemptionConfig change (pr-19011).
+- `resource-flavor.md`, `workload-priority.md`, `workload-resource-adjustment.md`, `admission.md`: flavor `nodeLabels` match rule, atomic queue+priority update, `WorkloadPriorityClassWatchesWorkloads`, LimitRange pod-max check, evict-before-backoff, deleted-Workload handling.
+- `integration-batchjob.md`, `integration-plain-pod.md`, `integration-leaderworkerset.md`, `integration-statefulset.md`, `integration-spark.md`, `integration-rayjob.md`, `integration-appwrapper.md`, `integration-argo-workflow.md`, `integration-trainjob.md`, `integrations.md`, `job-framework-interface.md`: AlreadyExists race, int32 label bound, stale Pod requests, LWS container mutation and `groupIdentity: Hash` rejection, StatefulSet name fallback gate, elastic Spark/Ray fixes, `ReconcileGenericJob` split, v0.21 roll-up.
+- `elastic-jobs.md`, `wait-for-pods-ready.md`, `provisioning-request.md`, `failure-recovery.md`, `workload-max-execution-time.md`, `admission-check.md`, `webhooks.md`, `workload.md`, `manage-jobs-selectively.md`: slice charging, optional `timeoutSeconds`, ProvisioningRequest container handling, grace-period unit fix, unique `podSetUpdates`, `Evict` nil-admission fix, removal of `ManagedJobsNamespaceSelectorAlwaysRespected`.
+- `feature-gates.md`: 2026-11 batch of GA/removed/Beta/new gates and release-branch-only gates.
+- `release-process.md`, `architecture.md`, `api-versions.md`: v0.19.11–13 and v0.20.4–6 rows, fix-to-patch-release table, release automation, `/convert` fix.
+- `kueuectl.md`, `dashboard.md`, `testing.md`, `testing-integration.md`, `reviewers.md`, `reviewer-mbobrovskyi.md`: annotation-scan warning, KueueViz disclosure fix, `ginkgo.Ordered` removal and `StartManagerForSpec`, reviewer self-nominations, PR-evidence skills.
+- `index.md`: snapshot header (2026-11-24, 855 CVEs), feature-gates blurb.
+
+**Left open / unverified**: gate stages for `PartialPreemption` and `KueueDRAExcludeDeviceClasses` come from release notes only; `/convert` fix on release-0.19 not checked; LimitRange `maxLimitRequestRatio` (issue-18800) has no fix; the `PreemptionConfig` preemptor-hash-field set (pr-18492) is not merged.
+
+## 2026-10-28
+
+### v0.20.3/v0.19.10 batch: fair-preemption nominal claim at AlmostLCA, UnrecordableResourceUsage, elastic-slice PodsReady/quota pre-credit, TAS rank-offset defaults, DRA/DQO hardening, MultiKueue LWS/Pod/reconnect fixes, kueuectl pass-through, opt-in NetworkPolicies
+
+**Date**: 2026-10-28
+
+**Data-collection commit**: `01b5cb371e33623c5b749c93af6404330b33af6b` (`[data-collection] 377 new,337 updated items from kubernetes-sigs/kueue, kueue@966f00d21`)
+
+**Operator**: Claude Code standing wiki ingest, run as five parallel slices with page ownership:
+- core scheduling
+- TAS/WAS
+- elastic/PodsReady/DRA/DQO/Ray
+- integrations/MultiKueue
+- tooling/security/release/testing
+
+Cross-slice facts were relayed between slices or applied by the coordinator (`job-framework-interface.md` PodsReady signature, `multikueue-orchestrated-preemption.md` rename, Kubeflow/TrainJob offset details).
+
+**Provenance notes**:
+- **Backports**: most merged PR files in this batch are release-branch backports. Their substance came from main-branch originals that merged in this window but are modified files, not new ones: pr-13307, 14142, 14577, 16522, 16578, 16612, 16662, 16684, 16754, 16857, 16982, 17019, 17059, 17101, 17117, 17153, 17161, 17195, 17200, 17207, 17343, 17361, 17382, 17398, 17419, 17420, 17451, 17460, 17523, 17536, 17537, 17543, 17550.
+- **Code checks**: code facts and gate stages were checked at kueue@966f00d21 (`raw/kueue`).
+- **Release attribution**: comes from `CHANGELOG-0.20.md` (v0.20.3) and `CHANGELOG-0.19.md` (v0.19.10), prepared in pr-17614 / pr-17613. Fixes merged to release branches after those cuts are marked "pending next patch".
+- **pr-16175**: `pr-16175.md` still says *open*, but the commit `bd6e48078` (#16175) is on main in kueue@966f00d21. The wiki records it as merged on main plus release-0.20 (pr-17845).
+- **Triage**: open issues/PRs, closed-unmerged PRs, KEP/WIP, CI/flake, dependency bumps and release bookkeeping were triaged by title, labels and description. They were not written as shipped behaviour, except where they change a documented developer workflow.
+
+**Source files analysed** (377 new files):
+- 8 CVE files in `raw/cve/`: CVE-2025-30050, CVE-2026-102649, CVE-2026-113788, CVE-2026-114636, CVE-2026-114638, CVE-2026-114640, CVE-2026-115356, CVE-2026-83938.
+- 86 issues in `raw/github/kubernetes-sigs__kueue/` (`issue-N`): 12633, 12722, 12750, 12757, 12841, 12910, 12913, 12997, 13035, 13036, 13090, 13125, 13129, 13159, 13228, 13238, 13242, 13306, 13424, 13432, 13541, 13589, 13608, 14573, 15211, 17553, 17556, 17557, 17562, 17583, 17586, 17587, 17597, 17601, 17612, 17622, 17628, 17630, 17633, 17635, 17637, 17684, 17697, 17701, 17702, 17705, 17707, 17717, 17726, 17728, 17732, 17735, 17748, 17749, 17750, 17753, 17761, 17762, 17763, 17764, 17767, 17768, 17769, 17773, 17775, 17776, 17777, 17783, 17795, 17796, 17806, 17808, 17813, 17814, 17819, 17837, 17840, 17861, 17863, 17873, 17877, 17878, 17890, 17891, 17892, 17894.
+- 283 PRs (`pr-N`): 17497, 17554, 17555, 17558, 17559, 17560, 17561, 17563, 17564, 17565, 17566, 17567, 17568, 17569, 17570, 17571, 17572, 17573, 17574, 17575, 17576, 17577, 17578, 17579, 17580, 17581, 17582, 17584, 17585, 17588, 17589, 17590, 17591, 17592, 17593, 17594, 17595, 17596, 17598, 17599, 17600, 17602, 17603, 17604, 17605, 17606, 17607, 17608, 17609, 17610, 17611, 17613, 17614, 17615, 17616, 17617, 17618, 17619, 17620, 17621, 17623, 17624, 17625, 17626, 17627, 17629, 17631, 17632, 17634, 17636, 17638, 17639, 17640, 17641, 17642, 17643, 17644, 17645, 17646, 17647, 17648, 17649, 17650, 17651, 17652, 17653, 17654, 17655, 17656, 17657, 17658, 17659, 17660, 17661, 17662, 17663, 17664, 17665, 17666, 17667, 17668, 17669, 17670, 17671, 17672, 17673, 17674, 17675, 17676, 17677, 17678, 17679, 17680, 17681, 17682, 17683, 17685, 17686, 17687, 17688, 17689, 17690, 17691, 17692, 17693, 17694, 17695, 17696, 17698, 17699, 17700, 17703, 17704, 17706, 17708, 17709, 17710, 17711, 17712, 17713, 17714, 17715, 17716, 17718, 17719, 17720, 17721, 17722, 17723, 17724, 17725, 17727, 17729, 17730, 17731, 17733, 17734, 17736, 17737, 17738, 17739, 17740, 17741, 17742, 17743, 17744, 17745, 17746, 17747, 17751, 17752, 17754, 17755, 17756, 17757, 17758, 17759, 17760, 17765, 17766, 17770, 17771, 17772, 17774, 17778, 17779, 17780, 17781, 17782, 17784, 17785, 17786, 17787, 17788, 17789, 17790, 17791, 17792, 17793, 17794, 17797, 17798, 17799, 17800, 17801, 17802, 17803, 17804, 17805, 17807, 17809, 17810, 17811, 17812, 17815, 17816, 17817, 17818, 17820, 17821, 17822, 17823, 17824, 17825, 17826, 17827, 17828, 17829, 17830, 17831, 17832, 17833, 17834, 17835, 17836, 17838, 17839, 17841, 17842, 17843, 17844, 17845, 17846, 17847, 17848, 17849, 17850, 17851, 17852, 17853, 17854, 17855, 17856, 17857, 17858, 17859, 17860, 17862, 17864, 17865, 17866, 17867, 17868, 17869, 17870, 17871, 17872, 17874, 17875, 17876, 17879, 17880, 17881, 17882, 17883, 17884, 17885, 17886, 17887, 17888, 17889, 17893, 17895.
 
 **Created**: none (depth added to existing pages).
 
 **Updated: core scheduling**
-- `fair-sharing.md` — final-target verification (pr-16343, gate `FairSharingVerifyFinalTargets`, Beta/on; v0.20.1, v0.19.8) fixes the "own-workload" preemption loop (issue-14543), with its "own-only" limitation. Candidate pruning to the contested flavor-resources (pr-16738; issues 16665, 16666). Weighted-share edge-case table (pr-16487, pr-16488, pr-16528) and NaN metric semantics (pr-16581, pr-17057). Lendable capacity precomputed per Cohort (#15955).
-- `preemption.md` — `GetPreemptionStrategyIterator`/`GetTargetsWithStrategy` with a `verify` hook (pr-16537); `preemption/common` renamed to `preemption/policy` (pr-16619); the borrowing-CQ limitation marked fixed (#16060); the `PreemptionGated` reason and dropped-status fix (pr-16627).
-- `scheduler-internals.md` — `FlavorScanState` (pr-13956, pr-15432, pr-16766, pr-17069; gate `FlavorFungibilityPreserveScanProgress`). Zero-count PodSet retry (pr-16466). PodSet groups keyed by name (pr-16658). `isPreferred` ordering (pr-13616). Exact request arithmetic (pr-16479, pr-16492, pr-16527, pr-16672, pr-16682, pr-14520). AFS penalty gating (pr-13844). The `resourceUsage` MaxInt64 known gap (issue-16486).
-- `admission-fair-sharing.md`, `local-queue.md` — entry-penalty leak and gating fixes (pr-12786, pr-13844), sub-milli usage (pr-13621, rounds down), zero/negative LocalQueue weight (pr-13481), lookup-error ordering fallback (pr-13433).
-- `cohort.md`, `cluster-queue.md`, `cache-architecture.md`, `borrowing-and-lending.md` — Cohort cycles surfaced as `CohortCycleDetected` and synced to the queue manager (pr-16438); effective quotas on ClusterQueues and Cohorts (pr-15040, pr-15107); exact requests; per-flavor-resource borrowing judgement.
-- `admission.md`, `workload.md`, `resource-flavor.md` — `quotaReleaseStrategy` revert; new cannot-admit reasons; `PerPodRequests`; `podSetUpdates` location correction; flavor in-place update rules (pr-13622).
-- `configurable-preemptions.md` — build errors stop evaluation (pr-16374), overlapping-TAS-flavor candidates (pr-16695), typed references (pr-16598), evaluator cleanup (pr-17091).
-- `dynamic-quota-orchestration.md` — PR stack history (pr-15199, pr-15283, pr-15286, pr-16349), `EffectiveResourceGroups` callers, 128-flavor-limit correction (issue-16356).
+- `fair-sharing.md`: new section on pr-13307. The preemptor's within-nominal claim is now evaluated at the AlmostLCA with each target, so a Cohort's own nominal quota counts. The pr-17034 text is marked superseded and shipped in v0.20.3/v0.19.10.
+- `preemption.md`: pr-13307 bullet; pr-17746 preemption log-level and message changes; release attribution.
+- `borrowing-and-lending.md`, `cohort.md`: what pr-13307 means for a Cohort's nominal quota as a preemption claim.
+- `scheduler-internals.md`: the issue-16486 gap is replaced by the pr-17195 `UnrecordableResourceUsage` mechanism. Also:
+  - pr-17161 `replacementFor` hash key; pr-16662 cross-reference.
+  - pr-17746 logging summary.
+  - TAS cross-references.
+  - `LogLevelForSchedulerMainLoop` exists on release branches only.
+- `debugging-guide.md`: full list of pr-17746 level, message and key changes; pr-17782 `prev*`→`previous*` key renames; a "fixed in v0.20.3 / v0.19.10" table; a refreshed pending table.
+- `metrics.md`: pr-14577 Workload custom labels on `kueue_admitted_workloads_total` / `kueue_admission_wait_time_seconds` (main). pr-17856 late-admission-report bug and the invariant that only the cache writes the custom-label store.
+- `configurable-preemptions.md`: new `PreemptionConfigPriorityClassSelector` section (pr-16684/pr-17019): API fields, `In`/`NotIn` semantics, filter code, YAML. The KEP text and the API disagree on field placement; the page notes this.
+- `unadmitted-workloads-observability.md`, `admission.md`: `UnrecordableResourceUsage` reason and severity order; `DRAResourcesUnresolved` Warning event (pr-16857).
+- `workload.md`: `resourceUsage` semantics after pr-17195; DRA event; `PodSetsCounts` invariants (pr-17573/17727/17810).
+- `cache-architecture.md`: the cache owns Workload entries in the custom-label store (pr-17856); release attribution.
+- `cluster-queue.md`, `workload-priority.md`: release attribution. `cluster-queue.md` also gets the CapacityProvider `observedGeneration` note.
 
-**Updated: TAS / DRA / elastic**
-- `topology-aware-scheduling.md` — `SchedulerLibraryDeepIntegration` (Alpha, main only) and the four TAS modes; `SchedulerLibraryIntegration` now depends on `TopologyAwareScheduling`. Also:
-  - NodePorts/hostPort in the simulator (pr-13555); mutable flavor tolerations.
-  - Overlapping-flavor preemption candidates (pr-16695); spreading ban reporting (pr-16421); `sliceCount [4]int32` (pr-16350).
-  - Slice-size/`subGroupCount` validation (pr-12728, pr-13108); slicing alongside grouping (pr-15111).
-  - Non-adjacent group fixes (pr-16658, pr-17052); cross-PodSet device counting (pr-16625).
-  - Elastic leader fixes (pr-16740, pr-16776, pr-14446).
-  - Second-pass hardening (pr-16462, pr-16468, `OutdatedScheduleCycle` fencing).
-  - Ungater ignores Pods outside the current assignment (pr-16788).
-- `elastic-jobs.md` — within-cycle slice accounting, shrunken-minimum cap (pr-16371), `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` (pr-16400), ProvisioningRequest annotations (pr-16514), `workloadslicing.Manager` (pr-16780), MultiKueue replaced-slice finishing (pr-16473), metric registration (pr-16743), field-selector fix (pr-15365).
-- `dra.md` — **Correction**: CEL selectors, AdminAccess and constraints are accepted, not rejected. AdminAccess requests are charged nothing (pr-13642). `firstAvailable` under `KueueDRAIntegrationPrioritizedList` with its strict same-resource contract (issue-13599 marked historical).
-- `resource-transformer.md` (issue-14007, `multiplyBy` gotchas), `provisioning-request.md`, `admission-check.md` (`podSetUpdates` lives in `status.admissionChecks[]`), `workload-resource-adjustment.md` (per-Pod partial-admission scaling; corrected to say `Requests` are now exact), `gang-scheduling.md`.
+**Updated: TAS / WAS**
+- `topology-aware-scheduling.md`:
+  - Default `pod-index-offset` for grouped Kubeflow v1/MPIJob/TrainJob (pr-17689, pr-17862).
+  - `runLauncherAsWorker` MPIJob regression fix and new webhook rule (pr-17640).
+  - New section "Which PodSet failure is reported" (pr-17579, pr-17398).
+  - Elastic predecessor usage removed once, with the `released` set moved to `ClusterQueueSnapshot` (pr-17460).
+  - Shipped v0.20 topology-spreading semantics (pr-16578), correcting the earlier "rejected" claim.
+  - Brief WAS additions marked Alpha `SchedulerLibraryDeepIntegration`.
+  - Release attribution.
+- `gang-scheduling.md`: WAS virtual PodGroup/CompositePodGroup tree replaces the single Workload-wide virtual gang (Alpha).
+
+**Updated: elastic / PodsReady / DRA / DQO / Ray**
+- `elastic-jobs.md`:
+  - Shrinking-PodSet quota is credited first during slice replacement (pr-16662, shipped).
+  - PodsReady stays on the admitted slice during a pending scale-up (pr-17643, pr-16754).
+  - Replacement slices get their own equivalence-hash class (pr-17161); issue-14230 gap closed.
+  - Shared slice lookup (pr-17690).
+- `wait-for-pods-ready.md`: where `reconcilePodsReadyCondition` writes the condition (pr-17610); elastic-slice PodsReady rules; behaviour with `WorkloadLevelWaitForPodsReady` off (pr-17451).
+- `integration-rayjob.md`: `RayClusterHeadPodReady` (Beta/on on main for 0.21, Alpha/off on 0.20/0.19; needs KubeRay ≥ 1.3.0) with a per-branch table (pr-17591).
+- `dra.md`: CEL availability uses only complete, latest-generation pools (pr-17649, issue-14573); DeviceClass events reach LimitRange-defaulted requests (pr-17803); `DRAResourcesUnresolved` Warning event (pr-16857).
+- `dynamic-quota-orchestration.md`: per-flavor aggregated-resource limit fails discovery (pr-17698); stale CapacityProvider generations rejected via the `ObservedGeneration` contract (pr-17523).
+- `workload-resource-adjustment.md`: DeviceClass changes with LimitRange defaults (pr-17803); release attribution.
 
 **Updated: integrations / MultiKueue**
-- `integration-plain-pod.md` — adoption-guard history (pr-13014 → revert pr-13945 → #13960, `PodIntegrationValidateGroupOwner` Beta/on). Role-hash forgery check at ungate (#13382, `PodIntegrationVerifyRoleRequests`). Shape-based PodSet ordering. Deletion-deadline fix (#16076). issue-16517 not implemented.
-- `integration-statefulset.md`, `integration-leaderworkerset.md` — independent Pod/Workload reconcile branches (closes issue-14013), rollout gating, legacy finalizer cleanup removed (pr-13316), percentage `maxSurge` (pr-14405).
-- `job-framework-interface.md` — `JobWithOnHold`; `SkipChildJobSuspension` (pr-16370, downgraded to Alpha by pr-16436); internal labels/annotations never inherited (pr-16779, pr-16881); queue-name validation on update; namespace-selector-aware defaulting (pr-13375); `ExtractPriority` takes a recorder.
-- `multikueue.md` — `clientConnection` reuse for worker clients (pr-15280); autoscaling rejection and its messages (pr-13244, pr-13996, pr-16470); RayService `serveConfigV2` forwarding (pr-14036); replaced-slice recovery (pr-16473); kubeconfig-path gate Beta (pr-13706). **Correction**: the spec is copied unchanged, not stripped of `enableInTreeAutoscaling`.
-- `integration-rayjob.md` — worker count is `replicas × numOfHosts`, absent replicas = 0 (pr-16897; **correction** of `× minReplicas`). RayService top-level suspend (pr-16870, ACTION REQUIRED) and validation field paths (pr-17060).
-- `integration-spark.md` — `SUBMISSION_FAILED` no longer finishes the Workload (pr-16364); **correction**: dynamic allocation is allowed for elastic jobs.
-- `workload-priority.md` (`WorkloadPriorityClassNotFound` event, pr-13775; defaulting Beta, pr-13719; nil priority, pr-14411), `wait-for-pods-ready.md` (`WaitForScheduling` eviction, pr-15372/pr-15402; issue-16366), `webhooks.md`, `local-queue-defaulting.md`, `manage-jobs-selectively.md`, `admission-gated-by-annotation.md` (**correction**: Beta/on since 0.19), `integrations.md` (cross-integration roll-up plus a new graduation-levels table from pr-16937/pr-17035), `integration-jobset.md`, `integration-kubeflow.md`, `integration-appwrapper.md`, `failure-recovery.md`.
+- `multikueue.md`: four additions:
+  - Resync after a worker watch reconnects (pr-16175 on main, pr-17845 on 0.20), replacing the old "reconnect does not relist" note.
+  - Shared remote LWS cleanup (pr-16612).
+  - `MultiKueueLocalStatusResetter` manager Pod status reset after requeue (pr-17420).
+  - batch/Job `status.failed` clamp (pr-17059).
+- `integration-batchjob.md`: `mergeJobStatus` clamps `failed` to max(local, remote) (pr-17059; v0.20.3/v0.19.10).
+- `integration-leaderworkerset.md`: new MultiKueue section: adapter interfaces, shared remote LWS kept until its last group leaves, scale-down only shrinks remote replicas.
+- `integration-plain-pod.md`: MultiKueue `SyncJob` status copy, `ResetLocalStatus` / `hasRemoteStatus` rules, why pod groups are excluded.
+- `job-framework-interface.md`:
+  - Table of optional MultiKueue adapter interfaces.
+  - The job is requeued when its Namespace is missing from the cache (pr-16982 root cause of the PaddleJob timeout).
+  - Action-required signature change `PodsReady(ctx, c, ...PodsReadyOption)` with `WithWorkload`/`PodsReadyWorkload` (pr-16754, coordinator).
+- `manage-jobs-selectively.md`: `ManagedJobsNamespaceSelectorAlwaysRespected` is GA and locked on since v0.19.0; Namespace cache-miss retry.
+- `integration-trainjob.md`: dry-run Workload uses `generateName` (pr-17563). Grouped-template `pod-index-offset: "0"` default in `ReplicatedJobPatch` (pr-17862).
+- `integration-kubeflow.md`: the PaddleJob flake's root cause is in the shared framework. Offset defaults for grouped Kubeflow v1/MPIJob and the `runLauncherAsWorker` webhook rule (pr-17689, pr-17640).
+- `integration-spark.md`: fixed PodSet order and length check (pr-17382, refactor only).
+- `integration-statefulset.md`, `integrations.md`: release attribution for v0.20.3/v0.19.10; list of fixes merged 2026-10-21 to 2026-10-27.
+- `multikueue-orchestrated-preemption.md`: `syncPreemptionGateStates` renamed `removeOrphanedPreemptionGateStates` (pr-17343; coordinator).
 
-**Updated: observability / API / tooling / security**
-- `metrics.md` — execution-time histograms (pr-13420). Custom metric labels from Workload labels (pr-13469, pr-13635, pr-16730, pr-16670). Invalid `localQueueSelector` now fails startup (pr-16379, ACTION REQUIRED). Cohort subtree gauges (pr-16398, pr-16762). Pending-gauge refresh (pr-16833). Weighted-share NaN. `kueue_replaced_workload_slices_total` registration. Creation-latency metric GA (pr-16493).
-- `unadmitted-workloads-observability.md` — Beta-by-default rationale (pr-13063); new reasons.
-- `api-versions.md` — v1beta1 deleted on main (pr-16485, issue-13957); `storedVersions` gotcha; migration script changes (pr-16984); config `clientConnection` defaults 1000/1000; validation messages (pr-14445, pr-14449).
-- `visibility-api.md` — v1beta2 paths and response shape; nil-priority 500 (pr-14411).
-- `workload-max-execution-time.md` — **correction**: the field is immutable only while `Admitted=True`.
-- `feature-gates.md` — stage table rebuilt and machine-checked against `kube_features.go` at kueue@8922c563e (119 gates). New "2026-10 batch" section with graduations and new gates. `SkipFinalizersForPodsSuspendedByParent` removed. `FairSharingReevaluatePreemptionCandidates` loop note updated to fixed. `MultiKueueRayInTreeAutoscaling` → `SkipChildJobSuspension` dependency. **Correction**: `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` is Alpha/off.
-- `debugging-guide.md` — log facts; "metrics that lie" table; visibility 500 and v1beta2-migration triage; new tables of scheduling/TAS/integration symptoms and CLI/dashboard/test-suite symptoms.
-- `kueuectl.md`, `dashboard.md`, `importer.md` — kueuectl fixes (pr-15376, pr-16510, pr-16531, pr-16609, pr-16667, pr-16850, pr-16981, pr-17055). KueueViz SubjectAccessReview authorization, WebSocket heartbeat (pr-13970) and empty-list `[]` rule (pr-16392, pr-16739, pr-16394, pr-16696). Importer fixes.
-- `release-process.md` — eight-week cycle and tentative v0.20–v0.22 timelines (pr-14150); release table for v0.20.0, v0.20.1, v0.19.7, v0.19.8 and v0.18.11; v0.20 action-required list; ChatOps automation changes.
-- `code-quality.md` — logging policy (pr-16725). **Correction**: per-object reconcile diagnostics are V(3). AI-assisted contribution rules (pr-10727); Snyk SHA1 false positive (issue-16866).
-- `testing.md`, `testing-integration.md`, `testing-e2e.md`, `testing-performance.md`, `performance-and-scale.md`, `reviewers.md`, `reviewer-mimowo.md`:
-  - Test-writing guidelines (pr-16723) and helper relocation to `test/util/behavioral/...`.
-  - `verifyLogs` teardown check (pr-16793).
-  - Helm e2e config parity (pr-16348, pr-17050) and TAS+DRA perf thresholds (pr-16652).
-  - Client QPS correction and `HighMaxParallelismWithinReconcile`.
-  - `/set-release-note` ChatOps.
-- `security.md` and all `security-*.md` pages:
-  - 2026-10 wave: 26 CVEs, none affecting Kueue or a module it ships.
-  - New rules: CREATE-only validation, kubeconfig exec plugins, controller-identity fallback, redirect/`file://` SSRF, TLS off by default, 0666 file modes, CWE-407.
-  - A Kueue example "failed parse ≠ no restriction" (pr-16379).
-  - Role-hash forgery added as a second pod-group quota-bypass worked example.
-  - KueueViz SAR model and the open `/ws/namespaces` gap.
-- `index.md` — header refreshed; blurbs updated for api-versions, fair-sharing, admission-gated-by-annotation (**Beta**), integration-rayjob, metrics, debugging-guide, scheduler-internals, release-process, security (775 CVEs).
+**Updated: tooling / security / release / testing**
+- `kueuectl.md`: new section on pass-through commands: `kubectl` re-exec and the alias table with `cohort`/`co` and `topology`/`topo` (pr-17708, main only). Aliases need CRD `shortNames`.
+- `dashboard.md`: secondary informers gated on `watch` (pr-17207); `--listen`/`--log-level` flags (pr-16522); NetworkPolicy port coupling; owner-reference and flavor fixes; reviewer scope.
+- `security.md`: corpus is now 803 files; counts recomputed; 2026-10-28 wave section; NetworkPolicy wording corrected.
+- `security-authn-authz.md`: opt-in NetworkPolicies (pr-14142: ports, Helm derivation, ingress-only rationale); long-lived WebSocket session re-checks.
+- `security-code-patterns.md`, `security-best-practices.md`, `security-information-disclosure.md`, `security-injection-and-input-validation.md`: new patterns and checklist items from the 8 CVEs.
+- `security-supply-chain.md`: Dependabot `pull_request_target`→`pull_request` and its remaining guards; SLSA still open; `network-policies.yaml` release artifact.
+- `release-process.md`:
+  - v0.20.3/v0.19.10 rows; the pending list reconciled with the CHANGELOGs.
+  - Cherry-pick script behaviour (pr-17200/17577/17607). The script uses `git commit-tree` and `cherry-pick --no-commit`, not `merge --squash` as the PR text says.
+  - `/set-release-note` parsing; dry runs don't touch the release issue; release-branch README links.
+  - Kubernetes 1.34 dropped (pr-17807).
+- `feature-gates.md`: `RayClusterHeadPodReady` added; `FairSharingPreemptWithinNominal` semantics updated (pr-13307); `LogLevelForSchedulerMainLoop` corrected to release branches only; `PreemptionConfigPriorityClassSelector` is an API type under `ConfigurablePreemptions`, not a gate; stage table checked at kueue@966f00d21.
+- `testing.md`, `testing-e2e.md`, `testing-integration.md`:
+  - Helm built only for the e2e targets that use it (pr-17882); background e2e compile (pr-17822).
+  - `e2e-timing` per-step logs and the `errexit` gotcha (pr-17704); NetworkPolicy e2e suite; upstream secretreader image (pr-17686).
+  - Webhook wait / teardown order; four flake-avoidance rules; verify-workflow changes.
+- `kueue-overview.md`: supported Kubernetes 1.35+; new landing README; uninstall order (delete Kueue objects before uninstalling, pr-17766).
+- `reviewers.md`, `reviewer-mbobrovskyi.md`: kannon92 added as dependency-approver; scoped KueueViz reviewers; `AGENTS.md` contribution workflow (pr-17361); pr-17708 `shortNames` review.
+- `architecture.md`, `performance-and-scale.md`: v0.20.3/v0.19.10 shipping status; log-level gate on release branches.
+- `index.md`: header snapshot now kueue@966f00d21 / 803 CVEs; refreshed blurbs for configurable-preemptions, dynamic-quota-orchestration, multikueue, integration-rayjob, integration-leaderworkerset, kueuectl, security-authn-authz.
 
-**Contradictions flagged**:
-- Gate names differ between PR text and code; the pages follow the code. pr-13956 says `PreserveFlavorScanProgress` but the code has `FlavorFungibilityPreserveScanProgress`. pr-16343's AI summary says `FairSharingValidatePreemptionTargets` but the code has `FairSharingVerifyFinalTargets`.
-- pr-13621 claims round-half-up; `MulByFloat` rounds down.
-- pr-13622 says ResourceFlavor `nodeLabels` stays immutable, while the v0.20.0 changelog lists a change allowing updates. Both are noted.
-- pr-16362's "automatically enables TAS" is true only of the test helper.
-- The upstream custom-metric-labels guide is stale.
-- pr-14227 calls `priority-boost` a label; the code has it as an annotation.
-- The lendable-precompute fix (#15955) is in v0.19.7 and v0.18.11, but no 0.20 changelog lists it (needs verification).
+**Left open (could not verify)**:
+- `FinalizeTerminatingPodGroups` stage on release-0.19: the v0.19.10 changelog says Beta/on, but the earlier page said Alpha/off. Local release-0.19 refs are too old to check; this is flagged on `feature-gates.md`.
+- pr-17688 (0.19 backport of pr-17161): its description still mentions `SchedulingHashUnknown`, which main reverted before merge. Its code was not checked.
+- Manual backports pr-17835/17839 (pr-17746), pr-17851 (pr-13307 on 0.19) and pr-17647 (pr-16612 on 0.19) were not diffed against main.
+- pr-17621's "scheduler-library#63 enables quota preemption" comes from the description only; the WAS planner still rejects `Preempt`.
+- pr-17649's "too few eligible devices → inadmissible, retried with backoff" comes from the PR description, not the code.
+- The v0.19.10 changelog cites main PRs #16630/#17346 instead of their backports (pr-17582/pr-17407).
 
-**Out of scope** (read, excluded): CI/flake fixes and retries, test-helper reorganisation beyond the guideline-level summary, dependency bumps, main/website sync PRs, CodeRabbit/agent-instruction PRs, website-only docs (pr-16469, pr-16597, pr-16618, pr-16894), and every open or closed-unmerged PR/issue as shipped content.
+### Lint pass: cross-page consistency against kueue@3bbb8cce4
 
-**Open items to revisit when fixed**:
-- **Scheduling and quota:**
-  - issue-17022 / pr-17034: second fair-sharing loop, a "within nominal" mismatch.
-  - issue-16529: zero `weightedShare` for a CQ borrowing only non-lendable resources.
-  - issue-16486: `resourceUsage` capped at MaxInt64, causing endless retries.
-  - issue-16356 / pr-16767: DQO with more than 128 flavors.
-  - pr-17107: 0.20 backport of pr-16466.
-  - pr-17016: 0.19 backport of #16060.
-  - issue-16624: cold leader start double-books TAS nodes.
-  - issue-17040: cache/API divergence on a client timeout.
-- **TAS:**
-  - pr-16771: rank-based ungating.
-  - TAS+DRA per-node charging above node level.
-  - issue-16265: leader/worker roles inferred from counts.
-  - The WAS deep planner is inert.
-- **Integrations:**
-  - issue-16457: `SkipChildJobSuspension` Beta.
-  - issue-16471: `annotationKeysToCopy`.
-  - issue-16629: JobSet requeue memory growth.
-  - issue-16970: wait-for-pods-ready `timeoutSeconds` wraparound.
-  - issue-17099: RayService `rayClusterConfig`/`upgradeStrategy` not forwarded by MultiKueue.
-  - issue-16736: adoption of a finished prebuilt Workload.
-  - issue-16867: Kubeflow eviction quota timing.
-  - issue-16985: RayJob TTL-retained Pods.
-  - pr-16884: Ray min/max replica bounds.
-- **KueueViz:** issue-17073 / pr-17088 (`/ws/namespaces` authz), issue-16276, issue-17102, issue-17103, issue-16694.
-- **kueuectl:** issue-16185 (`delete workload --all` handles only the first page).
-- **Metrics:** Workload-sourced custom labels on CQ resource metrics (#12629); release-0.19 lacks the pr-16762 fix (backport pr-16940 closed); pr-16379's 0.19 backport is not in a release yet.
+**Based on**: data-collection commit f1a75637 (kueue@3bbb8cce4). No new sources ingested.
 
+**Method**: mechanical checks (links, orphans, index coverage, page format), then eight topic slices reviewed for contradictions between pages and against `raw/kueue` code, CHANGELOGs and raw PR/issue state. Only findings verified against the code or CHANGELOG were applied.
 
-## 2026-10-21 — v0.20.2/v0.19.9 batch: partial-borrowing fair-sharing loop, initial-sync barrier, HoldAndDrain, reclaimablePods eviction, TAS fit/ungating/node-replacement fixes, KueueViz authz hardening
+**Mechanical**:
+- Dangling links to never-scraped issues (#14216, #13968, #10746, #14457, #13700, #15373, #5333) turned into plain `#N` references in `dra`, `integration-leaderworkerset`, `metrics`, `topology-aware-scheduling`.
+- Removed the stray leading blank line before the H1 on `code-quality`, `reviewers` and four `reviewer-*` pages.
+
+**Feature gates** (`feature-gates`, `index` tags and topic pages, checked against `kube_features.go`):
+- `KubeRayAccountForRedisCleanup` and `MaxExecTime` never existed as gates. Max execution time is GA (v0.19) with no gate, and its tag is now [Stable].
+- `AdmissionCheckRetry` is an API type, not a gate.
+- `LocalQueueDefaulting` is removed (GA v0.17), so defaulting is unconditional and the "enable the gate" steps are gone.
+- Gate names fixed: `FailureRecovery` → `FailureRecoveryPolicy`, `WorkloadPriorityBoost` → `PriorityBoost`.
+- Stage fixes:
+  - `KueueDRAIntegration` is Beta/on since v0.18, and DRA is tagged [Beta].
+  - `MultiKueueOrchestratedPreemption` is tagged [Beta].
+  - `AdmissionGatedBy` is Beta since v0.19.
+  - `FairSharingReevaluatePreemptionCandidates` is Beta/on at 0.21 on main.
+  - `TASHandleOverlappingFlavors` was registered Beta/on from the start.
+  - `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` is Alpha/off in v0.20 too (#15126).
+- `LowerPriorityBorrowersOnly` was never merged (PR #10211).
+
+**API / behaviour**:
+- v1beta2 names replace v1beta1 ones:
+  - `cohortName`
+  - `admissionChecksStrategy`
+  - `priorityClassRef`, frozen only while quota is reserved
+  - `topologyName`
+  - `apiVersion: v1beta2` in the YAML examples
+- Conditions and reasons:
+  - There is no `Deactivated` condition. The workload is `Evicted` with reason `DeactivatedDueTo<Cause>`.
+  - `Requeued` is the condition type; `WorkloadRequeued` is only the Go constant.
+  - `PodsReady=False` uses the reasons `WaitForStart`/`WaitForScheduling`/`WaitForRecovery`.
+  - A Rejected admission check deactivates the workload.
+- Preemption:
+  - `withinClusterQueue` accepts `LowerOrNewerEqualPriority`, not `Any`.
+  - The pr-16695 candidate filter is `UsesTASNodesOf` for every trigger. The PR-description design (`UsesOverlappingTASCapacity`) never merged.
+  - The configurable-preemption constructors are renamed.
+- Scheduler and cache:
+  - `Fit` may borrow, and `DeferredFit` was added.
+  - "Additional heads" are second-pass Workloads.
+  - `admit()` assumes the Workload into the live cache.
+  - The requeue reasons are corrected.
+  - `weightedShare` now saturates.
+  - The Cohort-on-every-replica change is attributed to pr-17346.
+- ConcurrentAdmission: `concurrentAdmissionPolicy`, one Variant per flavor, and the `workload-allowed-resource-flavors` annotation. The AFS config is the top-level `admissionFairSharing` block with `usageHalfLifeTime`, and `admissionScope` is ClusterQueue only.
+- TAS:
+  - Snapshot-time usage aggregation.
+  - The ungater sets `nodeSelector`.
+  - The `topologyAssignment` slice shape.
+  - The `domainState` field names.
+  - The log text and the `VirtualPodsForWorkload` name.
+- MultiKueue: dispatchers nominate clusters and there is no capacity query. The current names appear next to the historical reconnect identifiers.
+- Other fixes:
+  - The PodSet cap is 18 (#12819).
+  - MXJob was removed (v0.11).
+  - The Visibility API has no Cohort endpoint and no wait estimate. KueueViz doesn't use it.
+  - There is no `priority_class_source` metric label.
+  - `kueue_admitted_until_ready_wait_time_seconds` gained its `_seconds` suffix.
+  - The `kueue_pending_workloads` status values are listed.
+  - The batch Job count is `min(parallelism, completions)`.
+  - LWS size includes the leader.
+  - JobSet has one PodSet per replicatedJob.
+  - Argo goes through the pod integration.
+  - StatefulSet is Stable.
+  - The importer is pod-only and relabels Pods.
+  - The job-framework registration API, `JobReconciler` and the webhook validation are corrected.
+  - The webhook inventory, the scheduling-gate name and the ClusterQueue finalizer name are fixed.
+  - `queueingStrategy` is mutable since v0.7.
+  - The namespace selector always applies.
+  - WaitForPodsReady is global and on by default, with `backoffLimitCount`.
+  - GC deletes the owning job.
+  - Failure recovery uses a fixed 1-minute threshold.
+  - Elastic scale-down happens in place.
+  - DRA quantities are not written into the spec.
+  - The `kueuectl list workload` command is fixed.
+
+**Releases / roster**:
+- `FinishOrphanedWorkloads` downgrade and Helm/KueueViz fixes shipped in v0.16.8 / v0.17.3. The Cohort CPU-unit metric fix was never in 0.16. The v0.18.6/v0.19.2 headline list is scoped.
+- Approvers are mimowo, sohankunkerkar and tenzen-y; gabesaba is emeritus (`reviewer-tenzen-y`, `reviewer-mimowo`).
+
+**Developer workflow / security**:
+- E2E make targets, folders, labels and NPROCS are rebuilt from `hack/make/test.mk`, and the k8s/envtest versions are bumped.
+- Real CI job names were added.
+- Test builders now point at `pkg/util/testing/v1beta2`, using `behavioral.*` timeouts.
+- `E2E_RUN_ONLY_ENV` is marked historical.
+- Logging levels: scheduler-cycle logs are V(3).
+- Security pages:
+  - CVE category and severity counts are recomputed over the 795-file corpus.
+  - RBAC aggregation labels exist.
+  - SLSA attestations and artifact signing are still open.
+  - SBOM and OpenVEX already ship.
+  - Repo paths are corrected (`config/components/...`, `go.mod`, `hack/tools/go.mod`).
+  - Kueue reads files only from admin-controlled paths.
+
+**Left open (could not verify)**:
+- `job-framework-interface` items 4–5: condition propagation to the job, and deactivation on job backoff.
+- `workload-priority`: the "priority-sorting within cohort" claim in the index blurb.
+- `topology-aware-scheduling`: whether flavor overlap across *different* Topologies is unsupported. The aggregation code does not check the Topology name.
+- `unadmitted-workloads-observability`: tier-1 precedence of `NoMatchingFlavor`/`WaitingForPodsReady`.
+- `security-supply-chain`: whether registry.k8s.io images are signed.
+- `visibility-api`: the wording of issue-1657 (positions exist; the per-Workload endpoint does not).
+- `debugging-guide`: the log strings `Workload is inadmissible` and `Failed to admit workload`.
+- `fair-sharing`: the cited `fair_sharing_iterator.go` line range.
+- `concurrent-admission`: the KEP's Story 3 timeout.
+- `failure-recovery`: whether the controller acts only on Kueue-managed Pods.
+
+## 2026-10-21
+
+### v0.20.2/v0.19.9 batch: partial-borrowing fair-sharing loop, initial-sync barrier, HoldAndDrain, reclaimablePods eviction, TAS fit/ungating/node-replacement fixes, KueueViz authz hardening
 
 **Data-collection commit**: `f1a756376ee3bdf364d482900eef7183fb991a9e` (`[data-collection] 487 new,466 updated items from kubernetes-sigs/kueue, kueue@3bbb8cce4`)
 
@@ -795,540 +730,611 @@ Of these, 255 are merged PRs; 169 of those target release branches or `website`.
   - issue-17432 / pr-17459: client-certificate metrics authentication.
 - **Releases:** issue-17279 / issue-17280 (v0.20.3 / v0.19.10) will ship the many branch fixes merged after 2026-10-15; update the "pending next patch" rows then.
 
----
+### v0.20.0/v0.20.1 batch: fair-sharing loop fix, exact requests, flavor-scan state, TAS second-pass hardening, v1beta1 removal
 
-## 2026-10-28 — Lint pass: cross-page consistency against kueue@3bbb8cce4
+**Data-collection commit**: `ed17da0cb28971da805a91773281f434fb601a70` (`[data-collection] 978 new,491 updated items from kubernetes-sigs/kueue, kueue@8922c563e`)
 
-**Based on**: data-collection commit f1a75637 (kueue@3bbb8cce4). No new sources ingested.
+**Operator**: Claude Code, standing wiki ingest, run as four parallel slices with page ownership: core scheduling; TAS/DRA/elastic; integrations/MultiKueue; observability/API/tooling/CVEs. The observability slice forked a fifth agent for kueuectl, KueueViz, release and policy pages.
 
-**Method**: mechanical checks (links, orphans, index coverage, page format), then eight topic slices reviewed for contradictions between pages and against `raw/kueue` code, CHANGELOGs and raw PR/issue state. Only findings verified against the code or CHANGELOG were applied.
+**Provenance notes**: raw files were read from the `ed17da0c` snapshot (extracted with `git show`), not the newer working tree. Code and CHANGELOG facts were read at kueue@8922c563e via `git -C raw/kueue show 8922c563e:<path>`; `raw/kueue` is a submodule whose working tree is at kueue@3bbb8cce4. The release-prep PR files (pr-16439/16440/16442/16916/16917) carry no changelog text, so release attribution comes from `CHANGELOG/CHANGELOG-0.{18,19,20}.md`. Where a page says a fix ships in v0.20.2 or v0.19.9, it says so explicitly "per CHANGELOG at kueue@3bbb8cce4, released after this snapshot".
 
-**Mechanical**:
-- Dangling links to never-scraped issues (#14216, #13968, #10746, #14457, #13700, #15373, #5333) turned into plain `#N` references in `dra`, `integration-leaderworkerset`, `metrics`, `topology-aware-scheduling`.
-- Removed the stray leading blank line before the H1 on `code-quality`, `reviewers` and four `reviewer-*` pages.
-
-**Feature gates** (`feature-gates`, `index` tags and topic pages, checked against `kube_features.go`):
-- `KubeRayAccountForRedisCleanup` and `MaxExecTime` never existed as gates. Max execution time is GA (v0.19) with no gate, and its tag is now [Stable].
-- `AdmissionCheckRetry` is an API type, not a gate.
-- `LocalQueueDefaulting` is removed (GA v0.17), so defaulting is unconditional and the "enable the gate" steps are gone.
-- Gate names fixed: `FailureRecovery` → `FailureRecoveryPolicy`, `WorkloadPriorityBoost` → `PriorityBoost`.
-- Stage fixes:
-  - `KueueDRAIntegration` is Beta/on since v0.18, and DRA is tagged [Beta].
-  - `MultiKueueOrchestratedPreemption` is tagged [Beta].
-  - `AdmissionGatedBy` is Beta since v0.19.
-  - `FairSharingReevaluatePreemptionCandidates` is Beta/on at 0.21 on main.
-  - `TASHandleOverlappingFlavors` was registered Beta/on from the start.
-  - `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` is Alpha/off in v0.20 too (#15126).
-- `LowerPriorityBorrowersOnly` was never merged (PR #10211).
-
-**API / behaviour**:
-- v1beta2 names replace v1beta1 ones:
-  - `cohortName`
-  - `admissionChecksStrategy`
-  - `priorityClassRef`, frozen only while quota is reserved
-  - `topologyName`
-  - `apiVersion: v1beta2` in the YAML examples
-- Conditions and reasons:
-  - There is no `Deactivated` condition. The workload is `Evicted` with reason `DeactivatedDueTo<Cause>`.
-  - `Requeued` is the condition type; `WorkloadRequeued` is only the Go constant.
-  - `PodsReady=False` uses the reasons `WaitForStart`/`WaitForScheduling`/`WaitForRecovery`.
-  - A Rejected admission check deactivates the workload.
-- Preemption:
-  - `withinClusterQueue` accepts `LowerOrNewerEqualPriority`, not `Any`.
-  - The pr-16695 candidate filter is `UsesTASNodesOf` for every trigger. The PR-description design (`UsesOverlappingTASCapacity`) never merged.
-  - The configurable-preemption constructors are renamed.
-- Scheduler and cache:
-  - `Fit` may borrow, and `DeferredFit` was added.
-  - "Additional heads" are second-pass Workloads.
-  - `admit()` assumes the Workload into the live cache.
-  - The requeue reasons are corrected.
-  - `weightedShare` now saturates.
-  - The Cohort-on-every-replica change is attributed to pr-17346.
-- ConcurrentAdmission: `concurrentAdmissionPolicy`, one Variant per flavor, and the `workload-allowed-resource-flavors` annotation. The AFS config is the top-level `admissionFairSharing` block with `usageHalfLifeTime`, and `admissionScope` is ClusterQueue only.
-- TAS:
-  - Snapshot-time usage aggregation.
-  - The ungater sets `nodeSelector`.
-  - The `topologyAssignment` slice shape.
-  - The `domainState` field names.
-  - The log text and the `VirtualPodsForWorkload` name.
-- MultiKueue: dispatchers nominate clusters and there is no capacity query. The current names appear next to the historical reconnect identifiers.
-- Other fixes:
-  - The PodSet cap is 18 (#12819).
-  - MXJob was removed (v0.11).
-  - The Visibility API has no Cohort endpoint and no wait estimate. KueueViz doesn't use it.
-  - There is no `priority_class_source` metric label.
-  - `kueue_admitted_until_ready_wait_time_seconds` gained its `_seconds` suffix.
-  - The `kueue_pending_workloads` status values are listed.
-  - The batch Job count is `min(parallelism, completions)`.
-  - LWS size includes the leader.
-  - JobSet has one PodSet per replicatedJob.
-  - Argo goes through the pod integration.
-  - StatefulSet is Stable.
-  - The importer is pod-only and relabels Pods.
-  - The job-framework registration API, `JobReconciler` and the webhook validation are corrected.
-  - The webhook inventory, the scheduling-gate name and the ClusterQueue finalizer name are fixed.
-  - `queueingStrategy` is mutable since v0.7.
-  - The namespace selector always applies.
-  - WaitForPodsReady is global and on by default, with `backoffLimitCount`.
-  - GC deletes the owning job.
-  - Failure recovery uses a fixed 1-minute threshold.
-  - Elastic scale-down happens in place.
-  - DRA quantities are not written into the spec.
-  - The `kueuectl list workload` command is fixed.
-
-**Releases / roster**:
-- `FinishOrphanedWorkloads` downgrade and Helm/KueueViz fixes shipped in v0.16.8 / v0.17.3. The Cohort CPU-unit metric fix was never in 0.16. The v0.18.6/v0.19.2 headline list is scoped.
-- Approvers are mimowo, sohankunkerkar and tenzen-y; gabesaba is emeritus (`reviewer-tenzen-y`, `reviewer-mimowo`).
-
-**Developer workflow / security**:
-- E2E make targets, folders, labels and NPROCS are rebuilt from `hack/make/test.mk`, and the k8s/envtest versions are bumped.
-- Real CI job names were added.
-- Test builders now point at `pkg/util/testing/v1beta2`, using `behavioral.*` timeouts.
-- `E2E_RUN_ONLY_ENV` is marked historical.
-- Logging levels: scheduler-cycle logs are V(3).
-- Security pages:
-  - CVE category and severity counts are recomputed over the 795-file corpus.
-  - RBAC aggregation labels exist.
-  - SLSA attestations and artifact signing are still open.
-  - SBOM and OpenVEX already ship.
-  - Repo paths are corrected (`config/components/...`, `go.mod`, `hack/tools/go.mod`).
-  - Kueue reads files only from admin-controlled paths.
-
-**Left open (could not verify)**:
-- `job-framework-interface` items 4–5: condition propagation to the job, and deactivation on job backoff.
-- `workload-priority`: the "priority-sorting within cohort" claim in the index blurb.
-- `topology-aware-scheduling`: whether flavor overlap across *different* Topologies is unsupported. The aggregation code does not check the Topology name.
-- `unadmitted-workloads-observability`: tier-1 precedence of `NoMatchingFlavor`/`WaitingForPodsReady`.
-- `security-supply-chain`: whether registry.k8s.io images are signed.
-- `visibility-api`: the wording of issue-1657 (positions exist; the per-Workload endpoint does not).
-- `debugging-guide`: the log strings `Workload is inadmissible` and `Failed to admit workload`.
-- `fair-sharing`: the cited `fair_sharing_iterator.go` line range.
-- `concurrent-admission`: the KEP's Story 3 timeout.
-- `failure-recovery`: whether the controller acts only on Kueue-managed Pods.
-
-## 2026-10-28 — v0.20.3/v0.19.10 batch: fair-preemption nominal claim at AlmostLCA, UnrecordableResourceUsage, elastic-slice PodsReady/quota pre-credit, TAS rank-offset defaults, DRA/DQO hardening, MultiKueue LWS/Pod/reconnect fixes, kueuectl pass-through, opt-in NetworkPolicies
-
-**Date**: 2026-10-28
-
-**Data-collection commit**: `01b5cb371e33623c5b749c93af6404330b33af6b` (`[data-collection] 377 new,337 updated items from kubernetes-sigs/kueue, kueue@966f00d21`)
-
-**Operator**: Claude Code standing wiki ingest, run as five parallel slices with page ownership:
-- core scheduling
-- TAS/WAS
-- elastic/PodsReady/DRA/DQO/Ray
-- integrations/MultiKueue
-- tooling/security/release/testing
-
-Cross-slice facts were relayed between slices or applied by the coordinator (`job-framework-interface.md` PodsReady signature, `multikueue-orchestrated-preemption.md` rename, Kubeflow/TrainJob offset details).
-
-**Provenance notes**:
-- **Backports**: most merged PR files in this batch are release-branch backports. Their substance came from main-branch originals that merged in this window but are modified files, not new ones: pr-13307, 14142, 14577, 16522, 16578, 16612, 16662, 16684, 16754, 16857, 16982, 17019, 17059, 17101, 17117, 17153, 17161, 17195, 17200, 17207, 17343, 17361, 17382, 17398, 17419, 17420, 17451, 17460, 17523, 17536, 17537, 17543, 17550.
-- **Code checks**: code facts and gate stages were checked at kueue@966f00d21 (`raw/kueue`).
-- **Release attribution**: comes from `CHANGELOG-0.20.md` (v0.20.3) and `CHANGELOG-0.19.md` (v0.19.10), prepared in pr-17614 / pr-17613. Fixes merged to release branches after those cuts are marked "pending next patch".
-- **pr-16175**: `pr-16175.md` still says *open*, but the commit `bd6e48078` (#16175) is on main in kueue@966f00d21. The wiki records it as merged on main plus release-0.20 (pr-17845).
-- **Triage**: open issues/PRs, closed-unmerged PRs, KEP/WIP, CI/flake, dependency bumps and release bookkeeping were triaged by title, labels and description. They were not written as shipped behaviour, except where they change a documented developer workflow.
-
-**Source files analysed** (377 new files):
-- 8 CVE files in `raw/cve/`: CVE-2025-30050, CVE-2026-102649, CVE-2026-113788, CVE-2026-114636, CVE-2026-114638, CVE-2026-114640, CVE-2026-115356, CVE-2026-83938.
-- 86 issues in `raw/github/kubernetes-sigs__kueue/` (`issue-N`): 12633, 12722, 12750, 12757, 12841, 12910, 12913, 12997, 13035, 13036, 13090, 13125, 13129, 13159, 13228, 13238, 13242, 13306, 13424, 13432, 13541, 13589, 13608, 14573, 15211, 17553, 17556, 17557, 17562, 17583, 17586, 17587, 17597, 17601, 17612, 17622, 17628, 17630, 17633, 17635, 17637, 17684, 17697, 17701, 17702, 17705, 17707, 17717, 17726, 17728, 17732, 17735, 17748, 17749, 17750, 17753, 17761, 17762, 17763, 17764, 17767, 17768, 17769, 17773, 17775, 17776, 17777, 17783, 17795, 17796, 17806, 17808, 17813, 17814, 17819, 17837, 17840, 17861, 17863, 17873, 17877, 17878, 17890, 17891, 17892, 17894.
-- 283 PRs (`pr-N`): 17497, 17554, 17555, 17558, 17559, 17560, 17561, 17563, 17564, 17565, 17566, 17567, 17568, 17569, 17570, 17571, 17572, 17573, 17574, 17575, 17576, 17577, 17578, 17579, 17580, 17581, 17582, 17584, 17585, 17588, 17589, 17590, 17591, 17592, 17593, 17594, 17595, 17596, 17598, 17599, 17600, 17602, 17603, 17604, 17605, 17606, 17607, 17608, 17609, 17610, 17611, 17613, 17614, 17615, 17616, 17617, 17618, 17619, 17620, 17621, 17623, 17624, 17625, 17626, 17627, 17629, 17631, 17632, 17634, 17636, 17638, 17639, 17640, 17641, 17642, 17643, 17644, 17645, 17646, 17647, 17648, 17649, 17650, 17651, 17652, 17653, 17654, 17655, 17656, 17657, 17658, 17659, 17660, 17661, 17662, 17663, 17664, 17665, 17666, 17667, 17668, 17669, 17670, 17671, 17672, 17673, 17674, 17675, 17676, 17677, 17678, 17679, 17680, 17681, 17682, 17683, 17685, 17686, 17687, 17688, 17689, 17690, 17691, 17692, 17693, 17694, 17695, 17696, 17698, 17699, 17700, 17703, 17704, 17706, 17708, 17709, 17710, 17711, 17712, 17713, 17714, 17715, 17716, 17718, 17719, 17720, 17721, 17722, 17723, 17724, 17725, 17727, 17729, 17730, 17731, 17733, 17734, 17736, 17737, 17738, 17739, 17740, 17741, 17742, 17743, 17744, 17745, 17746, 17747, 17751, 17752, 17754, 17755, 17756, 17757, 17758, 17759, 17760, 17765, 17766, 17770, 17771, 17772, 17774, 17778, 17779, 17780, 17781, 17782, 17784, 17785, 17786, 17787, 17788, 17789, 17790, 17791, 17792, 17793, 17794, 17797, 17798, 17799, 17800, 17801, 17802, 17803, 17804, 17805, 17807, 17809, 17810, 17811, 17812, 17815, 17816, 17817, 17818, 17820, 17821, 17822, 17823, 17824, 17825, 17826, 17827, 17828, 17829, 17830, 17831, 17832, 17833, 17834, 17835, 17836, 17838, 17839, 17841, 17842, 17843, 17844, 17845, 17846, 17847, 17848, 17849, 17850, 17851, 17852, 17853, 17854, 17855, 17856, 17857, 17858, 17859, 17860, 17862, 17864, 17865, 17866, 17867, 17868, 17869, 17870, 17871, 17872, 17874, 17875, 17876, 17879, 17880, 17881, 17882, 17883, 17884, 17885, 17886, 17887, 17888, 17889, 17893, 17895.
+**Source files analysed** (978 new files): 26 CVE files in `raw/cve/` (CVE-2026-101919, CVE-2026-103413, CVE-2026-103546, CVE-2026-105216, CVE-2026-105223, CVE-2026-105985, CVE-2026-106487, CVE-2026-106561, CVE-2026-106563, CVE-2026-107446, CVE-2026-108546, CVE-2026-108570, CVE-2026-109358, CVE-2026-18517, CVE-2026-18529, CVE-2026-18533, CVE-2026-18537, CVE-2026-26287, CVE-2026-55252, CVE-2026-55797, CVE-2026-71895, CVE-2026-7767, CVE-2026-86671, CVE-2026-92393, CVE-2026-95837, CVE-2026-95838); 176 issues in `raw/github/kubernetes-sigs__kueue/` (`issue-N`: 12944, 13055, 13151, 13357, 13599, 13781, 13866, 13957, 13991, 14007, 14013, 14015, 14035, 14134, 14186, 14274, 14317, 14371, 14373, 14438, 14486, 14978, 15172, 16346, 16352, 16353, 16354, 16356, 16359, 16363, 16366, 16367, 16368, 16373, 16384, 16386, 16391, 16393, 16405, 16427, 16443, 16445, 16450, 16451, 16453, 16454, 16455, 16457, 16471, 16475, 16477, 16478, 16486, 16497, 16498, 16499, 16504, 16513, 16515, 16517, 16518, 16525, 16526, 16529, 16530, 16534, 16536, 16547, 16559, 16573, 16588, 16590, 16604, 16610, 16615, 16623, 16624, 16629, 16638, 16639, 16643, 16644, 16645, 16646, 16649, 16657, 16661, 16664, 16665, 16666, 16673, 16676, 16680, 16694, 16708, 16729, 16732, 16733, 16734, 16736, 16748, 16749, 16769, 16775, 16782, 16783, 16784, 16785, 16786, 16789, 16794, 16802, 16806, 16825, 16827, 16832, 16840, 16855, 16861, 16862, 16866, 16867, 16872, 16873, 16875, 16876, 16877, 16885, 16887, 16896, 16899, 16900, 16901, 16902, 16906, 16909, 16920, 16924, 16925, 16929, 16938, 16958, 16959, 16970, 16974, 16980, 16983, 16985, 16990, 17011, 17020, 17022, 17026, 17033, 17040, 17043, 17044, 17045, 17047, 17054, 17061, 17066, 17073, 17074, 17085, 17096, 17099, 17102, 17103, 17106, 17112, 17113, 17115, 17120, 17122, 17125); 776 PRs (`pr-N`: 10727, 10774, 10776, 12640, 12678, 12680, 12683, 12684, 12714, 12728, 12767, 12774, 12786, 12839, 12840, 12946, 12948, 12961, 12962, 12963, 12964, 12965, 13014, 13026, 13062, 13063, 13064, 13108, 13244, 13271, 13294, 13316, 13375, 13420, 13433, 13469, 13477, 13481, 13525, 13546, 13555, 13559, 13564, 13616, 13621, 13622, 13635, 13642, 13668, 13671, 13672, 13673, 13706, 13719, 13754, 13755, 13761, 13763, 13775, 13795, 13805, 13844, 13851, 13853, 13896, 13903, 13920, 13945, 13956, 13970, 13995, 13996, 14027, 14036, 14094, 14095, 14110, 14150, 14193, 14283, 14293, 14295, 14296, 14334, 14340, 14343, 14344, 14348, 14405, 14410, 14411, 14414, 14415, 14416, 14439, 14440, 14441, 14443, 14444, 14445, 14446, 14448, 14449, 14520, 14990, 15040, 15092, 15106, 15107, 15111, 15199, 15215, 15222, 15228, 15264, 15265, 15269, 15280, 15281, 15282, 15283, 15286, 15316, 15318, 15320, 15355, 15365, 15371, 15372, 15376, 15387, 15391, 15402, 15403, 15413, 15427, 15432, 15454, 15518, 15520, 15551, 16340, 16341, 16342, 16343, 16344, 16345, 16347, 16348, 16349, 16350, 16351, 16355, 16357, 16358, 16360, 16361, 16362, 16364, 16365, 16369, 16370, 16371, 16372, 16374, 16375, 16376, 16377, 16378, 16379, 16380, 16381, 16382, 16383, 16385, 16387, 16388, 16389, 16390, 16392, 16394, 16395, 16396, 16397, 16398, 16399, 16400, 16401, 16402, 16403, 16404, 16406, 16407, 16408, 16409, 16410, 16411, 16412, 16413, 16414, 16415, 16416, 16417, 16418, 16419, 16420, 16421, 16422, 16423, 16424, 16425, 16426, 16428, 16429, 16430, 16431, 16432, 16433, 16434, 16435, 16436, 16437, 16438, 16439, 16440, 16441, 16442, 16444, 16446, 16447, 16448, 16449, 16452, 16456, 16458, 16459, 16460, 16461, 16462, 16463, 16464, 16465, 16466, 16467, 16468, 16469, 16470, 16472, 16473, 16474, 16476, 16479, 16480, 16481, 16482, 16483, 16484, 16485, 16487, 16488, 16489, 16490, 16491, 16492, 16493, 16494, 16495, 16496, 16500, 16501, 16502, 16503, 16505, 16506, 16507, 16508, 16509, 16510, 16511, 16512, 16514, 16516, 16519, 16520, 16521, 16522, 16523, 16524, 16527, 16528, 16531, 16532, 16533, 16535, 16537, 16538, 16539, 16540, 16541, 16542, 16543, 16544, 16545, 16546, 16548, 16549, 16550, 16551, 16552, 16553, 16554, 16555, 16556, 16557, 16558, 16560, 16561, 16562, 16563, 16564, 16565, 16566, 16567, 16568, 16569, 16570, 16571, 16572, 16574, 16575, 16576, 16577, 16578, 16579, 16580, 16581, 16582, 16583, 16584, 16585, 16586, 16587, 16589, 16591, 16592, 16593, 16594, 16595, 16596, 16597, 16598, 16599, 16600, 16601, 16602, 16603, 16605, 16606, 16607, 16608, 16609, 16611, 16612, 16613, 16614, 16616, 16617, 16618, 16619, 16620, 16621, 16622, 16625, 16626, 16627, 16628, 16630, 16631, 16632, 16633, 16634, 16635, 16636, 16637, 16641, 16642, 16647, 16648, 16650, 16651, 16652, 16653, 16654, 16655, 16656, 16658, 16659, 16660, 16662, 16663, 16667, 16668, 16669, 16670, 16671, 16672, 16674, 16675, 16677, 16678, 16679, 16681, 16682, 16683, 16684, 16685, 16686, 16687, 16688, 16689, 16690, 16691, 16692, 16693, 16695, 16696, 16697, 16698, 16699, 16700, 16701, 16702, 16703, 16704, 16705, 16706, 16707, 16709, 16710, 16711, 16712, 16713, 16714, 16715, 16716, 16717, 16718, 16719, 16720, 16721, 16722, 16723, 16724, 16725, 16726, 16727, 16728, 16730, 16731, 16735, 16737, 16738, 16739, 16740, 16741, 16742, 16743, 16744, 16745, 16746, 16747, 16750, 16751, 16752, 16753, 16754, 16755, 16756, 16757, 16758, 16759, 16760, 16761, 16762, 16763, 16764, 16765, 16766, 16767, 16768, 16770, 16771, 16772, 16773, 16774, 16776, 16777, 16778, 16779, 16780, 16781, 16787, 16788, 16790, 16791, 16792, 16793, 16795, 16796, 16797, 16798, 16799, 16800, 16801, 16803, 16804, 16805, 16807, 16808, 16809, 16810, 16811, 16812, 16813, 16814, 16815, 16816, 16817, 16818, 16819, 16820, 16821, 16822, 16823, 16824, 16826, 16828, 16829, 16830, 16831, 16833, 16834, 16835, 16836, 16837, 16838, 16839, 16841, 16842, 16843, 16844, 16845, 16846, 16847, 16848, 16849, 16850, 16851, 16852, 16853, 16854, 16856, 16857, 16858, 16859, 16860, 16863, 16864, 16865, 16868, 16869, 16870, 16871, 16874, 16878, 16879, 16880, 16881, 16882, 16883, 16884, 16886, 16888, 16889, 16890, 16891, 16892, 16893, 16894, 16895, 16897, 16898, 16903, 16904, 16905, 16907, 16908, 16910, 16911, 16912, 16913, 16914, 16915, 16916, 16917, 16918, 16919, 16921, 16922, 16923, 16926, 16927, 16928, 16930, 16931, 16932, 16933, 16934, 16935, 16936, 16937, 16939, 16940, 16941, 16942, 16943, 16944, 16945, 16946, 16947, 16948, 16949, 16950, 16951, 16952, 16953, 16954, 16955, 16956, 16957, 16960, 16961, 16962, 16963, 16964, 16965, 16966, 16967, 16968, 16969, 16971, 16972, 16973, 16975, 16976, 16977, 16978, 16979, 16981, 16982, 16984, 16986, 16987, 16988, 16989, 16991, 16992, 16993, 16994, 16995, 16996, 16997, 16998, 16999, 17000, 17001, 17002, 17003, 17004, 17005, 17006, 17007, 17008, 17009, 17010, 17012, 17013, 17014, 17015, 17016, 17017, 17018, 17019, 17021, 17023, 17024, 17025, 17027, 17028, 17029, 17030, 17031, 17032, 17034, 17035, 17036, 17037, 17038, 17039, 17041, 17042, 17046, 17048, 17049, 17050, 17051, 17052, 17053, 17055, 17056, 17057, 17058, 17059, 17060, 17062, 17063, 17064, 17065, 17067, 17068, 17069, 17070, 17071, 17072, 17075, 17076, 17077, 17078, 17079, 17080, 17081, 17082, 17083, 17084, 17086, 17087, 17088, 17089, 17090, 17091, 17092, 17093, 17094, 17095, 17097, 17098, 17100, 17101, 17104, 17105, 17107, 17108, 17109, 17110, 17111, 17114, 17116, 17117, 17118, 17119, 17121, 17123, 17124, 17126, 17127, 17128). About 600 are merged PRs, of which 314 are release-branch backports. Roughly 250 merged PRs and 60 issues were read closely; the rest (CI/flake/test-helper refactors, dependency bumps, release bookkeeping, website/agent-tooling, 221 open items) were triaged by title, labels and description.
 
 **Created**: none (depth added to existing pages).
 
 **Updated: core scheduling**
-- `fair-sharing.md`: new section on pr-13307. The preemptor's within-nominal claim is now evaluated at the AlmostLCA with each target, so a Cohort's own nominal quota counts. The pr-17034 text is marked superseded and shipped in v0.20.3/v0.19.10.
-- `preemption.md`: pr-13307 bullet; pr-17746 preemption log-level and message changes; release attribution.
-- `borrowing-and-lending.md`, `cohort.md`: what pr-13307 means for a Cohort's nominal quota as a preemption claim.
-- `scheduler-internals.md`: the issue-16486 gap is replaced by the pr-17195 `UnrecordableResourceUsage` mechanism. Also:
-  - pr-17161 `replacementFor` hash key; pr-16662 cross-reference.
-  - pr-17746 logging summary.
-  - TAS cross-references.
-  - `LogLevelForSchedulerMainLoop` exists on release branches only.
-- `debugging-guide.md`: full list of pr-17746 level, message and key changes; pr-17782 `prev*`→`previous*` key renames; a "fixed in v0.20.3 / v0.19.10" table; a refreshed pending table.
-- `metrics.md`: pr-14577 Workload custom labels on `kueue_admitted_workloads_total` / `kueue_admission_wait_time_seconds` (main). pr-17856 late-admission-report bug and the invariant that only the cache writes the custom-label store.
-- `configurable-preemptions.md`: new `PreemptionConfigPriorityClassSelector` section (pr-16684/pr-17019): API fields, `In`/`NotIn` semantics, filter code, YAML. The KEP text and the API disagree on field placement; the page notes this.
-- `unadmitted-workloads-observability.md`, `admission.md`: `UnrecordableResourceUsage` reason and severity order; `DRAResourcesUnresolved` Warning event (pr-16857).
-- `workload.md`: `resourceUsage` semantics after pr-17195; DRA event; `PodSetsCounts` invariants (pr-17573/17727/17810).
-- `cache-architecture.md`: the cache owns Workload entries in the custom-label store (pr-17856); release attribution.
-- `cluster-queue.md`, `workload-priority.md`: release attribution. `cluster-queue.md` also gets the CapacityProvider `observedGeneration` note.
+- `fair-sharing.md` — final-target verification (pr-16343, gate `FairSharingVerifyFinalTargets`, Beta/on; v0.20.1, v0.19.8) fixes the "own-workload" preemption loop (issue-14543), with its "own-only" limitation. Candidate pruning to the contested flavor-resources (pr-16738; issues 16665, 16666). Weighted-share edge-case table (pr-16487, pr-16488, pr-16528) and NaN metric semantics (pr-16581, pr-17057). Lendable capacity precomputed per Cohort (#15955).
+- `preemption.md` — `GetPreemptionStrategyIterator`/`GetTargetsWithStrategy` with a `verify` hook (pr-16537); `preemption/common` renamed to `preemption/policy` (pr-16619); the borrowing-CQ limitation marked fixed (#16060); the `PreemptionGated` reason and dropped-status fix (pr-16627).
+- `scheduler-internals.md` — `FlavorScanState` (pr-13956, pr-15432, pr-16766, pr-17069; gate `FlavorFungibilityPreserveScanProgress`). Zero-count PodSet retry (pr-16466). PodSet groups keyed by name (pr-16658). `isPreferred` ordering (pr-13616). Exact request arithmetic (pr-16479, pr-16492, pr-16527, pr-16672, pr-16682, pr-14520). AFS penalty gating (pr-13844). The `resourceUsage` MaxInt64 known gap (issue-16486).
+- `admission-fair-sharing.md`, `local-queue.md` — entry-penalty leak and gating fixes (pr-12786, pr-13844), sub-milli usage (pr-13621, rounds down), zero/negative LocalQueue weight (pr-13481), lookup-error ordering fallback (pr-13433).
+- `cohort.md`, `cluster-queue.md`, `cache-architecture.md`, `borrowing-and-lending.md` — Cohort cycles surfaced as `CohortCycleDetected` and synced to the queue manager (pr-16438); effective quotas on ClusterQueues and Cohorts (pr-15040, pr-15107); exact requests; per-flavor-resource borrowing judgement.
+- `admission.md`, `workload.md`, `resource-flavor.md` — `quotaReleaseStrategy` revert; new cannot-admit reasons; `PerPodRequests`; `podSetUpdates` location correction; flavor in-place update rules (pr-13622).
+- `configurable-preemptions.md` — build errors stop evaluation (pr-16374), overlapping-TAS-flavor candidates (pr-16695), typed references (pr-16598), evaluator cleanup (pr-17091).
+- `dynamic-quota-orchestration.md` — PR stack history (pr-15199, pr-15283, pr-15286, pr-16349), `EffectiveResourceGroups` callers, 128-flavor-limit correction (issue-16356).
 
-**Updated: TAS / WAS**
-- `topology-aware-scheduling.md`:
-  - Default `pod-index-offset` for grouped Kubeflow v1/MPIJob/TrainJob (pr-17689, pr-17862).
-  - `runLauncherAsWorker` MPIJob regression fix and new webhook rule (pr-17640).
-  - New section "Which PodSet failure is reported" (pr-17579, pr-17398).
-  - Elastic predecessor usage removed once, with the `released` set moved to `ClusterQueueSnapshot` (pr-17460).
-  - Shipped v0.20 topology-spreading semantics (pr-16578), correcting the earlier "rejected" claim.
-  - Brief WAS additions marked Alpha `SchedulerLibraryDeepIntegration`.
-  - Release attribution.
-- `gang-scheduling.md`: WAS virtual PodGroup/CompositePodGroup tree replaces the single Workload-wide virtual gang (Alpha).
-
-**Updated: elastic / PodsReady / DRA / DQO / Ray**
-- `elastic-jobs.md`:
-  - Shrinking-PodSet quota is credited first during slice replacement (pr-16662, shipped).
-  - PodsReady stays on the admitted slice during a pending scale-up (pr-17643, pr-16754).
-  - Replacement slices get their own equivalence-hash class (pr-17161); issue-14230 gap closed.
-  - Shared slice lookup (pr-17690).
-- `wait-for-pods-ready.md`: where `reconcilePodsReadyCondition` writes the condition (pr-17610); elastic-slice PodsReady rules; behaviour with `WorkloadLevelWaitForPodsReady` off (pr-17451).
-- `integration-rayjob.md`: `RayClusterHeadPodReady` (Beta/on on main for 0.21, Alpha/off on 0.20/0.19; needs KubeRay ≥ 1.3.0) with a per-branch table (pr-17591).
-- `dra.md`: CEL availability uses only complete, latest-generation pools (pr-17649, issue-14573); DeviceClass events reach LimitRange-defaulted requests (pr-17803); `DRAResourcesUnresolved` Warning event (pr-16857).
-- `dynamic-quota-orchestration.md`: per-flavor aggregated-resource limit fails discovery (pr-17698); stale CapacityProvider generations rejected via the `ObservedGeneration` contract (pr-17523).
-- `workload-resource-adjustment.md`: DeviceClass changes with LimitRange defaults (pr-17803); release attribution.
+**Updated: TAS / DRA / elastic**
+- `topology-aware-scheduling.md` — `SchedulerLibraryDeepIntegration` (Alpha, main only) and the four TAS modes; `SchedulerLibraryIntegration` now depends on `TopologyAwareScheduling`. Also:
+  - NodePorts/hostPort in the simulator (pr-13555); mutable flavor tolerations.
+  - Overlapping-flavor preemption candidates (pr-16695); spreading ban reporting (pr-16421); `sliceCount [4]int32` (pr-16350).
+  - Slice-size/`subGroupCount` validation (pr-12728, pr-13108); slicing alongside grouping (pr-15111).
+  - Non-adjacent group fixes (pr-16658, pr-17052); cross-PodSet device counting (pr-16625).
+  - Elastic leader fixes (pr-16740, pr-16776, pr-14446).
+  - Second-pass hardening (pr-16462, pr-16468, `OutdatedScheduleCycle` fencing).
+  - Ungater ignores Pods outside the current assignment (pr-16788).
+- `elastic-jobs.md` — within-cycle slice accounting, shrunken-minimum cap (pr-16371), `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` (pr-16400), ProvisioningRequest annotations (pr-16514), `workloadslicing.Manager` (pr-16780), MultiKueue replaced-slice finishing (pr-16473), metric registration (pr-16743), field-selector fix (pr-15365).
+- `dra.md` — **Correction**: CEL selectors, AdminAccess and constraints are accepted, not rejected. AdminAccess requests are charged nothing (pr-13642). `firstAvailable` under `KueueDRAIntegrationPrioritizedList` with its strict same-resource contract (issue-13599 marked historical).
+- `resource-transformer.md` (issue-14007, `multiplyBy` gotchas), `provisioning-request.md`, `admission-check.md` (`podSetUpdates` lives in `status.admissionChecks[]`), `workload-resource-adjustment.md` (per-Pod partial-admission scaling; corrected to say `Requests` are now exact), `gang-scheduling.md`.
 
 **Updated: integrations / MultiKueue**
-- `multikueue.md`: four additions:
-  - Resync after a worker watch reconnects (pr-16175 on main, pr-17845 on 0.20), replacing the old "reconnect does not relist" note.
-  - Shared remote LWS cleanup (pr-16612).
-  - `MultiKueueLocalStatusResetter` manager Pod status reset after requeue (pr-17420).
-  - batch/Job `status.failed` clamp (pr-17059).
-- `integration-batchjob.md`: `mergeJobStatus` clamps `failed` to max(local, remote) (pr-17059; v0.20.3/v0.19.10).
-- `integration-leaderworkerset.md`: new MultiKueue section: adapter interfaces, shared remote LWS kept until its last group leaves, scale-down only shrinks remote replicas.
-- `integration-plain-pod.md`: MultiKueue `SyncJob` status copy, `ResetLocalStatus` / `hasRemoteStatus` rules, why pod groups are excluded.
-- `job-framework-interface.md`:
-  - Table of optional MultiKueue adapter interfaces.
-  - The job is requeued when its Namespace is missing from the cache (pr-16982 root cause of the PaddleJob timeout).
-  - Action-required signature change `PodsReady(ctx, c, ...PodsReadyOption)` with `WithWorkload`/`PodsReadyWorkload` (pr-16754, coordinator).
-- `manage-jobs-selectively.md`: `ManagedJobsNamespaceSelectorAlwaysRespected` is GA and locked on since v0.19.0; Namespace cache-miss retry.
-- `integration-trainjob.md`: dry-run Workload uses `generateName` (pr-17563). Grouped-template `pod-index-offset: "0"` default in `ReplicatedJobPatch` (pr-17862).
-- `integration-kubeflow.md`: the PaddleJob flake's root cause is in the shared framework. Offset defaults for grouped Kubeflow v1/MPIJob and the `runLauncherAsWorker` webhook rule (pr-17689, pr-17640).
-- `integration-spark.md`: fixed PodSet order and length check (pr-17382, refactor only).
-- `integration-statefulset.md`, `integrations.md`: release attribution for v0.20.3/v0.19.10; list of fixes merged 2026-10-21 to 2026-10-27.
-- `multikueue-orchestrated-preemption.md`: `syncPreemptionGateStates` renamed `removeOrphanedPreemptionGateStates` (pr-17343; coordinator).
-
-**Updated: tooling / security / release / testing**
-- `kueuectl.md`: new section on pass-through commands: `kubectl` re-exec and the alias table with `cohort`/`co` and `topology`/`topo` (pr-17708, main only). Aliases need CRD `shortNames`.
-- `dashboard.md`: secondary informers gated on `watch` (pr-17207); `--listen`/`--log-level` flags (pr-16522); NetworkPolicy port coupling; owner-reference and flavor fixes; reviewer scope.
-- `security.md`: corpus is now 803 files; counts recomputed; 2026-10-28 wave section; NetworkPolicy wording corrected.
-- `security-authn-authz.md`: opt-in NetworkPolicies (pr-14142: ports, Helm derivation, ingress-only rationale); long-lived WebSocket session re-checks.
-- `security-code-patterns.md`, `security-best-practices.md`, `security-information-disclosure.md`, `security-injection-and-input-validation.md`: new patterns and checklist items from the 8 CVEs.
-- `security-supply-chain.md`: Dependabot `pull_request_target`→`pull_request` and its remaining guards; SLSA still open; `network-policies.yaml` release artifact.
-- `release-process.md`:
-  - v0.20.3/v0.19.10 rows; the pending list reconciled with the CHANGELOGs.
-  - Cherry-pick script behaviour (pr-17200/17577/17607). The script uses `git commit-tree` and `cherry-pick --no-commit`, not `merge --squash` as the PR text says.
-  - `/set-release-note` parsing; dry runs don't touch the release issue; release-branch README links.
-  - Kubernetes 1.34 dropped (pr-17807).
-- `feature-gates.md`: `RayClusterHeadPodReady` added; `FairSharingPreemptWithinNominal` semantics updated (pr-13307); `LogLevelForSchedulerMainLoop` corrected to release branches only; `PreemptionConfigPriorityClassSelector` is an API type under `ConfigurablePreemptions`, not a gate; stage table checked at kueue@966f00d21.
-- `testing.md`, `testing-e2e.md`, `testing-integration.md`:
-  - Helm built only for the e2e targets that use it (pr-17882); background e2e compile (pr-17822).
-  - `e2e-timing` per-step logs and the `errexit` gotcha (pr-17704); NetworkPolicy e2e suite; upstream secretreader image (pr-17686).
-  - Webhook wait / teardown order; four flake-avoidance rules; verify-workflow changes.
-- `kueue-overview.md`: supported Kubernetes 1.35+; new landing README; uninstall order (delete Kueue objects before uninstalling, pr-17766).
-- `reviewers.md`, `reviewer-mbobrovskyi.md`: kannon92 added as dependency-approver; scoped KueueViz reviewers; `AGENTS.md` contribution workflow (pr-17361); pr-17708 `shortNames` review.
-- `architecture.md`, `performance-and-scale.md`: v0.20.3/v0.19.10 shipping status; log-level gate on release branches.
-- `index.md`: header snapshot now kueue@966f00d21 / 803 CVEs; refreshed blurbs for configurable-preemptions, dynamic-quota-orchestration, multikueue, integration-rayjob, integration-leaderworkerset, kueuectl, security-authn-authz.
-
-**Left open (could not verify)**:
-- `FinalizeTerminatingPodGroups` stage on release-0.19: the v0.19.10 changelog says Beta/on, but the earlier page said Alpha/off. Local release-0.19 refs are too old to check; this is flagged on `feature-gates.md`.
-- pr-17688 (0.19 backport of pr-17161): its description still mentions `SchedulingHashUnknown`, which main reverted before merge. Its code was not checked.
-- Manual backports pr-17835/17839 (pr-17746), pr-17851 (pr-13307 on 0.19) and pr-17647 (pr-16612 on 0.19) were not diffed against main.
-- pr-17621's "scheduler-library#63 enables quota preemption" comes from the description only; the WAS planner still rejects `Preempt`.
-- pr-17649's "too few eligible devices → inadmissible, retried with backoff" comes from the PR description, not the code.
-- The v0.19.10 changelog cites main PRs #16630/#17346 instead of their backports (pr-17582/pr-17407).
-
-## 2026-11-24 — Ingest of data-collection 188137fab (kueue@5cccc136e): 32 CVEs, ~1,000 issues/PRs
-
-- **Date**: 2026-11-24
-- **Data-collection commit**: 188137fab57e7db9ce838502f952d77f4ec4fed0 (`[data-collection] 1068 new,519 updated items from kubernetes-sigs/kueue, kueue@5cccc136e`)
-- **Method**: only PRs whose raw file shows `State: closed (merged)` were treated as shipped behaviour. Open, draft and closed-unmerged PRs and open issues were excluded (about 139 of the new PR files). The candidate list used at the start wrongly included such PRs, and a cleanup pass removed their claims from the TAS/scheduler/DRA pages. Some claims remain explicitly marked as unmerged or unverified (e.g. `PrioritySortingWithinCohort` GA, pr-18179; elastic replacement-Pod fix, pr-18099/pr-18530).
-- **Source files analysed**: the 32 CVE files (CVE-2026-102339, -102340, -103002, -103506, -109797, -116472, -118760, -119115, -119572, -119573, -120091, -120306, -120307, -121374, -122310, -122986, -123047, -123059, -123810, -126643, -126802, -127073, -127077, -127080, -59185, -62284, -63121, -88982, -88984, -91163, -91168, -97373); issues and PRs under `raw/github/kubernetes-sigs__kueue/` as added in that commit: issue-12701 … issue-18873 (about 261 files) and pr-15406, pr-17896 … pr-18878 (about 775 files). The full file list is the task's file list for this commit (`git show --name-only 188137fa -- raw`).
-
-**Pages updated (no new pages created)**
-- `security.md`: 2026-11-24 wave section (32 CVEs by theme, none a Kueue advisory); corpus 803 → 855.
-- `security-authn-authz.md`, `security-code-patterns.md`, `security-injection-and-input-validation.md`, `security-information-disclosure.md`, `security-denial-of-service.md`, `security-supply-chain.md`, `security-best-practices.md`: new patterns, Kueue-specific checks and review checklist items from the CVEs.
-- `multikueue.md`: quota automation removed in v0.21; ClusterProfile Beta and late CRD install; reconnect resync (skipped reads, low-priority requeue); retry with no cluster connected; worker removal; pending messages; DRA CEL skip on manager; `--cascade=orphan`; Ray slice repointing.
-- `dynamic-quota-orchestration.md`: opt-in effective quota expiration; `DistributionIncomplete`; subtree handoff; local-capacity and MultiKueue capacity providers.
-- `concurrent-admission.md`: Policy removal cleanup; no Variants for finished/deleting Parents; labels not shared; no re-eviction of evicted Variants; Parent-once pending counts.
-- `topology-aware-scheduling.md`: ancestor-capacity tie-break, preferred-affinity score fixes, node-label match, cordoned-node replacement, unhealthy-node cleanup, second-pass quota, elastic topology rejections, AppWrapper equivalence, StatefulSet refresh, GA gates.
-- `dra.md`: `excludeDeviceClassNames`, CEL check skips (MultiKueue), pool eligibility, missing-DeviceClass rejection.
-- `scheduler-internals.md`, `borrowing-and-lending.md`: FlavorFungibility preemption+borrowing merge across resources (pr-18823); toleration non-mutation; usage on flavors without quota counted as borrowed.
-- `cache-architecture.md`, `queueing-strategy.md`, `cohort.md`, `cluster-queue.md`, `local-queue.md`, `metrics.md`: elastic slice charged once, assumed-Workload deletion, Namespace-lookup retry, cohort notification rules, terminating-ClusterQueue and LocalQueue metric lifecycle, creation-latency histogram.
-- `preemption.md`, `fair-sharing.md`, `admission-fair-sharing.md`, `configurable-preemptions.md`: boost re-evaluation, second-pass quota, per-ClusterQueue entry iteration, timed requeue and requeue on PreemptionConfig change (pr-19011).
-- `resource-flavor.md`, `workload-priority.md`, `workload-resource-adjustment.md`, `admission.md`: flavor `nodeLabels` match rule, atomic queue+priority update, `WorkloadPriorityClassWatchesWorkloads`, LimitRange pod-max check, evict-before-backoff, deleted-Workload handling.
-- `integration-batchjob.md`, `integration-plain-pod.md`, `integration-leaderworkerset.md`, `integration-statefulset.md`, `integration-spark.md`, `integration-rayjob.md`, `integration-appwrapper.md`, `integration-argo-workflow.md`, `integration-trainjob.md`, `integrations.md`, `job-framework-interface.md`: AlreadyExists race, int32 label bound, stale Pod requests, LWS container mutation and `groupIdentity: Hash` rejection, StatefulSet name fallback gate, elastic Spark/Ray fixes, `ReconcileGenericJob` split, v0.21 roll-up.
-- `elastic-jobs.md`, `wait-for-pods-ready.md`, `provisioning-request.md`, `failure-recovery.md`, `workload-max-execution-time.md`, `admission-check.md`, `webhooks.md`, `workload.md`, `manage-jobs-selectively.md`: slice charging, optional `timeoutSeconds`, ProvisioningRequest container handling, grace-period unit fix, unique `podSetUpdates`, `Evict` nil-admission fix, removal of `ManagedJobsNamespaceSelectorAlwaysRespected`.
-- `feature-gates.md`: 2026-11 batch of GA/removed/Beta/new gates and release-branch-only gates.
-- `release-process.md`, `architecture.md`, `api-versions.md`: v0.19.11–13 and v0.20.4–6 rows, fix-to-patch-release table, release automation, `/convert` fix.
-- `kueuectl.md`, `dashboard.md`, `testing.md`, `testing-integration.md`, `reviewers.md`, `reviewer-mbobrovskyi.md`: annotation-scan warning, KueueViz disclosure fix, `ginkgo.Ordered` removal and `StartManagerForSpec`, reviewer self-nominations, PR-evidence skills.
-- `index.md`: snapshot header (2026-11-24, 855 CVEs), feature-gates blurb.
-
-**Left open / unverified**: gate stages for `PartialPreemption` and `KueueDRAExcludeDeviceClasses` come from release notes only; `/convert` fix on release-0.19 not checked; LimitRange `maxLimitRequestRatio` (issue-18800) has no fix; the `PreemptionConfig` preemptor-hash-field set (pr-18492) is not merged.
-
-## 2026-11-24 — Ingest of data-collection 864538906803cee5ad05183d8917c495b4afafd8 (kueue@243782aff): 20 CVEs, ~670 issues/PRs
-
-- **Date**: 2026-11-24
-- **Data-collection commit**: 864538906803cee5ad05183d8917c495b4afafd8 (`[data-collection] 692 new,628 updated items from kubernetes-sigs/kueue, kueue@243782aff`)
-- **Method**: of the 692 new files, 20 are CVEs, 446 are merged PRs and 39 are closed-completed issues; 74 open issues, 96 open PRs and 17 closed-unmerged PRs were excluded. About 300 of the merged PRs are release-branch cherry-picks, test-table refactors (`Use maps for test cases`, `Remove redundant ... gate enabling`), logging-policy alignment, dependency bumps, release prep or CI/flake fixes; they were skimmed by title and not used. Many substantive fixes (kueuectl flags, importer, status guard, MultiKueue removal cleanup, LimitRange `max`) were already in the wiki from the previous ingest, so only the genuinely new details were added. Alpha/unreleased work (PreemptionLimit CRD and gate, time-based preemption filters API, `spec.priorityBoost`, WAS planner routing, CapacityBufferConfig backoff validation, PartialPreemption internals) was left out except for a short flagged note on partial preemption in [[integration-spark]].
-- **Source files analysed**: the 692 new files of that commit (`git show --name-only --diff-filter=A 86453890 -- raw`). Files read in full or by description: CVE files (all 20); pr-15237, 15484, 15490, 15565, 15299, 15336, 15433, 15514, 15248, 15348, 18895, 18921, 18931, 18949, 18959, 18977, 18984, 18997, 19001, 19011, 19014, 19026, 19048-19055, 19063, 19078, 19088, 19158, 19167, 19169, 19172, 19173, 19177, 19208, 19224, 19249, 19250, 19251, 19254, 19259, 19270, 19275, 19296, 19306, 19321, 19338, 19370, 19393, 19394, 19412; issue-14611, 14991, 15171, 18938, 18996, 19161, 19324, 19516. Full list: 692 files, `raw/cve/CVE-2026-100975` … `CVE-2026-97187`, issue-13416 … issue-19524, pr-15237 … pr-19523.
-
-**Pages updated (no new pages created)**
-- `dra.md`: new section on the CEL device check (backtracking search with 1,000,000-visit limit, `allowMultipleAllocations` input, `allocationMode: All` needs a match, `KueueDRAIntegrationPrioritizedList` Beta with its `KueueDRAIntegration` dependency), duplicate counter/capacity sources, DeviceClass create/delete requeue.
-- `feature-gates.md`: `KueueDRAIntegrationPrioritizedList` Beta/on in v0.21; new `AnnotationKeysToCopy` row (Beta/on).
-- `job-framework-interface.md`: `integrations.annotationKeysToCopy` semantics; `ApplyDefaultForSuspend` / `ApplyDefaultForManagedBy` respect `managedJobsNamespaceSelector`.
-- `elastic-jobs.md`, `integration-spark.md`: pending scale-up slice follows scale-down below `minCount`; Spark first slice all-or-nothing; flagged Alpha partial-preemption note (Spark, Ray).
-- `workload-resource-adjustment.md`: `maxLimitRequestRatio` now validated (replaces the "gap" note).
-- `scheduler-internals.md`: earliest `retryAt` preserved across assignment recomputation.
-- `metrics.md`: LocalQueue pending metrics with a missing ClusterQueue; LocalQueue gauge resync on combined label and `stopPolicy` update.
-- `importer.md`: flavor chosen by fit (nodeLabels, affinity, taints).
-- `multikueue.md`: JAXJob prebuilt-Workload allowlist.
-- `cluster-queue.md`: status-update guard fix (no writes when unchanged).
-- `architecture.md`: Helm `NOTES.txt` and `kueue.managerConfigSource`.
-- `dashboard.md`: LocalQueues without reservation data stay visible.
-- `release-process.md`: v0.20.7 and v0.19.14 rows.
-- `security.md`: second 2026-11-24 CVE wave (20 entries), corpus 855 → 875, severity recount.
-- `index.md`: CVE count, DRA blurb.
-
-**Left open / unverified**: the multikueue-Secret namespace rule in the new security section is not checked against code; `PartialPreemption` and PreemptionLimit remain Alpha/unreleased; the v0.19.14 row's "as far as release-0.19 has the code" is inferred from the cherry-pick PRs, not from CHANGELOG-0.19 line by line; DRA issue-19258 (search ignores other requests' device needs) is open.
-
-## 2026-12-01 — Ingest of data-collection 357f08c85a56f3e8be2c02abca03973c23393047 (kueue@b75cd1fef): 1 CVE, 30 issues, 110 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: 357f08c85a56f3e8be2c02abca03973c23393047 (`[data-collection] 141 new,144 updated items from kubernetes-sigs/kueue, kueue@b75cd1fef`)
-- **Method**: PR states were read from each file's metadata. Of the merged PRs, about 80 are `Use maps for test cases` refactors and their release-branch cherry-picks, dependency bumps, flake fixes, reviewer self-nominations, CI/doc tooling (kueuectl-docs `--cache-dir`, pr-19619) or test-only changes (pr-19569 aside from its note in [[multikueue]]); they were skimmed by title. Unreleased work was left out: the CapacityBuffer admission check (pr-19550, 19557, 19570; in v0.21.0-rc.2 only), the PreemptionLimit family (pr-19548, 19635, 19644, 19660; issues 19530, 19531, 19541), the elastic TrainJob request (issue-19554) and the MultiKueue cordon proposal (issue-19573/19574). Open issues were not used as shipped behaviour (issue-19537 Pod loss on MultiKueue, issue-19636/19638 kueuectl validation, issue-19639 TAS priority-aware domain selection).
-- **Source files analysed**: all files in the list of the task, i.e. `raw/cve/CVE-2026-136451.md`, issue-15420, 15452, 19530-19532, 19535, 19537, 19541, 19544-19547, 19549, 19552, 19554, 19563, 19564, 19571-19574, 19593, 19606, 19608, 19616, 19636-19639, and pr-19187, pr-19525 … pr-19661 (the exact list given in the task). Read in full or by description: CVE-2026-136451; pr-19187, 19526, 19533, 19539, 19550, 19551, 19557, 19562, 19567, 19569, 19570, 19619, 19620, 19633, 19634, 19658, 19661; issue-19532, 19537, 19552, 19571, 19573, 19636, 19638.
-
-**Pages updated (no new pages created)**
-- `metrics.md`: `kueue_admitted_active_workloads` rebuild now clears and refills under the cache lock with a per-ClusterQueue mutex (pr-19533).
-- `debugging-guide.md`: four new symptom rows (gauge drift, TAS node-failure eviction panic, 403 on `/finalizers`, ownerless evicted Workload).
-- `multikueue.md`: kubeconfig load failure after restart now leaves the worker tracked as disconnected (pr-19539); elastic-job prebuilt-slice race and backports, leak check for unadopted slices (pr-19551/19555/19569, issue-19571).
-- `integration-spark.md`, `provisioning-request.md`: manager RBAC for `sparkapplications/finalizers` and `provisioningrequests/finalizers` under `OwnerReferencesPermissionEnforcement` (pr-19562, pr-19633).
-- `fair-sharing.md`: equal-share sibling Cohort tie-break by candidate ordering (pr-19658); flagged Alpha `FairSharingPreemptWithinClusterQueueFallback` on release-0.20 (pr-19567).
-- `dra.md`: per-node Pod counting and unbound-Pod device holds under `KueueDRADeviceFeasibility` (pr-19620, pr-19634).
-- `topology-aware-scheduling.md`: node-failure eviction with custom metric labels (pr-19187).
-- `workload.md`: ownerless evicted unadmitted Workloads release quota (pr-19661).
-- `security.md`: CVE-2026-136451 (Keycloak Operator secret-derived hashes), corpus 875 → 876, Medium 321 → 322.
-- `index.md`: snapshot header, CVE count, fair-sharing blurb.
-
-**Left open / unverified**: main-branch stage of `FairSharingPreemptWithinClusterQueueFallback` (only the release-0.20 Alpha pick was read); pr-19661 was read from its description and AI summary, not the diff; the `SkipChildJobSuspension` child-job race (issue-19571/19572) is closed but no fix PR is in this batch.
-
-## 2026-12-01 — Ingest of data-collection 6e8525385dc304a93671637e82119611ee4d23d4: 4 issues, 21 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: 6e8525385dc304a93671637e82119611ee4d23d4
-- **Method**: Of 25 files, most are cherry-picks of test refactors (`Use maps for test cases`, `Reduce scheduler unit test overhead`), CI-skill PRs (pr-19662, 19674, 19675), a closed WIP scheduler-library bump (pr-19676), KEP-only edits (pr-19672, 19677), a logging cleanup issue (issue-19666), a flake (issue-19681, pr-19663) and a website docs cherry-pick (pr-19678, diff not in the file). These were skimmed by title and excluded. pr-19664 repeats the MultiKueue leak check already recorded in [[multikueue]] (pr-19569). Open issues 19669 (elastic SparkApplication resource edit over-commits the ClusterQueue) and 19670 (`maximumExecutionTimeSeconds` restarts at each slice replacement) and open pr-19685 (stop elastic jobs on pod-template change) were not used as shipped behaviour.
-- **Source files analysed**: issue-19666, 19669, 19670, 19681; pr-19662 … 19665, 19667, 19668, 19671 … 19680, 19682 … 19686 (all `raw/github/kubernetes-sigs__kueue/`). Read in detail: pr-19665, 19667, 19668, 19673, 19686, and the originals pr-18838 and pr-18982 they backport or cite; the rest by metadata/title.
-
-**Pages updated (no new pages created)**
-- `admission-fair-sharing.md`: new section on sorting fair-preemption candidates by ClusterQueue before `CandidatesOrdering` (non-strict-weak ordering across ClusterQueues; pr-18838, backport pr-19665); classical preemption deliberately unchanged.
-- `topology-aware-scheduling.md`: `pod-index-offset` is now resolved in shared `ReadRanksForLabels`, fixing negative ranks and silent name-order fallback in `ElasticJobUngater` (pr-18982, backports pr-19667/0.19, pr-19668/0.20).
-- `configurable-preemptions.md`: new `timeConstraints` section (Alpha, v0.21 development): `execution` vs `sinceCreation` semantics, AND rules, cumulative-execution gotcha, cross-queue protection gotcha (pr-19673, docs pr-19686).
-- `index.md`: blurbs for the three pages above.
-
-**Left open / unverified**: pr-19686's `PreemptionLimit` text was not ingested (runtime wiring unmerged when it was written); the `timeConstraints` field names come from the docs PR and the filter PR description, not from the Go types; the release in which pr-19667/19668 ship is not confirmed.
-
-## 2026-12-01 — Ingest of data-collection 43d48c06fb653173fd42a8a43bec58cb03cdadd4: 5 CVEs, 35 issues, 140 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: 43d48c06fb653173fd42a8a43bec58cb03cdadd4
-- **Method**: PR and issue states were read from each file's metadata. About 90 of the PRs are `Use maps for test cases` refactors, release-branch cherry-picks of them, test-gate cleanups, reviewer-skill and CI/Prow/CodeRabbit PRs, dependency bumps, release-prep PRs (`Prepare release v0.20.8`/`v0.19.15`, issue-19796), KEP/docs-only PRs, logging cleanup (pr-19778) and flakes. They were skimmed by title and excluded. Open PRs (19708, 19709, 19741, 19758, 19788, 19805, 19828, 19831, 19834, 19838, 19856, 19857, 19687, 19689) and open issues were not used as shipped behaviour, except that selected open bugs are recorded as labelled **known gaps** (issue-19773/19770, 19721, 19763, 19800, 19855 read in part; issue-19794 and 19799 from title and first lines only). The five CVEs are ecosystem advisories, none for Kueue.
-- **Source files analysed**: the 5 CVE files (CVE-2026-135150, 137480, 137566, 137573, 64845); issue-19693 … 19858 and pr-19687 … 19861 as listed in the task, all under `raw/github/kubernetes-sigs__kueue/`. Read for their description and release notes: pr-19694, 19695, 19702, 19703, 19710, 19711, 19712, 19729, 19738, 19756, 19762, 19777, 19787, 19801, 19803, 19806, 19816-19820, 19824, 19829, 19842, 19846, 19848, 19860, 19697, 19699; issue-19706, 19721, 19728, 19737, 19757, 19763, 19770, 19773, 19774, 19800, 19839. Diffs were not read.
-
-**Pages updated (no new pages created)**
-- `dra.md`: new section on `KueueDRADeviceFeasibility` follow-ups (preemption gives devices back, moved-PodSet devices, out-of-order Pod/claim counting, UID matching, per-snapshot count cache, per-resource extended-resource decisions); two older bullets marked superseded.
-- `configurable-preemptions.md`: `PreemptionLimit` controller, evaluator/`Preemptor` and scheduler wiring (Alpha `ConfigurablePreemptionLimits`), fail-closed behaviour, leader-only gap.
-- `preemption.md`: a target deleted while being evicted counts as preempted (pr-19268, picks pr-19801/19802).
-- `topology-aware-scheduling.md`: `TASReplaceNodeDueToNotReadyOverFixedTime` removed; NotReady node is failed immediately without `TASReplaceNodeOnPodTermination` (supersedes the 30 s statement from pr-18746); 30 s heuristic clarification.
-- `feature-gates.md`: removal of `TASReplaceNodeDueToNotReadyOverFixedTime` (table row and section).
-- `provisioning-request.md`: default-aware `CompareProvisioningPodTemplates`; PodTemplate ownership transfer made cache-safe and PodTemplates watched (pr-19803).
-- `importer.md`: `pods/finalizers` RBAC under `OwnerReferencesPermissionEnforcement`; UID/queue revalidation after update conflicts.
-- `multikueue.md`: no nomination while a Workload is `Evicted=True` (pr-19738); two open known gaps (rejected-check churn, shared remote Job on slice deletion).
-- `concurrent-admission.md`: queue-move fix (pr-19070) and `RetainFirstAdmission` migration fix (pr-19860); open PodsReady gap.
-- `cohort.md`: requeue when a borrowing member leaves (pr-18834, picks pr-19824/19826).
-- `metrics.md`: gauge resync for relabeled terminating ClusterQueues (pr-18770, picks pr-19820/19854); related refactors.
-- `admission-fair-sharing.md`: usage sampling continues while the ClusterQueue is inactive (pr-19307, picks pr-19697/19698).
-- `kueuectl.md`: `delete workload` confirmation keeps input order, no blank lines (pr-19848).
-- `security.md`: five ecosystem CVEs, corpus 876 → 881 (High 327 → 330, Medium 322 → 323, Unknown 68 → 69).
-- `index.md`: CVE count and updated blurbs for the pages above.
-
-**Left open / unverified**: the originals pr-19070, 18834, 18770, 19268, 19307 and 19302 were described from their release-branch cherry-picks, not read; issue-19706 (MultiKueue `managedBy` not set for a Job created while its LocalQueue is held) was closed on 2026-12-01 but its fix PR is not in this batch, so it is not recorded as shipped; the release carrying pr-19806/19818 is assumed to be v0.21 (main) and not confirmed; the `PreemptionLimit` API field names were not recorded because only controller and scheduler PRs were read.
-
-## 2026-12-01 — Ingest of data-collection 1e4322c2a0ec84496be7281368c0b4ac9fe54c5c: 39 issues, 76 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: 1e4322c2a0ec84496be7281368c0b4ac9fe54c5c
-- **Method**: state (open / merged) was read from each file's metadata. Only merged PRs with a user-facing release note, plus closed issues they fix, were used as shipped behaviour. About 85% of the batch was excluded: open PRs and issues (including open bug reports such as issue-19953/19954 partial preemption, 19971, 19933/19934, 19935/19936, 19937/19938, 19944/19945, 19946/19947, 19931/19932, 19907/19909, 19884/19885, 19970, 19972), test, flake, lint, Helm and CI PRs, refactors ("Simplify ...", "Split ... into helpers"), KEP/docs PRs, reviewer nominations, release-checklist mechanics, release-branch cherry-picks of fixes already recorded, and Alpha-only work (pr-19877 `scheduling-assignment-planner` annotation under `SchedulerLibraryDeepIntegration`; pr-19867/19870/19929/19927 `PreemptionLimit`).
-- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-15525, 19862, 19863, 19873, 19875, 19876, 19883, 19884, 19886, 19893, 19895, 19900, 19902, 19905, 19907, 19914, 19917, 19918, 19920, 19923, 19924, 19925, 19931, 19933, 19935, 19937, 19939, 19942, 19944, 19946, 19948, 19953, 19955, 19962, 19970, 19971, 19972, 19973; pr-19864 through pr-19969 and pr-19974 as listed in the task (all 76 PRs). Read in full: pr-19940, 19943, 19963, 19965, 19957, 19890; issue-19962, issue-19873 (changelog). pr-19877 read for its description. The rest were classified from title, state and labels only. Diffs were not read.
-
-**Pages updated (no new pages created)**
-- `scheduler-internals.md`: the scheduling hash now includes the resolved TAS spreading selector, namespace and PodSet group; failure scenario and the rule that any placement-relevant input must be hashed (pr-19963, issue-19962).
-- `topology-aware-scheduling.md`: cross-reference bullet for the spreading / `SchedulingEquivalenceHashing` interaction.
-- `admission-check.md`: `SetDeactivationTarget` truncates its message to the 32768-byte CRD limit; an over-long rejected-check message used to leave the Workload active and holding quota (pr-19940, issue-19939).
-- `kueuectl.md`: new `--for` format validation section (empty type or name rejected; one shared error for `list workload` and `list pods`; picks to 0.20 / 0.19) (pr-19943, issue-19942).
-- `wait-for-pods-ready.md`, `feature-gates.md`: `DisableWaitForPodsReady` deprecation announced in 0.21, removal moved from 0.21 to 0.23 (pr-19965, ACTION REQUIRED).
-- `release-process.md`: v0.19.16 (2026-11-30) row (issue-19873).
-- `index.md`: blurbs for the pages above.
-
-**Left open / unverified**: the v0.19.15 and v0.20.8 changelogs are not in the wiki, so those release rows are missing; the release carrying pr-19940 and pr-19963 on main is assumed to be v0.21 and not confirmed (pr-19943 is confirmed in v0.19.16); the `DeactivationTarget` UTF-8 truncation follow-up (#20013) was not in this batch; open bugs listed under Method were not recorded as shipped behaviour.
-
-## 2026-12-01 — Ingest of data-collection 21784fb8b4984b76185af80a627a646eba91ffac: 8 issues, 45 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: 21784fb8b4984b76185af80a627a646eba91ffac
-- **Method**: state (open / merged) and labels were read from each file's metadata. Read in full: pr-20013, issue-20010, pr-20023, pr-20015, pr-19978 (description), pr-19988 to pr-19992. Everything else was classified from title, state and labels. Diffs were not read. About 85% of the batch was excluded: release-prep and "Update main with the latest ..." PRs, dependency bumps (pr-19975/19976/19977), test refactors and feature-gate cleanup in tests (pr-19983, 19993, 19996, 19998, 20017, 20018, 20022, 20027 to 20030), release-automation and OWNERS changes (pr-19987, 20000, 20002, 20008, 20011, 20012; issue-19986, 19994, 19999, 20001, 20007), open or unmerged items (pr-19997, 20006 partial preemption with TAS, 20009 closed unmerged, 20005 closed unmerged; issue-20004 partial-preemption feature request, issue-20014 Spark cleanup), and website copies of docs fixes (pr-19985, 19995, 20019, 20020, 20021).
-- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-19986, issue-19994, issue-19999, issue-20001, issue-20004, issue-20007, issue-20010, issue-20014; pr-19975, pr-19976, pr-19977, pr-19978, pr-19979, pr-19980, pr-19981, pr-19982, pr-19983, pr-19984, pr-19985, pr-19987, pr-19988, pr-19989, pr-19990, pr-19991, pr-19992, pr-19993, pr-19995, pr-19996, pr-19997, pr-19998, pr-20000, pr-20002, pr-20003, pr-20005, pr-20006, pr-20008, pr-20009, pr-20011, pr-20012, pr-20013, pr-20015, pr-20016, pr-20017, pr-20018, pr-20019, pr-20020, pr-20021, pr-20022, pr-20023, pr-20024, pr-20025, pr-20026, pr-20027, pr-20028, pr-20029, pr-20030.
-
-**Pages updated (no new pages created)**
-- `admission-check.md`: `truncateMessage` now cuts at a rune boundary, so truncated condition (32768 B) and event (1024 B) messages stay valid UTF-8; cherry-pick map for the `DeactivationTarget` and UTF-8 fixes (pr-20013, issue-20010, pr-20023..20026).
-- `metrics.md`: `kueue_cohort_subtree_quota` / `kueue_cohort_subtree_resource_reservations` written under the cache read lock; picks to 0.21 and 0.20 (pr-20015, pr-20016). Mechanism inferred from the release note.
-- `dynamic-quota-orchestration.md`: handoff-after-subtree-changes fix backported to release-0.20 (pr-19978).
-- `dra.md`: docs corrections: `constraints`/`config`/`adminAccess` are accepted; both-paths DeviceClass use is intentional; counter/capacity mappings reject extended-resource requests (pr-19988, pr-19989).
-- `multikueue.md`: `incrementalDispatcherConfig` requires `dispatcherName: kueue.x-k8s.io/multikueue-dispatcher-incremental`, otherwise Kueue fails startup validation; `MultiKueueAdaptersForCustomJobs` is Beta/on (pr-19991, pr-19990).
-- `admission-fair-sharing.md`: example field is `resourceGroups`, not `resources` (pr-19991).
-- `wait-for-pods-ready.md`: docs now state default-enabled behaviour and the `DisableWaitForPodsReady` escape hatch (pr-19992).
-- `feature-gates.md`: docs-stage corrections for `WorkloadPriorityClassDefaulting`, `MultiKueueAdaptersForCustomJobs`, `TASMultiLayerTopology` (pr-19990).
-- `release-process.md`: v0.20.9 and v0.21.0 rows (prepare PRs merged 2026-11-30).
-- `index.md`: blurbs for the pages above.
-
-**Left open / unverified**: the v0.20.9 and v0.21.0 changelogs are not in the wiki, so those rows list no contents; whether pr-19978 is in v0.20.9 and which release carries the release-0.21 picks is not confirmed; the original pr-18771 (Cohort gauges) and pr-18594 were not read here; open items (partial preemption with TAS, release chatops bugs) were not recorded as shipped behaviour.
-
-## 2026-12-01 — Ingest of data-collection ee454e3e09a6ff7ea9166d7c1120ed3955cd03c0: 2 issues, 13 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: ee454e3e09a6ff7ea9166d7c1120ed3955cd03c0
-- **Method**: all files were opened and their metadata and descriptions read. Diffs were not read. Nearly everything was excluded as cherry-pick bookkeeping, refactors, OWNERS or docs-site changes.
-- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20042, issue-20045; pr-20031, pr-20032, pr-20033, pr-20034, pr-20035, pr-20036, pr-20037, pr-20038, pr-20039, pr-20040, pr-20041, pr-20043, pr-20044.
-
-**Pages updated (no new pages created)**
-- `kueuectl.md`: the mixed label/annotation Pod-group fix for `list pods --for pod/NAME` (pr-17909) is now merged and picked to release-0.21 (pr-20041). The earlier "unmerged" note was corrected.
-
-**Excluded**: pr-20031 (closed unmerged; duplicate of pr-20034), pr-20034 (release-0.20 `cmd/kueue/app` startup refactor, release-note-none), pr-20035/20037 (RayCluster `UpdatePodSets` refactor picks), pr-20036/20039 (`selectOptimalDomainSetToFit` refactor picks), pr-20040 (`findTopologyAssignment` refactor pick), pr-20038 (test feature-gate cleanup), pr-20032 (OWNERS alias for configurable-preemptions), pr-20033 (website pick of pr-19991, already recorded in the previous entry), pr-20044 (website docs on when best-effort-atomic sets `Provisioned=true`; the file holds no content beyond the title, so nothing was recorded).
-**Left open, not recorded as shipped**: issue-20045 (open bug: stale merged ProvisioningRequests after the pr-18627 fix; the PodSet merge fix itself was not read), issue-20042 and pr-20043 (open docs PR; its description says `partial-preemption` and `scheduling-assignment-planner` are Alpha-gated, so excluded).
-
-## 2026-12-01 — Ingest of data-collection f582e415d634e37af7eb73b9fb42e1d13de2795b: 1 CVE, 12 issues, 48 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: f582e415d634e37af7eb73b9fb42e1d13de2795b
-- **Method**: state and labels were read from each file's metadata; the release notes and descriptions of the merged bug-fix PRs and the CVE were read. Diffs were not read. About 90% of the batch was excluded: open items, cherry-pick bookkeeping, refactors, test/CI changes and docs for Alpha features.
-- **Source files analysed**: raw/cve/CVE-2026-102735.md; raw/github/kubernetes-sigs__kueue/issue-20046, 20049, 20059, 20062, 20071, 20080, 20081, 20083, 20089, 20092, 20093, 20096; pr-20047, 20048, 20050, 20051, 20052, 20053, 20054, 20055, 20056, 20057, 20058, 20060, 20061, 20063, 20064, 20065, 20066, 20067, 20068, 20069, 20070, 20072, 20073, 20074, 20075, 20076, 20077, 20078, 20079, 20082, 20084, 20085, 20086, 20087, 20088, 20090, 20091, 20094, 20095. For pr-20068, 20070, 20076 and 20077 the originals pr-19266 and issue-15463 / issue-20045 were also read.
-
-**Pages updated (no new pages created)**
-- `provisioning-request.md`: new section: `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements` now compares limits-derived requests before merging PodSets (picks pr-20068, pr-20070), plus the open gap that pending requests created before the fix are not repaired (issue-20045).
-- `integration-plain-pod.md`: follow-up to the pod-group foreign-Workload guard: the `is-group-workload` annotation no longer exempts a controller-owned Workload from `ListChildWorkloads` (pr-19266; picks pr-20076, pr-20077). The older "lacks marker and has controller reference" description is marked as superseded.
-- `scheduler-internals.md`: TAS spreading-in-hash fix cherry-picked to release-0.21 / 0.20 (pr-20053, pr-20054).
-- `security.md`: CVE-2026-102735 (mcp-server-kubernetes SSE DNS rebinding, CWE-346, High 7.5); corpus 881 → 882, High 330 → 331; no Kueue impact.
-- `index.md`: blurbs for the pages above and the new corpus count.
-
-**Excluded**: DRA docs picks pr-20066, 20067, 20074, 20078 (already recorded in the previous ingest from pr-19988/19989); pr-20051 (release-0.21 refactor of an Alpha PreemptionLimit matcher); pr-20057, 20058, 20085, 20086, 20091, 20090, 20072 (refactors, typos); pr-20047, 20050, 20055, 20056, 20082, 20087, 20088 (cleanup, release automation, flake and CI fixes); pr-20060 (docs for the Alpha CapacityBuffer admission check, gate `CapacityBufferACC`); release tracker issue-20093 (v0.20.10).
-**Left open, not recorded as shipped**: pr-20048 (`--cohort` flag for `list clusterqueue`), pr-20064 and issue-20062 (ConcurrentAdmission variants created after parent deletion), pr-20065 (kueuectl Forbidden on pendingworkloads), pr-20069 (configurable-preemption init errors in status), pr-20094, pr-20095 and issue-20096 (elastic-job slice and pod-template bugs), pr-20061 (PDB-aware preemption, WIP), pr-20052 (KEP), pr-20079 (DRA CEL docs), issue-20059 and issue-20092 (elastic batching request). The v0.20.10 / v0.21.1 release contents are not known, so no release-process row was added.
-
-## 2026-12-01 — Ingest of data-collection 1aec50fb4ab23a78530d48a9178f2bcbb3ee9619: 6 issues, 18 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: 1aec50fb4ab23a78530d48a9178f2bcbb3ee9619
-- **Method**: state, labels and release notes read from each file's metadata; pr-20113 and its pick pr-20118 were read in full. Diffs were not read. Over 90% of the batch was excluded (open items, refactors, dependency bumps, test/CI changes).
-- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-13702, 15009, 20099, 20100, 20105, 20106; pr-20097, 20098, 20101, 20102, 20103, 20104, 20107, 20108, 20109, 20110, 20111, 20112, 20113, 20114, 20115, 20116, 20117, 20118.
-
-**Pages updated (no new pages created)**
-- `multikueue.md`: new section: job webhooks default `spec.managedBy` for a job created in a held LocalQueue by resolving the ClusterQueue through the scheduler cache (pr-20113, pick pr-20118; fixes issue-19706).
-- `job-framework-interface.md`: `ApplyDefaultForManagedBy` now resolves the ClusterQueue via the cache, not the queue manager.
-- `local-queue.md`: note that held LocalQueues are absent from the queue manager but present in the cache.
-- `cache-architecture.md`: new section on `Cache.ClusterQueueForLocalQueue`.
-- `index.md`: `multikueue` blurb extended.
-
-**Excluded**: pr-20098, 20107, 20110, 20112, 20114, 20115 (refactors: cache snapshot, flavor assigner, scheduler `processEntry`, moving evict/finish into the workload package, evaluator TODO), pr-20109 (evaluator test), pr-20101, 20102, 20103 (dependency bumps), pr-20108 (OWNERS), pr-20116 (docs for the Alpha CapacityBuffer admission check), pr-20117 and issue-20100 (e2e NetworkPolicy flake), pr-20104 (KueueViz test fixture, open), issue-20105 and 20106 (unit-test chores), issue-20099 (v0.21.1 release tracker).
-**Left open, not recorded as shipped**: pr-20097 (batching elastic-job scale-ups), pr-20111 (KEP), issue-13702 (WAS preemption-simulation tracking), issue-15009 (strict TAS prebuilt Workload equivalence gate request).
-
-## 2026-12-01 — Ingest of data-collection ed540456ffee151d135ad7b22aabf3952a485ef2: 12 issues, 53 PRs
-
-- **Date**: 2026-12-01
-- **Data-collection commit**: ed540456ffee151d135ad7b22aabf3952a485ef2
-- **Method**: state, branch, labels and release notes read from each file's metadata; pr-20119, pr-20148 and pr-20157 were read in full. Diffs were not read. About 95% of the batch was excluded: open items, cherry-pick bookkeeping for refactors, test and CI changes.
-- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-14205, 14998, 20123, 20124, 20129, 20137, 20144, 20147, 20150, 20151, 20158, 20174; pr-20119, 20120, 20121, 20122, 20125, 20126, 20127, 20128, 20130, 20131, 20132, 20133, 20134, 20135, 20136, 20138, 20139, 20140, 20141, 20142, 20143, 20145, 20146, 20148, 20149, 20152, 20153, 20154, 20155, 20156, 20157, 20159, 20160, 20161, 20162, 20163, 20164, 20165, 20166, 20167, 20168, 20169, 20170, 20171, 20172, 20173, 20175, 20176, 20177, 20178, 20179.
-
-**Pages updated (no new pages created)**
-- `integration-spark.md`: new section: `RestorePodSetsInfo` compares tolerations with `equality.Semantic.DeepEqual` instead of pointer-comparing `slices.Equal` (pr-20148, pick pr-20156; fixes issue-20080).
-- `multikueue.md`: the held-LocalQueue `managedBy` defaulting section now records the merged v0.21 pick (pr-20119).
-- `provisioning-request.md`: the PodTemplate ownership-transfer section now records the merged v0.20 pick (pr-20157) and the still-open v0.21 pick (pr-20155).
-
-**Excluded**: pr-20120, 20127, 20128 (provisioning sync-helper refactor), pr-20121, 20131, 20135, 20145 (evict/finish moved to the workload package), pr-20126, 20130, 20134 (cache snapshot and `processEntry` refactors), pr-20149, 20152, 20176, 20177 (evaluator TODO and tests), pr-20139–20143, 20159–20166, 20172, 20173 (PodsReady integration-test restructuring), pr-20154, 20170 and issue-20144 (unused test field), pr-20122 (e2e NetworkPolicy flake), pr-20132, 20136 (dependency bumps), pr-20125 (community contact), pr-20169, 20178, 20179 (test/lint backports), pr-20171, issue-20151 and issue-20129 (CI/release tooling), issue-20147 and issue-20174 (chores).
-**Left open, not recorded as shipped**: pr-20133 and pr-20153 (elastic partial scale-up floors), pr-20138 and issue-20137 (PreemptionLimit retry time after the limit is lowered), pr-20146 (release ChatOps ordering), pr-20167 (KEP-2937), pr-20168 (limiter unit tests), pr-20175 and issues 20123 and 20124 (`WorkloadReconciler` simplification), issue-14205 (in-cycle recompute metric), issue-14998 (same-cycle commitments ignored by reserve placement and victim selection), issue-20150 (MultiKueue pending Workload not dispatched to a reconnecting worker), issue-20158 (partial preemption docs request).
-
-## 2026-12-02 — Ingest of data-collection 116cf1990ecfc4577fee508c1c4090f6eb26bfdf: 6 issues, 49 PRs, 2 CVEs
-
-- **Date**: 2026-12-02
-- **Data-collection commit**: 116cf1990ecfc4577fee508c1c4090f6eb26bfdf
-- **Method**: state, branch, labels and release notes read from each file's metadata; backports' originals (pr-18797, pr-18555, pr-19405) were read for the mechanics because the picks carry only release notes. Diffs were not read. Most of the batch was excluded (release-branch cherry-picks of refactors, test and CI changes, open items).
-- **Source files analysed**: raw/cve/CVE-2026-59434, CVE-2026-76630; raw/github/kubernetes-sigs__kueue/issue-14580, 15300, 20208, 20216, 20217, 20219; pr-20180 through pr-20228 (all files in the batch list; pr-20180, 20184, 20187, 20189, 20190, 20192, 20197, 20203, 20204, 20207, 20213 contributed).
-
-**Pages updated (no new pages created)**
-- `concurrent-admission.md`: new section on replacing stale reserved Variants when a queued Parent's request changes (pr-18797, pick pr-20189), incl. the ProvisioningRequest owner-UID selection and preemption-gate deferral; pr-17176 pick pr-20180 recorded.
-- `multikueue.md`: new section on terminal RayJob status sync through a replaced slice (pr-18555, pick pr-20187); new bullet on deferring cleanup through another MultiKueueCluster while the workload's own cluster is disconnected (pr-19405, picks pr-20204/20207); pr-19173 now has a merged release-0.20 pick (pr-20192).
-- `integration-rayjob.md`: elastic-topology rejection picks pr-20197/20203 recorded; link to the terminal-status section.
-- `topology-aware-scheduling.md`: second-pass preemptor fix pick pr-20190 recorded.
-- `provisioning-request.md`: v0.21 pick pr-20213 of the PodTemplate ownership fix recorded.
-- `kueuectl.md`: release-0.20 pick pr-20184 recorded.
-- `index.md`: `concurrent-admission` and `multikueue` blurbs extended.
-
-**Excluded**: CVE-2026-59434 (Spring Cloud Kubernetes) and CVE-2026-76630 (STACKIT Workflows) are not Kueue code or dependencies; pr-20181, 20183, 20186, 20188, 20191, 20193–20196, 20198–20202, 20205, 20209, 20210, 20218, 20220–20228 (lint/test/helper refactors, unit-test additions, CI); pr-20182 (LWS `defaultLeaderWorkerSetSize` cleanup, no release note); pr-20185 (DRA `markDRAInadmissible` cleanup); issue-20208, 20216 (e2e flake on release-0.20 Ray autoscaling), 20217, 20219, 15300 (chores/tests).
-**Left open, not recorded as shipped**: pr-20206 (closed unmerged), pr-20211 (KEP for Deployment), pr-20212 (MultiKueue child-job suspension with an unadopted admitted slice), pr-20214 (MultiKueue SparkApplication), pr-20215 (reconcile jobs on WorkloadPriorityClass creation), pr-20222 (cache index of covered slices), issue-14580 (indexing elastic jobs).
-
-## 2026-12-02 — Ingest of data-collection ace1a05f881cc854fddc3713ea17516114c4f584: 4 issues, 15 PRs
-
-- **Date**: 2026-12-02
-- **Data-collection commit**: ace1a05f881cc854fddc3713ea17516114c4f584
-- **Method**: metadata, descriptions and release notes read for every file; diffs not read.
-- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20229, 20230, 20238, 20247; pr-20231 through pr-20246 (all files in the batch list).
-
-**Pages created or updated**: none. Nothing in the batch is merged, shipped, user-visible Kueue behaviour that the wiki lacks.
-
-**Excluded**:
-- CI and test infrastructure: issue-20229 and pr-20236, 20240, 20241 (skillsaw image pull retry), pr-20239, 20243, 20244 (shellcheck image pull retry), issue-20230 (flake umbrella), pr-20233, 20245 (`cmp.Diff` in waitforpodsready tests), issue-20247 (umbrella for test-guidance fixes).
-- Dependency bumps: pr-20231, 20232, 20237 (kueueviz, site and e2e npm packages).
-- Docs: pr-20242 (adopters contact).
-- Behaviour-neutral refactor: pr-20234, 20235 (release-0.20 and release-0.21 picks of #20175, splitting `WorkloadReconciler.Reconcile` into helpers, release note NONE).
-- Open, not recorded as shipped: pr-20246 (MultiKueue: always call `Status().Update` in `clustersReconciler.updateStatus`, so the `Active` condition of a MultiKueueCluster updates to "not found" after its ClusterProfile is deleted) and its issue-20238 (flake). Record these once pr-20246 merges.
-
-## 2026-12-02 — Ingest of data-collection 7b8460a8a80a81b1070cc6bae7c9cf1a4dfd54eb: 1 CVE, 7 issues, 21 PRs
-
-- **Date**: 2026-12-02
-- **Data-collection commit**: 7b8460a8a80a81b1070cc6bae7c9cf1a4dfd54eb
-- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
-- **Source files analysed**: raw/cve/CVE-2026-142136; raw/github/kubernetes-sigs__kueue/issue-20253, 20255, 20261, 20263, 20265, 20266, 20267; pr-20248 through pr-20275 (all files in the batch list; only pr-20270 contributed).
-
-**Pages updated (no new pages created)**
-- `dynamic-quota-orchestration.md`: new short section on the fix that requeues orchestrators blocked with `EffectiveQuotasConflict` when an external controller releases the effective quota of a ClusterQueue or Cohort in their subtree (pr-19936, release-0.21 pick pr-20270). Mechanics limited to the release note.
-
-**Excluded**
-- CVE-2026-142136 (Keycloak Operator `KeycloakRealmImport`) is not Kueue code or a dependency.
-- CI/test/docs/cleanup: issue-20253, 20261, 20267; pr-20248, 20250, 20251, 20252, 20254, 20259, 20260, 20262, 20264, 20269, 20271, 20272, 20273, 20274, 20275; pr-20257/20258 (release-0.21/0.20 picks of the AdmissionFairSharing internal resource-type refactor, release note NONE).
-- **Open, not recorded as shipped**: pr-20268 (release-0.21 pick of pr-19909: AdmissionChecks match managed resources declared only at pod level; record once merged), pr-20256 and issue-20255 (CapacityBuffer reuse of ProvisioningRequest PodTemplate fixes), pr-20249 (KEP), issue-20263 (MultiKueue DisaggregatedSet request), issue-20265 and issue-20266 (scheduler panics in TAS: planner placing a pod on a Node outside the topology; elastic PodSet group scaling the leader from 0).
-
-## 2026-12-07 — Ingest of data-collection 80826e8ec1eac2a62be986a45ff6607d60eeda82: 2 CVEs, 10 issues, 46 PRs
-
-- **Date**: 2026-12-07
-- **Data-collection commit**: 80826e8ec1eac2a62be986a45ff6607d60eeda82
-- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
-- **Source files analysed**: raw/cve/CVE-2026-13438, CVE-2026-88943; raw/github/kubernetes-sigs__kueue/issue-20277, 20278, 20279, 20280, 20296, 20299, 20304, 20314, 20317, 20322; pr-20276, 20281 through 20295, 20297, 20298, 20300 through 20303, 20305 through 20313, 20315, 20316, 20318 through 20331 (all files in the batch list).
-
-**Pages updated (no new pages created)**
-- `wait-for-pods-ready.md`: bullet on re-validating the `wait-for-pods-ready` annotation against `maxTimeoutOnWorkload` when a queue-name is added to an existing object (pr-19178, release-0.21 pick pr-20284; ACTION REQUIRED).
-- `multikueue.md`: ClusterProfile section notes that `updateStatus` always updates status, so `Active` reflects a deleted ClusterProfile (pr-20246, pick pr-20294). This closes the item left open in the 2026-12-02 log entry.
-- `importer.md`: `End pods list` is logged per namespace as listing finishes (pr-18183, picks pr-20293, pr-20295).
-- `index.md`: one-line descriptions of the three pages refreshed.
-
-**Excluded**
-- CVE-2026-13438 and CVE-2026-88943 are Grafana (ShortURL and snapshot API authorization), not Kueue code or a dependency.
-- CI, test, release and dependency bumps: issue-20296, 20322; pr-20276, 20285-20292 (release-0.20/0.21 picks of refactors and test-runtime work, release note NONE), 20297, 20301-20302, 20305-20310, 20316, 20318-20319, 20325-20326, 20328-20331. Cleanup issues: 20277, 20278, 20279, 20280, 20304, 20314; pr-20303, 20313, 20315.
-- Docs or KEP: pr-20281 (DRA site docs, on hold), pr-20282 (KEP), pr-20311 (MultiKueue worker-side preemption docs, open).
-- **Open or unmerged, not recorded as shipped**: issue-20299 and pr-20300 (TAS: waiting for residual Pods blocks the ClusterQueue); issue-20317 (ProvisioningRequest merges PodSets with differing RuntimeClass overhead); pr-20298 (MultiKueue: reset manager Job status copied from a lost remote Job); pr-20312 (MultiKueue: requeue pending workloads for reconnected worker clusters); pr-20320 (release-0.20 pick of the DQO requeue fix); pr-20321 (release-0.21 pick of PreemptionConfig label-change retry); pr-20323, 20324 (Helm default image tags with `--reuse-values`, ACTION REQUIRED); pr-20327 (release-0.20 WaitForPodsReady pick). Record each once merged. pr-20283 was closed unmerged.
-
-## 2026-12-07 — Ingest of data-collection a21da2ff8055a901ab3abf121770e070e4405ea8: 8 CVEs, 43 issues, ~130 PRs
-
-- **Date**: 2026-12-07
-- **Data-collection commit**: a21da2ff8055a901ab3abf121770e070e4405ea8
-- **Method**: metadata, labels, descriptions and release notes read for every file; diffs not read.
-- **Source files analysed**: raw/cve/CVE-2026-119101, 129109, 145237, 145369, 145372, 16789, 61830, 62360; raw/github/kubernetes-sigs__kueue/issue-15255, 20340, 20354, 20362, 20372, 20385, 20401, 20403, 20407, 20415, 20417, 20420, 20423, 20431, 20440, 20446, 20448, 20452, 20454, 20475-20477, 20480, 20481, 20487, 20488, 20505, 20507, 20508, 20512, 20518, 20526, 20527, 20537, 20538, 20544; pr-20333 through pr-20552 (all files in the batch list; those with shipped behaviour: pr-20333, 20373, 20392, 20405, 20406, 20408, 20437, 20438, 20460, 20468, 20469, 20483, 20484, 20489, 20490, 20510, 20539, 20541, 20547, 20550, 20552).
-
-**Pages updated (no new pages created)**
-- `provisioning-request.md`: new section: `IdenticalWorkloadSchedulingRequirements` now also compares `spec.overhead` and init-container sidecar-ness (pr-20406, pr-19828 picks); unbacked `volumeDevices` dropped for block-mode volumeClaimTemplates (pr-17853 picks).
-- `topology-aware-scheduling.md`: three sections: elastic from-zero leader panic fix (pr-20392, closes issue-20266); requeue when a replacement non-TAS Pod drops a resource request (pr-19155 picks); shallow copy of the PodSet template in `buildPodRequirements` (pr-20405).
-- `elastic-jobs.md`: pointer to the from-zero leader panic fix.
-- `integration-spark.md`: PodsReady counts running and ready executor Pods (pr-18547 pick pr-20460).
-- `dashboard.md`: implicit Cohorts are shown in KueueViz (pr-17778 picks).
-- `integration-leaderworkerset.md`: `FailedCreateWorkload` Warning events on the LWS (pr-19974 picks); open LWS bugs noted as not shipped.
-- `index.md`: one-line descriptions of the five pages refreshed.
-
-**Excluded**
-- CVEs (runc checkpoint/restore, Calico x2, Istio x3, RabbitMQ operator x2) are not Kueue code or dependencies of Kueue behaviour.
-- Alpha: pr-20373/pr-20408 (`ValidateEffectiveRequestsOnPodTemplateUpdate` gate, off by default), pr-20398 (`TASIndependentPodSetGroups`).
-- Test/CI/cleanup/flake: issue-20304, 20314, 20322, 20354, 20362, 20385, 20403, 20417, 20420, 20431, 20475-20477, 20480, 20481, 20487, 20488, 20507, 20508, 20512, 20518, 20526, 20537, 20538; merged PRs with release note NONE (pr-20342, 20368-20370, 20453, 20455, 20463, 20464, 20504, 20516, 20523, 20525, etc.).
-- **Open or unmerged, not recorded as shipped**: issue-20340 / 20372 / 20401 / 20407 / 20415 / 20423 / 20446 / 20448 / 20452 / 20454 / 20505 / 20544 (bugs) and issue-20440 / 20527 (feature requests); pr-20336, 20375, 20391, 20411, 20416, 20425, 20426, 20443, 20444, 20447, 20449, 20450, 20451, 20462, 20467, 20479, 20492, 20493, 20498, 20501, 20506 (open fixes: PreemptionLimit determinism, TAS TopologyPlacementFailed, elastic minCount, DRA claim-template requeue, StatefulSet scale validation, PodGroup deadline recheck, cohort reclaim, Cohort-deletion requeue, Variant delete ordering). Record each once merged. pr-20548 was closed unmerged.
+- `integration-plain-pod.md` — adoption-guard history (pr-13014 → revert pr-13945 → #13960, `PodIntegrationValidateGroupOwner` Beta/on). Role-hash forgery check at ungate (#13382, `PodIntegrationVerifyRoleRequests`). Shape-based PodSet ordering. Deletion-deadline fix (#16076). issue-16517 not implemented.
+- `integration-statefulset.md`, `integration-leaderworkerset.md` — independent Pod/Workload reconcile branches (closes issue-14013), rollout gating, legacy finalizer cleanup removed (pr-13316), percentage `maxSurge` (pr-14405).
+- `job-framework-interface.md` — `JobWithOnHold`; `SkipChildJobSuspension` (pr-16370, downgraded to Alpha by pr-16436); internal labels/annotations never inherited (pr-16779, pr-16881); queue-name validation on update; namespace-selector-aware defaulting (pr-13375); `ExtractPriority` takes a recorder.
+- `multikueue.md` — `clientConnection` reuse for worker clients (pr-15280); autoscaling rejection and its messages (pr-13244, pr-13996, pr-16470); RayService `serveConfigV2` forwarding (pr-14036); replaced-slice recovery (pr-16473); kubeconfig-path gate Beta (pr-13706). **Correction**: the spec is copied unchanged, not stripped of `enableInTreeAutoscaling`.
+- `integration-rayjob.md` — worker count is `replicas × numOfHosts`, absent replicas = 0 (pr-16897; **correction** of `× minReplicas`). RayService top-level suspend (pr-16870, ACTION REQUIRED) and validation field paths (pr-17060).
+- `integration-spark.md` — `SUBMISSION_FAILED` no longer finishes the Workload (pr-16364); **correction**: dynamic allocation is allowed for elastic jobs.
+- `workload-priority.md` (`WorkloadPriorityClassNotFound` event, pr-13775; defaulting Beta, pr-13719; nil priority, pr-14411), `wait-for-pods-ready.md` (`WaitForScheduling` eviction, pr-15372/pr-15402; issue-16366), `webhooks.md`, `local-queue-defaulting.md`, `manage-jobs-selectively.md`, `admission-gated-by-annotation.md` (**correction**: Beta/on since 0.19), `integrations.md` (cross-integration roll-up plus a new graduation-levels table from pr-16937/pr-17035), `integration-jobset.md`, `integration-kubeflow.md`, `integration-appwrapper.md`, `failure-recovery.md`.
+
+**Updated: observability / API / tooling / security**
+- `metrics.md` — execution-time histograms (pr-13420). Custom metric labels from Workload labels (pr-13469, pr-13635, pr-16730, pr-16670). Invalid `localQueueSelector` now fails startup (pr-16379, ACTION REQUIRED). Cohort subtree gauges (pr-16398, pr-16762). Pending-gauge refresh (pr-16833). Weighted-share NaN. `kueue_replaced_workload_slices_total` registration. Creation-latency metric GA (pr-16493).
+- `unadmitted-workloads-observability.md` — Beta-by-default rationale (pr-13063); new reasons.
+- `api-versions.md` — v1beta1 deleted on main (pr-16485, issue-13957); `storedVersions` gotcha; migration script changes (pr-16984); config `clientConnection` defaults 1000/1000; validation messages (pr-14445, pr-14449).
+- `visibility-api.md` — v1beta2 paths and response shape; nil-priority 500 (pr-14411).
+- `workload-max-execution-time.md` — **correction**: the field is immutable only while `Admitted=True`.
+- `feature-gates.md` — stage table rebuilt and machine-checked against `kube_features.go` at kueue@8922c563e (119 gates). New "2026-10 batch" section with graduations and new gates. `SkipFinalizersForPodsSuspendedByParent` removed. `FairSharingReevaluatePreemptionCandidates` loop note updated to fixed. `MultiKueueRayInTreeAutoscaling` → `SkipChildJobSuspension` dependency. **Correction**: `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` is Alpha/off.
+- `debugging-guide.md` — log facts; "metrics that lie" table; visibility 500 and v1beta2-migration triage; new tables of scheduling/TAS/integration symptoms and CLI/dashboard/test-suite symptoms.
+- `kueuectl.md`, `dashboard.md`, `importer.md` — kueuectl fixes (pr-15376, pr-16510, pr-16531, pr-16609, pr-16667, pr-16850, pr-16981, pr-17055). KueueViz SubjectAccessReview authorization, WebSocket heartbeat (pr-13970) and empty-list `[]` rule (pr-16392, pr-16739, pr-16394, pr-16696). Importer fixes.
+- `release-process.md` — eight-week cycle and tentative v0.20–v0.22 timelines (pr-14150); release table for v0.20.0, v0.20.1, v0.19.7, v0.19.8 and v0.18.11; v0.20 action-required list; ChatOps automation changes.
+- `code-quality.md` — logging policy (pr-16725). **Correction**: per-object reconcile diagnostics are V(3). AI-assisted contribution rules (pr-10727); Snyk SHA1 false positive (issue-16866).
+- `testing.md`, `testing-integration.md`, `testing-e2e.md`, `testing-performance.md`, `performance-and-scale.md`, `reviewers.md`, `reviewer-mimowo.md`:
+  - Test-writing guidelines (pr-16723) and helper relocation to `test/util/behavioral/...`.
+  - `verifyLogs` teardown check (pr-16793).
+  - Helm e2e config parity (pr-16348, pr-17050) and TAS+DRA perf thresholds (pr-16652).
+  - Client QPS correction and `HighMaxParallelismWithinReconcile`.
+  - `/set-release-note` ChatOps.
+- `security.md` and all `security-*.md` pages:
+  - 2026-10 wave: 26 CVEs, none affecting Kueue or a module it ships.
+  - New rules: CREATE-only validation, kubeconfig exec plugins, controller-identity fallback, redirect/`file://` SSRF, TLS off by default, 0666 file modes, CWE-407.
+  - A Kueue example "failed parse ≠ no restriction" (pr-16379).
+  - Role-hash forgery added as a second pod-group quota-bypass worked example.
+  - KueueViz SAR model and the open `/ws/namespaces` gap.
+- `index.md` — header refreshed; blurbs updated for api-versions, fair-sharing, admission-gated-by-annotation (**Beta**), integration-rayjob, metrics, debugging-guide, scheduler-internals, release-process, security (775 CVEs).
+
+**Contradictions flagged**:
+- Gate names differ between PR text and code; the pages follow the code. pr-13956 says `PreserveFlavorScanProgress` but the code has `FlavorFungibilityPreserveScanProgress`. pr-16343's AI summary says `FairSharingValidatePreemptionTargets` but the code has `FairSharingVerifyFinalTargets`.
+- pr-13621 claims round-half-up; `MulByFloat` rounds down.
+- pr-13622 says ResourceFlavor `nodeLabels` stays immutable, while the v0.20.0 changelog lists a change allowing updates. Both are noted.
+- pr-16362's "automatically enables TAS" is true only of the test helper.
+- The upstream custom-metric-labels guide is stale.
+- pr-14227 calls `priority-boost` a label; the code has it as an annotation.
+- The lendable-precompute fix (#15955) is in v0.19.7 and v0.18.11, but no 0.20 changelog lists it (needs verification).
+
+**Out of scope** (read, excluded): CI/flake fixes and retries, test-helper reorganisation beyond the guideline-level summary, dependency bumps, main/website sync PRs, CodeRabbit/agent-instruction PRs, website-only docs (pr-16469, pr-16597, pr-16618, pr-16894), and every open or closed-unmerged PR/issue as shipped content.
+
+**Open items to revisit when fixed**:
+- **Scheduling and quota:**
+  - issue-17022 / pr-17034: second fair-sharing loop, a "within nominal" mismatch.
+  - issue-16529: zero `weightedShare` for a CQ borrowing only non-lendable resources.
+  - issue-16486: `resourceUsage` capped at MaxInt64, causing endless retries.
+  - issue-16356 / pr-16767: DQO with more than 128 flavors.
+  - pr-17107: 0.20 backport of pr-16466.
+  - pr-17016: 0.19 backport of #16060.
+  - issue-16624: cold leader start double-books TAS nodes.
+  - issue-17040: cache/API divergence on a client timeout.
+- **TAS:**
+  - pr-16771: rank-based ungating.
+  - TAS+DRA per-node charging above node level.
+  - issue-16265: leader/worker roles inferred from counts.
+  - The WAS deep planner is inert.
+- **Integrations:**
+  - issue-16457: `SkipChildJobSuspension` Beta.
+  - issue-16471: `annotationKeysToCopy`.
+  - issue-16629: JobSet requeue memory growth.
+  - issue-16970: wait-for-pods-ready `timeoutSeconds` wraparound.
+  - issue-17099: RayService `rayClusterConfig`/`upgradeStrategy` not forwarded by MultiKueue.
+  - issue-16736: adoption of a finished prebuilt Workload.
+  - issue-16867: Kubeflow eviction quota timing.
+  - issue-16985: RayJob TTL-retained Pods.
+  - pr-16884: Ray min/max replica bounds.
+- **KueueViz:** issue-17073 / pr-17088 (`/ws/namespaces` authz), issue-16276, issue-17102, issue-17103, issue-16694.
+- **kueuectl:** issue-16185 (`delete workload --all` handles only the first page).
+- **Metrics:** Workload-sourced custom labels on CQ resource metrics (#12629); release-0.19 lacks the pr-16762 fix (backport pr-16940 closed); pr-16379's 0.19 backport is not in a release yet.
+
+## 2026-09-29
+
+### CVE wave, v0.20 configurable preemptions, TAS/DRA/elastic-job fixes
+
+**Data-collection commit**: `7a43850b8c91f2edf7645739eea2b3b61d643e14` (`[data-collection] 983 new,155 updated items from kubernetes-sigs/kueue, kueue@e60e95121`)
+
+**Operator**: Claude Code, standing wiki ingest, run as four parallel slices (TAS/WAS/DRA, integrations, core scheduling, CVEs).
+
+**Source files analysed** (983 new files): 67 CVE files in `raw/cve/` (CVE-2025-71422, CVE-2025-71423, CVE-2025-71424, CVE-2025-71425, CVE-2025-71426, CVE-2026-100704, CVE-2026-100833, CVE-2026-100838, CVE-2026-100839, CVE-2026-15140, CVE-2026-19274, CVE-2026-19283, CVE-2026-19444, CVE-2026-44300, CVE-2026-44778, CVE-2026-45720, CVE-2026-45723, CVE-2026-45726, CVE-2026-47680, CVE-2026-47701, CVE-2026-50125, CVE-2026-50166, CVE-2026-52724, CVE-2026-52831, CVE-2026-53493, CVE-2026-53495, CVE-2026-53713, CVE-2026-53714, CVE-2026-53715, CVE-2026-53716, CVE-2026-53717, CVE-2026-53718, CVE-2026-53719, CVE-2026-53941, CVE-2026-54246, CVE-2026-54247, CVE-2026-55225, CVE-2026-55226, CVE-2026-55636, CVE-2026-59341, CVE-2026-61549, CVE-2026-61672, CVE-2026-61682, CVE-2026-61794, CVE-2026-61795, CVE-2026-77180, CVE-2026-78600, CVE-2026-78609, CVE-2026-79754, CVE-2026-79767, CVE-2026-80352, CVE-2026-84721, CVE-2026-85594, CVE-2026-85596, CVE-2026-85781, CVE-2026-86332, CVE-2026-86464, CVE-2026-86503, CVE-2026-86590, CVE-2026-88877, CVE-2026-91164, CVE-2026-92568, CVE-2026-92574, CVE-2026-93537, CVE-2026-93539, CVE-2026-93991, CVE-2026-94611); 230 issues in `raw/github/kubernetes-sigs__kueue/` (`issue-N`: 12763, 13149, 13237, 13243, 13277, 13356, 13359, 13363, 13396, 13501, 13502, 13534, 13602, 13625, 13746, 13911, 13966, 13969, 14004, 14204, 14229, 14230, 14255, 14393, 14409, 14478, 14541, 14574, 14591, 14596, 14608, 14609, 14615, 14994, 15057, 15062, 15136, 15221, 15340, 15380, 15399, 15401, 15422, 15424, 15431, 15450, 15455, 15458, 15463, 15500, 15504, 15507, 15537, 15544, 15547, 15552, 15563, 15564, 15566, 15570, 15572, 15613, 15614, 15618, 15621, 15625, 15629, 15630, 15631, 15636, 15637, 15638, 15650, 15658, 15669, 15674, 15681, 15685, 15691, 15692, 15702, 15705, 15709, 15722, 15730, 15731, 15732, 15733, 15735, 15740, 15742, 15746, 15747, 15752, 15753, 15756, 15757, 15765, 15766, 15767, 15769, 15771, 15777, 15782, 15784, 15785, 15786, 15787, 15788, 15789, 15790, 15791, 15812, 15817, 15835, 15838, 15843, 15846, 15873, 15874, 15880, 15883, 15890, 15891, 15892, 15893, 15895, 15896, 15898, 15911, 15920, 15921, 15932, 15934, 15936, 15937, 15947, 15948, 15950, 15953, 15957, 15958, 15965, 15968, 15969, 15975, 15978, 15979, 15981, 16007, 16008, 16010, 16013, 16018, 16021, 16025, 16026, 16027, 16029, 16030, 16038, 16043, 16045, 16048, 16049, 16052, 16058, 16068, 16073, 16075, 16083, 16092, 16095, 16109, 16112, 16115, 16116, 16118, 16119, 16120, 16131, 16141, 16142, 16143, 16147, 16155, 16159, 16160, 16172, 16176, 16185, 16203, 16205, 16207, 16210, 16211, 16212, 16213, 16214, 16215, 16226, 16227, 16232, 16233, 16234, 16238, 16239, 16245, 16265, 16266, 16272, 16274, 16275, 16276, 16283, 16285, 16291, 16295, 16297, 16301, 16302, 16304, 16305, 16310, 16322, 16330, 16331, 16333, 16337, 16338); 686 PRs (`pr-N`: 12636, 12756, 13015, 13111, 13114, 13168, 13299, 13646, 13691, 13713, 13714, 13793, 13800, 13912, 14113, 14198, 14199, 14200, 14247, 14367, 14384, 14396, 14397, 14432, 14578, 14579, 14582, 14589, 14999, 15000, 15001, 15002, 15026, 15034, 15035, 15036, 15048, 15049, 15056, 15065, 15116, 15117, 15142, 15146, 15154, 15157, 15200, 15205, 15227, 15235, 15236, 15242, 15247, 15257, 15262, 15263, 15278, 15284, 15288, 15290, 15293, 15307, 15319, 15327, 15335, 15354, 15358, 15366, 15384, 15412, 15417, 15435, 15436, 15444, 15446, 15447, 15456, 15457, 15466, 15467, 15492, 15497, 15499, 15503, 15505, 15526, 15527, 15531, 15533, 15534, 15536, 15538, 15543, 15545, 15553, 15554, 15555, 15561, 15562, 15567, 15568, 15571, 15573, 15574, 15576, 15577, 15578, 15579, 15584, 15586, 15591, 15596, 15597, 15598, 15599, 15600, 15601, 15602, 15603, 15604, 15605, 15606, 15607, 15608, 15609, 15610, 15611, 15612, 15615, 15616, 15617, 15619, 15620, 15622, 15623, 15624, 15626, 15627, 15628, 15632, 15633, 15634, 15635, 15639, 15640, 15641, 15642, 15643, 15644, 15645, 15646, 15647, 15648, 15649, 15651, 15652, 15653, 15654, 15655, 15656, 15657, 15659, 15660, 15661, 15662, 15663, 15664, 15665, 15666, 15667, 15668, 15670, 15671, 15672, 15673, 15675, 15676, 15677, 15678, 15679, 15680, 15682, 15683, 15684, 15686, 15687, 15688, 15689, 15690, 15693, 15694, 15695, 15696, 15697, 15698, 15699, 15700, 15701, 15703, 15704, 15706, 15707, 15708, 15710, 15711, 15712, 15713, 15714, 15715, 15716, 15717, 15718, 15719, 15720, 15721, 15723, 15724, 15725, 15726, 15727, 15728, 15729, 15734, 15736, 15737, 15738, 15739, 15741, 15743, 15744, 15745, 15748, 15749, 15750, 15751, 15754, 15755, 15758, 15759, 15760, 15761, 15762, 15763, 15764, 15768, 15770, 15772, 15773, 15774, 15775, 15776, 15778, 15779, 15780, 15781, 15783, 15792, 15793, 15794, 15795, 15796, 15797, 15798, 15799, 15800, 15801, 15802, 15803, 15804, 15805, 15806, 15807, 15808, 15809, 15810, 15811, 15813, 15814, 15815, 15816, 15818, 15819, 15820, 15821, 15822, 15823, 15824, 15825, 15826, 15827, 15828, 15829, 15830, 15831, 15832, 15833, 15834, 15836, 15837, 15839, 15840, 15841, 15842, 15844, 15845, 15847, 15848, 15849, 15850, 15851, 15852, 15853, 15854, 15855, 15856, 15857, 15858, 15859, 15860, 15861, 15862, 15863, 15864, 15865, 15866, 15867, 15868, 15869, 15870, 15871, 15872, 15875, 15876, 15877, 15878, 15879, 15881, 15882, 15884, 15885, 15886, 15887, 15888, 15889, 15894, 15897, 15899, 15900, 15901, 15902, 15903, 15904, 15905, 15906, 15907, 15908, 15909, 15910, 15912, 15913, 15914, 15915, 15916, 15917, 15918, 15919, 15922, 15923, 15924, 15925, 15926, 15927, 15928, 15929, 15930, 15931, 15933, 15935, 15938, 15939, 15940, 15941, 15942, 15943, 15944, 15945, 15946, 15949, 15951, 15952, 15954, 15955, 15956, 15959, 15960, 15961, 15962, 15963, 15964, 15966, 15967, 15970, 15971, 15972, 15973, 15974, 15976, 15977, 15980, 15982, 15983, 15984, 15985, 15986, 15987, 15988, 15989, 15990, 15991, 15992, 15993, 15994, 15995, 15996, 15997, 15998, 15999, 16000, 16001, 16002, 16003, 16004, 16005, 16006, 16009, 16011, 16012, 16014, 16015, 16016, 16017, 16019, 16020, 16022, 16023, 16024, 16028, 16031, 16032, 16033, 16034, 16035, 16036, 16037, 16039, 16040, 16041, 16042, 16044, 16046, 16047, 16050, 16051, 16053, 16054, 16055, 16056, 16057, 16059, 16060, 16061, 16062, 16063, 16064, 16065, 16066, 16067, 16069, 16070, 16071, 16072, 16074, 16076, 16077, 16078, 16079, 16080, 16081, 16082, 16084, 16085, 16086, 16087, 16088, 16089, 16090, 16091, 16093, 16094, 16096, 16097, 16098, 16099, 16100, 16101, 16102, 16103, 16104, 16105, 16106, 16107, 16108, 16110, 16111, 16113, 16114, 16117, 16121, 16122, 16123, 16124, 16125, 16126, 16127, 16128, 16129, 16130, 16132, 16133, 16134, 16135, 16136, 16137, 16138, 16139, 16140, 16144, 16145, 16146, 16148, 16149, 16150, 16151, 16152, 16153, 16154, 16156, 16157, 16158, 16161, 16162, 16163, 16164, 16165, 16166, 16167, 16168, 16169, 16170, 16171, 16173, 16174, 16175, 16177, 16178, 16179, 16180, 16181, 16182, 16183, 16184, 16186, 16187, 16188, 16189, 16190, 16191, 16192, 16193, 16194, 16195, 16196, 16197, 16198, 16199, 16200, 16201, 16202, 16204, 16206, 16208, 16209, 16216, 16217, 16218, 16219, 16220, 16221, 16222, 16223, 16224, 16225, 16228, 16229, 16230, 16231, 16235, 16236, 16237, 16240, 16241, 16242, 16243, 16244, 16246, 16247, 16248, 16249, 16250, 16251, 16252, 16253, 16254, 16255, 16256, 16257, 16258, 16259, 16260, 16261, 16262, 16263, 16264, 16267, 16268, 16269, 16270, 16271, 16273, 16277, 16278, 16279, 16280, 16281, 16282, 16284, 16286, 16287, 16288, 16289, 16290, 16292, 16293, 16294, 16296, 16298, 16299, 16300, 16303, 16306, 16307, 16308, 16309, 16311, 16312, 16313, 16314, 16315, 16316, 16317, 16318, 16319, 16320, 16321, 16323, 16324, 16325, 16326, 16327, 16328, 16329, 16332, 16334, 16335, 16336, 16339). Most PRs were triaged by title/labels; about 300 merged PRs and about 60 issues were read closely, the rest are cherry-picks, CI/test/dependency/KEP/open items (cited only as backports or known gaps). The slices also cross-checked claims against `raw/kueue/` source.
+
+**Created**
+- `configurable-preemptions.md` — PreemptionConfig API, triggers, evaluator, candidate filters, eviction reasons, RBAC (Alpha).
+- `dynamic-quota-orchestration.md` — DQO / CapacityProvider (Alpha).
+- `wait-for-pods-ready.md` — config, defaults, per-workload override, unscheduled timeout, succeeded pods ready.
+- `unadmitted-workloads-observability.md` — tiered `QuotaReserved` reasons, gauges, gate stages.
+
+**Updated**
+- TAS/DRA: `topology-aware-scheduling.md` (gate table, spreading, partial slices, leader/worker groups, elastic-slice fixes, simulator/Planner), `dra.md` (per-node device feasibility, taints, charge fixes; gate-stage corrections).
+- Integrations: `elastic-jobs`, `integration-plain-pod`, `-statefulset`, `-leaderworkerset`, `-rayjob`, `-spark`, `-trainjob`, `-batchjob`, `-kubeflow`, `-jobset`, `job-framework-interface`, `integrations`, `workload-priority`, `local-queue-defaulting`, `provisioning-request`, `kueuectl`, `dashboard`, `importer` — partial scale-up model, group finalization, TAS validation, Ray/Spark fixes, `RestorePodSetsInfo` context, namespace-selector-aware priority defaulting, kueuectl fixes.
+- Core: `preemption`, `fair-sharing`, `admission-fair-sharing`, `concurrent-admission`, `multikueue`, `multikueue-orchestrated-preemption`, `cluster-queue`, `admission`, `workload`, `webhooks`, `borrowing-and-lending`, `api-versions`, `scheduler-internals`, `metrics`, `debugging-guide`, `performance-and-scale`, `failure-recovery`, `preemption-cost`, `feature-gates`, `cache-architecture`, `workload-resource-adjustment`, `resource-transformer`. Corrections: exact quota amounts (no `Unlimited` sentinel), `Info.EffectivePodSpecs` replaces `AdjustResources`, transformation-vs-`excludeResourcePrefixes` ordering, feature-gate stage table.
+- Security: `security`, `security-code-patterns`, `-injection-and-input-validation`, `-authn-authz`, `-denial-of-service`, `-information-disclosure`, `-supply-chain`, `-best-practices` — 67 non-Kueue CVEs distilled into guard-coverage / derived-identity / SSRF / operator-trusts-CR-author rules.
+- `gang-scheduling.md`, `index.md` — link to and list the new pages.
+
+**Contradictions flagged**: `dra.md` Alpha banner vs Beta gates in code; `TASHandleOverlappingFlavors` / `TASPartialSlices` stage (PR text says Alpha, code says Beta); LimitRange-requeue gotcha appears fixed in code while issue-14965 / pr-14967 still show open; `MaxExecTime` and `KubeRayAccountForRedisCleanup` missing from generated gate list (marked needs verification).
+
+**Open items**: some PR numbers cited in integration pages (14703, 15056, 13375, 13025, 7663, 15565) come from other PR descriptions and were not checked against raw files; `pr-16089` diff not verified.
+
+## 2026-09-01
+
+### GitHub ingest (v0.18/0.19 backports + config validation) + one CVE
+
+**Data-collection commit**: `700ae3f74bacd01011799a9345b5c2c415c6f332` (`[data-collection] 52 new,86 updated items from kubernetes-sigs/kueue, kueue@6617ee8a5`)
+
+**Operator**: Claude Code, standing wiki ingest workflow.
+
+**Source files analysed** (52 files): `raw/cve/CVE-2025-15613.md`; `raw/github/kubernetes-sigs__kueue/` issues `12927`, `13414`, `13982`, `14105`, `14673`, `14936`, `14964`, `14965`, `14969`, `14973`; PRs `13571`, `14078`, `14149`, `14181`, `14442`, `14519`, `14562`, `14937`, `14938`, `14939`, `14940`, `14941`, `14942`, `14943`, `14944`, `14945`, `14946`, `14947`, `14948`, `14949`, `14950`, `14951`, `14952`, `14953`, `14954`, `14955`, `14956`, `14957`, `14958`, `14959`, `14960`, `14961`, `14962`, `14963`, `14966`, `14967`, `14968`, `14970`, `14971`, `14972`, `14974`.
+
+A small batch dominated by cherry-picks and CI-flake retries. Only four merged changes carry behaviour (two of them backports of already-documented fixes), so most of the new depth below comes from bug reports that *describe shipped code* precisely enough to be worth recording as gotchas — each is marked as an open bug where that is the case.
+
+**Created**
+
+- `workload-resource-adjustment.md` — new page on `workload.AdjustResources`: where the adjustment happens (`handlePodLimitRange` consumes only LimitRange `Default`/`DefaultRequest`; `mergeResourceList`; saturating `totalRequestsFromPodSets`), the deep-copy requirement, the raw-vs-adjusted consumer table with all seven call paths (DRA vs validation vs `NewInfo`/`Info.Update`), `ValidateAdmissibility` → `ValidateLimitRange` and its `RequeueReasonGeneric`, and the two LimitRange gotchas.
+
+**Updated**
+
+- `cache-architecture.md` — new "Workload usage can reach the `Unlimited` sentinel" section: the `Amount` invariant is enforced on the quota boundary only, saturating `Mul`/`AddInt64` make `math.MaxInt64` reachable from a Workload's own requests, and the resulting add/sub asymmetry drifts ClusterQueue usage *below* reality (measured `MaxInt64 → 0 → -7`); plus the hierarchy-manager ordering invariant that a part-way-failed `updateClusterQueue` leaves a nil `NamespaceSelector` and panics `MatchingClusterQueues`.
+- `workload-priority.md` — sweep fix backported to release-0.19/0.18; the unpaginated `List` + one-error-per-Workload signature of the old shape; the sweep does **not** filter terminal Workloads and is the only Workload-keyed writer that skips `workloadfinish.IsFinished` (with the list of writers that do check); and the MultiKueue hazard where a same-named worker-cluster `WorkloadPriorityClass` re-prices manager-owned remote Workloads.
+- `multikueue.md` — manager→worker clients are built without touching `restConfig.QPS`/`Burst`, so they run at client-go's QPS 5 / Burst 10 while Kueue's own client defaults to 300/500; measured 1000-Workload burst ~15 min vs ~1.5 min with the limit raised. Pointer to the priority-overwrite hazard.
+- `performance-and-scale.md` — new "Client-side rate limiting" section: `clientConnection` defaults, negative `qps` disables the limiter, MultiKueue's separate leg, and the unvalidated-zero gotcha (`burst: 0` fails every request; `qps: 0` grants the burst then blocks).
+- `dra.md` — `validateQualifiedName` silently accepted names with more than one slash (`switch` covered only 1 and 2 parts); fixed by `pr-14951` (+ `pr-14953` on 0.19), with the ratcheting argument for failing fast on a Configuration field and a **correction**: `issue-14846` was logged in the previous ingest as closed-not-a-bug, and the merged fix shows the gap was real.
+- `feature-gates.md` — the gate-cleanup umbrella (`issue-12927`) with a done/not-done table (`ManagedJobsNamespaceSelectorAlwaysRespected` Stable; `MultiKueueBatchJobWithManagedBy` / `HierarchicalCohorts` / `ObjectRetentionPolicies` removed; `MultiKueueKubeConfigPathValidation`, `QuotaCheckStrategy`, `WorkloadPriorityClassDefaulting` Beta; `PriorityBoost` deliberately deferred), plus when batching graduations is and is not appropriate.
+- `scheduler-internals.md` — snapshot-failure requeue backported to release-0.19 (`pr-14938`) and release-0.18 (`pr-14939`); regression test relocated to `scheduler_afs_test.go`.
+- `debugging-guide.md` — three new symptom→cause entries: Workload still pending after a LimitRange is raised; slow MultiKueue dispatch under a burst; ClusterQueue usage drifting below what is admitted.
+- `admission.md`, `workload.md` — `ValidateAdmissibility`/LimitRange rejection listed among the reasons a Workload cannot be admitted; cross-links to the new page.
+- `security-code-patterns.md`, `security-injection-and-input-validation.md` — `CVE-2025-15613` (Kyverno < 1.13.4 Service Call SSRF, CWE-918, CVSS 6.5, `PR:L`): a low-privilege `(Cluster)Policy` author points `apiCall`/`service` at an external URL and the policy context — Secrets included — is exfiltrated with the request. Rules drawn: an "in-cluster only" endpoint field must be enforced rather than documented, and object context must never ride on a request whose destination the requester chose.
+- `index.md` — added `workload-resource-adjustment`.
+
+**Out of scope** (read, excluded): the CI-flake wave that makes up most of this batch — e2e image-pull and `docker manifest inspect` retries (`pr-14940`, `pr-14941`, `pr-14946`–`pr-14948`), image-build oauth 502 retries (`pr-14942`, `pr-14949`, `pr-14950`), `GOTRACEBACK=system` for e2e (`pr-14181`), the kind-cluster-join flake `issue-14673`, and the WAS retention-test flake `pr-14974`; test-only moves (`pr-14956`, `pr-14959`, `pr-14960`); Helm chart work (`pr-14955` configurable controller-manager `affinity` — merged but no chart page exists to hold it; `pr-14957`, `pr-14961`, `pr-14962` doc-comment fixes); WAS cleanup umbrellas `issue-14936`, `issue-14969`; the `PriorityBoost`-scoping KEP `issue-13414`; `pr-14970` (KueueViz authorization KEP); and every open or closed-unmerged PR as *shipped* content — `pr-13571`, `pr-14078`, `pr-14149`, `pr-14442`, `pr-14519`, `pr-14562`, `pr-14937`, `pr-14943`, `pr-14952`, `pr-14954`, `pr-14958`, `pr-14963`, `pr-14966`–`pr-14968`, `pr-14971`, `pr-14972` — of which only `pr-13571`, `pr-14442`, `pr-14958` and `pr-14963` were mined for the *existing* behaviour they describe.
+
+**Open items to revisit when fixed**: `issue-14105` (workload usage reaching the `Unlimited` sentinel; `pr-14519` was the closed-unmerged first attempt), `issue-14965` / `pr-14967` (LimitRange relaxation never requeues), `issue-14964` (consolidate `AdjustResources` into one effective-resource view), `issue-14973` (configurable MultiKueue QPS/Burst), `pr-14442` (validate `clientConnection` `qps`/`burst`), `#13553` / `pr-13571` (nil `NamespaceSelector` panic on cyclic cohorts), `pr-14963` (worker-cluster priority sweep touching MultiKueue remote Workloads), `pr-14952` (JobSet TTL propagation, the JobSet counterpart of the shipped batch/v1 fix), `pr-14954` (parent/variant cleanup when `ConcurrentAdmission` is disabled), `pr-14078` (stale Workload on TAS second-pass retries).
+
+### GitHub ingest (v0.18.6 / v0.19.2 / v0.20 pre-release) + CVE corpus refresh
+
+**Data-collection commit**: `8714655e810262a1913b044ad88ceaaf2fe2cf52` (`[data-collection] 579 new,141 updated items from kubernetes-sigs/kueue, kueue@80042b1a0`)
+
+**Operator**: Claude Code, standing wiki ingest workflow.
+
+**Source files analysed** (the 579-item new set: 467 GitHub files + 112 CVE files):
+
+- `raw/github/kubernetes-sigs__kueue/` — **371 PR files** spanning `pr-12645` … `pr-14934`, and **96 issue files** spanning `issue-12692` … `issue-14935`. Every PR was triaged by state, labels, changed-file count and `release-note` block; the 223 merged PRs were deduplicated by release note (main PR + its cherry-picks collapsed into one entry), and the ~45 carrying documentable merged behaviour were read in full together with the closed/completed issues they fix.
+- `raw/cve/` — **112 new CVE files**: `CVE-2026-8590`, `CVE-2026-8715`, `CVE-2026-9165`, `CVE-2026-9181`, `CVE-2026-9182`, `CVE-2026-10059`, `CVE-2026-10079`, `CVE-2026-10090`, `CVE-2026-12564`, `CVE-2026-13019`, `CVE-2026-13020`, `CVE-2026-14450`, `CVE-2026-15228`, `CVE-2026-15378`, `CVE-2026-15416`, `CVE-2026-15687`, `CVE-2026-16543`, `CVE-2026-16745`, `CVE-2026-17107`, `CVE-2026-18381`, `CVE-2026-18608`, `CVE-2026-18942`, `CVE-2026-18951`, `CVE-2026-18982`, `CVE-2026-20770`, `CVE-2026-32637`, `CVE-2026-41579`, `CVE-2026-44180`–`44182`, `CVE-2026-44949`, `CVE-2026-45737`, `CVE-2026-45738`, `CVE-2026-46680`, `CVE-2026-47237`, `CVE-2026-47262`, `CVE-2026-49478`, `CVE-2026-50149`, `CVE-2026-50195`, `CVE-2026-50516`, `CVE-2026-53487`–`53489`, `CVE-2026-53492`, `CVE-2026-53572`, `CVE-2026-53657`, `CVE-2026-54526`, `CVE-2026-54680`, `CVE-2026-54725`, `CVE-2026-54745`, `CVE-2026-54765`, `CVE-2026-55723`, `CVE-2026-55761`, `CVE-2026-55765`, `CVE-2026-55769`, `CVE-2026-55848`, `CVE-2026-55882`–`55884`, `CVE-2026-55997`, `CVE-2026-56163`, `CVE-2026-56743`, `CVE-2026-59269`, `CVE-2026-59818`, `CVE-2026-60401`–`60410`, `CVE-2026-61459`, `CVE-2026-62246`, `CVE-2026-62290`, `CVE-2026-62440`, `CVE-2026-62845`, `CVE-2026-62994`, `CVE-2026-64378`, `CVE-2026-65601`, `CVE-2026-65602`, `CVE-2026-65834`, `CVE-2026-65835`, `CVE-2026-65956`, `CVE-2026-66297`, `CVE-2026-66781`–`66783`, `CVE-2026-66787`, `CVE-2026-66793`, `CVE-2026-66794`, `CVE-2026-67309`, `CVE-2026-69129`, `CVE-2026-71208`, `CVE-2026-71327`, `CVE-2026-72640`, `CVE-2026-72648`, `CVE-2026-73263`, `CVE-2026-73298`, `CVE-2026-73499`, `CVE-2026-73500`, `CVE-2026-73666`, `CVE-2026-73667`, `CVE-2026-73834`, `CVE-2026-73840`–`73843`, `CVE-2026-75485`, `CVE-2026-75889`.
+
+**Pages created (1)**
+
+- `api-versions.md` — **new**. `v1beta1` set `served: false` in v0.20 and v1beta1 conversion support removed ([PR #14558](https://github.com/kubernetes-sigs/kueue/pull/14558), part of #13957, `+42/−9114` across 58 files); the `hack/migrate-to-v1beta2.sh` no-op-update migration script and what else has to change (Helm values, GitOps repos, CI fixtures, scheme registration); the "deprecate on promotion boundaries, not in place" policy; the cross-version CEL gotcha.
+
+**Pages updated (33, plus 8 security pages below)**
+
+- `feature-gates.md` — new "Gates added or changed in v0.19/v0.20" section covering `PrioritizePreemptorWorkloads`, `RecomputeAssignmentUponPreemptionTargetsOverlap`, `TASRecomputeAssignmentWithinSchedulingCycle` (now depends on TAS, action required), `FairSharingReevaluatePreemptionCandidates`, `SchedulingEquivalenceHashingIgnorePodSetName`, `TASCacheTopologyTree`, `ValidateRayAndSparkJobUpdates`, `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster`, `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`, `ReservedResourceNameValidation`, `RejectUpdatesToCQWithInvalidOnFlavors`→Beta, `LendingLimit` removed, and the `SchedulerLibraryIntegration` (WAS) pieces; plus a new "Registering a gate on a release branch" section documenting the **emulation-version trap** (a `{0.20, Beta, Default:true}` spec is still selected on a 0.19 build) and the main-vs-branch gate-dependency mechanisms.
+- `scheduler-internals.md` — new sections: preemptor prioritization (`preemptorWorkload` + strict generation match, iterator ordering, `cq.AddUsage` snapshot and TAS-domain locking); recompute-on-overlapping-preemption-targets; popped heads surviving a snapshot failure (`SnapshotFailed`, inflight cleanup moved into `RequeueWorkload`, accepted tight-retry trade-off); what the scheduling-equivalence hash excludes; the shipped WAS pieces.
+- `fair-sharing.md` — strategies restated in terms of **`AlmostLCA`** rather than "the preempting ClusterQueue" (wrong for hierarchies deeper than two levels); `fsStrategyUnsatisfiable` `+Inf` tournament skip and why zero-vs-zero is *not* skipped; `ZeroWeightBorrows` reuse; the reevaluate-candidates gate and its documented preemption-loop caveat; per-CQ log collapse.
+- `topology-aware-scheduling.md` — cached topology trees + benchmark table; elastic leader-assignment preservation on scale-up/same-count/scale-down; `ComputeTASNetUsage` shrinking-domain guard; cross-cycle topology-domain locking for preemptors; TAS gate dependency; node-health delegation under `SchedulerLibraryIntegration`.
+- `preemption.md` — preemptor tracking on the ClusterQueue; pointers to the fair-sharing and rejected-check changes.
+- `admission-fair-sharing.md` — LocalQueue identity must be namespace-qualified (`team-a/default` vs `team-b/default`).
+- `cluster-queue.md` — "shrinking capacity never evicts admitted Workloads" (four pinned scenarios); `RejectUpdatesToCQWithInvalidOnFlavors` Beta; the new `scheduling.quotaReleaseStrategy` Configuration field (`OnTermination` vs `OnTerminalBestEffort`, API-only scope so far).
+- `borrowing-and-lending.md` — `LendingLimit` gate removed; capacity-shrink invariant.
+- `admission.md` — when quota is released; the two "Admitted ≠ checks passed" fixes.
+- `workload.md` — `minCount >= 0`; `priorityClassRef` frozen once quota is reserved; prefix matching for derived `DeactivatedDueTo<Cause>` reactivation; extended resources declared only in `limits` are now indexed.
+- `workload-priority.md` — the refused-transition skip and its `V(4)` demotion; bounded/cancellable `parallelize.Until` sweep (≤8 workers, one error).
+- `admission-check.md` — `Rejected` check during an in-flight eviction (before/after table, why the guard moved rather than being deleted); `observedGeneration` refresh.
+- `multikueue.md` — `MutatingAdmissionPolicy` clearing of `status.nominatedClusterNames` (why MAP and not a webhook); preemption gates treated independently; worker Job TTL clearing and its 5-step lifecycle; AdmissionCheck `observedGeneration`.
+- `metrics.md` — new recovery-wait histograms; readiness metrics no longer emitted after recovery; the two `kueue_pod_scheduling_gate_removal_seconds` fixes (negative clamp — including *why* a negative observation breaks `rate()` — and the `replica_role` label, a series-identity change); overflow/`+Inf`.
+- `dra.md` — the reserved `pods` resource name: the `Set`-overwrites-in-`assignFlavors` mechanism, the four refused Configuration positions and why two of them are operands, why only the mapping-name check sits behind `KueueDRAIntegration`, and the `ReservedResourceNameValidation` upgrade escape hatch; stale DRA names after DeviceClass deletion.
+- `resource-transformer.md` — `pods` refused in `input` / `multiplyBy` / `outputs`.
+- `integration-plain-pod.md` — the pod-group **quota-bypass** in full (`Load` → `finalize` → `ListChildWorkloads` → `FinalizeOrphanedWorkload`, reachability via unmanaged Pods, the two-condition `is-group-workload` + controller-reference predicate and why the marker alone would regress prebuilt Workloads); finalizer removal on non-deletion eviction for serving groups and why batch groups keep the old behaviour; `role-hash` → PodSet name.
+- `integration-rayjob.md` — queue-name-removal rejection (`ValidateRayAndSparkJobUpdates`); KubeRay v1.7.0 and what derives from the module version; elastic RayCluster specifics.
+- `integration-spark.md` — same webhook validation.
+- `integration-leaderworkerset.md` — queue-name backfill on adoption (full failure chain to deactivation); the `||`/`&&` precedence bug in the revision guard and why narrowing it is safe.
+- `integration-statefulset.md` — `wlName` resolved once; why its legacy name fallback is *not* exploitable like the pod-group one; same-name replacement deadlock pointer.
+- `integration-trainjob.md` — merge patch instead of `Update`, and the unmodelled-field data-loss class.
+- `integration-batchjob.md` — MultiKueue does not copy `spec.ttlSecondsAfterFinished`.
+- `job-framework-interface.md` — merge-patch rule for integrations vendoring third-party CRDs; "ownership markers, not names" rule for Workload lookup.
+- `local-queue.md` — stale pending accounting when a LocalQueue moves; LocalQueue identity is `namespace/name`.
+- `cache-architecture.md` — cached TAS topology trees; `RequeueWorkload` owns inflight cleanup.
+- `elastic-jobs.md` — `minCount` 0; ungater counts admitted pods; Alpha partial scale-up gate + `elastic-job-scale-up-strategy` annotation; MultiKueue autoscaling rejection.
+- `kueuectl.md` — UID delete precondition; `list clusterqueue` chunking.
+- `webhooks.md` — MAP as a new mechanism alongside webhooks; the update-rejection webhooks added in v0.19/v0.20.
+- `dashboard.md` — WebSocket closed with a status; KueueViz cluster RBAC namespace omission.
+- `debugging-guide.md` — four new symptom→cause entries: permanently `SchedulingGated` Pods under `Admitted=True`; Pod stuck `Terminating` / missing replacement; Workload that stays inactive after reactivation; ClusterQueue that stops admitting after a snapshot error; plus the `V(4)` priority-skip log.
+- `release-process.md` — v0.18.6 / v0.19.2 paired patch releases and their contents; a consolidated "v0.20: action required" list; cherry-pick mechanics (feature-gate specs cannot be picked verbatim; manual picks on diverged `go.mod`).
+- `index.md` — added `api-versions`; refreshed the sources line and date.
+
+**Security pages** — corpus recomputed from `raw/cve/` (**682** files, up from 569): category table, severity distribution (Medium 264 / High 251 / Critical 102 / Low 24 / Unknown 38 / None 3) and per-page counts refreshed on `security.md`, `security-code-patterns.md`, `security-denial-of-service.md` (94), `security-information-disclosure.md` (137), `security-injection-and-input-validation.md` (Injection 22 / Path Traversal 11 / Code Execution 194), `security-authn-authz.md` (34/13/67/37), `security-supply-chain.md` (7, unchanged), `security-best-practices.md`. New content:
+
+- `security.md` — "The first confirmed instance in Kueue's own code": the pod-group quota bypass ([PR #13960](https://github.com/kubernetes-sigs/kueue/pull/13960)) plus three sibling fixes with the same shape (kueuectl UID precondition, AFS namespace qualification, role-hash-derived PodSet name).
+- `security-code-patterns.md` — new "Tenant-controlled identifiers as lookup keys" table pairing each ecosystem CVE with its Kueue counterpart (`CVE-2026-15228` Kong KIC ↔ pod-group name; `CVE-2026-65601` Traefik namespace confusion ↔ AFS LocalQueue identity; `CVE-2026-72640` ECK annotation confused-deputy; `CVE-2026-71208` / `CVE-2026-73263` CR-supplied endpoint SSRF ↔ MultiKueue kubeconfig; `CVE-2026-53572` KEDA connection-string injection; `CVE-2026-75889` Alloy CR-named file read; `CVE-2026-65834` regex `MustCompile` webhook panic; `CVE-2026-65835` incomplete-fix shape ↔ the #13014 gap).
+- `security-authn-authz.md` — namespace confusion / confused deputy / tenant-reachable hijack-by-name write-ups, plus the over-broad operator ClusterRole entries.
+- `security-denial-of-service.md` — admin-writable regex compiled with `MustCompile` inside a webhook.
+- `security-injection-and-input-validation.md` — connection strings and file paths built from CR fields.
+
+**Out of scope** (read, excluded): the very large test-infra wave in this batch (e2e stabilization, `ginkgo` restructuring, MultiKueue integration-spec splits, flake fixes, integration teardown bounding, indexer test refactors), all dependency bumps (Kubernetes group, containerd, Helm v4, Hugo, oras, vite/cypress, ray/redis/debian/distroless images, golangci-lint v2.13.2), release bookkeeping and CI/ChatOps automation, website/Hugo/Netlify and KueueViz UI-only work, OWNERS/governance, and every open or closed-unmerged PR. Notable **proposals/KEPs deliberately excluded**: `pr-13163` (KEP-10076 Quota Release Strategy — only the merged API surface from `pr-13224` is documented), `pr-14310` (KEP PartialScaleUp — only the merged Alpha gate from `pr-14909` is documented), `pr-12776` (waitForPodsReady-per-workload KEP), `pr-12645` / `pr-13028` (WIP POCs). Closed-as-not-a-bug: `issue-14846` (`validateQualifiedName` multi-slash — already fixed by the earlier `IsLabelKey` refactor) and `issue-14785` (reported Kustomize RBAC misname — reporter's own porting error).
+
+**Open items to revisit when fixed**: `issue-14543` (FairSharing infinite preemption loop — explicitly called out in the `FairSharingReevaluatePreemptionCandidates` release note), `issue-14736` and `issue-14935` (MultiKueue: manager Workload strands after a remote `OutOfSync` / `OwnerNotFound` finish), `issue-14811` (`waitForPodsReady` recovery eviction leaves admission populated so quota is never released), `issue-14802` (client-set role-hash controls PodSet order and therefore flavor assignment), `issue-14792` (fully reclaimed elastic Workload can switch ResourceFlavor at count zero), `issue-14563` (DeviceClass change never reaches a quota-reserved Workload), `issue-14231` (equivalence hashing vs `UsageBasedAdmissionFairSharing`), `issue-14917` and `issue-14304` (TAS node-replacement bugs), `issue-14698` (controller restart overwrites `.spec.priority`).
+
+**Coverage note**: two earlier data-collection commits — `b3ed9c2` and `f929f80` — have no corresponding entry in this log, so the wiki has a gap between `pr-11502` (the last PR of the 2026-06-29 ingest) and `pr-12645` (the first of this batch). This batch is a sparse sample of the `12645`–`14934` range; behaviour introduced by PRs in the gap is documented here only where a PR in this batch describes it.
+
+## 2026-06-29
+
+### GitHub ingest (v0.17.4 / v0.16.9 patch fixes) + CVE corpus check
+
+**Data-collection commit**: `4c9f1d12da22d98ddb568b46d6e82ee779226f40`
+
+**Operator**: Claude Code, standing wiki ingest workflow for the 224-file data-collection batch (189 PRs + 33 issues + 2 CVEs).
+
+**Source files analysed**:
+
+- `raw/github/kubernetes-sigs__kueue/` — PRs `pr-10688` and `pr-11282`–`pr-11502` (189 merged/closed PR files); issues `issue-11283`, `issue-11287`, `issue-11297`, `issue-11303`, `issue-11311`, `issue-11315`, `issue-11321`, `issue-11330`, `issue-11335`, `issue-11340`, `issue-11346`, `issue-11351`, `issue-11354`, `issue-11359`, `issue-11360`, `issue-11366`, `issue-11369`, `issue-11372`, `issue-11374`, `issue-11375`, `issue-11377`, `issue-11379`, `issue-11414`, `issue-11426`, `issue-11452`, `issue-11453`, `issue-11458`, `issue-11470`, `issue-11480`, `issue-11491`, `issue-11493`, `issue-11495`, `issue-11496` (33 issue files). All four PR chunks + the issue set were read in full by parallel sub-agents; only **merged, shipped** behaviour was carried into the wiki.
+- `raw/cve/CVE-2026-27173.md` (Apache Airflow JWT-token exposure → Information Disclosure, CWE-538) and `raw/cve/CVE-2026-45760.md` (Apache Camel K user-controlled Build resource → Authentication Bypass, CWE-610/639). Both are ecosystem CVEs with the standard templated per-category content; neither introduces a new vulnerability class.
+
+**Triage outcome**: of the 189 PRs, ~20 carry documentable merged behaviour (the rest are `ginkgo.Ordered` test-cleanup / e2e-split, flake fixes, dependency bumps, OWNERS/governance, website/docs, agent-skills, WIP/closed-unmerged, or pure refactors). Of the 33 issues, four document confirmed-fixed bugs worth invariants (`issue-11287`, `issue-11297`+`issue-11303`, `issue-11480`) plus the PodSet-limit feature (`issue-11379`); the rest are flaky-test fixes, release-tracking issues, open feature requests/proposals, or CI/tooling.
+
+**Wiki pages updated** (no new pages — depth on existing pages favoured):
+
+- `multikueue.md` — extended the hung-remote section with the **per-cluster reconcile lock** (one slow remote no longer stalls all clusters; `findOrCreateRemoteClient` + per-cluster `setConfigLock`; [PR #11305](https://github.com/kubernetes-sigs/kueue/pull/11305)/[PR #11332](https://github.com/kubernetes-sigs/kueue/pull/11332)/[PR #11333](https://github.com/kubernetes-sigs/kueue/pull/11333), issue-11297) and the **exponential watch-establish timeout** (1m→10m, detect a hung remote in 1 min; [PR #11304](https://github.com/kubernetes-sigs/kueue/pull/11304)/[PR #11328](https://github.com/kubernetes-sigs/kueue/pull/11328)/[PR #11329](https://github.com/kubernetes-sigs/kueue/pull/11329), issue-11303); new "AllAtOnce dispatcher correctness" section (wait-for-eviction-before-re-nomination [PR #11378](https://github.com/kubernetes-sigs/kueue/pull/11378)/[PR #11472](https://github.com/kubernetes-sigs/kueue/pull/11472)/[PR #11473](https://github.com/kubernetes-sigs/kueue/pull/11473); order-insensitive `nominatedClusterSetsEqual` [PR #11497](https://github.com/kubernetes-sigs/kueue/pull/11497)/[PR #11507](https://github.com/kubernetes-sigs/kueue/pull/11507)/[PR #11508](https://github.com/kubernetes-sigs/kueue/pull/11508), issue-11453); new "RBAC: RayService on worker clusters" ([PR #11400](https://github.com/kubernetes-sigs/kueue/pull/11400)).
+- `scheduler-internals.md` — new "Admitted workloads must leave `preemptionExpectations`" subsection (the SSA-admission-overwrites-eviction race causing head-of-line blocking / quota oversubscription; [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502)/[PR #11648](https://github.com/kubernetes-sigs/kueue/pull/11648)/[PR #11647](https://github.com/kubernetes-sigs/kueue/pull/11647), issue-11480); Phase-2 note that `Snapshot()` is read-only; updated the FinishOrphanedWorkloads paragraph to record the structural fix [PR #11296](https://github.com/kubernetes-sigs/kueue/pull/11296) (re-graduated to Beta/default-on).
+- `preemption.md` — new "The `preemptionExpectations` store" section (issue-11480 / [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502)); bumped date.
+- `cache-architecture.md` — new "Snapshot is strictly read-only" subsection: `skipInactiveCQReason()` + `inactiveCQReasonTASUsageNotSynced`, TAS sync moved off the read-lock path ([PR #11286](https://github.com/kubernetes-sigs/kueue/pull/11286)).
+- `topology-aware-scheduling.md` — new "Cumulative Pod-count across PodSets (`addAssumedUsage`)" subsection: per-node `pods` capacity now respected across all PodSets of one Workload ([PR #11293](https://github.com/kubernetes-sigs/kueue/pull/11293)/[PR #11326](https://github.com/kubernetes-sigs/kueue/pull/11326)/[PR #11331](https://github.com/kubernetes-sigs/kueue/pull/11331), issue-11287).
+- `feature-gates.md` — `FinishOrphanedWorkloads` re-graduated to **Beta/default-on** via [PR #11296](https://github.com/kubernetes-sigs/kueue/pull/11296); `ElasticJobsViaWorkloadSlices` Beta-graduation webhook validations ([PR #11300](https://github.com/kubernetes-sigs/kueue/pull/11300)) + slice normalization ([PR #11327](https://github.com/kubernetes-sigs/kueue/pull/11327)); new **`WorkloadIdentifierAnnotations`** gate ([PR #11409](https://github.com/kubernetes-sigs/kueue/pull/11409)); `SchedulingEquivalenceHashing` effective-requests refinement for DRA ([PR #11399](https://github.com/kubernetes-sigs/kueue/pull/11399)); new "User-specified gate parameters are validated" section ([PR #11288](https://github.com/kubernetes-sigs/kueue/pull/11288)/[PR #11291](https://github.com/kubernetes-sigs/kueue/pull/11291)).
+- `elastic-jobs.md` — annotation-keyed enablement + immutability path fix ([PR #11342](https://github.com/kubernetes-sigs/kueue/pull/11342)); third replacement-correctness bullet `normalizeActiveSlices` ([PR #11327](https://github.com/kubernetes-sigs/kueue/pull/11327)).
+- `workload.md` — max PodSets per Workload raised 8→10 ([PR #11388](https://github.com/kubernetes-sigs/kueue/pull/11388), issue-11379 requested 16); bumped date.
+- `concurrent-admission.md` — flavor-floor field renamed `minPreferredFlavorName` → `lastAcceptableFlavorName` ([PR #11317](https://github.com/kubernetes-sigs/kueue/pull/11317)).
+- `dra.md` — gate names updated to `KueueDRAIntegration` / `KueueDRAIntegrationExtendedResource`; new "Startup safety: DeviceClass index is conditional" ([PR #11405](https://github.com/kubernetes-sigs/kueue/pull/11405)) and "Scheduling-equivalence hash and DRA" ([PR #11399](https://github.com/kubernetes-sigs/kueue/pull/11399)) sections; bumped date.
+- `visibility-api.md` — new "Configuration: bind port and address" section: `--visibility-server-port` flag removed ([PR #11309](https://github.com/kubernetes-sigs/kueue/pull/11309), action-required) and `bindAddress` regression fix ([PR #11341](https://github.com/kubernetes-sigs/kueue/pull/11341)); bumped date.
+- `job-framework-interface.md` — signature-change callout: `RunWithPodSetsInfo` / `PodSets` / `PodsReady` / `ReclaimablePods` now take a `client.Client` argument ([PR #11310](https://github.com/kubernetes-sigs/kueue/pull/11310), action-required for out-of-tree integrations).
+- `integration-leaderworkerset.md` — expanded "Name length": >39-char LWS names failed because PodGroup identifiers were labels; `WorkloadIdentifierAnnotations` raises the limit to 52 ([PR #11409](https://github.com/kubernetes-sigs/kueue/pull/11409)).
+- `integration-rayjob.md` — worker-group cap up to 9 (PodSet limit 8→10, [PR #11388](https://github.com/kubernetes-sigs/kueue/pull/11388)); RayService worker RBAC ([PR #11400](https://github.com/kubernetes-sigs/kueue/pull/11400)).
+- `workload-garbage-collection.md` — patch-release delivery of the finalizer-GC fix ([PR #11307](https://github.com/kubernetes-sigs/kueue/pull/11307)/[PR #11308](https://github.com/kubernetes-sigs/kueue/pull/11308)); new "don't *finish* a Workload right after creation" note ([PR #11296](https://github.com/kubernetes-sigs/kueue/pull/11296)).
+- `release-process.md` — added paired patch releases **v0.16.9** ([issue #11360](https://github.com/kubernetes-sigs/kueue/issues/11360)) / **v0.17.4** ([issue #11359](https://github.com/kubernetes-sigs/kueue/issues/11359)) with their headline fixes; bumped date.
+
+**CVE corpus**: no security-page change. The two new CVE files are already within the 569-file corpus total recorded at the 2026-05-18 / a5d7eec ingests; both map to already-covered categories (Information Disclosure / Authentication Bypass) and add no new pattern.
+
+**Out of scope** (read, excluded): the large `ginkgo.Ordered`/e2e-split and flake-fix test-infra wave (≈100 PRs across the batch), dependency bumps (containerd, k8s.io, vite/vitest, ginkgo, gomega, appwrapper v1.2.2), Helm v3→v4 tooling, OWNERS/infra-approvers governance, website/Hugo/Netlify CI, KueueViz navbar UI, agent-skill PRs, WIP/closed-unmerged PRs, pure refactors (pr-11355 RayJob global-state, pr-11356 SetMultiKueueMeta, pr-11367 MK adapter signature, pr-11323 visibility port refactor), pr-11334 (priority-booster Helm packaging), and pr-11460/pr-11490 ("Unblock ray version update" #11184 — no release note/body in the batch; low-confidence). Open items to revisit when fixed: issue-11372 (orphaned gated Pod when Workload creation fails), issue-11366 (`waitForPodsReady` default-on proposal), issue-11375 (MultiKueue cross-cluster preemption KEP).
+
+### GitHub PR ingest (v0.18 behaviour) + CVE corpus refresh
+
+**Data-collection commit**: `a5d7eec57cd66cb48f85db72e9dad6a78557e706`
+
+**Operator**: Claude Code, "wiki ingest workflow" for the latest data-collection batch.
+
+**Source files analysed**:
+
+- `raw/github/kubernetes-sigs__kueue/` — issue-10761 and issues 11062–11279; PRs 11064–11281 (~220 PR files, ~50 issue files). Only **merged** PRs with shipped behaviour were used; open KEPs/proposals (e.g. pr-11064 WorkloadDependency, pr-11242), draft PRs, dependency bumps, agent-skill changes, doc reorgs, and CI/test-infra/release-bookkeeping PRs were read but excluded as out-of-scope.
+- `raw/cve/CVE-*.md` — full corpus, now **569** entries (was 515 at the 2026-05-18 ingest; ~54 new files in this batch). Templated, per-category teaching material; no new vulnerability classes. Used only to refresh the counts on the existing security pages.
+
+**Wiki pages updated** (no new pages — favoured depth on existing pages):
+
+- `feature-gates.md` — DRA gate **rename** (`DynamicResourceAllocation`→`KueueDRAIntegration`, `DRAExtendedResources`→`KueueDRAIntegrationExtendedResource`; old gates deprecated+LockToDefault in v0.18, migration helper) (pr-11255); added `SchedulingEquivalenceHashing` (Beta, v0.18, pr-11097), `TASHandleOverlappingFlavors` (Alpha, pr-11210), `TASReplaceNodeOnNodeTaints` (pr-11185), `MultiKueueManagerQuotaAutomation` (Alpha, pr-11141), `MultiKueueIncrementalDispatcherConfig` (Beta, pr-11208), `KubeRayAccountForRedisCleanup` (Beta, pr-11260).
+- `concurrent-admission.md` — new "Migration policy" section: `TryPreferredFlavors` vs new `RetainFirstAdmission` mode (pr-11236), `minPreferredFlavorName`/`lastAcceptableFlavor` flavor floor + `isMigrationAllowed` (pr-11125) and its webhook validation (pr-11126); noted SchedulingEquivalenceHashing beta graduation.
+- `topology-aware-scheduling.md` — Balanced-placement → BestFit fallback (pr-11136); NodeHotSwap node-taint relocation now uses *effective* tolerations (pr-11185); overlapping-ResourceFlavor usage aggregation behind `TASHandleOverlappingFlavors` (pr-11210, resolves issue-10659); non-TAS terminal-Pod cache-cleanup fix (pr-11145/11146).
+- `multikueue.md` — manager quota automation KEP-9988 (pr-11141); Incremental Dispatcher `stepSize` KEP-9270 (pr-11208); hung-remote-watch establish-timeout (pr-11207); reconnect-backoff guardrail (pr-11275/10990); `clustersReconciler` predicate + replica-role logging (pr-11153).
+- `scheduler-internals.md` — WorkloadSlice "admit-first, finish-old-after" ordering in processEntry (pr-11195); SchedulingEquivalenceHashing requeue-reason narrowing in Phase 6 (pr-11097); new "Quota arithmetic and integer-overflow safety" section (pr-11137/11139/11182, points to Amount).
+- `cache-architecture.md` — new "Quota amount type and overflow safety" section: `resources.Amount` + `Unlimited` sentinel, `ResourceQuota` field migration, DeepEqual panic gotcha (pr-11156).
+- `elastic-jobs.md` — WorkloadSlice replacement correctness: admit-then-finish (pr-11195) and sort-comparator antisymmetry fix (pr-11198).
+- `webhooks.md` — integration webhooks now default-exclude `kube-system` + install namespace (pr-11192, action-required).
+- `dashboard.md` — KueueViz LocalQueue page filters by `spec.queueName` (pr-11199).
+- `job-framework-interface.md` — new optional `JobWithCustomQueueNameChange` interface for serving workloads (pr-11191/11215), queue-name-change logging (pr-11148).
+- `integration-leaderworkerset.md` — **corrected**: the "relaxed PodSpec validation / mutable nodeSelector" entry was the #10275 change that pr-11214 **reverted**; strict PodSpec equality is restored. Added manual-queue-name-edit race fix (pr-11191).
+- `integration-rayjob.md` — KubeRay Redis-cleanup Job quota accounting folded into the head PodSet (pr-11260, `KubeRayAccountForRedisCleanup`).
+- `resource-flavor.md` — toleration dedup bug when `Operator:""` vs `Operator:"Equal"` (pr-11147).
+- `workload-garbage-collection.md` — WorkloadSlices stuck after retention because the scheduler-set Finished condition didn't drop the finalizer; new `workload.Delete` helper (pr-11181).
+- `manage-jobs-selectively.md` — webhook namespace-exclusion default (pr-11192) and kueue-populator inheriting `managedJobsNamespaceSelector` (pr-11218).
+- `security-authn-authz.md` — per-resource ClusterRole aggregation label `rbac.kueue.x-k8s.io/role` (pr-11205); refreshed category counts.
+- `security.md` + `security-{denial-of-service,information-disclosure,injection-and-input-validation,supply-chain}.md` — refreshed corpus totals/category counts to 569 (recomputed from `raw/cve/`).
+- `index.md` — bumped Last updated and broadened the Sources note to include the CVE corpus.
+
+**Confirmed latest patch releases** from this batch: v0.17.3 and v0.16.8 (both 2026-05-15; pr-11233/pr-11234).
+
+**Out of scope**: pr-11064 (WorkloadDependency KEP — proposal/open), pr-11242 (KEP graduation-criteria doc), pure refactors with no behaviour change (pr-11144 ClusterQueueReference wrappers, pr-11179 constants alias, pr-11217 jobframework package reorg, pr-11156's mechanics beyond the Amount summary), test-infra/e2e-split/flake-timeout PRs, dependency bumps, and agent-skill/website PRs. No per-CVE pages (templated corpus).
+
+## 2026-05-18
+
+### Security ingest from CVE corpus
+
+**Source**: `raw/cve/` — 515 CVE files (2018-2026) covering Kubernetes, kubernetes-sigs, Flux, Argo, Jenkins, Red Hat, Fedora, etc. Each file has a fixed structure with a `Category` field and a `Security Code Patterns` checklist that repeats per category.
+
+**Data-collection commit**: `a5d7eec [data-collection] 736 new,219 updated items from kubernetes-sigs/kueue, kueue@a7ba93ed4` (most recent `[data-collection]` commit; the `raw/cve/` files were added in `6a83ef2 Add collect cve` / `6a3d3f6 update collect_cve`).
+
+**Operator**: Claude Code, in response to "based on these please create wiki pages dedicated to code security and best practices".
+
+**What was created**:
+
+- `wiki/security.md` — NEW: landing page. Threat model for Kueue, CVE corpus shape (counts by Category and severity), and pointer index to the six topic pages.
+- `wiki/security-code-patterns.md` — NEW: master checklist of patterns to flag in code review, grouped by Category and cross-referenced by CWE. Single-pane reference distilling the `Security Code Patterns` block that repeats across the corpus.
+- `wiki/security-denial-of-service.md` — NEW: DoS-class patterns from 83 CVEs. CWE-400/770/476/1284 with Kueue-specific mappings to the scheduler, webhooks, cache, and workqueue.
+- `wiki/security-authn-authz.md` — NEW: combined Authentication Bypass (23), RBAC Misconfiguration (7), Privilege Escalation (48), Unauthorized Write Access (30). Covers Kueue controller SA, webhook handlers, and MultiKueue manager→worker credential boundary.
+- `wiki/security-information-disclosure.md` — NEW: 110 Info-Disclosure CVEs. Log hygiene (CWE-532), exposure (CWE-200), credentials (CWE-522), file/dir access (CWE-552). Concrete `git grep` checks for review.
+- `wiki/security-injection-and-input-validation.md` — NEW: combined Injection (11), Path Traversal (7), Code Execution (139). CWE-20/22/74/77/78/89/94/502/918/79/352/601. Kueue surface is narrow (no `os/exec`) but constructed API requests and dashboard XSS apply.
+- `wiki/security-supply-chain.md` — NEW: 6 Supply-Chain CVEs plus CWE-295/494. Image digest pinning, signature verification, `go.mod` hygiene, CI action SHA pinning.
+- `wiki/security-best-practices.md` — NEW: actionable checklist for Kueue contributors and reviewers, organized by topic (input handling, resource bounds, errors/logs, authn/RBAC, nil-safety, supply chain) with suggested `git grep` commands.
+
+**Index updates**:
+
+- Added new "Code security" section in `index.md` after "Reviewers and code quality" with one-line blurbs for all eight new pages.
+- Bumped `Last updated` to 2026-05-18.
+
+**Method**: read a stratified sample of CVEs across all 11 categories to confirm the corpus is template-driven (per-category `Security Code Patterns` and `Mitigation` blocks repeat verbatim). The eight pages are therefore organized by *vulnerability class*, not per-CVE — each page synthesizes one or more categories and grounds patterns in Kueue's actual code surface (scheduler, webhooks, controller SA, MultiKueue, dashboard).
+
+**Cross-linking**: every page links back to `security.md` and `security-code-patterns.md`; topic pages link to the relevant existing concept pages (`scheduler-internals`, `webhooks`, `admission`, `multikueue`, `metrics`, `visibility-api`, `dashboard`, `cache-architecture`, `release-process`); `security-best-practices.md` links to all six topic pages and to `code-quality.md` and `testing.md`.
+
+**Out of scope**:
+
+- No per-CVE wiki pages — 515 entries with templated content would not add information beyond the category synthesis. The `raw/cve/` files remain the authoritative per-CVE source.
+- Code-level grounding in `pkg/` requires the `raw/kueue/` Go-source submodule (not initialized at the time of this ingest, per the 2026-04-23 entry above). The new pages reference Kueue's design surface by name but do not cite specific files or line numbers. A follow-up ingest with the submodule available could resolve the suggested `git grep` checks into concrete file references.
+- No Kueue-specific CVE exists as of 2026-05; the corpus is used to teach patterns, not to document Kueue history.
+
+## 2026-05-12
+
+### Reviewers and code-quality pages
+
+**Source**: `raw/github/kubernetes-sigs__kueue/` review comments across multiple PRs; `raw/kueue/OWNERS`, `OWNERS_ALIASES`, `CONTRIBUTING.md`, `.golangci.yaml`, `Makefile-verify.mk`.
+
+**Operator**: Claude Code.
+
+**Data-collection commit this analysis is based on**: `b8776e3` (`[data-collection] 283 new,184 updated items from kubernetes-sigs/kueue, kueue@f23b3bf06`).
+
+**What was created**:
+
+- `wiki/reviewers.md` — NEW: overview of OWNERS structure (top-level approvers, path-filter overrides for dependency/test/agent paths, emeritus approvers, security/release contacts), reviewer roster table, Prow command reference (`/lgtm`, `/approve`, `/hold`, `/cherrypick`, `/release-note-edit`, etc.), division-of-responsibility matrix across the five most active reviewers, and a "how to get a PR reviewed quickly" checklist.
+- `wiki/code-quality.md` — NEW: synthesized cross-reviewer quality bar in 12 themes (upgrade safety, integration tests, naming, API versioning, scope/hygiene, scheduler performance, logging verbosity, helper extraction, release notes, feature-gate lifecycle, tooling, and a pre-flight checklist). Quotes from mimowo (pr-8530, pr-8186, pr-9619, pr-8341, pr-8151, pr-8082, pr-6297, pr-10013, pr-8805), tenzen-y (pr-10282), gabesaba (pr-10082, pr-8709, pr-9359), mbobrovskyi (pr-10595, pr-10323), and PBundyra (pr-10244).
+- `wiki/reviewer-tenzen-y.md` — NEW: profile of @tenzen-y as the project's de-facto release manager; release-branch thinking, semantic correctness on annotation pairs, release-note rewriting, conflict-resolution discipline; representative PRs pr-10145, pr-10282, pr-10623, pr-10668, pr-10674, pr-10677, pr-10684.
+- `wiki/reviewer-gabesaba.md` — NEW: profile of @gabesaba focused on scheduler invariants, preemption-loop avoidance, cache coherency, performance regressions in event/workqueue paths, MultiKueue manager-worker disconnect scenarios; representative PRs pr-7392, pr-8484, pr-8658, pr-8709, pr-9359, pr-10082, pr-10422, pr-10510, pr-10524.
+- `wiki/reviewer-mbobrovskyi.md` — NEW: profile of @mbobrovskyi as test-approver and dependency-approver; "do we need this?" pattern, duplication/helper extraction, multi-concern PR splitting, suggestion-block Go idioms, delegation to top approvers via `/assign`; representative PRs pr-10244, pr-10294, pr-10323, pr-10388, pr-10595.
+- `wiki/reviewer-pbundyra.md` — NEW: profile of @PBundyra focused on API design and Kubernetes versioning practices (no in-place removal of beta fields, `+required` vs `omitempty` markers, deprecation migration paths, KEP-first workflow); representative PRs pr-8861, pr-10244, pr-10388.
+
+**Index updates**:
+
+- Renamed "Reviewer profiles" section to "Reviewers and code quality" with entries for all new pages.
+- Bumped `Last updated` to 2026-05-12.
+
+**Method**: parallel research agents extracted recurring patterns and direct quotes from PR comment threads per reviewer; `OWNERS_ALIASES` consulted to confirm roles and path-filter responsibilities; `CONTRIBUTING.md` and `.golangci.yaml` checked to ground the formal-tooling sections in code-quality.md.
+
+**Cross-linking**: each reviewer page links to the others, to `reviewers.md`, and to `code-quality.md`. `code-quality.md` links into the technical pages (`testing`, `feature-gates`, `scheduler-internals`, `preemption`, `cache-architecture`, `multikueue`, `job-framework-interface`, `release-process`). Pre-existing `reviewer-mimowo.md` is referenced but not modified.
+
+**Out of scope**: dedicated profile pages for the second-tier reviewers (kannon92, pajakd, olekzabl, kshalot, sohankunkerkar) — listed in `reviewers.md` only with focus areas.
+
+## 2026-05-11
+
+### v0.16.7 / v0.17.2 / v0.18.0 ingest
+
+**Data-collection commit**: `b8776e3175da41ba110c3213e5b7aebdd7f5422e`
+
+**Operator**: Claude Code, per the standing wiki ingest workflow.
+
+**Source files analysed** (283 new + 184 updated raw files in this collection run; the new files are listed in full below):
+
+- Issues (61): `issue-10705`, `issue-10706`, `issue-10750`, `issue-10751`, `issue-10759`, `issue-10773`, `issue-10777`, `issue-10778`, `issue-10802`, `issue-10807`, `issue-10812`, `issue-10813`, `issue-10814`, `issue-10815`, `issue-10816`, `issue-10822`, `issue-10824`, `issue-10827`, `issue-10831`, `issue-10847`, `issue-10848`, `issue-10852`, `issue-10861`, `issue-10865`, `issue-10866`, `issue-10872`, `issue-10876`, `issue-10880`, `issue-10897`, `issue-10901`, `issue-10902`, `issue-10904`, `issue-10911`, `issue-10912`, `issue-10913`, `issue-10918`, `issue-10920`, `issue-10926`, `issue-10929`, `issue-10932`, `issue-10933`, `issue-10934`, `issue-10938`, `issue-10939`, `issue-10942`, `issue-10946`, `issue-10953`, `issue-10960`, `issue-10965`, `issue-10968`, `issue-10986`, `issue-10988`, `issue-10991`, `issue-10995`, `issue-11000`, `issue-11003`, `issue-11006`, `issue-11024`, `issue-11029`, `issue-11055`, `issue-11061`.
+- PRs (222): `pr-10686`, `pr-10707`, `pr-10723`, `pr-10744`, `pr-10745`, `pr-10747`, `pr-10754`, `pr-10755`, `pr-10779`, `pr-10784`, `pr-10785`, `pr-10797`–`pr-10801`, `pr-10803`–`pr-10806`, `pr-10808`–`pr-10811`, `pr-10817`–`pr-10821`, `pr-10823`, `pr-10825`, `pr-10826`, `pr-10828`–`pr-10830`, `pr-10832`–`pr-10846`, `pr-10849`–`pr-10851`, `pr-10853`–`pr-10860`, `pr-10862`–`pr-10864`, `pr-10867`–`pr-10871`, `pr-10873`–`pr-10875`, `pr-10877`–`pr-10895`, `pr-10898`–`pr-10900`, `pr-10903`, `pr-10905`–`pr-10910`, `pr-10914`–`pr-10917`, `pr-10919`, `pr-10921`–`pr-10925`, `pr-10927`, `pr-10928`, `pr-10930`, `pr-10931`, `pr-10935`–`pr-10937`, `pr-10940`, `pr-10941`, `pr-10943`–`pr-10945`, `pr-10947`–`pr-10952`, `pr-10954`–`pr-10959`, `pr-10961`–`pr-10964`, `pr-10966`, `pr-10967`, `pr-10969`–`pr-10985`, `pr-10987`, `pr-10989`, `pr-10990`, `pr-10992`–`pr-10994`, `pr-10996`–`pr-10999`, `pr-11001`, `pr-11002`, `pr-11004`, `pr-11005`, `pr-11007`–`pr-11023`, `pr-11025`–`pr-11028`, `pr-11030`–`pr-11054`, `pr-11056`–`pr-11060`.
+
+**Triage outcome**: of the 283 new files, ~75 carry merged behaviour worth documenting. The remainder are open issues, open/draft PRs, KEPs, flaky-test reports, release-tracking issues, dependency bumps, and test-infra cleanups — all excluded by the "merged, shipped behaviour only" rule from CLAUDE.md.
+
+**Wiki pages updated** (no new pages — depth on existing pages favoured per the prompt):
+
+- `wiki/cluster-queue.md` — NEW sections: "Finalizer (`kueue.x-k8s.io/cluster-queue`)" documenting the scheduler-cleanup race and its fix in [PR #10821](https://github.com/kubernetes-sigs/kueue/pull/10821) (cherry-picked to release-0.16, release-0.17 in v0.16.7 / v0.17.2; tracked in [issue #10759](https://github.com/kubernetes-sigs/kueue/issues/10759)); "Configuration: `quotaCheckStrategy` (alpha, v0.18)" covering the new field gated by the `QuotaCheckStrategy` feature gate, with `IgnoreUndeclared` mode (v0.18.0 release note from [issue #10861](https://github.com/kubernetes-sigs/kueue/issues/10861)).
+- `wiki/concurrent-admission.md` — NEW "Implementation details (v0.18 hardening)" section covering: scheduling-equivalence hash for Variants ([PR #10910](https://github.com/kubernetes-sigs/kueue/pull/10910)), parent → Variant indexer ([PR #10921](https://github.com/kubernetes-sigs/kueue/pull/10921) / [issue #10904](https://github.com/kubernetes-sigs/kueue/issues/10904)), skip-less-favorable-Variant guard ([PR #10917](https://github.com/kubernetes-sigs/kueue/pull/10917) / [issue #10913](https://github.com/kubernetes-sigs/kueue/issues/10913)), Variant lifecycle Events ([PR #10951](https://github.com/kubernetes-sigs/kueue/pull/10951)), comma-separated annotation parsing cleanup ([PR #10957](https://github.com/kubernetes-sigs/kueue/pull/10957)), `preemption.Target` wrapping cleanup ([PR #10954](https://github.com/kubernetes-sigs/kueue/pull/10954)); also updated the StrictFIFO constraint to note the new webhook rejection in [PR #11022](https://github.com/kubernetes-sigs/kueue/pull/11022).
+- `wiki/failure-recovery.md` — NEW "Pods already in a terminal phase" subsection: terminal-phase (Failed/Succeeded) pods on unreachable nodes are now also force-deleted when annotated, fixing JobSet cascade-deletion deadlocks ([PR #10853](https://github.com/kubernetes-sigs/kueue/pull/10853) cherry-picked in v0.16.7 / v0.17.2, KEP follow-up [PR #10854](https://github.com/kubernetes-sigs/kueue/pull/10854), tracked in [issue #10847](https://github.com/kubernetes-sigs/kueue/issues/10847)).
+- `wiki/fair-sharing.md` — NEW: "Where you can set `fairSharing.weight` — CQ vs Cohort" clarifying the per-level semantics and the documentation gap in [issue #10872](https://github.com/kubernetes-sigs/kueue/issues/10872); "`SubtreeQuota` invalidation on cohort deletion" describing the cache-staleness fix in [PR #10797](https://github.com/kubernetes-sigs/kueue/pull/10797); "Nil-pointer panic on cohort-less CQs" describing the [PR #10891](https://github.com/kubernetes-sigs/kueue/pull/10891) fix.
+- `wiki/feature-gates.md` — Three new bullets (`FinishOrphanedWorkloads` downgrade with full root-cause writeup citing [PR #11010](https://github.com/kubernetes-sigs/kueue/pull/11010) / [PR #11014](https://github.com/kubernetes-sigs/kueue/pull/11014) / [issue #10901](https://github.com/kubernetes-sigs/kueue/issues/10901); new alpha `QuotaCheckStrategy`; new alpha action-required `RejectUpdatesToCQWithInvalidOnFlavors`); new "v0.18 graduations" subsection listing `MultiKueueRedoAdmissionOnEvictionInWorker`, `MultiKueueWaitForWorkloadAdmitted`, `SkipFinalizersForPodsSuspendedByParent`.
+- `wiki/integration-appwrapper.md` — NEW "AppWrapper version pin" section: v0.18.0 ships against AppWrapper v1.2.1 ([PR #10898](https://github.com/kubernetes-sigs/kueue/pull/10898)); dependency-only patch.
+- `wiki/integration-leaderworkerset.md` — NEW "v0.18.0 behaviour changes" with four subsections: `nodeSelector` mutability on running LWS (#10275, cherry-picks [PR #10944](https://github.com/kubernetes-sigs/kueue/pull/10944) / [PR #10930](https://github.com/kubernetes-sigs/kueue/pull/10930)), `queue-name` mutable while idle (#4932), `WorkloadKeyForLeaderWorkerSet` helper unification (#8843, cherry-pick [PR #10945](https://github.com/kubernetes-sigs/kueue/pull/10945)), PodTemplate metadata propagation (#10330, closes [issue #10326](https://github.com/kubernetes-sigs/kueue/issues/10326)).
+- `wiki/integration-rayjob.md` — NEW "Ray version pin (v0.18.0)" section: Ray bumped 2.41.0 → 2.53.0 ([PR #10707](https://github.com/kubernetes-sigs/kueue/pull/10707) with cherry-picks [PR #10958](https://github.com/kubernetes-sigs/kueue/pull/10958) / [PR #10959](https://github.com/kubernetes-sigs/kueue/pull/10959)) due to opencensus SIGABRT in 2.41.0; resource baseline implications.
+- `wiki/integration-trainjob.md` — NEW "Mutating webhook scope (v0.18.0)" section: webhook no longer patches the referenced TrainingRuntime, only the TrainJob itself ([PR #10829](https://github.com/kubernetes-sigs/kueue/pull/10829) / fixes #10099); avoids race when one runtime is shared across namespaces.
+- `wiki/metrics.md` — NEW "Cohort CPU unit fix" subsection ([PR #10747](https://github.com/kubernetes-sigs/kueue/pull/10747) / [issue #10746](https://github.com/kubernetes-sigs/kueue/issues/10746)) explaining the `kueue_cohort_subtree_*` milliCPU-vs-CPU-units bug; "Stale cohort metrics after subtree change" cross-link to [fair-sharing](fair-sharing.md); new "v0.18.0 metric changes" listing `workload_eviction_latency_seconds` (new histogram, #10323) and the `evicted_workloads_once_total` `detailed_reason` → `underlying_cause` rename (#10637, action-required).
+- `wiki/release-process.md` — Updated representative release tracking with v0.16.7 ([issue #10706](https://github.com/kubernetes-sigs/kueue/issues/10706)), v0.17.2 ([issue #10705](https://github.com/kubernetes-sigs/kueue/issues/10705)), v0.18.0 ([issue #10861](https://github.com/kubernetes-sigs/kueue/issues/10861)); NEW "v0.18.0 highlights" section summarising the action-required items, new features, stable graduations, and notable bug fixes from the v0.18.0 changelog.
+- `wiki/scheduler-internals.md` — NEW "Inadmissible-workload requeue guard" subsection covering [PR #11014](https://github.com/kubernetes-sigs/kueue/pull/11014) and the `FinishOrphanedWorkloads` regression motivation; NEW "Second-pass seeding (multi-resource workloads)" subsection covering [PR #11005](https://github.com/kubernetes-sigs/kueue/pull/11005) / fixes #9048 (multi-resource second-pass double-counting bug).
+- `wiki/topology-aware-scheduling.md` — NEW "Snapshot internals (`tas_flavor_snapshot.go`)" with three deep subsections: empty-children over-estimation in `stateWithLeader` ([PR #10841](https://github.com/kubernetes-sigs/kueue/pull/10841) cherry-pick of #10783, prep [PR #10843](https://github.com/kubernetes-sigs/kueue/pull/10843), tracked in [issue #10778](https://github.com/kubernetes-sigs/kueue/issues/10778) and [issue #10812](https://github.com/kubernetes-sigs/kueue/issues/10812)); negative state propagation into `TopologyAssignment.podCounts.individual` ([PR #10949](https://github.com/kubernetes-sigs/kueue/pull/10949)); multi-resource second-pass double-counting ([PR #11005](https://github.com/kubernetes-sigs/kueue/pull/11005)); NEW "Performance: incremental non-TAS usage cache" describing the per-node aggregation cache in #10366 (cherry-pick [PR #11041](https://github.com/kubernetes-sigs/kueue/pull/11041)); NEW "NodeHotSwap 'late pods'" subsection covering #10760 (cherry-picks [PR #10837](https://github.com/kubernetes-sigs/kueue/pull/10837) / [PR #10838](https://github.com/kubernetes-sigs/kueue/pull/10838)).
+
+**Excluded items of note** (not documented; visible in this batch but not yet shipped behaviour):
+
+- Open ConcurrentAdmission proposals: `HoldFirstAdmission` mode ([issue #10911](https://github.com/kubernetes-sigs/kueue/issues/10911)), mutable `concurrentAdmissionPolicy` API ([issue #10912](https://github.com/kubernetes-sigs/kueue/issues/10912)), reaction to ClusterQueue `resourceGroups` changes ([issue #10918](https://github.com/kubernetes-sigs/kueue/issues/10918)), single-Variant-eviction policy ([issue #10920](https://github.com/kubernetes-sigs/kueue/issues/10920)).
+- Open TAS/preemption bug reports: TAS preemption skipped for Deployment-backed workloads ([issue #10929](https://github.com/kubernetes-sigs/kueue/issues/10929)), `flavorFungibility: TryNextFlavor` ghost-quota deadlock ([issue #10824](https://github.com/kubernetes-sigs/kueue/issues/10824)), FairSharing + TAS conflict ([issue #10815](https://github.com/kubernetes-sigs/kueue/issues/10815)), TAS `preferredDuringSchedulingIgnoredDuringExecution` support ([issue #10902](https://github.com/kubernetes-sigs/kueue/issues/10902) / open [PR #10903](https://github.com/kubernetes-sigs/kueue/pull/10903)), Decouple non-leader TAS from `stateWithLeader` ([issue #10812](https://github.com/kubernetes-sigs/kueue/issues/10812)).
+- Open MultiKueue / admission bugs: Workload `Admitted` condition not flipped on AdmissionCheck Rejection ([issue #10807](https://github.com/kubernetes-sigs/kueue/issues/10807)), MultiKueue Prebuilt Preemption Event clarity ([issue #10968](https://github.com/kubernetes-sigs/kueue/issues/10968)), FeatureGates not validated on configMap/CLI input ([issue #10866](https://github.com/kubernetes-sigs/kueue/issues/10866) / open fix [PR #10931](https://github.com/kubernetes-sigs/kueue/pull/10931)).
+- Open features/proposals: scheduling-goodput metric ([issue #10813](https://github.com/kubernetes-sigs/kueue/issues/10813) / WIP [PR #10987](https://github.com/kubernetes-sigs/kueue/pull/10987)), per-Workload metrics ([issue #10876](https://github.com/kubernetes-sigs/kueue/issues/10876)), Inadmissible-Workloads metrics ([issue #10852](https://github.com/kubernetes-sigs/kueue/issues/10852) / open [PR #10899](https://github.com/kubernetes-sigs/kueue/pull/10899)), pending-resource metric for head-of-queue ([issue #10897](https://github.com/kubernetes-sigs/kueue/issues/10897)), workload/job dependencies API ([issue #11024](https://github.com/kubernetes-sigs/kueue/issues/11024)), Kueue + Grove integration ([issue #10831](https://github.com/kubernetes-sigs/kueue/issues/10831)), `WorkloadPriorityClassDefaulting` (open [PR #10798](https://github.com/kubernetes-sigs/kueue/pull/10798)), composable MultiKueue dispatcher (open [PR #10784](https://github.com/kubernetes-sigs/kueue/pull/10784) / [PR #10937](https://github.com/kubernetes-sigs/kueue/pull/10937)), TAS LFC fragmentation reduction ([PR #10878](https://github.com/kubernetes-sigs/kueue/pull/10878)), DRA → Beta ([PR #10996](https://github.com/kubernetes-sigs/kueue/pull/10996)), Extended Resources → Beta ([PR #10973](https://github.com/kubernetes-sigs/kueue/pull/10973)).
+- Documentation/skills/test-infra/release plumbing: numerous merged docs (ConcurrentAdmission docs, Quick Start guide, KubeCon talk update, multikueue-e2e docs), agent-skills additions and skill-tooling work, Helm-test deduplication, test wrappers / labels (`GroupNameLabel`, `PrebuiltWorkloadLabel`), Eventually-wrapping for flake reduction, e2e timeout/recovery bumps, Dockerfile multi-arch fixes, controller-runtime Event Recorder migration ([PR #10971](https://github.com/kubernetes-sigs/kueue/pull/10971) open), HA follower-cache regression test ([PR #10811](https://github.com/kubernetes-sigs/kueue/pull/10811) — test only; the underlying fix was #10518/#10529, already shipped).
+
+**Note for future ingests**: many of the open items above are in active development and will likely land in a future patch or v0.19; revisit when their PRs merge. In particular [PR #10996](https://github.com/kubernetes-sigs/kueue/pull/10996) (DRA → Beta), [PR #10973](https://github.com/kubernetes-sigs/kueue/pull/10973) (Extended Resources → Beta), [PR #10798](https://github.com/kubernetes-sigs/kueue/pull/10798) (WorkloadPriorityClassDefaulting), [PR #10878](https://github.com/kubernetes-sigs/kueue/pull/10878) (TAS fragmentation), and the open MultiKueue dispatcher refactors will each warrant page updates when shipped.
+
+## 2026-05-06
+
+### MultiKueueCluster reconnect mechanics
+
+**Source**: `pkg/controller/admissionchecks/multikueue/multikueuecluster.go` (read directly), prompted by user question about a multikueue e2e log showing two `setting client config` errors 6 ms apart with `retryAfter: 5s` and `retryAfter: 10s`.
+
+**What changed**:
+
+- `wiki/multikueue.md` — added "MultiKueueCluster reconnect mechanics" section documenting the `2^(n-1) * 5s` backoff (capped at ~5m20s, `retryMaxSteps=7`), the `failedConnAttempts` / `connecting` state, and why the condition flip `True/Connected → False/ClientConnectionFailed` causes a self-triggered second reconcile (status-update event re-enqueues the cluster before `RequeueAfter` fires; the cascade stops after one extra cycle because the second status write is a no-op via `cmpConditionState`).
+
+**Why it's worth a wiki entry**: not visible from the [multikueue](multikueue.md) high-level flow; the "double error in the same second" pattern is a real operational footgun when reading manager logs.
+
+## 2026-04-30
+
+### Reviewer profile: mimowo
+
+**Data-collection commit**: `663bb2a2f206bf7f721aebef491d25ac8efb21ee`
+
+**Operator**: Claude Code, driven by user request to analyze maintainer review style for LLM code-review agents.
+
+**What was created**:
+
+- `wiki/reviewer-mimowo.md` — NEW page profiling @mimowo's review philosophy, patterns, communication style, and a checklist for LLM reviewers. Drawn from analysis of review comments across 6,000+ PRs where @mimowo participated, with representative deep reads of [PR #4444](https://github.com/kubernetes-sigs/kueue/pull/4444), [PR #8082](https://github.com/kubernetes-sigs/kueue/pull/8082), [PR #8151](https://github.com/kubernetes-sigs/kueue/pull/8151), [PR #8186](https://github.com/kubernetes-sigs/kueue/pull/8186), [PR #8341](https://github.com/kubernetes-sigs/kueue/pull/8341), [PR #8464](https://github.com/kubernetes-sigs/kueue/pull/8464), [PR #8530](https://github.com/kubernetes-sigs/kueue/pull/8530), [PR #8805](https://github.com/kubernetes-sigs/kueue/pull/8805), [PR #9311](https://github.com/kubernetes-sigs/kueue/pull/9311), [PR #9619](https://github.com/kubernetes-sigs/kueue/pull/9619).
+
+**What changed**:
+
+- `wiki/index.md` — added "Reviewer profiles" section at the bottom; linked [reviewer-mimowo](reviewer-mimowo.md).
+
+**Scope and method**:
+
+Grepped all 8,241 PR files for `@mimowo` comments; identified PRs with 5+ comments from them; read 10 representative PRs spanning 2025-03 through 2026-04 to collect inline review comments, prose feedback, and approval patterns. Synthesized into categories: backwards compatibility, naming, API design, test requirements, log verbosity, helper extraction, communication vocabulary, approval workflow.
+
+## 2026-04-28
+
+### Lint pass on the bulk-expansion entry
+
+**Operator**: Claude Code, follow-up to the same-day gap-analysis ingest.
+
+**What changed**:
+
+- Inline source citations on the 19 new pages stripped of the redundant `raw/kueue/` prefix; paths are now repo-relative (e.g. `(source: keps/4136-admission-fair-sharing/README.md)`), matching the convention already in use on the testing pages.
+- Stage labels normalized: every new page that documents a single feature now carries a top-of-page `> **Stage: X** — feature-gate \`Name\`, …` blockquote. Pages that previously held a separate `## Stage` or `## Feature gate` section have had it folded into the top callout. Pages without a single owning feature (`scheduler-internals`, `cache-architecture`, `debugging-guide`) intentionally have no callout.
+- `wiki/index.md` — `**[Stable/GA]**` on `[[resource-transformer]]` collapsed to `**[Stable]**`; `Last updated` bumped.
+- `wiki/feature-gates.md` — extended the "Gates that have shipped" list to cover `AdmissionFairSharing`, `ConcurrentAdmission`, `MultiKueueOrchestratedPreemption`, `AdmissionGatedBy`, `WorkloadPriorityBoost`, `FailureRecovery`, `MaxExecTime`, `ManagedJobsNamespaceSelectorAlwaysRespected`, `DRAExtendedResources`, `SparkApplicationIntegration`. Existing `LocalQueueDefaulting` bullet repointed at `[[local-queue-defaulting]]`. Added a config-only-knobs callout for `objectRetentionPolicies` and `integrations.frameworks`.
+- Wired the eight orphan pages: `[[concurrent-admission]]` from `admission-check`, `scheduler-internals`, `workload`; `[[debugging-guide]]` from `architecture`, `kueuectl`, `metrics`, `scheduler-internals`; `[[integration-spark]]`, `[[integration-statefulset]]`, `[[integration-trainjob]]` from `integrations`; `[[multikueue-orchestrated-preemption]]` from `multikueue`, `preemption`; `[[preemption-cost]]` from `preemption`, `workload-priority`; `[[workload-garbage-collection]]` and `[[workload-max-execution-time]]` from `workload`.
+- `[[kueue-overview]]` cross-linked from `integrations`, `kueuectl`, `debugging-guide` (it was previously only linked from `architecture`).
+- `wiki/dra.md` — Related-pages list now includes `[[provisioning-request]]`. The duplicated DRA-vs-resource-transformer comparison was collapsed to a one-line cross-link to the canonical version on `[[resource-transformer]]`.
+- `wiki/log.md` — annotated the `[[wiki-page]]` literal (line 58) as a placeholder so readers don't mistake it for a broken link.
+
+**Not changed**: the `**Sources**:` headers on individual pages still carry the full `raw/kueue/...` paths, since those serve as a self-contained "where this came from" reference and the redundancy is one-line, not per-paragraph.
+
+### Gap analysis and bulk wiki expansion (19 new pages)
+
+**Data-collection commit**: `663bb2a2f206bf7f721aebef491d25ac8efb21ee`
+
+**Operator**: Claude Code, driven by a gap analysis of KEPs in `raw/kueue/keps/` and job types in `raw/kueue/pkg/controller/jobs/` that lacked wiki coverage.
+
+**What was created** (19 new pages):
+
+#### Features and scheduling
+- `wiki/dra.md` — **Alpha** DRA support (KEP-2941): ResourceClaimTemplate and extended-resource paths, `deviceClassMappings` config, feature gates `DynamicResourceAllocation` + `DRAExtendedResources`.
+- `wiki/resource-transformer.md` — **GA** Configurable resource transformers (KEP-2937): Replace/Retain modes, MIG GPU slicing, budget credits use case, `multiplyBy` field.
+- `wiki/admission-fair-sharing.md` — **Beta** Admission fair sharing (KEP-4136): usage-decay, entry penalty, AdmissionScope, weight config; distinct from preemption-based fair sharing.
+- `wiki/concurrent-admission.md` — **Alpha** Concurrent admission (KEP-8691): Parent/Variant Workload model, flavor racing, migration policies.
+- `wiki/admission-gated-by-annotation.md` — **Alpha** `kueue.x-k8s.io/admission-gated-by` annotation (KEP-6915): delay admission for external controllers patching resource requests.
+- `wiki/preemption-cost.md` — **Alpha** `kueue.x-k8s.io/priority-boost` annotation (KEP-7990): dynamic effective priority for scheduling and preemption candidate ordering.
+- `wiki/multikueue-orchestrated-preemption.md` — **Alpha** MultiKueue orchestrated preemption (KEP-8303): PreemptionGate API, serialized ungating, 5-min timeout.
+- `wiki/failure-recovery.md` — **Alpha** Failure recovery (KEP-6757): zombie pod force-delete, `safe-to-forcefully-delete` annotation, `FailureRecovery` gate.
+- `wiki/workload-max-execution-time.md` — **Beta** Maximum execution time (KEP-3125): `spec.maximumExecutionTimeSeconds`, accumulation across preemption cycles, deactivation outcome.
+
+#### Operator tooling
+- `wiki/workload-garbage-collection.md` — **Stable** GC of finished/deactivated Workloads (KEP-1618): `objectRetentionPolicies` config, cascade deletion warning.
+- `wiki/local-queue-defaulting.md` — **Stable** LocalQueue defaulting (KEP-2936): auto-inject `queue-name: default` when a `default` LQ exists in the namespace.
+- `wiki/manage-jobs-selectively.md` — **Stable** Selective job management (KEP-3589): `manageJobsWithoutQueueName` + `managedJobsNamespaceSelector`, namespace-selector patterns.
+
+#### New integrations
+- `wiki/integration-spark.md` — **Alpha** SparkApplication (Spark Operator v2): driver+executor PodSets, no dynamic allocation, no MultiKueue support.
+- `wiki/integration-statefulset.md` — **Beta** StatefulSet: pod scheduling gates (no spec.suspend), MultiKueue adapter with limited status sync.
+- `wiki/integration-trainjob.md` — **Alpha** TrainJob (Training Operator v2): delegates PodSets to child JobSet, reclaimable pods, full MultiKueue status sync.
+
+#### Developer and debugging
+- `wiki/job-framework-interface.md` — **Stable** GenericJob interface (KEP-369): all required methods, optional interfaces, base reconciler, webhook scaffolding, integration registration.
+- `wiki/debugging-guide.md` — Synthesized from source code and GitHub issues: workload condition table, 6 root cause categories (quota, flavor mismatch, admission check, PodsReady timeout, TAS, deactivation), kueuectl commands, Prometheus metrics.
+- `wiki/scheduler-internals.md` — The 6-phase scheduling cycle (Heads → Snapshot → Nominate → Iterator → processEntry → Requeue), FlavorAssigner modes (Fit/Preempt/NoFit), quota tiers, fair-sharing iterator.
+- `wiki/cache-architecture.md` — Scheduler cache vs queue manager, per-cycle snapshot, `hierarchy.Manager`, cycle detection, informer-based consistency model.
+
+**Also changed**:
+- `wiki/index.md` — 19 new entries added under existing and new subsections; alpha/beta/stable labels added to relevant entries.
+- `wiki/dra.md` — added prominent alpha callout block after the stage reminder from user.
+
+**Sources**: `raw/kueue/keps/` (KEPs 2941, 2937, 4136, 8691, 6915, 7990, 8303, 6757, 3125, 1618, 2936, 3589, 369), `raw/kueue/pkg/scheduler/`, `raw/kueue/pkg/cache/`, `raw/kueue/pkg/controller/jobframework/`, `raw/kueue/pkg/controller/jobs/{sparkapplication,statefulset,trainjob}/`, `raw/kueue/pkg/dra/`, `raw/github/kubernetes-sigs__kueue/` (selected issues for debugging patterns).
+
+## 2026-04-27
+
+### Triage-only batch (no wiki changes)
+
+**Data-collection commit**: `663bb2a2f206bf7f721aebef491d25ac8efb21ee`
+
+**Source files reviewed**:
+
+- Issues: `issue-10766.md`, `issue-10786.md`, `issue-10792.md`, `issue-10795.md`
+- PRs: `pr-10725.md`, `pr-10752.md`, `pr-10753.md`, `pr-10760.md`, `pr-10775.md`, `pr-10780.md`, `pr-10782.md`, `pr-10783.md`, `pr-10788.md`, `pr-10793.md`, `pr-10794.md`, `pr-10796.md`
+
+**Outcome**: No wiki pages created or updated. All items fall under the exclusion rules:
+
+- `issue-10766` — KEP discussion ("Composable dispatcher" for MultiKueue); proposal-stage.
+- `issue-10786`, `issue-10792` — flaky-test report and E2E cleanup task; admin/test-infra.
+- `issue-10795` — open RayService bug ("Redis cleanup jobs enter Suspended"); not yet fixed.
+- `pr-10725` — open MultiKueue past-execution-time bug fix; unmerged.
+- `pr-10752` — open TAS test fix; unmerged + test-infra.
+- `pr-10753` — merged but `kind/flake` only; the bug analysis surfaced a real CQ-cleanup race (CQ may stick around if last evicting workloads + LQ are deleted in a narrow window) which the maintainers explicitly deferred to a separate issue rather than fixing in shipped code. No behaviour change to record.
+- `pr-10760` — open TAS NodeHotSwap "late pods" UnhealthyNodes pollution fix; unmerged.
+- `pr-10775` — open Dockerfile multi-arch fix; release/build infra.
+- `pr-10780` — open additional perf tests; test infra.
+- `pr-10782` — open indexer-test addition; test infra.
+- `pr-10783` — open TAS `stateWithLeader` aggregation fix for grouped PodSets; unmerged.
+- `pr-10788` — merged backport (release-0.17) of an MK e2e flake timeout bump; admin/test-infra.
+- `pr-10793`, `pr-10794` — zh-CN doc translations; localization, no behaviour.
+- `pr-10796` — open KEP-10765 (`WorkloadPriorityClassDefaulting` feature gate proposal); proposal-stage.
+
+**Note for future ingests**: PR #10725 (MultiKueue past-execution-time), #10760 (TAS late-pods/UnhealthyNodes), #10783 (TAS grouped-PodSet `stateWithLeader`), and the KEP-10765 implementation should be revisited once merged — they each refine non-obvious controller invariants worth documenting in `[[multikueue]]`, `[[topology-aware-scheduling]]`, or `[[workload-priority]]`.
+
+## 2026-04-23
+
+### Developer-workflow (testing) section
+
+**Operator**: Claude Code, per the `/ultraplan` executed on 2026-04-23 (developer testing wiki).
+
+**What was created**:
+
+- `wiki/testing.md` — landing page for the new Developer-workflow section. Test pyramid (unit / integration / e2e), prerequisites, `make kind-image-build` vs `make image-build` ([PR #5414](https://github.com/kubernetes-sigs/kueue/pull/5414)), per-tier run commands, four focus strategies (label filter, `--focus`, `ginkgo.FIt`, narrowed package), CI job map (attested subset), `TEST_LOG_LEVEL`, bot commands (`/retest`, `/test <job>`, `/retitle`), flake-debugging playbook, `make verify` / `make lint-fix` / `make update-helm` / `make generate manifests` notes.
+- `wiki/testing-integration.md` — `envtest` suites under `test/integration/`; directory map (singlecluster, multikueue, framework); four CI variants (main/baseline/extended/multikueue); label taxonomy (controllers, jobs, features, areas, slow/redundant); Ginkgo conventions (`Ordered`, `ContinueOnFailure`, `DescribeTable`, `DeferCleanup`, builders in `pkg/util/testing`, helpers in `test/util/util.go`); timeout-constant table from `test/util/constants.go`; three flake patterns citing [issue #9952](https://github.com/kubernetes-sigs/kueue/issues/9952) and [issue #9954](https://github.com/kubernetes-sigs/kueue/issues/9954).
+- `wiki/testing-e2e.md` — full suite matrix (singlecluster, multikueue, multikueue-sequential, multikueue-dra, tas, dra, certmanager, sequential/baseline, sequential/extended, upgrade, kueueviz, k8s-main-was); `E2E_MODE=ci|dev` lifecycle from `hack/testing/e2e-common.sh`; dev-mode speedup vars (`E2E_SKIP_REINSTALL`, `E2E_SKIP_IMAGE_RELOAD`, `E2E_ENFORCE_OPERATOR_UPDATE`); the verbatim MultiKueue invocation from [issue #10200](https://github.com/kubernetes-sigs/kueue/issues/10200); parallelization defaults; legacy `E2E_RUN_ONLY_ENV` attach mode; flake patterns from [issue #6525](https://github.com/kubernetes-sigs/kueue/issues/6525), [issue #3044](https://github.com/kubernetes-sigs/kueue/issues/3044), [issue #10200](https://github.com/kubernetes-sigs/kueue/issues/10200).
+- `wiki/testing-performance.md` — scheduler perf targets and configs (baseline, TAS); `SCALABILITY_*` env vars; `hack/testing/compare-performance.sh`; primary metric signals; explicit note that Prow job names for perf are not individually attested in the raw/github corpus.
+
+**Also changed**:
+
+- `wiki/index.md` — added a "Developer workflow" section after "Lifecycle and performance" with the four new pages.
+- `wiki/performance-and-scale.md` — reciprocal link to [testing-performance](testing-performance.md) under Related pages.
+
+**Sources cited inline**: [issue #9952](https://github.com/kubernetes-sigs/kueue/issues/9952), [issue #9954](https://github.com/kubernetes-sigs/kueue/issues/9954), [issue #3044](https://github.com/kubernetes-sigs/kueue/issues/3044), [issue #6525](https://github.com/kubernetes-sigs/kueue/issues/6525), [issue #10200](https://github.com/kubernetes-sigs/kueue/issues/10200), [PR #2415](https://github.com/kubernetes-sigs/kueue/pull/2415), [PR #5414](https://github.com/kubernetes-sigs/kueue/pull/5414), [PR #6906](https://github.com/kubernetes-sigs/kueue/pull/6906). Authoritative repo files cited by path: `Makefile-test.mk`, `hack/testing/e2e-common.sh`, `hack/testing/e2e-test.sh`, `hack/testing/e2e-multikueue-test.sh`, `hack/testing/performance-test.sh`, `hack/testing/compare-performance.sh`, `test/util/constants.go`, `test/util/util.go`, `site/content/en/docs/contribution_guidelines/testing.md`, and the `test/integration/`, `test/e2e/`, `test/performance/` trees.
+
+**Correction noted**: The 2026-04-23 bulk-ingest entry above stated that `raw/kueue/` was uninitialized. That is no longer true — the submodule is populated, so this section could cite `Makefile-test.mk`, the `hack/testing/*.sh` runners, and the `test/` tree directly.
+
+### Convert citations to Obsidian wiki-link style
+
+**Operator**: Claude Code, per a follow-up request to the `/ultraplan` lint pass.
+
+**What was changed**:
+
+Converted all 300 inline source citations across 36 wiki pages from `(source: issue-NNN.md)` / `(source: pr-NNN.md)` form to Obsidian wiki-links `[[issue-NNN]]` / `[[pr-NNN]]`. Descriptive text after the em-dash is preserved, e.g. `([[issue-9633]] — confirms v0.17 GA)`. Bare in-prose references like `issue-3450.md` were also converted. The style-description sentence on line 23 of this log was updated to reflect the new convention.
+
+**Rationale**: Obsidian-style wiki-links render as clickable references in Obsidian (and compatible viewers), let the existing `[[wiki-page]]` (placeholder) convention extend uniformly to raw sources, and make it trivial to navigate from any claim to its source file under `raw/github/kubernetes-sigs__kueue/`.
+
+### Lint pass (citations + ProvisioningRequest page)
+
+**Operator**: Claude Code, per the `/ultraplan` executed on 2026-04-23 (lint the wiki).
+
+**What was changed**:
+
+- `wiki/feature-gates.md` — corrected `LocalQueueDefaulting` GA citation from [PR #3652](https://github.com/kubernetes-sigs/kueue/pull/3652) (KEP design PR, merged 2024-12-03) to [issue #9633](https://github.com/kubernetes-sigs/kueue/issues/9633) (confirms v0.17 GA). Softened the `AdmissionCheckRetry` bullet: dropped the [issue #10618](https://github.com/kubernetes-sigs/kueue/issues/10618) citation (that issue is about surface-message improvements, not the feature gate), marked the retry-across-flavors semantics claim as needing verification.
+- `wiki/admission-check.md` — rewrote the `Retry` bullet to accurately cite [issue #10618](https://github.com/kubernetes-sigs/kueue/issues/10618) as "improving the surfaced reason for Retry"; slimmed the ProvisioningRequest bullet and `admissionCheckStrategy` paragraph to summaries that link to the new `[[provisioning-request]]` page; added the new page to Related pages.
+- `wiki/provisioning-request.md` — NEW concept page covering controller + API object, `ProvisioningRequestConfig` (with `managedResources`), per-flavor gating via `admissionCheckStrategy`, tolerations/nodeSelectors flow-through, DWS (Dynamic Workload Scheduler) mode, and Retry interaction. Cites [issue #2572](https://github.com/kubernetes-sigs/kueue/issues/2572), [issue #2213](https://github.com/kubernetes-sigs/kueue/issues/2213), [issue #2260](https://github.com/kubernetes-sigs/kueue/issues/2260), [issue #10660](https://github.com/kubernetes-sigs/kueue/issues/10660).
+- `wiki/index.md` — added `[[provisioning-request]]` under "Admission and scheduling" after `[[admission-check]]`.
+
+**Also flagged (not fixed)**:
+
+- Weakly connected operator-tooling pages (`dashboard`, `importer`, `kueuectl`, `release-process`) each have only one non-index inbound link. They are not orphans per CLAUDE.md's definition; improvement deferred.
+- DRA / `DynamicResourceAllocation` (KEP-2941) does not yet warrant its own page (3 references total, no dedicated source ingested into `raw/`). Deferred.
+
+### Initial bulk ingest
+
+**Source**: `raw/github/kubernetes-sigs__kueue/` — 2,427 issues + 8,229 pull requests scraped from `kubernetes-sigs/kueue` (through April 2026).
+
+**Operator**: Claude Code, per the `/ultraplan` executed on 2026-04-23.
+
+**What was created**:
+
+- `wiki/index.md` — table of contents with 30+ entries, organized into seven sections (Start here, Core API objects, Admission and scheduling, Advanced scheduling, Integrations, Operator tooling, Lifecycle and performance).
+- Core concept pages: `kueue-overview`, `architecture`, `cluster-queue`, `local-queue`, `cohort`, `resource-flavor`, `workload`.
+- Admission and scheduling: `admission`, `admission-check`, `queueing-strategy`, `preemption`, `fair-sharing`, `borrowing-and-lending`, `workload-priority`, `gang-scheduling`, `elastic-jobs`.
+- Advanced scheduling: `topology-aware-scheduling`, `multikueue`.
+- Integrations: `integrations` + `integration-batchjob`, `integration-jobset`, `integration-kubeflow`, `integration-rayjob`, `integration-leaderworkerset`, `integration-appwrapper`, `integration-argo-workflow`, `integration-plain-pod`.
+- Operator tooling: `kueuectl`, `visibility-api`, `metrics`, `dashboard`, `webhooks`, `importer`.
+- Lifecycle: `feature-gates`, `release-process`, `performance-and-scale`.
+
+**Method**: For each concept, representative issues and PRs were located by grepping title lines in `raw/github/kubernetes-sigs__kueue/*.md` (e.g. foundational KEPs, graduation trackers, and representative bug reports). Pages cite those files inline as Obsidian wiki-links — `[[issue-NNN]]` or `[[pr-NNN]]` — which resolve to the corresponding files under `raw/github/kubernetes-sigs__kueue/`.
+
+**Out of scope**:
+
+- The `raw/kueue/` submodule (Kueue Go source) was not initialized, so code-level detail (file paths, function names in `pkg/`) is not covered.
+- The 10,656 raw issue/PR files are not individually summarized; they are cited only where they substantiate a conceptual claim.

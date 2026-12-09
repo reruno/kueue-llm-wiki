@@ -1,27 +1,52 @@
-# Resource Transformer
-
-**Summary**: Resource transformers let cluster admins define global rules that rewrite a workload's resource requests into different quota units before Kueue applies admission and quota calculations — without touching the actual Pod resource requests seen by kube-scheduler.
-
-**Sources**: `raw/kueue/keps/2937-resource-transformer/README.md`, `raw/kueue/keps/2937-resource-transformer/kep.yaml`, pr-15926.md, pr-15974.md, pr-15954.md, pr-16041.md, issue-14204.md, issue-15979.md, issue-14007.md, pr-12961.md, pr-12962.md, raw/kueue/pkg/workload/workload.go
-
-**Last updated**: 2026-10-21
-
+---
+type: Feature
+title: Resource Transformer
+description: "Resource transformers let cluster admins define global rules that rewrite a workload's resource requests into different quota units before Kueue applies admission and quota calculations — without touching the actual Pod resource requests seen by kube-scheduler."
+tags: [advanced-scheduling]
+sources:
+  - id: keps-2937-resource-transformer-README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/README.md
+  - id: keps-2937-resource-transformer-kep.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/kep.yaml
+  - id: pr-15926
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15926
+  - id: pr-15974
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15974
+  - id: pr-15954
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15954
+  - id: pr-16041
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16041
+  - id: issue-14204
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14204
+  - id: issue-15979
+    resource: https://github.com/kubernetes-sigs/kueue/issues/15979
+  - id: issue-14007
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14007
+  - id: pr-12961
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12961
+  - id: pr-12962
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12962
+  - id: pkg-workload-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go
+generated: { by: kueue-llm-wiki/agent, at: "2026-10-21T00:00:00Z" }
 ---
 
-> **Stage: Stable** — Promoted to GA on 2025-09-08. (source: keps/2937-resource-transformer/kep.yaml)
+# Resource Transformer
+
+> **Stage: Stable** — Promoted to GA on 2025-09-08.[^keps-2937-resource-transformer-kep.yaml]
 
 ## Problem
 
-Kueue normally maps a job's resource requests 1:1 into the [[workload]]'s resource requirements. This creates two pain points:
+Kueue normally maps a job's resource requests 1:1 into the [workload](workload.md)'s resource requirements. This creates two pain points:
 
-1. A [[cluster-queue]] must list every resource name the job requests in its `coveredResources` — including all MIG variants like `nvidia.com/mig-1g.5gb`, `nvidia.com/mig-2g.10gb`, `nvidia.com/mig-4g.20gb`.
+1. A [cluster-queue](cluster-queue.md) must list every resource name the job requests in its `coveredResources` — including all MIG variants like `nvidia.com/mig-1g.5gb`, `nvidia.com/mig-2g.10gb`, `nvidia.com/mig-4g.20gb`.
 2. There is no way to express quota in abstract units (e.g., "accelerator memory GB" or "team credits") without modifying pod specs.
 
-(source: keps/2937-resource-transformer/README.md)
+[^keps-2937-resource-transformer-README.md]
 
 ## Solution
 
-A `ResourceTransformation` list in Kueue's global `Configuration` defines per-resource rules that Kueue applies when computing the workload's effective resource request. The pod spec is never changed — only the quota-accounting view inside the [[workload]] is affected.
+A `ResourceTransformation` list in Kueue's global `Configuration` defines per-resource rules that Kueue applies when computing the workload's effective resource request. The pod spec is never changed — only the quota-accounting view inside the [workload](workload.md) is affected.
 
 ## Transformation rules
 
@@ -34,7 +59,7 @@ Each rule specifies:
 | `outputs` | Map of output resource name → quantity per unit of input |
 | `multiplyBy` | (optional) Another resource name whose quantity multiplies the output |
 
-(source: keps/2937-resource-transformer/README.md)
+[^keps-2937-resource-transformer-README.md]
 
 ## Use case 1: MIG GPU slicing (Replace)
 
@@ -57,7 +82,7 @@ resources:
       example.com/accelerator-memory: 20Gi
 ```
 
-A job requesting `nvidia.com/mig-1g.5gb: 2` and `nvidia.com/mig-2g.10gb: 1` is charged `20Gi` of `example.com/accelerator-memory`. The ClusterQueue only needs `coveredResources: ["cpu", "memory", "example.com/accelerator-memory"]`. (source: keps/2937-resource-transformer/README.md)
+A job requesting `nvidia.com/mig-1g.5gb: 2` and `nvidia.com/mig-2g.10gb: 1` is charged `20Gi` of `example.com/accelerator-memory`. The ClusterQueue only needs `coveredResources: ["cpu", "memory", "example.com/accelerator-memory"]`.[^keps-2937-resource-transformer-README.md]
 
 ## Use case 2: Budget / credits (Retain)
 
@@ -76,7 +101,7 @@ resources:
       example.com/credits: 1
 ```
 
-Set `borrowingLimit: 0` and `lendingLimit: 0` on the `credits` resource to enforce it as a hard team budget. (source: keps/2937-resource-transformer/README.md)
+Set `borrowingLimit: 0` and `lendingLimit: 0` on the `credits` resource to enforce it as a hard team budget.[^keps-2937-resource-transformer-README.md]
 
 ## Use case 3: Multiply two resources (multiplyBy)
 
@@ -92,7 +117,7 @@ resources:
       nvidia.com/total-gpumem: 1
 ```
 
-(source: keps/2937-resource-transformer/README.md)
+[^keps-2937-resource-transformer-README.md]
 
 ## Observability
 
@@ -103,7 +128,7 @@ couldn't assign flavors to pod set main: insufficient unused quota for
 example.com/accelerator-memory in flavor default-flavor, 20G more needed
 ```
 
-(source: keps/2937-resource-transformer/README.md)
+[^keps-2937-resource-transformer-README.md]
 
 ## Scope and limitations
 
@@ -112,24 +137,24 @@ example.com/accelerator-memory in flavor default-flavor, 20G more needed
 - Since v0.20-era fixes (pr-15954, pr-16041), transformations run **before** `excludeResourcePrefixes`; see the next section. (Earlier text of KEP-2937 says exclusions run first; that is no longer the implementation.)
 - Workload resource requests are not retroactively updated if transformations change after admission.
 
-(source: keps/2937-resource-transformer/README.md)
+[^keps-2937-resource-transformer-README.md]
 
 ## Comparison with DRA
 
 Both mechanisms allow Kueue's quota view to differ from pod requests, but:
 - Resource transformer: pod uses ordinary extended resources; Kueue rewrites them mathematically.
-- [[dra]]: pod uses `ResourceClaimTemplates`; Kueue maps `DeviceClasses` to logical names via `deviceClassMappings`.
+- [dra](dra.md): pod uses `ResourceClaimTemplates`; Kueue maps `DeviceClasses` to logical names via `deviceClassMappings`.
 
 They can coexist — a cluster might use resource transformers for legacy MIG resources while adopting DRA for new workloads.
 
 ## Order of operations: transformations first, exclusions on what is retained
 
-`totalRequestsFromPodSets` (`pkg/workload/workload.go`) builds a PodSet's effective requests in this order (source: raw/kueue/pkg/workload/workload.go, pr-15954.md, pr-16041.md, issue-14204.md):
+`totalRequestsFromPodSets` (`pkg/workload/workload.go`) builds a PodSet's effective requests in this order[^pkg-workload-workload.go][^pr-15954][^pr-16041][^issue-14204]:
 
 1. `resources.PodRequests(podSpec)` gives the raw (LimitRange/RuntimeClass-adjusted) requests.
 2. `applyResourceTransformations(specRequests, specRequests, transforms)` returns two lists: **retained** (inputs not transformed, plus inputs of `Retain` strategy) and **generated** (outputs). `multiplyBy` looks up the multiplier in the *full* raw request list, so an excluded resource still works as a multiplier.
 3. `dropExcludedResources(retained, excludeResourcePrefixes)` filters **only the retained** list. Generated outputs are never dropped by an exclusion.
-4. DRA logical resources are merged into `generated` (see [[dra]]); `effectiveRequests = retained + generated` (summed per name), floored at zero, then multiplied by the PodSet count.
+4. DRA logical resources are merged into `generated` (see [dra](dra.md)); `effectiveRequests = retained + generated` (summed per name), floored at zero, then multiplied by the PodSet count.
 
 Why this order (both bugs let a tenant bypass ClusterQueue quota):
 
@@ -144,17 +169,25 @@ A milli-valued input quantity used to be rounded **before** the output factor wa
 
 ## `multiplyBy: pods` cannot resolve
 
-issue-14007.md raised a second trigger for the silent multiplier-of-one fallback: `multiplyBy: pods`. `pods` is not a container resource, so it is not in the list transformations run over; flavor assignment writes it from the PodSet count much later. A PodSet of four asking `1024` was charged `1024` per Pod instead of `4096`. Naming `pods` in `multiplyBy` is now refused outright (next section). Any other `multiplyBy` name the workload does not request still multiplies by one silently. That case is visible in configuration rather than hidden by an exclusion (source: issue-14007.md).
+issue-14007.md raised a second trigger for the silent multiplier-of-one fallback: `multiplyBy: pods`. `pods` is not a container resource, so it is not in the list transformations run over; flavor assignment writes it from the PodSet count much later. A PodSet of four asking `1024` was charged `1024` per Pod instead of `4096`. Naming `pods` in `multiplyBy` is now refused outright (next section). Any other `multiplyBy` name the workload does not request still multiplies by one silently. That case is visible in configuration rather than hidden by an exclusion[^issue-14007].
 
 ## `pods` is refused in every transformation position
 
-A transformation may not name `pods` in `input`, `multiplyBy`, or as an `outputs` key. An `outputs: {pods: ...}` entry collides with Kueue's own Pod-count accounting and is silently overwritten by flavor assignment; `input` and `multiplyBy` are operands and cannot denote it at all, because transformations run *before* the Pod-count request is synthesized. Refused behind the `ReservedResourceNameValidation` gate (Beta/on from v0.20, Alpha/off on the 0.18 and 0.19 branches). Renaming an `outputs` key also requires updating the matching [[cluster-queue]] resource name. Full analysis in [[dra#The reserved `pods` resource name]] ([[pr-13989]], [[pr-14756]], [[pr-14758]], [[pr-14778]]).
+A transformation may not name `pods` in `input`, `multiplyBy`, or as an `outputs` key. An `outputs: {pods: ...}` entry collides with Kueue's own Pod-count accounting and is silently overwritten by flavor assignment; `input` and `multiplyBy` are operands and cannot denote it at all, because transformations run *before* the Pod-count request is synthesized. Refused behind the `ReservedResourceNameValidation` gate (Beta/on from v0.20, Alpha/off on the 0.18 and 0.19 branches). Renaming an `outputs` key also requires updating the matching [cluster-queue](cluster-queue.md) resource name. Full analysis in [dra: The reserved `pods` resource name](dra.md#the-reserved-pods-resource-name) ([PR #13989](https://github.com/kubernetes-sigs/kueue/pull/13989), [PR #14756](https://github.com/kubernetes-sigs/kueue/pull/14756), [PR #14758](https://github.com/kubernetes-sigs/kueue/pull/14758), [PR #14778](https://github.com/kubernetes-sigs/kueue/pull/14778)).
 
 ## Related pages
 
-- [[cluster-queue]]
-- [[workload]]
-- [[resource-flavor]]
-- [[admission]]
-- [[dra]]
-- [[feature-gates]]
+- [cluster-queue](cluster-queue.md)
+- [workload](workload.md)
+- [resource-flavor](resource-flavor.md)
+- [admission](admission.md)
+- [dra](dra.md)
+- [feature-gates](feature-gates.md)
+
+[^keps-2937-resource-transformer-kep.yaml]: [`keps/2937-resource-transformer/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/kep.yaml)
+[^keps-2937-resource-transformer-README.md]: [`keps/2937-resource-transformer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/README.md)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go)
+[^pr-15954]: [PR #15954](https://github.com/kubernetes-sigs/kueue/pull/15954)
+[^pr-16041]: [PR #16041](https://github.com/kubernetes-sigs/kueue/pull/16041)
+[^issue-14204]: [issue #14204](https://github.com/kubernetes-sigs/kueue/issues/14204)
+[^issue-14007]: [issue #14007](https://github.com/kubernetes-sigs/kueue/issues/14007)

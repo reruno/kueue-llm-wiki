@@ -1,12 +1,168 @@
-# Dashboard (KueueViz)
-
-**Summary**: KueueViz is a web UI for Kueue: it reads the Kueue API (pending counts come from ClusterQueue/LocalQueue status, not the [[visibility-api]]) to show per-[[cluster-queue]] usage, pending workloads, cohort utilization, and per-namespace quotas. It's a separate component (backend + frontend) deployed alongside Kueue, not part of the controller-manager.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-13970.md, pr-16392.md, pr-16394.md, pr-16696.md, pr-16739.md, pr-16608.md; 2026-10-21 batch: pr-17088.md, pr-17135.md, pr-17143.md, pr-17230.md, pr-17246.md, pr-17249.md, pr-16849.md, pr-17104.md, pr-17105.md, pr-17175.md, pr-17235.md, pr-17236.md, pr-17272.md, pr-17273.md, pr-17491.md, pr-17493.md, pr-16278.md, issue-17073.md, issue-17142.md, issue-17178.md, issue-17248.md, issue-16694.md, issue-17102.md, issue-17103.md, issue-17232.md, issue-17270.md, issue-17271.md, issue-17492.md and their backports; 2026-10-28 batch: pr-17207.md, pr-17755.md, issue-17177.md, pr-17536.md, pr-17667.md, pr-17669.md, issue-17532.md, pr-17537.md, pr-17555.md, pr-17568.md, issue-17533.md, pr-16522.md, pr-17791.md, pr-14142.md; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`; `raw/kueue/cmd/kueueviz/backend/`, `raw/kueue/cmd/kueueviz/OWNERS`, `raw/kueue/charts/kueue/templates/networkpolicy/` (CHANGELOG v0.20.3 / v0.19.10 read at kueue@966f00d21).; 2026-11-24 batch: pr-17906.md, pr-17908.md, pr-18014.md, pr-18349.md, pr-18678.md, pr-18679.md, pr-18633.md, pr-18667.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md
-
-**Last updated**: 2026-12-07
-
 ---
+type: Concept
+title: Dashboard (KueueViz)
+description: "KueueViz is a web UI for Kueue: it reads the Kueue API (pending counts come from ClusterQueue/LocalQueue status, not the visibility-api) to show per-cluster-queue usage, pending workloads, cohort utilization, and per-namespace quotas. It's a separate component (backend + frontend) deployed alongside Kueue, not part of the controller-manager."
+tags: [operator-tooling]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: pr-13970
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13970
+  - id: pr-16392
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16392
+  - id: pr-16394
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16394
+  - id: pr-16696
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16696
+  - id: pr-16739
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16739
+  - id: pr-16608
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16608
+  - id: pr-17088
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17088
+  - id: pr-17135
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17135
+  - id: pr-17143
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17143
+  - id: pr-17230
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17230
+  - id: pr-17246
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17246
+  - id: pr-17249
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17249
+  - id: pr-16849
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16849
+  - id: pr-17104
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17104
+  - id: pr-17105
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17105
+  - id: pr-17175
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17175
+  - id: pr-17235
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17235
+  - id: pr-17236
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17236
+  - id: pr-17272
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17272
+  - id: pr-17273
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17273
+  - id: pr-17491
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17491
+  - id: pr-17493
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17493
+  - id: pr-16278
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16278
+  - id: issue-17073
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17073
+  - id: issue-17142
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17142
+  - id: issue-17178
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17178
+  - id: issue-17248
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17248
+  - id: issue-16694
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16694
+  - id: issue-17102
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17102
+  - id: issue-17103
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17103
+  - id: issue-17232
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17232
+  - id: issue-17270
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17270
+  - id: issue-17271
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17271
+  - id: issue-17492
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17492
+  - id: pr-17207
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17207
+  - id: pr-17755
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17755
+  - id: issue-17177
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17177
+  - id: pr-17536
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17536
+  - id: pr-17667
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17667
+  - id: pr-17669
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17669
+  - id: issue-17532
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17532
+  - id: pr-17537
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17537
+  - id: pr-17555
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17555
+  - id: pr-17568
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17568
+  - id: issue-17533
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17533
+  - id: pr-16522
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16522
+  - id: pr-17791
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17791
+  - id: pr-14142
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14142
+  - id: CHANGELOG-CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+  - id: CHANGELOG-CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+  - id: CHANGELOG-CHANGELOG-0.18.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.18.md
+  - id: cmd-kueueviz-backend
+    resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/backend
+  - id: cmd-kueueviz-OWNERS
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/OWNERS
+  - id: charts-kueue-templates-networkpolicy
+    resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/charts/kueue/templates/networkpolicy
+  - id: pr-17906
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17906
+  - id: pr-17908
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17908
+  - id: pr-18014
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18014
+  - id: pr-18349
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18349
+  - id: pr-18678
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18678
+  - id: pr-18679
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18679
+  - id: pr-18633
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18633
+  - id: pr-18667
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18667
+  - id: pr-15293
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15293
+  - id: pr-15242
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15242
+  - id: pr-15591
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15591
+  - id: pr-15696
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15696
+  - id: pr-15574
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15574
+  - id: pr-15863
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15863
+  - id: issue-15669
+    resource: https://github.com/kubernetes-sigs/kueue/issues/15669
+  - id: cmd-kueueviz-backend-middleware-auth.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/backend/middleware/auth.go
+  - id: cmd-kueueviz-backend-handlers-handlers.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/backend/handlers/handlers.go
+  - id: pr-16905
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16905
+  - id: pr-16257
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16257
+  - id: pr-19063
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19063
+  - id: pr-20468
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20468
+  - id: pr-20469
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20469
+generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+---
+
+# Dashboard (KueueViz)
 
 ## Components
 
@@ -15,7 +171,7 @@
 
 ## Backend listen address and log level
 
-Until pr-16522 the backend could only be told a port (`KUEUEVIZ_PORT`, default `8080`) and always bound `:<port>` on all interfaces, which made running frontend and backend in one Pod awkward. `cmd/kueueviz/backend/config/server.go` now reads (source: pr-16522.md, fixes #3880; main only, not backported):
+Until pr-16522 the backend could only be told a port (`KUEUEVIZ_PORT`, default `8080`) and always bound `:<port>` on all interfaces, which made running frontend and backend in one Pod awkward. `cmd/kueueviz/backend/config/server.go` now reads[^pr-16522] (fixes [#3880](https://github.com/kubernetes-sigs/kueue/issues/3880); main only, not backported):
 
 | Flag | Env var | Default | Meaning |
 |---|---|---|---|
@@ -25,51 +181,51 @@ Until pr-16522 the backend could only be told a port (`KUEUEVIZ_PORT`, default `
 
 Flags override env vars (`GetServerAddress()` picks `Listen`, then `:<Port>`). Unlike `KUEUEVIZ_AUTH_MODE`, which fails startup on an unknown value (pr-17143, below), **an unknown log level silently falls back to `info`** (`parseLogLevel`). The development-mode pprof listener stays hard-coded to `localhost:6060` and starts only when Gin is not in release mode (`SetupPprof`). The Dockerfile sets `ENV KUEUEVIZ_PORT=8080`.
 
-**NetworkPolicy interaction.** The opt-in NetworkPolicies added by pr-14142 (`networkPolicy.enabled=true` in Helm, or `config/networkpolicy`) allow only TCP **8080** ingress to the Pods labelled `app: kueueviz-backend` and `app: kueueviz-frontend`, and the Helm template hard-codes that port. Unlike the controller-manager port, it is not derived from configuration. `networkPolicy.extraIngress` appends rules only to the controller-manager policy. A backend moved to another port with `--listen` therefore needs its own policy change when the policies are enabled (inferred from `charts/kueue/templates/networkpolicy/kueueviz-*.yaml` and `charts/kueue/values.yaml`; source: pr-14142.md). See [[security-authn-authz#Opt-in NetworkPolicies (pr-14142)]].
+**NetworkPolicy interaction.** The opt-in NetworkPolicies added by pr-14142 (`networkPolicy.enabled=true` in Helm, or `config/networkpolicy`) allow only TCP **8080** ingress to the Pods labelled `app: kueueviz-backend` and `app: kueueviz-frontend`, and the Helm template hard-codes that port. Unlike the controller-manager port, it is not derived from configuration. `networkPolicy.extraIngress` appends rules only to the controller-manager policy. A backend moved to another port with `--listen` therefore needs its own policy change when the policies are enabled (inferred from `charts/kueue/templates/networkpolicy/kueueviz-*.yaml` and `charts/kueue/values.yaml`; source: pr-14142.md). See [security-authn-authz: Opt-in NetworkPolicies (pr-14142)](security-authn-authz.md#opt-in-networkpolicies-pr-14142).
 
 ## Scope
 
-KueueViz is oriented at operational visibility, not management actions — edits happen through [[kueuectl]] or plain `kubectl`. The UI covers:
+KueueViz is oriented at operational visibility, not management actions — edits happen through [kueuectl](kueuectl.md) or plain `kubectl`. The UI covers:
 
 - Cluster-queue list with usage vs. nominal quota.
 - Cohort-level views.
 - Per-namespace / per-LocalQueue pending workloads.
-- Resource utilization plots ([[issue-10072]] — UI improvements).
+- Resource utilization plots ([issue #10072](https://github.com/kubernetes-sigs/kueue/issues/10072) — UI improvements).
 
 ## Known issues / evolution
 
-- "Kueueviz backend fails to list cohorts due to missing permissions" ([[issue-10091]]) — the backend ServiceAccount needed an RBAC update when cohorts became a first-class CRD.
-- "KueueViz: add e2e tests for the resource utilization feature" ([[issue-10132]]) — test coverage catching up to features.
+- "Kueueviz backend fails to list cohorts due to missing permissions" ([issue #10091](https://github.com/kubernetes-sigs/kueue/issues/10091)) — the backend ServiceAccount needed an RBAC update when cohorts became a first-class CRD.
+- "KueueViz: add e2e tests for the resource utilization feature" ([issue #10132](https://github.com/kubernetes-sigs/kueue/issues/10132)) — test coverage catching up to features.
 
 ## LocalQueue details: filter by `spec.queueName`
 
-The LocalQueue details page used to list **every** Workload in the namespace regardless of which LocalQueue was selected: the backend `fetchLocalQueueWorkloads` (`cmd/kueueviz/backend/handlers/local_queue_workloads.go`) accepted a `queueName` parameter but never applied it ([[pr-11199]], fixes [[issue-6613]]; cherry-picked to 0.16/0.17 in [[pr-11212]]/[[pr-11213]]). The fix filters `wql.Items` client-side on `item.Spec.QueueName == queueName`. A server-side field selector was rejected because `spec.queueName` is not registered as a selectable field on the Workload CRD — so client-side filtering is used, consistent with `kueuectl list workload localqueue`.
+The LocalQueue details page used to list **every** Workload in the namespace regardless of which LocalQueue was selected: the backend `fetchLocalQueueWorkloads` (`cmd/kueueviz/backend/handlers/local_queue_workloads.go`) accepted a `queueName` parameter but never applied it ([PR #11199](https://github.com/kubernetes-sigs/kueue/pull/11199), fixes [issue #6613](https://github.com/kubernetes-sigs/kueue/issues/6613); cherry-picked to 0.16/0.17 in [PR #11212](https://github.com/kubernetes-sigs/kueue/pull/11212)/[PR #11213](https://github.com/kubernetes-sigs/kueue/pull/11213)). The fix filters `wql.Items` client-side on `item.Spec.QueueName == queueName`. A server-side field selector was rejected because `spec.queueName` is not registered as a selectable field on the Workload CRD — so client-side filtering is used, consistent with `kueuectl list workload localqueue`.
 
 ## MultiKueue stats
 
-"Support worker resource stats visibility in MultiKueue manager cluster" ([[issue-10105]]) — KueueViz historically couldn't reach into worker clusters; this opened the path.
+"Support worker resource stats visibility in MultiKueue manager cluster" ([issue #10105](https://github.com/kubernetes-sigs/kueue/issues/10105)) — KueueViz historically couldn't reach into worker clusters; this opened the path.
 
 ## Namespace selector: WebSocket closed with a status
 
-Selecting a namespace on the dashboard produced a WebSocket `1005` error (no status code) because the backend closed the connection without one. [[pr-14788]] (cherry-picks [[pr-14789]], [[pr-14790]]) closes the socket with an explicit normal-closure status on error and on component cleanup.
+Selecting a namespace on the dashboard produced a WebSocket `1005` error (no status code) because the backend closed the connection without one. [PR #14788](https://github.com/kubernetes-sigs/kueue/pull/14788) (cherry-picks [PR #14789](https://github.com/kubernetes-sigs/kueue/pull/14789), [PR #14790](https://github.com/kubernetes-sigs/kueue/pull/14790)) closes the socket with an explicit normal-closure status on error and on component cleanup.
 
 ## KueueViz cluster RBAC no longer carries a namespace
 
-The Helm chart emitted `metadata.namespace` on KueueViz's `ClusterRole` and `ClusterRoleBinding`, which are cluster-scoped. The API server clears namespace metadata for cluster-scoped resources before validation, so this was a manifest-hygiene problem rather than a rejection; [[pr-14816]] (cherry-picks [[pr-14824]], [[pr-14825]]) removes it while keeping the namespace where it is valid — the ServiceAccount subject and the namespaced `Role`/`RoleBinding`. Regression coverage renders the chart with a non-default release namespace.
+The Helm chart emitted `metadata.namespace` on KueueViz's `ClusterRole` and `ClusterRoleBinding`, which are cluster-scoped. The API server clears namespace metadata for cluster-scoped resources before validation, so this was a manifest-hygiene problem rather than a rejection; [PR #14816](https://github.com/kubernetes-sigs/kueue/pull/14816) (cherry-picks [PR #14824](https://github.com/kubernetes-sigs/kueue/pull/14824), [PR #14825](https://github.com/kubernetes-sigs/kueue/pull/14825)) removes it while keeping the namespace where it is valid — the ServiceAccount subject and the namespaced `Role`/`RoleBinding`. Regression coverage renders the chart with a non-default release namespace.
 
 ## Frontend backend-URL resolution
 
-The frontend reads the backend WebSocket URL from `REACT_APP_WEBSOCKET_URL` / `VITE_WEBSOCKET_URL`. Two bugs produced a blank page or a silent failure: `getBackendWebSocketUrl` threw before render when unset, and the Helm template `frontend-configmap.yaml` built `"<scheme>://<host>"` from `kueueViz.backend.ingress.host`, so an empty host yielded the truthy bare `wss://` and connections to `wss:///ws/workloads` (`new URL()` throws). Fixes: the frontend falls back to the page's same origin when no URL (or a bare-scheme URL) is set, using `wss` on HTTPS pages (source: pr-15293.md; backports pr-15646.md, pr-15647.md); the chart applies `| default "backend.kueueviz.local"` to the host like the other consumers, and generates `ws` or `wss` from the TLS configuration (source: pr-15242.md, pr-15591.md; backports pr-15644.md, pr-15645.md). The frontend ConfigMap kustomize patch must carry `namespace: system` to match the resource, otherwise `kustomize build config/kueueviz` fails (source: pr-15696.md; backports pr-15707.md, pr-15708.md). The `Code generated by yaml-processor` marker was removed from the ConfigMap template since the processing plan never generated it.
+The frontend reads the backend WebSocket URL from `REACT_APP_WEBSOCKET_URL` / `VITE_WEBSOCKET_URL`. Two bugs produced a blank page or a silent failure: `getBackendWebSocketUrl` threw before render when unset, and the Helm template `frontend-configmap.yaml` built `"<scheme>://<host>"` from `kueueViz.backend.ingress.host`, so an empty host yielded the truthy bare `wss://` and connections to `wss:///ws/workloads` (`new URL()` throws). Fixes: the frontend falls back to the page's same origin when no URL (or a bare-scheme URL) is set, using `wss` on HTTPS pages[^pr-15293] (backports [PR #15646](https://github.com/kubernetes-sigs/kueue/pull/15646), [PR #15647](https://github.com/kubernetes-sigs/kueue/pull/15647)); the chart applies `| default "backend.kueueviz.local"` to the host like the other consumers, and generates `ws` or `wss` from the TLS configuration[^pr-15242][^pr-15591] (backports [PR #15644](https://github.com/kubernetes-sigs/kueue/pull/15644), [PR #15645](https://github.com/kubernetes-sigs/kueue/pull/15645)). The frontend ConfigMap kustomize patch must carry `namespace: system` to match the resource, otherwise `kustomize build config/kueueviz` fails[^pr-15696] (backports [PR #15707](https://github.com/kubernetes-sigs/kueue/pull/15707), [PR #15708](https://github.com/kubernetes-sigs/kueue/pull/15708)). The `Code generated by yaml-processor` marker was removed from the ConfigMap template since the processing plan never generated it.
 
 ## Single-host, path-routed Ingress
 
-By default the browser opens the WebSocket straight at the backend Service, which needs two DNS names, an `env.js` ConfigMap carrying the backend's external address, and `KUEUEVIZ_ALLOWED_ORIGINS` matching the frontend origin. The opt-in Helm value `kueueViz.ingress` (disabled by default) renders one Ingress on one host: `/ws`, `/api` and `/auth` go to the `kueueviz-backend` Service, `/` to the frontend (source: pr-15574.md; backports pr-15673.md, pr-15676.md). The Ingress is generated from the shared config directory, so non-Helm installs get an equivalent single-host manifest (docs cover host, TLS and migration) (source: pr-15863.md, issue-15669.md).
+By default the browser opens the WebSocket straight at the backend Service, which needs two DNS names, an `env.js` ConfigMap carrying the backend's external address, and `KUEUEVIZ_ALLOWED_ORIGINS` matching the frontend origin. The opt-in Helm value `kueueViz.ingress` (disabled by default) renders one Ingress on one host: `/ws`, `/api` and `/auth` go to the `kueueviz-backend` Service, `/` to the frontend[^pr-15574] (backports [PR #15673](https://github.com/kubernetes-sigs/kueue/pull/15673), [PR #15676](https://github.com/kubernetes-sigs/kueue/pull/15676)). The Ingress is generated from the shared config directory, so non-Helm installs get an equivalent single-host manifest (docs cover host, TLS and migration)[^pr-15863][^issue-15669].
 
 ## Per-user authorization (v0.20, action required)
 
-When authentication is enabled, the backend now checks Kubernetes RBAC for every API and WebSocket request with a **SubjectAccessReview** on the caller's identity (user, groups, UID, extra) instead of serving everything with its own ServiceAccount. `middleware.RequireAuthorization` wraps each route (`/ws/workloads`, `/ws/workloads/dashboard`, `/ws/workload/:ns/:name[/events]`, `/ws/local-queues`, `/ws/local-queue/...`, `/ws/cluster-queues`, `/ws/cohorts`, `/ws/resource-flavors`, their detail routes, and `/api/:resourceType/:name`). `sarAuthorizer` caches each decision in an LRU keyed by identity + resource attributes, with separate TTLs for allow (`CacheTTL`) and deny (`NegativeCacheTTL`). Users need `get`, `list` and `watch` for the views they open; the backend ServiceAccount needs `create` on `subjectaccessreviews.authorization.k8s.io` (included in the Helm chart; custom RBAC installs must add it) (source: CHANGELOG-0.20.md #13810; `cmd/kueueviz/backend/middleware/auth.go`, `handlers/handlers.go`). See [[security-authn-authz]].
+When authentication is enabled, the backend now checks Kubernetes RBAC for every API and WebSocket request with a **SubjectAccessReview** on the caller's identity (user, groups, UID, extra) instead of serving everything with its own ServiceAccount. `middleware.RequireAuthorization` wraps each route (`/ws/workloads`, `/ws/workloads/dashboard`, `/ws/workload/:ns/:name[/events]`, `/ws/local-queues`, `/ws/local-queue/...`, `/ws/cluster-queues`, `/ws/cohorts`, `/ws/resource-flavors`, their detail routes, and `/api/:resourceType/:name`). `sarAuthorizer` caches each decision in an LRU keyed by identity + resource attributes, with separate TTLs for allow (`CacheTTL`) and deny (`NegativeCacheTTL`). Users need `get`, `list` and `watch` for the views they open; the backend ServiceAccount needs `create` on `subjectaccessreviews.authorization.k8s.io` (included in the Helm chart; custom RBAC installs must add it)[^cmd-kueueviz-backend-middleware-auth.go][^cmd-kueueviz-backend-handlers-handlers.go] (CHANGELOG-0.20.md [#13810](https://github.com/kubernetes-sigs/kueue/issues/13810)). See [security-authn-authz](security-authn-authz.md).
 
-**Per-user authorization exists only on release-0.20 and main.** release-0.19 KueueViz authenticates the token but checks no per-user access, so the authorization fixes below were not backported there (source: pr-17246.md, pr-17088.md, pr-17249.md review threads).
+**Per-user authorization exists only on release-0.20 and main.** release-0.19 KueueViz authenticates the token but checks no per-user access, so the authorization fixes below were not backported there[^pr-17246][^pr-17088] ([PR #17249](https://github.com/kubernetes-sigs/kueue/pull/17249) review threads).
 
 ## Authorization and startup fixes (2026-10)
 
@@ -80,11 +236,11 @@ When authentication is enabled, the backend now checks Kubernetes RBAC for every
 | SubjectAccessReview cache keys could collide | The key joined groups and extra values with `,`/`;`, so `Groups: ["a,b"]` and `["a","b"]` (same user, UID and resource attributes) shared one cached decision. The identity is now hashed with SHA-256 over a length-prefixed encoding (`hashSARIdentity`, `appendLengthPrefixedString`), and copies of groups, extra keys and extra values are sorted so equivalent identities still share a key (issue-17248) | pr-17249 | **v0.20.3** (#17408); not on release-0.19 |
 | Unknown `KUEUEVIZ_AUTH_MODE` disabled auth | Auth middleware was installed only when the value was exactly `TokenReview`, so a typo such as `tokenreview` ran the backend with no authentication. `validateAuthMode` (`config/server.go`) now accepts only `Disabled` (the default) and `TokenReview`; anything else fails startup. **Upgrade note:** a deployment that relied on a misspelled value starting up now crash-loops (issue-17142) | pr-17143 | **v0.20.3 / v0.19.10** (#17311, #17312) |
 
-(source: pr-17088.md, issue-17073.md, pr-17246.md, issue-17178.md, pr-17249.md, issue-17248.md, pr-17143.md, issue-17142.md; code `cmd/kueueviz/backend/`.) The general lessons are recorded in [[security-authn-authz#KueueViz fixes in this window: in-repo examples]].
+[^pr-17088][^issue-17073][^pr-17246][^issue-17178][^pr-17249][^issue-17248][^pr-17143][^issue-17142] (code `cmd/kueueviz/backend/`.) The general lessons are recorded in [security-authn-authz: KueueViz fixes in this window: in-repo examples](security-authn-authz.md#kueueviz-fixes-in-this-window-in-repo-examples).
 
 ### Secondary informers need cluster-wide `watch` (pr-17207)
 
-The `/ws/namespaces` fix generalised to every multi-resource WebSocket. Route middleware authorizes only the route's **primary** resource. The handlers also registered **secondary** informers whose events trigger a re-send of the whole payload, and they never checked `watch` on those. A change to a Pod, ClusterQueue, LocalQueue, ResourceFlavor or Node could therefore push a live update to a caller who may not watch that resource. Each handler now passes its secondary informers through `gvksWithAuthorizedSecondaryWatches` (`handlers/websocket_handler.go`). For each `secondaryWatch{gvk, gvr}` it calls `authorizer.Authorize(ctx, identity, ResourceAccess("watch", gvr, "", ""))`, an empty namespace, so the check is cluster-wide (source: pr-17207.md, fixes issue-17177):
+The `/ws/namespaces` fix generalised to every multi-resource WebSocket. Route middleware authorizes only the route's **primary** resource. The handlers also registered **secondary** informers whose events trigger a re-send of the whole payload, and they never checked `watch` on those. A change to a Pod, ClusterQueue, LocalQueue, ResourceFlavor or Node could therefore push a live update to a caller who may not watch that resource. Each handler now passes its secondary informers through `gvksWithAuthorizedSecondaryWatches` (`handlers/websocket_handler.go`). For each `secondaryWatch{gvk, gvr}` it calls `authorizer.Authorize(ctx, identity, ResourceAccess("watch", gvr, "", ""))`, an empty namespace, so the check is cluster-wide[^pr-17207] (fixes [issue #17177](https://github.com/kubernetes-sigs/kueue/issues/17177)):
 
 | Endpoint | Secondary informers gated |
 |---|---|
@@ -110,42 +266,42 @@ Review rule from this fix: authorizing a route is not enough. **Every informer t
 - **YAML dialogs** no longer switch resources across namespaces (#18028 / #18030) and **"Pod Sets Count"** shows the number of pod sets rather than the first pod set's pod count (pr-18678 / pr-18679, v0.20.6 / v0.19.13).
 - **Ownership:** a `kueueviz-reviewers` alias (akram, danylott, mykysha) covers `cmd/kueueviz` and `test/e2e/kueueviz` (pr-18349). KueueViz CI was trimmed to reuse test setup and race compilation (pr-18633, pr-18667); `cmd/kueueviz/backend` depends on `sigs.k8s.io/kueue`, which Dependabot bumps with each patch release.
 
-(source: pr-17906.md, pr-17908.md, pr-18014.md, pr-18349.md, pr-18678.md, pr-18633.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md)
+[^pr-17906][^pr-17908][^pr-18014][^pr-18349][^pr-18678][^pr-18633][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]
 
 ## Backend shutdown
 
-- `srv.Shutdown(context.Background())` had no upper bound, so an HTTP request that never finished hung termination. The shutdown context now has a **30 s timeout** (`shutdownTimeout`). Upgraded WebSocket connections are not tracked by `net/http.Server.Shutdown` and are not waited on (source: pr-17135.md, fixes issue-17134; v0.20.2 pr-17198, v0.19.9 pr-17199).
-- The manager goroutine and HTTP server goroutine used to call `os.Exit(1)` on failure, which skipped deferred cleanup. `runComponents` (`cmd/kueueviz/backend/main.go`) now reports component failures to the main flow, cancels the shared context, shuts the server down with the same timeout, waits for both components, and returns all errors (source: pr-17230.md; shipped in **v0.20.3 / v0.19.10** as #17471 / #17472).
+- `srv.Shutdown(context.Background())` had no upper bound, so an HTTP request that never finished hung termination. The shutdown context now has a **30 s timeout** (`shutdownTimeout`). Upgraded WebSocket connections are not tracked by `net/http.Server.Shutdown` and are not waited on[^pr-17135] (fixes [issue #17134](https://github.com/kubernetes-sigs/kueue/issues/17134); v0.20.2 [PR #17198](https://github.com/kubernetes-sigs/kueue/pull/17198), v0.19.9 [PR #17199](https://github.com/kubernetes-sigs/kueue/pull/17199)).
+- The manager goroutine and HTTP server goroutine used to call `os.Exit(1)` on failure, which skipped deferred cleanup. `runComponents` (`cmd/kueueviz/backend/main.go`) now reports component failures to the main flow, cancels the shared context, shuts the server down with the same timeout, waits for both components, and returns all errors[^pr-17230] (shipped in **v0.20.3 / v0.19.10** as [#17471](https://github.com/kubernetes-sigs/kueue/issues/17471) / [#17472](https://github.com/kubernetes-sigs/kueue/issues/17472)).
 
 ## WebSocket heartbeat
 
-The backend sends a WebSocket **ping control frame every 30 seconds** (`Handlers.heartbeatInterval`, default `30 * time.Second` in `handlers.New`) inside `handleInformerUpdates`, even when no dashboard data has changed, so idle connections are not dropped by proxies or load balancers. The ticker is created only when the interval is positive. A failed ping write closes the connection (the handler returns); a reviewer noted that a single transient write error therefore ends the session. Shipped in v0.20.0 (source: pr-13970.md, fixes #13961; CHANGELOG-0.20.md).
+The backend sends a WebSocket **ping control frame every 30 seconds** (`Handlers.heartbeatInterval`, default `30 * time.Second` in `handlers.New`) inside `handleInformerUpdates`, even when no dashboard data has changed, so idle connections are not dropped by proxies or load balancers. The ticker is created only when the interval is positive. A failed ping write closes the connection (the handler returns); a reviewer noted that a single transient write error therefore ends the session. Shipped in v0.20.0[^pr-13970][^CHANGELOG-CHANGELOG-0.20.md] (fixes [#13961](https://github.com/kubernetes-sigs/kueue/issues/13961)).
 
 ## Empty results must serialize as `[]`, not `null`
 
 Several bugs had the same cause. A Go handler that builds its result with `var xs []any` and finds nothing returns a **nil slice**, which `encoding/json` writes as `null`. The frontend treats `null` as "not loaded yet":
 
-- **LocalQueue detail page.** `fetchLocalQueueWorkloads` returned `null` for a queue with no Workloads; `if (workloadsData)` skipped `setWorkloads`, so removed Workloads stayed on screen. The same PR added the missing Status `<TableCell>` (first condition type, or `Unknown`) to the "Admitted Workloads" table, whose header had a Status column that rows never filled. Shipped in v0.20.1 / v0.19.8 (source: pr-16392.md, fixes issue-16391; backports pr-16692, pr-16693).
-- **Resource list pages.** The Local Queues, Cluster Queues, Cohorts and Resource Flavors pages spun forever when a successful query returned nothing, for example an admin opening Cohorts on a cluster with no Cohorts. Handlers now return non-nil empty slices, so the page shows `No Cohorts found.` and similar. Unit tests assert on the returned value with `cmp.Diff([]map[string]any{}, got)`, because comparing only extracted names cannot tell nil from empty (source: pr-16739.md).
+- **LocalQueue detail page.** `fetchLocalQueueWorkloads` returned `null` for a queue with no Workloads; `if (workloadsData)` skipped `setWorkloads`, so removed Workloads stayed on screen. The same PR added the missing Status `<TableCell>` (first condition type, or `Unknown`) to the "Admitted Workloads" table, whose header had a Status column that rows never filled. Shipped in v0.20.1 / v0.19.8[^pr-16392] (fixes [issue #16391](https://github.com/kubernetes-sigs/kueue/issues/16391); backports [PR #16692](https://github.com/kubernetes-sigs/kueue/pull/16692), [PR #16693](https://github.com/kubernetes-sigs/kueue/pull/16693)).
+- **Resource list pages.** The Local Queues, Cluster Queues, Cohorts and Resource Flavors pages spun forever when a successful query returned nothing, for example an admin opening Cohorts on a cluster with no Cohorts. Handlers now return non-nil empty slices, so the page shows `No Cohorts found.` and similar. Unit tests assert on the returned value with `cmp.Diff([]map[string]any{}, got)`, because comparing only extracted names cannot tell nil from empty[^pr-16739].
 
 Rule for new handlers: initialise result slices with `make([]T, 0)` (or a literal), never a bare `var`.
 
 ## Frontend crash fixes
 
-- **Workloads page empty state.** `Workloads.jsx` used `<Alert severity="info">` for "No workloads found" without importing `Alert` from MUI, so an empty cluster crashed the page instead of showing the message. Shipped in v0.20.0, v0.19.7 and v0.18.11 (source: pr-16394.md, fixes issue-16393; backports pr-16396, pr-16397).
-- Also in v0.20.0 (source: CHANGELOG-0.20.md): one notification per preemption instead of thousands of duplicate error toasts (#13175); no crash when error details contain values that cannot be serialized (#13984); debug `console.log`/`console.error` removed from the frontend (#13983); Helm `kueueViz.{backend,frontend}.ingress.tlsEnabled` to turn TLS on or off independently of `tlsSecretName` (#13784).
+- **Workloads page empty state.** `Workloads.jsx` used `<Alert severity="info">` for "No workloads found" without importing `Alert` from MUI, so an empty cluster crashed the page instead of showing the message. Shipped in v0.20.0, v0.19.7 and v0.18.11[^pr-16394] (fixes [issue #16393](https://github.com/kubernetes-sigs/kueue/issues/16393); backports [PR #16396](https://github.com/kubernetes-sigs/kueue/pull/16396), [PR #16397](https://github.com/kubernetes-sigs/kueue/pull/16397)).
+- Also in v0.20.0[^CHANGELOG-CHANGELOG-0.20.md]: one notification per preemption instead of thousands of duplicate error toasts (#13175); no crash when error details contain values that cannot be serialized (#13984); debug `console.log`/`console.error` removed from the frontend (#13983); Helm `kueueViz.{backend,frontend}.ingress.tlsEnabled` to turn TLS on or off independently of `tlsSecretName` (#13784).
 
 ## Workload → Pod matching
 
-The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handlers/workloads_dashboard.go`) indexes Pods by their `controller-uid` label and looks up each Workload by its `kueue.x-k8s.io/job-uid` label. Pods without `controller-uid` (anything not created by a batch Job) all shared the empty key, and Workloads without a job UID (pod groups, for example) looked up that same key, so they showed **every unlabelled Pod in the namespace**. Pods without `controller-uid` are now skipped when building the index (source: pr-16696.md; backports pr-16702, pr-16707).
+The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handlers/workloads_dashboard.go`) indexes Pods by their `controller-uid` label and looks up each Workload by its `kueue.x-k8s.io/job-uid` label. Pods without `controller-uid` (anything not created by a batch Job) all shared the empty key, and Workloads without a job UID (pod groups, for example) looked up that same key, so they showed **every unlabelled Pod in the namespace**. Pods without `controller-uid` are now skipped when building the index[^pr-16696] (backports [PR #16702](https://github.com/kubernetes-sigs/kueue/pull/16702), [PR #16707](https://github.com/kubernetes-sigs/kueue/pull/16707)).
 
-**Pod-group Workloads now show their Pods** (feature, v0.20.2 / v0.19.9): `buildWorkloadPodsIndex` also indexes Pods by pod-group name, read from the `kueue.x-k8s.io/pod-group-name` annotation or label, and when no Pod matches a Workload's job UID it looks the Workload up **by its own name**. This covers plain pod groups and the StatefulSet and LeaderWorkerSet Workloads built on them (source: pr-16849.md, fixes issue-16694; backports pr-17186, pr-17189).
+**Pod-group Workloads now show their Pods** (feature, v0.20.2 / v0.19.9): `buildWorkloadPodsIndex` also indexes Pods by pod-group name, read from the `kueue.x-k8s.io/pod-group-name` annotation or label, and when no Pod matches a Workload's job UID it looks the Workload up **by its own name**. This covers plain pod groups and the StatefulSet and LeaderWorkerSet Workloads built on them[^pr-16849] (fixes [issue #16694](https://github.com/kubernetes-sigs/kueue/issues/16694); backports [PR #17186](https://github.com/kubernetes-sigs/kueue/pull/17186), [PR #17189](https://github.com/kubernetes-sigs/kueue/pull/17189)).
 
 ## Workload detail: ClusterQueue and preemption restored
 
-After the move to the typed client (pr-7663) the handlers returned bare objects. The workload detail handler `fetchWorkloadDetails` dropped `clusterQueueName` and `preemption`, so the page showed no ClusterQueue and linked to `/cluster-queue/undefined` ([[issue-16275]]). Fixed by #16279, shipped in v0.20.1 and v0.19.8 (source: pr-16608.md, pr-16905; CHANGELOG-0.20.md, CHANGELOG-0.19.md).
+After the move to the typed client (pr-7663) the handlers returned bare objects. The workload detail handler `fetchWorkloadDetails` dropped `clusterQueueName` and `preemption`, so the page showed no ClusterQueue and linked to `/cluster-queue/undefined` ([issue #16275](https://github.com/kubernetes-sigs/kueue/issues/16275)). Fixed by #16279, shipped in v0.20.1 and v0.19.8[^pr-16608][^pr-16905][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
-Still open at this snapshot: the `/ws/workloads` list returns the raw `WorkloadList`, so the "Preempted" column always shows "No" ([[issue-16276]]). **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI (source: pr-16257.md); the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724).
+Still open at this snapshot: the `/ws/workloads` list returns the raw `WorkloadList`, so the "Preempted" column always shows "No" ([issue #16276](https://github.com/kubernetes-sigs/kueue/issues/16276)). **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724).
 
 ## UI fixes in this window (2026-10)
 
@@ -169,19 +325,63 @@ Still open (issues with open PRs): pages show the previous object's data after s
 
 ## Ownership
 
-`cmd/kueueviz/OWNERS` and `test/e2e/kueueviz/OWNERS` list scoped **reviewers** `akram` (since #5248) and `danylott` (added by pr-17791, 2026-10-27). Approval still comes from the root aliases. danylott's nomination cites 18 KueueViz PRs as assigned reviewer, including the authorization fixes above (pr-17088, pr-17143, pr-17207, pr-17246, pr-17249) (source: pr-17791.md; raw/kueue/cmd/kueueviz/OWNERS). See [[reviewers]].
+`cmd/kueueviz/OWNERS` and `test/e2e/kueueviz/OWNERS` list scoped **reviewers** `akram` (since #5248) and `danylott` (added by pr-17791, 2026-10-27). Approval still comes from the root aliases. danylott's nomination cites 18 KueueViz PRs as assigned reviewer, including the authorization fixes above (pr-17088, pr-17143, pr-17207, pr-17246, pr-17249)[^pr-17791][^cmd-kueueviz-OWNERS]. See [reviewers](reviewers.md).
 
 ## ClusterQueue detail: LocalQueues without reservation data (pr-19063)
 
-The ClusterQueue detail page rendered each LocalQueue link inside its reservation resource rows, so a LocalQueue with no reservation resources vanished from the table, and if its first flavor had no resources the remaining rows lost the link. It now shows a fallback row with the namespace-qualified link and "No reservation data"; with data, the link is attached to the first populated flavor and spans its rows (backports pr-19507, pr-19508). Cohorts in a parent cycle are also kept in the tree view (pr-18917, pr-18918) (source: pr-19063.md).
+The ClusterQueue detail page rendered each LocalQueue link inside its reservation resource rows, so a LocalQueue with no reservation resources vanished from the table, and if its first flavor had no resources the remaining rows lost the link. It now shows a fallback row with the namespace-qualified link and "No reservation data"; with data, the link is attached to the first populated flavor and spans its rows (backports pr-19507, pr-19508). Cohorts in a parent cycle are also kept in the tree view (pr-18917, pr-18918)[^pr-19063].
 
 ## Implicit Cohorts (pr-17778)
 
-Cohorts referenced by a ClusterQueue or another Cohort without a `Cohort` object were missing from the Cohorts page and failed to open; they are now listed and open. Picks: pr-20469 (0.21), pr-20468 (0.20) (source: pr-20468.md, pr-20469.md).
+Cohorts referenced by a ClusterQueue or another Cohort without a `Cohort` object were missing from the Cohorts page and failed to open; they are now listed and open. Picks: pr-20469 (0.21), pr-20468 (0.20)[^pr-20468][^pr-20469].
 
 ## Related pages
 
-- [[visibility-api]] — the separate pending-workload API (not used by KueueViz).
-- [[metrics]] — alternate Prometheus-based visibility.
-- [[cluster-queue]], [[cohort]] — core entities shown.
-- [[security-authn-authz]] — SubjectAccessReview pattern used by the backend.
+- [visibility-api](visibility-api.md) — the separate pending-workload API (not used by KueueViz).
+- [metrics](metrics.md) — alternate Prometheus-based visibility.
+- [cluster-queue](cluster-queue.md), [cohort](cohort.md) — core entities shown.
+- [security-authn-authz](security-authn-authz.md) — SubjectAccessReview pattern used by the backend.
+
+[^pr-16522]: [PR #16522](https://github.com/kubernetes-sigs/kueue/pull/16522)
+[^pr-15293]: [PR #15293](https://github.com/kubernetes-sigs/kueue/pull/15293)
+[^pr-15242]: [PR #15242](https://github.com/kubernetes-sigs/kueue/pull/15242)
+[^pr-15591]: [PR #15591](https://github.com/kubernetes-sigs/kueue/pull/15591)
+[^pr-15696]: [PR #15696](https://github.com/kubernetes-sigs/kueue/pull/15696)
+[^pr-15574]: [PR #15574](https://github.com/kubernetes-sigs/kueue/pull/15574)
+[^pr-15863]: [PR #15863](https://github.com/kubernetes-sigs/kueue/pull/15863)
+[^issue-15669]: [issue #15669](https://github.com/kubernetes-sigs/kueue/issues/15669)
+[^cmd-kueueviz-backend-middleware-auth.go]: [`cmd/kueueviz/backend/middleware/auth.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/backend/middleware/auth.go)
+[^cmd-kueueviz-backend-handlers-handlers.go]: [`cmd/kueueviz/backend/handlers/handlers.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/backend/handlers/handlers.go)
+[^pr-17246]: [PR #17246](https://github.com/kubernetes-sigs/kueue/pull/17246)
+[^pr-17088]: [PR #17088](https://github.com/kubernetes-sigs/kueue/pull/17088)
+[^issue-17073]: [issue #17073](https://github.com/kubernetes-sigs/kueue/issues/17073)
+[^issue-17178]: [issue #17178](https://github.com/kubernetes-sigs/kueue/issues/17178)
+[^pr-17249]: [PR #17249](https://github.com/kubernetes-sigs/kueue/pull/17249)
+[^issue-17248]: [issue #17248](https://github.com/kubernetes-sigs/kueue/issues/17248)
+[^pr-17143]: [PR #17143](https://github.com/kubernetes-sigs/kueue/pull/17143)
+[^issue-17142]: [issue #17142](https://github.com/kubernetes-sigs/kueue/issues/17142)
+[^pr-17207]: [PR #17207](https://github.com/kubernetes-sigs/kueue/pull/17207)
+[^pr-17906]: [PR #17906](https://github.com/kubernetes-sigs/kueue/pull/17906)
+[^pr-17908]: [PR #17908](https://github.com/kubernetes-sigs/kueue/pull/17908)
+[^pr-18014]: [PR #18014](https://github.com/kubernetes-sigs/kueue/pull/18014)
+[^pr-18349]: [PR #18349](https://github.com/kubernetes-sigs/kueue/pull/18349)
+[^pr-18678]: [PR #18678](https://github.com/kubernetes-sigs/kueue/pull/18678)
+[^pr-18633]: [PR #18633](https://github.com/kubernetes-sigs/kueue/pull/18633)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
+[^pr-17135]: [PR #17135](https://github.com/kubernetes-sigs/kueue/pull/17135)
+[^pr-17230]: [PR #17230](https://github.com/kubernetes-sigs/kueue/pull/17230)
+[^pr-13970]: [PR #13970](https://github.com/kubernetes-sigs/kueue/pull/13970)
+[^pr-16392]: [PR #16392](https://github.com/kubernetes-sigs/kueue/pull/16392)
+[^pr-16739]: [PR #16739](https://github.com/kubernetes-sigs/kueue/pull/16739)
+[^pr-16394]: [PR #16394](https://github.com/kubernetes-sigs/kueue/pull/16394)
+[^pr-16696]: [PR #16696](https://github.com/kubernetes-sigs/kueue/pull/16696)
+[^pr-16849]: [PR #16849](https://github.com/kubernetes-sigs/kueue/pull/16849)
+[^pr-16608]: [PR #16608](https://github.com/kubernetes-sigs/kueue/pull/16608)
+[^pr-16905]: [PR #16905](https://github.com/kubernetes-sigs/kueue/pull/16905)
+[^pr-16257]: [PR #16257](https://github.com/kubernetes-sigs/kueue/pull/16257)
+[^pr-17791]: [PR #17791](https://github.com/kubernetes-sigs/kueue/pull/17791)
+[^cmd-kueueviz-OWNERS]: [`cmd/kueueviz/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/OWNERS)
+[^pr-19063]: [PR #19063](https://github.com/kubernetes-sigs/kueue/pull/19063)
+[^pr-20468]: [PR #20468](https://github.com/kubernetes-sigs/kueue/pull/20468)
+[^pr-20469]: [PR #20469](https://github.com/kubernetes-sigs/kueue/pull/20469)

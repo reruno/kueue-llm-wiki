@@ -1,12 +1,34 @@
-# Importer
-
-**Summary**: `kueue-importer` is a one-shot tool for onboarding existing workloads into Kueue. Run it against a cluster that has jobs/Pods already running and it creates the corresponding [[workload]]s, wiring them up to the right [[local-queue]]s, so the state is consistent without re-creating jobs.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`.
-
-**Last updated**: 2026-12-07
-
 ---
+type: Concept
+title: Importer
+description: "`kueue-importer` is a one-shot tool for onboarding existing workloads into Kueue. Run it against a cluster that has jobs/Pods already running and it creates the corresponding workloads, wiring them up to the right local-queues, so the state is consistent without re-creating jobs."
+tags: [operator-tooling]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: CHANGELOG-CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+  - id: cmd-importer-README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/README.md
+  - id: cmd-importer-pod-import.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/pod/import.go
+  - id: pr-15573
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15573
+  - id: pr-15596
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15596
+  - id: pr-15597
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15597
+  - id: pr-19711
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19711
+  - id: pr-19699
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19699
+  - id: pr-20293
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20293
+generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+---
+
+# Importer
 
 ## Why it exists
 
@@ -20,7 +42,7 @@ If you install Kueue on a cluster that already has batch jobs running, the integ
 
 ## Scope
 
-The importer does not re-create Pods. With `--dry-run=false` it adds Kueue's queue-name and `kueue.x-k8s.io/managed` labels (plus `--add-labels`) to each Pod, creates a Workload for it and marks the Workload admitted (source: `raw/kueue/cmd/importer/README.md`, `cmd/importer/pod/import.go`). The running jobs appear to Kueue as "admitted" from that point on, contributing to quota usage.
+The importer does not re-create Pods. With `--dry-run=false` it adds Kueue's queue-name and `kueue.x-k8s.io/managed` labels (plus `--add-labels`) to each Pod, creates a Workload for it and marks the Workload admitted[^cmd-importer-README.md][^cmd-importer-pod-import.go]. The running jobs appear to Kueue as "admitted" from that point on, contributing to quota usage.
 
 ## Caveats
 
@@ -30,7 +52,7 @@ The importer does not re-create Pods. With `--dry-run=false` it adds Kueue's que
 
 ## Mapping rules can match on resource requests
 
-The importer selects Pods by `--namespace` and by queue-mapping rules. Rules matched only on `labels` and `priorityClassName`, so a label covering both GPU and CPU-only Pods could not be split. The rule `match` block now accepts a **`resources`** list: a rule matches when the Pod's total requests contain a **non-zero** amount of **all** listed resources, AND-ed with the `labels`/`priorityClassName` conditions; an absent or empty list matches everything (old mapping files behave as before). Details (source: pr-15573.md; backports pr-15662.md, pr-15663.md):
+The importer selects Pods by `--namespace` and by queue-mapping rules. Rules matched only on `labels` and `priorityClassName`, so a label covering both GPU and CPU-only Pods could not be split. The rule `match` block now accepts a **`resources`** list: a rule matches when the Pod's total requests contain a **non-zero** amount of **all** listed resources, AND-ed with the `labels`/`priorityClassName` conditions; an absent or empty list matches everything (old mapping files behave as before). Details[^pr-15573] (backports [PR #15662](https://github.com/kubernetes-sigs/kueue/pull/15662), [PR #15663](https://github.com/kubernetes-sigs/kueue/pull/15663)):
 
 ```yaml
 - match:
@@ -49,9 +71,9 @@ The importer selects Pods by `--namespace` and by queue-mapping rules. Rules mat
 
 ## Other fixes
 
-Flavor assignment in the Pod importer was corrected (backports pr-14579.md, pr-14582.md of #12924), and the importer returns an error when listing Pods fails instead of continuing (source: pr-15596.md, pr-15597.md).
+Flavor assignment in the Pod importer was corrected (backports pr-14579.md, pr-14582.md of #12924), and the importer returns an error when listing Pods fails instead of continuing[^pr-15596][^pr-15597].
 
-All of these shipped in v0.20.0 (source: CHANGELOG-0.20.md):
+All of these shipped in v0.20.0[^CHANGELOG-CHANGELOG-0.20.md]:
 
 - the `match.resources` rule above (#15573);
 - ResourceFlavors are resolved **per requested resource**, not one flavor for the whole Pod, so Pods whose resources map to different flavors get the right assignment (#12924);
@@ -61,15 +83,25 @@ All of these shipped in v0.20.0 (source: CHANGELOG-0.20.md):
 
 ## In-cluster RBAC and update conflicts (pr-19711, pr-19699, pr-19700)
 
-- **`pods/finalizers` (pr-19711; backports pr-19714 to 0.20, pr-19717 to 0.19).** In-cluster with `--dry-run=false` the importer labels each Pod, creates a Workload whose controller owner is that Pod and marks it admitted. With the `OwnerReferencesPermissionEnforcement` admission plugin, an ownerReference with `blockOwnerDeletion: true` needs `update` on `<owner>/finalizers`, so the `kueue-importer` ClusterRole now grants `update` on `pods/finalizers`; before, Workload creation failed with 403. Same class as the manager RBAC in [[integration-spark]] and [[provisioning-request]].
-- **Revalidate after a conflict (pr-19302, backports pr-19699 / pr-19700).** After a Pod label update conflicts, the importer rechecks the Pod UID and LocalQueue label before retrying. It stops if the Pod was replaced under the same name or assigned to a different LocalQueue; an unrelated concurrent label change is preserved by the retry (source: pr-19711.md, pr-19699.md).
+- **`pods/finalizers` (pr-19711; backports pr-19714 to 0.20, pr-19717 to 0.19).** In-cluster with `--dry-run=false` the importer labels each Pod, creates a Workload whose controller owner is that Pod and marks it admitted. With the `OwnerReferencesPermissionEnforcement` admission plugin, an ownerReference with `blockOwnerDeletion: true` needs `update` on `<owner>/finalizers`, so the `kueue-importer` ClusterRole now grants `update` on `pods/finalizers`; before, Workload creation failed with 403. Same class as the manager RBAC in [integration-spark](integration-spark.md) and [provisioning-request](provisioning-request.md).
+- **Revalidate after a conflict (pr-19302, backports pr-19699 / pr-19700).** After a Pod label update conflicts, the importer rechecks the Pod UID and LocalQueue label before retrying. It stops if the Pod was replaced under the same name or assigned to a different LocalQueue; an unrelated concurrent label change is preserved by the retry[^pr-19711][^pr-19699].
 
 ## Logging: `End pods list` per namespace (pr-18183; release-0.21 pick pr-20293, release-0.20 pick pr-20295)
 
-The `End pods list` log line used to appear only after all namespaces had been listed, and in reverse order, so it could not be used to follow progress. The importer now logs it as each namespace's Pod listing finishes (source: pr-20293.md).
+The `End pods list` log line used to appear only after all namespaces had been listed, and in reverse order, so it could not be used to follow progress. The importer now logs it as each namespace's Pod listing finishes[^pr-20293].
 
 ## Related pages
 
-- [[workload]] — what gets created.
-- [[local-queue]] — what the importer resolves against.
-- [[integrations]] — the types the importer knows how to wrap.
+- [workload](workload.md) — what gets created.
+- [local-queue](local-queue.md) — what the importer resolves against.
+- [integrations](integrations.md) — the types the importer knows how to wrap.
+
+[^cmd-importer-README.md]: [`cmd/importer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/README.md)
+[^cmd-importer-pod-import.go]: [`cmd/importer/pod/import.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/pod/import.go)
+[^pr-15573]: [PR #15573](https://github.com/kubernetes-sigs/kueue/pull/15573)
+[^pr-15596]: [PR #15596](https://github.com/kubernetes-sigs/kueue/pull/15596)
+[^pr-15597]: [PR #15597](https://github.com/kubernetes-sigs/kueue/pull/15597)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^pr-19711]: [PR #19711](https://github.com/kubernetes-sigs/kueue/pull/19711)
+[^pr-19699]: [PR #19699](https://github.com/kubernetes-sigs/kueue/pull/19699)
+[^pr-20293]: [PR #20293](https://github.com/kubernetes-sigs/kueue/pull/20293)

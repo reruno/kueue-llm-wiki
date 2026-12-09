@@ -1,24 +1,34 @@
-# Reviewer: pbundyra
-
-**Summary**: Profile of Kueue reviewer @PBundyra — review philosophy, architectural focus, and approval patterns. Specializes in API design, Kubernetes-versioning practices, [[concurrent-admission]], and KEP-driven design discussion.
-
-**Sources**: `raw/github/kubernetes-sigs__kueue/` — analysis of PRs where @PBundyra participated. Representative examples: pr-8861, pr-10244, pr-10388.
-
-**Last updated**: 2026-10-28
-
 ---
+type: Reviewer Profile
+title: "Reviewer: pbundyra"
+description: "Profile of Kueue reviewer @PBundyra — review philosophy, architectural focus, and approval patterns. Specializes in API design, Kubernetes-versioning practices, concurrent-admission, and KEP-driven design discussion."
+tags: [reviewers-and-code-quality]
+sources:
+  - id: kueue-github
+    resource: https://github.com/kubernetes-sigs/kueue/issues
+    title: Issues and pull requests of kubernetes-sigs/kueue
+  - id: pr-8861
+    resource: https://github.com/kubernetes-sigs/kueue/pull/8861
+  - id: pr-10244
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10244
+  - id: pr-10388
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10388
+generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+---
+
+# Reviewer: pbundyra
 
 ## Identity and role
 
 GitHub handle: [@PBundyra](https://github.com/PBundyra) (often referenced as `@pbundyra` in mentions)
 
-Role: Listed in `OWNERS_ALIASES` as a `kueue-reviewer`, and additionally in `dependency-approvers` and `test-approvers`. Author of the [[concurrent-admission|Concurrent Admission]] KEP and routinely tagged for API-design discussions.
+Role: Listed in `OWNERS_ALIASES` as a `kueue-reviewer`, and additionally in `dependency-approvers` and `test-approvers`. Author of the [Concurrent Admission](concurrent-admission.md) KEP and routinely tagged for API-design discussions.
 
 **Primary domain expertise**:
 
 - API design and Kubernetes versioning (beta → v1 promotion rules)
-- [[concurrent-admission|Concurrent Admission]] (KEP author)
-- [[fair-sharing|Fair Sharing]] and admission policies
+- [Concurrent Admission](concurrent-admission.md) (KEP author)
+- [Fair Sharing](fair-sharing.md) and admission policies
 - Deprecation strategy and migration paths
 - Test infrastructure (test-approver role)
 
@@ -137,7 +147,7 @@ Formal and design-focused. Speaks in terms of "promotion," "migration path," "AP
 
 - API changes that follow Kubernetes versioning (no in-place breaks)
 - Deprecations with a clear timeline and replacement
-- Design that has been pre-aligned with [[reviewer-mimowo|@mimowo]], [[reviewer-tenzen-y|@tenzen-y]], or wg-batch
+- Design that has been pre-aligned with [@mimowo](reviewer-mimowo.md), [@tenzen-y](reviewer-tenzen-y.md), or wg-batch
 - Linter-clean field markers and JSON tags
 
 ---
@@ -161,11 +171,11 @@ Formal and design-focused. Speaks in terms of "promotion," "migration path," "AP
 
 ## Related pages
 
-- [[reviewer-mimowo]]
-- [[reviewer-tenzen-y]]
-- [[reviewer-gabesaba]]
-- [[reviewers]]
-- [[code-quality]]
-- [[concurrent-admission]]
-- [[fair-sharing]]
-- [[feature-gates]]
+- [reviewer-mimowo](reviewer-mimowo.md)
+- [reviewer-tenzen-y](reviewer-tenzen-y.md)
+- [reviewer-gabesaba](reviewer-gabesaba.md)
+- [reviewers](reviewers.md)
+- [code-quality](code-quality.md)
+- [concurrent-admission](concurrent-admission.md)
+- [fair-sharing](fair-sharing.md)
+- [feature-gates](feature-gates.md)
