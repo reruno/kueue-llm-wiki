@@ -4,6 +4,11 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of job-framework-interface.md against kueue@631bb41e4: 60 claims checked, 2 fixed.
+
+- `job-framework-interface.md`: issue #16457 (graduate `SkipChildJobSuspension` to Beta) is closed. The gate stays Alpha, off. The text now says this.
+- `job-framework-interface.md`: the `WaitForAPI` line in `setup.go` is `:97`, not `:93`.
+
 ### Audit of multikueue.md against kueue@631bb41e4: 45 claims checked, 3 fixed.
 
 - `multikueue.md`: the section "Manager quota automation" now reads as history. The `MultiKueueManagerQuotaAutomation` gate and `clusterqueue.go` are removed on `main` (PR #18382).

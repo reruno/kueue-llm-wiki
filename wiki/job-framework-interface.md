@@ -128,13 +128,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16221
   - id: pr-14590
     resource: https://github.com/kubernetes-sigs/kueue/pull/14590
+  - id: issue-16457
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16457
   - id: pr-18555
     resource: https://github.com/kubernetes-sigs/kueue/pull/18555
   - id: pkg-controller-jobs-jobs.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobs.go
   - id: pkg-controller-jobframework-setup.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/setup.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T22:12:58Z" }
+x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
 # Job Framework Interface
@@ -366,7 +369,7 @@ At startup, `IntegrationManager.SetupControllers` (`setup.go:52`) does this for 
 
 1. It adds the implicitly enabled integrations to `integrations.frameworks` and checks the dependencies.
 2. For an enabled integration, it calls `CanSupportIntegration`. A failure stops the manager.
-3. If the API server does not serve the CRD, it registers the webhook now. It starts the controller later, when `WaitForAPI` sees the CRD (`setup.go:93`).
+3. If the API server does not serve the CRD, it registers the webhook now. It starts the controller later, when `WaitForAPI` sees the CRD (`setup.go:97`).
 4. If the CRD exists, it creates the reconcilers and the webhook, and marks the integration as enabled.
 5. For a disabled integration, it registers a no-op webhook (`setup.go:109`). The installed webhook configuration names every job type with `failurePolicy: Fail`, and the no-op handler accepts these requests.
 
@@ -418,7 +421,7 @@ A *non-top-level* job is one whose ancestor is a Kueue-managed job, for example 
 
 It is also **racy with elastic Workload slices under MultiKueue** (Ray autoscaling). Suppose a worker scales W0 → W1 → W2. Slice W1 is already finished, while W2 does not yet have an owner reference to the worker-side RayJob. In that window the ancestor lookup returns nil, and the generic reconciler suspends the running child RayCluster, even though W2 is already admitted.
 
-- Gate **`SkipChildJobSuspension`**: when enabled, `shouldSuspendChildJob` returns `false` and the child's lifecycle is left to the ancestor's controller. When disabled, the old behaviour applies. #16370 introduced it as Beta and on; #16436 downgraded it to **Alpha, off by default** (versioned 0.20) "to have more time to evaluate". Graduation to Beta is tracked in issue-16457 (open)[^pr-16436][^pkg-features-kube_features.go].
+- Gate **`SkipChildJobSuspension`**: when enabled, `shouldSuspendChildJob` returns `false` and the child's lifecycle is left to the ancestor's controller. When disabled, the old behaviour applies. #16370 introduced it as Beta and on; #16436 downgraded it to **Alpha, off by default** (versioned 0.20) "to have more time to evaluate". Issue-16457 asked to graduate the gate to Beta. It was closed on 2026-12-02, and the gate stays Alpha: the author wrote that the gate will not graduate because of #19572. At this commit the gate is Alpha, off (`kube_features.go:1564`)[^pr-16436][^issue-16457][^pkg-features-kube_features.go].
 - Backports: release-0.19 ([PR #16460](https://github.com/kubernetes-sigs/kueue/pull/16460), **v0.19.8**) and release-0.18 ([PR #16461](https://github.com/kubernetes-sigs/kueue/pull/16461)), both Alpha/off, with the gate version adjusted to the branch[^pr-16460][^CHANGELOG-CHANGELOG-0.19.md].
 - **Dependency**: `MultiKueueRayInTreeAutoscaling` now requires `MultiKueue`, `ElasticJobsViaWorkloadSlices` **and `SkipChildJobSuspension`**. Startup validation rejects the combination if the last one is disabled or omitted ([PR #16470](https://github.com/kubernetes-sigs/kueue/pull/16470), v0.20.1 via pr-16814). **Action required** if you enable Ray in-tree autoscaling under MultiKueue[^pr-16470][^pkg-features-kube_features.go].
 - RayService caveat raised in review: KubeRay < 1.7 relied on Kueue to suspend a RayService's child. With KubeRay ≥ 1.7, suspending a RayService deletes its children[^pr-16370]. See [integration-rayjob: RayService suspend uses the top-level `spec.suspend` (KubeRay ≥ 1.7)](integration-rayjob.md#rayservice-suspend-uses-the-top-level-specsuspend-kuberay--17).
@@ -572,6 +575,7 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 [^pr-18218]: [PR #18218](https://github.com/kubernetes-sigs/kueue/pull/18218)
 [^pr-18803]: [PR #18803](https://github.com/kubernetes-sigs/kueue/pull/18803)
 [^pr-18600]: [PR #18600](https://github.com/kubernetes-sigs/kueue/pull/18600)
+[^issue-16457]: [issue #16457](https://github.com/kubernetes-sigs/kueue/issues/16457)
 [^pr-14590]: [PR #14590](https://github.com/kubernetes-sigs/kueue/pull/14590)
 [^pr-18555]: [PR #18555](https://github.com/kubernetes-sigs/kueue/pull/18555)
 [^pkg-controller-jobs-jobs.go]: [`pkg/controller/jobs/jobs.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobs.go)
