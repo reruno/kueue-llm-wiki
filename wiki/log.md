@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of job-framework-interface.md against kueue@631bb41e4: 95 claims checked, 9 fixed.
+
+- `labelKeysToCopy` startup log: at V(1) since PR #19034, not at Info level (errata).
+- Finished prebuilt Workload: the log is `"Skipping finished prebuilt Workload"` at V(3) since PR #17747; the guard calls `workload.IsFinished` (errata).
+- `RestorePodSetsInfo` count-mismatch log: at V(1) since PR #19138 (errata).
+- Pod set count guard: removed TrainJob, which has no guard; named the Kubeflow v1 jobs (errata).
+- PR #16754: replaced the pending-backport note with the releases v0.21.0 and v0.20.4.
+- PR #16982: shipped in v0.20.4 and v0.19.11; removed the stale "not in v0.20.3 / v0.19.10" sentence.
+- PR #16994: shipped in v0.20.3 and v0.19.10; removed the cherry-pick history and the V(2) log mention.
+- PR #15412: shipped in v0.21.0; removed "`main` only".
+- Removed the "open" state from issue #14837 and issue #17542.
+
 ### Audit of multikueue.md against kueue@631bb41e4: 70 claims checked, 15 fixed.
 
 - Reconnect triggers: only a deletion or a generation change of a `MultiKueueCluster` enqueues a reconcile; the controller's own status write does not.
