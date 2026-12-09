@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of provisioning-request.md against kueue@631bb41e4: 62 claims checked, 10 fixed.
+
+- PodTemplate skip check: it is `podTemplateMatches` (`CompareProvisioningPodTemplates` plus no foreign controller owner), not `ComparePodTemplate` alone (errata).
+- Ownership as trust boundary: the owner is now a second condition of the match; the content comparison stays the trust boundary.
+- `Retry` and admitted Workloads: issue #10660 is fixed by PR #10666; the text now describes `reconcileCheckBasedEviction` and keeps the bug as history.
+- Elastic jobs: KEP-14615 (PR #14616) documents the annotation scope; removed "currently implicit, documentation request".
+- PR #17359: shipped in v0.20.3, not "not in the v0.20.2 CHANGELOG".
+- Removed the cherry-pick states from the heading of the PodTemplate ownership transfer section.
+- Removed the merge date of the picks from the heading of the parameter sync section.
+- Issue #19799, issue #20045, issue #20407: written as known limitations without an "open" state; PR #20425 named as a proposed fix.
+
 ### Audit of job-framework-interface.md against kueue@631bb41e4: 95 claims checked, 9 fixed.
 
 - `labelKeysToCopy` startup log: at V(1) since PR #19034, not at Info level (errata).
