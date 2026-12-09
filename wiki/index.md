@@ -20,7 +20,7 @@
 - [[cluster-queue]] — Cluster-scoped quota pool; flavors, resource groups, cohort membership, preemption policy.
 - [[local-queue]] — Namespace-scoped handle that binds Workloads to a ClusterQueue.
 - [[cohort]] — Group of ClusterQueues that can borrow/lend unused quota; supports hierarchy; pending Workloads are requeued when a borrowing member leaves; child-Cohort deletion requeues the former parent.
-- [[resource-flavor]] — Label/toleration descriptor that differentiates otherwise-equivalent resources (GPU models, spot vs on-demand).
+- [[resource-flavor]] — Label/toleration descriptor that differentiates otherwise-equivalent resources (GPU models, spot vs on-demand); webhook rejects toleration values the apiserver rejects for Pods.
 - [[workload]] — Kueue's internal representation of a gated job; the unit that gets admitted, preempted, and counted against quota.
 - [[workload-resource-adjustment]] — How a Workload's effective (quota-counted) requests are recomputed from LimitRange defaults, and the raw-vs-adjusted gotchas.
 
@@ -28,9 +28,9 @@
 
 - [[admission]] — The admission flow: QuotaReservation, AdmissionChecks, and `.spec.suspend` toggling.
 - [[admission-check]] — Pluggable gates after quota reservation (ProvisioningRequest, MultiKueue dispatch, custom checks); `DeactivationTarget` message truncation; rune-aware (valid UTF-8) condition/event truncation.
-- [[provisioning-request]] — Canonical capacity-gating check; `IdenticalWorkloadSchedulingRequirements` merge now compares limits-derived requests; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned; PodTemplate default-aware comparison and cache-safe ownership transfer. Merge policy also compares RuntimeClass overhead and sidecars; unbacked `volumeDevices` dropped; CapacityBuffer shares PodTemplate sanitising.
+- [[provisioning-request]] — Canonical capacity-gating check; `IdenticalWorkloadSchedulingRequirements` merge now compares limits-derived requests; creates a Cluster Autoscaler `ProvisioningRequest` per Workload and passes once nodes are provisioned; PodTemplate default-aware comparison and cache-safe ownership transfer; existing request is replaced (Pending) or deleted (Ready) when its parameters diverge from config plus `provreq.kueue.x-k8s.io/` annotation overrides. Merge policy also compares RuntimeClass overhead and sidecars; unbacked `volumeDevices` dropped; CapacityBuffer shares PodTemplate sanitising.
 - [[queueing-strategy]] — StrictFIFO vs BestEffortFIFO and priority-within-queue behavior.
-- [[preemption]] — Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing; a target deleted mid-eviction counts as preempted.
+- [[preemption]] — Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing; a target deleted mid-eviction counts as preempted; cached candidates merged with a heap.
 - [[fair-sharing]] — DRF-style sharing of unused quota across a cohort; preemption strategies, final-target verification, partial-borrowing loop fix, weighted-share edge cases, equal-share Cohort tie-break.
 - [[admission-fair-sharing]] — **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix; usage sampling continues while the ClusterQueue is inactive; sampling continues while a LocalQueue is held; a pending entry penalty no longer bypasses the sampling interval.
 - [[borrowing-and-lending]] — Borrowing limits, lending limits, and how cohorts redistribute idle capacity.

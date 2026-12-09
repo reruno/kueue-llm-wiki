@@ -119,6 +119,13 @@ Under `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets merg
 
 The CapacityBuffer admission check builds its PodTemplate with the same fixes as the ProvisioningRequest controller. Before, the template could not be created, so the Workload was not admitted, when a PodSet had a `volumeMount` with no matching volume, an ephemeral container, a container without an image, or a `volumeDevice` not backed by a PersistentVolumeClaim or Ephemeral volume (source: pr-20685.md).
 
+## Parameter sync with what a new request would get (pr-14416; picks pr-20743 / release-0.21, pr-20742 / release-0.20, merged 2026-12-08)
+
+Kueue compares an existing ProvisioningRequest's `spec.parameters` with the parameters a newly created request would carry, and replaces the request when they differ. Two bugs fixed together (source: pr-20742.md, pr-20743.md):
+
+- **Annotation overrides caused a delete/recreate loop.** A Job annotation with the `provreq.kueue.x-k8s.io/` prefix overrides a [[admission-check]] `ProvisioningRequestConfig` parameter. The comparison ignored the override, saw a mismatch on every reconcile, and kept deleting and recreating the request, so the check stayed `Pending`. The comparison now uses the same merged parameters (config plus annotation overrides) a new request is built from.
+- **Parameters removed from the config are detected.** If the existing request still carries a parameter that was removed from `ProvisioningRequestConfig`, a **Pending** check gets its request replaced. If the check is already **Ready**, the request is **deleted and not replaced**, so an admitted Workload keeps its admission and no new capacity is requested.
+
 ## Related pages
 
 - [[admission-check]] — the general admission-check framework this check plugs into.

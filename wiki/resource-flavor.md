@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-13616.md, pr-13956.md, pr-16766.md, pr-16466.md, pr-16658.md, pr-13622.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, pr-17962.md, pr-18423.md, pr-18442.md, pr-18500.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-09
 
 ---
 
@@ -59,6 +59,10 @@ The downstream symptom is nasty: on the next Pod/Job update, if a mutating webho
 ## Flavor tolerations and the Workload
 
 Flavor assignment concatenates flavor tolerations with `slices.Concat` so it never writes into the Workload's slice (source: pr-17962.md).
+
+## Toleration values are validated against Pod rules (pr-18874; picks pr-20735 / release-0.21, pr-20734 / release-0.20, merged 2026-12-08)
+
+The ResourceFlavor validating webhook now rejects a `spec.tolerations` entry whose `value` kube-apiserver would reject on a Pod. Before, such a flavor was accepted, a Job admitted with it got the toleration injected at un-suspend, and the Pods could not be created, so the Job never started. Validation runs on ResourceFlavor create and whenever `tolerations` change (source: pr-20734.md, pr-20735.md). The flavor is the single place the error can be caught: the toleration is merged into the Pod template only after admission ([[job-framework-interface]]), so a bad value otherwise surfaces as a Job stuck without Pods, not as a Kueue error. See also [[kueuectl#`list workload` and `create resourceflavor` fixes (pr-20624, pr-20629; 2026-12)]] for the matching client-side check on `--tolerations`.
 
 ## Related pages
 

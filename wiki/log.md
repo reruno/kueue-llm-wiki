@@ -1392,3 +1392,24 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - Open or unmerged, not recorded as shipped: issue-20353 (SchedulingEquivalenceHashing ignores relative `timeConstraints`), issue-20703 / pr-20704 (Ray/Spark webhooks ignore `managedJobsNamespaceSelector`), issue-20719 (`managedResources` vs DRA logical resources), issue-20722, issue-20725, issue-20726 / pr-20728 (WAS observability), issue-20730 (no requeue on `preemption-config-name` change), pr-20727 (ConcurrentAdmission PodsReady timeout), pr-20701 (KEP), pr-20496 (closed unmerged cleanup).
 - Test, CI, website and flake fixes: issue-20702, issue-20718, pr-20706, 20709, 20710, 20711, 20712, 20713, 20715, 20720, 20721, 20732, 20733.
 - Ownership changes: pr-20714, pr-20729, pr-20731.
+
+## 2026-12-09 — Ingest of data-collection 587866130dddea1e13198a7ae5b1e08c5fb50ac6: 3 pages updated
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 587866130dddea1e13198a7ae5b1e08c5fb50ac6
+- **Method**: descriptions, release notes, labels and merge state read for every file; diffs are not in the raw files.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-15337, 15364, 20736, 20746, 20750, 20751, 20754, 20771, 20776, 20778, 20780, 20791, 20800, 20801, 20802, 20807, 20808, 20817, 20822, 20826, 20827; pr-20734, 20735, 20737-20745, 20747-20749, 20752, 20753, 20755-20770, 20772-20775, 20777, 20779, 20781-20790, 20792-20799, 20803-20806, 20809-20821, 20823-20825, 20828-20847 (every file in the batch list).
+
+**Pages updated (no new pages created)**
+- `resource-flavor.md`: webhook rejects a toleration `value` that kube-apiserver rejects for Pods, on create and on toleration change (pr-18874; picks pr-20734, pr-20735).
+- `provisioning-request.md`: parameter sync with what a new request would get; fixes the annotation-override delete/recreate loop; removed config parameters replace a Pending request and delete a Ready one (pr-14416; picks pr-20742, pr-20743).
+- `preemption.md`: candidate merge with the candidate-order cache uses a heap (pr-18505; picks pr-20793, pr-20796).
+- `index.md`: one-line descriptions refreshed for the three pages.
+
+**Already in the wiki (backports only, no change)**: pr-20745 / 20747 (kueuectl empty-key tolerations, `kueuectl.md`), pr-20760 / 20761 (TAS admission-check wait time, `metrics.md`), pr-20804 / 20810 (TAS Pod index, `topology-aware-scheduling.md`), pr-20809 (Deployment priority-class label, `webhooks.md`, `integrations.md`), pr-20842 (MultiKueue ClusterProfile `Active`, `multikueue.md`), pr-20839 (KueueViz LocalQueue namespace, `dashboard.md`), pr-20748 / 20749 (kueuectl `list workload`, `kueuectl.md`).
+
+**Excluded**
+- **Open or unmerged, not recorded as shipped**: issue-15337 (TAS double booking with `unhealthyNodes` and preemption), issue-15364 / `TASGroupedPodSetSlicing` not enforced for directly created Workloads, issue-20746 / pr-20755 (kueuectl JOB TYPE API group), issue-20750 / pr-20753 (kueuectl `--output` completion), issue-20754 (protect hero workloads from reclaim), issue-20801 (LWS / DisaggregatedSet `afterDeactivatedByKueue` owner kept), issue-20802 / pr-20803 (ProvisioningRequest created or deleted for admitted Workloads), pr-20737 (requeue on `PreemptionConfig` reference change), pr-20739 (LWS unowned Workload), pr-20740, pr-20756 (TAS Pods created while TAS was disabled), pr-20763 / 20765 / 20768 / 20770 (CapacityBuffer with gate disabled, missing config, scale to zero), pr-20769 (WAS zero-count PodSets), pr-20798 (scheduler panic, KubeSchedulerDeepIntegration TAS Pod outside topology), pr-20824 (legacy PodSet template metadata updates), pr-20829 (DRA logical resources in `managedResources`), pr-20762 (KEP).
+- **Merged but no release note and no behaviour description**: pr-20792 / 20795 (nil-pointer panic in `SetNodeCondition` when the condition is missing; the raw files give only the title), pr-20790 (LWS dependency bump to v1.1.0), pr-20744 (staging image build service account).
+- Test, CI, lint, dependency and cleanup: issue-20736, 20751, 20771, 20776, 20778, 20780, 20791, 20800, 20807, 20808, 20817, 20822, 20826, 20827; pr-20706-20713, 20715, 20716 (already recorded), 20720-20721, 20732, 20741, 20764, 20766, 20767, 20772-20775, 20777, 20779, 20781-20789, 20794-20799, 20805-20806, 20811-20823, 20825, 20828, 20830-20838, 20840-20847 (TrainJob reconciler data race pr-20823 / 20831 / 20832 is test-only: Kubeflow Trainer globals raced in the MultiKueue integration suite).
+- Ownership and website: pr-20729, 20757-20759, 20819, 20820, 20733, 20738.

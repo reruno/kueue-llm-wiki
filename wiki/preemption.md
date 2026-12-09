@@ -4,7 +4,7 @@
 
 **Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-16167.md, pr-16130.md, pr-16208.md, issue-16049.md, issue-14608.md, pr-17010.md, pr-16343.md, pr-16738.md, pr-16537.md, pr-16619.md, pr-16627.md, pr-17016.md, pr-17034.md, pr-17285.md, pr-16340.md, pr-17295.md, pr-17296.md, issue-16338.md, pr-17081.md, pr-17394.md, pr-17403.md, issue-10824.md, pr-16766.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, raw/kueue/pkg/cache/scheduler/candidate_order_cache.go, raw/kueue/pkg/scheduler/preemption/classical/cache_candidate_generator.go, raw/kueue/pkg/scheduler/preemption/preemption.go, raw/kueue/pkg/scheduler/flavorassigner/flavorassigner.go, pr-13307.md, pr-17798.md, pr-17851.md, pr-17746.md, issue-18597.md, pr-17991.md, pr-18127.md, pr-18271.md, pr-18598.md, pr-18827.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-09
 
 ---
 
@@ -117,6 +117,10 @@ An AdmissionCheck flipping to `Rejected` while an eviction is in flight used to 
 ## Deleted preemption targets count as preempted (pr-19268, cherry-picks pr-19801 / pr-19802)
 
 `IssuePreemptions` evicts each target in turn. If a target is deleted while Kueue is evicting it, `Evict` returns NotFound (`workloads.kueue.x-k8s.io "mid" not found`). That used to be reported as `Failed doing preemption` and cancelled the evictions of the **other** targets. A new `targetDeleted` helper in the NotFound branch after `Evict` now counts the deleted target as preempted and continues. Backported to release-0.20 and release-0.19 (pr-19801, pr-19802); the 0.20 pick is a distilled change because release-0.20 has no partial preemption (source: pr-19801.md, pr-19802.md).
+
+## Candidate merge uses a heap (pr-18505; picks pr-20793 / release-0.21, pr-20796 / release-0.20, merged 2026-12-09)
+
+With the candidate-order cache enabled (`pkg/scheduler/preemption/classical/cache_candidate_generator.go`), the classical candidate list is built by merging the per-ClusterQueue cached candidate lists. The merge now uses a heap instead of repeatedly scanning every ClusterQueue's head, which speeds up target search when a Cohort has many ClusterQueues. It is a performance change only; candidate order is unchanged (source: pr-20793.md, pr-20796.md; the release note is the only description in the raw files, the diff is not).
 
 ## Related pages
 
