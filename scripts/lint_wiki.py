@@ -268,9 +268,19 @@ class Wiki(Git):
     """The history of this repository: the audits of the pages, and raw/github at older commits."""
 
     def last_audit(self, path):
-        """Return (commit, Unix time) of the last commit that set x-code-commit on path, or None."""
-        out = self.git("log", "-1", "--format=%H %ct", "-G^x-code-commit:", "--", str(path.resolve())).split()
-        return (out[0], int(out[1])) if out else None
+        """Return (commit, Unix time) of the last audit of path, or None.
+
+        That is the newest commit of audit_wiki.sh for the page, or the newest
+        commit that changed its x-code-commit (a person). An audit at the same
+        Kueue commit as the audit before does not change x-code-commit.
+        """
+        rel = Path(os.path.relpath(path.resolve(), self.root.resolve())).as_posix()
+        found = []
+        for args in (["--fixed-strings", f"--grep=[wiki-audit] {rel} "], ["-G^x-code-commit:"]):
+            out = self.git("log", "-1", "--format=%H %ct", *args, "--", str(path.resolve())).split()
+            if out:
+                found.append((out[0], int(out[1])))
+        return max(found, key=lambda c: c[1]) if found else None
 
     def last_change(self, path):
         return self.git("log", "-1", "--format=%H", "--", str(path.resolve())).strip() or None
