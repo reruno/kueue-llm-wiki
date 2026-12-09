@@ -1,217 +1,156 @@
 #!/usr/bin/env bash
-# Wiki update pipeline for kueue-llm-wiki.
+# Wiki update for kueue-llm-wiki.
 #
-# Finds every [data-collection] commit that has not yet been analysed, then
-# for each one calls Claude to read the new raw/ files and update wiki/ pages,
-# and commits the result with prefix [wiki-update] commit=<hash>.
+# The script finds each [data-collection] commit after the last [wiki-update]
+# commit. For each one, it gives an AI agent the raw files that the commit
+# added or changed, and the agent updates wiki/. Then the script commits wiki/
+# with the prefix "[wiki-update] commit=<hash>".
 #
-# "Not yet analysed" means: [data-collection] commits that appear in git log
-# AFTER the most recent [wiki-update] commit (or all of them if no
-# [wiki-update] commit exists yet).
+# Other commits in raw/ (for example a "[data-format]" commit that only
+# re-renders the files) do not start a wiki update.
+#
+# Agents (--agent or WIKI_AGENT):
+#   claude     Claude Code CLI (default)
+#   codex      OpenAI Codex CLI
+#   opencode   OpenCode CLI
+#   custom     The command in WIKI_AGENT_CMD. It gets the prompt on stdin.
 #
 # Usage:
 #   ./gen_wiki.sh
-#   ./gen_wiki.sh --model opus
+#   ./gen_wiki.sh --agent codex --model gpt-5
+#   WIKI_AGENT=custom WIKI_AGENT_CMD='my-agent --stdin' ./gen_wiki.sh
 #   ./gen_wiki.sh --dry-run
-#   ./gen_wiki.sh --max-budget 2.00
-#   ./gen_wiki.sh --effort high
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$REPO_ROOT"
 
-# ---------------------------------------------------------------------------
-# Argument parsing
-# ---------------------------------------------------------------------------
-
-MODEL="${MODEL:-sonnet}"
+AGENT="${WIKI_AGENT:-claude}"
+MODEL="${MODEL:-}"
 DRY_RUN=false
 MAX_BUDGET="${MAX_BUDGET:-}"
 EFFORT="${EFFORT:-}"
 
 usage() {
-    echo "Usage: $0 [options]"
-    echo ""
-    echo "Options:"
-    echo "  --model <model>          Claude model alias or ID (default: sonnet)"
-    echo "  --max-budget <usd>       Maximum USD to spend per Claude call (e.g. 2.00)"
-    echo "  --effort <level>         Thinking effort: low, medium, high, max (default: off)"
-    echo "  --dry-run                Print what would be done without calling Claude"
-    echo "  --help                   Show this message"
+    cat <<EOF
+Usage: $0 [options]
+
+Options:
+  --agent <name>       claude (default), codex, opencode or custom
+  --model <model>      Model for the agent (default: the agent's default; claude: sonnet)
+  --max-budget <usd>   claude only: maximum USD for each call
+  --effort <level>     claude only: low, medium, high or max
+  --dry-run            Show the prompts and do not call the agent
+  --help               Show this message
+EOF
     exit 1
 }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --agent)       AGENT="$2";      shift 2 ;;
         --model)       MODEL="$2";      shift 2 ;;
         --max-budget)  MAX_BUDGET="$2"; shift 2 ;;
         --effort)      EFFORT="$2";     shift 2 ;;
-        --dry-run)     DRY_RUN=true;    shift   ;;
+        --dry-run)     DRY_RUN=true;    shift ;;
         --help|-h)     usage ;;
         *)             echo "Unknown argument: $1" >&2; usage ;;
     esac
 done
 
-cd "$REPO_ROOT"
+run_agent() {
+    local prompt="$1"
+    case "$AGENT" in
+        claude)
+            local args=(--print --model "${MODEL:-sonnet}" --permission-mode bypassPermissions
+                --allowedTools "Read,Grep,Glob,Edit(wiki/**),Write(wiki/**),Bash(python3 scripts/lint_wiki.py*)")
+            [[ -n "$MAX_BUDGET" ]] && args+=(--max-budget-usd "$MAX_BUDGET")
+            [[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")
+            claude "${args[@]}" "$prompt"
+            ;;
+        codex)
+            local args=(exec --sandbox workspace-write)
+            [[ -n "$MODEL" ]] && args+=(--model "$MODEL")
+            codex "${args[@]}" "$prompt"
+            ;;
+        opencode)
+            local args=(run)
+            [[ -n "$MODEL" ]] && args+=(--model "$MODEL")
+            opencode "${args[@]}" "$prompt"
+            ;;
+        custom)
+            [[ -n "${WIKI_AGENT_CMD:-}" ]] || { echo "WIKI_AGENT_CMD is not set." >&2; exit 1; }
+            bash -c "$WIKI_AGENT_CMD" <<< "$prompt"
+            ;;
+        *)
+            echo "Unknown agent: $AGENT" >&2
+            exit 1
+            ;;
+    esac
+}
 
-# ---------------------------------------------------------------------------
-# Resolve unprocessed [data-collection] commits
-# ---------------------------------------------------------------------------
-
-# Find the most recent [wiki-update] commit (if any).
-LAST_WIKI_COMMIT="$(git log --format='%H' --grep='^\[wiki-update\]' -1 2>/dev/null || true)"
-
+# Find the [data-collection] commits that no [wiki-update] commit covers.
+LAST_WIKI_COMMIT="$(git log --format='%H' --grep='^\[wiki-update\]' -1 || true)"
 if [[ -z "$LAST_WIKI_COMMIT" ]]; then
-    echo "No prior [wiki-update] commit found — will process all [data-collection] commits."
-    # All data-collection commits, oldest first.
     mapfile -t DATA_COMMITS < <(git log --format='%H' --reverse --grep='^\[data-collection\]')
 else
-    echo "Last [wiki-update] commit: ${LAST_WIKI_COMMIT}"
-    # Only commits that came after the last wiki-update, oldest first.
     mapfile -t DATA_COMMITS < <(git log --format='%H' --reverse --grep='^\[data-collection\]' "${LAST_WIKI_COMMIT}..HEAD")
 fi
-
 if [[ ${#DATA_COMMITS[@]} -eq 0 ]]; then
-    echo "No new [data-collection] commits to analyse. Wiki is up to date."
+    echo "No new [data-collection] commits. The wiki is up to date."
     exit 0
 fi
+echo "Found ${#DATA_COMMITS[@]} [data-collection] commit(s) to process."
 
-echo "Found ${#DATA_COMMITS[@]} unprocessed [data-collection] commit(s)."
-
-# ---------------------------------------------------------------------------
-# Process each commit
-# ---------------------------------------------------------------------------
+TEMPLATE="$(cat scripts/prompts/wiki-update.md)"
+TODAY="$(date -u +%Y-%m-%d)"
+NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 for DC_HASH in "${DATA_COMMITS[@]}"; do
-    DC_MSG="$(git log -1 --format='%s' "$DC_HASH")"
     echo ""
-    echo "==> Processing: ${DC_HASH} — ${DC_MSG}"
+    echo "==> ${DC_HASH} — $(git log -1 --format='%s' "$DC_HASH")"
 
-    # Collect new files added to raw/ in this commit (ignore state files).
-    mapfile -t NEW_FILES < <(
-        git diff-tree --no-commit-id -r --name-only --diff-filter=A "$DC_HASH" -- raw/ \
-        | grep -v '\.sync-state\.json' \
-        || true
+    # Added and changed raw files. Changed files matter too: a PR that
+    # merges after its first sync is a changed file.
+    mapfile -t FILES < <(
+        git diff-tree --no-commit-id -r --name-only --diff-filter=AM "$DC_HASH" -- raw/github raw/cve \
+            | grep -v '\.sync-state\.json' || true
     )
-
-    if [[ ${#NEW_FILES[@]} -eq 0 ]]; then
-        echo "    No new raw files in this commit — skipping."
+    if [[ ${#FILES[@]} -eq 0 ]]; then
+        echo "    No added or changed raw files. Skipping."
         continue
     fi
+    echo "    ${#FILES[@]} raw files."
 
-    echo "    New raw files (${#NEW_FILES[@]}):"
-    printf '      %s\n' "${NEW_FILES[@]}"
-
-    # Build the file list for the prompt (newline-separated, repo-relative).
-    FILE_LIST="$(printf '%s\n' "${NEW_FILES[@]}")"
-
-    PROMPT="$(cat <<PROMPT
-Wiki update task — data-collection commit ${DC_HASH}
-
-The following files were just added to raw/ by a data-collection run:
-
-${FILE_LIST}
-
-Please carry out the wiki ingest workflow defined in CLAUDE.md.
-
-## Goal
-
-Build a wiki that is maximally useful for two purposes:
-  (a) A developer actively contributing to or extending Kueue
-  (b) An LLM assistant helping with Kueue development — the wiki is its primary context
-
-Write with that reader in mind: precise, unambiguous, implementation-oriented.
-Prefer concrete details (field names, controller names, reconcile logic, edge cases, error conditions)
-over high-level summaries that could be inferred from a README.
-
-## What to include
-
-- Merged, shipped behaviour only. No proposals, KEPs, open issues, or planned work.
-- Bug fixes that reveal non-obvious invariants or constraints (even if the fix itself is trivial).
-- API fields with their semantics, defaults, and interaction effects.
-- Controller/reconciler responsibilities and the sequence of operations they perform.
-- Preemption, borrowing, and admission logic — the rules and their priority order.
-- Known gotchas, subtle behaviours, and conditions that are easy to get wrong.
-- Integration details: how Kueue interacts with each supported workload type (Job, JobSet, RayJob, etc.).
-
-## What to exclude
-
-- Proposals, KEPs, design docs, draft PRs, open issues, "we plan to", "will be added".
-- Alpha/experimental features not yet in a stable release.
-- Purely administrative content (CI fixes, test infra, release bookkeeping).
-- Content that duplicates what is already in the wiki without adding new detail.
-
-## Steps
-
-1. Read each file listed above.
-2. Identify what is genuinely new or clarifying relative to existing wiki pages.
-3. Create or update wiki/ pages following the page format in CLAUDE.md.
-   Favour depth on existing pages over creating many thin new pages.
-4. Update wiki/index.md with any new pages.
-5. Append ONE entry to wiki/log.md with:
-   - date: $(date -u +%Y-%m-%d)
-   - data-collection commit: ${DC_HASH}
-   - source files analysed (list the files above)
-   - wiki pages created or updated and a one-line summary of each change
-
-Only write to wiki/ (never raw/). Do not create unnecessary pages for trivial changes.
-PROMPT
-)"
+    PROMPT="${TEMPLATE//\{\{COMMIT\}\}/$DC_HASH}"
+    PROMPT="${PROMPT//\{\{DATE\}\}/$TODAY}"
+    PROMPT="${PROMPT//\{\{NOW\}\}/$NOW}"
+    PROMPT="${PROMPT//\{\{AGENT\}\}/$AGENT}"
+    PROMPT="${PROMPT//\{\{FILES\}\}/$(printf -- '- %s\n' "${FILES[@]}")}"
 
     if [[ "$DRY_RUN" == "true" ]]; then
-        echo "    [dry-run] Would call Claude with the prompt above."
-        echo "    [dry-run] Skipping commit step."
+        echo "$PROMPT" | sed 's/^/    | /'
         continue
     fi
 
-    # Build claude flags
-    CLAUDE_ARGS=(
-        --print
-        --model "$MODEL"
-        --allowedTools "Read,Edit(wiki/*),Write(wiki/*)"
-        --permission-mode bypassPermissions
-    )
-    [[ -n "$MAX_BUDGET" ]] && CLAUDE_ARGS+=(--max-budget-usd "$MAX_BUDGET")
-    [[ -n "$EFFORT" ]]     && CLAUDE_ARGS+=(--effort "$EFFORT")
+    echo "    Running agent: ${AGENT}${MODEL:+ (model ${MODEL})}"
+    run_agent "$PROMPT"
 
-    echo "    Calling Claude (model=${MODEL}, effort=${EFFORT:-off})..."
-    claude "${CLAUDE_ARGS[@]}" --output-format stream-json --verbose "$PROMPT" \
-        | jq -r '
-            if .type == "assistant" then
-                .message.content[]? |
-                if .type == "thinking" and (.thinking | length) > 0 then "    [thinking] \(.thinking)"
-                elif .type == "tool_use" then "    [tool] \(.name): \(.input | to_entries | map("\(.key)=\(.value|tostring)") | join(", "))"
-                elif .type == "text" and (.text | length) > 0 then "    \(.text)"
-                else empty end
-            elif .type == "result" then "    [done] cost=\(.total_cost_usd // "?")"
-            else empty end
-        '
+    if ! python3 scripts/lint_wiki.py; then
+        echo "    Warning: lint_wiki.py found errors after the agent run." >&2
+    fi
 
-    # Stage wiki/ changes
     git add wiki/
-
     if git diff --cached --quiet; then
-        echo "    Claude made no wiki changes for ${DC_HASH}."
+        echo "    The agent made no wiki changes."
         continue
     fi
-
-    mapfile -t CHANGED_FILES < <(git diff --cached --name-only)
-    echo "    Changed: ${CHANGED_FILES[*]}"
-
-    PAGES_LIST="$(printf '  - %s\n' "${CHANGED_FILES[@]}")"
-    COMMIT_MSG="[wiki-update] commit=${DC_HASH}"
-    echo "    Committing: ${COMMIT_MSG}"
-
-    git commit -m "$(cat <<EOF
-${COMMIT_MSG}
-
-Pages updated:
-${PAGES_LIST}
-EOF
-)"
-
-    echo "    Done."
+    PAGES="$(git diff --cached --name-only | sed 's/^/  - /')"
+    git commit -q -m "[wiki-update] commit=${DC_HASH}" -m "Pages updated:
+${PAGES}"
+    echo "    Committed [wiki-update] commit=${DC_HASH}"
 done
 
 echo ""
-echo "==> Wiki update pipeline complete."
+echo "==> Wiki update complete."

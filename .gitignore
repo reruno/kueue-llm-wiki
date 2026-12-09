@@ -1,3 +1,4 @@
 .obsidian
 .env
 __pycache__
+.cache/

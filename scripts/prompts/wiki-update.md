@@ -1,0 +1,46 @@
+Wiki update task for the data-collection commit {{COMMIT}} ({{DATE}}).
+
+The data-collection run added or changed these files in `raw/`:
+
+{{FILES}}
+
+Do the "Ingest workflow" in `AGENTS.md`. Follow the page format and the citation rules in `AGENTS.md` exactly: OKF v0.3 frontmatter, standard Markdown links (never `[[wikilinks]]`), and `[^id]` footnotes with a `sources` entry for each id.
+
+## Goal
+
+The wiki has two readers:
+
+1. A developer who contributes to Kueue or extends it.
+2. An LLM agent that helps with Kueue development. The wiki is its main context.
+
+Write for these readers: precise, clear and about the implementation. Give concrete details (field names, controller names, reconcile logic, edge cases, error conditions). Do not give summaries that a reader can get from a README.
+
+## Include
+
+- Merged and shipped behaviour only.
+- Bug fixes that show a constraint or an invariant that is not obvious, also when the fix is small.
+- API fields with their meaning, their defaults and how they interact.
+- What each controller and reconciler does, and the order of its operations.
+- The rules of preemption, borrowing and admission, and their order of priority.
+- Known problems, subtle behaviour and conditions that are easy to get wrong.
+- How Kueue works with each workload type (Job, JobSet, RayJob, and others).
+
+## Exclude
+
+- Proposals, KEPs, design documents, draft PRs, open issues and planned work.
+- Alpha or experimental features that are not in a stable release.
+- Administrative content (CI fixes, test infrastructure, release bookkeeping).
+- Content that the wiki already has, unless it adds new detail.
+
+## Steps
+
+1. Read each file in the list. The frontmatter of a raw file gives its state (`state: merged`, `labels`, `closes`) and the links to its comments.
+2. Find what is new or what makes a wiki page more correct.
+3. Create or update pages in `wiki/`. Add depth to existing pages before you create thin new pages.
+   - For each changed page, set `generated: { by: kueue-llm-wiki/{{AGENT}}, at: "{{NOW}}" }`.
+   - Use GitHub URLs in `sources`, for example `https://github.com/kubernetes-sigs/kueue/pull/<n>`. For a fact from one comment, use the comment permalink from the raw file.
+4. Add new pages to `wiki/index.md`. Add new terms to `wiki/glossary.md`.
+5. Add ONE entry at the top of `wiki/log.md`, under the `## {{DATE}}` heading (make the heading if it is not there). Give the data-collection commit {{COMMIT}}, the source files that you used, and one line for each page that you created or changed.
+6. Run `python3 scripts/lint_wiki.py` and correct all errors.
+
+Write only in `wiki/`. Never change `raw/`. Do not create pages for small changes. Write new text in ASD-STE100 Simplified Technical English, as `AGENTS.md` says.

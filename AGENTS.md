@@ -1,1 +1,229 @@
-@CLAUDE.md
+# Kueue LLM Wiki: instructions for agents
+
+This file is the main instruction file for all AI agents (Claude Code, Codex, OpenCode, Gemini CLI, Cursor and others). `CLAUDE.md` only imports this file. Do not put instructions in agent-specific files.
+
+## What this repository is
+
+This repository is a knowledge base about [Kueue](https://github.com/kubernetes-sigs/kueue), the Kubernetes-native job queueing system. It uses the LLM-wiki pattern:
+
+1. Scripts copy the source material into `raw/`: the GitHub issues and PRs of Kueue, the Kueue code, and the CVEs of the ecosystem.
+2. AI agents read `raw/` and write the wiki pages in `wiki/`.
+3. People and agents read `wiki/` to learn Kueue and to work on it.
+
+The wiki is an [Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) bundle. The bundle root is `wiki/`.
+
+This project is not an official Kubernetes or Kueue project.
+
+## Layout
+
+```text
+AGENTS.md              This file.
+README.md              The project description for people.
+collect_data.sh        Step 1: copies the sources into raw/ and commits them.
+gen_wiki.sh            Step 2: an agent updates wiki/ from the new raw files.
+scripts/
+  collect_gh.py        Fetches GitHub issues and PRs (GraphQL) into .cache/ and renders raw/github/.
+  render_gh.py         Renders one issue or PR as Markdown.
+  collect_cve.py       Fetches CVEs from NVD into raw/cve/.
+  lint_wiki.py         Checks the wiki against the format rules below.
+  okf_migrate.py       Converts pages in the old pre-OKF format.
+  prompts/             Prompts that gen_wiki.sh gives to the agent.
+raw/                   Source material. Scripts write it. Never edit it by hand.
+  github/kubernetes-sigs__kueue/{issue,pr}-<n>.md
+  cve/CVE-*.md
+  kueue/               Git submodule: the Kueue repository.
+wiki/                  The OKF bundle.
+  index.md             Table of contents and bundle metadata.
+  log.md               History of wiki changes, newest first.
+  glossary.md          Kueue terms. Read it when a term is not clear.
+  <page>.md            One concept for each page.
+.agents/skills/        Skills (SKILL.md). `.claude/skills` is a link to this folder.
+.cache/                Gitignored. The JSON cache of collect_gh.py.
+```
+
+## Commands
+
+| Task | Command |
+| :--- | :--- |
+| Collect new data and commit it | `./collect_data.sh` |
+| Collect, do not commit | `./collect_data.sh --no-commit` |
+| Update the wiki with an agent | `./gen_wiki.sh` (`--agent claude\|codex\|opencode\|custom`) |
+| Check the wiki format | `python3 scripts/lint_wiki.py` |
+| Render raw/github again from the cache (no network) | `python3 scripts/collect_gh.py render` |
+| Fetch items that the cache does not have | `python3 scripts/collect_gh.py backfill` |
+
+`collect_gh.py` needs a GitHub token: `GITHUB_TOKEN`, `.env`, or `gh auth token`.
+
+## The raw GitHub data
+
+Each issue or PR is one file, `raw/github/kubernetes-sigs__kueue/{issue,pr}-<n>.md`. Scripts write these files. Never edit them.
+
+The YAML frontmatter has the metadata. Use it to find items with `grep`:
+
+| Field | Meaning |
+| :--- | :--- |
+| `kind`, `number`, `title`, `url` | The item. |
+| `state` | `open`, `closed`, or `merged` (PRs). Issues also have `state_reason`. |
+| `author`, `author_association` | The author, and the role of the author (`MEMBER`, `CONTRIBUTOR`, `NONE`). |
+| `labels`, `milestone`, `assignees` | As on GitHub. |
+| `participants` | Users who commented or reviewed (no bots). |
+| `mentioned` | Users that a person @-mentioned in the item (lower case). |
+| `requested_reviewers` | PRs: reviews that are still requested. |
+| `review_threads`, `unresolved_threads` | PRs: the count of inline review threads, and how many are not resolved. |
+| `mergeable`, `ci`, `ci_failing`, `review_decision` | Open PRs only: merge conflicts, the CI state, the failed checks, and the review state. |
+| `closes` / `closed_by` | PRs: the issues that the PR closes. Issues: the PRs that closed it. |
+| `head_sha`, `merge_commit`, `base` | PRs: the commits and the target branch. |
+
+Examples:
+
+```sh
+grep -l '^participants:.*"reruno"' raw/github/kubernetes-sigs__kueue/*.md
+grep -l '^unresolved_threads: [1-9]' raw/github/kubernetes-sigs__kueue/pr-*.md
+grep -l '^labels:.*"area/tas"' raw/github/kubernetes-sigs__kueue/*.md
+```
+
+The body has these sections:
+
+1. `## Description`: the item text. The script removes HTML comments and moves headings down to level 4.
+2. `## Failing checks`: open PRs only. Each failed check with a link to its log.
+3. `## Changed files`: PRs only. At most 300 files.
+4. `## Timeline`: comments, reviews and events, oldest first. Each comment and review has a `[link]` permalink (`#issuecomment-<id>`, `#pullrequestreview-<id>`). A bot comment and an event take one line.
+5. `## Review threads`: PRs only. Each thread has its file and line, its status (`resolved`, `unresolved`, `outdated`), the diff hunk one time, and each reply with its `#discussion_r<id>` permalink.
+
+Use these permalinks when you cite a comment.
+
+## Wiki page format (OKF v0.3)
+
+Each page except `index.md` and `log.md` starts with YAML frontmatter:
+
+```markdown
+---
+type: Concept
+title: Preemption
+description: How Kueue evicts admitted Workloads to free quota for a pending Workload.
+tags: [admission-and-scheduling]
+sources:
+  - id: pr-16167
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16167
+  - id: pkg-scheduler-preemption-preemption.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/<commit>/pkg/scheduler/preemption/preemption.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T10:00:00Z" }
+verified: { by: "human:<github-login>", at: "2026-12-10T09:00:00Z" }
+---
+
+# Preemption
+
+Main text. Short paragraphs and clear headings.
+
+A fact from a source has a footnote.[^pr-16167]
+
+## Related pages
+
+- [cluster-queue](cluster-queue.md)
+
+[^pr-16167]: [PR #16167](https://github.com/kubernetes-sigs/kueue/pull/16167)
+```
+
+Rules:
+
+1. `type` is necessary. Use one of: `API Object`, `Feature`, `Integration`, `Concept`, `Guide`, `Reference`, `Reviewer Profile`, `Glossary`.
+2. `description` is one sentence. `index.md` uses it.
+3. Use standard Markdown links: `[text](page.md)` to other pages, and full URLs to GitHub. Do not use `[[wikilinks]]`. OKF does not count them as links.
+4. Cite each fact with a footnote `[^id]`. Each id must have an entry in `sources`. In the footnote text, give a Markdown link, so that a reader on GitHub can click it.
+5. Source ids: `pr-<n>`, `issue-<n>`, `CVE-<id>`, or a code path with `/` changed to `-`. Link code at a fixed commit (`blob/<commit>/<path>`), not at `main`.
+6. When you change the content of a page, set `generated` to your agent name and the current UTC time (`YYYY-MM-DDTHH:MM:SSZ`). Do not change `verified`. Only a person adds a `verified` entry, after the person checks the page. A `verified` entry that is older than `generated.at` is no longer current.
+7. To retire a page, keep the file. Set `status: deprecated` and `superseded_by: <new-page>.md`.
+8. Page names are lower case with hyphens, for example `cluster-queue.md`.
+9. `index.md` lists each page as `* [Title](page.md) - description`. Its frontmatter (`okf_version`, `title`, `description`, `license`) stays.
+10. `log.md` has no frontmatter. It groups entries under `## YYYY-MM-DD` headings, newest date first. Add new entries at the top.
+
+Run `python3 scripts/lint_wiki.py` after each change. It must pass.
+
+## Workflows
+
+### Ingest new sources
+
+`gen_wiki.sh` starts this workflow for each new `[data-collection]` commit. Its prompt is `scripts/prompts/wiki-update.md`.
+
+1. Read each new or changed raw file.
+2. Find the facts that are new, or that make a page more correct.
+3. Update the pages that the facts belong to. Create a page only for a new major concept.
+4. Add links between related pages.
+5. Update `wiki/index.md` and `wiki/glossary.md` when you add pages or terms.
+6. Add an entry at the top of `wiki/log.md`: the date, the data-collection commit, the sources, and one line for each changed page.
+
+One source can change 10 to 15 pages. That is normal.
+
+### Answer a question
+
+1. Read `wiki/index.md` to find the pages. Read `wiki/glossary.md` for unclear terms.
+2. Read the pages, and answer with citations to the pages.
+3. If the wiki has no answer, say so, and examine `raw/`.
+4. If the answer is useful knowledge, offer to add it to the wiki.
+
+### Lint
+
+When a person asks you to lint or audit the wiki:
+
+1. Run `python3 scripts/lint_wiki.py`.
+2. Find contradictions between pages.
+3. Find pages that no other page links to.
+4. Find concepts that pages name but that have no page.
+5. Find claims that newer sources make stale.
+6. Report the findings as a numbered list with a fix for each.
+
+## Rules
+
+- Never edit `raw/` by hand. Only the scripts write it.
+- Write only shipped, merged behaviour as fact. Mark proposals and open work as such.
+- If two sources disagree, write down the contradiction.
+- If a claim has no source, mark it as unverified.
+- Never add AI attribution (for example `Co-authored-by` trailers) to commits.
+- If you are not sure how to classify something, ask the person.
+
+## Writing style
+
+Write all text for people in ASD-STE100 Simplified Technical English:
+
+- One fact or one instruction in each sentence. At most 25 words in a description, 20 in a procedure.
+- Active voice and simple tenses. Imperative for instructions.
+- Simple words: "use", not "utilize"; "make sure", not "ensure"; "before", not "prior to".
+- Kueue, Kubernetes, Go, Git and GitHub terms are allowed. Write code names in backticks.
+- Keep the articles ("the", "a"). No idioms, no filler.
+
+## Core terms
+
+The full list is in [`wiki/glossary.md`](wiki/glossary.md).
+
+Use these words with these meanings.
+
+- **Job**: the user object that Kueue manages, for example a `batch/v1` Job, JobSet, RayJob or Pod group.
+- **Workload**: the Kueue object (`kueue.Workload`) that represents one job for quota and admission. It is not the job.
+- **PodSet**: one group of identical Pods in `spec.podSets` of a Workload, with `count` and an optional `minCount`.
+- **PodSetAssignment**: the admission result for one PodSet in `status.admission`: flavors, usage, count, topology.
+- **ClusterQueue (CQ)**: cluster-scoped object that owns quota and admits Workloads.
+- **LocalQueue (LQ)**: namespaced object that points to one ClusterQueue. Jobs select it with the `kueue.x-k8s.io/queue-name` label.
+- **Cohort**: a group of ClusterQueues that share unused quota. It does not admit Workloads. Cohorts can have a parent (hierarchical Cohorts).
+- **ResourceFlavor (RF)**: object that describes a kind of resource, usually a group of nodes.
+- **Flavor fungibility**: the ClusterQueue policy (`whenCanBorrow`, `whenCanPreempt`) for when the scheduler tries the next flavor. It is not a ResourceFlavor.
+- **Nominal quota**: the quota that a ClusterQueue owns for one flavor and resource.
+- **borrowingLimit**: the maximum that a ClusterQueue can borrow from its Cohort. Empty means no limit.
+- **lendingLimit**: the maximum of its unused nominal quota that a ClusterQueue lends to its Cohort.
+- **Quota reservation**: the Kueue scheduler locks quota for a Workload. It sets `QuotaReserved` and writes `status.admission`.
+- **Admission**: the Workload can start. It needs a quota reservation, TAS node fit (if used), and all AdmissionChecks `Ready`. It sets `Admitted`.
+- **AdmissionCheck (AC)**: a generic gate after quota reservation. A controller sets its state: `Pending`, `Ready`, `Retry` or `Rejected`.
+- **ProvisioningRequest**: one built-in AdmissionCheck that asks the Cluster Autoscaler for nodes. It is not the generic mechanism.
+- **Eviction**: Kueue removes the quota from an admitted Workload and stops the job, with a reason in the `Evicted` condition.
+- **Preemption**: eviction to make space for another Workload. It is one reason for eviction.
+- **Deactivation**: `spec.active: false`. Kueue evicts the Workload and does not requeue it.
+- **Requeueing**: Kueue puts a pending Workload back in its queue, for example after an eviction.
+- **Re-admission**: a new admission after an eviction. It needs a new quota reservation.
+- **WaitForPodsReady**: after admission, Kueue evicts and requeues a Workload whose Pods are not ready in time.
+- **Kueue scheduler**: decides quota for Workloads. **kube-scheduler** puts Pods on nodes. They are different.
+- **Workload priority**: from a WorkloadPriorityClass or the Pod PriorityClass. Kueue uses it for queueing and preemption only.
+- **Fair Sharing**: preemption and ordering by Dominant Resource Share (DRS) in a Cohort. **Admission Fair Sharing (AFS)** orders by past usage, without preemption.
+- **TAS**: Topology-Aware Scheduling. Kueue places the Pods of a PodSet in one topology domain, for example a rack.
+- **MultiKueue (MK)**: an AdmissionCheck that dispatches Workloads from a manager cluster to worker clusters.
+- **WorkloadSlice**: a new Workload for the scale-up of an elastic job. It replaces the old slice.
+- **Variant Workload**: under Concurrent Admission, a copy of a Parent Workload limited to one ResourceFlavor. It is not a WorkloadSlice.
+- **Partial admission**: admits a PodSet with fewer Pods, down to `minCount`. **Partial preemption** shrinks an admitted PodSet later.

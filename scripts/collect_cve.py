@@ -20,8 +20,8 @@ Configuration (env vars):
                    default: 2019-01-01 (covers modern Kubernetes era)
 
 Usage:
-  python3 collect_cve.py
-  NVD_API_KEY=xxxx CVE_SINCE=2022-01-01 python3 collect_cve.py
+  python3 scripts/collect_cve.py
+  NVD_API_KEY=xxxx CVE_SINCE=2022-01-01 python3 scripts/collect_cve.py
 """
 
 from __future__ import annotations
@@ -37,12 +37,12 @@ from urllib.request import Request, urlopen
 
 
 def _load_dotenv() -> None:
-    """Load KEY=VALUE pairs from .env in the script's directory into os.environ.
+    """Load KEY=VALUE pairs from .env in the repo root into os.environ.
 
     Existing env vars are never overwritten — shell/CLI values always win.
     Supports inline comments (#), quoted values, and blank lines.
     """
-    env_path = Path(__file__).parent / ".env"
+    env_path = Path(__file__).resolve().parent.parent / ".env"
     if not env_path.exists():
         return
     for line in env_path.read_text().splitlines():
@@ -63,7 +63,7 @@ _load_dotenv()
 # ---------------------------------------------------------------------------
 
 NVD_API_KEY: str = os.environ.get("NVD_API_KEY", "")
-OUTPUT_DIR: Path = Path(os.environ.get("CVE_OUTPUT", "raw/cve"))
+OUTPUT_DIR: Path = Path(os.environ.get("CVE_OUTPUT", Path(__file__).resolve().parent.parent / "raw" / "cve"))
 MAX_PAGES: int = int(os.environ.get("CVE_MAX_PAGES", "0"))
 CVE_SINCE: str = os.environ.get("CVE_SINCE", "2019-01-01")
 
