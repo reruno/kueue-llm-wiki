@@ -23,7 +23,7 @@ The question or task: $ARGUMENTS
    - `generated.at` gives the date of the last change. `verified` shows if a person checked the page.
 5. Follow Markdown links to other pages when they add depth.
 6. If the wiki has no answer, examine the raw data:
-   - Issues and PRs: `raw/github/kubernetes-sigs__kueue/{issue,pr}-<n>.md`. Use the frontmatter to search, for example `grep -l 'labels:.*"area/tas"'`.
+   - Issues and PRs: `raw/github/{issue,pr}-<n>.md`. Use the frontmatter to search, for example `grep -l 'labels:.*"area/tas"'`.
    - Kueue code: `raw/kueue/` (a submodule at the commit of the last data collection).
 7. Answer the question. Cite the wiki pages, for example `(wiki: preemption.md)`, and give the GitHub links from `sources` for important facts.
 

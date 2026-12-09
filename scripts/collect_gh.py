@@ -7,7 +7,7 @@ The script works in two stages:
    review threads, timeline events and changed files. The script writes one
    gzipped JSON file for each item into the cache (gitignored).
 2. Render: `render_gh.py` makes one Markdown file for each item from the cache,
-   in `raw/github/<owner>__<name>/{issue,pr}-<n>.md`.
+   in `raw/github/{issue,pr}-<n>.md`.
 
 Because the cache keeps the full API data, a change to the Markdown format
 needs only `render`. It needs no new download.
@@ -27,13 +27,16 @@ Commands:
             older version. `sync` and `backfill` run it first, so you do not
             need to run it by hand. It costs one API call when there is no
             new release. Set SEED=false to skip it.
-  pack      Writes the cache as a release asset (a tar file and a manifest)
-            into .cache/github/release/. scripts/publish_cache.sh uploads it.
+  pack      Writes the cache as release assets (cache.tar and
+            cache-manifest.json) into .cache/github/release/.
+            scripts/publish_cache.sh uploads them.
 
 Environment:
 
   GITHUB_TOKEN or GH_TOKEN   Required for GraphQL. `.env` in the repo root is read.
-  REPO                       owner/name. Default: kubernetes-sigs/kueue.
+  REPO                       owner/name. Default: kubernetes-sigs/kueue. One
+                             checkout mirrors one repository: raw/github/ and
+                             the cache have no folder for each repository.
   CACHE_DIR                  Default: <repo root>/.cache/github.
   WORKERS                    Parallel GraphQL requests. Default: 2.
   BATCH                      Items in one GraphQL request. Default: 10.
@@ -415,9 +418,8 @@ class Store:
 
     def __init__(self, repo: str):
         self.repo = repo
-        slug = repo.replace("/", "__")
-        self.cache = CACHE_ROOT / slug
-        self.out = OUTPUT_ROOT / slug
+        self.cache = CACHE_ROOT
+        self.out = OUTPUT_ROOT
         self.cache.mkdir(parents=True, exist_ok=True)
         self.out.mkdir(parents=True, exist_ok=True)
         self.state_path = self.out / ".sync-state.json"
@@ -657,8 +659,8 @@ def cmd_render(store: Store) -> int:
 # Cache releases
 # ---------------------------------------------------------------------------
 
-def asset_names(slug: str) -> tuple[str, str]:
-    return f"manifest-{slug}.json", f"cache-{slug}.tar"
+MANIFEST_ASSET = "cache-manifest.json"
+TAR_ASSET = "cache.tar"
 
 
 def download(url: str, dest: Path | None = None) -> bytes:
@@ -673,11 +675,11 @@ def download(url: str, dest: Path | None = None) -> bytes:
     return b""
 
 
-def latest_cache_release(slug: str) -> dict | None:
-    """Return the newest release that has the cache assets of this repo."""
+def latest_cache_release() -> dict | None:
+    """Return the newest release that has the cache assets."""
     for release in rest_paginate(f"/repos/{CACHE_RELEASE_REPO}/releases", {}):
         names = {a["name"] for a in release["assets"]}
-        if release["tag_name"].startswith(RELEASE_PREFIX) and set(asset_names(slug)) <= names:
+        if release["tag_name"].startswith(RELEASE_PREFIX) and {MANIFEST_ASSET, TAR_ASSET} <= names:
             return release
     return None
 
@@ -689,7 +691,7 @@ def seed(store: Store) -> int:
     has to run it by hand. It is cheap when there is nothing new:
 
     1. One API call finds the newest release with a "cache-" tag.
-    2. If the file .cache/github/<repo>/.seeded-release already names that
+    2. If the file .cache/github/.seeded-release already names that
        release, the function stops.
     3. Else it downloads the small manifest and compares it with the local
        cache. It downloads the tar file only if the release has items that
@@ -697,10 +699,9 @@ def seed(store: Store) -> int:
 
     A failure here never stops a sync: the sync then fetches from GitHub.
     """
-    slug = store.cache.name
     marker = store.cache / ".seeded-release"
     try:
-        release = latest_cache_release(slug)
+        release = latest_cache_release()
         if not release:
             log(f"Seed: {CACHE_RELEASE_REPO} has no cache release for {store.repo}.")
             return 0
@@ -718,13 +719,12 @@ def seed(store: Store) -> int:
 
 def apply_release(store: Store, release: dict) -> int:
     """Take the newer items of one cache release into the local cache."""
-    slug = store.cache.name
-    manifest_name, tar_name = asset_names(slug)
     tag = release["tag_name"]
     assets = {a["name"]: a for a in release["assets"]}
-    manifest = json.loads(download(assets[manifest_name]["browser_download_url"]))
-    if manifest.get("schema") != SCHEMA:
-        log(f"Seed: {tag} has schema {manifest.get('schema')}, not {SCHEMA}. Skipped.")
+    manifest = json.loads(download(assets[MANIFEST_ASSET]["browser_download_url"]))
+    if manifest.get("schema") != SCHEMA or manifest.get("repo") != store.repo:
+        log(f"Seed: {tag} is for {manifest.get('repo')} schema {manifest.get('schema')}, "
+            f"not {store.repo} schema {SCHEMA}. Skipped.")
         return 0
     local = store.versions()
     wanted = {key for key, updated in manifest["items"].items()
@@ -732,15 +732,15 @@ def apply_release(store: Store, release: dict) -> int:
     if not wanted:
         log(f"Seed: the local cache already has all items of {tag}.")
         return 0
-    size = assets[tar_name]["size"] / 1e6
+    size = assets[TAR_ASSET]["size"] / 1e6
     log(f"Seed: downloading {tag} ({size:.0f} MB) for {len(wanted)} items…")
-    part = CACHE_ROOT / f".{tar_name}.part"
+    part = CACHE_ROOT / f".{TAR_ASSET}.part"
     added = 0
     try:
-        download(assets[tar_name]["browser_download_url"], part)
+        download(assets[TAR_ASSET]["browser_download_url"], part)
         with tarfile.open(part) as tar:
             for member in tar:
-                m = re.fullmatch(rf"{re.escape(slug)}/((?:issue|pr)-\d+)\.json\.gz", member.name)
+                m = re.fullmatch(r"((?:issue|pr)-\d+)\.json\.gz", member.name)
                 if m and member.isfile() and m.group(1) in wanted:
                     store.write_cache(m.group(1), tar.extractfile(member).read())
                     added += 1
@@ -757,20 +757,18 @@ def cmd_seed(store: Store) -> int:
 
 def cmd_pack(store: Store) -> int:
     """Write the release assets: a tar of the cache files and a manifest."""
-    slug = store.cache.name
     out = CACHE_ROOT / "release"
     out.mkdir(parents=True, exist_ok=True)
-    manifest_name, tar_name = asset_names(slug)
     items = {k: updated for k, (schema, updated) in sorted(store.versions().items()) if schema == SCHEMA}
-    with tarfile.open(out / tar_name, "w") as tar:
+    with tarfile.open(out / TAR_ASSET, "w") as tar:
         for key in items:
             data = store.cache_path(key).read_bytes()
-            info = tarfile.TarInfo(f"{slug}/{key}.json.gz")
+            info = tarfile.TarInfo(f"{key}.json.gz")
             info.size, info.mtime, info.mode = len(data), 0, 0o644
             tar.addfile(info, io.BytesIO(data))
     manifest = {"schema": SCHEMA, "repo": store.repo, "items": items}
-    (out / manifest_name).write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
-    log(f"Packed {len(items)} items into {out / tar_name} and {out / manifest_name}.")
+    (out / MANIFEST_ASSET).write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    log(f"Packed {len(items)} items into {out / TAR_ASSET} and {out / MANIFEST_ASSET}.")
     return 0
 
 

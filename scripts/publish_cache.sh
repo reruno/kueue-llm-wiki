@@ -16,7 +16,6 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 REPO="${REPO:-kubernetes-sigs/kueue}"
-SLUG="${REPO/\//__}"
 RELEASE_REPO="${CACHE_RELEASE_REPO:-reruno/kueue-llm-wiki}"
 DAY="$(date -u +%Y-%m-%d)"
 TAG="cache-${DAY}"
@@ -32,4 +31,4 @@ gh release create "$TAG" \
     --latest=false \
     --notes "JSON cache of the issues and pull requests of ${REPO}, made by scripts/collect_gh.py.
 Run \`python3 scripts/collect_gh.py seed\` to use it. The content is third-party GitHub content; see README.md." \
-    "${DIR}/manifest-${SLUG}.json" "${DIR}/cache-${SLUG}.tar"
+    "${DIR}/cache-manifest.json" "${DIR}/cache.tar"

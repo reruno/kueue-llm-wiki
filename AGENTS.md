@@ -30,7 +30,8 @@ scripts/
   publish_cache.sh     Publishes the JSON cache as a GitHub release (by hand only).
   prompts/             Prompts that gen_wiki.sh gives to the agent.
 raw/                   Source material. Scripts write it. Never edit it by hand.
-  github/kubernetes-sigs__kueue/{issue,pr}-<n>.md
+  github/{issue,pr}-<n>.md
+  github/.sync-state.json   The sync state of each item.
   cve/CVE-*.md
   kueue/               Git submodule: the Kueue repository.
 wiki/                  The OKF bundle.
@@ -56,9 +57,9 @@ wiki/                  The OKF bundle.
 
 `collect_gh.py` needs a GitHub token: `GITHUB_TOKEN`, `.env`, or `gh auth token`.
 
-The JSON cache in `.cache/` is not in git. A fresh clone does not need it for `sync`, because `raw/github/.../.sync-state.json` records the state of each item. The cache is necessary only to render all files again (`render`).
+The JSON cache in `.cache/` is not in git. A fresh clone does not need it for `sync`, because `raw/github/.sync-state.json` records the state of each item. The cache is necessary only to render all files again (`render`).
 
-`sync` and `backfill` run `seed` first, so nobody has to run it by hand. `seed` finds the newest GitHub release with a `cache-` tag in `CACHE_RELEASE_REPO` (default `reruno/kueue-llm-wiki`). If `.cache/github/<repo>/.seeded-release` already names that release, it stops after one API call. Else it compares the small manifest with the local cache, and downloads the tar file only if the release has newer items. If the seed fails, the sync continues and fetches from GitHub.
+`sync` and `backfill` run `seed` first, so nobody has to run it by hand. `seed` finds the newest GitHub release with a `cache-` tag in `CACHE_RELEASE_REPO` (default `reruno/kueue-llm-wiki`). If `.cache/github/.seeded-release` already names that release, it stops after one API call. Else it compares the small manifest with the local cache, and downloads the tar file only if the release has newer items. If the seed fails, the sync continues and fetches from GitHub.
 
 Do not run `scripts/publish_cache.sh` unless a person tells you to: it makes a public release.
 
@@ -74,7 +75,7 @@ Two changes on closed PRs can stay stale until the next activity on that PR: som
 
 ## The raw GitHub data
 
-Each issue or PR is one file, `raw/github/kubernetes-sigs__kueue/{issue,pr}-<n>.md`. Scripts write these files. Never edit them.
+Each issue or PR is one file, `raw/github/{issue,pr}-<n>.md`. Scripts write these files. Never edit them.
 
 The YAML frontmatter has the metadata. Use it to find items with `grep`:
 
@@ -95,9 +96,9 @@ The YAML frontmatter has the metadata. Use it to find items with `grep`:
 Examples:
 
 ```sh
-grep -l '^participants:.*"reruno"' raw/github/kubernetes-sigs__kueue/*.md
-grep -l '^unresolved_threads: [1-9]' raw/github/kubernetes-sigs__kueue/pr-*.md
-grep -l '^labels:.*"area/tas"' raw/github/kubernetes-sigs__kueue/*.md
+grep -l '^participants:.*"reruno"' raw/github/*.md
+grep -l '^unresolved_threads: [1-9]' raw/github/pr-*.md
+grep -l '^labels:.*"area/tas"' raw/github/*.md
 ```
 
 The body has these sections:
