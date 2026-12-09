@@ -652,7 +652,9 @@ def cmd_render(store: Store) -> int:
         changed += store.render(doc["item"])
         count += 1
     log(f"Rendered {count} items, {changed} changed.")
-    if count < len(store.known_numbers()):
+    expected = sum(1 for k in store.known_numbers().values()
+                   if not store.items.get(k, {}).get("missing"))
+    if count < expected:
         log("The cache does not have all items. Run `seed` or `backfill` to get them.")
     return 0
 
