@@ -1332,3 +1332,17 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - Alpha: pr-20373/pr-20408 (`ValidateEffectiveRequestsOnPodTemplateUpdate` gate, off by default), pr-20398 (`TASIndependentPodSetGroups`).
 - Test/CI/cleanup/flake: issue-20304, 20314, 20322, 20354, 20362, 20385, 20403, 20417, 20420, 20431, 20475-20477, 20480, 20481, 20487, 20488, 20507, 20508, 20512, 20518, 20526, 20537, 20538; merged PRs with release note NONE (pr-20342, 20368-20370, 20453, 20455, 20463, 20464, 20504, 20516, 20523, 20525, etc.).
 - **Open or unmerged, not recorded as shipped**: issue-20340 / 20372 / 20401 / 20407 / 20415 / 20423 / 20446 / 20448 / 20452 / 20454 / 20505 / 20544 (bugs) and issue-20440 / 20527 (feature requests); pr-20336, 20375, 20391, 20411, 20416, 20425, 20426, 20443, 20444, 20447, 20449, 20450, 20451, 20462, 20467, 20479, 20492, 20493, 20498, 20501, 20506 (open fixes: PreemptionLimit determinism, TAS TopologyPlacementFailed, elastic minCount, DRA claim-template requeue, StatefulSet scale validation, PodGroup deadline recheck, cohort reclaim, Cohort-deletion requeue, Variant delete ordering). Record each once merged. pr-20548 was closed unmerged.
+
+## 2026-12-09 — Ingest of data-collection 4fd1d263df09c63c919f4a0e63f083e329b688d2: 6 PRs, no wiki changes
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 4fd1d263df09c63c919f4a0e63f083e329b688d2
+- **Method**: metadata and descriptions read for every file; diffs not read.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/pr-20553.md, pr-20554.md, pr-20555.md, pr-20556.md, pr-20557.md, pr-20558.md
+
+**Pages created or updated**: none. No page needed changes.
+
+**Excluded**
+- Dependency and image bumps, all merged 2026-12-07, administrative only: pr-20554 (kueueviz frontend node image), pr-20555 (golang build image), pr-20556 (agnhost e2e image 2.67.0 to 2.68.0), pr-20557 (cypress base image).
+- Closed unmerged: pr-20558 (shellcheck-alpine v0.12.0 bump).
+- **Open, test-only, not recorded**: pr-20553 (use the `simulatortesting.WrapForTest` SchedulerSimulator contract harness in WAS and DRA tests, release note NONE). The wrapper itself came from pr-17330; no shipped behaviour changes.
