@@ -5,12 +5,11 @@ Usage: scripts/lint_wiki.py [options] [WIKI_DIR | PAGE ...]   (default: wiki)
 
 Options:
   --no-facts      Check only the format. Do not compare the pages with the code.
-  --report FILE   Write the status report (Markdown) to FILE, for example STATUS.md.
+  --report FILE   Write the status report (Markdown) to FILE, for example
+                  errata/status/<yyyy-mm-dd>.md (gitignored).
   --queue N       Print only the pages that need an audit most, one on each line:
                   all pages with open errata reports, then N more pages.
   --code DIR      The Kueue repository (default: raw/kueue). The facts use its HEAD.
-  --errata        Write one errata report into errata/ for each new fact finding,
-                  and close the reports of findings that are gone.
 
 The script gives two kinds of findings:
 
@@ -18,9 +17,8 @@ The script gives two kinds of findings:
   An error makes the exit status 1.
 - Fact findings ("stale"): the page and the Kueue code at HEAD disagree. They
   never change the exit status, because the code changes every day. Each
-  finding has a proof. With --errata, each finding becomes an errata report in
-  errata/, and the audit (audit_wiki.sh) fixes the page. This is the cycle:
-  lint_wiki.py --errata -> errata/*.md -> audit_wiki.sh -> fixed page.
+  finding has a proof. The audit (audit_wiki.sh) gets the findings of its page
+  in the prompt, and --queue puts the pages with findings first.
 
 The fact checks find only what a script can find: code links, file paths,
 labels, annotations, metrics, feature gates, and PR and issue states. A page
@@ -32,8 +30,7 @@ against (`x-code-commit`, or else the commit of its code links).
 """
 
 import argparse
-import hashlib
-import json
+import os
 import re
 import subprocess
 import sys
@@ -99,21 +96,6 @@ facts = defaultdict(list)  # page -> [(line, kind, message)]
 def report(level, path, line, message):
     findings[level] += 1
     print(f"{level}: {path}:{line}: {message}")
-
-
-# What the audit can do for each kind of fact finding.
-HINTS = {
-    "code-missing": "Find where the code went (`git -C raw/kueue log -1 --stat <commit>`). Update the link and the text, or mark the text as history if the code is gone.",
-    "path-missing": "Find where the file went (`git -C raw/kueue log -1 --stat <commit>`). Update the path, or mark the text as history if the file is gone.",
-    "symbol-missing": "Find the new name or the new file of the symbol. Update the link and the text, or mark the text as history.",
-    "bad-link": "Change the line number of the link to the line that names the symbol.",
-    "label-missing": "If Kueue removed or renamed the key, update the text or mark it as history. If the key never existed, remove it.",
-    "metric-missing": "If Kueue removed or renamed the metric, update the text or mark it as history. If the metric never existed, remove it.",
-    "gate-missing": "If Kueue removed or renamed the gate, update the text or mark it as history. If the gate never existed, remove it.",
-    "gate-table": "Copy the stage history from `defaultVersionedFeatureGates`.",
-    "pr-state": "Write the current state of the PR.",
-    "issue-state": "Write the current state of the issue.",
-}
 
 
 def stale(path, line, kind, message, quote="", proof=""):
@@ -578,72 +560,6 @@ def read_errata(folder, wiki):
     return out
 
 
-def write_errata(folder, code, wiki, full_run):
-    """Write one errata report for each fact finding, from the errata template.
-
-    A report has a fixed name for each finding, so the script does not write
-    it again in the next run, also after the audit rejects it. In a run over
-    the full wiki, the script closes its own open reports for findings that
-    are gone, with "status: fixed".
-    """
-    folder.mkdir(exist_ok=True)
-    wiki_commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    current, written = set(), 0
-    for page, items in sorted(facts.items()):
-        rel = page.as_posix()
-        for n, kind, msg, quote, proof in sorted(items):
-            fid = hashlib.sha1(f"{rel}|{kind}|{msg}".encode()).hexdigest()[:10]
-            name = f"lint-{page.stem}-{kind}-{fid}.md"
-            current.add(name)
-            if (folder / name).exists():
-                continue
-            title = f"[errata] {rel}: {re.sub(r'`', '', msg)}"
-            quoted = "\n".join("> " + q for q in quote.splitlines()) if quote else "> (no text: the page lacks something that the code has)"
-            (folder / name).write_text(f"""---
-title: {json.dumps(title, ensure_ascii=False)}
-source: lint_wiki.py
-kind: {kind}
-finding: {fid}
-code-commit: {code.head}
----
-
-## Page
-
-`{rel}`, line {n}, at wiki commit {wiki_commit[:12]}.
-
-## What is wrong
-
-{msg[0].upper() + msg[1:]}.
-
-{quoted}
-
-## Proof
-
-{proof or "(no proof: check the claim by hand)"}
-
-## Correct information
-
-`lint_wiki.py` cannot write the correct text. {HINTS.get(kind, "")} Check the claim in the code before you change the page.
-
-## Found during
-
-`scripts/lint_wiki.py --errata` at kueue@{code.head[:12]}, {today}.
-""")
-            written += 1
-    closed = 0
-    if full_run:
-        for f in sorted(folder.glob("lint-*.md")):
-            text = f.read_text()
-            head, sep, rest = text[4:].partition("\n---\n")
-            if f.name in current or not sep or ERRATA_DONE_RE.search(head):
-                continue
-            head += f"\nstatus: fixed\nreason: lint_wiki.py no longer finds it at kueue@{code.head[:12]} ({today})"
-            f.write_text(f"---\n{head}\n---\n{rest}")
-            closed += 1
-    print(f"errata: {written} new reports, {closed} closed reports in {folder}/")
-
-
 def rank(pages, errata):
     """Sort the pages: local errata reports first, then fact findings, staleness, never checked."""
     def key(p):
@@ -659,12 +575,12 @@ def write_report(out, pages, errata, code, wiki):
     n_facts = sum(len(v) for v in facts.values())
     kinds = Counter(f[1] for v in facts.values() for f in v)
     head = code.head
-    rel = lambda p: p.relative_to(wiki.parent).as_posix()
+    rel = lambda p: Path(os.path.relpath(p.resolve(), Path(out).resolve().parent)).as_posix()
 
     lines = [
         "# Wiki status",
         "",
-        "`scripts/lint_wiki.py --report STATUS.md` writes this file after each data collection. Do not edit it.",
+        "`scripts/lint_wiki.py --report` wrote this file. It is a local file: do not commit it.",
         "",
         "The wiki can contain errors. The code is the truth. This file lists what a script can find:",
         "code links, file paths, labels, metrics, feature gates and PR states that disagree with the code at HEAD.",
@@ -700,9 +616,14 @@ def write_report(out, pages, errata, code, wiki):
         for p in order:
             if facts.get(p):
                 lines += [f"### [{p.stem}]({rel(p)})", ""]
-                for n, kind, msg, *_ in sorted(facts[p]):
+                for n, kind, msg, quote, proof in sorted(facts[p]):
                     lines.append(f"- L{n} `{kind}`: {msg}")
+                    if quote:
+                        lines.append(f"  - Text: {quote.splitlines()[0][:200]}")
+                    if proof:
+                        lines.append("  - Proof: " + proof.replace("\n\n", " ").replace("\n", " "))
                 lines.append("")
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text("\n".join(lines).rstrip() + "\n")
 
 
@@ -716,7 +637,6 @@ def main():
     ap.add_argument("--report")
     ap.add_argument("--queue", type=int)
     ap.add_argument("--code", default="raw/kueue")
-    ap.add_argument("--errata", action="store_true")
     args = ap.parse_args()
 
     targets = [Path(t) for t in args.targets]
@@ -769,8 +689,6 @@ def main():
                     "generated": str((meta.get("generated") or {}).get("at", "")),
                 }
 
-    if args.errata and code:
-        write_errata(wiki.parent / "errata", code, wiki, full_run=len(targets) == 1 and targets[0].is_dir())
     errata = read_errata(wiki.parent / "errata", wiki)
     if quiet:
         order = rank(pages, errata)

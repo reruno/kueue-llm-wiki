@@ -21,7 +21,7 @@ The question or task: $ARGUMENTS
    - `description` gives the scope of the page.
    - `sources` gives the GitHub URLs of the facts. A footnote `[^pr-123]` in the body points to the `sources` entry with `id: pr-123`.
    - `generated.at` gives the date of the last change. `verified` shows if a person checked the page. `x-code-commit` gives the Kueue commit that an audit checked the page against. If it is missing, nobody checked the full page.
-   - `STATUS.md` in the repository root lists the facts on the page that disagree with the current code.
+   - `python3 scripts/lint_wiki.py <page>` lists the facts on the page that disagree with the current code.
 5. Follow Markdown links to other pages when they add depth.
 6. If the wiki has no answer, examine the raw data:
    - Issues and PRs: `raw/github/{issue,pr}-<n>.md`. Use the frontmatter to search, for example `grep -l 'labels:.*"area/tas"'`.

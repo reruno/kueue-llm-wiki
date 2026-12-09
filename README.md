@@ -3,7 +3,7 @@
 A knowledge base about [Kueue](https://github.com/kubernetes-sigs/kueue), the Kubernetes-native job queueing system. AI agents write the wiki from the GitHub history and the source code of Kueue. People and agents use it to learn how Kueue works and why it works that way.
 
 > [!NOTE]
-> This is a community project. It is not an official project of Kubernetes, SIG Scheduling or Kueue. AI agents write most pages, so expect errors. Each page shows its sources, who wrote it, and the Kueue commit that an audit checked it against. [`STATUS.md`](STATUS.md) lists the facts that disagree with the current code. Examine the sources before you depend on a fact.
+> This is a community project. It is not an official project of Kubernetes, SIG Scheduling or Kueue. AI agents write most pages, so expect errors. Each page shows its sources, who wrote it, and the Kueue commit that an audit checked it against. If `x-code-commit` is missing, no audit checked the full page yet. Examine the sources before you depend on a fact.
 
 ## What is in the wiki
 
@@ -26,7 +26,7 @@ NVD CVEs ──────────┘
    - The Kueue repository is a submodule in `raw/kueue`.
    - `scripts/collect_cve.py` gets the CVEs of related projects from NVD.
 2. `gen_wiki.sh` gives the new raw files to an AI agent. The agent updates the pages in `wiki/`, and the script commits them as `[wiki-update]`. The script works with Claude Code, Codex, OpenCode, or any command that reads a prompt on stdin.
-3. `scripts/lint_wiki.py` checks the format, and compares the pages with the current Kueue code. It writes the result to [`STATUS.md`](STATUS.md).
+3. `scripts/lint_wiki.py` checks the format, and compares the pages with the current Kueue code. Its findings tell the audit which pages to check first.
 4. `audit_wiki.sh` gives the pages that need it most to an AI agent: all pages with open errata reports, plus 3 more pages. The agent checks each claim against the code, fixes the wrong ones, and commits the page as `[wiki-audit]`.
 
 The maintainer runs these steps each morning: data collection, audit, wiki update and lint. Then the maintainer pushes the result.
@@ -38,7 +38,7 @@ The wiki documents what the Kueue code on main does. The code is the truth: if a
 AI agents make mistakes, and the code changes every day. So the wiki expects errors and finds them in four ways:
 
 - **Sources.** Each fact has a footnote. Code links use a fixed commit, so you can see what the writer read.
-- **Fact checks.** After each data collection, `lint_wiki.py` compares the pages with the code: code links and the functions that they name, file paths, labels, metrics, feature gates, and PR states. Each finding comes with a proof that you can check. It also counts the Kueue commits that changed the code of each page after the last audit. With `--errata`, each finding becomes an errata report for the audit.
+- **Fact checks.** After each data collection, `lint_wiki.py` compares the pages with the code: code links and the functions that they name, file paths, labels, metrics, feature gates, and PR states. Each finding comes with a proof that you can check. It also counts the Kueue commits that changed the code of each page after the last audit. The audit gets these findings.
 - **Audit.** An agent checks the pages with the most problems against the code, and sets `x-code-commit` on each page that it checked.
 - **Errata.** People and agents report each wrong fact with proof from the code, in an [errata issue](https://github.com/reruno/kueue-llm-wiki/issues/new?template=errata.md). The maintainer reviews the reports, and the audit fixes those pages first.
 
