@@ -8,14 +8,18 @@ Options:
   --report FILE   Write the status report (Markdown) to FILE, for example STATUS.md.
   --queue N       Print only the N pages that need an audit most, one on each line.
   --code DIR      The Kueue repository (default: raw/kueue). The facts use its HEAD.
+  --errata        Write one errata report into errata/ for each new fact finding,
+                  and close the reports of findings that are gone.
 
 The script gives two kinds of findings:
 
 - Format findings ("error", "warning"): the page breaks a rule in AGENTS.md.
   An error makes the exit status 1.
 - Fact findings ("stale"): the page and the Kueue code at HEAD disagree. They
-  never change the exit status, because the code changes every day. The audit
-  (audit_wiki.sh) fixes them.
+  never change the exit status, because the code changes every day. Each
+  finding has a proof. With --errata, each finding becomes an errata report in
+  errata/, and the audit (audit_wiki.sh) fixes the page. This is the cycle:
+  lint_wiki.py --errata -> errata/*.md -> audit_wiki.sh -> fixed page.
 
 The fact checks find only what a script can find: code links, file paths,
 labels, annotations, metrics, feature gates, and PR and issue states. A page
@@ -27,6 +31,8 @@ against (`x-code-commit`, or else the commit of its code links).
 """
 
 import argparse
+import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -94,8 +100,23 @@ def report(level, path, line, message):
     print(f"{level}: {path}:{line}: {message}")
 
 
-def stale(path, line, kind, message):
-    facts[path].append((line, kind, message))
+# What the audit can do for each kind of fact finding.
+HINTS = {
+    "code-missing": "Find where the code went (`git -C raw/kueue log -1 --stat <commit>`). Update the link and the text, or mark the text as history if the code is gone.",
+    "path-missing": "Find where the file went (`git -C raw/kueue log -1 --stat <commit>`). Update the path, or mark the text as history if the file is gone.",
+    "symbol-missing": "Find the new name or the new file of the symbol. Update the link and the text, or mark the text as history.",
+    "bad-link": "Change the line number of the link to the line that names the symbol.",
+    "label-missing": "If Kueue removed or renamed the key, update the text or mark it as history. If the key never existed, remove it.",
+    "metric-missing": "If Kueue removed or renamed the metric, update the text or mark it as history. If the metric never existed, remove it.",
+    "gate-missing": "If Kueue removed or renamed the gate, update the text or mark it as history. If the gate never existed, remove it.",
+    "gate-table": "Copy the stage history from `defaultVersionedFeatureGates`.",
+    "pr-state": "Write the current state of the PR.",
+    "issue-state": "Write the current state of the issue.",
+}
+
+
+def stale(path, line, kind, message, quote="", proof=""):
+    facts[path].append((line, kind, message, quote.strip(), proof))
 
 
 def split(text):
@@ -284,6 +305,28 @@ class Code:
                     out.add(f"{prefixes.get(m[1], m[1])}_{m[2]}")
         return out
 
+    def url(self, path, line=None, rev=None):
+        rev = rev or self.head
+        return f"https://github.com/kubernetes-sigs/kueue/blob/{rev}/{path}" + (f"#L{line}" if line else "")
+
+    def last_commit(self, path, pickaxe=None):
+        """Return "[sha](url) subject" for the last commit that changed path (or the pickaxe string in it)."""
+        args = ["log", "-1", "--format=%H%x09%s", "HEAD"]
+        if pickaxe:
+            args.append(f"-S{pickaxe}")
+        out = self.git(*args, "--", path).strip()
+        if not out:
+            return ""
+        sha, subject = out.split("\t", 1)
+        return f"[{sha[:12]}](https://github.com/kubernetes-sigs/kueue/commit/{sha}) \"{subject}\""
+
+    def gone_proof(self, path):
+        last = self.last_commit(path)
+        text = f"`{path}` is not in the tree of kueue@{self.head[:12]}."
+        if last:
+            text += f" The last commit that changed it is {last}."
+        return text + f"\n\nCheck: `git -C raw/kueue ls-tree HEAD -- {path}` prints nothing."
+
     def symbol_files(self, symbol):
         out = subprocess.run(
             ["git", "-C", str(self.root), "grep", "-lw", symbol, "HEAD", "--", "*.go"],
@@ -331,21 +374,35 @@ class Raw:
         self.root = root
         self.cache = {}
 
-    def state(self, kind, number):
+    def fields(self, kind, number):
         key = (kind, number)
         if key not in self.cache:
             path = self.root / f"{kind}-{number}.md"
-            state = None
+            out = {}
             if path.exists():
                 with path.open() as f:
-                    for line in f:
-                        if line.startswith("state:"):
-                            state = line.split(":", 1)[1].strip().strip('"')
+                    for n, line in enumerate(f):
+                        if n and line.startswith("---"):
                             break
-                        if line.startswith("## "):
-                            break
-            self.cache[key] = state
+                        if m := re.match(r"(state|closed|merged|base|url):\s*(.*)", line):
+                            out[m[1]] = m[2].strip().strip('"')
+            self.cache[key] = out
         return self.cache[key]
+
+    def state(self, kind, number):
+        return self.fields(kind, number).get("state")
+
+    def proof(self, kind, number):
+        f = self.fields(kind, number)
+        name = f"PR #{number}" if kind == "pr" else f"issue #{number}"
+        text = f"[{name}]({f.get('url')}) has `state: {f.get('state')}` in `raw/github/{kind}-{number}.md`"
+        if f.get("merged") not in (None, "null"):
+            text += f", merged at {f['merged']}"
+        elif f.get("closed") not in (None, "null"):
+            text += f", closed at {f['closed']}"
+        if f.get("base"):
+            text += f", base branch `{f['base']}`"
+        return text + "."
 
 
 def refs(regex, line):
@@ -375,20 +432,29 @@ def check_facts(path, meta, body, first, code, raw):
             paths.add(file)
             if not code.exists(file):
                 if (n, file) not in seen and not history:
-                    stale(path, n, "code-missing", f"`{file}` does not exist at HEAD")
+                    stale(path, n, "code-missing", f"`{file}` does not exist at HEAD", line, code.gone_proof(file))
                 seen.add((n, file))
                 continue
             symbol = symbol_of(text, file)
             if not symbol or not lineno:
                 continue
             name = symbol[-1]
-            if SHA_RE.fullmatch(pin) and code.read(pin, file) and not near(code.read(pin, file), int(lineno), symbol):
-                stale(path, n, "bad-link", f"`{name}` is not at {file}#L{lineno} at {pin[:8]}: the link was wrong when the page was written")
+            old = code.read(pin, file) if SHA_RE.fullmatch(pin) else None
+            if old and not near(old, int(lineno), symbol):
+                target = old[int(lineno) - 1] if int(lineno) <= len(old) else "(the file is shorter)"
+                hits = [i + 1 for i, t in enumerate(old) if re.search(rf"\b{re.escape(name)}\b", t)]
+                proof = (f"Line {lineno} of `{file}` at {pin[:12]} ({code.url(file, lineno, pin)}) is:\n\n"
+                         f"```\n{target.strip()}\n```\n\nIt does not name `{name}`, and no line within 8 lines does.")
+                if hits:
+                    proof += f" `{name}` is at line {hits[0]}: {code.url(file, hits[0], pin)}."
+                stale(path, n, "bad-link", f"`{name}` is not at {file}#L{lineno} at {pin[:8]}: the link was wrong when the page was written", line, proof)
             head = code.read("HEAD", file)
             if head and not history and not near(head, 1, symbol, window=len(head)):
                 elsewhere = code.symbol_files(name)
                 where = f"; it is in `{elsewhere[0]}`" if len(elsewhere) == 1 else ""
-                stale(path, n, "symbol-missing", f"`{name}` is not in `{file}` at HEAD{where}")
+                proof = (f"`git -C raw/kueue grep -n -w {name} HEAD -- {file}` finds nothing. The file at HEAD: {code.url(file)}."
+                         + (f" The symbol is in {code.url(elsewhere[0])}." if len(elsewhere) == 1 else ""))
+                stale(path, n, "symbol-missing", f"`{name}` is not in `{file}` at HEAD{where}", line, proof)
 
         # Inline code: file paths, labels and annotations, metrics.
         for span in INLINE_CODE_RE.findall(line):
@@ -400,7 +466,7 @@ def check_facts(path, meta, body, first, code, raw):
                     paths.add(pkg[1] if pkg and not code.exists(file) else file)
                 elif (not any(x in span for x in ("*", "...", "_output")) and not history
                         and (n, file) not in seen and not code.exists_below(file)):
-                    stale(path, n, "path-missing", f"`{file}` does not exist at HEAD")
+                    stale(path, n, "path-missing", f"`{file}` does not exist at HEAD", line, code.gone_proof(file))
                     seen.add((n, file))
             if history:
                 continue
@@ -408,19 +474,29 @@ def check_facts(path, meta, body, first, code, raw):
                 if not any(c in span for c in "*<{") and label not in code.labels and not any(
                     label.startswith(c) for c in code.labels if c[-1] in "-/."
                 ):
-                    stale(path, n, "label-missing", f"`{label}` is not in the Go or YAML code at HEAD")
+                    proof = (f"`git -C raw/kueue grep -F '{label}' HEAD -- '*.go' '*.yaml' ':!keps' ':!site'` finds nothing "
+                             f"at kueue@{code.head[:12]}. KEPs and the site docs do not count, because they are not the code.")
+                    stale(path, n, "label-missing", f"`{label}` is not in the Go or YAML code at HEAD", line, proof)
             for metric in METRIC_RE.findall(span):
                 name = METRIC_SUFFIX_RE.sub("", metric)
                 named = path.name == "metrics.md" or re.search(rf"metric\s+`{metric}`|`{metric}`\s+metric", line)
                 if metric == span and named and name not in code.metrics and metric not in code.metrics:
-                    stale(path, n, "metric-missing", f"metric `{metric}` is not registered at HEAD")
+                    short = name.split("_", 1)[1]
+                    proof = (f"No `Subsystem` and `Name` pair in `pkg/` registers `{name}` at kueue@{code.head[:12]}. "
+                             f"Check: `git -C raw/kueue grep -n 'Name: *\"{short}\"' HEAD -- pkg/`.")
+                    stale(path, n, "metric-missing", f"metric `{metric}` is not registered at HEAD", line, proof)
 
         # Feature gates that the text names.
         if not history and not KUBERNETES_RE.search(line) and not GATE_HISTORY_RE.search(line):
             for m in GATE_MENTION_RE.finditer(line):
                 gate = m[1] or m[2]
                 if gate not in code.gates:
-                    stale(path, n, "gate-missing", f"feature gate `{gate}` is not registered at HEAD")
+                    gates_file = "pkg/features/kube_features.go"
+                    proof = f"`defaultVersionedFeatureGates` in {code.url(gates_file)} has no `{gate}`."
+                    if last := code.last_commit(gates_file, gate):
+                        proof += f" The last commit that added or removed the name is {last}."
+                    proof += f"\n\nCheck: `git -C raw/kueue grep -n -w {gate} HEAD -- {gates_file}` finds nothing."
+                    stale(path, n, "gate-missing", f"feature gate `{gate}` is not registered at HEAD", line, proof)
 
         # PR and issue states. A correction note ("this page previously said
         # that pr-1 is open") is history.
@@ -432,13 +508,13 @@ def check_facts(path, meta, body, first, code, raw):
             state = raw.state("pr", pr)
             # "not merged" is true for a PR that was closed without a merge.
             if state == "merged" or (state == "closed" and "merged" not in m[0].lower()):
-                stale(path, n, "pr-state", f"PR #{pr} is {state}; the text says that it is open")
+                stale(path, n, "pr-state", f"PR #{pr} is {state}; the text says that it is open", line, raw.proof("pr", pr))
         for pr in refs(PR_MERGED_RE, plain):
             if raw.state("pr", pr) in ("open", "closed"):
-                stale(path, n, "pr-state", f"PR #{pr} is {raw.state('pr', pr)}, not merged; the text says that it is merged")
+                stale(path, n, "pr-state", f"PR #{pr} is {raw.state('pr', pr)}, not merged; the text says that it is merged", line, raw.proof("pr", pr))
         for issue in refs(ISSUE_OPEN_RE, plain):
             if raw.state("issue", issue) == "closed":
-                stale(path, n, "issue-state", f"issue #{issue} is closed; the text says that it is open")
+                stale(path, n, "issue-state", f"issue #{issue} is closed; the text says that it is open", line, raw.proof("issue", issue))
 
     if path.name == "feature-gates.md":
         check_gate_table(path, lines, code)
@@ -454,16 +530,24 @@ def check_gate_table(path, lines, code):
     for n, line in lines:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) == 3 and "kube_features.go#L" in cells[2] and (m := re.fullmatch(r"`(\w+)`", cells[0])):
-            rows[m[1]] = (n, re.sub(r"\*\*|\s+", " ", cells[1]).strip())
+            rows[m[1]] = (n, line, re.sub(r"\*\*|\s+", " ", cells[1]).strip())
     if not rows:
         return
-    for gate, (n, history) in rows.items():
+    gates_file = "pkg/features/kube_features.go"
+    source = code.read("HEAD", gates_file) or []
+
+    def spec(gate):
+        hit = next((i + 1 for i, t in enumerate(source) if t.startswith(f"\t{gate}: {{")), None)
+        return f"The spec of `{gate}` at HEAD: {code.url(gates_file, hit)}." if hit else ""
+
+    for gate, (n, line, history) in rows.items():
         if gate not in code.gates:
-            stale(path, n, "gate-table", f"`{gate}` is in the stage table, but not registered at HEAD")
+            stale(path, n, "gate-table", f"`{gate}` is in the stage table, but not registered at HEAD", line,
+                  f"`defaultVersionedFeatureGates` in {code.url(gates_file)} has no `{gate}`.")
         elif history.replace("->", "→") != code.gates[gate]:
-            stale(path, n, "gate-table", f"`{gate}`: the table says {history!r}; the code says {code.gates[gate]!r}")
+            stale(path, n, "gate-table", f"`{gate}`: the table says {history!r}; the code says {code.gates[gate]!r}", line, spec(gate))
     for gate in sorted(set(code.gates) - set(rows)):
-        stale(path, 0, "gate-table", f"`{gate}` is registered at HEAD, but not in the stage table")
+        stale(path, 0, "gate-table", f"`{gate}` is registered at HEAD, but not in the stage table", "", spec(gate))
 
 
 # ---------------------------------------------------------------- report
@@ -493,6 +577,72 @@ def read_errata(folder, wiki):
     return out
 
 
+def write_errata(folder, code, wiki, full_run):
+    """Write one errata report for each fact finding, from the errata template.
+
+    A report has a fixed name for each finding, so the script does not write
+    it again in the next run, also after the audit rejects it. In a run over
+    the full wiki, the script closes its own open reports for findings that
+    are gone, with "status: fixed".
+    """
+    folder.mkdir(exist_ok=True)
+    wiki_commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    current, written = set(), 0
+    for page, items in sorted(facts.items()):
+        rel = page.as_posix()
+        for n, kind, msg, quote, proof in sorted(items):
+            fid = hashlib.sha1(f"{rel}|{kind}|{msg}".encode()).hexdigest()[:10]
+            name = f"lint-{page.stem}-{kind}-{fid}.md"
+            current.add(name)
+            if (folder / name).exists():
+                continue
+            title = f"[errata] {rel}: {re.sub(r'`', '', msg)}"
+            quoted = "\n".join("> " + q for q in quote.splitlines()) if quote else "> (no text: the page lacks something that the code has)"
+            (folder / name).write_text(f"""---
+title: {json.dumps(title, ensure_ascii=False)}
+source: lint_wiki.py
+kind: {kind}
+finding: {fid}
+code-commit: {code.head}
+---
+
+## Page
+
+`{rel}`, line {n}, at wiki commit {wiki_commit[:12]}.
+
+## What is wrong
+
+{msg[0].upper() + msg[1:]}.
+
+{quoted}
+
+## Proof
+
+{proof or "(no proof: check the claim by hand)"}
+
+## Correct information
+
+`lint_wiki.py` cannot write the correct text. {HINTS.get(kind, "")} Check the claim in the code before you change the page.
+
+## Found during
+
+`scripts/lint_wiki.py --errata` at kueue@{code.head[:12]}, {today}.
+""")
+            written += 1
+    closed = 0
+    if full_run:
+        for f in sorted(folder.glob("lint-*.md")):
+            text = f.read_text()
+            head, sep, rest = text[4:].partition("\n---\n")
+            if f.name in current or not sep or ERRATA_DONE_RE.search(head):
+                continue
+            head += f"\nstatus: fixed\nreason: lint_wiki.py no longer finds it at kueue@{code.head[:12]} ({today})"
+            f.write_text(f"---\n{head}\n---\n{rest}")
+            closed += 1
+    print(f"errata: {written} new reports, {closed} closed reports in {folder}/")
+
+
 def rank(pages, errata):
     """Sort the pages: local errata reports first, then fact findings, staleness, never checked."""
     def key(p):
@@ -506,7 +656,7 @@ def write_report(out, pages, errata, code, wiki):
     order = rank(pages, errata)
     checked = sum(1 for p in pages if pages[p]["checked"])
     n_facts = sum(len(v) for v in facts.values())
-    kinds = Counter(k for v in facts.values() for _, k, _ in v)
+    kinds = Counter(f[1] for v in facts.values() for f in v)
     head = code.head
     rel = lambda p: p.relative_to(wiki.parent).as_posix()
 
@@ -549,7 +699,7 @@ def write_report(out, pages, errata, code, wiki):
         for p in order:
             if facts.get(p):
                 lines += [f"### [{p.stem}]({rel(p)})", ""]
-                for n, kind, msg in sorted(facts[p]):
+                for n, kind, msg, *_ in sorted(facts[p]):
                     lines.append(f"- L{n} `{kind}`: {msg}")
                 lines.append("")
     Path(out).write_text("\n".join(lines).rstrip() + "\n")
@@ -565,6 +715,7 @@ def main():
     ap.add_argument("--report")
     ap.add_argument("--queue", type=int)
     ap.add_argument("--code", default="raw/kueue")
+    ap.add_argument("--errata", action="store_true")
     args = ap.parse_args()
 
     targets = [Path(t) for t in args.targets]
@@ -617,13 +768,15 @@ def main():
                     "generated": str((meta.get("generated") or {}).get("at", "")),
                 }
 
+    if args.errata and code:
+        write_errata(wiki.parent / "errata", code, wiki, full_run=len(targets) == 1 and targets[0].is_dir())
     errata = read_errata(wiki.parent / "errata", wiki)
     if quiet:
         for p in rank(pages, errata)[: args.queue]:
             print(p)
         return
     for p in sorted(facts):
-        for n, kind, msg in sorted(facts[p]):
+        for n, kind, msg, *_ in sorted(facts[p]):
             print(f"stale: {p}:{n}: {kind}: {msg}")
     if args.report and code:
         write_report(args.report, pages, errata, code, wiki)

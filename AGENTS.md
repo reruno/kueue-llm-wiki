@@ -57,7 +57,7 @@ wiki/                  The OKF bundle.
 | Update the wiki with an agent | `./gen_wiki.sh` (`--agent claude\|codex\|opencode\|custom`) |
 | Check the format and the facts | `python3 scripts/lint_wiki.py` |
 | Check only the format | `python3 scripts/lint_wiki.py --no-facts` |
-| Write the status report | `python3 scripts/lint_wiki.py --report STATUS.md` |
+| Write the status report and the errata reports | `python3 scripts/lint_wiki.py --report STATUS.md --errata` |
 | Show the pages that need an audit most | `python3 scripts/lint_wiki.py --queue 10` |
 | Audit the first 3 pages of the queue with an agent | `./audit_wiki.sh` (`--pages <n>`, or page paths) |
 | Measure errors, change nothing | `./audit_wiki.sh --check-only <dir> <page> ...` |
@@ -184,8 +184,14 @@ The wiki documents the behaviour of the Kueue code on main. It does not document
 Expect errors in the wiki. AI agents wrote most pages, and the code changes every day. The wiki uses four controls:
 
 1. **Sources.** Each fact has a footnote. Each code link uses a fixed commit.
-2. **Fact checks.** `scripts/lint_wiki.py` compares the pages with the code at the HEAD of `raw/kueue`: code links and the symbols that they name, file paths, labels and annotations, metrics, feature gates and the stage table, and PR and issue states. It also counts, for each page, the Kueue commits that changed the code of the page after `x-code-commit`. `STATUS.md` shows the result. A script cannot find all errors.
+2. **Fact checks.** `scripts/lint_wiki.py` compares the pages with the code at the HEAD of `raw/kueue`: code links and the symbols that they name, file paths, labels and annotations, metrics, feature gates and the stage table, and PR and issue states. Each finding has a proof: a code link at HEAD, the commit that removed the code, or the state in `raw/github`, and a command that shows it. It also counts, for each page, the Kueue commits that changed the code of the page after `x-code-commit`. `STATUS.md` shows the result. A script cannot find all errors.
 3. **Audit.** `audit_wiki.sh` gives the pages that need it most to an agent. The agent checks each claim against the code and fixes the wrong ones.
+
+The fact checks and the audit make a cycle:
+
+1. After each data collection, `lint_wiki.py --report STATUS.md --errata` writes one errata report in `errata/` for each new fact finding.
+2. `audit_wiki.sh` takes the pages with open reports first. The agent checks the proof, fixes the page, and sets `status: fixed` or `status: rejected` in the report.
+3. In the next run, `lint_wiki.py` sets `status: fixed` in its own open reports whose findings are gone. It does not write a report again for a finding that has a report, also a rejected one.
 4. **Errata.** If you find a wrong fact and you do not fix it at once, write an errata report (see "Errata"). The audit fixes these pages first.
 
 ## Errata: report a wrong fact
@@ -203,6 +209,7 @@ Write an errata report when you find a fact in the wiki that the code contradict
    - The maintainer of this wiki (GitHub login `reruno`), the agents of the maintainer, and the scripts of this repository: save it as `errata/<yyyy-mm-dd>-<page>-<short-name>.md`. `errata/` is gitignored. The maintainer or the audit fixes the page.
    - All other people: open an issue on `reruno/kueue-llm-wiki` with the report as the body. The maintainer reviews it. An issue is public, so an agent asks the person before it opens the issue: `gh issue create --repo reruno/kueue-llm-wiki --title "<title>" --body-file <report>`.
 5. When the audit is done with a report, it adds `status: fixed`, or `status: rejected` with a `reason:` line, to the frontmatter. `lint_wiki.py` counts only the open reports.
+6. `lint_wiki.py --errata` writes its reports from the same template, as `errata/lint-<page>-<kind>-<id>.md`.
 
 ## Workflows
 
