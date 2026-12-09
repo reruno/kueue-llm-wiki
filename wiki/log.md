@@ -4,6 +4,24 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of multikueue.md against kueue@631bb41e4: 70 claims checked, 15 fixed.
+
+- Reconnect triggers: only a deletion or a generation change of a `MultiKueueCluster` enqueues a reconcile; the controller's own status write does not.
+- Replaced the "second reconcile in the same second" sequence with the current backoff flow, and kept a correction note.
+- `requeueWorkloadsForCluster` skips finished Workloads that are not being deleted (PR #18277).
+- PR #16175 release info: shipped in v0.20.4 (#17845) and v0.19.11; removed the stale snapshot sentence.
+- The reconnect-backoff guardrail skips the connection attempt and requeues; it does not suppress reconciles.
+- The MutatingAdmissionPolicy is off by default in Helm and Kustomize.
+- Preemption gates: `cloneForCreate` copies them except on the nomination path with `MultiKueueOrchestratedPreemption` on.
+- LeaderWorkerSet cleanup: use the current names `removeUnsharedObjects`, `deleteRemoteWorkload` and `removeRemoteObjects`.
+- PR #16612 shipped in v0.20.4 and v0.19.11.
+- PR #17420 shipped in v0.20.4 (#17738) and v0.21.0.
+- batch/Job: the manager keeps its `startTime` since PR #20451.
+- Removed the cherry-pick state of PR #20857.
+- The ClusterProfile CRD detection is in `cmd/kueue/app/server.go` since #19568.
+- Rewrote the worker watch timeout text as a known limitation with issue #18115, without the proposal state.
+- Issue #19572 is open, not closed.
+
 ### Audit of provisioning-request.md against kueue@631bb41e4: 45 claims checked, 2 fixed.
 
 - Fixed the state of PR #20155: it was closed without a merge, not open. Fixed the merge date of PR #20213 (2026-12-02).
