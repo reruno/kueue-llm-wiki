@@ -38,7 +38,7 @@ The wiki documents what the Kueue code on main does. The code is the truth: if a
 AI agents make mistakes, and the code changes every day. So the wiki expects errors and finds them in four ways:
 
 - **Sources.** Each fact has a footnote. Code links use a fixed commit, so you can see what the writer read.
-- **Fact checks.** After each data collection, `lint_wiki.py` compares the pages with the code: code links and the functions that they name, file paths, labels, metrics, feature gates, and PR states. Each finding comes with a proof that you can check. It also counts the Kueue commits that changed the code of each page after the last audit. The audit gets these findings.
+- **Fact checks.** After each data collection, `lint_wiki.py` compares the pages with the code: code links and the functions that they name, file paths, labels, metrics, feature gates, PR states, and releases. It also reports PRs and issues that changed state after the last check of a page. Each finding comes with a proof that you can check. It also counts the Kueue commits (not tests) and the wiki commits that changed each page after its last audit. The audit gets these findings.
 - **Audit.** An agent checks the pages with the most problems against the code, and sets `x-code-commit` on each page that it checked.
 - **Errata.** People and agents report each wrong fact with proof from the code, in an [errata issue](https://github.com/reruno/kueue-llm-wiki/issues/new?template=errata.md). The maintainer reviews the reports, and the audit fixes those pages first.
 

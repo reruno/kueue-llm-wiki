@@ -21,13 +21,25 @@ The script gives two kinds of findings:
   in the prompt, and --queue puts the pages with findings first.
 
 The fact checks find only what a script can find: code links, file paths,
-labels, annotations, metrics, feature gates, and PR and issue states. A page
-can be wrong also when the script finds nothing.
+labels, annotations, metrics, feature gates, PR and issue states, and
+releases (CHANGELOG/ in raw/kueue, with the cherry-pick PRs). A page can be
+wrong also when the script finds nothing.
 
-The script also gives each page a staleness score: the number of Kueue commits
-that changed the code of the page after the commit that the page was checked
-against (`x-code-commit`, or else the commit of its code links). Commits that
-change only `_test.go` files do not count.
+GitHub facts change without a code change. So the script also compares the
+state of each PR and issue that a page names with its state in raw/github at
+the last check of the page: the wiki commit of the last audit, or else of the
+last change. A changed state is a finding, because the text can be stale.
+
+The audit queue uses these values for each page, in this order:
+
+1. The open errata reports.
+2. The fact findings.
+3. The changes after the last audit: Kueue commits that changed the code of
+   the page (commits that change only `_test.go` files do not count), plus
+   wiki commits that changed the page (text that no audit checked). Without
+   an audit, the Kueue commits after the commit of the code links.
+4. Pages that no audit checked come first.
+5. The oldest audit (the date of the commit that set `x-code-commit`).
 """
 
 import argparse
@@ -79,12 +91,27 @@ KUBERNETES_RE = re.compile(r"Kubernetes|kube-apiserver|kube-scheduler|kubelet|\b
 PR_OPEN_RE = re.compile(
     r"\b(?:open|unmerged|draft) (?:PR|pull request) #?(\d+)|"
     r"(?:\bPR #|\bpr-|/pull/)(\d+)\)?(?:\]\([^)]*\))?,? (?:\(open\)|is (?:still )?open|still open|"
-    r"is not (?:yet )?merged|not yet merged|is (?:still )?in review|under review)",
+    r"is not (?:yet )?merged|not yet merged|is (?:still )?in review|under review)|"
+    r"\b(?:is|are) (?:still )?open \(\[?(?:PR #|pr-)(\d+)",
     re.I,
 )
 PR_MERGED_RE = re.compile(r"(?:\bPR #|\bpr-|/pull/)(\d+)\)?(?:\]\([^)]*\))?,? \(?(?:is |was )?merged\b", re.I)
 ISSUE_OPEN_RE = re.compile(
     r"\bopen issue #?(\d+)|(?:\bissue #|\bissue-|/issues/)(\d+)\)?(?:\]\([^)]*\))?,? (?:\(open\)|is (?:still )?open|still open)",
+    re.I,
+)
+GH_REF_RE = re.compile(r"(?:\bPR #|\bpr-|/pull/)(\d+)|(?:\bissue #|\bissue-|/issues/)(\d+)")
+SENTENCE_RE = re.compile(r"(?<!e\.g\.)(?<!i\.e\.)(?<=[.!?])\**\s+(?=\**[A-Za-z\[`])")
+# Release claims. The group is the minor version that the claim names, if any.
+FUTURE_RE = re.compile(
+    r"\bships? in the next (?:(\d+\.\d+) )?(?:patch|release)|\bwill (?:ship|be released)(?: in v?(\d+\.\d+))?|"
+    r"\bnot (?:yet )?released|\bunreleased\b",
+    re.I,
+)
+MINOR_RE = re.compile(r"\b(?:release-|v)?(0\.\d+)(?:\.\d+)?\b")
+NO_BACKPORT_RE = re.compile(
+    r"\bno (?:release-(\d+\.\d+) )?(?:backport|cherry-pick)|"
+    r"\bnot (?:been )?(?:backported|cherry-picked)(?: to (?:release-)?v?(\d+\.\d+))?",
     re.I,
 )
 ERRATA_PAGE_RE = re.compile(r"wiki/[\w.-]+\.md")
@@ -199,27 +226,17 @@ def check_log(path, body):
 # ---------------------------------------------------------------- the code
 
 
-class Code:
-    """Read-only access to the Kueue repository at HEAD and at older commits."""
+class Git:
+    """Read-only access to a Git repository at HEAD and at older commits."""
 
     def __init__(self, root):
         self.root = root
         self.head = self.git("rev-parse", "HEAD").strip()
-        files = self.git("ls-tree", "-r", "--name-only", "HEAD").splitlines()
-        self.files = set(files)
-        self.dirs = {str(p) for f in files for p in Path(f).parents if str(p) != "."}
         self.blobs = {}
         self.batch = subprocess.Popen(
             ["git", "-C", str(root), "cat-file", "--batch"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         )
-        self.gates = self._gates()
-        self.labels = self._grep_set(LABEL_ERE, ("*.go", "*.yaml"))
-        # RBAC rules name resources as <group>/<plural>, for example kueue.x-k8s.io/workloads.
-        for f in self.files:
-            if m := re.fullmatch(r"config/components/crd/bases/([\w.-]+)_(\w+)\.yaml", f):
-                self.labels.add(f"{m[1]}/{m[2]}")
-        self.metrics = self._metrics()
 
     def git(self, *args):
         return subprocess.run(
@@ -231,15 +248,6 @@ class Code:
             ["git", "-C", str(self.root), "cat-file", "-e", f"{sha}^{{commit}}"],
             capture_output=True,
         ).returncode == 0
-
-    def exists(self, path):
-        path = path.rstrip("/")
-        return path in self.files or path in self.dirs
-
-    def exists_below(self, path):
-        """True if path exists relative to a subproject, for example cmd/kueueviz/backend/config/server.go."""
-        suffix = "/" + path.rstrip("/")
-        return any(f.endswith(suffix) for f in self.files) or any(d.endswith(suffix) for d in self.dirs)
 
     def read(self, rev, path):
         """Return the lines of path at rev, or None."""
@@ -254,6 +262,48 @@ class Code:
             else:
                 self.blobs[key] = None
         return self.blobs[key]
+
+
+class Wiki(Git):
+    """The history of this repository: the audits of the pages, and raw/github at older commits."""
+
+    def last_audit(self, path):
+        """Return (commit, Unix time) of the last commit that set x-code-commit on path, or None."""
+        out = self.git("log", "-1", "--format=%H %ct", "-G^x-code-commit:", "--", str(path.resolve())).split()
+        return (out[0], int(out[1])) if out else None
+
+    def last_change(self, path):
+        return self.git("log", "-1", "--format=%H", "--", str(path.resolve())).strip() or None
+
+    def edits_after(self, sha, path):
+        """Return the number of commits after sha that changed path."""
+        return int(self.git("rev-list", "--count", f"{sha}..HEAD", "--", str(path.resolve())).strip())
+
+
+class Code(Git):
+    """Read-only access to the Kueue repository at HEAD and at older commits."""
+
+    def __init__(self, root):
+        super().__init__(root)
+        files = self.git("ls-tree", "-r", "--name-only", "HEAD").splitlines()
+        self.files = set(files)
+        self.dirs = {str(p) for f in files for p in Path(f).parents if str(p) != "."}
+        self.gates = self._gates()
+        self.labels = self._grep_set(LABEL_ERE, ("*.go", "*.yaml"))
+        # RBAC rules name resources as <group>/<plural>, for example kueue.x-k8s.io/workloads.
+        for f in self.files:
+            if m := re.fullmatch(r"config/components/crd/bases/([\w.-]+)_(\w+)\.yaml", f):
+                self.labels.add(f"{m[1]}/{m[2]}")
+        self.metrics = self._metrics()
+
+    def exists(self, path):
+        path = path.rstrip("/")
+        return path in self.files or path in self.dirs
+
+    def exists_below(self, path):
+        """True if path exists relative to a subproject, for example cmd/kueueviz/backend/config/server.go."""
+        suffix = "/" + path.rstrip("/")
+        return any(f.endswith(suffix) for f in self.files) or any(d.endswith(suffix) for d in self.dirs)
 
     def _grep_set(self, ere, globs):
         out = subprocess.run(
@@ -380,6 +430,17 @@ class Raw:
     def state(self, kind, number):
         return self.fields(kind, number).get("state")
 
+    @staticmethod
+    def old_state(wiki, commit, kind, number):
+        """Return the state of an item in raw/github at an older commit of the wiki, or None."""
+        for n, line in enumerate(wiki.read(commit, f"raw/github/{kind}-{number}.md") or []):
+            if n and line.startswith("---"):
+                break
+            if m := re.match(r"state:\s*(\S+)", line):
+                return m[1].strip('"')
+        return None
+
+
     def proof(self, kind, number):
         f = self.fields(kind, number)
         name = f"PR #{number}" if kind == "pr" else f"issue #{number}"
@@ -391,6 +452,47 @@ class Raw:
         if f.get("base"):
             text += f", base branch `{f['base']}`"
         return text + "."
+
+class Releases:
+    """The Kueue releases of each PR: CHANGELOG/ at HEAD, and the cherry-pick PRs in raw/github.
+
+    A release branch often lists the cherry-pick PR, not the original PR. So the
+    releases of a PR include the releases of its cherry-picks.
+    """
+
+    def __init__(self, code, raw_root):
+        self.of = defaultdict(dict)  # PR number -> {version: CHANGELOG file}
+        for f in sorted(code.files):
+            if not re.fullmatch(r"CHANGELOG/CHANGELOG-\d+\.\d+\.md", f):
+                continue
+            version = None
+            for line in code.read("HEAD", f) or []:
+                if m := re.match(r"## (v\d+\.\d+\.\d+)\s*$", line):
+                    version = m[1]
+                elif version:
+                    for pr in re.findall(r"#(\d+)", line):
+                        self.of[pr][version] = f
+        for path in raw_root.glob("pr-*.md") if raw_root.is_dir() else []:
+            with path.open() as fh:
+                head = "".join(line for _, line in zip(range(60), fh))
+            if (m := re.search(r"automated cherry-pick of ((?:#\d+[, ]*)+)", head)) and path.stem[3:] in self.of:
+                for pr in re.findall(r"#(\d+)", m[1]):
+                    self.of[pr].update(self.of[path.stem[3:]])
+
+    def minors(self, pr):
+        return {v[1:].rsplit(".", 1)[0] for v in self.of.get(pr, {})}
+
+    def backports(self, pr):
+        """Return the minor versions of the backports: all except the newest, which has the PR from main."""
+        minors = sorted(self.minors(pr), key=lambda m: [int(x) for x in m.split(".")])
+        return set(minors[:-1])
+
+    def proof(self, pr):
+        found = self.of.get(pr, {})
+        versions = sorted(found, key=lambda v: [int(x) for x in v[1:].split(".")])
+        files = sorted(set(found.values()))
+        return (f"PR #{pr} (or its cherry-pick) is in the release notes of {', '.join(versions)}."
+                f"\n\nCheck: `git -C raw/kueue grep -n '#{pr}' HEAD -- {' '.join(files)}`")
 
 
 def refs(regex, line):
@@ -492,7 +594,7 @@ def check_facts(path, meta, body, first, code, raw):
             continue
         plain = CODE_SPAN_RE.sub("", line)
         for m in PR_OPEN_RE.finditer(plain):
-            pr = m[1] or m[2]
+            pr = next(g for g in m.groups() if g)
             state = raw.state("pr", pr)
             # "not merged" is true for a PR that was closed without a merge.
             if state == "merged" or (state == "closed" and "merged" not in m[0].lower()):
@@ -510,6 +612,68 @@ def check_facts(path, meta, body, first, code, raw):
     checked = meta.get("x-code-commit")
     base = str(checked) if checked else (pins.most_common(1)[0][0] if pins else None)
     return base, {p for p in paths if code.exists(p)}
+
+
+def check_releases(path, body, first, releases):
+    """Find claims that a PR is not released, or not backported, that CHANGELOG/ contradicts.
+
+    The PR of a claim is a PR of the same sentence, else of the sentence before,
+    else of the paragraph. A claim without a version uses the versions of its
+    sentence ("not backported there" after "release-0.19").
+    """
+    for n, line in prose_lines(body, first, strip_code=False):
+        if line.startswith("[^") or REMOVED_RE.search(line):
+            continue
+        sentences = SENTENCE_RE.split(line)
+        prs_of = [[m[1] for m in GH_REF_RE.finditer(t) if m[1] and m[1] in releases.of] for t in sentences]
+        for i, sentence in enumerate(sentences):
+            claims = [("future", m) for m in FUTURE_RE.finditer(sentence)]
+            claims += [("no-backport", m) for m in NO_BACKPORT_RE.finditer(sentence)]
+            if not claims:
+                continue
+            prs = prs_of[i] or (prs_of[i - 1] if i else []) or sorted({pr for t in prs_of for pr in t})
+            for kind, m in claims:
+                minor = next((g for g in m.groups() if g), None)
+                named = {minor} if minor else set(MINOR_RE.findall(sentence))
+                if kind == "no-backport" and not named:
+                    continue  # "not backported" without a branch: the script cannot tell which one.
+                if kind == "no-backport":
+                    wrong = [pr for pr in dict.fromkeys(prs) if releases.backports(pr) & named]
+                else:
+                    wrong = [pr for pr in dict.fromkeys(prs) if releases.minors(pr) & named or (not named and releases.of[pr])]
+                if wrong:
+                    what = "not released" if kind == "future" else "not backported"
+                    where = f" in {', '.join(sorted(named))}" if named else ""
+                    names = ", ".join(f"#{pr}" for pr in wrong)
+                    stale(path, n, "release", f"the text says that PR {names} is {what}{where}; the release notes list it",
+                          sentence, "\n\n".join(releases.proof(pr) for pr in wrong))
+
+
+def check_github_changes(path, body, first, wiki, since, raw):
+    """Find the PRs and issues that changed state after the page was last checked.
+
+    since is the wiki commit of the last audit of the page, or of its last change.
+    The page writer saw raw/github at that commit. A claim about an item that
+    changed state since then can be stale, also when no state word is near it.
+    """
+    seen = set()
+    for n, line in prose_lines(body, first, strip_code=False):
+        if line.startswith("[^"):
+            continue
+        for m in GH_REF_RE.finditer(line):
+            kind, number = ("pr", m[1]) if m[1] else ("issue", m[2])
+            if (kind, number) in seen:
+                continue
+            seen.add((kind, number))
+            if any(f[0] == n and f"#{number}" in f[2] for f in facts.get(path, [])):
+                continue  # The state check found it already.
+            now, old = raw.state(kind, number), Raw.old_state(wiki, since, kind, number)
+            if now and old and now != old:
+                name = f"PR #{number}" if kind == "pr" else f"issue #{number}"
+                proof = (raw.proof(kind, number) + f"\n\nCheck: `git show {since[:12]}:raw/github/{kind}-{number}.md"
+                         f" | grep -m1 '^state:'` prints `state: {old}`.")
+                stale(path, n, f"{kind}-changed", f"{name} was {old} when the page was last checked "
+                      f"(wiki commit {since[:8]}); it is {now} now. Check what the page says about it", line, proof)
 
 
 def check_gate_table(path, lines, code):
@@ -566,11 +730,11 @@ def read_errata(folder, wiki):
 
 
 def rank(pages, errata):
-    """Sort the pages: local errata reports first, then fact findings, staleness, never checked."""
+    """Sort the pages: errata reports, fact findings, changes after the audit, never audited, oldest audit."""
     def key(p):
         info = pages[p]
-        return (-len(errata.get(p, [])), -len(facts.get(p, [])), -(info["churn"] or 0),
-                bool(info["checked"]), info["generated"], str(p))
+        return (-len(errata.get(p, [])), -len(facts.get(p, [])), -(info["churn"] or 0) - info["edits"],
+                bool(info["checked"]), info["audited"], info["generated"], str(p))
     return sorted(pages, key=key)
 
 
@@ -588,7 +752,8 @@ def write_report(out, pages, errata, code, wiki):
         "`scripts/lint_wiki.py --report` wrote this file. It is a local file: do not commit it.",
         "",
         "The wiki can contain errors. The code is the truth. This file lists what a script can find:",
-        "code links, file paths, labels, metrics, feature gates and PR states that disagree with the code at HEAD.",
+        "code links, file paths, labels, metrics, feature gates, PR states and releases that disagree with the code at HEAD,",
+        "and PRs and issues that changed state after the last check of the page.",
         "A page can be wrong also when this file lists nothing for it.",
         "",
         f"- Date: {datetime.now(timezone.utc).strftime('%Y-%m-%d')}",
@@ -602,10 +767,11 @@ def write_report(out, pages, errata, code, wiki):
         "",
         "\"Checked at\" is the `x-code-commit` of the page: the Kueue commit that an audit checked the full page against.",
         "If an audit did not check the page, it shows the commit of the code links of the page.",
-        "\"Code changes\" is the number of Kueue commits after that commit that changed the code of the page.",
+        "\"Code changes\" is the number of Kueue commits after that commit that changed the code of the page (tests do not count).",
+        "\"Wiki edits\" is the number of wiki commits that changed the page after its audit: text that no audit checked.",
         "",
-        "| Page | Checked at | Code changes | Fact findings |",
-        "| :--- | :--- | ---: | ---: |",
+        "| Page | Checked at | Audited on | Code changes | Wiki edits | Fact findings |",
+        "| :--- | :--- | :--- | ---: | ---: | ---: |",
     ]
     for p in order:
         info = pages[p]
@@ -615,7 +781,8 @@ def write_report(out, pages, errata, code, wiki):
         else:
             at = f"not checked (links at `{base[:8]}`)" if base else "not checked (no code links)"
         churn = "" if info["churn"] is None else str(info["churn"])
-        lines.append(f"| [{p.stem}]({rel(p)}) | {at} | {churn} | {len(facts.get(p, []))} |")
+        audited = datetime.fromtimestamp(info["audited"], timezone.utc).strftime("%Y-%m-%d") if info["audited"] else ""
+        lines.append(f"| [{p.stem}]({rel(p)}) | {at} | {audited} | {churn} | {info['edits'] or ''} | {len(facts.get(p, []))} |")
     if facts:
         lines += ["", "## Fact findings", ""]
         for p in order:
@@ -658,6 +825,8 @@ def main():
         else:
             print(f"warning: {args.code} is not a Git repository; the fact checks are off", file=sys.stderr)
     raw = Raw(wiki.parent / "raw" / "github")
+    history = Wiki(wiki.parent) if code and (wiki.parent / ".git").exists() else None
+    releases = Releases(code, raw.root) if code else None
     quiet = args.queue is not None
     if quiet:
         global report
@@ -687,10 +856,18 @@ def main():
             check_page(path, meta, body, first, code)
             if code:
                 base, paths = check_facts(path, meta, body, first, code, raw)
+                check_releases(path, body, first, releases)
+                audit = history.last_audit(path) if history and meta.get("x-code-commit") else None
+                since = audit[0] if audit else history and history.last_change(path)
+                if since:
+                    check_github_changes(path, body, first, history, since, raw)
                 pages[path] = {
                     "base": base,
                     "checked": bool(meta.get("x-code-commit")),
                     "churn": code.churn(base, paths) if base and SHA_RE.fullmatch(base) else None,
+                    # Commits that changed the page after its audit: text that no audit checked.
+                    "edits": history.edits_after(audit[0], path) if audit else 0,
+                    "audited": audit[1] if audit else 0,
                     "generated": str((meta.get("generated") or {}).get("at", "")),
                 }
 
