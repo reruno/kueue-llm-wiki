@@ -36,7 +36,8 @@ The wiki documents what the code on Kueue main does. The code is in `raw/kueue`.
 
 ## Exclude
 
-- Proposals, KEPs, design documents, draft PRs, open issues and planned work, as facts. You can name them as open work, with the label "not merged" or "not implemented".
+- Proposals, KEPs, design documents, open PRs, open issues and planned work, as facts.
+- The state of a PR: "open", "on hold", "in review", "not merged yet". Also lists of proposals, the state of cherry-picks, and behaviour that waits for a merge. The state changes in days, and then the page is wrong. A known limitation on main is allowed: cite its issue, and name the fix PR without a state ("PR #20425 proposes a fix"). The design or the review text of an open PR is allowed when the text marks it as a proposal.
 - Administrative content (CI fixes, test infrastructure, release bookkeeping).
 - Content that the wiki already has, unless it adds new detail.
 

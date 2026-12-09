@@ -32,6 +32,7 @@ The maintainer and agents reported these errors in `errata/`. A report can be wr
 
 - The code wins. If a KEP or a PR description disagrees with the code, write what the code does. Keep a short note that the source differs, with links to both.
 - Keep the history. Text about what changed in which version or PR stays. Make sure that it says that it is history.
+- Remove the state of PRs ("open", "on hold", "in review", "not merged yet"), lists of proposals, the state of cherry-picks, and behaviour that waits for a merge. Keep a known limitation on main with its issue, and name the fix PR without a state ("PR #20425 proposes a fix"). If the fix PR merged, write the new behaviour of main. Keep the design or the review text of an open PR only when the text marks it as a proposal.
 - Do not add new topics. Do not rewrite text that is correct.
 - Cite code at the fixed commit: `https://github.com/kubernetes-sigs/kueue/blob/{{CODE_COMMIT}}/<path>#L<n>`.
 - Write new text in ASD-STE100 Simplified Technical English, as `AGENTS.md` says.

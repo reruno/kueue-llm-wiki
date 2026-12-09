@@ -180,6 +180,12 @@ The wiki documents the behaviour of the Kueue code on main. It does not document
 4. If you cannot find a behaviour in the code, do not write it as a fact. Mark it as "not confirmed in the code", or as "KEP design, not implemented".
 5. Give the feature gate and its stage (Alpha, Beta, GA) for each behaviour that a gate controls.
 6. Text about the history (which PR changed what, and in which version) is allowed. Make sure that it reads as history.
+7. An open PR is not part of main. Never use an open PR as the source of a behaviour.
+   - Allowed: a known limitation on main, cited with its issue. The text can name the fix PR without a state: "PR #20425 proposes a fix."
+   - Allowed: the design or the review text of an open PR, marked as a proposal.
+   - Not allowed: the state of a PR ("open", "on hold", "in review", "not merged yet"), lists of proposals, the state of cherry-picks, and behaviour that waits for a merge. The state changes in days, and then the page is wrong.
+   - To find the open PRs of an area, read `raw/github` when a person asks. That data is fresh each day.
+   - When a fix PR merges, `lint_wiki.py` reports the state change. The audit then writes the new behaviour of main.
 
 Expect errors in the wiki. AI agents wrote most pages, and the code changes every day. The wiki uses four controls:
 
@@ -263,7 +269,7 @@ When a person asks you to lint the wiki:
 ## Rules
 
 - Never edit `raw/` by hand. Only the scripts write it.
-- The code wins. Write the behaviour of the code on main as fact. Mark proposals, KEP designs and open work as such (see "Accuracy").
+- The code wins. Write the behaviour of the code on main as fact. Mark proposals and KEP designs as such. Do not write the state of open PRs (see "Accuracy").
 - If two sources disagree, write down the contradiction.
 - If a claim has no source, mark it as unverified.
 - Never add AI attribution (for example `Co-authored-by` trailers) to commits.
