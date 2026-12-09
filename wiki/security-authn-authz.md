@@ -54,9 +54,17 @@ sources:
   - id: pkg-controller-jobframework-validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go
   - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/admissionchecks/multikueue/multikueuecluster.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1146-L1175
   - id: CHANGELOG-CHANGELOG-0.20.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md#L314
+  - id: pkg-config-config.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/config/config.go#L202-L227
+  - id: pkg-visibility-server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/visibility/server.go#L106-L129
+  - id: config-components-rbac-manager_secrets_role.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/config/components/rbac/manager_secrets_role.yaml
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1342-L1345
   - id: CVE-2026-113727
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-113727
   - id: CVE-2026-77524
@@ -207,7 +215,8 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-118760
   - id: CVE-2026-127080
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-127080
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:31:02Z" }
+x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
 # Security — Authentication, Authorization, RBAC, and Privilege Escalation
@@ -216,16 +225,16 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
 
 Kueue runs as a single, privileged controller. Three boundaries must be enforced:
 
-1. **API-server → Kueue webhook.** Validated mutually via TLS; the API server is trusted. Risk: a misconfigured webhook with `failurePolicy: Ignore` that silently passes mutation for security-critical fields.
+1. **API-server → Kueue webhook.** The webhook server uses server-side TLS only. Kueue sets no client CA, so the webhook does not authenticate the API server or any other caller[^pkg-config-config.go]. Risk: a misconfigured webhook with `failurePolicy: Ignore` that silently passes mutation for security-critical fields.
 2. **Kueue controller → tenant resources.** The controller ServiceAccount has broad read on workload kinds. RBAC scope matters because a compromised controller pod inherits its RBAC.
-3. **Tenant → tenant inside Kueue's data model.** A namespace can reference any [LocalQueue](local-queue.md) in its own namespace, but [ClusterQueue](cluster-queue.md) is cluster-scoped. RBAC on LocalQueue + the `kueue.x-k8s.io/queue-name` label is the only tenant isolation; cross-tenant data leakage via shared cohort accounting is by design.
+3. **Tenant → tenant inside Kueue's data model.** A namespace can reference any [LocalQueue](local-queue.md) in its own namespace, but [ClusterQueue](cluster-queue.md) is cluster-scoped. RBAC on LocalQueue, the `kueue.x-k8s.io/queue-name` label and the ClusterQueue `namespaceSelector` give the tenant isolation (see the CREATE/UPDATE section below); cross-tenant data leakage via shared cohort accounting is by design.
 
 ## Authentication Bypass (CWE-287, CWE-306, CWE-352)
 
 Patterns from `raw/cve/` Authentication Bypass entries:
 
-- **Webhook handlers that skip token validation on certain HTTP methods.** Kueue's webhooks are called only by the API server (mTLS), so this is low-risk *if* the webhook handler doesn't expose any other HTTP routes on the same listener. Verify the metrics port and webhook port are on separate listeners with separate auth.
-- **Missing `SubjectAccessReview` (SAR) calls before privileged operations.** Kueue rarely performs operations on behalf of an end-user identity — most actions run as the controller SA. But the [visibility-api](visibility-api.md) and any future user-facing endpoint *must* SAR the caller before disclosing per-queue data; that surface today escapes traditional RBAC because it's served by Kueue, not the API server. **KueueViz does this since v0.20.0 (#13810, ACTION REQUIRED):** with authentication enabled, every API and WebSocket route runs a SubjectAccessReview for the caller (user, groups, UID, extra) via `middleware.RequireAuthorization` (`cmd/kueueviz/backend/middleware/auth.go`), with decisions cached in an LRU with separate allow and deny TTLs (`CacheTTL`/`NegativeCacheTTL`); the backend ServiceAccount needs `create` on `subjectaccessreviews`[^CHANGELOG-CHANGELOG-0.20.md]. Four follow-up fixes landed in October 2026 (`/ws/namespaces` watch gating, `/ws/cohorts` ClusterQueue names, SAR cache-key collisions, fail-open auth mode); see [security-authn-authz: KueueViz fixes in this window: in-repo examples](security-authn-authz.md#kueueviz-fixes-in-this-window-in-repo-examples) and [dashboard](dashboard.md).
+- **Webhook handlers that skip token validation on certain HTTP methods.** Kueue's webhooks expect calls only from the API server, but the webhook server does not check client certificates[^pkg-config-config.go]. So this is low-risk only *if* the webhook handler doesn't expose any other HTTP routes on the same listener. Verify the metrics port and webhook port are on separate listeners with separate auth.
+- **Missing `SubjectAccessReview` (SAR) calls before privileged operations.** Kueue rarely performs operations on behalf of an end-user identity — most actions run as the controller SA. Any future user-facing endpoint *must* SAR the caller before it discloses per-queue data. The [visibility-api](visibility-api.md) does not escape RBAC: its aggregated server uses the delegated authentication and authorization of `k8s.io/apiserver` (TokenReview and SubjectAccessReview to the API server)[^pkg-visibility-server.go]. **KueueViz does this since v0.20.0 (#13810, ACTION REQUIRED):** with authentication enabled, every API and WebSocket route runs a SubjectAccessReview for the caller (user, groups, UID, extra) via `middleware.RequireAuthorization` (`cmd/kueueviz/backend/middleware/auth.go`), with decisions cached in an LRU with separate allow and deny TTLs (`CacheTTL`/`NegativeCacheTTL`); the backend ServiceAccount needs `create` on `subjectaccessreviews`[^CHANGELOG-CHANGELOG-0.20.md]. Four follow-up fixes landed in October 2026 (`/ws/namespaces` watch gating, `/ws/cohorts` ClusterQueue names, SAR cache-key collisions, fail-open auth mode); see [security-authn-authz: KueueViz fixes in this window: in-repo examples](security-authn-authz.md#kueueviz-fixes-in-this-window-in-repo-examples) and [dashboard](dashboard.md).
 - **Trusting `X-Forwarded-For` / `X-Remote-User` headers without validation.** Relevant if a Kueue endpoint is fronted by a proxy. Strip and re-set these at the proxy; never trust them in handler code.
 - **Admission webhooks with `failurePolicy: Ignore`.** Kueue's validating webhook is `failurePolicy: Fail` (correct). Any new mutating webhook added for an integration must not silently default to `Ignore`.
 
@@ -237,7 +246,7 @@ Patterns from `raw/cve/` RBAC entries:
 - **Roles binding `cluster-admin` to service accounts used by controllers.** Never. Kueue's bundled installation uses a dedicated ClusterRole.
 - **Missing namespace scoping** — using `ClusterRoleBinding` where `RoleBinding` suffices. Kueue's controller necessarily needs cluster-wide read on workload kinds (it watches cluster-wide), so most bindings are correctly cluster-scoped. But adapters or extension webhooks that operate per-namespace should prefer `RoleBinding`.
 - **ClusterRole aggregation labels.** As of v0.18, each per-resource editor/viewer ClusterRole carries a unique label `rbac.kueue.x-k8s.io/role: <resource>-<access>` (e.g. `clusterqueue-viewer`, `clusterqueue-editor`) — [PR #11205](https://github.com/kubernetes-sigs/kueue/pull/11205). This lets downstream operators build custom aggregated ClusterRoles by selecting Kueue roles on this label *without* relying on the upstream `rbac.authorization.k8s.io/aggregate-to-view`/`aggregate-to-admin` labels (Kueue also stamps `aggregate-to-view/edit/admin` on most namespaced viewer roles since v0.18, #10482; the per-role label lets operators aggregate more selectively).
-- **Kueue controller ServiceAccount with `get/list/watch` on Secrets cluster-wide.** Audit: Kueue itself should not need cluster-wide Secret access. [multikueue](multikueue.md) does need read access to specific kubeconfig Secrets (the worker-cluster connection); restrict via resourceNames, not a blanket verb on `secrets`.
+- **Kueue controller ServiceAccount with `get/list/watch` on Secrets cluster-wide.** Audit: Kueue itself should not need cluster-wide Secret access. [multikueue](multikueue.md) does need read access to specific kubeconfig Secrets (the worker-cluster connection); restrict via resourceNames, not a blanket verb on `secrets`. In the bundled manifests, the manager ClusterRole has no rule for `secrets`. The namespaced Role `manager-secrets-role` gives `get`, `list`, `update` and `watch` on all Secrets in the Kueue namespace, without `resourceNames`[^config-components-rbac-manager_secrets_role.yaml].
 
 ## Privilege Escalation (CWE-269, CWE-266, CWE-276)
 
@@ -260,7 +269,7 @@ The 40 Unauthorized Write CVEs map mostly to the API server's authorization laye
 
 [multikueue](multikueue.md) introduces a manager → worker auth boundary that does not exist in single-cluster Kueue:
 
-- The manager holds long-lived kubeconfigs for each worker. These are Secrets in the manager cluster.
+- The manager holds long-lived kubeconfigs for each worker. These are usually Secrets in the Kueue namespace of the manager cluster. Files (`locationType: Path`) and ClusterProfiles are the other sources[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go].
 - A compromised manager has write access to every worker's Workload CRs and (depending on the kubeconfig) job specs.
 - Mitigation: scope each kubeconfig's RBAC on the worker to *only* `kueue.x-k8s.io/workloads` + the gated job types in the configured namespaces. Avoid `cluster-admin` kubeconfigs even though they're operationally simpler.
 
@@ -273,7 +282,7 @@ The 40 Unauthorized Write CVEs map mostly to the API server's authorization laye
 Three shapes recur in the 2026 additions to `raw/cve/` and map directly onto Kueue's multi-tenant surface:
 
 - **Namespace confusion.** `CVE-2026-65601` (Traefik, CWE-863): the Gateway API provider resolved `HTTPRoute...backendRefs[].filters[].extensionRef` in the *backend Service*'s namespace rather than the HTTPRoute's, so a route author holding a cross-namespace ReferenceGrant for the Service could bind a Middleware from that namespace without a grant for it. Kueue's own instance of this class was the [admission-fair-sharing](admission-fair-sharing.md) preemption ordering that compared LocalQueues by `spec.queueName` alone, treating `team-a/default` and `team-b/default` as one queue ([PR #14547](https://github.com/kubernetes-sigs/kueue/pull/14547)). **Rule: a namespaced name is only an identity together with its namespace.**
-- **Confused deputy via annotation.** `CVE-2026-72640` (Elastic Cloud on Kubernetes, CWE-441): the operator read a list of Secret references from an **annotation** and accepted the namespace in each reference without checking it was authorized for the resource being reconciled, so a namespace-scoped user could make the operator use its cluster-wide Secret permissions to copy any Secret in the cluster into one they could read. Kueue has several annotations that name other objects (`prebuilt-workload-name`, `pod-group-name`, MultiKueue kubeconfig Secret references) and the controller ServiceAccount is cluster-wide — the same shape is available.
+- **Confused deputy via annotation.** `CVE-2026-72640` (Elastic Cloud on Kubernetes, CWE-441): the operator read a list of Secret references from an **annotation** and accepted the namespace in each reference without checking it was authorized for the resource being reconciled, so a namespace-scoped user could make the operator use its cluster-wide Secret permissions to copy any Secret in the cluster into one they could read. Kueue has annotations that name other objects (`prebuilt-workload-name`, `pod-group-name`) and the controller ServiceAccount is cluster-wide — the same shape is available. The MultiKueue kubeconfig Secret reference is not an annotation: it is a field of the cluster-scoped `MultiKueueCluster`, and Kueue reads the Secret only from its own namespace[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go].
 - **Tenant-reachable object hijack by name.** `CVE-2026-15228` (Kong KIC, CWE-400/862): CA-certificate Secrets were collected across all watched namespaces by label selector alone, with the primary key derived from a user-supplied field, so duplicate IDs made the gateway reject the entire configuration document and halted all ingress changes cluster-wide. Kueue's pod-group Workload adoption bug ([PR #13960](https://github.com/kubernetes-sigs/kueue/pull/13960)) is the same pattern with quota release as the payload; see [security: The first confirmed instance in Kueue's own code](security.md#the-first-confirmed-instance-in-kueues-own-code).
 
 Two related RBAC-relevant entries: `CVE-2026-65835` (Capsule, CWE-269/863) is an **incomplete fix** — the cluster-scoped-resource rejection guard existed on one code path (`NamespacedItems`) but not on its siblings (`RawItems`, `Generators`) — which is precisely the shape of the pod-group gap that #13014 left and [PR #13960](https://github.com/kubernetes-sigs/kueue/pull/13960) closed. `CVE-2026-18608` and `CVE-2026-18951`/`CVE-2026-18982` are over-broad operator `ClusterRole`s in the Red Hat OpenShift AI training-operator stack; the mitigation is the same per-resource ClusterRole aggregation Kueue already uses (`rbac.kueue.x-k8s.io/role`).
@@ -323,7 +332,7 @@ Roughly two dozen operator and gateway CVEs added on 2026-09-29 share one shape:
 - **Warpgate 0.23.0-0.27.3, CVE-2026-91164** (CWE-284/863, 4.3): API-token auth skipped the owning user's `allowed_ip_ranges`[^CVE-2026-91164].
 - **Envoy Gateway, CVE-2026-53715** (CWE-362, 5.3): see [security-denial-of-service](security-denial-of-service.md).
 
-Kueue has no header-based identity and no unauthenticated data endpoint beyond metrics; the check is that the [visibility-api](visibility-api.md) aggregated server delegates to the API server's authenticator and never reads `X-Remote-*` itself. Any future Kueue endpoint that mutates state on first-come semantics (single-use token, one-time approval) needs an optimistic-concurrency write.
+Kueue has no header-based identity and no unauthenticated data endpoint by default. Metrics use TokenReview and SubjectAccessReview unless an admin sets `metrics.accessControlMode: None` (see below)[^pkg-config-metrics.go]; the check is that the [visibility-api](visibility-api.md) aggregated server delegates to the API server's authenticator and never reads `X-Remote-*` itself. Any future Kueue endpoint that mutates state on first-come semantics (single-use token, one-time approval) needs an optimistic-concurrency write.
 
 
 ## 2026-10 additions: UPDATE-path gaps, kubeconfig trust and identity fallback
@@ -337,7 +346,7 @@ None of these is a Kueue CVE or affects a Kueue dependency; see [security: 2026-
 This is the scheduler-quota version of the "guard missing from a sibling method" rule, and Kueue has had the same shape:
 
 - Kueue's job webhooks validate the `kueue.x-k8s.io/queue-name` label on update in `validateUpdateForQueueName` (`pkg/controller/jobframework/validation.go`): it is immutable while the job is unsuspended, a changed value on a suspended job is re-validated, and removing it is rejected in a namespace that has a default LocalQueue.
-- RayJob/RayCluster/SparkApplication webhooks only validated an update when the *new* object was managed, so removing the queue-name label from a managed job skipped validation and left it running unmanaged. #13293 added `ShouldValidateRayOrSparkJobOnUpdate`, which also validates when the *old* object had a queue name, behind `ValidateRayAndSparkJobUpdates` (Beta, on by default since 0.18). See [integration-rayjob](integration-rayjob.md), [integration-spark](integration-spark.md) and [webhooks](webhooks.md).
+- RayJob/RayCluster/SparkApplication webhooks only validated an update when the *new* object was managed, so removing the queue-name label from a managed job skipped validation and left it running unmanaged. #13293 added `ShouldValidateRayOrSparkJobOnUpdate`, which also validates when the *old* object had a queue name, behind `ValidateRayAndSparkJobUpdates` (Beta, on by default in 0.18). The gate is GA and locked to on in 0.21, and the webhooks no longer check it[^pkg-features-kube_features.go]. See [integration-rayjob](integration-rayjob.md), [integration-spark](integration-spark.md) and [webhooks](webhooks.md).
 - Kueue derives no quota from a user-identity annotation. The tenant boundary is the namespace: a LocalQueue is namespaced and a ClusterQueue admits only namespaces matching its `namespaceSelector`, so changing the queue-name label can only reach LocalQueues in the job's own namespace.
 
 **Rules:** every `ValidateCreate` check on a routing or identity field (queue name, priority class, prebuilt-workload name, pod-group name) needs a `ValidateUpdate` counterpart. An "is this object managed?" decision on update must look at old **or** new, not only new. Any future per-user quota must take the user from the admission request's `UserInfo`, never from an object label or annotation.
@@ -354,11 +363,11 @@ A kubeconfig is executable configuration, not data: `users[].exec`, `auth-provid
 - exec plugins and auth providers
 - a server host that is neither an IP nor a valid DNS-1123 subdomain
 
-A failed check sets the cluster's `Active` condition to false with reason `InsecureKubeConfig`. The one exception is the ClusterProfile path (`MultiKueueClusterProfile` gate), which allows exec providers because the credential plugins are configured by the Kueue operator rather than read from the Secret. Kubeconfigs loaded by `locationType: Path` are confined to `/etc/multikueue/kubeconfigs/` when `MultiKueueKubeConfigPathValidation` is on (Beta, on by default in 0.20). **Rule:** keep this validation for every new credential source, and never relax it to "warn only".
+A failed check sets the cluster's `Active` condition to false with reason `InsecureKubeConfig`. The one exception is the ClusterProfile path (`MultiKueueClusterProfile` gate, Beta, on by default in 0.21[^pkg-features-kube_features.go]), which allows exec providers because the credential plugins are configured by the Kueue operator rather than read from the Secret. Kubeconfigs loaded by `locationType: Path` are confined to `/etc/multikueue/kubeconfigs/` when `MultiKueueKubeConfigPathValidation` is on (Beta, on by default in 0.20). **Rule:** keep this validation for every new credential source, and never relax it to "warn only".
 
 ### Falling back to the controller's own identity
 
-**Backstage `@backstage/plugin-kubernetes-backend` < 0.21.10, CVE-2026-106487** (CWE-441, 3.5): when a catalog-supplied cluster entity used an auth mode the backend did not support, the backend used its **local in-cluster identity** against the local API server, exposing resources readable by that ServiceAccount[^CVE-2026-106487]. **Rule:** an unsupported or missing credential configuration must be an error, never a fallback to `rest.InClusterConfig()`. Kueue's MultiKueue `loadClientConfig` returns a reason (`BadKubeConfig`, `InsecureKubeConfig`, `BadClusterProfile`, `BadRestConfig`) and has no in-cluster fallback. Keep it that way.
+**Backstage `@backstage/plugin-kubernetes-backend` < 0.21.10, CVE-2026-106487** (CWE-441, 3.5): when a catalog-supplied cluster entity used an auth mode the backend did not support, the backend used its **local in-cluster identity** against the local API server, exposing resources readable by that ServiceAccount[^CVE-2026-106487]. **Rule:** an unsupported or missing credential configuration must be an error, never a fallback to `rest.InClusterConfig()`. Kueue's MultiKueue `loadClientConfig` returns a reason (`BadKubeConfig`, `InsecureKubeConfig`, `BadClusterProfile`, `BadRestConfig`, or `MultiKueueClusterProfileFeatureDisabled` when the gate is off) and has no in-cluster fallback[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]. Keep it that way.
 
 ### Operators that apply tenant-authored manifests
 
@@ -383,13 +392,13 @@ Four authorization bugs in the KueueViz backend (`cmd/kueueviz/backend/`) were f
 | **Secondary data in a response was not authorized.** `/ws/cohorts` returned every ClusterQueue name in each Cohort's `clusterQueues` field, though the sibling `/ws/cohort/:name` already checked `list clusterqueues`. Now omitted when denied **or when the check errors** (pr-17246, issue-17178) | Authorize every resource kind that contributes data to a response, not only the route's primary kind. An authorizer error is a deny |
 | **Live stream without watch permission.** `/ws/namespaces` registered a LocalQueue informer for every caller. Now the initial snapshot is still filtered by per-namespace `list`, but the informer (live updates) needs cluster-wide `watch localqueues` (pr-17088, issue-17073) | `list` and `watch` are separate verbs. A long-lived stream needs `watch` on each source it streams |
 
-A fifth fix generalised the last rule. **Secondary informers on the other multi-resource WebSockets** (`/ws/workloads/dashboard`, `/ws/cohorts`, `/ws/cohort/:name`, `/ws/cluster-queue/:name`, `/ws/resource-flavor/:name`) were registered without a `watch` check. `gvksWithAuthorizedSecondaryWatches` now drops every secondary informer the caller cannot `watch` cluster-wide and fails closed on an authorizer error (pr-17207, fixes issue-17177; release-0.20 backport pr-17755 merged after v0.20.3). Rule: **an informer is an output channel**. Each informer that can cause a push to a caller needs the same authorization as the data it reveals. Details: [dashboard: Secondary informers need cluster-wide `watch` (pr-17207)](dashboard.md#secondary-informers-need-cluster-wide-watch-pr-17207).
+A fifth fix generalised the last rule. **Secondary informers on the other multi-resource WebSockets** (`/ws/workloads/dashboard`, `/ws/cohorts`, `/ws/cohort/:name`, `/ws/cluster-queue/:name`, `/ws/resource-flavor/:name`) were registered without a `watch` check. `gvksWithAuthorizedSecondaryWatches` now drops every secondary informer the caller cannot `watch` cluster-wide and fails closed on an authorizer error (pr-17207, fixes issue-17177; the release-0.20 backport pr-17755 is in v0.20.4[^CHANGELOG-CHANGELOG-0.20.md]). Rule: **an informer is an output channel**. Each informer that can cause a push to a caller needs the same authorization as the data it reveals. Details: [dashboard: Secondary informers need cluster-wide `watch` (pr-17207)](dashboard.md#secondary-informers-need-cluster-wide-watch-pr-17207).
 
 ### Long-lived sessions must re-check the original credential
 
 The OpenBao case below (CVE-2026-115356) is the generic form: a session or token renewal that never re-checks the credential it was minted from keeps working after that credential is revoked. KueueViz WebSockets do re-check. When a `TokenValidator` is configured and the request carried a bearer token, `handleInformerUpdates` re-runs a live TokenReview (`ValidateToken`) every **30 s** (`tokenRevalidationInterval` in `handlers.New`), with a 5 s timeout (`tokenValidationTimeout`). An invalid token **or a validation error** closes the socket with `ClosePolicyViolation` ("token expired or revoked")[^cmd-kueueviz-backend-handlers-websocket_handler.go][^cmd-kueueviz-backend-handlers-handlers.go]. Two limits for reviewers:
 
-- The periodic check covers **authentication** only. The route-level SubjectAccessReview and the secondary-informer `watch` decisions are made once, when the socket opens. A caller whose RBAC is revoked keeps the informers they were granted until the socket closes. This comes from reading the code at kueue@966f00d21 and is not a documented guarantee either way.
+- The periodic check covers **authentication** only. The route-level SubjectAccessReview and the secondary-informer `watch` decisions are made once, when the socket opens. A caller whose RBAC is revoked keeps the informers they were granted until the socket closes. This comes from reading the code at kueue@631bb41e4 and is not a documented guarantee either way.
 - Any new long-lived endpoint (stream, watch proxy, cached session) should copy this pattern. Re-validate on a bounded interval, and treat an error as revoked.
 
 ## Metrics listener: opting out of authentication (main, Alpha)
@@ -401,7 +410,7 @@ The metrics endpoint is protected by controller-runtime's `filters.WithAuthentic
 - `None` requires `metrics.bindAddress` to be a **literal loopback IP with a port 1-65535** (`netip.ParseAddrPort`, `Addr().Unmap().IsLoopback()`; IPv4, IPv6 and IPv4-mapped accepted). Hostnames, wildcards, non-loopback IPs and port 0 fail validation. `bindAddress: "0"` (metrics off) skips the address check.
 - HTTPS stays mandatory (`SecureServing: true`); only authentication and authorization are dropped. At startup the manager logs a `WARNING` that metrics may expose tenant information to other processes sharing the network namespace.
 
-Threat-model note: loopback is not a tenant boundary. Every container in the manager Pod, node processes using `hostNetwork`, and anyone with `pods/exec` or `pods/portforward` on the manager can reach it. Metrics carry tenant data (queue names, namespaces, custom label values). Treat `None` as a decision to trust everything in the manager's network namespace[^pr-16035][^pr-16535]. Client-certificate authentication was proposed as an alternative and is still open (issue-17432, pr-17459).
+Threat-model note: loopback is not a tenant boundary. Every container in the manager Pod, node processes using `hostNetwork`, and anyone with `pods/exec` or `pods/portforward` on the manager can reach it. Metrics carry tenant data (queue names, namespaces, custom label values). Treat `None` as a decision to trust everything in the manager's network namespace[^pr-16035][^pr-16535]. Issue-17432 asked for client-certificate authentication as an alternative. PR #17459 proposes it.
 
 ## Opt-in NetworkPolicies (pr-14142)
 
@@ -471,7 +480,12 @@ The 20 CVEs added by the 2026-10-21 data-collection are all non-Kueue and none a
 - [visibility-api](visibility-api.md)
 - [dashboard](dashboard.md)
 
-[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md#L314)
+[^pkg-config-config.go]: [`pkg/config/config.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/config/config.go#L202-L227)
+[^pkg-visibility-server.go]: [`pkg/visibility/server.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/visibility/server.go#L106-L129)
+[^config-components-rbac-manager_secrets_role.yaml]: [`config/components/rbac/manager_secrets_role.yaml`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/config/components/rbac/manager_secrets_role.yaml)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1342-L1345) and [L1580-L1582](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1580-L1582)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1146-L1175)
 [^CVE-2026-19274]: [CVE-2026-19274](https://nvd.nist.gov/vuln/detail/CVE-2026-19274)
 [^CVE-2026-85596]: [CVE-2026-85596](https://nvd.nist.gov/vuln/detail/CVE-2026-85596)
 [^CVE-2026-19283]: [CVE-2026-19283](https://nvd.nist.gov/vuln/detail/CVE-2026-19283)

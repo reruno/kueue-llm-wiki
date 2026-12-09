@@ -4,6 +4,22 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of security-authn-authz.md against kueue@631bb41e4: 46 claims checked, 13 fixed.
+
+- Webhook trust boundary: the webhook server uses server-side TLS only and checks no client certificate; removed "mutual TLS" (two places).
+- Tenant isolation: added the ClusterQueue `namespaceSelector`; the page contradicted its own CREATE/UPDATE section.
+- Visibility API: it uses delegated TokenReview and SubjectAccessReview, so it does not escape RBAC.
+- Secrets RBAC: added the namespaced `manager-secrets-role` (all Secrets of the Kueue namespace, no `resourceNames`).
+- MultiKueue kubeconfig Secret reference: a `MultiKueueCluster` field, not an annotation.
+- MultiKueue kubeconfig sources: Secrets, `locationType: Path` files and ClusterProfiles.
+- Metrics: authenticated by default, not an "unauthenticated data endpoint".
+- `ValidateRayAndSparkJobUpdates`: GA and locked to on in 0.21.
+- `MultiKueueClusterProfile`: added the stage (Beta, on by default in 0.21).
+- `loadClientConfig` reasons: added `MultiKueueClusterProfileFeatureDisabled`.
+- KueueViz secondary-informer backport pr-17755: released in v0.20.4.
+- Metrics client-certificate authentication: removed the PR state.
+- KueueViz session limits: the code reference is now kueue@631bb41e4.
+
 ### Audit of provisioning-request.md against kueue@631bb41e4: 62 claims checked, 10 fixed.
 
 - PodTemplate skip check: it is `podTemplateMatches` (`CompareProvisioningPodTemplates` plus no foreign controller owner), not `ComparePodTemplate` alone (errata).
