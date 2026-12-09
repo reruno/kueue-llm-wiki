@@ -172,9 +172,9 @@ sources:
   - id: ".github-dependabot.yml"
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/.github/dependabot.yml
   - id: Makefile
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/Makefile
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
   - id: pr-17965
     resource: https://github.com/kubernetes-sigs/kueue/pull/17965
   - id: pr-17966
@@ -221,7 +221,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/scheduler.go
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: cloudbuild.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cloudbuild.yaml
+  - id: hack-helm-chart-package.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/helm-chart-package.sh
+  - id: .github-workflows-release-utils.yml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.github/workflows/release-utils.yml
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
 ---
 
 # Release process
@@ -314,6 +320,35 @@ Changes in this window:
 - **`/set-release-note` parsing (2026-10-22).** The old gotcha (everything after the command, including `/kind bug`, became the note; pr-16850) is fixed. `hack/releasing/set_release_note.py` now takes the text after the **last** line that is exactly `/set-release-note` (case-insensitive, alone on its line), up to the next line that is a known Prow command or any `/remove-*`. Other lines starting with `/` stay in the note. The command may now follow other commands or text in the same comment; the workflow triggers when a line starts with `/set-release-note`. It is rejected when combined with `/release-note-edit` or `/release-note-none`, when the note is empty, or when the note contains a fenced code block[^pr-17101] (fixes [issue #17085](https://github.com/kubernetes-sigs/kueue/issues/17085)). The success comment now echoes the note that was set in a `release-note` block, written via `--success-comment-file` and posted with `--body-file`, so the author sees what was kept[^pr-17606].
 - **Manual dry runs leave the release issue alone.** With `DRY_RUN`, `prepare_pull.sh` and `promote_pull.sh` used to skip pushes and PR creation but still look up matching PRs and edit the release issue body. Submission, existing-PR lookup and issue updates now sit together inside the non-dry-run block. `prepare_pull.sh --target all` still continues to the main target after a dry-run release target. `ci_pull.sh` already exited early. Covered by the table in `hack/releasing/manual_release_submission_test.py` (45 subcases), which `make verify` runs[^pr-17117] (split from [#16935](https://github.com/kubernetes-sigs/kueue/issues/16935)).
 - **Release-branch README links point at versioned docs.** `make prepare-release-branch` now rewrites `https://kueue.sigs.k8s.io/docs/...` (and any older `/v0.X/docs/...`) links in `README.md` to `/$(DOCS_VERSION)/docs/...`. `DOCS_VERSION` is derived from `RELEASE_BRANCH` (`release-0.20` → `v0.20`), and the rewrite is skipped when `RELEASE_BRANCH=main`. Anchors and subpaths are kept; non-doc links such as `/community/` are untouched[^pr-17842] (fixes [issue #17813](https://github.com/kubernetes-sigs/kueue/issues/17813); picked to release-0.20/0.19 as [PR #17849](https://github.com/kubernetes-sigs/kueue/pull/17849)/[PR #17850](https://github.com/kubernetes-sigs/kueue/pull/17850)). Follow-up to the README rewrite (pr-17718, see [kueue-overview](kueue-overview.md)).
+
+### From tag to published release
+
+The release issue drives these steps in order (`.github/ISSUE_TEMPLATE/NEW_RELEASE.md`). The diagram leaves out the optional release candidate, the milestone, the CI jobs and the `website` merge.
+
+```mermaid
+flowchart TD
+    A["/sync-release-notes<br/>OWNERS LGTM"] --> B["/create-release-branch<br/>(minor or major only)"]
+    B --> C["prepare_pull.sh --target release<br/>PR merged into release-0.X"]
+    C --> D["/tag-release<br/>tag at the tip of the branch"]
+    D --> E["Prow postsubmit: Cloud Build<br/>make image-pushing-postsubmit"]
+    E --> F["/wait-for-images<br/>staging registry"]
+    F --> G["/create-draft-release<br/>release-artifacts, OpenVEX, SBOM"]
+    F --> H["promote_pull.sh<br/>kubernetes/k8s.io PR"]
+    H --> I["/wait-for-prod-images<br/>registry.k8s.io"]
+    G --> J["/publish-release"]
+    I --> J
+    J --> K["/update-krew-index<br/>prepare_pull.sh --target main<br/>/create-devel-tag"]
+```
+
+What each build step produces:
+
+- **Staging images.** A pushed tag (or a branch push) starts the image-pushing postsubmit. It runs Cloud Build with `cloudbuild.yaml` on an `E2_HIGHCPU_32` machine, which calls `make image-pushing-postsubmit`[^cloudbuild.yaml]. That target runs `image-push`, `helm-chart-push`, `kueueviz-image-push`, `kueue-populator-image-push` and `kueue-priority-booster-image-push` in parallel. The images go to `us-central1-docker.pkg.dev/k8s-staging-images/kueue` with two tags: `$(GIT_TAG)` and `$(RELEASE_BRANCH)` (for example `main`)[^Makefile]. `cloudbuild-periodic.yaml` runs `make image-pushing-periodic` for the debug, importer and Ray-mini images.
+- **Helm charts.** `hack/helm-chart-package.sh` packages the `kueue`, `kueue-populator` and `kueue-priority-booster` charts and pushes them to `<staging registry>/charts` as OCI artifacts. If `GIT_TAG` matches `^v[0-9]+(\.[0-9]+){1,2}$` (a final release, not `-rc` or `-devel`), the script writes `registry.k8s.io/kueue` into the chart values, because the promotion copies those images there[^hack-helm-chart-package.sh].
+- **Release artifacts.** `make release-artifacts` runs `artifacts` with `ARTIFACTS=release-artifacts`. `verify-git-tag` first rejects a `GIT_TAG` that is not `vX.Y.Z`, `vX.Y.Z-rc.N` or `vX.Y.Z-devel-<n>-g<sha>`. The target then writes the packaged charts, `manifests.yaml` (`config/default`), `manifests-dev.yaml`, `manifests-alpha-enabled.yaml`, `prometheus.yaml`, `visibility-apf.yaml`, `kueueviz.yaml`, `kueueviz-single-host.yaml`, `network-policies.yaml`, `kueue-populator.yaml`, `kueue-priority-booster.yaml`, `workload-map.yaml`, `alpha-crds.yaml`, and the `kubectl-kueue` binaries for `CLI_PLATFORMS`[^Makefile]. See [deployment](deployment.md) for what each overlay contains.
+- **Security data.** `/create-draft-release` also runs the `generate-openvex` and `generate-sbom` actions. The `sbom.yaml` and `openvex.yaml` workflows run the same actions by hand (`workflow_dispatch` with a `tag` input). `make update-security-insights` writes the release, commit and SBOM URL into `SECURITY-INSIGHTS.yaml`.
+- **krew.** `/update-krew-index` and the `krew-release.yml` workflow (on a published, non-prerelease GitHub release) both call the `update-krew-index` action, which runs `krew-release-bot`.
+
+The ChatOps commands that `release-utils.yml` accepts are: `/sync-release-notes`, `/create-release-candidate`, `/create-release-branch`, `/create-devel-tag`, `/tag-release`, `/create-draft-release`, `/wait-for-images`, `/wait-for-prod-images`, `/publish-release`, `/update-krew-index`, `/merge-main-into-website`, `/create-milestone`, `/pin-release-issue` and `/unpin-release-issue`[^.github-workflows-release-utils.yml]. `/create-devel-tag` pushes `v$MAJ.$(($MIN+1)).0-devel` on `main`, so that `git describe` gives development builds a version after the new minor. Version strings in the repository change through `make prepare-release-branch`, which reads `RELEASE_VERSION` and `RELEASE_BRANCH` at the top of the `Makefile` (see [build-system](build-system.md#release-targets)).
 
 ### Versioned docs
 
@@ -463,6 +498,9 @@ A manual cherry-pick is also required whenever the bot's automated pick fails on
 
 - [feature-gates](feature-gates.md) — graduation happens alongside releases.
 - [performance-and-scale](performance-and-scale.md) — scale fixes land via patch releases.
+- [build-system](build-system.md) — the `Makefile` targets that build images, charts and release artifacts.
+- [deployment](deployment.md) — the kustomize overlays and the Helm chart that a release ships.
+- [kep-index](kep-index.md) — every KEP with its stage and milestones.
 
 [^pr-16442]: [PR #16442](https://github.com/kubernetes-sigs/kueue/pull/16442)
 [^pr-16476]: [PR #16476](https://github.com/kubernetes-sigs/kueue/pull/16476)
@@ -508,3 +546,7 @@ A manual cherry-pick is also required whenever the bot's automated pick fails on
 [^pr-17296]: [PR #17296](https://github.com/kubernetes-sigs/kueue/pull/17296)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
 [^pr-17148]: [PR #17148](https://github.com/kubernetes-sigs/kueue/pull/17148)
+[^cloudbuild.yaml]: [`cloudbuild.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cloudbuild.yaml)
+[^Makefile]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L295-L297) (`image-pushing-postsubmit`; `artifacts` at [L385-L447](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L385-L447))
+[^hack-helm-chart-package.sh]: [`hack/helm-chart-package.sh`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/helm-chart-package.sh#L25-L41)
+[^.github-workflows-release-utils.yml]: [`.github/workflows/release-utils.yml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.github/workflows/release-utils.yml#L20-L35)

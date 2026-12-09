@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Preemption
-description: "When a pending workload can't fit with currently available quota, Kueue may evict one or more admitted workloads to free capacity. Preemption has three distinct triggers: within the same cluster-queue (priority-driven), reclaim within cohort (a CQ wants its own nominal quota back), and preemption-while-borrowing (an above-threshold borrower is displaced by a lower-priority reclaimer)."
+description: "How Kueue evicts admitted Workloads to free quota for a pending Workload: the preemption policies of a ClusterQueue, the candidate selection and ordering of the classical and Fair Sharing algorithms, and the eviction of the targets."
 tags: [admission-and-scheduling]
 sources:
   - id: kueue-github
@@ -58,13 +58,13 @@ sources:
   - id: CHANGELOG-CHANGELOG-0.19.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
   - id: pkg-cache-scheduler-candidate_order_cache.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/candidate_order_cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/candidate_order_cache.go
   - id: pkg-scheduler-preemption-classical-cache_candidate_generator.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/classical/cache_candidate_generator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/cache_candidate_generator.go
   - id: pkg-scheduler-preemption-preemption.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go
   - id: pkg-scheduler-flavorassigner-flavorassigner.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go
   - id: pr-13307
     resource: https://github.com/kubernetes-sigs/kueue/pull/13307
   - id: pr-17798
@@ -86,11 +86,11 @@ sources:
   - id: pr-18827
     resource: https://github.com/kubernetes-sigs/kueue/pull/18827
   - id: apis-kueue-v1beta2-workload_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1beta2/workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go
   - id: pkg-scheduler-preemption-classical-candidate_generator.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/classical/candidate_generator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pr-19801
     resource: https://github.com/kubernetes-sigs/kueue/pull/19801
   - id: pr-19802
@@ -99,24 +99,182 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20793
   - id: pr-20796
     resource: https://github.com/kubernetes-sigs/kueue/pull/20796
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
+  - id: pkg-scheduler-preemption-policy-preemption_policy.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/policy/preemption_policy.go
+  - id: pkg-scheduler-preemption-preemption_oracle.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption_oracle.go
+  - id: pkg-scheduler-preemption-policy-ordering.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/policy/ordering.go
+  - id: pkg-scheduler-preemption-classical_strategy.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical_strategy.go
+  - id: pkg-scheduler-preemption-classical-hierarchical_preemption.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/hierarchical_preemption.go
+  - id: pkg-scheduler-preemption-fair_strategy.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go
+  - id: pr-19177
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19177
+  - id: pkg-workload-evict.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Preemption
 
 ## The three triggers
 
-Before they were distinguished in condition messages and metrics, all preemptions said the same generic thing — which made diagnosis painful ([issue #1874](https://github.com/kubernetes-sigs/kueue/issues/1874)). They are now separate reasons:
+Before Kueue gave each trigger its own reason in condition messages and metrics, all preemptions had the same generic message. This made diagnosis difficult ([issue #1874](https://github.com/kubernetes-sigs/kueue/issues/1874)). The three triggers of classical preemption are:
 
-1. **Within ClusterQueue.** A higher-priority workload arrives; a lower-priority admitted workload in the same CQ is evicted to make room. Policy: `spec.preemption.withinClusterQueue` (`LowerPriority` | `LowerOrNewerEqualPriority` | `Never`; default `Never`).
-2. **Reclaim within Cohort.** CQ-A lent quota to CQ-B. CQ-A has a new workload that needs that nominal quota back. A workload in CQ-B is preempted (with `Any` regardless of priority, with `LowerPriority` only if lower priority). Policy: `spec.preemption.reclaimWithinCohort` (`LowerPriority` | `Any` | `Never`).
-3. **Preemption while borrowing (`borrowWithinCohort`).** A borrower in CQ-A wants to displace a borrower in CQ-B that is below a priority threshold. Policy: `spec.preemption.borrowWithinCohort.policy` (`Never` | `LowerPriority`), with `maxPriorityThreshold` setting the cap. A `LowerPriorityBorrowersOnly` policy was proposed to protect nominal-quota workloads ([issue #10171](https://github.com/kubernetes-sigs/kueue/issues/10171)); its PR #10211 is not merged, so only `Never` and `LowerPriority` exist.
+1. **Within ClusterQueue.** A higher-priority Workload arrives. Kueue evicts a lower-priority admitted Workload in the same ClusterQueue. Policy: `spec.preemption.withinClusterQueue`.
+2. **Reclaim within Cohort.** ClusterQueue A lent quota to ClusterQueue B. A new Workload in A needs that nominal quota back. Kueue evicts a Workload in B. Policy: `spec.preemption.reclaimWithinCohort`.
+3. **Preemption while borrowing.** A Workload in A must borrow to fit. Kueue evicts a lower-priority Workload of another ClusterQueue that is above its nominal quota, if the candidate priority is at or below `maxPriorityThreshold`. Policy: `spec.preemption.borrowWithinCohort`. A `LowerPriorityBorrowersOnly` policy was proposed to protect nominal-quota Workloads ([issue #10171](https://github.com/kubernetes-sigs/kueue/issues/10171)). Its PR #10211 is not merged, so only `Never` and `LowerPriority` exist.
 
-## How candidates are chosen
+Fair Sharing and configurable preemptions add two more reasons. The table gives all five reasons of the `Preempted` condition[^apis-kueue-v1beta2-workload_types.go]:
 
-For each trigger, the scheduler gathers a candidate set (admitted workloads that, if evicted, would free enough quota), then picks a minimal subset ordered by lowest priority / most-recently-admitted. Workloads above priority threshold (for borrowWithinCohort) are excluded.
+| Reason | Set when | Code |
+|---|---|---|
+| `InClusterQueue` | The target is in the ClusterQueue of the preemptor. | [`workload_types.go:1185`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1185) |
+| `InCohortReclamation` | Classical: the preemptor reclaims quota of its subtree, or it does not borrow after the preemption. Fair Sharing: the preemptor has a nominal claim against the target. | [`workload_types.go:1189`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1189) |
+| `InCohortFairSharing` | Fair Sharing: the target passes a fair sharing strategy. | [`workload_types.go:1193`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1193) |
+| `InCohortReclaimWhileBorrowing` | Classical: the preemptor borrows after the preemption, under `borrowWithinCohort`. | [`workload_types.go:1197`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1197) |
+| `ConfigurablePreemption` | A `PreemptionConfig` rule selected the target ([configurable-preemptions](configurable-preemptions.md)). | [`workload_types.go:1202`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1202) |
 
-For TAS, preemption must free not just aggregate quota but a specific topology domain — this is more constrained ([issue #10497](https://github.com/kubernetes-sigs/kueue/issues/10497) — TAS preemption can under-select candidates needed to free a topology domain). See [topology-aware-scheduling](topology-aware-scheduling.md).
+## The preemption policies of a ClusterQueue
+
+`spec.preemption` (`ClusterQueuePreemption`) has three fields[^apis-kueue-v1beta2-clusterqueue_types.go]:
+
+| Field | Values | Default | Which candidates it controls |
+|---|---|---|---|
+| `withinClusterQueue` | `Never`, `LowerPriority`, `LowerOrNewerEqualPriority` | `Never` | Workloads in the ClusterQueue of the preemptor. |
+| `reclaimWithinCohort` | `Never`, `LowerPriority`, `Any` | `Never` | Workloads in other ClusterQueues of the Cohort tree that use more than their nominal quota. |
+| `borrowWithinCohort.policy` | `Never`, `LowerPriority` | `Never` | Classical preemption only. Lets a preemptor that borrows after admission preempt in other ClusterQueues. `maxPriorityThreshold` limits the candidates. |
+
+[`SatisfiesPreemptionPolicy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/policy/preemption_policy.go#L27) applies a policy to one candidate. It compares effective priorities: `spec.priority` plus `spec.priorityBoost` when the `PriorityBoost` gate is on ([preemption-cost](preemption-cost.md))[^pkg-scheduler-preemption-policy-preemption_policy.go]:
+
+- `LowerPriority`: the candidate has a lower effective priority than the preemptor.
+- `LowerOrNewerEqualPriority`: as `LowerPriority`, or the two priorities are equal and the queue-order timestamp of the preemptor is earlier.
+- `Any`: all candidates pass.
+- `Never`: no candidate passes. The callers skip the scope before they call the function.
+
+The API says that `borrowWithinCohort` is only for classical preemption, not for Fair Sharing. The Fair Sharing algorithm does not read it[^apis-kueue-v1beta2-clusterqueue_types.go].
+
+### When the flavor assigner asks for preemption
+
+The flavor assigner calls preemption only when a flavor-resource has no free quota. [`fitsResourceQuota`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L1333) runs [`PreemptionOracle.SimulatePreemption`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption_oracle.go#L43) if one of these conditions is true[^pkg-scheduler-flavorassigner-flavorassigner.go]:
+
+1. The request fits in the nominal quota of the ClusterQueue.
+2. A subtree of the Cohort tree that contains the ClusterQueue fits the request (`FindHeightOfLowestSubtreeThatFits`).
+3. `canPreemptWhileBorrowing()` is true: `borrowWithinCohort` is not `Never`, or Fair Sharing is on and `reclaimWithinCohort` is not `Never`, or the ClusterQueue references a `PreemptionConfig`.
+4. `withinClusterQueue` is not `Never` and the oracle finds candidates in the same ClusterQueue (#16060, see below).
+
+The oracle runs the full target search for one flavor-resource on the snapshot. It returns `Preempt` if a target is in the preemptor ClusterQueue, `Reclaim` if all targets are in other ClusterQueues, or `NoCandidates`[^pkg-scheduler-preemption-preemption_oracle.go].
+
+## Candidate selection and ordering
+
+### The flow
+
+```mermaid
+flowchart TD
+  FA["FlavorAssigner.fitsResourceQuota"] -->|"no free quota"| OR["PreemptionOracle.SimulatePreemption<br/>one flavor-resource"]
+  OR -->|"NoCandidates"| NF["mode NoFit"]
+  OR -->|"Preempt or Reclaim"| PM["mode Preempt"]
+  PM --> IT["Preemptor.GetPreemptionStrategyIterator"]
+  IT -->|"Configuration has fairSharing"| FS["fairPreemptionStrategy"]
+  IT -->|"no fairSharing"| CL["classicalPreemptionStrategy"]
+  FS --> GT["getTargets: one strategy at a time"]
+  CL --> GT
+  GT --> RM["remove the next candidate from the snapshot"]
+  RM --> FIT{"workloadFits?<br/>quota and TAS"}
+  FIT -->|"no"| RM
+  FIT -->|"yes"| FB["fillBackWorkloads"]
+  FB --> VER{"verify passes?"}
+  VER -->|"no"| NEXT["try the next strategy"]
+  NEXT --> GT
+  VER -->|"yes"| IP["Scheduler calls IssuePreemptions"]
+```
+
+The planners in `pkg/scheduler/assignment/native/native.go` and `pkg/scheduler/assignment/was/was_planner.go` call [`GetPreemptionStrategyIterator`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L307) and [`GetTargetsWithStrategy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L337). The iterator selects the algorithm at [`preemption.go:319`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L319): Fair Sharing if the Kueue `Configuration` has a `fairSharing` section, else classical[^pkg-scheduler-preemption-preemption.go].
+
+### Steps that both algorithms share
+
+1. [`buildContext`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L341) sizes the preemptor from the assignment (`TotalRequestsFor`). It sets `frsNeedPreemption` to the flavor-resources in `Preempt` mode ([`flavorResourcesNeedPreemption`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L803)). A Workload in a second pass adds zero quota ([`quotaToAdd`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L427)).
+2. A candidate must use at least one flavor-resource of `frsNeedPreemption` (`classical.WorkloadUsesResources`).
+3. Each strategy yields its candidates lazily. `policy.YieldFromSnapshot` removes each candidate from the snapshot before the caller sees it.
+4. [`searchTargets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L685) takes candidates until [`workloadFits`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L882) is true. `workloadQuotaFits` checks the available quota, and also that the preemptor does not borrow when the strategy forbids borrowing. `workloadTopologyFits` checks the TAS placement.
+5. [`fillBackWorkloads`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L741) adds the targets back in reverse order, from the second-to-last target. It keeps a target out only if the preemptor does not fit without that eviction.
+6. If the strategy has a `verify` function (Fair Sharing), it checks the final target set. If the check fails, `getTargets` tries the next strategy. The first accepted strategy wins ([`getTargets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L673)).
+7. With the Alpha `PartialPreemption` gate (off, since 0.21), a `partialPlan` first tries to shrink elastic victims to `minCount` before it evicts a victim (`pkg/scheduler/preemption/partial_preemption.go`)[^pkg-features-kube_features.go].
+
+### Candidate order (`CandidatesOrdering`)
+
+[`policy.CandidatesOrdering`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/policy/ordering.go#L42) sorts candidates. The first candidate in the order is the first to preempt[^pkg-scheduler-preemption-policy-ordering.go]:
+
+1. Workloads that Kueue already evicts (`Evicted` condition).
+2. Workloads in other ClusterQueues before Workloads in the preemptor ClusterQueue.
+3. With Admission Fair Sharing, and only between two Workloads of the same ClusterQueue and different LocalQueues: the higher LocalQueue usage first ([admission-fair-sharing](admission-fair-sharing.md)).
+4. The lower effective priority first.
+5. The more recent quota reservation first (`QuotaReserved` transition time; "now" if the condition is not true).
+6. The Workload UID, for a deterministic order.
+
+### Classical algorithm
+
+[`classicalPreemptionStrategy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical_strategy.go#L41) uses three groups of candidates[^pkg-scheduler-preemption-classical_strategy.go][^pkg-scheduler-preemption-classical-hierarchical_preemption.go]:
+
+1. **Hierarchy candidates.** The preemptor has a hierarchical advantage over them.
+2. **Priority candidates.** Candidates in other ClusterQueues without a hierarchical advantage.
+3. **Same-queue candidates.** Candidates in the preemptor ClusterQueue, if `withinClusterQueue` is not `Never`.
+
+**Hierarchical advantage.** [`collectCandidatesForHierarchicalReclaim`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/hierarchical_preemption.go#L230) walks from the preemptor ClusterQueue to the root. At each Cohort, it collects the ClusterQueues of that subtree that are above nominal quota in `frsNeedPreemption`. It skips subtrees that are within nominal quota and the subtree that it visited before. The preemptor has the advantage when its request fits in the quota of its own ClusterQueue, or of a lower subtree on the path (`QuantitiesFitInQuota`). After the walk finds such a subtree, the advantage stays true for all higher levels. The step runs only if the ClusterQueue has a parent and `reclaimWithinCohort` is not `Never`.
+
+[`classifyPreemptionVariant`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/hierarchical_preemption.go#L81) gives each candidate a variant. It first applies `withinClusterQueue` (same ClusterQueue) or `reclaimWithinCohort` (other ClusterQueues). A candidate that fails the policy is `Never`:
+
+| Variant | Condition | Reason |
+|---|---|---|
+| `WithinCQ` | The candidate is in the preemptor ClusterQueue. | `InClusterQueue` |
+| `HiearchicalReclaim` | The preemptor has a hierarchical advantage. | `InCohortReclamation` |
+| `ReclaimWithoutBorrowing` | `borrowWithinCohort` is `Never`, or the candidate priority is not lower than the preemptor priority, or it is above `maxPriorityThreshold`. | `InCohortReclamation` |
+| `ReclaimWhileBorrowing` | All other candidates in other ClusterQueues. | `InCohortReclaimWhileBorrowing` |
+
+A `ReclaimWithoutBorrowing` candidate is valid only in an attempt that does not let the preemptor borrow. [`isAboveBorrowingThreshold`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/hierarchical_preemption.go#L115) has the threshold rule.
+
+**Order of the candidates.** [`newCandidateIterator`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go#L112) sorts each group with `CandidatesOrdering`. It then puts them in six segments: evicted hierarchy, evicted priority, evicted same-queue, then the same three groups for Workloads that are not evicted. With the `ClassicalPreemptionCandidateOrderCache` gate (Beta, on, since 0.21), the cache iterator gives the same order (see below)[^pkg-scheduler-preemption-classical-candidate_generator.go].
+
+**Validity check during the walk.** [`candidateIsValid`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go#L170) runs for each candidate after the earlier removals. It drops a candidate of another ClusterQueue if that ClusterQueue, or a Cohort between it and the lowest common ancestor, is now within nominal quota. Same-queue candidates are always valid.
+
+**Borrowing attempts.** The strategy yields one or two `PreemptionStrategy` values, one for each `allowBorrowing` value. The order is at [`classical_strategy.go:77`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical_strategy.go#L77):
+
+1. Only `true`: if no candidate comes from other ClusterQueues, or if `borrowWithinCohort` is `Never` and the preemptor ClusterQueue is not below nominal quota in `frsNeedPreemption`.
+2. `false`, then `true`: if `borrowWithinCohort` is `Never` and there is no hierarchy candidate.
+3. `true`, then `false`: in all other cases.
+
+With `ConfigurablePreemptions`, each attempt appends the candidates of the `PreemptionConfig` after the classical candidates.
+
+### Fair Sharing algorithm
+
+[`fairPreemptionStrategy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go#L61) always lets the preemptor borrow. The steps are[^pkg-scheduler-preemption-fair_strategy.go]:
+
+1. [`findCandidates`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L845) collects the Workloads of the preemptor ClusterQueue that pass `withinClusterQueue`. It also collects the Workloads that pass `reclaimWithinCohort` in each ClusterQueue of the Cohort tree that borrows on a flavor-resource of `frsNeedPreemption` (`cqIsBorrowing`).
+2. It sorts the candidates by ClusterQueue, then with `CandidatesOrdering` (pr-18838).
+3. It adds the usage of the preemptor to the snapshot, so that the shares include the admission.
+4. `TargetClusterQueueOrdering` selects the ClusterQueue with the highest share, from the root down. See [fair-sharing](fair-sharing.md#how-fair-sharing-preemption-selects-targets).
+5. For each selected ClusterQueue, [`iterateWithFirstFsStrategy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go#L291) does one of these:
+   - If it is the preemptor ClusterQueue, it yields the next Workload with reason `InClusterQueue`, without a share check.
+   - If the preemptor has a nominal claim against the target (`FairSharingPreemptWithinNominal`), it yields the next Workload with reason `InCohortReclamation`.
+   - Else it tests the first strategy on each Workload. It yields the first Workload that passes with reason `InCohortFairSharing`, and selects the ClusterQueue again. Workloads that fail go to a retry list.
+6. With `FairSharingReevaluatePreemptionCandidates` (Beta, on, since 0.21), the first strategy runs again on the retry list if a target came from the preemptor ClusterQueue.
+7. If two strategies are configured, [`iterateWithSecondFsStrategy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go#L363) tests `LessThanInitialShare` on the retry list, with at most one Workload for each ClusterQueue.
+8. With `ConfigurablePreemptions`, the `PreemptionConfig` candidates come last.
+9. After fill-back, [`verifyFairSharingTargets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go#L217) checks each target against the final state (`FairSharingVerifyFinalTargets`, Beta, on).
+10. If the check rejects the targets, `FairSharingPreemptWithinClusterQueueFallback` (Beta, on, since 0.21) runs the same search on the candidates of the preemptor ClusterQueue only. It runs only if the eviction of all of those candidates frees enough quota.
+
+The default strategies are `[LessThanOrEqualToFinalShare, LessThanInitialShare]` ([`parseStrategies`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L760)). The strategies and the share math are on [fair-sharing](fair-sharing.md).
+
+### Issuing the preemptions
+
+The scheduler calls [`IssuePreemptions`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L513) at `pkg/scheduler/scheduler.go:863`. It evicts up to 8 targets in parallel (`parallelPreemptions`). It skips a target that Kueue already evicts, and a target with an unobserved earlier preemption in `preemptionExpectations`. For each other target, it calls `workload.Evict` with reason `Preempted` and sets the `Preempted` condition with the target reason. It records a `Preempted` event on the target and a `PreemptedWorkload` event on the preemptor, with the base priority, the boost and the effective priority of both. It reports the preemption metric with the target reason[^pkg-scheduler-preemption-preemption.go].
+
+For TAS, preemption must free a topology domain, not only quota. This is more constrained ([issue #10497](https://github.com/kubernetes-sigs/kueue/issues/10497): TAS preemption can select too few candidates to free a domain). See [topology-aware-scheduling](topology-aware-scheduling.md).
 
 ## What eviction looks like on the victim
 
@@ -126,7 +284,7 @@ An evicted Workload:
 2. Has `status.admission` cleared.
 3. Integration controller re-suspends the underlying job; Pods are deleted.
 4. Quota is released.
-5. Workload is requeued with backoff (per `requeuingStrategy`), or deactivated if eviction count exceeds the limit ([issue #2174](https://github.com/kubernetes-sigs/kueue/issues/2174)).
+5. The Workload gets `Requeued=True` at once, with the reason `Preempted`, and goes back to its queue without backoff. `IsRequeuedOnEviction` is true only for the eviction reasons `Preempted` and node failures.[^pkg-workload-evict.go] Backoff (`status.requeueState`) and deactivation after too many evictions apply only to evictions by `PodsReadyTimeout` or by an AdmissionCheck `Retry` ([issue #2174](https://github.com/kubernetes-sigs/kueue/issues/2174)).
 
 ## Priority-sorting-within-cohort vs fair-share
 
@@ -206,7 +364,7 @@ An AdmissionCheck flipping to `Rejected` while an eviction is in flight used to 
 ## v0.21 main fixes and additions
 
 - **Second-pass preemptor quota.** A Workload needing a second pass already holds quota counted in the snapshot; it is now sized at zero added quota so only the topology fit decides (details in [topology-aware-scheduling](topology-aware-scheduling.md))[^pr-18598] (fixes [issue #18597](https://github.com/kubernetes-sigs/kueue/issues/18597)).
-- **Delayed preemption after a priority-boost change.** With `PriorityBoost`, an external controller edits the `kueue.x-k8s.io/priority-boost` annotation to offset priority without touching Pod priority. For WorkloadPriorityClass-backed Workloads this re-evaluated pending Workloads, but for Kubernetes `PriorityClass`-backed ones it did not, so a lowered boost that made an admitted Workload preemptable waited for an unrelated event. Boost annotation changes on PriorityClass-backed Workloads now trigger re-evaluation; Pod priority changes are still ignored[^pr-18127]. Likewise class-less Workloads (no WorkloadPriorityClass) now trigger re-evaluation on `priority-boost` changes when the gate is on, while direct `spec.priority` and Pod PriorityClass changes keep their old behaviour; MultiKueue updates a class-less remote Workload's priority in place[^pr-17991].
+- **Delayed preemption after a priority-boost change.** Note: since pr-19177 (main, v0.21) the boost is the `spec.priorityBoost` field, and Kueue does not read the annotation. The text below describes the fixes as they shipped with the annotation[^pr-19177]. With `PriorityBoost`, an external controller edits the `kueue.x-k8s.io/priority-boost` annotation to offset priority without touching Pod priority. For WorkloadPriorityClass-backed Workloads this re-evaluated pending Workloads, but for Kubernetes `PriorityClass`-backed ones it did not, so a lowered boost that made an admitted Workload preemptable waited for an unrelated event. Boost annotation changes on PriorityClass-backed Workloads now trigger re-evaluation; Pod priority changes are still ignored[^pr-18127]. Likewise class-less Workloads (no WorkloadPriorityClass) now trigger re-evaluation on `priority-boost` changes when the gate is on, while direct `spec.priority` and Pod PriorityClass changes keep their old behaviour; MultiKueue updates a class-less remote Workload's priority in place[^pr-17991].
 - **Flavors without quota count as borrowed** in Fair Sharing, so such a CQ can be preempted by a peer reclaiming nominal quota (see [fair-sharing](fair-sharing.md))[^pr-18827].
 - **Timed requeue** when `PreemptionConfig` filters exclude candidates only until a known time: see [configurable-preemptions](configurable-preemptions.md)[^pr-18271].
 
@@ -226,18 +384,18 @@ With the candidate-order cache enabled (`pkg/scheduler/preemption/classical/cach
 - [fair-sharing](fair-sharing.md) — alternate ordering that interacts with preemption.
 - [borrowing-and-lending](borrowing-and-lending.md) — borrowing is the precondition for reclaim.
 - [configurable-preemptions](configurable-preemptions.md) — **[Alpha, v0.20]** cluster-scoped `PreemptionConfig` rules add fallback candidates.
-- [preemption-cost](preemption-cost.md) — **[Alpha]** external controllers can boost a workload's effective priority via annotation.
+- [preemption-cost](preemption-cost.md) — **[Alpha]** an external controller sets `spec.priorityBoost` to change the effective priority of a Workload.
 - [multikueue-orchestrated-preemption](multikueue-orchestrated-preemption.md) — **[Beta]** serializes preemption across MultiKueue worker clusters.
 
-[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go)
-[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1beta2/workload_types.go)
+[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go)
+[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go)
 [^pr-16537]: [PR #16537](https://github.com/kubernetes-sigs/kueue/pull/16537)
 [^issue-16338]: [issue #16338](https://github.com/kubernetes-sigs/kueue/issues/16338)
-[^pkg-scheduler-preemption-classical-candidate_generator.go]: [`pkg/scheduler/preemption/classical/candidate_generator.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/classical/candidate_generator.go)
-[^pkg-cache-scheduler-candidate_order_cache.go]: [`pkg/cache/scheduler/candidate_order_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/candidate_order_cache.go)
-[^pkg-scheduler-preemption-classical-cache_candidate_generator.go]: [`pkg/scheduler/preemption/classical/cache_candidate_generator.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/classical/cache_candidate_generator.go)
+[^pkg-scheduler-preemption-classical-candidate_generator.go]: [`pkg/scheduler/preemption/classical/candidate_generator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go)
+[^pkg-cache-scheduler-candidate_order_cache.go]: [`pkg/cache/scheduler/candidate_order_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/candidate_order_cache.go)
+[^pkg-scheduler-preemption-classical-cache_candidate_generator.go]: [`pkg/scheduler/preemption/classical/cache_candidate_generator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/cache_candidate_generator.go)
 [^pr-16340]: [PR #16340](https://github.com/kubernetes-sigs/kueue/pull/16340)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
 [^pr-17295]: [PR #17295](https://github.com/kubernetes-sigs/kueue/pull/17295)
 [^pr-17296]: [PR #17296](https://github.com/kubernetes-sigs/kueue/pull/17296)
 [^issue-10824]: [issue #10824](https://github.com/kubernetes-sigs/kueue/issues/10824)
@@ -246,7 +404,7 @@ With the candidate-order cache enabled (`pkg/scheduler/preemption/classical/cach
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
 [^pr-17016]: [PR #17016](https://github.com/kubernetes-sigs/kueue/pull/17016)
 [^issue-16049]: [issue #16049](https://github.com/kubernetes-sigs/kueue/issues/16049)
-[^pkg-scheduler-flavorassigner-flavorassigner.go]: [`pkg/scheduler/flavorassigner/flavorassigner.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go)
+[^pkg-scheduler-flavorassigner-flavorassigner.go]: [`pkg/scheduler/flavorassigner/flavorassigner.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go)
 [^pr-17010]: [PR #17010](https://github.com/kubernetes-sigs/kueue/pull/17010)
 [^pr-16627]: [PR #16627](https://github.com/kubernetes-sigs/kueue/pull/16627)
 [^pr-18598]: [PR #18598](https://github.com/kubernetes-sigs/kueue/pull/18598)
@@ -258,3 +416,12 @@ With the candidate-order cache enabled (`pkg/scheduler/preemption/classical/cach
 [^pr-19802]: [PR #19802](https://github.com/kubernetes-sigs/kueue/pull/19802)
 [^pr-20793]: [PR #20793](https://github.com/kubernetes-sigs/kueue/pull/20793)
 [^pr-20796]: [PR #20796](https://github.com/kubernetes-sigs/kueue/pull/20796)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go)
+[^pkg-scheduler-preemption-policy-preemption_policy.go]: [`pkg/scheduler/preemption/policy/preemption_policy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/policy/preemption_policy.go)
+[^pkg-scheduler-preemption-preemption_oracle.go]: [`pkg/scheduler/preemption/preemption_oracle.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption_oracle.go)
+[^pkg-scheduler-preemption-policy-ordering.go]: [`pkg/scheduler/preemption/policy/ordering.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/policy/ordering.go)
+[^pkg-scheduler-preemption-classical_strategy.go]: [`pkg/scheduler/preemption/classical_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical_strategy.go)
+[^pkg-scheduler-preemption-classical-hierarchical_preemption.go]: [`pkg/scheduler/preemption/classical/hierarchical_preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/hierarchical_preemption.go)
+[^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go)
+[^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
+[^pkg-workload-evict.go]: [`pkg/workload/evict.go:233`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go#L233)

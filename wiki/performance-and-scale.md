@@ -69,7 +69,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.18.md
   - id: test-performance-scheduler-runner-generator-generator.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/test/performance/scheduler/runner/generator/generator.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+  - id: cmd-kueue-app-server.go-L891
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L891
+  - id: pkg-config-validation.go-L528
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go#L528
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
 ---
 
 # Performance and scale
@@ -111,16 +117,16 @@ RayCluster with many worker groups, or a JobSet with many replicated jobs, creat
 
 Throughput is frequently bounded not by the scheduling loop but by the client-go token bucket in front of the API server.
 
-- **Kueue's own client** is configured from the Configuration field `clientConnection` (`qps`, `burst`), which defaults to **`qps: 1000` / `burst: 1000`** (`DefaultClientConnectionQPS`/`DefaultClientConnectionBurst` in `apis/config/v1beta2/defaults.go`). **Correction (2026-10-21)**: this page used to say `300`/`500` in `apis/config/v1beta1/defaults.go`. The defaults were raised to 1000/1000 across client connections in v0.20.0 (#15206; source: CHANGELOG-0.20.md), and config `v1beta1` is gone in v0.20 (see [api-versions](api-versions.md)). `cmd/kueue/main.go` installs a shared `flowcontrol.NewTokenBucketRateLimiter(qps, burst)` **only when `qps >= 0`**; a **negative `qps` deliberately disables** client-side rate limiting altogether.
+- **Kueue's own client** is configured from the Configuration field `clientConnection` (`qps`, `burst`), which defaults to **`qps: 1000` / `burst: 1000`** (`DefaultClientConnectionQPS`/`DefaultClientConnectionBurst` in `apis/config/v1beta2/defaults.go`). **Correction (2026-10-21)**: this page used to say `300`/`500` in `apis/config/v1beta1/defaults.go`. The defaults were raised to 1000/1000 across client connections in v0.20.0 (#15206; source: CHANGELOG-0.20.md), and config `v1beta1` is gone in v0.20 (see [api-versions](api-versions.md)). `cmd/kueue/app/server.go` installs a shared `flowcontrol.NewTokenBucketRateLimiter(qps, burst)` **only when `qps >= 0`**[^cmd-kueue-app-server.go-L891]; a **negative `qps` deliberately disables** client-side rate limiting altogether.
 - **MultiKueue's worker clients** inherited client-go's defaults of **QPS 5 / Burst 10** until v0.20. Gate `MultiKueueReuseClientConnectionConfigForWorkers` (Beta, **on by default since v0.20**) now applies the same `clientConnection` `qps`/`burst` to each worker cluster with its own per-cluster token bucket; on older versions or with the gate off this remains a large, easily-missed bottleneck — see [multikueue: Manager → worker clients: `clientConnection` QPS/Burst now applies (v0.20, Beta)](multikueue.md#manager--worker-clients-clientconnection-qpsburst-now-applies-v020-beta).
-- **Leader-election lease client (pr-15538, fixes issue-15537).** With `leaderElection.leaderElect: true` the Lease renewal client used to share the controllers' rate limiter object (`cmd/kueue/main.go` sets one explicit `kubeConfig.RateLimiter`; controller-runtime's fallback `rest.CopyConfig` copies the pointer). Under a low `clientConnection.qps`/`burst`, a reconcile burst (for example the startup replay of retained finished Workloads) starved the Lease update past `renewDeadline`, the manager exited with `leader election lost`, and the Deployment crash-looped while nothing was admitted. `config.SetLeaderElectionConfig` now sets `ctrl.Options.LeaderElectionConfig` to a copy of the manager `rest.Config` **without** the shared `RateLimiter`, so the lease client builds its own bucket from the same `qps`/`burst` (negative `qps` still disables throttling; behaviour with leader election off is unchanged). If you see `leader election lost` right after start-up on a large cluster, check the version and `clientConnection`.
+- **Leader-election lease client (pr-15538, fixes issue-15537).** With `leaderElection.leaderElect: true` the Lease renewal client used to share the controllers' rate limiter object (`cmd/kueue/app/server.go` sets one explicit `kubeConfig.RateLimiter`; controller-runtime's fallback `rest.CopyConfig` copies the pointer). Under a low `clientConnection.qps`/`burst`, a reconcile burst (for example the startup replay of retained finished Workloads) starved the Lease update past `renewDeadline`, the manager exited with `leader election lost`, and the Deployment crash-looped while nothing was admitted. `config.SetLeaderElectionConfig` (`pkg/config/config.go`) now sets `ctrl.Options.LeaderElectionConfig` to a copy of the manager `rest.Config` **without** the shared `RateLimiter`, so the lease client builds its own bucket from the same `qps`/`burst` (negative `qps` still disables throttling; behaviour with leader election off is unchanged). If you see `leader election lost` right after start-up on a large cluster, check the version and `clientConnection`.
 
-**Gotcha — zero is accepted and breaks the client.** `qps`/`burst` are pointers defaulted with `cmp.Or`, so an explicit `0` survives defaulting, and nothing validates it[^pr-14442] (open):
+**Zero values are rejected since v0.21.0 (pr-14442, merged 2026-11-11).** `qps` and `burst` are pointers defaulted with `cmp.Or`, so an explicit `0` survives defaulting. Before the fix, nothing validated it[^pr-14442][^CHANGELOG-CHANGELOG-0.21.md]:
 
-- `burst: 0` → every request fails immediately at the limiter with `rate: Wait(n=1) exceeds limiter's burst 0`.
-- `qps: 0` with a non-zero burst → the first `burst` requests succeed, then the bucket never replenishes and later requests **block until their context is cancelled or times out** (indefinitely if it has neither).
+- `burst: 0` made every request fail at once at the limiter with `rate: Wait(n=1) exceeds limiter's burst 0`.
+- `qps: 0` with a non-zero burst let the first `burst` requests through. Then the bucket never refilled, and later requests blocked until their context ended.
 
-Keep `qps > 0` and `burst > 0`, or set a negative `qps` if the intent is to remove the limiter.
+Now `validateClientConnection` rejects `qps: 0`, and rejects `burst <= 0` when `qps` is positive. A negative `qps` is still valid: it turns client-side rate limiting off, and Kueue ignores `burst`[^pkg-config-validation.go-L528]. **Correction (2026-12-09)**: this page previously said that zero is accepted and that pr-14442 is open. Older releases (v0.20.x and before) still accept zero, so keep `qps > 0` and `burst > 0` there.
 
 ## Parallel API writes within one reconcile
 
@@ -174,3 +180,6 @@ All of them shipped in **v0.20.3** (#17416, #17452, #17514, #17444, #17468). **v
 [^CHANGELOG-CHANGELOG-0.18.md]: [`CHANGELOG/CHANGELOG-0.18.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.18.md)
 [^pr-16463]: [PR #16463](https://github.com/kubernetes-sigs/kueue/pull/16463)
 [^test-performance-scheduler-runner-generator-generator.go]: [`test/performance/scheduler/runner/generator/generator.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/test/performance/scheduler/runner/generator/generator.go)
+[^cmd-kueue-app-server.go-L891]: [`cmd/kueue/app/server.go#L891`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L891)
+[^pkg-config-validation.go-L528]: [`pkg/config/validation.go#L528`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go#L528)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)

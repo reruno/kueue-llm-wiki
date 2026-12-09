@@ -27,32 +27,48 @@ sources:
   - id: site-content-en-docs-concepts-multikueue.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/site/content/en/docs/concepts/multikueue.md
   - id: apis-kueue-v1beta2-workload_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/kueue/v1beta2/workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go
   - id: apis-kueue-v1beta2-clusterqueue_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/kueue/v1beta2/clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
   - id: apis-kueue-v1beta2-admissioncheck_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/kueue/v1beta2/admissioncheck_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/admissioncheck_types.go
   - id: apis-config-v1beta2-configuration_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/config/v1beta2/configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pkg-workload-workload.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/workload/workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
   - id: pkg-workloadslicing-workloadslicing.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/workloadslicing/workloadslicing.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go
   - id: pkg-controller-jobframework-interface.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/controller/jobframework/interface.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/interface.go
   - id: pkg-constants-constants.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/constants/constants.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/constants/constants.go
   - id: pkg-controller-constants-constants.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/controller/constants/constants.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go
   - id: .github-PULL_REQUEST_TEMPLATE.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/.github/PULL_REQUEST_TEMPLATE.md
   - id: OWNERS
     resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/OWNERS
   - id: README.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/README.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
+  - id: apis-kueue-v1beta2-constants.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go
+  - id: pkg-scheduler-flavorassigner-assignment.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/assignment.go
+  - id: pkg-scheduler-assignment-plannerfactory-planner_factory.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/plannerfactory/planner_factory.go
+  - id: pkg-cache-scheduler-was-simulator_factory.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/simulator_factory.go
+  - id: pkg-cache-scheduler-was-virtual_pods.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_pods.go
+  - id: pkg-scheduler-preemption-preemption_oracle.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption_oracle.go
+  - id: cmd-experimental-README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/experimental/README.md
+  - id: pr-15412
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15412
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Glossary
@@ -85,6 +101,8 @@ Read this table first. Each row names two or more terms that people mix up, and 
 | [Kueue scheduler](#kueue-scheduler) vs [kube-scheduler](#kube-scheduler) | The Kueue scheduler decides on quota for Workloads; kube-scheduler puts Pods on nodes. |
 | [Workload priority](#workload-priority) vs [Pod priority](#workload-priority) | Kueue uses the Workload priority for queueing and preemption; kube-scheduler uses the Pod priority for Pod preemption. |
 | [Partial admission](#partial-admission) vs [partial preemption](#partial-preemption) | Partial admission admits fewer Pods at the start; partial preemption shrinks an admitted PodSet later. |
+| [Workload-Aware Scheduling](#workload-aware-scheduling) vs [AdmissionCheck](#admissioncheck) | The WAS simulation runs in the Kueue scheduler during quota reservation; an AdmissionCheck is a gate after quota reservation. |
+| [Shallow integration](#scheduler-library-integration) vs [deep integration](#assignment-planner) | The shallow integration asks the scheduler-library only if a Pod can run on a node; the deep integration lets it place all Pods and select preemption victims. |
 
 ## Core API objects
 
@@ -157,6 +175,7 @@ See: [admission-check](admission-check.md).
 
 A ProvisioningRequestConfig holds the parameters of the ProvisioningRequest AdmissionCheck.
 It sets the provisioning class, the parameters, the retry strategy and the PodSet merge policy.
+`spec.retryStrategy` sets `backoffLimitCount` (default 3), `backoffBaseSeconds` and `backoffMaxSeconds`. After the last retry, Kueue deactivates the Workload.
 Code: `kueue.ProvisioningRequestConfig` in `apis/kueue/v1beta2/provisioningrequestconfig_types.go`; short name `prc`.
 See: [provisioning-request](provisioning-request.md).
 
@@ -208,12 +227,19 @@ A DynamicQuotaOrchestrator splits the capacity from CapacityProviders across a s
 Code: `DynamicQuotaOrchestrator` in `apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go`; short name `dqo`.
 See: [dynamic-quota-orchestration](dynamic-quota-orchestration.md).
 
+### MultiKueueCapacityProviderConfig
+
+A MultiKueueCapacityProviderConfig tells the MultiKueue capacity provider which manager ClusterQueue to use, so that it sums the quota of the related worker ClusterQueues.
+Code: `MultiKueueCapacityProviderConfig` in `apis/kueue/v1alpha1/multikueuecapacityproviderconfig_types.go`; field `spec.managerSubtreeRootRef`.
+See: [dynamic-quota-orchestration](dynamic-quota-orchestration.md).
+
 ### CapacityBufferConfig
 
 A CapacityBufferConfig holds the parameters of the CapacityBuffer AdmissionCheck.
 That check makes sure that the cluster has enough capacity before admission, through autoscaler CapacityBuffers.
 Code: `CapacityBufferConfig` in `apis/kueue/v1alpha1/capacitybufferconfig_types.go`; short name `cbc`.
 Feature gate: `CapacityBufferACC` (Alpha).
+See: [admission-check](admission-check.md), [provisioning-request](provisioning-request.md).
 
 ### API group and versions
 
@@ -272,9 +298,24 @@ See: [workload-resource-adjustment](workload-resource-adjustment.md).
 
 Kueue reports the state of a Workload in `status.conditions`.
 The main types are `QuotaReserved`, `Admitted`, `PodsReady`, `Evicted`, `Preempted`, `Requeued`, `Finished` and `DeactivationTarget`.[^apis-kueue-v1beta2-workload_types.go]
+Other types are `PodsScheduled` (with the alpha `WaitForPodsReadyUnscheduledTimeout` gate), `PartiallyPreempted` (with the alpha `PartialPreemption` gate) and `WaitingForReplacementPods` (Pod groups).
 `Admitted` means that the Workload has a quota reservation and all its AdmissionChecks are satisfied.
 Code: constants such as `kueue.WorkloadQuotaReserved` in `apis/kueue/v1beta2/workload_types.go`.
-See: [workload](workload.md), [unadmitted-workloads-observability](unadmitted-workloads-observability.md).
+See: [workload](workload.md), [workload-lifecycle](workload-lifecycle.md), [unadmitted-workloads-observability](unadmitted-workloads-observability.md).
+
+### Requeued condition
+
+`Requeued` is the Workload condition that tells if Kueue can put the Workload back in its queue.
+After an eviction by preemption or node failure, Kueue sets it to `True` at once. After `PodsReadyTimeout` or an AdmissionCheck `Retry`, it stays `False` until the backoff ends.
+Code: `kueue.WorkloadRequeued` in `apis/kueue/v1beta2/workload_types.go`; `IsRequeuedOnEviction` in `pkg/workload/evict.go`.
+See: [preemption](preemption.md), [workload-lifecycle](workload-lifecycle.md).
+
+### DeactivationTarget
+
+`DeactivationTarget` is a temporary Workload condition that marks the Workload for deactivation, for example after the requeue limit.
+The Workload controller then sets `spec.active: false` and removes the condition.
+Code: `kueue.WorkloadDeactivationTarget` in `apis/kueue/v1beta2/workload_types.go`.
+See: [workload-lifecycle](workload-lifecycle.md), [wait-for-pods-ready](wait-for-pods-ready.md).
 
 ### Workload status values
 
@@ -300,12 +341,21 @@ See: [deactivation](#deactivation).
 The queue name is the LocalQueue that a job uses.
 A job sets it with the `kueue.x-k8s.io/queue-name` label, and Kueue copies it to `spec.queueName` of the Workload.[^pkg-controller-constants-constants.go]
 Code: `constants.QueueLabel` in `pkg/controller/constants/constants.go`.
+See: [labels-and-annotations](labels-and-annotations.md).
 
 ### Prebuilt Workload
 
 A prebuilt Workload is a Workload that a user or a tool creates before the job.
 The job refers to it with the `kueue.x-k8s.io/prebuilt-workload-name` label, and Kueue does not create a new Workload.
 Code: `constants.PrebuiltWorkloadLabel` in `pkg/controller/constants/constants.go`.
+
+### Workload annotation
+
+The `kueue.x-k8s.io/workload` annotation on a Pod template gives the name of the Workload of the job.[^pr-15412]
+Kueue adds it to the Pod template of every job when it starts the job.
+TAS and the scheduling simulator use it to find the Pods of a Workload.
+Code: `kueue.WorkloadAnnotation` in `apis/kueue/v1beta2/topology_types.go`.
+See: [job-framework-interface](job-framework-interface.md), [labels-and-annotations](labels-and-annotations.md).
 
 ## Queueing and admission
 
@@ -334,6 +384,13 @@ See: [queueing-strategy](queueing-strategy.md).
 The head is the first Workload in the queue of a ClusterQueue.
 In each scheduling cycle, the scheduler takes the head of each ClusterQueue and tries to reserve quota for it.
 See: [scheduler-internals](scheduler-internals.md).
+
+### Sticky preemptor
+
+In a `BestEffortFIFO` ClusterQueue, a head that issued preemptions stays at the front of the queue until it is admitted, becomes unschedulable, or is deleted.
+Thus later Workloads do not take the quota that the preemptions free.
+Code: `pkg/cache/queue/cluster_queue.go`.
+See: [queueing-strategy](queueing-strategy.md), [cache-architecture](cache-architecture.md).
 
 ### Quota reservation
 
@@ -392,6 +449,12 @@ The `inadmissibleWorkloadRequeuer` configuration controls this requeue.
 Code: `pkg/cache/queue/inadmissible_workloads.go`.
 See: [cache-architecture](cache-architecture.md).
 
+### Inadmissible requeuer
+
+The inadmissible requeuer receives the requests to requeue the inadmissible Workloads of a ClusterQueue without a Cohort, or of a root Cohort, and batches them.
+Code: `inadmissibleRequeuer` in `pkg/cache/queue/inadmissible_workloads.go`.
+See: [cache-architecture](cache-architecture.md).
+
 ### Requeueing
 
 Requeueing puts a Workload back in the queue of its ClusterQueue, so that the scheduler can try it again.
@@ -425,6 +488,13 @@ A scheduling cycle is one run of the Kueue scheduler loop.
 In each cycle, the scheduler takes the heads, makes a snapshot, assigns flavors, finds preemption targets, and reserves quota for the Workloads that fit.
 Code: `scheduler.Scheduler` in `pkg/scheduler/scheduler.go`.
 See: [scheduler-internals](scheduler-internals.md).
+
+### Nomination
+
+The word has two meanings.
+In the Kueue scheduler, nomination is the phase of a cycle that calculates an assignment for each head (`Scheduler.nominate`).
+In MultiKueue, a dispatcher nominates worker clusters for a Workload in `status.nominatedClusterNames`. Kueue clears that field when it sets `status.clusterName`.
+See: [scheduler-internals](scheduler-internals.md), [multikueue](multikueue.md).
 
 ### Kueue scheduler
 
@@ -470,8 +540,27 @@ See: [scheduler-internals](scheduler-internals.md).
 ### FlavorAssignmentMode
 
 A FlavorAssignmentMode tells how a PodSet fits on a flavor.
-`Fit` means that the quota is free, `Preempt` means that the Workload fits only after preemption, and `NoFit` means that it does not fit.
+The values, from the lowest to the highest preference, are `NoFit`, `Preempt`, `DeferredFit` and `Fit`.[^pkg-scheduler-flavorassigner-assignment.go]
+`Fit` means that the quota is free, and `Preempt` means that the Workload fits only after preemption.
+`DeferredFit` means that the Workload fits, but it must wait for a later cycle, for example until preemptions finish.
+`NoFit` means that it does not fit.
 Code: `flavorassigner.FlavorAssignmentMode` in `pkg/scheduler/flavorassigner/assignment.go`.
+See: [scheduler-internals](scheduler-internals.md) for when an entry becomes `DeferredFit`.
+
+### Assignment planner
+
+An assignment planner takes the initial flavor assignment of a Workload and returns the final assignment and the preemption targets.
+There are three planners: `KueueNative`, `KubeSchedulerShallowIntegration` and `KubeSchedulerDeepIntegration`.[^pkg-scheduler-assignment-plannerfactory-planner_factory.go]
+The ClusterQueue annotation `kueue.x-k8s.io/scheduling-assignment-planner` selects one when `SchedulerLibraryDeepIntegration` (Alpha) is on.[^apis-kueue-v1beta2-constants.go]
+Code: `assignment.Planner` in `pkg/scheduler/assignment/planner.go`; `plannerfactory.NewPlanner`.
+See: [workload-aware-scheduling](workload-aware-scheduling.md).
+
+### Preemption oracle
+
+The preemption oracle lets the FlavorAssigner ask if preemption or reclaim can free a flavor resource for the Workload.[^pkg-scheduler-preemption-preemption_oracle.go]
+It runs the preemption algorithm as a simulation and does not evict.
+Code: `preemption.PreemptionOracle` in `pkg/scheduler/preemption/preemption_oracle.go`.
+See: [preemption](preemption.md).
 
 ### Partial admission
 
@@ -492,7 +581,9 @@ See: [admission-gated-by-annotation](admission-gated-by-annotation.md).
 `Hold` stops new admissions and lets admitted Workloads finish.
 `HoldAndDrain` also evicts the admitted Workloads.
 `None` is normal operation.
+The values are the same for a ClusterQueue and a LocalQueue. A stopped LocalQueue is inactive.
 Code: `kueue.StopPolicy` in `apis/kueue/v1beta2/constants.go`.
+See: [cluster-queue](cluster-queue.md), [local-queue](local-queue.md).
 
 ### Scheduling equivalence hash
 
@@ -512,7 +603,7 @@ See: [integrations](integrations.md).
 ### Scheduling gate
 
 A scheduling gate is a Kubernetes Pod field that stops kube-scheduler from scheduling the Pod.
-Kueue uses the `kueue.x-k8s.io/admission` gate for plain Pods and the `kueue.x-k8s.io/topology` gate for TAS.
+Kueue uses the `kueue.x-k8s.io/admission` gate for plain Pods, the `kueue.x-k8s.io/topology` gate for TAS, and the `kueue.x-k8s.io/elastic-job` gate for the Pods of an elastic job until Kueue admits the new WorkloadSlice.[^apis-kueue-v1beta2-constants.go]
 See: [integration-plain-pod](integration-plain-pod.md), [topology-aware-scheduling](topology-aware-scheduling.md).
 
 ### WaitForPodsReady
@@ -567,6 +658,13 @@ See: [borrowing-and-lending](borrowing-and-lending.md).
 
 `lendingLimit` is the maximum amount of unused nominal quota that a ClusterQueue lets other members of the Cohort borrow.[^site-content-en-docs-concepts-cluster_queue.md]
 The rest of the nominal quota stays for the ClusterQueue only.
+See: [borrowing-and-lending](borrowing-and-lending.md).
+
+### Local quota
+
+The local quota of a ClusterQueue or a Cohort is the part of its quota that only its own subtree can use: `SubtreeQuota - lendingLimit`, or 0 when there is no `lendingLimit`.
+Usage above the local quota counts against the parent.
+Code: `localQuota` in `pkg/cache/scheduler/resource_node.go`.
 See: [borrowing-and-lending](borrowing-and-lending.md).
 
 ### Borrowing
@@ -644,7 +742,7 @@ Not the same as: the scale-down of an [elastic job](#elastic-job).
 ### Eviction
 
 Eviction removes the quota reservation from an admitted Workload and stops its job.
-Kueue sets the `Evicted` condition with a reason, for example `Preempted`, `PodsReadyTimeout`, `AdmissionCheck`, `ClusterQueueStopped` or `Deactivated`.[^apis-kueue-v1beta2-workload_types.go]
+Kueue sets the `Evicted` condition with a reason, for example `Preempted`, `PodsReadyTimeout`, `AdmissionCheck`, `ClusterQueueStopped`, `LocalQueueStopped`, `NodeFailures` or `Deactivated`.[^apis-kueue-v1beta2-workload_types.go]
 After most evictions, Kueue requeues the Workload.
 Not the same as: [preemption](#preemption), which is one reason for eviction.
 
@@ -686,6 +784,13 @@ The values are `Never`, `LowerPriority` and `Any`.
 Its `policy` is `Never` or `LowerPriority`, and `maxPriorityThreshold` caps the priority of the targets.
 See: [preemption](preemption.md).
 
+### Hierarchical advantage
+
+In hierarchical Cohorts, a preemptor has a hierarchical advantage when its request fits in the quota of its own ClusterQueue, or of a Cohort subtree on its path to the root, and the candidate is in a subtree above nominal quota.
+Classic preemption then gives the candidate the variant `HiearchicalReclaim` (spelled so in the code). The `borrowWithinCohort` limits do not apply to it.
+Code: `pkg/scheduler/preemption/classical/hierarchical_preemption.go`.
+See: [preemption](preemption.md).
+
 ### Classic preemption
 
 Classic preemption is the default preemption algorithm that uses the priority and the preemption policies of the ClusterQueue.
@@ -705,6 +810,7 @@ Not the same as: [partial admission](#partial-admission).
 A preemption gate stops a Workload from preempting other Workloads while the gate is `Closed`.
 `spec.preemptionGates` names the gates, and `status.preemptionGates` gives each position, `Open` or `Closed`.
 MultiKueue orchestrated preemption and Concurrent Admission use preemption gates.
+The MultiKueue gate is `kueue.x-k8s.io/multikueue` (`MultiKueuePreemptionGate`). The manager opens it on one worker copy at a time.
 Code: `kueue.PreemptionGate` in `apis/kueue/v1beta2/workload_types.go`.
 
 ### Requeuing limit
@@ -738,8 +844,10 @@ See: [workload-priority](workload-priority.md).
 
 A priority boost is a value that an external controller adds to the priority of a Workload.
 Code: `spec.priorityBoost` in `apis/kueue/v1beta2/workload_types.go`.
+Until v0.20, the boost was the `kueue.x-k8s.io/priority-boost` annotation. Since v0.21 (PR #19177), Kueue reads only the field.
 Feature gate: `PriorityBoost` (Alpha).
-See: [preemption-cost](preemption-cost.md).
+The experimental `kueue-priority-booster` controller in `cmd/experimental/` is one example of such a controller.
+See: [preemption-cost](preemption-cost.md), [experimental-tools](experimental-tools.md).
 
 ## Fair sharing
 
@@ -785,8 +893,10 @@ Code: `admissionFairSharing.usageHalfLifeTime` in `apis/config/v1beta2/configura
 ### Fair Sharing refill
 
 Fair Sharing refill takes the next Workload from the same ClusterQueue into the current cycle after an admission.
+This extra step of the cycle is the refill pass. A per-cycle budget limits how many Workloads it takes.
 A refilled Workload is admitted only when it fits without preemption.
 Feature gate: `FairSharingRefill` (Alpha).
+See: [fair-sharing](fair-sharing.md), [scheduler-internals](scheduler-internals.md).
 
 ## Advanced scheduling
 
@@ -808,6 +918,12 @@ A topology request tells TAS how to place a PodSet.
 The `kueue.x-k8s.io/podset-required-topology` annotation needs one domain at a level, `podset-preferred-topology` prefers it, and `podset-unconstrained-topology` sets no constraint.
 Code: `kueue.PodSetTopologyRequest` in `apis/kueue/v1beta2/workload_types.go`.
 
+### Implicit TAS
+
+If all flavors of a ClusterQueue are TAS flavors, a PodSet without a topology request uses TAS as if it were unconstrained.
+Code: `isTASImplied` in `pkg/scheduler/flavorassigner/tas_flavorassigner.go`.
+See: [topology-aware-scheduling](topology-aware-scheduling.md).
+
 ### PodSet slice
 
 A PodSet slice is a group of Pods in a PodSet that TAS places together in one domain.
@@ -817,6 +933,13 @@ The `kueue.x-k8s.io/podset-slice-size` and `podset-slice-required-topology` anno
 
 The topology assignment is the TAS result for a PodSet: the domains and the Pod count in each domain.
 Code: `kueue.TopologyAssignment` in `apis/kueue/v1beta2/workload_types.go`.
+
+### BestFit and LeastFreeCapacity
+
+These are the two domain orders of the TAS placement.
+BestFit packs a required or preferred PodSet into the fewest domains. LeastFreeCapacity puts an unconstrained PodSet in the most used domains first, so free domains stay whole.
+Feature gate: `TASProfileMixed` (GA in 0.21) selects the order from the request.
+See: [topology-aware-scheduling](topology-aware-scheduling.md).
 
 ### Topology ungater
 
@@ -844,6 +967,12 @@ Kueue counts quota for DRA devices and maps device classes to resource names wit
 Feature gate: `KueueDRAIntegration` (Beta).
 Code: `pkg/dra/`.
 See: [dra](dra.md).
+
+### excludeDeviceClassNames
+
+`resources.excludeDeviceClassNames` in the configuration lists DeviceClasses that Kueue does not charge quota for. A listed class must not appear in `deviceClassMappings`.
+Feature gate: `KueueDRAExcludeDeviceClasses` (Alpha).
+See: [dra](dra.md), [configuration-api](configuration-api.md).
 
 ### MultiKueue
 
@@ -916,7 +1045,9 @@ See: [concurrent-admission](concurrent-admission.md).
 
 A Parent Workload is the original Workload of a job under Concurrent Admission.
 Kueue does not queue the Parent; it queues the Variants.
-Variants refer to the Parent with the `kueue.x-k8s.io/concurrent-admission-parent` label.[^pkg-controller-constants-constants.go]
+Kueue marks the Parent with the label `kueue.x-k8s.io/concurrent-admission-parent: "true"` (the Concurrent Admission parent label).[^pkg-controller-constants-constants.go]
+Job authors cannot copy this label to a Workload: it is in the list of non-inheritable labels.
+See: [concurrent-admission](concurrent-admission.md).
 
 ### Variant Workload
 
@@ -932,19 +1063,45 @@ Kueue writes the result to `status.effectiveQuotas`.
 Feature gate: `DynamicQuotaOrchestration` (Alpha).
 See: [dynamic-quota-orchestration](dynamic-quota-orchestration.md).
 
+### EffectiveQuotaActive
+
+`EffectiveQuotaActive` is a ClusterQueue and Cohort condition. It is `True` while Kueue uses `status.effectiveQuotas` in place of `spec.resourceGroups`.
+Feature gate: `DynamicQuotaOrchestration` (Alpha).
+Code: `kueue.EffectiveQuotaActive` in `apis/kueue/v1beta2/clusterqueue_types.go`.
+See: [dynamic-quota-orchestration](dynamic-quota-orchestration.md).
+
 ### Workload-Aware Scheduling
 
 Workload-Aware Scheduling (WAS) is a Kubernetes effort that makes kube-scheduler schedule groups of Pods as one unit.
 The Kueue roadmap lists integration with WAS in kube-scheduler.[^README.md]
-Kueue uses the `scheduler-library` for this work; the PR label is `area/was`.
-See: [scheduler library integration](#scheduler-library-integration).
+In Kueue, WAS is the work that embeds `sigs.k8s.io/scheduler-library` to simulate kube-scheduler placement for TAS Workloads during quota reservation.
+It is not an AdmissionCheck. The PR label is `area/was`.
+Feature gates: `SchedulerLibraryIntegration` (Alpha) and `SchedulerLibraryDeepIntegration` (Alpha).
+Not the same as: [AdmissionCheck](#admissioncheck).
+See: [workload-aware-scheduling](workload-aware-scheduling.md), [scheduler library integration](#scheduler-library-integration).
 
 ### Scheduler library integration
 
-The scheduler library integration lets Kueue use the `sigs.k8s.io/scheduler-library` to check Pod placement like kube-scheduler.
-`SchedulerLibraryIntegration` (Alpha) uses it only as a feasibility check.
-`SchedulerLibraryDeepIntegration` (Alpha) lets it plan placement and preemption.
-Code: `pkg/cache/scheduler/was/`.
+The scheduler library integration lets Kueue use `sigs.k8s.io/scheduler-library` to check Pod placement like kube-scheduler.
+`SchedulerLibraryIntegration` (Alpha) needs `TopologyAwareScheduling`. It uses the library only to check if a Pod can run on a node (the shallow integration).
+`SchedulerLibraryDeepIntegration` (Alpha) lets a ClusterQueue select the deep planner, which plans Pod placement and preemption with the library `ScheduleWorkload()`.
+Code: `pkg/cache/scheduler/was/`, `pkg/cache/scheduler/simulator/`, `pkg/scheduler/assignment/`.
+See: [workload-aware-scheduling](workload-aware-scheduling.md).
+
+### Scheduling simulator
+
+The scheduling simulator is an in-memory copy of the nodes and Pods on which the scheduler-library runs kube-scheduler plugins.
+Kueue makes one at each scheduling cycle when `SchedulerLibraryIntegration` is on, and every change in it is reverted.[^pkg-cache-scheduler-was-simulator_factory.go]
+Code: `simulator.SchedulerSimulator` in `pkg/cache/scheduler/simulator/interface.go`; `wasSimulator` in `pkg/cache/scheduler/was/`.
+Not the same as: the [snapshot](#snapshot) of the scheduler cache.
+See: [workload-aware-scheduling](workload-aware-scheduling.md).
+
+### Virtual Pod
+
+A virtual Pod is a Pod object that exists only in the scheduling simulator.
+Kueue makes virtual Pods from the TAS assignment of a Workload that holds quota, so the simulator sees its capacity before the real Pods run.[^pkg-cache-scheduler-was-virtual_pods.go]
+The deep planner also makes candidate virtual Pods for the Workload that it tries to place, and in-memory PodGroups for its gangs.
+Code: `was.VirtualPodsForWorkload` in `pkg/cache/scheduler/was/virtual_pods.go`.
 
 ### Failure recovery
 
@@ -983,6 +1140,7 @@ Code: `pkg/controller/jobframework/interface.go`.
 
 `ComposableJob` is the interface for a job that is made of several objects, such as a Pod group.
 Code: `jobframework.ComposableJob` in `pkg/controller/jobframework/interface.go`.
+See: [job-framework-interface](job-framework-interface.md), [pod-group](pod-group.md).
 
 ### JobReconciler
 
@@ -994,6 +1152,12 @@ Code: `jobframework.JobReconciler` in `pkg/controller/jobframework/reconciler.go
 `IntegrationCallbacks` is the set of functions that an integration registers: the reconciler, the webhook, the GVK and others.
 Code: `jobframework.IntegrationCallbacks` in `pkg/controller/jobframework/integrationmanager.go`.
 
+### Implicitly enabled framework
+
+An implicitly enabled framework is an integration that Kueue turns on because another enabled integration needs it. For example, Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet enable `pod`.
+Code: `IntegrationCallbacks.ImplicitlyEnabledFrameworkNames` in `pkg/controller/jobframework/integrationmanager.go`.
+See: [job-framework-interface](job-framework-interface.md).
+
 ### Plain Pod integration
 
 The plain Pod integration manages Pods that have no other managed owner.
@@ -1004,13 +1168,49 @@ See: [integration-plain-pod](integration-plain-pod.md).
 
 A Pod group is a set of plain Pods that Kueue admits as one Workload.
 The Pods share the `kueue.x-k8s.io/pod-group-name` label and the `kueue.x-k8s.io/pod-group-total-count` annotation.
-See: [integration-plain-pod](integration-plain-pod.md).
+See: [pod-group](pod-group.md), [integration-plain-pod](integration-plain-pod.md).
+
+### Role hash
+
+The `kueue.x-k8s.io/role-hash` annotation names the PodSet of a Pod in a Pod group. If it is missing, the Pod webhook writes a hash of the Pod scheduling shape.
+Code: `RoleHashAnnotation` in `pkg/controller/jobs/pod/constants/constants.go`.
+See: [pod-group](pod-group.md).
+
+### Pod group fast admission
+
+With `kueue.x-k8s.io/pod-group-fast-admission: "true"`, Kueue builds the group Workload before all Pods exist. The Workload has one PodSet with the total count.
+See: [pod-group](pod-group.md), [integration-statefulset](integration-statefulset.md).
+
+### Serving pod group
+
+A serving pod group has `kueue.x-k8s.io/pod-group-serving: "true"`. It never finishes, and Kueue removes the finalizers of its terminated Pods on eviction.
+StatefulSet and LeaderWorkerSet groups are serving groups.
+See: [pod-group](pod-group.md).
+
+### pod-suspending-parent
+
+The Pod annotation `kueue.x-k8s.io/pod-suspending-parent` tells that a parent object (StatefulSet, LeaderWorkerSet or Deployment) manages the Pod. The Pod webhook gates the Pod but does not add the Kueue finalizer.
+Code: `SuspendedByParentAnnotation` in `pkg/controller/jobs/pod/constants/constants.go`.
+See: [pod-group](pod-group.md), [labels-and-annotations](labels-and-annotations.md).
+
+### is-group-workload
+
+Kueue sets the Workload annotation `kueue.x-k8s.io/is-group-workload: "true"` when it creates a Pod group Workload. The Pod controller adopts an existing Workload only if it has this marker (`PodIntegrationValidateGroupOwner`, Beta).
+Code: `NewGroupWorkload` in `pkg/controller/jobs/pod/pod_controller.go`.
+See: [pod-group](pod-group.md), [security](security.md).
 
 ### Serving workload
 
 A serving workload is a long-running application, such as a Deployment, StatefulSet or LeaderWorkerSet.
 Kueue manages its Pods through Pod groups, and the Workload stays admitted while the application runs.
 See: [integration-statefulset](integration-statefulset.md), [integration-leaderworkerset](integration-leaderworkerset.md).
+
+### DisaggregatedSet
+
+DisaggregatedSet is a LeaderWorkerSet API kind that runs several LeaderWorkerSets (roles), for example `prefill` and `decode`, as one unit for LLM inference. Kueue admits and preempts each slice as one Workload, and the integration enables `pod`.
+Framework: `disaggregatedset.x-k8s.io/disaggregatedset`. Feature gate: `DisaggregatedSetIntegration` (Alpha, v0.21).
+Code: `pkg/controller/jobs/disaggregatedset/`.
+See: [integrations](integrations.md), [kep-index](kep-index.md) (KEP-11952).
 
 ### External framework
 
@@ -1058,13 +1258,26 @@ Feature gate: `AnnotationKeysToCopy` (Beta) for annotations.
 The Kueue manager is the `kueue-controller-manager` Deployment in the `kueue-system` namespace.
 It runs the controllers, the scheduler, the webhooks and, when enabled, the visibility server.
 Code: `cmd/kueue/`.
-See: [architecture](architecture.md).
+See: [architecture](architecture.md), [controller-manager](controller-manager.md), [deployment](deployment.md).
+
+### RoleTracker
+
+The RoleTracker keeps the high-availability role of a manager replica: `leader`, `follower` or `standalone`. Metrics and logs use it.
+Code: `roletracker.RoleTracker` in `pkg/util/roletracker/tracker.go`.
+See: [controller-manager](controller-manager.md), [metrics](metrics.md).
 
 ### Configuration
 
 The Kueue configuration is the `Configuration` object that the manager reads at start.
 It holds the integrations, WaitForPodsReady, Fair Sharing, resources, MultiKueue and feature gates.
 Code: `apis/config/v1beta2/configuration_types.go`.
+See: [configuration-api](configuration-api.md).
+
+### Internal certificate management
+
+With `internalCertManagement.enable: true` (the default), Kueue makes and self-signs the certificates of the webhooks, the metrics endpoint and the visibility endpoint. When it is off, a third party, for example cert-manager, must give them.
+Code: `InternalCertManagement` in `apis/config/v1beta2/configuration_types.go`.
+See: [configuration-api](configuration-api.md), [deployment](deployment.md).
 
 ### Feature gate
 
@@ -1094,6 +1307,16 @@ Kueue exports Prometheus metrics with the prefix `kueue_`, for ClusterQueues, Lo
 Feature gate: `LocalQueueMetrics` (Beta) for the LocalQueue metrics.
 See: [metrics](metrics.md).
 
+### replica_role label
+
+All Kueue metrics except `kueue_feature_enabled` and `kueue_build_info` have the `replica_role` label: `leader`, `follower` or `standalone`.
+See: [metrics](metrics.md).
+
+### underlying_cause label
+
+The `underlying_cause` metric label gives a finer cause next to `reason`. On eviction metrics, it is the detail of the eviction reason. On `kueue_unadmitted_workloads`, it is the `QuotaReserved=False` reason.
+See: [metrics](metrics.md), [unadmitted-workloads-observability](unadmitted-workloads-observability.md).
+
 ### Visibility API
 
 The Visibility API shows the pending Workloads of a ClusterQueue or LocalQueue, in queue order.
@@ -1119,6 +1342,30 @@ See: [kueuectl](kueuectl.md).
 The importer is a tool that brings running Pods under Kueue management.
 Code: `cmd/importer/`.
 See: [importer](importer.md).
+
+### Experimental integrations
+
+The experimental integrations are controllers in `cmd/experimental/` that are not part of the Kueue binary, for example `kueue-populator` and `kueue-priority-booster`.[^cmd-experimental-README.md]
+Kueue releases do not include their images, and the project does not promise long-term support for them.
+`kueue-populator` creates a LocalQueue in each namespace that the `namespaceSelector` of a ClusterQueue selects.
+See: [experimental-tools](experimental-tools.md).
+
+### kueue-populator
+
+`kueue-populator` is an experimental controller that creates a LocalQueue in each namespace that the `namespaceSelector` of a ClusterQueue selects.
+Code: `cmd/experimental/kueue-populator/`.
+See: [experimental-tools](experimental-tools.md).
+
+### kueue-priority-booster
+
+`kueue-priority-booster` is an experimental controller that sets `spec.priorityBoost` on Workloads, for example for time sharing.
+Code: `cmd/experimental/kueue-priority-booster/`.
+See: [experimental-tools](experimental-tools.md), [preemption-cost](preemption-cost.md).
+
+### Agent skills
+
+The Kueue repository keeps skills for AI coding agents in `cmd/experimental/skills/`, for example `reviewer`, `kep-writing` and `kueue-flake-debugger`. The root `AGENTS.md` gives the agent instructions.
+See: [experimental-tools](experimental-tools.md).
 
 ### Scheduling stats
 
@@ -1215,14 +1462,26 @@ See: [review-practices](review-practices.md#the-approval-process).
 A KEP (Kubernetes Enhancement Proposal) is a design document for a new feature or an API change.
 Kueue keeps its KEPs in `keps/<issue number>-<name>/`, with a `README.md` and a `kep.yaml`.
 Take API changes and new mechanisms through a KEP first.
-See: [code-quality](code-quality.md).
+See: [code-quality](code-quality.md), [kep-index](kep-index.md).
 
 ### Unit, integration and e2e tests
 
 Unit tests are `_test.go` files next to the code.
 Integration tests in `test/integration/` run the controllers against an `envtest` API server, without nodes.
 E2E tests in `test/e2e/` run Kueue in `kind` clusters.
-See: [testing](testing.md), [testing-integration](testing-integration.md), [testing-e2e](testing-e2e.md).
+See: [testing](testing.md), [testing-integration](testing-integration.md), [testing-e2e](testing-e2e.md), [build-system](build-system.md).
+
+### envtest
+
+envtest is the controller-runtime test environment that starts a real `kube-apiserver` and `etcd`, without nodes. The integration tests use it, and `setup-envtest` downloads its binaries.
+See: [testing-integration](testing-integration.md).
+
+### E2E_MODE and the e2e suites
+
+`E2E_MODE` sets the life cycle of the kind clusters in an e2e run: `ci` (the default) creates and deletes them, and `dev` reuses and keeps them.
+The suites are in `test/e2e/`: `singlecluster`, `multikueue`, `certmanager`, `dra`, `kueueviz`, `networkpolicy`, `sequential` and `config`.
+Code: `hack/testing/e2e-common.sh`.
+See: [testing-e2e](testing-e2e.md).
 
 ### Flake
 
@@ -1272,16 +1531,24 @@ See: [testing](testing.md).
 [^site-content-en-docs-concepts-concurrent_admission.md]: [Concurrent Admission](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/site/content/en/docs/concepts/concurrent_admission.md)
 [^site-content-en-docs-concepts-dynamic_quota_orchestration.md]: [Dynamic Quota Orchestration](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/site/content/en/docs/concepts/dynamic_quota_orchestration.md)
 [^site-content-en-docs-concepts-multikueue.md]: [MultiKueue](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/site/content/en/docs/concepts/multikueue.md)
-[^apis-kueue-v1beta2-workload_types.go]: [workload_types.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/kueue/v1beta2/workload_types.go)
-[^apis-kueue-v1beta2-clusterqueue_types.go]: [clusterqueue_types.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/kueue/v1beta2/clusterqueue_types.go)
-[^apis-kueue-v1beta2-admissioncheck_types.go]: [admissioncheck_types.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/kueue/v1beta2/admissioncheck_types.go)
-[^apis-config-v1beta2-configuration_types.go]: [configuration_types.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/apis/config/v1beta2/configuration_types.go)
-[^pkg-features-kube_features.go]: [kube_features.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/features/kube_features.go)
-[^pkg-workload-workload.go]: [workload.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/workload/workload.go)
-[^pkg-workloadslicing-workloadslicing.go]: [workloadslicing.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/workloadslicing/workloadslicing.go)
-[^pkg-controller-jobframework-interface.go]: [interface.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/controller/jobframework/interface.go)
-[^pkg-constants-constants.go]: [pkg/constants/constants.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/constants/constants.go)
-[^pkg-controller-constants-constants.go]: [pkg/controller/constants/constants.go](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/pkg/controller/constants/constants.go)
+[^apis-kueue-v1beta2-workload_types.go]: [workload_types.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [clusterqueue_types.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go)
+[^apis-kueue-v1beta2-admissioncheck_types.go]: [admissioncheck_types.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/admissioncheck_types.go)
+[^apis-config-v1beta2-configuration_types.go]: [configuration_types.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go)
+[^pkg-features-kube_features.go]: [kube_features.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^pkg-workload-workload.go]: [workload.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go)
+[^pkg-workloadslicing-workloadslicing.go]: [workloadslicing.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go)
+[^pkg-controller-jobframework-interface.go]: [interface.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/interface.go)
+[^pkg-constants-constants.go]: [pkg/constants/constants.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/constants/constants.go)
+[^pkg-controller-constants-constants.go]: [pkg/controller/constants/constants.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go)
 [^.github-PULL_REQUEST_TEMPLATE.md]: [PR template](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/.github/PULL_REQUEST_TEMPLATE.md)
 [^OWNERS]: [OWNERS](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/OWNERS)
+[^apis-kueue-v1beta2-constants.go]: [apis/kueue/v1beta2/constants.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go)
+[^pkg-scheduler-flavorassigner-assignment.go]: [assignment.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/assignment.go)
+[^pkg-scheduler-assignment-plannerfactory-planner_factory.go]: [planner_factory.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/plannerfactory/planner_factory.go)
+[^pkg-cache-scheduler-was-simulator_factory.go]: [simulator_factory.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/simulator_factory.go)
+[^pkg-cache-scheduler-was-virtual_pods.go]: [virtual_pods.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_pods.go)
+[^pkg-scheduler-preemption-preemption_oracle.go]: [preemption_oracle.go](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption_oracle.go)
+[^cmd-experimental-README.md]: [cmd/experimental/README.md](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/experimental/README.md)
+[^pr-15412]: [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412)
 [^README.md]: [Kueue README](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/README.md)

@@ -17,10 +17,36 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
   - id: pr-18600
     resource: https://github.com/kubernetes-sigs/kueue/pull/18600
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-controller-jobs-appwrapper-appwrapper_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go
+  - id: go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 ---
 
 # Integration: AppWrapper
+
+## Code map
+
+The table lists the code that implements this integration.[^pkg-controller-jobs-appwrapper-appwrapper_controller.go]
+
+All links are at commit `272f3f31`.
+
+| Item | Code |
+| :--- | :--- |
+| Package | `pkg/controller/jobs/appwrapper` (framework `workload.codeflare.dev/appwrapper`) |
+| Feature gate | None for the integration. |
+| Interfaces | `GenericJob`, `JobWithManagedBy` ([`appwrapper_controller.go:99`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L99)) |
+| PodSets | One PodSet for each PodSet of each component, in component order ([`PodSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L126)). The name is `<appwrapper-name>-<index>`. The count comes from the AppWrapper PodSet `replicas`. TAS reads the Pod index label, subgroup index label and subgroup count from AppWrapper PodSet annotations. |
+| Suspend | `spec.suspend: true` ([`appwrapper_controller.go:118`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L118)). |
+| Resume | [`RunWithPodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L201) stores the PodSetInfos in `spec.components[].podSetInfos`. It does not change the component templates. With TAS on, it defaults the Pod index offset for grouped PyTorchJob and JobSet components. Then it sets `suspend: false`. |
+| Restore | [`RestorePodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L274) clears the stored PodSetInfos. |
+| Finished | Phase `Succeeded`, or phase `Failed` after the resources are deleted (`ResourcesDeployed` not `True`) ([`appwrapper_controller.go:278`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L278)). |
+| PodsReady | The AppWrapper `PodsReady` condition ([`appwrapper_controller.go:293`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L293)). |
+| IsActive | The AppWrapper `QuotaReserved` condition ([`appwrapper_controller.go:114`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L114)). |
+| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_multikueue_adapter.go#L42). `spec.managedBy` is defaulted when the `MultiKueue` gate is on ([`appwrapper_controller.go:297`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L297)). |
+| Elastic | Not supported. |
+| Dependency | `github.com/project-codeflare/appwrapper` v1.2.3 in `go.mod`. |
 
 ## What it's for
 
@@ -31,7 +57,7 @@ If you want to run an arbitrary workload through Kueue but the underlying CRD do
 ## Lifecycle
 
 - AppWrapper suspended until Kueue admits.
-- On admission, AppWrapper materializes its components.
+- On admission, Kueue writes the PodSetInfos (node selectors, tolerations, labels, annotations) into `spec.components[].podSetInfos` and sets `suspend: false`. The AppWrapper controller then creates the components and applies the PodSetInfos to them[^pkg-controller-jobs-appwrapper-appwrapper_controller.go].
 - On Workload eviction, components are torn down.
 
 ## MultiKueue
@@ -40,7 +66,7 @@ If you want to run an arbitrary workload through Kueue but the underlying CRD do
 
 ## TAS
 
-AppWrapper + TAS ([issue #4495](https://github.com/kubernetes-sigs/kueue/issues/4495) — Flaky test: TopologyAwareScheduling for AppWrapper when Creating an AppWrapper Should place pods) is supported but shares topology assignment through the inner components.
+AppWrapper + TAS ([issue #4495](https://github.com/kubernetes-sigs/kueue/issues/4495) — Flaky test: TopologyAwareScheduling for AppWrapper when Creating an AppWrapper Should place pods) is supported. Annotations on each AppWrapper PodSet give the Pod index label, the subgroup index label and the subgroup count for TAS[^pkg-controller-jobs-appwrapper-appwrapper_controller.go].
 
 ## Value validation quirk
 
@@ -52,7 +78,7 @@ AppWrapper + TAS ([issue #4495](https://github.com/kubernetes-sigs/kueue/issues/
 
 ## AppWrapper version pin
 
-Kueue v0.18.0 ships against **AppWrapper v1.2.1** ([PR #10898](https://github.com/kubernetes-sigs/kueue/pull/10898)). v1.2.1 is a dependency-only patch over v1.2.0: bumps `go.opentelemetry.io/otel/sdk` to 1.43.0, `google.golang.org/grpc` to 1.79.3, and the Go toolchain to 1.26. No behavior change in the integration itself.
+Kueue v0.18.0 ships against **AppWrapper v1.2.1** ([PR #10898](https://github.com/kubernetes-sigs/kueue/pull/10898)). v1.2.1 is a dependency-only patch over v1.2.0: bumps `go.opentelemetry.io/otel/sdk` to 1.43.0, `google.golang.org/grpc` to 1.79.3, and the Go toolchain to 1.26. No behavior change in the integration itself. At commit `272f3f31`, `go.mod` has **v1.2.3**[^go.mod].
 
 ## Queue-name changes are validated on update
 
@@ -70,3 +96,5 @@ AppWrapper stores PodSetInfos in `spec.components[].podSetInfos` instead of merg
 
 [^pr-16973]: [PR #16973](https://github.com/kubernetes-sigs/kueue/pull/16973)
 [^pr-18600]: [PR #18600](https://github.com/kubernetes-sigs/kueue/pull/18600)
+[^pkg-controller-jobs-appwrapper-appwrapper_controller.go]: [`pkg/controller/jobs/appwrapper/appwrapper_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go)
+[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod)

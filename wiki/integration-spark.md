@@ -5,11 +5,11 @@ description: Kueue integrates with the Kubeflow Spark Operator v2 to gate SparkA
 tags: [integrations]
 sources:
   - id: pkg-controller-jobs-sparkapplication-sparkapplication_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go
   - id: pkg-controller-jobs-sparkapplication-sparkapplication_podset.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go
   - id: pkg-controller-jobs-sparkapplication-sparkapplication_webhook.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go
   - id: pr-16364
     resource: https://github.com/kubernetes-sigs/kueue/pull/16364
   - id: issue-16363
@@ -72,12 +72,35 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20214
   - id: issue-18107
     resource: https://github.com/kubernetes-sigs/kueue/issues/18107
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T19:27:22Z" }
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 ---
 
 # Integration: SparkApplication
 
 > **Stage: Alpha** — Feature gate `SparkApplicationIntegration`, disabled by default.
+
+## Code map
+
+The table lists the code that implements this integration.[^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go][^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go]
+
+All links are at commit `272f3f31`.
+
+| Item | Code |
+| :--- | :--- |
+| Package | `pkg/controller/jobs/sparkapplication` (framework `sparkoperator.k8s.io/sparkapplication`) |
+| Feature gate | `SparkApplicationIntegration` (Alpha, off, 0.17). Without it, setup fails with an error ([`CanSupportIntegration`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L787)). Elastic applications also need `ElasticJobsViaWorkloadSlicesForSparkApplication` (Alpha, off, 0.21). |
+| Interfaces | `GenericJob`, `ElasticWorkloadNameProvider`, `JobWithCustomAnnotations`, `JobWithPartialPreemption`, `JobWithCustomEquivalenceOptions`, `JobWithManagedBy` ([`sparkapplication_controller.go:139`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L139)) |
+| PodSets | PodSet `driver` (count 1) and PodSet `executor` ([`PodSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L218)). The executor count is [`numExecutors`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L573): `spec.executor.instances`, else `spark.executor.instances` from `spec.sparkConf`, else 0 ([`sparkapplication_podset.go:59`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go#L59)). For an elastic application with dynamic allocation, the count follows the executor Pods. |
+| Suspend | `spec.suspend: true` ([`sparkapplication_controller.go:186`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L186)). |
+| Resume | [`RunWithPodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L282) sets `suspend: false` and merges the PodSetInfos into the driver and executor templates. |
+| Restore | [`RestorePodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L359) |
+| Finished | `COMPLETED` (success) or `FAILED` ([`sparkapplication_controller.go:450`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L450)). |
+| PodsReady | [`PodsReady`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L460): the driver runs and enough executor Pods of the current submission are running and ready. |
+| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_multikueue_adapter.go#L42). The webhook rejects an elastic SparkApplication that MultiKueue manages, because MultiKueue does not sync the executor count. |
+| Elastic | WorkloadSlices with `ElasticJobsViaWorkloadSlices`, `ElasticJobsViaWorkloadSlicesForSparkApplication` (Alpha, off) and the `kueue.x-k8s.io/elastic-job: "true"` annotation. Shipped in v0.21.0. Partial preemption (`PartialPreemption`, Alpha) is for the executor PodSet only. |
+| Dependency | `github.com/kubeflow/spark-operator/v2` (a v2.6.0 pre-release) in `go.mod`. |
 
 ## What is SparkApplication?
 
@@ -88,15 +111,15 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T19:27:22Z" }
 | PodSet name | Count | Description |
 |---|---|---|
 | `driver` | 1 | The Spark driver pod |
-| `executor` | `spec.executor.instances` (unset counts as 0) | Executor pods |
+| `executor` | `spec.executor.instances`, else `spark.executor.instances` in `spec.sparkConf`, else 0 | Executor pods |
 
-Kueue reads resource requests (CPU, memory, GPU, etc.) from `spec.driver` and `spec.executor` fields, mapping them into the `kueue.PodSet` format.[^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go]
+Kueue reads resource requests (CPU, memory, GPU, etc.) from `spec.driver` and `spec.executor` fields, mapping them into the `kueue.PodSet` format.[^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go] **Correction (2026-12-09)**: the table said that the executor count reads only `spec.executor.instances`. Since pr-18773 it also reads `spec.sparkConf`.
 
 The order is fixed: the driver is PodSet 0 and the executor is PodSet 1. The constants are `driverPodSetIndex`, `executorPodSetIndex` and `podSetsCount = 2`. `RunWithPodSetsInfo` returns `BadPodSetsInfoLenError` when it gets a number of PodSetInfos other than 2. With a wrong count, `RestorePodSetsInfo` logs at V(2) and returns `false`. [PR #17382](https://github.com/kubernetes-sigs/kueue/pull/17382) (release-0.20: pr-17787) only replaced the hard-coded indexes with these constants. Behaviour did not change[^pr-17382][^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go].
 
 ## Suspend / resume
 
-Kueue suspends a SparkApplication by setting `spec.suspend = true`. Dynamic allocation is rejected by the webhook **unless the job is an elastic job**: "a kueue managed job can use dynamicAllocation only when the ElasticJobsViaWorkloadSlices feature gate is on and the job is an elastic job". With dynamic allocation enabled, `PodsReady` expects `dynamicAllocation.minExecutors` running executors instead of `instances`; this is the v0.20.0 fix #14505[^pkg-controller-jobs-sparkapplication-sparkapplication_webhook.go][^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go][^CHANGELOG-CHANGELOG-0.20.md]. **Correction (2026-10-21)**: this page said dynamic allocation is always rejected. Elastic SparkApplication support beyond this is still open (issue-16806, issue-12944).
+Kueue suspends a SparkApplication by setting `spec.suspend = true`. Dynamic allocation is rejected by the webhook **unless the job is an elastic job**: "a kueue managed job can use dynamicAllocation only when the ElasticJobsViaWorkloadSlices feature gate is on and the job is an elastic job". With dynamic allocation enabled, `PodsReady` expects `dynamicAllocation.minExecutors` running executors instead of `instances`; this is the v0.20.0 fix #14505[^pkg-controller-jobs-sparkapplication-sparkapplication_webhook.go][^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go][^CHANGELOG-CHANGELOG-0.20.md]. **Correction (2026-10-21)**: this page said dynamic allocation is always rejected. Elastic SparkApplication support shipped later, in v0.21.0, see [Elastic SparkApplication (v0.21.0)](#elastic-sparkapplication-v0210).
 
 ## MultiKueue support
 
@@ -143,9 +166,9 @@ On admission, Kueue injects the ResourceFlavor's node selector and tolerations i
 
 With `spec.executor.instances` unset, the executor PodSet count is 0. On stop, `RestorePodSetsInfo` wrote `instances: 0` back together with `suspend: true`. The SparkApplication CRD requires `instances >= 1`, so the API server rejected the **whole** patch. The job could not be suspended after eviction or deactivation, and the reconciler retried forever. A restored count of 0 is now written as an unset field (#15610; shipped in **v0.20.2** via [PR #16968](https://github.com/kubernetes-sigs/kueue/pull/16968) and **v0.19.9** via [PR #16967](https://github.com/kubernetes-sigs/kueue/pull/16967), per raw/kueue/CHANGELOG/CHANGELOG-0.20.md and CHANGELOG-0.19.md)[^pr-16967][^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go].
 
-## Elastic SparkApplication (main, not in a release as of v0.20)
+## Elastic SparkApplication (v0.21.0)
 
-Elastic SparkApplication support (#17127, KEP-77) is on main only[^pr-18569]. Pieces that shipped after the base support:
+Elastic SparkApplication support (#17127, KEP-77) shipped in **v0.21.0**. It needs the `ElasticJobsViaWorkloadSlices` gate, the Alpha gate `ElasticJobsViaWorkloadSlicesForSparkApplication` (off by default), and the annotation `kueue.x-k8s.io/elastic-job: "true"`. The webhook checks the Spark gate on create only. The webhook rejects an elastic SparkApplication that MultiKueue manages[^CHANGELOG-CHANGELOG-0.21.md][^pkg-controller-jobs-sparkapplication-sparkapplication_webhook.go]. **Correction (2026-12-09)**: this section said that the support is on main only. Pieces that shipped after the base support:
 
 - **sparkConf is honoured (pr-18773).** `spark.executor.instances` and `spark.dynamicAllocation.{enabled,minExecutors,initialExecutors,maxExecutors}` are resolved with the Spark Operator's precedence: a typed field wins when the operator passes it, otherwise `spec.sparkConf` applies. Values ignore case and surrounding whitespace; keys are case-sensitive. The resolver `dynamicAllocation()` (in `sparkapplication_podset.go`) feeds `numInitialExecutors`, `numExecutors` (initial count, ramp-up, min/max clamp), the partial scale-up `minCount` and the PodsReady expected count. This closed a quota leak: an executor count set only in `spark.executor.instances` was sized as 0 executors. Elastic SparkApplications may enable dynamic allocation in `sparkConf`. `RestorePodSetsInfo` restores the executor count only when `spec.executor.instances` is set (Kueue never changes that field at start), and reports a restored count as a change[^pr-18773][^issue-18716].
 - **PodsReady counts ready executor Pods (pr-18547).** It no longer reads `status.executorState`: the Spark Operator stops tracking executors once the ID passes `--max-tracked-executor-per-app` (default 1000; Spark never reuses IDs), so a healthy long-running or dynamic-allocation application was evicted with `PodsReadyTimeout`; also COMPLETED entries were never removed and counted as ready. `PodsReady` now counts executor Pods of the **current submission** that are running, ready and not being deleted; the expected count is unchanged. The reconciler watches executor Pods of every SparkApplication (phase, readiness, deletion)[^pr-18547].
@@ -156,7 +179,7 @@ Elastic SparkApplication support (#17127, KEP-77) is on main only[^pr-18569]. Pi
 - **Topology (pr-18569).** With `ElasticJobsViaWorkloadSlicesWithTAS`, required/preferred topology on the driver or executor is rejected at creation (only unconstrained is supported) using the shared `jobframework.ValidateElasticJobTopologyRequest`; create-only, read from the merged driver/executor Pod metadata[^pr-18569][^issue-18566].
 
 - **First slice is all-or-nothing (pr-19250, fixes issue-19226; needs pr-19249).** `PodSets` used `minExecutors` as the executor `minCount` on every slice, so with the `partial` strategy the first slice could be admitted partially: Kueue created a scale-up probe and selected it as the active slice, the SparkApplication was never unsuspended, and the admitted slice held quota. The executor `minCount` is now the **initial executor count** (as batch/Job `podsCount()` and Ray `effectiveWorkerCount` do), and later scale-up slices copy that floor. With dynamic allocation the driver may shrink idle executors below the floor while a probe is pending; that path works because the pending slice's `minCount` now follows scale-down (see [elastic-jobs](elastic-jobs.md)).
-- **Partial preemption (Alpha, `PartialPreemption`, pr-19078, KEP-975; not released as of this snapshot).** The executor PodSet floor (`MinRetainedCount`) comes from the executor template annotation `kueue.x-k8s.io/podset-partial-preemption-min-retained-count`. `PodsToReclaim` evicts only executors, youngest first by `creationTimestamp`, skipping gated, terminating and terminated Pods; replacements stay gated and the app regrows through a scale-up slice. `PodsReady` caps the expected executor count at `retainedCount`. The webhook rejects it on a non-elastic app and validates the annotation. Kueue does not set Spark decommission confs. Known race noted in the PR: Spark can lower the Workload spec count before the ungater lowers the admitted count, leaving `podSetAssignments[executor].count`/`resourceUsage` stale while quota accounting stays correct. RayCluster, RayJob and RayService got the same per-worker-group annotation (never on the head group or multi-host groups, which the webhooks reject) in pr-19224; eviction order is not-yet-scheduled, lowest `pod-deletion-cost`, newest (`jobframework.PodsAboveTargets`). Two follow-up fixes (Alpha): with Fair Sharing, whole-eviction targets are searched with their own copy of the candidates (pr-19254); a shrunk Workload may grow back through partial scale-up because the scheduler no longer prechecks the copied minimum (pr-19259).
+- **Partial preemption (Alpha, `PartialPreemption`, pr-19078, KEP-975; merged in the v0.21 milestone; the v0.21.0 changelog lists partial preemption only in general, #14590).** The executor PodSet floor (`MinRetainedCount`) comes from the executor template annotation `kueue.x-k8s.io/podset-partial-preemption-min-retained-count`. `PodsToReclaim` evicts only executors, youngest first by `creationTimestamp`, skipping gated, terminating and terminated Pods; replacements stay gated and the app regrows through a scale-up slice. `PodsReady` caps the expected executor count at `retainedCount`. The webhook rejects it on a non-elastic app and validates the annotation. Kueue does not set Spark decommission confs. Known race noted in the PR: Spark can lower the Workload spec count before the ungater lowers the admitted count, leaving `podSetAssignments[executor].count`/`resourceUsage` stale while quota accounting stays correct. RayCluster, RayJob and RayService got the same per-worker-group annotation (never on the head group or multi-host groups, which the webhooks reject) in pr-19224; eviction order is not-yet-scheduled, lowest `pod-deletion-cost`, newest (`jobframework.PodsAboveTargets`). Two follow-up fixes (Alpha): with Fair Sharing, whole-eviction targets are searched with their own copy of the candidates (pr-19254); a shrunk Workload may grow back through partial scale-up because the scheduler no longer prechecks the copied minimum (pr-19259).
 
 ## `ValidateRayAndSparkJobUpdates` is GA (pr-18038)
 
@@ -174,6 +197,12 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 
 `PodsReady` used to rely on the operator's `status.executorState`. Applications whose executors the Spark Operator no longer tracks there were evicted although running, and completed executors were counted as ready. Kueue now counts executor Pods that are running and ready. Pick: pr-20460 (release-0.20)[^pr-20460].
 
+## Old section names
+
+### Elastic SparkApplication (main, not in a release as of v0.20)
+
+This section is now [Elastic SparkApplication (v0.21.0)](#elastic-sparkapplication-v0210).
+
 ## Related pages
 
 - [integrations](integrations.md)
@@ -183,10 +212,10 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 - [local-queue](local-queue.md)
 - [feature-gates](feature-gates.md)
 
-[^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go]: [`pkg/controller/jobs/sparkapplication/sparkapplication_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go)
-[^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go]: [`pkg/controller/jobs/sparkapplication/sparkapplication_podset.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go)
+[^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go]: [`pkg/controller/jobs/sparkapplication/sparkapplication_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go)
+[^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go]: [`pkg/controller/jobs/sparkapplication/sparkapplication_podset.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go)
 [^pr-17382]: [PR #17382](https://github.com/kubernetes-sigs/kueue/pull/17382)
-[^pkg-controller-jobs-sparkapplication-sparkapplication_webhook.go]: [`pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go)
+[^pkg-controller-jobs-sparkapplication-sparkapplication_webhook.go]: [`pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^pkg-controller-jobs-sparkapplication]: [`pkg/controller/jobs/sparkapplication`](https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/sparkapplication)
 [^pr-15649]: [PR #15649](https://github.com/kubernetes-sigs/kueue/pull/15649)
@@ -213,3 +242,4 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 [^pr-20460]: [PR #20460](https://github.com/kubernetes-sigs/kueue/pull/20460)
 [^pr-20214]: [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214)
 [^issue-18107]: [Issue #18107](https://github.com/kubernetes-sigs/kueue/issues/18107)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)

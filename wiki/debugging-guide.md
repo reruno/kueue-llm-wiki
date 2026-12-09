@@ -153,7 +153,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19661
   - id: pkg-scheduler-preemption-preemption.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: apis-kueue-v1beta2-workload_types.go-L1046
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1046
+  - id: pkg-workload-patching-patching.go-L341
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/patching/patching.go#L341
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
 ---
 
 # Debugging Guide
@@ -172,19 +178,28 @@ The `status.conditions` tell you exactly where the workload is stuck:
 
 | Condition | Status | Reason | Meaning |
 |---|---|---|---|
-| `QuotaReserved` | `False` | `Pending` | Waiting in the queue; quota not yet available |
-| `QuotaReserved` | `False` | `Inadmissible` | Cannot fit in any flavor; see `message` for which resource |
+| `QuotaReserved` | `False` | `PendingEvaluation` | In the queue; the scheduler did not evaluate it yet |
+| `QuotaReserved` | `False` | `WaitingForQuota` | A flavor fits, but the quota is in use now |
+| `QuotaReserved` | `False` | `ExceedsMaxQuota` | The request is more than the ClusterQueue can ever give, also with borrowing |
+| `QuotaReserved` | `False` | `NoMatchingFlavor` | No flavor matches the node selector, affinity or tolerations |
+| `QuotaReserved` | `False` | `TopologyPlacementFailed` | TAS found no topology domain that fits |
+| `QuotaReserved` | `False` | `WaitingForPreemptedWorkloads` | The scheduler preempted Workloads and waits for them to release quota |
+| `QuotaReserved` | `False` | `Misconfigured` / `Suspended` / `OnHold` | Missing or invalid queue, stopped queue, or quota released on purpose |
+| `QuotaReserved` | `False` | `Pending` / `Inadmissible` | Legacy reasons. Kueue writes them only when `UnadmittedWorkloadsObservability` is off |
 | `QuotaReserved` | `False` | `AdmissionGated` | Blocked by [admission-gated-by-annotation](admission-gated-by-annotation.md) |
 | `QuotaReserved` | `True` | — | Quota reserved; waiting for admission checks |
 | `Admitted` | `True` | — | Fully admitted; job should be running |
 | `PodsReady` | `False` | `WaitForStart` / `WaitForScheduling` / `WaitForRecovery` | Pods not all Ready yet (waitForPodsReady configured); see [wait-for-pods-ready](wait-for-pods-ready.md) |
 | `Evicted` | `True` | `Preempted` | Preempted by a higher-priority workload |
 | `Evicted` | `True` | `PodsReadyTimeout` | Pods never became ready within the timeout |
-| `Evicted` | `True` | `AdmissionCheck` | An admission check failed |
+| `Evicted` | `True` | `AdmissionCheck` | An AdmissionCheck is in `Retry`; the Workload goes back to the queue |
+| `Evicted` | `True` | `DeactivatedDueToAdmissionCheck` | An AdmissionCheck is `Rejected`; the Workload is deactivated |
 | `Evicted` | `True` | `DeactivatedDueToMaximumExecutionTimeExceeded` | Maximum execution time exceeded; workload deactivated |
 | `Evicted` | `True` | `DeactivatedDueToRequeuingLimitExceeded` | Re-queued too many times (`waitForPodsReady.requeuingStrategy.backoffLimitCount`); workload deactivated |
 
 The `message` field on the `QuotaReserved: False` condition usually tells you exactly which resource was insufficient and in which flavor.
+
+**Correction (2026-12-09)**: this table previously showed `Pending` and `Inadmissible` as the main reasons. With `UnadmittedWorkloadsObservability` (Beta, on since v0.20) the scheduler writes the specific reasons above[^apis-kueue-v1beta2-workload_types.go-L1046]. A deactivation writes `Deactivated` or `DeactivatedDueTo<Cause>` (`patching.ReasonWithCause`)[^pkg-workload-patching-patching.go-L341]. See [unadmitted-workloads-observability](unadmitted-workloads-observability.md).
 
 ---
 
@@ -215,7 +230,7 @@ If `lendingLimit: 0` on all other ClusterQueues in the cohort, your ClusterQueue
 
 ## Root cause 2: Flavor mismatch (no matching node labels)
 
-**Symptom**: `Inadmissible` with message about no matching flavor.
+**Symptom**: `NoMatchingFlavor` (or the legacy `Inadmissible`) with a message about no matching flavor.
 
 **Diagnose**:
 ```bash
@@ -273,7 +288,7 @@ Look for `FailedScheduling` events (nodes full), `ImagePullBackOff`, or `CrashLo
 
 ## Root cause 5: Topology-Aware Scheduling (TAS) no fit
 
-**Symptom**: `Inadmissible` with message about topology.
+**Symptom**: `TopologyPlacementFailed` (or the legacy `Inadmissible`) with a message about topology.
 
 ```
 couldn't assign flavors to pod set main: topology domain rack/block does not have
@@ -510,7 +525,9 @@ Scheduling-core rows only (CHANGELOG-0.20.md v0.20.3, CHANGELOG-0.19.md v0.19.10
 | Fair-sharing preemption evicts and re-admits the same Workloads repeatedly; the preemptor is within nominal on one requested resource but borrows another | the within-nominal shortcut looked only at contested resources | pr-17034: v0.20.3 (#17349) / v0.19.10 (#17390). See [fair-sharing](fair-sharing.md) |
 | `HoldAndDrain` leaves admitted Workloads of a held or deleted LocalQueue running | see [cluster-queue: Stop policies](cluster-queue.md#stop-policies) | pr-16728: v0.20.3 (#17480) / v0.19.10 (#17479) |
 
-## Fixed on main, pending the next patch release
+## Fixed in v0.21.0
+
+The v0.21.0 changelog lists all three PRs below (#17195, #13307, #17856)[^CHANGELOG-CHANGELOG-0.21.md].
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -611,3 +628,6 @@ Before v0.20.0, a single pending Workload with nil `spec.priority` (typically a 
 [^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go)
 [^pr-17041]: [PR #17041](https://github.com/kubernetes-sigs/kueue/pull/17041)
 [^pr-17578]: [PR #17578](https://github.com/kubernetes-sigs/kueue/pull/17578)
+[^apis-kueue-v1beta2-workload_types.go-L1046]: [`apis/kueue/v1beta2/workload_types.go#L1046`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1046)
+[^pkg-workload-patching-patching.go-L341]: [`pkg/workload/patching/patching.go#L341`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/patching/patching.go#L341)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)

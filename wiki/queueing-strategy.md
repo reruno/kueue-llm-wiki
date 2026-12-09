@@ -13,32 +13,67 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18592
   - id: pr-19011
     resource: https://github.com/kubernetes-sigs/kueue/pull/19011
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
+  - id: pkg-cache-queue-cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
 ---
 
 # Queueing strategy
 
+`spec.queueingStrategy` on the [cluster-queue](cluster-queue.md) is `StrictFIFO` or `BestEffortFIFO`. The default is `BestEffortFIFO`[^apis-kueue-v1beta2-clusterqueue_types.go]. The strategy changes only one thing: where a head that the scheduler did not admit goes back to. The order of the heap is the same for both strategies.
+
+## Order inside a ClusterQueue
+
+Each ClusterQueue in the queue manager has a heap of pending Workloads and a set of inadmissible Workloads. In each cycle the scheduler pops one head from the heap of each active ClusterQueue ([scheduler-internals: Phase 1](scheduler-internals.md#phase-1-get-the-heads-from-the-queue-manager)).
+
+`baseCompareFunc` ([`pkg/cache/queue/cluster_queue.go:869`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L869)) orders the heap. A Workload comes first when it wins the first rule that differs:
+
+1. It is the sticky preemptor of the ClusterQueue (`BestEffortFIFO` only, see below).
+2. It has the higher effective priority: `spec.priority` plus `spec.priorityBoost` when the Alpha `PriorityBoost` gate is on (`priority.EffectivePriority`). See [workload-priority](workload-priority.md).
+3. It has the older queue-order timestamp. `workload.Ordering.GetQueueOrderTimestamp` ([`pkg/workload/workload.go:1311`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L1311)) is the creation time, with these exceptions:
+   - After an eviction by `PodsReadyTimeout`, it is the eviction time, if `waitForPodsReady.requeuingStrategy.timestamp` is `Eviction` (the default).
+   - After an eviction by an AdmissionCheck, it is the eviction time.
+   - With `PrioritySortingWithinCohort` off, a Workload preempted by reclaim while it borrowed uses the preemption time plus 1 ms.
+4. It has the lower UID (a stable tie-break).
+
+With [admission-fair-sharing](admission-fair-sharing.md) on, `queueOrderingFunc` ([line 905](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L905)) first compares the usage of the LocalQueues, divided by their weights. The Workload of the LocalQueue with the lower usage comes first. Then the rules above apply[^pkg-cache-queue-cluster_queue.go].
+
+**Sticky preemptor.** In a `BestEffortFIFO` ClusterQueue, a head that issued preemptions (requeue reason `PendingPreemption` or `PendingMigration`) becomes sticky. It stays at the front of the heap until it is admitted, becomes unschedulable, or is deleted. Without this, the Workloads that the scheduler skipped could take the head slot back while the preemptions complete (Kueue#6929, Kueue#7101). In a `StrictFIFO` ClusterQueue the preemptor is recorded, but it is not sticky[^pkg-cache-queue-cluster_queue.go].
+
+## What happens to a head that is not admitted
+
+The scheduler requeues each head that it did not admit with a requeue reason ([scheduler-internals: Phase 7](scheduler-internals.md#phase-7-requeue-what-was-not-admitted)). `ClusterQueue.RequeueIfNotPresent` ([`pkg/cache/queue/cluster_queue.go:850`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L850)) decides if the requeue is "immediate":
+
+| Strategy | Immediate requeue reasons | Other reasons |
+| :--- | :--- | :--- |
+| `StrictFIFO` | All reasons except `NamespaceMismatch` | `NamespaceMismatch` |
+| `BestEffortFIFO` | `FailedAfterNomination`, `SnapshotFailed`, `PendingPreemption`, `PendingMigration`, `PreemptionFailed` | `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `NamespaceMismatch`, and the generic reason |
+
+Then `requeueIfNotPresent` ([line 551](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L551)) does this:
+
+1. If the backoff of the Workload (`status.requeueState.requeueAt`) expired, and one of these is true, it puts the Workload back in the heap: the requeue is immediate, a "move inadmissible Workloads" event came after the pop (`queueInadmissibleCycle >= popCycle`), or the flavor scan still has flavors to try (`FlavorScanState.PendingFlavors()`).
+2. Else it puts the Workload in `inadmissibleWorkloads`. There it does not compete for the head slot. An event that can free capacity moves it back (`QueueInadmissibleWorkloads`), for example a finished or evicted Workload, a change of quota, ResourceFlavor, Topology, LimitRange or PreemptionConfig, or a timed retry.
+3. With `SchedulingEquivalenceHashing` (Beta, on) and reason `NoFit` or `PreemptionNoCandidates`, `handleInadmissibleHash` moves all heap Workloads with the same scheduling hash to `inadmissibleWorkloads` too. It does this only in a `BestEffortFIFO` ClusterQueue.
+
 ## StrictFIFO
 
-The head of the queue is always considered first. If it can't be admitted — quota missing, no preempt-able candidates, borrowing capped — the scheduler does not move on to the next workload. The intent is strict priority: a high-priority workload behind nothing else in the queue will never be overtaken.
+In a `StrictFIFO` ClusterQueue the scheduler requeues a head that it did not admit at once to the heap. The heap order puts it at the front again, so the same Workload is the head in the next cycle. A Workload behind it with the same or a lower priority does not get a head slot, even if it fits. A new Workload with a higher priority can still go in front of it.
 
-Tradeoff: a big workload that nobody can currently satisfy can starve the CQ. Fixes have layered on top (preemption while borrowing, reclaim-in-cohort) but the fundamental "head blocks" property is preserved.
+Tradeoff: a big Workload that the quota cannot hold now can block the ClusterQueue. Later changes (preemption while borrowing, reclaim within the Cohort) do not remove this "the head blocks" property.
 
-Known sharp edge: "StrictFIFO prevents borrowing when CQ has pending workloads" ([issue #4809](https://github.com/kubernetes-sigs/kueue/issues/4809)). This is working as intended — the pending head is why borrowing is suppressed — but surprising to operators until documented.
+Known sharp edge: "StrictFIFO prevents borrowing when CQ has pending workloads" ([issue #4809](https://github.com/kubernetes-sigs/kueue/issues/4809)). This is the intended behaviour, but operators do not expect it.
 
 ## BestEffortFIFO
 
-If the head can't be admitted, try the next workload, and so on. Within priority classes the order is still preserved (higher priority before lower). Gets more throughput out of constrained queues at the cost of occasionally admitting a smaller workload before a blocked larger one.
+In a `BestEffortFIFO` ClusterQueue a head that cannot fit (`NoFit`, `PreemptionNoCandidates`) goes to `inadmissibleWorkloads`. So the next Workload in the heap becomes the head in the next cycle. The heap order (priority, then timestamp) stays the same for the Workloads that are in the heap. This gives more throughput in a full ClusterQueue, but a small Workload can be admitted before a larger Workload that waits.
 
-This is typically the better default for mixed workloads.
-
-## Priority within a queue
-
-The queue heap is ordered by (priority descending, creation-time ascending). See [workload-priority](workload-priority.md). Both strategies respect this — the difference is solely what happens when the current candidate can't be admitted.
+This is usually the better strategy for mixed Workloads, and it is the default.
 
 ## Immutability
 
-`spec.queueingStrategy` was made immutable early on ([issue #434](https://github.com/kubernetes-sigs/kueue/issues/434)); after user confusion ([issue #1877](https://github.com/kubernetes-sigs/kueue/issues/1877)) it became mutable again in v0.7 (#1934). The only remaining restriction is that `StrictFIFO` is rejected when `concurrentAdmissionPolicy` is set.
+`spec.queueingStrategy` was made immutable early on ([issue #434](https://github.com/kubernetes-sigs/kueue/issues/434)); after user confusion ([issue #1877](https://github.com/kubernetes-sigs/kueue/issues/1877)) it became mutable again in v0.7 (#1934). The only remaining restriction is that `StrictFIFO` is rejected when `concurrentAdmissionPolicy` is set ([concurrent-admission](concurrent-admission.md)).
 
 ## Flaky-test heritage
 
@@ -60,3 +95,5 @@ StrictFIFO tests are often timing-sensitive — "should schedule workloads by th
 [^pr-18592]: [PR #18592](https://github.com/kubernetes-sigs/kueue/pull/18592)
 [^pr-19011]: [PR #19011](https://github.com/kubernetes-sigs/kueue/pull/19011)
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)

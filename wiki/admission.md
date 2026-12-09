@@ -45,42 +45,71 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18750
   - id: pr-18809
     resource: https://github.com/kubernetes-sigs/kueue/pull/18809
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-scheduler-scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
+  - id: pkg-workload-admissionchecks.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
 ---
 
 # Admission
 
 ## The two phases
 
-1. **QuotaReservation.** Kueue's scheduler picks a pending Workload from a ClusterQueue's queue (per [queueing-strategy](queueing-strategy.md)), checks that enough quota is available (nominal + borrowed per [borrowing-and-lending](borrowing-and-lending.md)), assigns a [resource-flavor](resource-flavor.md) per PodSet, and writes `status.admission`. The condition `QuotaReserved=True` is set. At this point quota is consumed but the job is still suspended.
-2. **AdmissionChecks.** If the ClusterQueue declares `spec.admissionChecksStrategy.admissionChecks`, each check observes the Workload and writes a per-check status entry. A check can **Pass** (Workload progresses), **Retry** (Workload is re-evaluated), or **Reject** (terminal; Workload is evicted and deactivated).
-3. **Admitted.** Once all checks are `Ready`, the Workload's `Admitted=True` condition is set and the integration controller flips `.spec.suspend: false` on the underlying job (or removes scheduling gates for Pod-level integrations).
+1. **Quota reservation.** The Kueue scheduler pops a pending Workload from the queue of a ClusterQueue ([queueing-strategy](queueing-strategy.md)). It checks that enough quota is free (nominal quota, or quota that it borrows, see [borrowing-and-lending](borrowing-and-lending.md)) and assigns a [resource-flavor](resource-flavor.md) to each resource of each PodSet. Then it writes `status.admission` and sets `QuotaReserved=True`. The Workload now uses quota, but the job stays suspended.
+2. **AdmissionChecks.** If the ClusterQueue has `spec.admissionChecksStrategy.admissionChecks`, the controller of each check sets a state in `status.admissionChecks[]`:
+   - `Ready`: the check passed.
+   - `Retry`: the Workload controller evicts the Workload with reason `AdmissionCheck`. Kueue releases the quota and requeues the Workload after the backoff.
+   - `Rejected`: the Workload controller sets the `DeactivationTarget` condition, so Kueue deactivates the Workload (terminal).
 
-If there are no AdmissionChecks, phase 2 is a no-op and `Admitted=True` is set immediately after QuotaReserved.
+   See [admission-check](admission-check.md).
+3. **Admitted.** When all checks are `Ready`, Kueue sets `Admitted=True`. The job integration then sets `.spec.suspend: false` on the job, or removes the scheduling gates for Pod-based integrations.
+
+If the ClusterQueue has no AdmissionChecks, the same status write of the scheduler sets `QuotaReserved=True` and `Admitted=True`. `Scheduler.prepareWorkload` ([`pkg/scheduler/scheduler.go:1417`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1417)) calls `workload.SetQuotaReservation`, and calls `workload.SyncAdmittedCondition` when all required checks are `Ready`[^pkg-scheduler-scheduler.go].
 
 ## State machine
 
+The diagram shows the main conditions of a Workload. Each box is a state that the conditions describe, not a field. The full lifecycle is on [workload-lifecycle](workload-lifecycle.md).
+
+```mermaid
+stateDiagram-v2
+    [*] --> Pending: Workload created
+    Pending --> Reserved: scheduler writes status.admission (QuotaReserved=True)
+    Pending --> Admitted: no AdmissionChecks (one write sets both conditions)
+    Reserved --> Admitted: all AdmissionChecks Ready
+    Reserved --> Evicted: Retry check, preemption
+    Admitted --> Evicted: preemption, PodsReadyTimeout, Retry check, ClusterQueue stop policy
+    Evicted --> Pending: job inactive, quota released, Requeued=True after backoff
+    Reserved --> Inactive: Rejected check
+    Evicted --> Inactive: backoffLimitCount reached, spec.active=false
+    Admitted --> Finished: job completes
+    Finished --> [*]
 ```
-created → QuotaReserved → Admitted → (Finished | Evicted)
-                           ↑           ↓
-                     (checks pass)  (requeue with backoff)
-```
 
-Evicted Workloads can be requeued; too many evictions → deactivation ([issue #2174](https://github.com/kubernetes-sigs/kueue/issues/2174)). Deactivated Workloads stay in the API but are ignored by the scheduler until `spec.active` is flipped.
+- `Pending`: no `QuotaReserved=True`. With `UnadmittedWorkloadsObservability` (Beta, on), the reason of `QuotaReserved=False` tells why ([unadmitted-workloads-observability](unadmitted-workloads-observability.md)).
+- `Evicted`: the `Evicted` condition is `True`. Kueue suspends the job and releases the quota only after the job has no active Pods.
+- `Pending` to `Admitted` in one step: if no AdmissionCheck applies to the Workload, the scheduler sets `QuotaReserved=True` and `Admitted=True` in the same status write. `prepareWorkload` calls [`SyncAdmittedCondition`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go#L39) when [`HasAllRequiredChecks`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go#L142) is true[^pkg-workload-admissionchecks.go]. If a delayed TAS topology request is still pending, `Admitted` stays `False` with the reason `PendingDelayedTopologyRequests` until the second pass ends.
+- `Inactive`: `spec.active: false`. The scheduler ignores the Workload until a user sets `spec.active` back to `true`.
 
-## What the scheduler actually does per cycle
+Too many evictions lead to deactivation: `waitForPodsReady.requeuingStrategy.backoffLimitCount` ([issue #2174](https://github.com/kubernetes-sigs/kueue/issues/2174)).
 
-Per scheduling cycle, for each ClusterQueue:
+## What the scheduler does in one cycle
 
-1. Read the head of the CQ's pending queue per [queueing-strategy](queueing-strategy.md).
-2. Compute the assignment: for each PodSet, find the first flavor in each resource group that has enough nominal quota, or can borrow enough from the [cohort](cohort.md), or from which a [preemption](preemption.md) can free enough capacity.
-3. If the assignment works without preemption, admit. The fit check uses exact request totals even past `int64` (pr-16479), so an oversized Workload can no longer slip under a quota it exceeds.
-4. If not, gather preemption candidates, mark them `Evicted`, and wait for them to release quota on the next cycle.
-5. If still not, either defer to the next cycle (BestEffortFIFO, may attempt another CQ) or block the queue head (StrictFIFO).
+The full walk with code links is on [scheduler-internals: The scheduling cycle](scheduler-internals.md#the-scheduling-cycle). In short:
 
-The scheduler is single-threaded per binary; this is where scale work focuses. TAS multiplies the per-cycle cost ([issue #10037](https://github.com/kubernetes-sigs/kueue/issues/10037)).
+1. Pop one head from each active ClusterQueue, plus the ready second-pass Workloads.
+2. Take a snapshot of the cache.
+3. For each head, compute a flavor assignment with a mode (`Fit`, `Preempt`, `DeferredFit`, `NoFit`), the TAS placement, and the preemption targets. The fit check uses exact request totals, also past `int64` (pr-16479), so a Workload that is too large cannot fit under a smaller quota.
+4. Order the heads (classical order, or the fair-sharing tournament).
+5. For each head: if it fits, reserve the quota (`admit`). If it needs preemption and has targets, evict the targets and requeue the head with reason `PendingPreemption`. The head is admitted in a later cycle, after the targets release their quota.
+6. Requeue the other heads. The [queueing-strategy](queueing-strategy.md) decides if a head goes back to the heap (`StrictFIFO`) or to the inadmissible set (`BestEffortFIFO`).
 
-Two consistency guarantees added in October 2026 (main; shipped in v0.20.3 and v0.19.10): the first cycle runs only after the cache-filling event handlers have processed their initial lists, so a freshly elected leader no longer admits against a partial view of ClusterQueues, Cohorts and admitted Workloads (pr-16630); and an admission write that the apiserver committed but the client saw fail no longer drops the Workload from the cache (pr-17041). See [scheduler-internals: Phase 0: wait for the initial cache sync (pr-16630)](scheduler-internals.md#phase-0-wait-for-the-initial-cache-sync-pr-16630) and [scheduler-internals: Admission write errors keep a committed admission in the cache (pr-17041)](scheduler-internals.md#admission-write-errors-keep-a-committed-admission-in-the-cache-pr-17041).
+The scheduling loop is one goroutine in the Kueue manager. The admission status write runs in a new goroutine, and `IssuePreemptions` evicts at most 8 targets in parallel. TAS increases the cost of each cycle ([issue #10037](https://github.com/kubernetes-sigs/kueue/issues/10037)).
+
+Two consistency guarantees added in October 2026 (main; shipped in v0.20.3 and v0.19.10):
+
+- The first cycle runs only after the event handlers that fill the cache processed their initial lists. So a new leader no longer admits against a partial view of ClusterQueues, Cohorts and admitted Workloads (pr-16630). See [scheduler-internals: Phase 0: wait for the initial cache sync (pr-16630)](scheduler-internals.md#phase-0-wait-for-the-initial-cache-sync-pr-16630).
+- If the API server committed an admission write but the client saw an error, the Workload no longer leaves the cache (pr-17041). See [scheduler-internals: Admission write errors keep a committed admission in the cache (pr-17041)](scheduler-internals.md#admission-write-errors-keep-a-committed-admission-in-the-cache-pr-17041).
 
 ## When a Workload cannot be admitted
 
@@ -123,6 +152,7 @@ Two conditions that used to be able to disagree, both now fixed:
 
 ## Related pages
 
+- [workload-lifecycle](workload-lifecycle.md) — all states of a Workload, from creation to the end.
 - [admission-check](admission-check.md) — pluggable gates.
 - [queueing-strategy](queueing-strategy.md) — how the scheduler picks the next candidate.
 - [preemption](preemption.md) — how admission displaces lower-priority workloads.
@@ -135,3 +165,5 @@ Two conditions that used to be able to disagree, both now fixed:
 [^pr-18723]: [PR #18723](https://github.com/kubernetes-sigs/kueue/pull/18723)
 [^pr-18809]: [PR #18809](https://github.com/kubernetes-sigs/kueue/pull/18809)
 [^pr-18010]: [PR #18010](https://github.com/kubernetes-sigs/kueue/pull/18010)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
+[^pkg-workload-admissionchecks.go]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go)

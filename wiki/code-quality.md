@@ -10,7 +10,7 @@ sources:
   - id: CONTRIBUTING.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CONTRIBUTING.md
   - id: hack-make-verify.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/verify.mk
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
   - id: pr-16725
@@ -47,7 +47,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16793
   - id: CHANGELOG-CHANGELOG-0.20.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:51:17Z" }
+  - id: pr-17694
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17694
+  - id: pr-20500
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20500
+  - id: pr-18581
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18581
+  - id: .golangci.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.golangci.yaml
+  - id: hack-tools-ruleguard-rules.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
 ---
 
 # Code Quality in Kueue
@@ -354,12 +364,12 @@ The local equivalent of CI. Regenerates checked-in artifacts (codegen, mocks, do
 Subsets:
 - `make verify-tree-prereqs` — just regenerate
 - `make verify-checks` — just check
-- `make ci-lint`, `make fmt-verify`, `make helm-verify`, `make shell-lint` — individual targets
+- `make ci-lint`, `make lint-api`, `make fmt-verify`, `make helm-verify`, `make shell-lint` — individual targets (`make lint-fix` and `make lint-api-fix` apply the automatic fixes). See [build-system](build-system.md#verify-and-lint) for the full list.
 - `make verify-skills-lint`, `make verify-ray-version` — the standalone `skills-lint` / `ray-version-verify` targets were removed (pr-17431)
 
 On failure, `make verify` now ends with `ERROR: failed make targets:` listing each failed target (`hack/make-failure-summary.sh`, pr-17304), and noisy passing checks (`e2e-common_test.sh`, skillsaw) print nothing (pr-17283, pr-17352). Read the summary at the end of the log first. Details: [testing: Presubmit verification (not tests, but co-gated)](testing.md#presubmit-verification-not-tests-but-co-gated).
 
-**Toolchain pins.** golangci-lint and its custom KAL build are pinned to v2.14.0 in `hack/tools/go.mod`, the first version that reads Go 1.27.2 export data; the bump fixed six new findings (pr-17148). The KAL linter is built with `GOTOOLCHAIN=$(go env GOVERSION)` so it matches the Go version Kueue selects (pr-17377). Both were backported to release-0.20/0.19.
+**Toolchain pins.** golangci-lint and its custom KAL build were pinned to v2.14.0 in `hack/tools/go.mod`, the first version that reads Go 1.27.2 export data; the bump fixed six new findings (pr-17148). Dependabot later moved the pin to v2.15.0[^pr-17694]. The KAL linter is built with `GOTOOLCHAIN=$(go env GOVERSION)` so it matches the Go version Kueue selects (pr-17377). Both were backported to release-0.20/0.19.
 
 ### `.golangci.yaml`
 
@@ -371,7 +381,8 @@ Enabled linters relevant to review feedback above:
 | `nilerr`, `nilnesserr` | Nil-error handling bugs |
 | `durationcheck` | Multiplying durations incorrectly |
 | `perfsprint` (`errorf: true`) | Bad `fmt.Errorf` formatting |
-| `forbidigo` | Banned APIs (e.g., `sort.Slice` family — use `slices` instead) |
+| `forbidigo` | Banned APIs: the `sort.Slice`/`Sort`/`Stable`/`String` family (use `slices`), and `ptr.To` (use the Go 1.26 `new(expr)` form)[^.golangci.yaml][^pr-18581] |
+| `gocritic` with `ruleguard` | Kueue rules in `hack/tools/ruleguard/rules.go`: a discarded `context.Context`, slice-based table tests that name subtests with a field (use a map keyed by name), `Eventually`/`Consistently` callbacks without `g gomega.Gomega`, and `Quantity.Cmp(...) == 0` (use `Equal`)[^hack-tools-ruleguard-rules.go][^pr-20500] |
 | `makezero` | `make([]T, n)` followed by `append` (length bug) |
 | `fatcontext` | Context captured by hot-loop variable |
 | `copyloopvar` | Loop-variable capture in goroutines |
@@ -389,7 +400,7 @@ A condensed pre-flight version of everything above:
 - [ ] Integration test for the new path. Both feature-gate states if applicable.
 - [ ] Manual e2e on a live cluster for any ownership-level change.
 - [ ] Names match semantics (feature gates, API fields, variables).
-- [ ] API markers pass the Kubernetes API linter (`make ci-lint`).
+- [ ] API markers pass the Kubernetes API linter (`make lint-api`; `make ci-lint` does not run it).
 - [ ] No in-place removal of beta API fields. Deprecate now, remove on promotion.
 - [ ] Code kept for upgrade compatibility has a TODO with the target version and a tracking issue.
 - [ ] Log levels follow the logging policy: main per-object reconcile diagnostics at V(3), decision details at V(4), traces at V(5); errors logged once at the control layer; `Enabled()` guard before costly log-only work.
@@ -409,6 +420,8 @@ A condensed pre-flight version of everything above:
 - [testing-e2e](testing-e2e.md)
 - [feature-gates](feature-gates.md)
 - [release-process](release-process.md)
+- [kep-index](kep-index.md): the KEPs to read before an API change or a new mechanism.
+- [deployment](deployment.md): the kustomize and Helm files that generated manifests feed.
 - [job-framework-interface](job-framework-interface.md)
 
 [^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/AGENTS.md)
@@ -419,3 +432,8 @@ A condensed pre-flight version of everything above:
 [^pr-17162]: [PR #17162](https://github.com/kubernetes-sigs/kueue/pull/17162)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^issue-16866]: [issue #16866](https://github.com/kubernetes-sigs/kueue/issues/16866)
+[^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)
+[^pr-20500]: [PR #20500](https://github.com/kubernetes-sigs/kueue/pull/20500)
+[^pr-18581]: [PR #18581](https://github.com/kubernetes-sigs/kueue/pull/18581)
+[^.golangci.yaml]: [`.golangci.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.golangci.yaml#L113-L118)
+[^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go)

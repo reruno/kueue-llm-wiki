@@ -55,7 +55,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20561
   - id: pr-20564
     resource: https://github.com/kubernetes-sigs/kueue/pull/20564
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: pkg-util-priority-priority.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/priority/priority.go
+  - id: pr-19177
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19177
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
 ---
 
 # Workload priority
@@ -64,19 +68,38 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 
 Kubernetes has `PriorityClass` for Pod-level preemption (node-level). Kueue needed a separate concept because job-queueing priority is a different problem from per-node Pod preemption — they answer different questions and may legitimately differ.
 
-`WorkloadPriorityClass` is Kueue's version: cluster-scoped, same shape (name, integer value), but consumed only by Kueue's scheduling loop. A Job labeled `kueue.x-k8s.io/priority-class: <name>` gets that priority. If no label, the integration controller reads the Pod template's `PriorityClassName` and uses the corresponding stock PriorityClass integer.
+`WorkloadPriorityClass` is the Kueue version: cluster-scoped, with the same shape (name, integer value). Only Kueue uses it, for queueing and preemption.
+
+## How Kueue resolves the priority of a job
+
+`jobframework.ExtractPriority` ([`pkg/controller/jobframework/reconciler.go:2499`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L2499)) sets `spec.priority` and `spec.priorityClassRef` when it builds the Workload. It uses the first rule that applies:
+
+1. The job has the label `kueue.x-k8s.io/priority-class`: Kueue reads that WorkloadPriorityClass. If the class does not exist, Kueue records a `WorkloadPriorityClassNotFound` event and does not create the Workload.
+2. The integration names a PriorityClass (for example `.spec.runPolicy.schedulingPolicy.priorityClass` of MPIJob and the Kubeflow jobs), or a Pod template has `priorityClassName`: Kueue reads that `scheduling.k8s.io` PriorityClass. If it does not exist, Kueue records a `PriorityClassNotFound` event.
+3. Else Kueue uses the PriorityClass with `globalDefault: true`. If there are several, it uses the one with the lowest value.
+4. Else the priority is `constants.DefaultPriority`, which is `0`.
+
+[^pkg-util-priority-priority.go]
+
+## Effective priority
+
+`priority.EffectivePriority` ([`pkg/util/priority/priority.go:54`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/priority/priority.go#L54)) is `spec.priority` plus `spec.priorityBoost`. Kueue adds the boost only when the Alpha `PriorityBoost` gate is on. A nil `spec.priority` counts as `0`. Kueue uses the effective priority in three places:
+
+- The heap order of a ClusterQueue: a higher priority comes first ([queueing-strategy](queueing-strategy.md)).
+- The order of the heads in a scheduling cycle, with `PrioritySortingWithinCohort` (Beta, on) ([scheduler-internals: Phase 4](scheduler-internals.md#phase-4-order-the-entries)).
+- The choice of preemption candidates ([preemption](preemption.md)).
 
 `spec.priorityClassRef` (group/kind; `priorityClassSource` in v1beta1) on the Workload distinguishes the two ([issue #7342](https://github.com/kubernetes-sigs/kueue/issues/7342) — v1beta2 API change for `priorityClassSource`). Metrics carry only `priority_class`; a `priority_class_source` label was requested ([issue #7291](https://github.com/kubernetes-sigs/kueue/issues/7291)) but not planned.
 
 ## Mutability
 
-`priority` as an int32 is mutable. `priorityClassRef` is frozen only while the Workload holds a quota reservation (see [workload](workload.md)); historically `priorityClassName`/`priorityClassSource` were immutable ([issue #2593](https://github.com/kubernetes-sigs/kueue/issues/2593) — user asking why). Design reason: changing the source would require re-reading the class at scheduling time, and Kueue prefers to freeze the derived integer at Workload creation so the queue heap is stable.
+`spec.priority` (int32) is mutable. `priorityClassRef` is frozen only while the Workload holds a quota reservation (see [workload](workload.md)). In earlier versions `priorityClassName` and `priorityClassSource` were immutable ([issue #2593](https://github.com/kubernetes-sigs/kueue/issues/2593), a user asked why). Today the WorkloadPriorityClass controller keeps `spec.priority` equal to the value of the class: it updates the Workloads when the class changes, and, with `WorkloadPriorityClassWatchesWorkloads` (Beta, on), also when a user edits `spec.priority` directly (see below).
 
 In-place updates were added for specific cases: the label-based update path ([issue #5004](https://github.com/kubernetes-sigs/kueue/issues/5004) — Update Workload priority based on update of `kueue.x-k8s.io/priority-class` label) and "mutate priority class while running without disruption" ([issue #7138](https://github.com/kubernetes-sigs/kueue/issues/7138)). Deployment-owned Pods have their own nuance ([issue #5148](https://github.com/kubernetes-sigs/kueue/issues/5148)). MultiKueue adds another wrinkle ([issue #7429](https://github.com/kubernetes-sigs/kueue/issues/7429)).
 
 ## Defaulting
 
-Without any priority annotation and without a `priorityClassName` on the Pod template, the Workload gets priority `0`. A label that names a missing `WorkloadPriorityClass` now produces a Warning event on the job ([issue #3439](https://github.com/kubernetes-sigs/kueue/issues/3439), shipped in v0.20.0; see [workload-priority: Missing WorkloadPriorityClass: Warning event](workload-priority.md#missing-workloadpriorityclass-warning-event)). A Workload stored with a nil `spec.priority`, such as a prebuilt Workload created when no default class existed, is read everywhere through `priority.Priority`, which resolves nil to `constants.DefaultPriority`. The visibility pending-workloads endpoints dereferenced the pointer directly; one such pending Workload made them panic and return 500 for every caller. Fixed in #14411[^pr-14411].
+Without a priority label and without a PriorityClass on the job, the Workload gets the value of the global default PriorityClass, or `0` if there is none (see [How Kueue resolves the priority of a job](#how-kueue-resolves-the-priority-of-a-job)). A label that names a missing `WorkloadPriorityClass` now produces a Warning event on the job ([issue #3439](https://github.com/kubernetes-sigs/kueue/issues/3439), shipped in v0.20.0; see [workload-priority: Missing WorkloadPriorityClass: Warning event](workload-priority.md#missing-workloadpriorityclass-warning-event)). A Workload stored with a nil `spec.priority`, such as a prebuilt Workload created when no default class existed, is read everywhere through `priority.Priority`, which resolves nil to `constants.DefaultPriority`. The visibility pending-workloads endpoints dereferenced the pointer directly; one such pending Workload made them panic and return 500 for every caller. Fixed in #14411[^pr-14411].
 
 ## Observability
 
@@ -118,7 +141,7 @@ A job whose `kueue.x-k8s.io/priority-class` names a class that does not exist ca
 Warning  WorkloadPriorityClassNotFound  WorkloadPriorityClass "low" not found
 ```
 
-- `ExtractPriority` records the event (reason `WorkloadPriorityClassNotFound`) at the point where the label-driven lookup returns NotFound. The error is still returned, so the reconcile still fails and no Workload is created. One call site covers Workload creation, Workload update and a changed priority label. A Forbidden on the same lookup, or a missing `scheduling.k8s.io` PriorityClass named in the Pod template, does **not** emit this event[^pr-13775][^pkg-controller-jobframework-reconciler.go].
+- `ExtractPriority` records the event (reason `WorkloadPriorityClassNotFound`) at the point where the label-driven lookup returns NotFound. The error is still returned, so the reconcile still fails and no Workload is created. One call site covers Workload creation, Workload update and a changed priority label. A Forbidden on the same lookup does **not** emit this event. A missing `scheduling.k8s.io` PriorityClass emits a different Warning event, `PriorityClassNotFound`[^pr-13775][^pkg-controller-jobframework-reconciler.go].
 - Paths that never resolve the label emit nothing: a prebuilt Workload; a StatefulSet whose Workload already exists (#13827, where a label change is ignored); a Workload whose priority came from a Pod `PriorityClass` (deliberate, #13781); and a Workload that reserved quota without a `priorityClassRef`.
 - LeaderWorkerSet resolves the class per component, so it emits one event per component (folded into one event with a count) until #13820 lands.
 - **Recovery is the reconcile retry.** The controller watches the job and its Workload, not `WorkloadPriorityClass`. Creating the missing class later does not enqueue the job; it is picked up at the next backoff step (#13779 tracks adding a watch).
@@ -165,9 +188,11 @@ Since pr-16459 the WorkloadPriorityClass controller watches Workloads and rewrit
 
 When a suspended Job changes both `queue-name` and WorkloadPriorityClass labels, the job framework used to persist the new priority first and the new queue in a second update, so watchers (and the scheduler) could see the new priority in the old queue and reserve quota there, after which `spec.queueName` is immutable. The eligible queue-name mutation is now prepared in memory and sent in the same Workload update that persists resolved priority fields (atomic per Workload, not across Workload slices; no new gate; queue changes remain illegal once quota is reserved)[^pr-18329].
 
-## Boost annotation re-evaluation
+## Priority boost re-evaluation
 
-Changes to `kueue.x-k8s.io/priority-boost` re-evaluate pending Workloads for class-less Workloads and for Kubernetes `PriorityClass`-backed ones, not only WorkloadPriorityClass-backed ones (see [preemption](preemption.md))[^pr-17991][^pr-18127].
+The priority boost is the `spec.priorityBoost` field of the Workload (Alpha gate `PriorityBoost`). Before PR #19177 it was the `kueue.x-k8s.io/priority-boost` annotation. Kueue no longer reads the annotation, so a boost that is set only in the annotation has no effect. With MultiKueue, the manager cluster sets the boost of the remote Workloads[^pr-19177].
+
+A change of the boost re-evaluates pending Workloads, also for Workloads without a class and for Workloads with a Kubernetes `PriorityClass`, not only for Workloads with a WorkloadPriorityClass (pr-17991 and pr-18127 added this for the annotation). See [preemption](preemption.md) and [preemption-cost](preemption-cost.md)[^pr-17991][^pr-18127].
 
 ## Deployments: adding the priority class to a running Deployment
 
@@ -182,7 +207,7 @@ A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`)
 - [workload](workload.md) — where priority is stored.
 - [queueing-strategy](queueing-strategy.md) — how priority affects queue order.
 - [preemption](preemption.md) — priority determines candidates.
-- [preemption-cost](preemption-cost.md) — **[Alpha]** dynamic priority adjustment via the `priority-boost` annotation.
+- [preemption-cost](preemption-cost.md) — **[Alpha]** dynamic priority adjustment with `spec.priorityBoost`.
 - [integration-statefulset](integration-statefulset.md)
 - [integration-leaderworkerset](integration-leaderworkerset.md)
 - [job-framework-interface](job-framework-interface.md)
@@ -208,3 +233,5 @@ A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`)
 [^pr-18287]: [PR #18287](https://github.com/kubernetes-sigs/kueue/pull/18287)
 [^pr-20561]: [PR #20561](https://github.com/kubernetes-sigs/kueue/pull/20561)
 [^pr-20564]: [PR #20564](https://github.com/kubernetes-sigs/kueue/pull/20564)
+[^pkg-util-priority-priority.go]: [`pkg/util/priority/priority.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/priority/priority.go)
+[^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)

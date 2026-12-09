@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Kueue overview
-description: "Kueue is a Kubernetes-native job queueing system that gates when workloads become visible to `kube-scheduler`. It decides when a job should wait, when it should be admitted (its Pods allowed to be created), and when it should be preempted — all without replacing `kube-scheduler` or any existing controller."
+description: "Kueue is a Kubernetes-native job queueing system: it decides when a job waits, when Kubernetes can create its Pods, and when Kueue stops it, and it does not replace `kube-scheduler` or the job controllers."
 tags: [start-here]
 sources:
   - id: kueue-github
@@ -29,7 +29,23 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/content/en/docs/getting-started/installation.md
   - id: site-content-en-docs-tasks-troubleshooting-troubleshooting_delete_clusterqueue.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/content/en/docs/tasks/troubleshooting/troubleshooting_delete_clusterqueue.md
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+  - id: pkg-controller-jobs
+    resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs
+  - id: pkg-controller-jobframework-defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go
+  - id: pkg-controller-jobframework-reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go
+  - id: pkg-scheduler-scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
+  - id: pkg-cache-queue-manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go
+  - id: pkg-cache-scheduler-snapshot.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go
+  - id: apis-kueue-v1beta2
+    resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2
+  - id: pkg-podset-podset.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/podset/podset.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
 ---
 
 # Kueue overview
@@ -44,10 +60,75 @@ The unit of quota and priority in Kueue is the **job** — not the Pod. Decision
 
 - **Batch scheduling on Kubernetes.** `kube-scheduler` is pod-centric; it has no notion of "this is one job of 256 Pods that must all start together." Kueue adds that layer.
 - **Multi-tenant quota sharing.** Hierarchical [cluster-queue](cluster-queue.md)s, [local-queue](local-queue.md)s, and [cohort](cohort.md)s let multiple teams share a cluster with enforceable fair-shares and borrowing/lending between teams.
-- **Heterogeneous workload support.** A single Kueue installation handles `batch/v1` Jobs, JobSet, Kubeflow training jobs (PyTorchJob/TFJob/MPIJob/…), RayJob/RayCluster, Argo Workflows, AppWrapper, LeaderWorkerSet, and plain Pods — see [integrations](integrations.md).
+- **Heterogeneous workload support.** One Kueue installation manages many job types. At the snapshot, `pkg/controller/jobs` has integrations for `batch/v1` Job, JobSet, the Kubeflow jobs (PyTorchJob, TFJob, XGBoostJob, PaddleJob, JAXJob, MPIJob), TrainJob, RayJob, RayCluster, RayService, SparkApplication, AppWrapper, LeaderWorkerSet, Deployment, StatefulSet, DisaggregatedSet and plain Pods[^pkg-controller-jobs]. Argo Workflows run through the plain Pod integration. See [integrations](integrations.md).
 - **Gang scheduling.** All-or-nothing admission for jobs that require a minimum Pod count to make progress; see [gang-scheduling](gang-scheduling.md).
 - **Topology-aware placement.** Co-locate Pods within a rack/block/zone for bandwidth-sensitive training — see [topology-aware-scheduling](topology-aware-scheduling.md).
 - **Multi-cluster dispatch.** From a manager cluster, queue a Workload once and let Kueue pick a worker cluster with free capacity — see [multikueue](multikueue.md).
+
+## API objects at a glance
+
+All Kueue objects are in the API group `kueue.x-k8s.io`, version `v1beta2`[^apis-kueue-v1beta2]. The `v1alpha1` version holds opt-in alpha objects; see [api-versions](api-versions.md).
+
+| Kind | Scope | Short names | Role | Page |
+| :--- | :--- | :--- | :--- | :--- |
+| `Workload` | Namespaced | `kwl` | The unit of admission. One Workload stands for one job. | [workload](workload.md) |
+| `LocalQueue` | Namespaced | `queue`, `lq` | The queue that tenants submit to. It points to one ClusterQueue. | [local-queue](local-queue.md) |
+| `ClusterQueue` | Cluster | `cq` | Owns the quota, the queueing strategy and the preemption policy. | [cluster-queue](cluster-queue.md) |
+| `Cohort` | Cluster | `co` | Groups ClusterQueues and Cohorts that share unused quota. | [cohort](cohort.md) |
+| `ResourceFlavor` | Cluster | `flavor`, `rf` | Describes one kind of node with labels, taints and tolerations. | [resource-flavor](resource-flavor.md) |
+| `AdmissionCheck` | Cluster | `ac` | A gate that a controller must set to `Ready` before admission. | [admission-check](admission-check.md) |
+| `WorkloadPriorityClass` | Cluster | `wpc` | A priority for queueing and preemption only. | [workload-priority](workload-priority.md) |
+| `Topology` | Cluster | `topo` | The node levels for Topology-Aware Scheduling. | [topology-aware-scheduling](topology-aware-scheduling.md) |
+| `ProvisioningRequestConfig` | Cluster | `prc` | Parameters of the ProvisioningRequest AdmissionCheck. | [admission-check](admission-check.md) |
+| `MultiKueueConfig`, `MultiKueueCluster` | Cluster | `mkconf`, `mkc` | Worker clusters for MultiKueue. | [multikueue](multikueue.md) |
+
+The arrows show which field points to which object:
+
+```mermaid
+graph LR
+  Job["Job (batch/v1, JobSet, RayJob, ...)"] -- "label kueue.x-k8s.io/queue-name" --> LQ[LocalQueue]
+  Job -- "owner of" --> WL[Workload]
+  WL -- "spec.queueName" --> LQ
+  LQ -- "spec.clusterQueue" --> CQ[ClusterQueue]
+  CQ -- "spec.cohortName" --> CO[Cohort]
+  CO -- "spec.parentName" --> CO
+  CQ -- "spec.resourceGroups[].flavors[].name" --> RF[ResourceFlavor]
+  CQ -- "spec.admissionChecksStrategy" --> AC[AdmissionCheck]
+  RF -- "spec.topologyName" --> TP[Topology]
+  WL -- "spec.priorityClassRef" --> WPC[WorkloadPriorityClass]
+```
+
+## How a job goes through Kueue
+
+1. A user creates a job with the `kueue.x-k8s.io/queue-name` label. If a LocalQueue named `default` exists in the namespace, the webhook adds the label (see [local-queue-defaulting](local-queue-defaulting.md)).
+2. The mutating webhook of the integration suspends the job: `IntegrationManager.ApplyDefaultForSuspend`[^pkg-controller-jobframework-defaults.go] ([`defaults.go:38`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L38)).
+3. The job reconciler of the integration creates the Workload and owns it: `JobReconciler.ensureOneWorkload`[^pkg-controller-jobframework-reconciler.go] ([`reconciler.go:1303`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L1303)). The Workload reconciler does not create Workloads.
+4. The queue manager puts the Workload in the heap of its ClusterQueue. In each cycle, the scheduler takes the heads with `Manager.Heads`[^pkg-cache-queue-manager.go] ([`manager.go:1074`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L1074)) and a snapshot of the cache with `Cache.Snapshot`[^pkg-cache-scheduler-snapshot.go] ([`snapshot.go:316`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go#L316)).
+5. The scheduler assigns flavors, preempts if necessary, and writes `status.admission` with `QuotaReserved=True`: `Scheduler.schedule`[^pkg-scheduler-scheduler.go] ([`scheduler.go:381`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L381)). See [scheduler-internals](scheduler-internals.md).
+6. If the ClusterQueue has AdmissionChecks, their controllers set each check state. When all checks are `Ready`, the Workload gets `Admitted=True`. See [admission](admission.md).
+7. The job reconciler injects the flavor node labels and tolerations into the Pod templates and unsuspends the job: `JobReconciler.startJob` ([`reconciler.go:2135`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L2135)). For TAS, it also adds the `kueue.x-k8s.io/topology` scheduling gate[^pkg-podset-podset.go], which the TAS ungater removes later.
+8. `kube-scheduler` places the Pods. When the job finishes, the job reconciler sets `Finished=True` and the cache releases the quota.
+
+## Where the code lives
+
+| Path | Content |
+| :--- | :--- |
+| [`apis/kueue/v1beta2`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2) | The Go types and the CEL rules of the API objects. |
+| [`apis/config/v1beta2`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2) | The `Configuration` type of the manager. |
+| [`client-go`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/client-go) | The generated clientset, informers, listers and apply configurations. See [api-versions](api-versions.md#generated-client-go). |
+| [`cmd/kueue`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue) | The `kueue-controller-manager` binary. |
+| [`pkg/scheduler`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler) | The scheduling loop, the flavor assigner and preemption. |
+| [`pkg/cache/scheduler`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler) | The scheduler cache: quota, usage, the Cohort tree and TAS. |
+| [`pkg/cache/queue`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue) | The queue manager: the heaps of pending Workloads. |
+| [`pkg/controller/core`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core) | Reconcilers for Workload, ClusterQueue, LocalQueue, Cohort, ResourceFlavor and AdmissionCheck. |
+| [`pkg/controller/jobframework`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework) | The `GenericJob` interface and the shared job reconciler. |
+| [`pkg/controller/jobs`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs) | One package for each integration. |
+| [`pkg/controller/admissionchecks`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks) | The built-in AdmissionCheck controllers: MultiKueue, ProvisioningRequest, CapacityBuffer. |
+| [`pkg/controller/tas`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas) | TAS controllers, for example the topology ungater. |
+| [`pkg/webhooks`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks) | Webhooks for the Kueue objects. The job webhooks are in the integration packages. |
+| [`pkg/visibility`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility) | The on-demand visibility API server. |
+
+For the controllers and the in-memory state, see [architecture](architecture.md) and [cache-architecture](cache-architecture.md).
 
 ## Who uses it
 
@@ -94,6 +175,7 @@ LocalQueues and Cohorts carry no finalizer and are in the list only because of w
 ## Related pages
 
 - [architecture](architecture.md) — how the pieces fit together.
+- [api-versions](api-versions.md) — `v1beta2`, the alpha APIs and the generated client-go.
 - [workload](workload.md) — the gated-job object.
 - [cluster-queue](cluster-queue.md) — the quota pool.
 - [integrations](integrations.md) — which job APIs are supported.
@@ -110,3 +192,11 @@ LocalQueues and Cohorts carry no finalizer and are in the list only because of w
 [^pr-17842]: [PR #17842](https://github.com/kubernetes-sigs/kueue/pull/17842)
 [^pr-17766]: [PR #17766](https://github.com/kubernetes-sigs/kueue/pull/17766)
 [^site-content-en-docs-tasks-troubleshooting-troubleshooting_delete_clusterqueue.md]: [`site/content/en/docs/tasks/troubleshooting/troubleshooting_delete_clusterqueue.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/content/en/docs/tasks/troubleshooting/troubleshooting_delete_clusterqueue.md)
+[^pkg-controller-jobs]: [`pkg/controller/jobs`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs)
+[^apis-kueue-v1beta2]: [`apis/kueue/v1beta2`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2)
+[^pkg-controller-jobframework-defaults.go]: [`pkg/controller/jobframework/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go)
+[^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go)
+[^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
+[^pkg-podset-podset.go]: [`pkg/podset/podset.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/podset/podset.go#L80)

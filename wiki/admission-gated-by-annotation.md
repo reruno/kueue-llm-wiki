@@ -11,8 +11,16 @@ sources:
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
   - id: pkg-controller-jobframework-reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-21T00:00:00Z" }
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go
+  - id: pkg-util-webhook-validation_admissiongatedby.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/webhook/validation_admissiongatedby.go
+  - id: pkg-controller-jobframework-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go
+  - id: pkg-controller-core-workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
+  - id: pkg-workload-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
 ---
 
 # Admission Gated By Annotation
@@ -40,23 +48,28 @@ metadata:
 
 ## Annotation format
 
-A comma-separated list of controller names. Each name must be in the form `<subdomain>/<label>` (RFC 1123 subdomain, RFC 3986 path), e.g. `example.com/mygate`.[^keps-6915-scheduling-gated-by-annotation-README.md]
+The value is a comma-separated list of gate names. The webhook ([`validateAdmissionGatedByAnnotationFormat`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/webhook/validation_admissiongatedby.go#L92)) applies these rules to each name[^pkg-util-webhook-validation_admissiongatedby.go]:
+
+- The name is a domain-prefixed path, for example `example.com/mygate`. Kubernetes uses the same check for `spec.managedBy` of a Job.
+- The name has 63 characters or fewer (`MaxGateNameLengthForAdmissionGatedBy`).
+- The list has no empty names and no duplicate names.
 
 ## Constraints
 
-- The annotation can only be set **at job creation time**. Adding it after creation is rejected by the validation webhook.
-- After creation, the annotation can only be **reduced** (controllers removed) or **fully removed**. It cannot be added to or have new controllers appended.
-- Applies to all Kueue-managed job types (batch/v1 Job, JobSet, etc.).
+The update rule is in [`ValidateAdmissionGatedByAnnotationOnUpdate`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/webhook/validation_admissiongatedby.go#L45)[^pkg-util-webhook-validation_admissiongatedby.go]:
 
-[^keps-6915-scheduling-gated-by-annotation-README.md]
+- Set the annotation when you create the object. If the old value is empty and the new value is not empty, the webhook rejects the update ("cannot add admission gate after creation").
+- After creation, remove gate names or remove the full annotation. If the new list has a name that the old list does not have, the webhook rejects the update.
 
-## Observability
+The webhooks call these checks only when the `AdmissionGatedBy` gate is on. These webhooks use them: the generic `jobframework` validation (all job integrations), the Workload webhook, and the webhooks of Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet[^pkg-controller-jobframework-validation.go].
 
-Kueue emits events on the Workload:
-- `AdmissionGated` — when the workload is created with a non-empty `admission-gated-by` annotation.
-- `AdmissionGateCleared` — when the annotation is removed and the workload proceeds to admission.
+## Conditions and events
 
-[^keps-6915-scheduling-gated-by-annotation-README.md]
+The Workload controller sets the condition in [`mayUpdateConditionForAdmissionGatedBy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1475)[^pkg-controller-core-workload_controller.go]:
+
+1. If the Workload has the annotation and no gated condition, the controller sets `QuotaReserved=False` with the reason `AdmissionGated`. The message names the gates. The controller sends the event `AdmissionGated`.
+2. If the annotation is gone and the condition still has the reason `AdmissionGated`, the controller sets `QuotaReserved=False` with the reason `PendingEvaluation`. It sends the event `AdmissionGateCleared`. The scheduler can then reserve quota.
+3. If the Workload is on hold (`OnHold`), the controller does not change the condition. The job integration owns that hold. The annotation still blocks admission after the hold ends.
 
 ## Use case: resource prediction controller
 
@@ -71,7 +84,9 @@ Kueue emits events on the Workload:
 
 ## How it propagates
 
-The job reconciler copies the `kueue.x-k8s.io/admission-gated-by` annotation from the job to the corresponding Workload. The Workload's `IsAdmissible()` check returns `false` while the annotation is present.[^keps-6915-scheduling-gated-by-annotation-README.md]
+The job reconciler copies the annotation from the job to its Workload with [`PropagateAdmissionGatedByAnnotation`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L1637). If the job has no annotation, the function removes it from the Workload. `UpdateAdmissionGatedBy` patches an existing Workload and records the event `UpdatedWorkload` on the job[^pkg-controller-jobframework-reconciler.go]. The Pod group, StatefulSet, LeaderWorkerSet and DisaggregatedSet reconcilers call the same function.
+
+[`IsAdmissible`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L1390) returns `false` while [`HasAdmissionGate`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L1396) is true. Thus the queue manager does not put a gated Workload in a queue. `HasAdmissionGate` returns `false` when the feature gate is off, so the annotation has no effect then[^pkg-workload-workload.go].
 
 ## Related pages
 
@@ -83,3 +98,8 @@ The job reconciler copies the `kueue.x-k8s.io/admission-gated-by` annotation fro
 
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
 [^keps-6915-scheduling-gated-by-annotation-README.md]: [`keps/6915-scheduling-gated-by-annotation/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/6915-scheduling-gated-by-annotation/README.md)
+[^pkg-util-webhook-validation_admissiongatedby.go]: [`pkg/util/webhook/validation_admissiongatedby.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/webhook/validation_admissiongatedby.go)
+[^pkg-controller-jobframework-validation.go]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go#L108)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1475)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L1605)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L1390)

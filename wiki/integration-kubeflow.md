@@ -39,10 +39,38 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13714
   - id: issue-12564
     resource: https://github.com/kubernetes-sigs/kueue/issues/12564
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+  - id: pkg-controller-jobs-kubeflow-kubeflowjob-kubeflowjob_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go
+  - id: pkg-controller-jobs-mpijob-mpijob_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 ---
 
 # Integration: Kubeflow training jobs
+
+## Code map
+
+The table lists the code that implements this integration.[^pkg-controller-jobs-kubeflow-kubeflowjob-kubeflowjob_controller.go][^pkg-controller-jobs-mpijob-mpijob_controller.go]
+
+All links are at commit `272f3f31`.
+
+| Item | Code |
+| :--- | :--- |
+| Packages | `pkg/controller/jobs/kubeflow/kubeflowjob` (shared code), `pkg/controller/jobs/kubeflow/jobs/{pytorchjob,tfjob,xgboostjob,paddlejob,jaxjob}` (one package for each kind), and `pkg/controller/jobs/mpijob` (MPIJob, a separate implementation) |
+| Framework names | `kubeflow.org/pytorchjob`, `kubeflow.org/tfjob`, `kubeflow.org/xgboostjob`, `kubeflow.org/paddlejob`, `kubeflow.org/jaxjob`, `kubeflow.org/mpijob` |
+| Feature gate | None for these integrations. |
+| Interfaces | `GenericJob`, `JobWithPriorityClass`, `JobWithCustomValidation`, `JobWithManagedBy` ([`kubeflowjob_controller.go:42`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L42)). MPIJob has no `JobWithCustomValidation` ([`mpijob_controller.go:76`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go#L76)). |
+| PodSets | One PodSet for each replica type that has a non-nil spec, in a fixed order ([`PodSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L114), [`OrderedReplicaTypes`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L186)). `count` is `replicas`, default 1 ([`kubeflowjob_controller.go:236`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L236)). Order: PyTorchJob `Master, Worker`; TFJob `Chief, Master, PS, Worker, Eval`; XGBoostJob and PaddleJob `Master, Worker`; JAXJob `Worker`; MPIJob `Launcher, Worker` ([`mpijob_controller.go:236`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go#L236)). |
+| Suspend | `spec.runPolicy.suspend: true` ([`kubeflowjob_controller.go:51`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L51), [`mpijob_controller.go:88`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go#L88)). |
+| Resume | [`RunWithPodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L59) sets `suspend: false` and merges the PodSetInfos by position in the replica order. It defaults the Pod index offset of a PodSet group. MPIJob does that only without `runLauncherAsWorker` ([`mpijob_controller.go:135`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go#L135)). |
+| Restore | [`RestorePodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L81) does nothing if the PodSet count differs from the Workload. |
+| Finished | The `Succeeded` or `Failed` job condition ([`kubeflowjob_controller.go:100`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L100), [`mpijob_controller.go:181`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go#L181)). |
+| PodsReady | The `Running` job condition is `True` ([`kubeflowjob_controller.go:145`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L145), [`mpijob_controller.go:209`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go#L209)). |
+| Priority | `spec.runPolicy.schedulingPolicy.priorityClass`, else the first replica template with a `priorityClassName` ([`PriorityClass`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L173)). |
+| MultiKueue | Each kind has an adapter. The Kubeflow v1 kinds share [`kubeflowjob.NewMKAdapter`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_multikueue_adapter.go#L55). MPIJob has [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_multikueue_adapter.go#L42). |
+| TAS | The Pod index label is `training.kubeflow.org/replica-index`. With TAS on, `ValidateOnCreate` checks the TAS annotations of each replica ([`kubeflowjob_controller.go:197`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go#L197)). |
+| Elastic | Not supported. These integrations do not use WorkloadSlices. |
+| Dependencies | `github.com/kubeflow/training-operator` v1.9.4 and `github.com/kubeflow/mpi-operator` v0.8.2 in `go.mod`. |
 
 ## The common pattern
 
@@ -114,3 +142,5 @@ These webhooks did not re-run create-time validation on update, so a suspended j
 [^pr-13714]: [PR #13714](https://github.com/kubernetes-sigs/kueue/pull/13714)
 [^issue-12564]: [issue #12564](https://github.com/kubernetes-sigs/kueue/issues/12564)
 [^pr-16973]: [PR #16973](https://github.com/kubernetes-sigs/kueue/pull/16973)
+[^pkg-controller-jobs-kubeflow-kubeflowjob-kubeflowjob_controller.go]: [`pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go)
+[^pkg-controller-jobs-mpijob-mpijob_controller.go]: [`pkg/controller/jobs/mpijob/mpijob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go)

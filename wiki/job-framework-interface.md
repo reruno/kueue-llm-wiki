@@ -1,15 +1,15 @@
 ---
 type: Concept
 title: Job Framework Interface
-description: "The Kueue job framework defines the `GenericJob` interface and base reconciler that any new job type must implement to get full Kueue integration — suspend/resume lifecycle, quota accounting, condition propagation, and webhook scaffolding — for free."
+description: "The `GenericJob` interface, its optional interfaces, the generic `JobReconciler` and the registration API that give every Kueue job integration the same Workload lifecycle."
 tags: [integrations]
 sources:
   - id: keps-369-job-interface-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/369-job-interface/README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/keps/369-job-interface/README.md
   - id: pkg-controller-jobframework-interface.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/interface.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/interface.go
   - id: pkg-controller-jobframework-reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go
   - id: pr-16370
     resource: https://github.com/kubernetes-sigs/kueue/pull/16370
   - id: pr-16436
@@ -53,15 +53,15 @@ sources:
   - id: pr-17053
     resource: https://github.com/kubernetes-sigs/kueue/pull/17053
   - id: pkg-controller-jobframework-defaults.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go
   - id: pkg-controller-jobframework-validation.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go
   - id: CHANGELOG-CHANGELOG-0.20.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.19.md
   - id: pkg-controller-jobframework-multikueue.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/multikueue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/multikueue.go
   - id: pr-17420
     resource: https://github.com/kubernetes-sigs/kueue/pull/17420
   - id: pr-17738
@@ -95,13 +95,13 @@ sources:
   - id: pr-18600
     resource: https://github.com/kubernetes-sigs/kueue/pull/18600
   - id: keps-369-job-interface-kep.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/369-job-interface/kep.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/keps/369-job-interface/kep.yaml
   - id: pkg-controller-jobs-rayjob-rayjob_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayjob/rayjob_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go
   - id: pkg-controller-jobframework-base_webhook.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/base_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/base_webhook.go
   - id: pkg-controller-jobframework-integrationmanager.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/integrationmanager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/integrationmanager.go
   - id: pr-13114
     resource: https://github.com/kubernetes-sigs/kueue/pull/13114
   - id: pr-15652
@@ -111,7 +111,7 @@ sources:
   - id: pr-15851
     resource: https://github.com/kubernetes-sigs/kueue/pull/15851
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pr-19088
     resource: https://github.com/kubernetes-sigs/kueue/pull/19088
   - id: pr-19270
@@ -126,7 +126,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20113
   - id: pr-16221
     resource: https://github.com/kubernetes-sigs/kueue/pull/16221
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-14590
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14590
+  - id: pr-18555
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18555
+  - id: pkg-controller-jobs-jobs.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobs.go
+  - id: pkg-controller-jobframework-setup.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/setup.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Job Framework Interface
@@ -135,26 +143,28 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
 
 ## Purpose
 
-Without a common framework, every new job type would need to re-implement: detecting when Kueue admits/evicts the job, toggling `.spec.suspend`, managing finalizers, propagating status conditions, and webhook boilerplate. The `jobframework` package provides all of this generically.[^keps-369-job-interface-README.md]
+Each job type needs the same lifecycle: Kueue creates a Workload, keeps the job suspended until admission, starts it, stops it on eviction, and releases the Workload when the job ends. The `jobframework` package (`pkg/controller/jobframework/`) gives this lifecycle once. An integration implements the `GenericJob` interface and gets the reconciler, the finalizer handling and the webhook defaults.[^keps-369-job-interface-README.md]
+
+The code references below are at commit `272f3f31`. File names without a directory are in `pkg/controller/jobframework/`.
 
 ## The GenericJob interface
 
-Every integration must implement `GenericJob` (defined in `pkg/controller/jobframework/interface.go`):
+Every integration that uses the generic reconciler implements `GenericJob` ([`interface.go:39`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/interface.go#L39)).[^pkg-controller-jobframework-interface.go]
 
-| Method | Purpose |
-|---|---|
-| `Object()` | Returns the job as a `client.Object` |
-| `IsSuspended()` | Returns whether the job is currently suspended |
-| `Suspend()` | Suspends the job (sets `spec.suspend=true` or equivalent) |
-| `RunWithPodSetsInfo(podSetsInfo)` | Unsuspends the job; injects node affinity and pod counts from the admission |
-| `RestorePodSetsInfo(podSetsInfo)` | Removes the injected node affinity (called on eviction) |
-| `Finished(ctx)` | Reports whether the job has completed and what condition to set |
-| `PodSets(ctx)` | Returns `[]kueue.PodSet` describing how many pods the job needs per role |
-| `IsActive()` | Returns true if any pods are running |
-| `PodsReady(ctx, c, options ...PodsReadyOption)` | Returns true when all pods are in Ready state; for elastic jobs only the Pods admitted by the Workload slice passed via `WithWorkload` count (see below) |
-| `GVK()` | Returns the GroupVersionKind of the job type |
+| Method | What it does | Main caller |
+|---|---|---|
+| `Object() client.Object` | Returns the job object. The reconciler reads and patches this object. | everywhere |
+| `IsSuspended() bool` | Tells if the job is suspended (`spec.suspend`, scheduling gates, or the integration equivalent). | `ReconcileGenericJob`, `stopJob` |
+| `Suspend()` | Sets the job to suspended in memory. The caller patches the object. | `stopJob` (`reconciler.go:2258`), `reconcileChildJob` |
+| `RunWithPodSetsInfo(ctx, c, []podset.PodSetInfo) error` | Writes the admission result (count, node selector, tolerations, labels, annotations, scheduling gates) into the Pod templates and unsuspends the job. | `startJob` (`reconciler.go:2169`) |
+| `RestorePodSetsInfo(ctx, []podset.PodSetInfo) bool` | Removes the injected scheduling data and restores the original counts. It returns `true` if it changed something. On a PodSet count mismatch, it logs and returns `false`. | `stopJob` (`reconciler.go:2260`) |
+| `Finished(ctx) (message string, success, finished bool)` | Tells if the job completed or failed, with a message. | `reconcileFinishedJob` (`reconciler.go:729`) |
+| `PodSets(ctx, c) ([]kueue.PodSet, error)` | Builds the Workload PodSets from the job spec. | `JobPodSets` (`utils.go:58`) |
+| `IsActive() bool` | Tells if the job still has running Pods. | `reconcileEvicted`, `handleJobWithNoWorkload` |
+| `PodsReady(ctx, c, ...PodsReadyOption) bool` | Tells if all Pods are ready. For an elastic job, count only the Pods of the admitted Workload slice (see below). | `generatePodsReadyCondition` (`reconciler.go:2814`) |
+| `GVK() schema.GroupVersionKind` | Returns the GroupVersionKind of the job type. | indexes, events, names |
 
-[^pkg-controller-jobframework-interface.go]
+`Suspend` and `RunWithPodSetsInfo` change only the object in memory. The reconciler sends the change with `clientutil.Patch`, a JSON merge patch (see [Mutate third-party CRDs with a merge patch](#mutate-third-party-crds-with-a-merge-patch-not-update)).
 
 > **Signature change (action-required, [PR #11310](https://github.com/kubernetes-sigs/kueue/pull/11310)).** Removing global state from the TrainJob reconciler required passing the controller-runtime `client.Client` explicitly into several `GenericJob` methods rather than capturing it in package-level state. As of this change, `RunWithPodSetsInfo`, `PodSets`, `PodsReady`, and `ReclaimablePods` (the last on `JobWithReclaimablePods`) all take the client as an argument. This is a job-framework interface change that affects **every** integration, not just TrainJob — in-house/out-of-tree integrations must update their method signatures when upgrading.
 
@@ -162,21 +172,31 @@ Every integration must implement `GenericJob` (defined in `pkg/controller/jobfra
 
 ## Optional interfaces
 
-Additional optional interfaces enable specific features:
+The reconciler and the webhooks test the job with a Go type assertion. If the job implements an optional interface, they call it. The table lists every optional interface in `interface.go` at this commit, with its caller and the in-tree implementers.[^pkg-controller-jobframework-interface.go][^pkg-controller-jobframework-reconciler.go]
 
-| Interface | Feature |
-|---|---|
-| `JobWithReclaimablePods` | Elastic jobs: report completed pods so quota can be reclaimed |
-| `JobWithCustomStop` | Custom stop logic (beyond simple suspend toggle) |
-| `JobWithFinalize` | Custom cleanup after job finishes |
-| `JobWithSkip` | Skip reconciliation in certain states |
-| `JobWithPriorityClass` | Read priority class from a job-specific field |
-| `JobWithCustomValidation` | Custom webhook create/update validation |
-| `JobWithManagedBy` | MultiKueue: the job has a `spec.managedBy` field for multi-cluster dispatch |
-| `JobWithCustomQueueNameChange` | Override the default handling when the job's `queue-name` label changes (see below) |
-| `JobWithOnHold` | `IsOnHold()`: the job asks for its Workload's quota to be released without requeueing (see below) |
+| Interface (line) | Methods | What Kueue does with it | In-tree implementers |
+|---|---|---|---|
+| `JobWithPodLabelSelector` (`interface.go:106`) | `PodLabelSelector() string` | `kueuectl list pods` uses it to find the Pods of a job. The reconciler does not call it. | most job types |
+| `JobWithReclaimablePods` (`interface.go:113`) | `ReclaimablePods(ctx, c)` | `reconcileReclaimablePods` writes `status.reclaimablePods` so that Kueue releases the quota of finished Pods. Gate `ReclaimablePods`. | Job, JobSet, Pod, TrainJob |
+| `JobWithPartialPreemption` (`interface.go:125`) | `PodsToReclaim(ctx, c, wl, targets)` | `reconcilePartialPreemption` evicts the Pods that this method returns, through the Eviction API. Without it, Kueue evicts no Pods. Gate `PartialPreemption` (Alpha, off, v0.21).[^pr-14590] | Job, RayCluster, RayJob, RayService, SparkApplication |
+| `JobWithCustomStop` (`interface.go:134`) | `Stop(ctx, c, info, reason, msg) (bool, error)` | `stopJob` calls it instead of `Suspend` + `RestorePodSetsInfo`. It must be idempotent and make no API call if the job is already stopped. | Job, TrainJob |
+| `JobWithFinalize` (`interface.go:143`) | `Finalize(ctx, c)` | `finalizeJob` calls it when the job or its Workload finishes, when the job is deleted, and when the deactivation retention deletes the job. | Pod |
+| `JobWithSkip` (`interface.go:149`) | `Skip(ctx) bool` | `ReconcileGenericJob` returns at once if it returns `true`. | Pod, RayJob, RayService |
+| `JobWithOnHold` (`interface.go:155`) | `IsOnHold() bool` | `reconcileOnHold` releases the quota with reason `OnHold` (see below). | RayJob |
+| `JobWithPriorityClass` (`interface.go:162`) | `PriorityClass() string` | `getCustomPriorityClassFuncFromJob` uses it as the priority class source. | Kubeflow v1 jobs, MPIJob |
+| `JobWithCustomValidation` (`interface.go:169`) | `ValidateOnCreate`, `ValidateOnUpdate` | `BaseWebhook` adds the errors to its own validation. | Kubeflow v1 jobs |
+| `ComposableJob` (`interface.go:192`) | `Load`, `Run`, `ConstructComposableWorkload`, `ListChildWorkloads`, `FindMatchingWorkloads`, `Stop`, `ForEach`, `EnsureWorkloadOwnedByAllMembers`, `EquivalentToWorkload` | One Workload for many API objects. The reconciler calls these methods instead of the single-object path in `loadJob`, `findMatchingWorkloads`, `constructWorkload`, `startJob` and `stopJob`. | Pod (pod groups) |
+| `JobWithCustomWorkloadConditions` (`interface.go:230`) | `CustomWorkloadConditions(wl)` | `reconcileCustomWorkloadConditions` patches the returned conditions into the Workload status and ends the reconcile. | Pod |
+| `JobWithCustomEquivalenceOptions` (`interface.go:237`) | `CustomEquivalenceOptions(ctx, c, wl)` | `EquivalentToWorkload` adds the options to the PodSet comparison. | RayCluster, RayJob, RayService, SparkApplication, TrainJob |
+| `JobWithCustomWorkloadActivation` (`interface.go:244`) | `IsWorkloadActive() bool` | `syncCustomWorkloadActivation` writes the value to `spec.active`. | none at this commit |
+| `JobWithManagedBy` (`interface.go:251`) | `CanDefaultManagedBy`, `ManagedBy`, `SetManagedBy` | `ApplyDefaultForManagedBy` sets `kueue.x-k8s.io/multikueue` for MultiKueue. | AppWrapper, Job, JobSet, Kubeflow v1 jobs, MPIJob, Ray types, SparkApplication, TrainJob |
+| `JobWithCustomAnnotations` (`interface.go:272`) | `GetCustomAnnotations(ctx, c)` | `syncCustomAnnotations` merges the annotations into the job on the Workload-slice path. | RayJob, RayService, SparkApplication |
+| `ElasticWorkloadNameProvider` (`interface.go:280`) | `GetWorkloadNameExtraPart()` | `newWorkloadName` adds the value to the name of a Workload slice. | RayCluster, RayJob, RayService, SparkApplication |
+| `TopLevelJob` (`interface.go:289`) | `IsTopLevel() bool` | `findTopLevelAncestor` skips the owner walk if it returns `true`. | Pod |
+| `JobWithCustomQueueNameChange` (`interface.go:296`) | `CustomQueueNameChange(ctx, c, wl)` | `handleQueueNameChange` calls it instead of the generic `QueueNameChange` (see below). | Pod |
+| `JobWithCustomQueueNameChangePreparation` (`interface.go:305`) | `PrepareQueueNameChange(wl) bool` | `updateWorkloadPriorityAndQueueName` puts the queue change into the same update as the priority (see [pr-18329](#queue-name-and-priority-are-written-in-one-workload-update-pr-18329)). | Pod |
 
-[^pkg-controller-jobframework-interface.go]
+The Kubeflow v1 jobs implement the interfaces through the shared wrapper in `pkg/controller/jobs/kubeflow/kubeflowjob`. "Ray types" means RayCluster, RayJob and RayService.
 
 ### `JobWithCustomQueueNameChange` (serving workloads)
 
@@ -186,7 +206,7 @@ type JobWithCustomQueueNameChange interface {
 }
 ```
 
-Added in [PR #11191](https://github.com/kubernetes-sigs/kueue/pull/11191) (documented in [PR #11215](https://github.com/kubernetes-sigs/kueue/pull/11215)). The base reconciler normally syncs/reverts the Workload's `queue-name` to match the job. For **serving workloads** — long-running, non-completing integrations, specifically **LeaderWorkerSet** and **StatefulSet** (both managed through the Pod controller) — that generic handling raced with manual queue-name edits and could **revert** a deliberate label change at the Workload-object level. A job type that implements `JobWithCustomQueueNameChange` opts out of the generic path; the integration's own `CustomQueueNameChange` decides what to do. When the queue-name does change, the reconciler now also logs structured `oldQueueName`/`newQueueName` fields ([PR #11148](https://github.com/kubernetes-sigs/kueue/pull/11148)).
+Added in [PR #11191](https://github.com/kubernetes-sigs/kueue/pull/11191) (documented in [PR #11215](https://github.com/kubernetes-sigs/kueue/pull/11215)). The base reconciler normally syncs/reverts the Workload's `queue-name` to match the job. For **serving workloads** — long-running, non-completing integrations, specifically **LeaderWorkerSet** and **StatefulSet** (both managed through the Pod controller) — that generic handling raced with manual queue-name edits and could **revert** a deliberate label change at the Workload-object level. A job type that implements `JobWithCustomQueueNameChange` opts out of the generic path; the integration's own `CustomQueueNameChange` decides what to do. At this commit, the Pod integration is the only implementer. The generic `QueueNameChange` (`reconciler.go:1008`) logs the change with the keys `previousLocalQueue` and `localQueue`. [PR #11148](https://github.com/kubernetes-sigs/kueue/pull/11148) first added structured keys for this log.[^pkg-controller-jobframework-reconciler.go]
 
 ### `JobWithOnHold`
 
@@ -194,10 +214,11 @@ Added in [PR #11191](https://github.com/kubernetes-sigs/kueue/pull/11191) (docum
 
 ### MultiKueue adapter interfaces
 
-A MultiKueue adapter (`IntegrationCallbacks.MultiKueueAdapter`) implements `MultiKueueAdapter`: `SyncJob` (returns `deferred bool, err`), `DeleteRemoteObject`, `IsJobManagedByKueue` and `GVK`. Optional interfaces, all in `pkg/controller/jobframework/multikueue.go`:
+A MultiKueue adapter (`IntegrationCallbacks.MultiKueueAdapter`) implements `MultiKueueAdapter` (`multikueue.go:31`): `SyncJob` (returns `deferred bool, err`), `DeleteRemoteObject`, `IsJobManagedByKueue` and `GVK`. Optional interfaces, all in `pkg/controller/jobframework/multikueue.go`:
 
 | Interface | Purpose |
 |---|---|
+| `MultiKueueTerminalJobStatusSyncer` (`multikueue.go:62`) | `SyncTerminalJobStatus`: copy the terminal job status back when a worker still points at a replaced elastic Workload slice. It must not create or change remote objects. Only the Ray adapter implements it ([PR #18555](https://github.com/kubernetes-sigs/kueue/pull/18555), v0.21)[^pr-18555] |
 | `MultiKueueWatcher` | `GetEmptyList`, `WorkloadKeysFor`: watch remote objects and map them to manager Workloads |
 | `MultiKueueLocalJobWatcher` | `NewEmptyLocalJob`: watch the manager job so spec edits sync promptly (see [multikueue: Manager-side gate `MultiKueueRemoteSpecSync`](multikueue.md#manager-side-gate-multikueueremotespecsync)) |
 | `MultiKueueLocalStatusResetter` | `ResetLocalStatus`: clear the status copied from a remote object off a local object that stays in place while its Workload is requeued. It may run on every reconcile, so it must not write when there is nothing to reset, and a missing object is not an error. Only the single-Pod adapter implements it ([PR #17420](https://github.com/kubernetes-sigs/kueue/pull/17420); see [multikueue: Manager-side status reset after a requeue (`MultiKueueLocalStatusResetter`)](multikueue.md#manager-side-status-reset-after-a-requeue-multikueuelocalstatusresetter)) |
@@ -205,17 +226,75 @@ A MultiKueue adapter (`IntegrationCallbacks.MultiKueueAdapter`) implements `Mult
 
 [^pkg-controller-jobframework-multikueue.go]
 
-## The base reconciler
+## The base reconciler: `ReconcileGenericJob` step by step
 
-`JobReconciler` (`pkg/controller/jobframework/reconciler.go`) wraps a `GenericJob` and handles:
+`JobReconciler` (`reconciler.go:100`) holds the client, the event recorder, the queue manager, the scheduler cache and the configuration options. `NewGenericReconcilerFactory` (`reconciler.go:2879`) wraps it in a controller-runtime reconciler for one job type. Each reconcile calls `ReconcileGenericJob` (`reconciler.go:409`) with a fresh `GenericJob` from `NewJob`.[^pkg-controller-jobframework-reconciler.go]
 
-1. **Finalizer management**: creates the Workload with the `kueue.x-k8s.io/resource-in-use` finalizer and removes it from the Workload when the job is finished or gone.
-2. **Workload creation**: creates a `Workload` from `PodSets()` when the job is first observed.
-3. **Suspend/unsuspend**: calls `Suspend()` when the workload is evicted; calls `RunWithPodSetsInfo()` when admitted — injecting flavor-assigned node affinities.
-4. **Condition propagation**: copies the workload's `Admitted`/`Evicted`/`Finished` conditions to the job.
-5. **Deactivation**: sets `spec.active=false` on the workload when the job exceeds its backoff limit.
+Since [pr-18520](#reconcilegenericjob-is-split-into-step-helpers-pr-18520), the function is an ordered list of helpers. A helper that can end the reconcile returns `(done, result, err)`. The steps, in order:
 
-[^pkg-controller-jobframework-reconciler.go]
+1. **Error filter** (`reconciler.go:414`). A deferred function drops unretryable errors (`ignoreUnretryableError`) and adds the GVK to the returned error.
+2. **Load the job** (`reconciler.go:420`, `loadJob` at `:534`). A `ComposableJob` loads all its members. Otherwise, the reconciler gets the object. If the object is gone or has a deletion timestamp, `ShouldFinalize` is `true`.
+3. **Skip** (`reconciler.go:425`). If the job implements `JobWithSkip` and `Skip` returns `true`, the reconcile stops.
+4. **Finalize** (`reconciler.go:431`, `finalize` at `:550`). For a deleted or missing job, the reconciler calls `finalizeJob` (`JobWithFinalize`) and `finalizeWorkloads`. `finalizeWorkloads` (`:912`) calls `workload.FinalizeOrphanedWorkload` for each Workload of the job. With gate `FinishOrphanedWorkloads`, that function first marks the Workload `Finished` with reason `OwnerNotFound`. Then it removes the `kueue.x-k8s.io/resource-in-use` finalizer. A pod group with a live Kueue-managed owner only clears its admission. This step runs before the namespace and queue-name checks, so cleanup works for every job.
+5. **Namespace selector** (`reconciler.go:438`, `reconcileNamespaceSelector` at `:559`). The reconciler reads the Namespace. If the Namespace is not in the cache, it returns the `NotFound` error and controller-runtime requeues ([pr-16982](#a-namespace-missing-from-the-cache-requeues-the-job)). If `managedJobsNamespaceSelector` does not match, the reconcile stops.
+6. **Find the top-level ancestor** (`reconciler.go:442`, `findTopLevelAncestor` at `:581`). A `TopLevelJob` that returns `true` skips this walk. Otherwise, `FindAncestorJobManagedByKueue` (`reconciler.go:1174`) walks the owner references to the highest Kueue-managed ancestor. If the chain is too deep, it records a `JobNestingTooDeep` Warning event.
+7. **Queue-name filter** (`reconciler.go:447`, `shouldIgnoreJobWithoutQueueName` at `:602`). If `manageJobsWithoutQueueName` is off, a job without `kueue.x-k8s.io/queue-name` is ignored, unless an ancestor has one. If the option is on, a job without a queue name is ignored only when its namespace does not match the selector.
+8. **Child job** (`reconciler.go:453`, `reconcileChildJob` at `:635`). A job with a Kueue-managed ancestor never gets its own Workload. The reconciler may suspend it and then stops ([Child jobs](#child-jobs-skipchildjobsuspension)).
+9. **Get or fix the Workload** (`reconciler.go:460`, `ensureOneWorkload` at `:1303`). The reconciler uses one of three paths:
+   - A prebuilt Workload (`kueue.x-k8s.io/prebuilt-workload-name`): `ensurePrebuiltWorkload` adopts it ([A finished prebuilt Workload is not adopted](#a-finished-prebuilt-workload-is-not-adopted)).
+   - An elastic job: `ensureWorkloadSlices` (`:1401`). A change of only `PodSet.count` makes a new slice. Any other change falls back to the next path.
+   - All other jobs: `ensureMatchingWorkload` (`:1465`). `FindMatchingWorkloads` (`:1905`) lists the Workloads that the job controls and compares their PodSets (`EquivalentToWorkload`, `:2050`). A suspended job without a match reuses the first non-matching Workload without quota (`updateWorkloadToMatchJob`). A running job without a match is stopped (`stopJobWithoutMatchingWorkload`). The other non-matching Workloads are deleted. For the match, `syncMatchingWorkload` (`:1584`) syncs the AdmissionGatedBy and partial-preemption annotations, the priority with the queue name, and the WaitForPodsReady settings.
+10. **Custom conditions** (`reconciler.go:466`). A `JobWithCustomWorkloadConditions` patches its Workload conditions. If they changed, the reconcile stops.
+11. **Custom activation** (`reconciler.go:470`). A `JobWithCustomWorkloadActivation` writes its value to `spec.active`.
+12. **Finished Workload** (`reconciler.go:474`, `reconcileFinishedWorkload` at `:682`). If the Workload is finished, the reconciler calls `finalizeJob`, records `FinishedWorkload`, removes the Workload finalizer and stops.
+13. **Deleted Workload** (`reconciler.go:480`, `:695`). If the Workload has a deletion timestamp, the reconciler stops the job with reason `WorkloadDeleted`, removes the finalizer and stops.
+14. **On hold** (`reconciler.go:484`, `reconcileOnHold` at `:706`). See [`JobWithOnHold`](#jobwithonhold).
+15. **Finished job** (`reconciler.go:488`, `reconcileFinishedJob` at `:728`). If `Finished` returns `true`, the reconciler sets the Workload condition `Finished` with reason `Succeeded` or `Failed`, calls `finalizeJob` and stops. The Workload update starts a new reconcile, and step 12 removes the finalizer.
+16. **No Workload** (`reconciler.go:492`, `handleJobWithNoWorkload` at `:2642`). If no Workload exists, the reconciler stops a job that names a missing prebuilt Workload. It waits while the job still has active Pods (except for elastic jobs). Then it builds the Workload (`constructWorkload` → `ConstructWorkload` at `:2313`), sets the priority and creates it. `ConstructWorkload` adds the `resource-in-use` finalizer, the `kueue.x-k8s.io/job-uid` label and the controller owner reference. An `AlreadyExists` error is not a failure ([pr-18010](#alreadyexists-on-workload-create-is-not-an-error-pr-18010)).
+17. **Reclaimable Pods** (`reconciler.go:501`, `:754`). A `JobWithReclaimablePods` updates `status.reclaimablePods`. The step skips an evicted Workload that still holds quota ([pr-17147](https://github.com/kubernetes-sigs/kueue/pull/17147)).
+18. **PodsReady** (`reconciler.go:505`, `:780`). If WaitForPodsReady is on (globally or for the Workload), the reconciler updates the `PodsReady` condition from `job.PodsReady`.
+19. **Evicted** (`reconciler.go:509`, `reconcileEvicted` at `:794`). If `Evicted=True`, the reconciler stops the job with reason `WorkloadEvicted`. When the job has no active Pods, `clearAdmissionAfterEviction` (`:973`) clears the quota reservation. Then `handleWorkloadAfterDeactivatedPolicy` (`:1084`) deletes the job if `objectRetentionPolicies.workloads.afterDeactivatedByKueue` expired for a Workload that Kueue deactivated.
+20. **Suspended job** (`reconciler.go:513`, `reconcileSuspendedJob` at `:813`). If the Workload is admitted, `startJob` (`:2135`) builds the `PodSetInfo` list from `status.admission` (`getPodSetsInfoFromStatus`, `:2554`) and calls `RunWithPodSetsInfo` or `ComposableJob.Run`. A permanent start error finishes the Workload with reason `FailedToStart`. If the Workload is not admitted, the reconciler records AdmissionCheck changes and syncs a queue-name change (`handleQueueNameChange`, `:1001`).
+21. **Running but not admitted** (`reconciler.go:517`, `:870`). A running job whose Workload is not admitted is stopped with reason `NotAdmitted`. Elastic jobs are excepted, because scheduling gates hold their new Pods.
+22. **Partial preemption** (`reconciler.go:522`, `partial_preemption.go:52`). With gate `PartialPreemption`, the reconciler evicts the Pods above the retained count of each PodSet.
+23. **Nothing to do** (`reconciler.go:528`). The Workload is admitted and the job runs. For elastic jobs, the `ElasticJobUngater` controller removes the scheduling gates.
+
+`stopJob` (`reconciler.go:2226`) is the common stop path. It calls `JobWithCustomStop.Stop` or `ComposableJob.Stop` if the job implements them. Otherwise, it calls `Suspend` and `RestorePodSetsInfo` in one patch and records a `Stopped` event.[^pkg-controller-jobframework-reconciler.go]
+
+The job reconciler does not copy Workload conditions to the job. It also does not deactivate a Workload when the job fails: the Workload controller does that, for example for `waitForPodsReady.requeuingStrategy.backoffLimitCount`. The job reconciler writes `spec.active` only for a `JobWithCustomWorkloadActivation`.
+
+```mermaid
+flowchart TD
+    A[loadJob] --> B{JobWithSkip.Skip?}
+    B -- yes --> Z[return]
+    B -- no --> C{ShouldFinalize?}
+    C -- yes --> C1[finalizeJob + finalizeWorkloads] --> Z
+    C -- no --> D{namespace in cache and selected?}
+    D -- not found --> R[return NotFound: requeue]
+    D -- not selected --> Z
+    D -- yes --> E[findTopLevelAncestor]
+    E --> F{ignore: no queue name?}
+    F -- yes --> Z
+    F -- no --> G{top level?}
+    G -- no --> G1[reconcileChildJob] --> Z
+    G -- yes --> H[ensureOneWorkload]
+    H --> I{Workload finished, deleted, or job on hold?}
+    I -- yes --> I1[finalize or stop job, release quota or finalizer] --> Z
+    I -- no --> J{job.Finished?}
+    J -- yes --> J1[set Workload Finished, finalizeJob] --> Z
+    J -- no --> K{Workload exists?}
+    K -- no --> K1[handleJobWithNoWorkload: create Workload] --> Z
+    K -- yes --> L[reclaimable Pods, PodsReady]
+    L --> M{Evicted?}
+    M -- yes --> M1[stopJob, clear admission when inactive] --> Z
+    M -- no --> N{job suspended?}
+    N -- yes --> N1{admitted?}
+    N1 -- yes --> N2[startJob: RunWithPodSetsInfo] --> Z
+    N1 -- no --> N3[sync queue name] --> Z
+    N -- no --> O{admitted?}
+    O -- no --> O1[stopJob NotAdmitted, except elastic] --> Z
+    O -- yes --> P[reconcilePartialPreemption] --> Z
+```
 
 ### A Namespace missing from the cache requeues the job
 
@@ -223,17 +302,37 @@ After the finalize branch, `ReconcileGenericJob` reads the job's Namespace to ap
 
 ## Webhook scaffolding
 
-`BaseWebhook` provides mutating and validating webhook handlers that every integration gets for free:
+`BaseWebhook[T]` (`base_webhook.go:38`) is a generic webhook that `BaseWebhookFactory` (`base_webhook.go:49`) registers for one job type. At this commit, AppWrapper and the five Kubeflow v1 jobs use it. The other integrations have their own webhook, but they call the same helpers in the same order.[^pkg-controller-jobframework-base_webhook.go]
 
-- **Defaulting**: injects `kueue.x-k8s.io/queue-name` from namespace default (when a `default` LocalQueue exists); ensures `spec.suspend=true` if the job has a queue label but is not yet admitted.
-- **Validation on create**: validates the queue-name label format (a valid LocalQueue name), prebuilt-workload, max-exec-time and related annotations; it does not check that the LocalQueue exists.
-- **Validation on update**: the queue label is immutable while the job is not suspended; a changed non-empty value on a suspended job is format-validated (see below).
+`Default` (`base_webhook.go:74`) runs four helpers:
 
-[^pkg-controller-jobframework-base_webhook.go]
+1. `ApplyDefaultLocalQueue` (`defaults.go:60`). If the namespace has a LocalQueue named `default`, the job has no queue name, and no Kueue-managed owner, it sets `kueue.x-k8s.io/queue-name: default`. It reads the Namespace only at that point, and skips namespaces that `managedJobsNamespaceSelector` excludes.
+2. `ApplyDefaultWorkloadPriorityClass` (`defaults.go:112`). With gate `WorkloadPriorityClassDefaulting`, if a WorkloadPriorityClass named `default` exists, it sets `kueue.x-k8s.io/priority-class: default`. The same owner and namespace checks apply.
+3. `ApplyDefaultForSuspend` (`defaults.go:38`). It calls `WorkloadShouldBeSuspended` (`utils.go:128`). That function returns `true` for a job with a queue name and no Kueue-managed ancestor, or for a job without a queue name when `manageJobsWithoutQueueName` is on and the namespace matches. Then `ApplyDefaultForSuspend` suspends the job only if the namespace matches the selector.
+4. `ApplyDefaultForManagedBy` (`defaults.go:156`). For a `JobWithManagedBy`, if the ClusterQueue of the LocalQueue has a MultiKueue AdmissionCheck, it sets `managedBy` to `kueue.x-k8s.io/multikueue`. It reads the ClusterQueue from the scheduler cache.
+
+`ValidateCreate` (`base_webhook.go:96`) runs `ValidateJobOnCreate` (`validation.go:101`):
+
+- `ValidateQueueName`: the queue name is a DNS-1123 subdomain. The webhook does not check that the LocalQueue exists.
+- `validateCreateForPrebuiltWorkload`: the prebuilt Workload name is valid, and the job type supports prebuilt Workloads (`supportedPrebuiltWlJobGVKs`, `validation.go:81`).
+- `validateCreateForMaxExecTime`: `kueue.x-k8s.io/max-exec-time-seconds` is a positive int32.
+- `ValidateElasticJobAnnotation`: the elastic-job annotation is allowed only for Job, RayCluster, RayJob, RayService and SparkApplication (`validation.go:74`).
+- `ValidateWaitForPodsReadyAnnotation`: the per-Workload WaitForPodsReady annotation.
+- With gate `AdmissionGatedBy`, the `admission-gated-by` annotation.
+
+`ValidateUpdate` (`base_webhook.go:112`) runs `ValidateJobOnUpdate` (`validation.go:124`):
+
+- `validateUpdateForQueueName`: the queue name is immutable while the job runs. On a suspended job, a changed non-empty value must be valid. The label cannot be removed in a namespace with a default LocalQueue.
+- The prebuilt Workload name is immutable while the job runs.
+- The max-exec-time and WorkloadPriorityClass label rules.
+- The elastic-job annotation and the partial-preemption opt-in are immutable.
+- The WaitForPodsReady and AdmissionGatedBy annotation rules.
+
+A job type that implements `JobWithCustomValidation` adds its own errors after these. The mutating webhook of a `BaseWebhook` job runs on `create` only. See [webhooks](webhooks.md) for the webhook names, paths and verbs.[^pkg-controller-jobframework-validation.go][^pkg-controller-jobframework-defaults.go]
 
 ## Integration registration
 
-A new integration registers through `IntegrationManager.RegisterIntegration()` (wired from `pkg/controller/jobs/jobs.go`). The batch Job does:
+Each integration package has a `RegisterIntegration(m *IntegrationManager) error` function that calls `m.RegisterIntegration(FrameworkName, IntegrationCallbacks{...})`. `RegisterIntegrations` in `pkg/controller/jobs/jobs.go` calls them in an explicit list. The packages do not register themselves in `init()`.[^pkg-controller-jobs-jobs.go] The batch Job does:
 
 ```go
 m.RegisterIntegration(FrameworkName /* "batch/job" */, jobframework.IntegrationCallbacks{
@@ -246,24 +345,48 @@ m.RegisterIntegration(FrameworkName /* "batch/job" */, jobframework.IntegrationC
 })
 ```
 
-The integration manager enumerates all registered integrations to wire up controllers and webhooks during manager startup.[^pkg-controller-jobframework-integrationmanager.go]
+The fields of `IntegrationCallbacks` (`integrationmanager.go:57`):[^pkg-controller-jobframework-integrationmanager.go]
+
+| Field | Required | Meaning |
+|---|---|---|
+| `NewJob` | for `GenericJob` integrations | Returns an empty `GenericJob`. |
+| `GVK` | when `NewJob` is not set | The GVK of the job type. Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet use it. |
+| `NewReconciler` | yes | The reconciler factory. Most integrations use `NewGenericReconcilerFactory`. Deployment uses `NewNoopReconcilerFactory`. |
+| `NewAdditionalReconcilers` | no | More reconcilers for the same type. |
+| `SetupWebhook` | yes | Registers the mutating and validating webhooks. |
+| `JobType` | yes | An object of the webhook type, for example `&batchv1.Job{}`. |
+| `SetupIndexes` | no | Registers field indexes. |
+| `AddToScheme` | no | Adds the API types to the manager scheme. |
+| `CanSupportIntegration` | no | Extra startup check. SparkApplication and DisaggregatedSet use it to require their feature gates. |
+| `MultiKueueAdapter` | no | The MultiKueue adapter (see above). |
+| `DependencyList` | no | Deprecated. Use `ImplicitlyEnabledFrameworkNames`. |
+| `ImplicitlyEnabledFrameworkNames` | no | Integrations that Kueue enables together with this one. Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet name `pod` ([PR #6736](https://github.com/kubernetes-sigs/kueue/pull/6736)). |
+
+At startup, `IntegrationManager.SetupControllers` (`setup.go:52`) does this for each registered integration:[^pkg-controller-jobframework-setup.go]
+
+1. It adds the implicitly enabled integrations to `integrations.frameworks` and checks the dependencies.
+2. For an enabled integration, it calls `CanSupportIntegration`. A failure stops the manager.
+3. If the API server does not serve the CRD, it registers the webhook now. It starts the controller later, when `WaitForAPI` sees the CRD (`setup.go:93`).
+4. If the CRD exists, it creates the reconcilers and the webhook, and marks the integration as enabled.
+5. For a disabled integration, it registers a no-op webhook (`setup.go:109`). The installed webhook configuration names every job type with `failurePolicy: Fail`, and the no-op handler accepts these requests.
 
 ## How PodSets map to quota
 
 `PodSets()` returns a list of `kueue.PodSet` objects, each with:
-- `name`: a logical role (e.g. `driver`, `executor`, `leader`, `worker`).
-- `count`: how many pods.
-- `template`: a `PodTemplateSpec` — Kueue reads the resource requests from here.
 
-Kueue sums the resource requests across all pods in each PodSet and tracks them as quota usage. When the workload is admitted, `RunWithPodSetsInfo()` injects node affinities (from the assigned ResourceFlavor's node labels/taints) back into the job's pod template.
+- `name`: a logical role (e.g. `driver`, `executor`, `leader`, `worker`).
+- `count`: how many pods, and an optional `minCount` for partial admission.
+- `template`: a `PodTemplateSpec`. Kueue reads the resource requests from here.
+
+`JobPodSets` (`utils.go:58`) calls `PodSets()` and removes fields that do not affect scheduling (`SanitizePodSets`). Kueue sums the resource requests of all Pods in each PodSet and charges them to the quota. At admission, `getPodSetsInfoFromStatus` (`reconciler.go:2554`) builds one `podset.PodSetInfo` for each PodSet. The info has the count, the node selector and tolerations of the assigned ResourceFlavors, the `podSetUpdates` of the AdmissionChecks, and the Kueue labels and annotations (for example `kueue.x-k8s.io/workload`). `RunWithPodSetsInfo` merges it into the Pod templates.[^pkg-controller-jobframework-reconciler.go]
 
 ## Writing a new integration (checklist)
 
 1. Implement `GenericJob` for your CRD type.
-2. Implement optional interfaces as needed (especially `JobWithReclaimablePods` for elastic jobs, `JobWithManagedBy` for MultiKueue support).
-3. Create a `BaseWebhook` wrapping your type; register it with the webhook server.
-4. Register through `IntegrationManager.RegisterIntegration()` (wired from `pkg/controller/jobs/jobs.go`).
-5. Add integration tests under `test/integration/controller/jobs/yourkind/`.
+2. Implement the optional interfaces that you need, for example `JobWithReclaimablePods` for dynamic reclaim and `JobWithManagedBy` for MultiKueue.
+3. Write `SetupWebhook`. Use `BaseWebhookFactory`, or call the `ApplyDefault*` and `ValidateJobOn*` helpers from your own webhook.
+4. Add a `RegisterIntegration` function. For an in-tree integration, add it to `RegisterIntegrations` in `pkg/controller/jobs/jobs.go`. Add the webhook names to `config/components/webhook/kustomization.yaml`.
+5. Add integration tests under `test/integration/singlecluster/controller/jobs/<kind>/`.
 
 ## Mutate third-party CRDs with a merge patch, not `Update`
 
@@ -273,7 +396,7 @@ Use `clientutil.Patch` (JSON merge patch via `client.MergeFrom`) in `RunWithPodS
 
 ## Ownership markers, not names
 
-When a reconciler resolves a Workload from a **client-supplied** label or annotation (pod-group name, prebuilt-workload name, slice name), the name alone is not an identity. Require a second condition Kueue stamps itself — the `kueue.x-k8s.io/is-group-workload` marker plus an owner-reference *shape* check, in the pod-group case — and apply it on **every** path that reaches the lookup, including the finalize path that runs before the queue-name and namespace-selector checks. See [integration-plain-pod: PodGroup Workload adoption is guarded by `is-group-workload`](integration-plain-pod.md#podgroup-workload-adoption-is-guarded-by-is-group-workload) ([PR #13960](https://github.com/kubernetes-sigs/kueue/pull/13960)).
+When a reconciler resolves a Workload from a **client-supplied** label or annotation (pod-group name, prebuilt-workload name, slice name), the name alone is not an identity. Require a second condition Kueue stamps itself — the `kueue.x-k8s.io/is-group-workload` marker plus an owner-reference *shape* check, in the pod-group case — and apply it on **every** path that reaches the lookup, including the finalize path that runs before the queue-name and namespace-selector checks. See [pod-group: PodGroup Workload adoption is guarded by `is-group-workload`](pod-group.md#podgroup-workload-adoption-is-guarded-by-is-group-workload) ([PR #13960](https://github.com/kubernetes-sigs/kueue/pull/13960)).
 
 ## `RestorePodSetsInfo` takes a context
 
@@ -281,7 +404,7 @@ When a reconciler resolves a Workload from a **client-supplied** label or annota
 
 ## `FindMatchingWorkloads` only considers Workloads the job controls
 
-`FindMatchingWorkloads` lists Workloads through the owner-reference field index, which matches **all** ownerReferences of the job's GVK, including non-controller ones. The reconciler used to treat every listed Workload as its own, causing a nil-pointer dereference in `EquivalentToWorkload` (a permanent reconcile error loop for that job), deletion of Workloads controlled by other objects (`toDelete` path) and spec overwrite of foreign Workloads for suspended jobs (`toUpdate` path). It now skips (V(2) log) any listed Workload not controlled by this job before the equivalence check. The UID is deliberately **not** compared there, so stale-UID cleanup through `FinishOrphanedWorkloads` still works; `EquivalentToWorkload` also got a nil guard on the controller owner reference. Pod-group Workloads are controller-less by design and use their own equivalence check, so they are unaffected[^pr-13573] (backports [PR #15526](https://github.com/kubernetes-sigs/kueue/pull/15526), [PR #15527](https://github.com/kubernetes-sigs/kueue/pull/15527)).
+`FindMatchingWorkloads` lists Workloads through the owner-reference field index, which matches **all** ownerReferences of the job's GVK, including non-controller ones. The reconciler used to treat every listed Workload as its own, causing a nil-pointer dereference in `EquivalentToWorkload` (a permanent reconcile error loop for that job), deletion of Workloads controlled by other objects (`toDelete` path) and spec overwrite of foreign Workloads for suspended jobs (`toUpdate` path). It now skips (V(5) log at this commit) any listed Workload not controlled by this job before the equivalence check. The UID is deliberately **not** compared there, so stale-UID cleanup through `FinishOrphanedWorkloads` still works; `EquivalentToWorkload` also got a nil guard on the controller owner reference. Pod-group Workloads are controller-less by design and use their own equivalence check, so they are unaffected[^pr-13573] (backports [PR #15526](https://github.com/kubernetes-sigs/kueue/pull/15526), [PR #15527](https://github.com/kubernetes-sigs/kueue/pull/15527)).
 
 ## Defaulting must respect `managedJobsNamespaceSelector`
 
@@ -291,7 +414,7 @@ When a reconciler resolves a Workload from a **client-supplied** label or annota
 
 ## Child jobs: `SkipChildJobSuspension`
 
-A *non-top-level* job is one whose ancestor is a Kueue-managed job, for example a JobSet's child `batch/v1 Job` or a RayJob's RayCluster. For such a job, `ReconcileGenericJob` returns right after the namespace-selector check. Historically it first **suspended the child** if the child was not finished and not suspended and no unfinished ancestor Workload could be found (`shouldSuspendChildJob` → `getLatestNotFinishedWorkloadForObject(ancestor)`, with special cases for workload slicing). This dates from early integrations. Every supported parent controller (JobSet, Kubeflow Trainer v2, KubeRay ≥ 1.7) now suspends or deletes its own children, so the code mostly generated extra API traffic[^pr-16370][^pkg-controller-jobframework-reconciler.go].
+A *non-top-level* job is one whose ancestor is a Kueue-managed job, for example a JobSet's child `batch/v1 Job` or a RayJob's RayCluster. For such a job, `ReconcileGenericJob` calls `reconcileChildJob` after the queue-name check and returns (step 8 above). Unless `SkipChildJobSuspension` is on, `reconcileChildJob` first **suspends the child** if the child is not finished, not suspended, and the latest unfinished ancestor Workload is missing or not admitted (`shouldSuspendChildJob` → `getLatestNotFinishedWorkloadForObject(ancestor)`). With workload slicing, it suspends only when that ancestor Workload is evicted. This dates from early integrations. Every supported parent controller (JobSet, Kubeflow Trainer v2, KubeRay ≥ 1.7) now suspends or deletes its own children, so the code mostly generated extra API traffic[^pr-16370][^pkg-controller-jobframework-reconciler.go].
 
 It is also **racy with elastic Workload slices under MultiKueue** (Ray autoscaling). Suppose a worker scales W0 → W1 → W2. Slice W1 is already finished, while W2 does not yet have an owner reference to the worker-side RayJob. In that window the ancestor lookup returns nil, and the generic reconciler suspends the running child RayCluster, even though W2 is already admitted.
 
@@ -305,9 +428,9 @@ It is also **racy with elastic Workload slices under MultiKueue** (Ray autoscali
 Some Kueue labels and annotations are read by controllers that **trust** them. A configuration could ask for these keys to be copied from the Job or Pod onto its Workload, either through `integrations.labelKeysToCopy` or as `CustomMetricLabels` sources. That let a job author forge them. #14227 makes `WithLabelKeysToCopy` / `WithAnnotationsToCopy` drop these keys whatever the configuration says. Every path that copies metadata onto a Workload reads its keys from these two options, including the pod group and the LWS adapter[^pr-16773][^pkg-controller-jobframework-reconciler.go]:
 
 - labels (`nonInheritableLabels`): `kueue.x-k8s.io/multikueue-origin`, `kueue.x-k8s.io/concurrent-admission-parent`, `kueue.x-k8s.io/job-uid`;
-- annotations (`nonInheritableAnnotations`): `component-workload-index`, `job-owner-gvk`, `job-owner-name`, `priority-boost`, `workload-allowed-resource-flavors`, `workload-slice-name`, `workload-slice-replacement-for`, `is-group-workload` (all `kueue.x-k8s.io/`).
+- annotations (`nonInheritableAnnotations`): `component-workload-index`, `job-owner-gvk`, `job-owner-name`, `workload-allowed-resource-flavors`, `workload-slice-name`, `workload-slice-replacement-for`, `is-group-workload` (all `kueue.x-k8s.io/`).
 
-What the keys protect: `multikueue-origin` marks a Workload as MultiKueue-placed for the worker watch, the GC and `ValidateRemoteObjectOwnership`. `priority-boost` feeds effective priority. `job-owner-*` are read by MultiKueue ahead of the owner reference. MultiKueue's remote copy is built by `cloneForCreate`, not from these options, so it is unaffected. `job-uid` is filtered too, but integrations write the real owner UID right after building the Workload. Shipped in **v0.20.1 (pr-16773) and v0.19.8 (pr-16774)**.
+What the keys protect: `multikueue-origin` marks a Workload as MultiKueue-placed for the worker watch, the GC and `ValidateRemoteObjectOwnership`. The list had `priority-boost` until PR #19177 made the boost the `spec.priorityBoost` field. Kueue no longer reads that annotation, so the list does not need it. `job-owner-*` are read by MultiKueue ahead of the owner reference. MultiKueue's remote copy is built by `cloneForCreate`, not from these options, so it is unaffected. `job-uid` is filtered too, but integrations write the real owner UID right after building the Workload. Shipped in **v0.20.1 (pr-16773) and v0.19.8 (pr-16774)**.
 
 The configuration is still **accepted**, because refusing it would break existing setups. Instead, since #16779 the manager logs any `labelKeysToCopy` entries that `NonInheritableLabelsIn` reports, once at startup at Info level (v0.20.1 pr-16874, v0.19.8 pr-16878). #16881 removed the log mention from the API field comment and added a "keep in sync" note on the two lists. Workload-scoped custom metric sources are not checked, because a metric naming an internal key reports the Workload's own value[^pr-16779][^pr-16881][^CHANGELOG-CHANGELOG-0.20.md]. Copying annotations generally is now supported by `integrations.annotationKeysToCopy` (see below).
 
@@ -398,30 +521,30 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 - [integration-statefulset](integration-statefulset.md)
 - [integration-rayjob](integration-rayjob.md)
 
-[^keps-369-job-interface-kep.yaml]: [`keps/369-job-interface/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/369-job-interface/kep.yaml)
-[^keps-369-job-interface-README.md]: [`keps/369-job-interface/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/369-job-interface/README.md)
-[^pkg-controller-jobframework-interface.go]: [`pkg/controller/jobframework/interface.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/interface.go)
-[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go)
+[^keps-369-job-interface-kep.yaml]: [`keps/369-job-interface/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/keps/369-job-interface/kep.yaml)
+[^keps-369-job-interface-README.md]: [`keps/369-job-interface/README.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/keps/369-job-interface/README.md)
+[^pkg-controller-jobframework-interface.go]: [`pkg/controller/jobframework/interface.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/interface.go)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go)
 [^pr-16754]: [PR #16754](https://github.com/kubernetes-sigs/kueue/pull/16754)
-[^pkg-controller-jobs-rayjob-rayjob_controller.go]: [`pkg/controller/jobs/rayjob/rayjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayjob/rayjob_controller.go)
+[^pkg-controller-jobs-rayjob-rayjob_controller.go]: [`pkg/controller/jobs/rayjob/rayjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go)
 [^pr-12948]: [PR #12948](https://github.com/kubernetes-sigs/kueue/pull/12948)
-[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
-[^pkg-controller-jobframework-multikueue.go]: [`pkg/controller/jobframework/multikueue.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/multikueue.go)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.19.md)
+[^pkg-controller-jobframework-multikueue.go]: [`pkg/controller/jobframework/multikueue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/multikueue.go)
 [^pr-16982]: [PR #16982](https://github.com/kubernetes-sigs/kueue/pull/16982)
 [^pr-17843]: [PR #17843](https://github.com/kubernetes-sigs/kueue/pull/17843)
 [^pr-17869]: [PR #17869](https://github.com/kubernetes-sigs/kueue/pull/17869)
-[^pkg-controller-jobframework-base_webhook.go]: [`pkg/controller/jobframework/base_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/base_webhook.go)
-[^pkg-controller-jobframework-integrationmanager.go]: [`pkg/controller/jobframework/integrationmanager.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/integrationmanager.go)
+[^pkg-controller-jobframework-base_webhook.go]: [`pkg/controller/jobframework/base_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/base_webhook.go)
+[^pkg-controller-jobframework-integrationmanager.go]: [`pkg/controller/jobframework/integrationmanager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/integrationmanager.go)
 [^pr-13114]: [PR #13114](https://github.com/kubernetes-sigs/kueue/pull/13114)
 [^pr-15652]: [PR #15652](https://github.com/kubernetes-sigs/kueue/pull/15652)
 [^pr-13573]: [PR #13573](https://github.com/kubernetes-sigs/kueue/pull/13573)
 [^pr-13375]: [PR #13375](https://github.com/kubernetes-sigs/kueue/pull/13375)
-[^pkg-controller-jobframework-defaults.go]: [`pkg/controller/jobframework/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/defaults.go)
-[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^pkg-controller-jobframework-defaults.go]: [`pkg/controller/jobframework/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.20.md)
 [^pr-15851]: [PR #15851](https://github.com/kubernetes-sigs/kueue/pull/15851)
 [^pr-16370]: [PR #16370](https://github.com/kubernetes-sigs/kueue/pull/16370)
 [^pr-16436]: [PR #16436](https://github.com/kubernetes-sigs/kueue/pull/16436)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
 [^pr-16460]: [PR #16460](https://github.com/kubernetes-sigs/kueue/pull/16460)
 [^pr-16470]: [PR #16470](https://github.com/kubernetes-sigs/kueue/pull/16470)
 [^pr-16773]: [PR #16773](https://github.com/kubernetes-sigs/kueue/pull/16773)
@@ -440,7 +563,7 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 [^pr-17053]: [PR #17053](https://github.com/kubernetes-sigs/kueue/pull/17053)
 [^pr-16973]: [PR #16973](https://github.com/kubernetes-sigs/kueue/pull/16973)
 [^pr-16221]: [PR #16221](https://github.com/kubernetes-sigs/kueue/pull/16221)
-[^pkg-controller-jobframework-validation.go]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go)
+[^pkg-controller-jobframework-validation.go]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go)
 [^pr-13775]: [PR #13775](https://github.com/kubernetes-sigs/kueue/pull/13775)
 [^pr-18520]: [PR #18520](https://github.com/kubernetes-sigs/kueue/pull/18520)
 [^issue-18419]: [issue #18419](https://github.com/kubernetes-sigs/kueue/issues/18419)
@@ -449,3 +572,7 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 [^pr-18218]: [PR #18218](https://github.com/kubernetes-sigs/kueue/pull/18218)
 [^pr-18803]: [PR #18803](https://github.com/kubernetes-sigs/kueue/pull/18803)
 [^pr-18600]: [PR #18600](https://github.com/kubernetes-sigs/kueue/pull/18600)
+[^pr-14590]: [PR #14590](https://github.com/kubernetes-sigs/kueue/pull/14590)
+[^pr-18555]: [PR #18555](https://github.com/kubernetes-sigs/kueue/pull/18555)
+[^pkg-controller-jobs-jobs.go]: [`pkg/controller/jobs/jobs.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobs.go)
+[^pkg-controller-jobframework-setup.go]: [`pkg/controller/jobframework/setup.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/setup.go)

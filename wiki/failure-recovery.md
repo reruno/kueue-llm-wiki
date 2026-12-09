@@ -20,7 +20,25 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18032
   - id: issue-16497
     resource: https://github.com/kubernetes-sigs/kueue/issues/16497
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-L212
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L212
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-L136
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L136
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-L119
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L119
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-L221
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L221
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-L270
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L270
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-L50
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L50
+  - id: cmd-kueue-app-server.go-L470
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L470
+  - id: cmd-kueue-app-server.go-L432
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L432
+  - id: test-integration-singlecluster-controller-failurerecovery-suite_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/singlecluster/controller/failurerecovery/suite_test.go#L63
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
 ---
 
 # Failure Recovery
@@ -43,12 +61,51 @@ For `batch/v1` Jobs with `podReplacementPolicy: Failed`, Kubernetes will not sta
 
 ## Solution: force-delete after a grace period
 
-Kueue's failure recovery controller watches pods belonging to Kueue-managed workloads. When a pod's `deletionTimestamp` passed more than a fixed 1-minute threshold ago, the pod is on a node with the `node.kubernetes.io/unreachable` taint, **and** the pod has the opt-in annotation, Kueue:
+The failure recovery controller (`TerminatingPodReconciler`) force-deletes a Pod when all of these are true[^pkg-controller-failurerecovery-pod_termination_controller.go-L212][^pkg-controller-failurerecovery-pod_termination_controller.go-L136]:
 
-1. Moves the pod to the `Failed` phase (writes status update).
-2. Force-deletes the pod (removes it from etcd).
+- The Pod has the annotation `kueue.x-k8s.io/safe-to-forcefully-delete: "true"`.
+- The Pod has a `deletionTimestamp`, and that time is more than 1 minute in the past.
+- The node of the Pod (`spec.nodeName`) has the `node.kubernetes.io/unreachable` taint.
 
-This unblocks the Job controller, which then starts replacement pods.[^keps-6757-failure-recovery-README.md][^pkg-controller-failurerecovery-pod_termination_controller.go]
+**Correction (2026-12-09)**: this page previously said that the controller watches only Pods of Kueue-managed Workloads. The code checks only the annotation and the `deletionTimestamp` (`podEligibleForTermination`). It does not check a queue name or a Workload. Any annotated Pod in the cluster qualifies[^pkg-controller-failurerecovery-pod_termination_controller.go-L212].
+
+### Reconcile flow
+
+```mermaid
+flowchart TD
+    P["Pod event: Pod becomes eligible"] --> R
+    N["Node event: unreachable taint added"] -->|"mapNodeToPods (index spec.nodeName)"| R
+    R["Reconcile"] --> E{"eligible?"}
+    E -->|no| X["stop"]
+    E -->|yes| T{"deletionTimestamp + 1 min passed?"}
+    T -->|no| Q["RequeueAfter remaining time"]
+    T -->|yes| U{"node has unreachable taint?"}
+    U -->|no| X
+    U -->|yes| S["PatchStatus: phase Failed if not terminated,<br/>condition KueueFailureRecovery"]
+    S --> D["Delete with GracePeriodSeconds 0"]
+```
+
+1. The Pod watch enqueues a Pod on create, or on an update that makes the Pod eligible. The Node watch enqueues the eligible Pods of a node when the node gets the `unreachable` taint[^pkg-controller-failurerecovery-pod_termination_controller.go-L119][^pkg-controller-failurerecovery-pod_termination_controller.go-L221].
+2. `Reconcile` reads the Pod again and checks that it is still eligible.
+3. If the threshold (`deletionTimestamp` + `forcefulTerminationGracePeriod`) is in the future, it requeues the Pod for the remaining time.
+4. It reads the node. If the node is not found, or has no `unreachable` taint, it stops.
+5. It patches the Pod status. It sets the phase to `Failed` if the Pod is not in a terminal phase. It sets the Pod condition `KueueFailureRecovery` with reason `KueueForcefullyDeleted`.
+6. It sends a Warning event only if the condition changed (pr-16033).
+7. It deletes the Pod with `GracePeriodSeconds: 0`. This removes the Pod from etcd[^pkg-controller-failurerecovery-pod_termination_controller.go-L136].
+
+This unblocks the Job controller, which then starts replacement pods.[^keps-6757-failure-recovery-README.md]
+
+### Wiring and RBAC
+
+- `cmd/kueue/app/server.go` calls `failurerecovery.SetupControllers` only when the `FailureRecoveryPolicy` gate is on[^cmd-kueue-app-server.go-L470][^pkg-controller-failurerecovery-failurerecovery.go].
+- The controller has `NeedLeaderElection: false`, and `core.WithLeadingManager` wraps it. Thus, only the leader acts. `MaxConcurrentReconciles` comes from the Pod entry of `GroupKindConcurrency`[^pkg-controller-failurerecovery-pod_termination_controller.go-L270].
+- The RBAC markers give `get`, `list`, `watch` and `delete` on Pods, `get` and `patch` on `pods/status`, and `get`, `list` and `watch` on Nodes[^pkg-controller-failurerecovery-pod_termination_controller.go-L50].
+
+### Dependency on the TAS index (latent)
+
+`mapNodeToPods` lists Pods with the field index `spec.nodeName` (`indexer.PodNodeNameKey`). Only `tasindexer.SetupIndexes` registers this index, and the manager calls it only when the `TopologyAwareScheduling` gate is on[^pkg-controller-failurerecovery-pod_termination_controller.go-L221][^cmd-kueue-app-server.go-L432]. TAS is Beta and on by default, so a default install works.
+
+If an admin turns TAS off, the List in `mapNodeToPods` fails, and the Node trigger does nothing. Then a Pod whose threshold passed before the taint came is not reconciled again. The integration suite registers the TAS indexes directly, so the tests do not show this dependency[^test-integration-singlecluster-controller-failurerecovery-suite_test.go]. This is an inference from the code. No issue reports it.
 
 ### Pods already in a terminal phase
 
@@ -74,7 +131,7 @@ Only pods carrying this annotation are affected. Without it, Kueue leaves the po
 
 ## Grace period
 
-The controller force-deletes a pod 1 minute after its `deletionTimestamp` (the end of `deletionGracePeriodSeconds`). The threshold is hard-coded (`forcefulTerminationGracePeriod`); making it configurable is planned for Beta.[^keps-6757-failure-recovery-README.md][^pkg-controller-failurerecovery-pod_termination_controller.go]
+The controller force-deletes a pod 1 minute after its `deletionTimestamp` (the end of `deletionGracePeriodSeconds`). The default of `forcefulTerminationGracePeriod` is `time.Minute`. `WithForcefulTerminationGracePeriod` can change it, but only tests use that option: `SetupControllers` does not pass it, and the Configuration API has no field for it. A configurable value is planned for Beta.[^keps-6757-failure-recovery-README.md][^pkg-controller-failurerecovery-pod_termination_controller.go]
 
 ## Interaction with gang scheduling
 
@@ -112,3 +169,13 @@ The `KueueFailureRecovery` condition and the Warning event reported the wrong gr
 [^pr-17087]: [PR #17087](https://github.com/kubernetes-sigs/kueue/pull/17087)
 [^pr-18032]: [PR #18032](https://github.com/kubernetes-sigs/kueue/pull/18032)
 [^issue-16497]: [issue #16497](https://github.com/kubernetes-sigs/kueue/issues/16497)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-L212]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L212`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L212)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-L136]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L136`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L136)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-L119]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L119`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L119)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-L221]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L221`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L221)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-L270]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L270`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L270)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-L50]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L50`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/pod_termination_controller.go#L50)
+[^cmd-kueue-app-server.go-L470]: [`cmd/kueue/app/server.go#L470`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L470)
+[^cmd-kueue-app-server.go-L432]: [`cmd/kueue/app/server.go#L432`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L432)
+[^test-integration-singlecluster-controller-failurerecovery-suite_test.go]: [`test/integration/singlecluster/controller/failurerecovery/suite_test.go#L63`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/singlecluster/controller/failurerecovery/suite_test.go#L63)
+[^pkg-controller-failurerecovery-failurerecovery.go]: [`pkg/controller/failurerecovery/failurerecovery.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/failurerecovery/failurerecovery.go#L27)

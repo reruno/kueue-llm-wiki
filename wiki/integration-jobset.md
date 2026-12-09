@@ -29,16 +29,42 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
   - id: pr-13114
     resource: https://github.com/kubernetes-sigs/kueue/pull/13114
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-21T00:00:00Z" }
+  - id: pkg-controller-jobs-jobset-jobset_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go
+  - id: go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 ---
 
 # Integration: JobSet
 
+## Code map
+
+The table lists the code that implements this integration.[^pkg-controller-jobs-jobset-jobset_controller.go]
+
+All links are at commit `272f3f31`.
+
+| Item | Code |
+| :--- | :--- |
+| Package | `pkg/controller/jobs/jobset` (framework `jobset.x-k8s.io/jobset`) |
+| Feature gate | None for the integration. |
+| Interfaces | `GenericJob`, `JobWithReclaimablePods`, `JobWithManagedBy` ([`jobset_controller.go:78`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L78)) |
+| PodSets | One PodSet for each `replicatedJobs[]` entry, named after the entry ([`PodSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L115)). `count = replicas × min(parallelism, completions)` ([`PodsCountPerReplica`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L232)). With TAS, the Pod index label is the Job completion index and the subgroup is `jobset.sigs.k8s.io/job-index` with `replicas` subgroups. |
+| Suspend | `spec.suspend: true` ([`jobset_controller.go:103`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L103)). The JobSet controller suspends the child Jobs. |
+| Resume | [`RunWithPodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L138) sets `suspend: false`, merges each PodSetInfo into its replicated Job template, and defaults the Pod index offset of a PodSet group. |
+| Restore | [`RestorePodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L158) does nothing if the PodSet count differs from the Workload. |
+| Finished | The `Completed` or `Failed` JobSet condition ([`jobset_controller.go:176`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L176)). |
+| PodsReady | The sum of `ready + succeeded` over the replicated Job statuses equals the sum of `replicas` ([`jobset_controller.go:186`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L186)). It counts child Jobs, not Pods. |
+| Reclaimable Pods | `succeeded × PodsCountPerReplica` for each replicated Job ([`jobset_controller.go:198`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L198)). |
+| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_multikueue_adapter.go#L42). `spec.managedBy` is defaulted when the `MultiKueue` gate is on. |
+| Elastic | Not supported. The integration does not use WorkloadSlices. |
+| Dependency | `sigs.k8s.io/jobset` v0.13.1 in `go.mod`. |
+
 ## Shape
 
-A JobSet has `replicatedJobs[]`, each with a `template` (Job spec) and a `replicas` count. Total Pods = sum over `replicatedJobs` of (replicas × job-parallelism).
+A JobSet has `replicatedJobs[]`, each with a `template` (Job spec) and a `replicas` count. Total Pods = sum over `replicatedJobs` of (replicas × min(parallelism, completions)).
 
-The integration produces one Workload PodSet per `replicatedJobs[]` entry, with `count = replicas × parallelism`. This gives Kueue per-template quota accounting — the leader and workers can have different resource requirements and different [resource-flavor](resource-flavor.md) assignments.
+The integration produces one Workload PodSet per `replicatedJobs[]` entry, with `count = replicas × min(parallelism, completions)`[^pkg-controller-jobs-jobset-jobset_controller.go]. **Correction (2026-12-09)**: this page said `replicas × parallelism`. The code also uses `completions` when it is smaller. This gives Kueue per-template quota accounting — the leader and workers can have different resource requirements and different [resource-flavor](resource-flavor.md) assignments.
 
 ## Edge cases
 
@@ -72,7 +98,7 @@ A JobSet's child `batch/v1` Jobs are *non-top-level* jobs for the generic reconc
 
 ## JobSet v0.13.0 (main)
 
-`main` builds against `sigs.k8s.io/jobset` **v0.13.0** ([PR #17132](https://github.com/kubernetes-sigs/kueue/pull/17132), merged 2026-10-13). The PR also moved `prometheus/client_golang`, which JobSet 0.13 requires, and adapted to its breaking change. The release note is NONE, so no Kueue behaviour change is intended[^pr-17132].
+`main` builds against `sigs.k8s.io/jobset` **v0.13.0** ([PR #17132](https://github.com/kubernetes-sigs/kueue/pull/17132), merged 2026-10-13). The PR also moved `prometheus/client_golang`, which JobSet 0.13 requires, and adapted to its breaking change. The release note is NONE, so no Kueue behaviour change is intended[^pr-17132]. At commit `272f3f31`, `go.mod` has **v0.13.1**[^go.mod].
 
 ## Related pages
 
@@ -90,3 +116,5 @@ A JobSet's child `batch/v1` Jobs are *non-top-level* jobs for the generic reconc
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
 [^pr-16370]: [PR #16370](https://github.com/kubernetes-sigs/kueue/pull/16370)
 [^pr-17132]: [PR #17132](https://github.com/kubernetes-sigs/kueue/pull/17132)
+[^pkg-controller-jobs-jobset-jobset_controller.go]: [`pkg/controller/jobs/jobset/jobset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go)
+[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod)

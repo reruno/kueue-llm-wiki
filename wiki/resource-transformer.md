@@ -27,8 +27,24 @@ sources:
   - id: pr-12962
     resource: https://github.com/kubernetes-sigs/kueue/pull/12962
   - id: pkg-workload-workload.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-21T00:00:00Z" }
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
+  - id: apis-config-v1beta2-configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go
+  - id: apis-config-v1beta2-defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go
+  - id: pkg-config-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go
+  - id: cmd-kueue-app-server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go
+  - id: site-data-featuregates-removed_feature_list.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml
+  - id: pr-3026
+    resource: https://github.com/kubernetes-sigs/kueue/pull/3026
+  - id: pr-3616
+    resource: https://github.com/kubernetes-sigs/kueue/pull/3616
+  - id: pr-6599
+    resource: https://github.com/kubernetes-sigs/kueue/pull/6599
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:40:00Z" }
 ---
 
 # Resource Transformer
@@ -50,16 +66,23 @@ A `ResourceTransformation` list in Kueue's global `Configuration` defines per-re
 
 ## Transformation rules
 
-Each rule specifies:
+The rules are the `resources.transformations` list of the Kueue Configuration (`ResourceTransformation`, `apis/config/v1beta2/configuration_types.go:705`). Each rule has these fields:[^apis-config-v1beta2-configuration_types.go]
 
 | Field | Description |
 |---|---|
-| `input` | The resource name to match (e.g. `nvidia.com/mig-1g.5gb`) |
-| `strategy` | `Replace` — remove the input resource; `Retain` — keep it and add outputs |
-| `outputs` | Map of output resource name → quantity per unit of input |
-| `multiplyBy` | (optional) Another resource name whose quantity multiplies the output |
+| `input` | The resource name to match (e.g. `nvidia.com/mig-1g.5gb`). It is the key of the rule: two rules with the same `input` are a validation error. |
+| `strategy` | `Replace` — remove the input resource; `Retain` — keep it and add outputs. `SetDefaults_Configuration` sets `Retain` when the field is empty.[^apis-config-v1beta2-defaults.go] Any other value is a validation error. |
+| `outputs` | Map of output resource name → quantity per unit of input. An empty `outputs` with `Replace` makes Kueue ignore the input resource. |
+| `multiplyBy` | (optional) Another resource name. Kueue multiplies the input quantity by the requested quantity of this resource before it computes the outputs. With `Retain`, the kept input is not multiplied. If the PodSet does not request the resource, the factor is one. |
 
 [^keps-2937-resource-transformer-README.md]
+
+## Configuration, validation and wiring
+
+- **Validation.** `validateResourceTransformations` (`pkg/config/validation.go:554`) checks the strategy, rejects a duplicate `input`, and, with `ReservedResourceNameValidation` on, rejects `pods` in `input`, `multiplyBy` or `outputs`.[^pkg-config-validation.go] A validation error stops the manager at startup. See [configuration-api](configuration-api.md).
+- **Wiring.** At startup, `cmd/kueue/app/server.go:238` passes the list to the scheduler cache (`schdcache.WithResourceTransformations`) and to the queue manager (`qcache.WithResourceTransformations`). Both add `workload.WithResourceTransformations` to their `workload.Info` options, so the queue and the scheduler compute the same effective requests.[^cmd-kueue-app-server.go]
+- **Code.** `WithResourceTransformations` (`pkg/workload/workload.go:140`) stores the rules in a map keyed by `input`. `applyResourceTransformations` (`pkg/workload/workload.go:682`) applies them, and `totalRequestsFromPodSets` (`pkg/workload/workload.go:827`) calls it for each PodSet (see [Order of operations](#order-of-operations-transformations-first-exclusions-on-what-is-retained)).[^pkg-workload-workload.go]
+- **Gate history.** The feature was behind the `ConfigurableResourceTransformations` gate: Alpha in 0.9 (pr-3026), Beta in 0.10 (pr-3616), GA in 0.14 (pr-6599). The removed list gives 0.16 as the last version with the gate, so the feature is now unconditional.[^site-data-featuregates-removed_feature_list.yaml][^pr-3026][^pr-3616][^pr-6599]
 
 ## Use case 1: MIG GPU slicing (Replace)
 
@@ -133,7 +156,7 @@ example.com/accelerator-memory in flavor default-flavor, 20G more needed
 ## Scope and limitations
 
 - Transformations are **global** — applied to all workloads at startup. There is no per-ClusterQueue or per-Workload scoping in the current implementation.
-- Changing the transformation list requires a Kueue manager restart.
+- Changing the transformation list requires a Kueue manager restart, because the manager reads the Configuration only at startup.
 - Since v0.20-era fixes (pr-15954, pr-16041), transformations run **before** `excludeResourcePrefixes`; see the next section. (Earlier text of KEP-2937 says exclusions run first; that is no longer the implementation.)
 - Workload resource requests are not retroactively updated if transformations change after admission.
 
@@ -183,11 +206,20 @@ A transformation may not name `pods` in `input`, `multiplyBy`, or as an `outputs
 - [admission](admission.md)
 - [dra](dra.md)
 - [feature-gates](feature-gates.md)
+- [configuration-api](configuration-api.md) — the `resources` section of the Configuration.
 
 [^keps-2937-resource-transformer-kep.yaml]: [`keps/2937-resource-transformer/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/kep.yaml)
 [^keps-2937-resource-transformer-README.md]: [`keps/2937-resource-transformer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/README.md)
-[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L827)
 [^pr-15954]: [PR #15954](https://github.com/kubernetes-sigs/kueue/pull/15954)
 [^pr-16041]: [PR #16041](https://github.com/kubernetes-sigs/kueue/pull/16041)
 [^issue-14204]: [issue #14204](https://github.com/kubernetes-sigs/kueue/issues/14204)
 [^issue-14007]: [issue #14007](https://github.com/kubernetes-sigs/kueue/issues/14007)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L705)
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go#L166)
+[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go#L554)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L238)
+[^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)
+[^pr-3026]: [PR #3026](https://github.com/kubernetes-sigs/kueue/pull/3026)
+[^pr-3616]: [PR #3616](https://github.com/kubernetes-sigs/kueue/pull/3616)
+[^pr-6599]: [PR #6599](https://github.com/kubernetes-sigs/kueue/pull/6599)

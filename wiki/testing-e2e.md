@@ -5,11 +5,11 @@ description: "E2E tests run Kueue against a real (Kind-based) Kubernetes cluster
 tags: [developer-workflow]
 sources:
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
   - id: hack-testing-e2e-common.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/e2e-common.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing/e2e-common.sh
   - id: hack-testing-e2e-test.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/e2e-test.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing/e2e-test.sh
   - id: hack-testing-e2e-multikueue-test.sh
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/e2e-multikueue-test.sh
   - id: test-e2e
@@ -53,7 +53,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17847
   - id: pr-17629
     resource: https://github.com/kubernetes-sigs/kueue/pull/17629
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
 ---
 
 # E2E tests
@@ -69,23 +69,23 @@ Because each e2e suite spins up its own Kind cluster(s), each suite is expensive
 
 ## Suite matrix
 
-Every target below is in `hack/make/test.mk` (formerly `Makefile-test.mk`). All of them run via `hack/testing/e2e-test.sh` or `hack/testing/e2e-multikueue-test.sh`.
+Every target below is in `hack/make/test.mk` (formerly `Makefile-test.mk`; see [build-system](build-system.md)). All of them run via `hack/testing/e2e-test.sh` or `hack/testing/e2e-multikueue-test.sh`.
 
 | Make target | E2E folder | What it covers |
 |---|---|---|
 | `test-e2e-baseline` | `test/e2e/singlecluster/baseline/` | Core singlecluster e2e: certs, batch Job, Pod, Deployment, StatefulSet, fair sharing, kueuectl, metrics, visibility, HA. |
-| `test-e2e-extended` (+ `-shard-0/1/2`) | `test/e2e/singlecluster/extended/` | Job-framework integrations against real operators: AppWrapper, JAX, JobSet, KubeRay, LeaderWorkerSet, PyTorch, TrainJob, MPI. The shards split KubeRay (shards 0 and 2) from the other operators (shard 1). |
+| `test-e2e-extended` (+ `-shard-0/1/2`) | `test/e2e/singlecluster/extended/` | Job-framework integrations against real operators: AppWrapper, CapacityBuffer, JAX, JobSet, KubeRay, LeaderWorkerSet, DisaggregatedSet, PyTorch, TrainJob, MPI. The shards split KubeRay (shards 0 and 2, selected by `shard:kuberay-a` and `shard:kuberay-b`) from the other operators (shard 1). |
 | `test-multikueue-e2e-baseline` | `test/e2e/multikueue/baseline/` | Manager + worker Kind clusters; [multikueue](multikueue.md) dispatch flow. |
 | `test-multikueue-e2e-extended` (+ `-shard-0/1`, `-ray-autoscaling`) | `test/e2e/multikueue/extended/` | MultiKueue with external job integrations; shard 1 is KubeRay, `-ray-autoscaling` is KubeRay autoscaling. |
 | `test-multikueue-e2e-sequential` (+ `-shard-0/1`) | `test/e2e/multikueue/sequential/` | Disruptive MultiKueue specs that cannot run in parallel ([issue #10200](https://github.com/kubernetes-sigs/kueue/issues/10200)). |
 | `test-e2e-multikueue-dra` | `test/e2e/multikueue/dra/` | MultiKueue + DynamicResourceAllocation. |
 | `test-tas-e2e-baseline` / `test-tas-e2e-extended` (+ `-shard-0/1`) | `test/e2e/singlecluster/tasapi/{baseline,extended}/` | Topology-aware scheduling end-to-end; uses `kind-cluster-tas.yaml`. `test-e2e-tas-*` are aliases; `test-e2e-was-tas-*` run the same suites with `WAS_ENABLED=true`. |
 | `test-tas-e2e-deepintegration` | `test/e2e/singlecluster/tasapi/deepintegration/` | TAS deep-integration specs (used by `test-e2e-was-deep-tas-baseline-basic-fit`). |
-| `test-e2e-dra-baseline` / `test-e2e-dra-counter` / `test-e2e-dra-capacity` | `test/e2e/dra/{whole-device,counter,capacity}/` | DRA support path. |
+| `test-e2e-dra-baseline` / `test-e2e-dra-counter` / `test-e2e-dra-capacity` / `test-e2e-dra-tas` | `test/e2e/dra/{whole-device,counter,capacity,tas}/` | DRA support path; `test-e2e-dra-tas` runs DRA together with TAS. |
 | `test-e2e-certmanager` | `test/e2e/certmanager/` | cert-manager-backed webhooks. |
 | `test-e2e-networkpolicy` | `test/e2e/networkpolicy/` | The opt-in NetworkPolicies (pr-14142): asserts the controller-manager policy by name, selector and exact port set, and checks that a listed port is reachable and an unlisted one denied, using a labelled listener Pod. Run with `E2E_NETWORK_POLICIES=true`. See [security-authn-authz: Opt-in NetworkPolicies (pr-14142)](security-authn-authz.md#opt-in-networkpolicies-pr-14142). |
 | `test-e2e-sequential-baseline` (+ `-shard-0/1`) | `test/e2e/sequential/baseline/` | Non-default `configuration.kueue.x-k8s.io` Kueue configurations (baseline set). |
-| `test-e2e-sequential-extended` (+ `-shard-0/1`) | `test/e2e/sequential/extended/` | The same, extended set (includes Spark). |
+| `test-e2e-sequential-extended` (+ `-shard-0/1`) | `test/e2e/sequential/extended/` | The same, extended set. Shard 0 runs `managejobswithoutqueuename`, `workloadidentifierannotations` and `disaggregatedset`; shard 1 runs Spark. |
 | `test-e2e-kueueviz` / `test-e2e-kueueviz-local` | `test/e2e/kueueviz/` | KueueViz UI end-to-end; runs Cypress against a real browser. See [dashboard](dashboard.md). |
 | `test-e2e-k8s-main-was` | `test/e2e/singlecluster/wasapi/` | WAS API suite against a kind node image built from k/k `main` with `WAS_ENABLED=true`. `test-e2e-was-api` (alias `test-e2e-was`) runs the same folder on a released Kubernetes version. |
 
@@ -93,7 +93,7 @@ Every target below is in `hack/make/test.mk` (formerly `Makefile-test.mk`). All 
 
 There is no `test-e2e`, `test-multikueue-e2e-main`, `test-tas-e2e`, `test-e2e-dra`, `test-e2e-upgrade`, `test-e2e-certmanager-upgrade` or `test-e2e-customconfigs` target at kueue@3bbb8cce4; use the baseline/extended targets above.
 
-Add `-helm` to any supported target (`test-e2e-baseline-helm`, `test-e2e-extended-helm`, `test-tas-e2e-baseline-helm`, `test-tas-e2e-extended-helm`, `test-e2e-sequential-baseline-helm`, `test-e2e-sequential-extended-helm`) to install via Helm instead of kustomize. Or set `E2E_USE_HELM=true`. `test-multikueue-e2e-helm` is still defined but depends on the undefined `test-multikueue-e2e`, so it does not run (`hack/make/test.mk`, still true at kueue@966f00d21). **Helm is built on demand** (pr-17882): `setup-e2e-env` no longer depends on `helm` unless `E2E_USE_HELM=true`, and every `-helm` target, `test-e2e-sequential-extended` (and `-shard-1`, Spark operator) and the DRA targets (`test-e2e-dra-baseline`, `-counter`, `-capacity`, `test-e2e-multikueue-dra`, DRA example driver) list `helm` themselves. A new target that installs a chart must do the same, or it fails with `helm` missing on a fresh checkout.
+Add `-helm` to any supported target (`test-e2e-baseline-helm`, `test-e2e-extended-helm`, `test-tas-e2e-baseline-helm`, `test-tas-e2e-extended-helm`, `test-e2e-sequential-baseline-helm`, `test-e2e-sequential-extended-helm`) to install via Helm instead of kustomize. Or set `E2E_USE_HELM=true`. MultiKueue has its own Helm variants: `test-multikueue-e2e-baseline-helm`, `-extended-helm`, `-sequential-helm`, `-extended-ray-autoscaling-helm` and `test-e2e-multikueue-dra-helm`. The old `test-multikueue-e2e-helm` target, which depended on an undefined target, no longer exists[^hack-make-test.mk]. **Helm is built on demand** (pr-17882): `setup-e2e-env` no longer depends on `helm` unless `E2E_USE_HELM=true`, and every `-helm` target, `test-e2e-sequential-extended` (and `-shard-1`, Spark operator) and the DRA targets (`test-e2e-dra-baseline`, `-counter`, `-capacity`, `test-e2e-multikueue-dra`, DRA example driver) list `helm` themselves. A new target that installs a chart must do the same, or it fails with `helm` missing on a fresh checkout.
 
 **Helm and kustomize e2e now test the same configuration.** The Helm path used to carry its own copy of the manager configuration in `test/e2e/config/{default,certmanager}/values.yaml`. Nobody kept it in sync, so Helm e2e ran with **no feature gates enabled** and some settings missing. `helm_install` in `hack/testing/e2e-common.sh` now takes the kustomization directory as a third argument (`test/e2e/config/${E2E_CONFIG_FOLDER:-default}` or `test/e2e/config/certmanager`), runs `kustomize build`, and derives the manager configuration and replica count from it. Edit only the kustomize config[^pr-16348]. It also sets the chart's `enableAlphaAPIs` to `true` exactly when the kustomize build contains a CRD from `config/components/crd/alpha`. Without this, the 4 PreemptionConfig RBAC specs failed under Helm because the chart skipped the alpha CRDs[^pr-17050].
 
@@ -139,14 +139,14 @@ GINKGO_ARGS="--label-filter=feature:spark" make test-e2e-sequential-extended
 ### E2E singlecluster label taxonomy
 
 - Baseline (`test-e2e-baseline`): `certs, deployment, job, fairsharing, kueuectl, metrics, pod, statefulset, visibility, ha`.
-- Extended (`test-e2e-extended`): `appwrapper, jaxjob, jobset, kuberay, leaderworkerset, pytorchjob, trainjob, mpijob`.
+- Extended (`test-e2e-extended`): `appwrapper, capacitybuffer, jaxjob, jobset, kuberay, leaderworkerset, disaggregatedset, pytorchjob, trainjob, mpijob`. The taxonomy comment in `test.mk` lists only eight of them; the shard label filters are the full list.
 
 [^hack-make-test.mk]
 
 ### E2E customconfigs label taxonomy
 
 - Baseline (`test-e2e-sequential-baseline`): `admissionfairsharing, certs, failurerecoverypolicy, localqueuemetrics, managejobswithoutqueuename, objectretentionpolicies, podintegrationautoenablement, reconcile, visibility, waitforpodsready`.
-- Extended (`test-e2e-sequential-extended`): `managejobswithoutqueuename, workloadidentifierannotations, spark`.
+- Extended (`test-e2e-sequential-extended`): `managejobswithoutqueuename, workloadidentifierannotations, disaggregatedset, spark`.
 
 ### What `e2e-test.sh` does, in order (and how to read its timing)
 
@@ -333,9 +333,9 @@ Bot rerun commands (in the PR):
 - [feature-gates](feature-gates.md) — what the sequential (customconfigs) suites toggle.
 
 [^pr-14142]: [PR #14142](https://github.com/kubernetes-sigs/kueue/pull/14142)
-[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/test.mk)
-[^hack-testing-e2e-test.sh]: [`hack/testing/e2e-test.sh`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/e2e-test.sh)
-[^hack-testing-e2e-common.sh]: [`hack/testing/e2e-common.sh`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/e2e-common.sh)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk)
+[^hack-testing-e2e-test.sh]: [`hack/testing/e2e-test.sh`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing/e2e-test.sh)
+[^hack-testing-e2e-common.sh]: [`hack/testing/e2e-common.sh`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing/e2e-common.sh)
 [^pr-16348]: [PR #16348](https://github.com/kubernetes-sigs/kueue/pull/16348)
 [^pr-17050]: [PR #17050](https://github.com/kubernetes-sigs/kueue/pull/17050)
 [^pr-16753]: [PR #16753](https://github.com/kubernetes-sigs/kueue/pull/16753)

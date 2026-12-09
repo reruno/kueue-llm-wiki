@@ -5,7 +5,7 @@ description: "Kueue integrates with the Kubernetes Training Operator v2's `Train
 tags: [integrations]
 sources:
   - id: pkg-controller-jobs-trainjob-trainjob_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/trainjob/trainjob_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go
   - id: pkg-controller-jobs-trainjob-trainjob_multikueue_adapter.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/trainjob/trainjob_multikueue_adapter.go
   - id: pkg-controller-jobs-trainjob-trainjob_webhook.go
@@ -40,12 +40,36 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20588
   - id: issue-20383
     resource: https://github.com/kubernetes-sigs/kueue/issues/20383
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: site-content-en-docs-overview-_index.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/overview/_index.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 ---
 
 # Integration: TrainJob
 
-> **Stage: Alpha** — `TrainJob` is the new Kubernetes Training Operator v2 API (`trainer.kubeflow.org/v1alpha1`); currently alpha both in the upstream project and in Kueue's integration.
+> **Stage: Beta** in the docs integrations table. Kueue has no feature gate for this integration. The Trainer API version is `trainer.kubeflow.org/v1alpha1`[^site-content-en-docs-overview-_index.md]. **Correction (2026-12-09)**: this note said that the Kueue integration is Alpha.
+
+## Code map
+
+The table lists the code that implements this integration.[^pkg-controller-jobs-trainjob-trainjob_controller.go]
+
+All links are at commit `272f3f31`.
+
+| Item | Code |
+| :--- | :--- |
+| Package | `pkg/controller/jobs/trainjob` (framework `trainer.kubeflow.org/trainjob`) |
+| Feature gate | None for the integration. The Trainer API is `trainer.kubeflow.org/v1alpha1`. |
+| Interfaces | `GenericJob`, `JobWithCustomStop`, `JobWithReclaimablePods`, `JobWithManagedBy`, `JobWithCustomEquivalenceOptions` ([`trainjob_controller.go:124`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L124)) |
+| PodSets | Kueue builds the child JobSet in memory from the referenced runtime with the Trainer runtime library ([`getChildJobSet`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L187)). It then calls the JobSet integration `PodSets` ([`podSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L273)), and defaults the result with a dry-run Workload create ([`PodSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L282)). |
+| Suspend | `spec.suspend: true` ([`trainjob_controller.go:165`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L165)). |
+| Resume | [`RunWithPodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L303) writes one `ReplicatedJobPatch` for each PodSetInfo, matched by name, into the Kueue-owned `RuntimePatch`. Then it sets `suspend: false`. |
+| Stop | [`Stop`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L404): suspend, wait until no child Job is active, then clear the Kueue `RuntimePatch` ([`RestorePodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L434)). |
+| Finished | The `Complete` or `Failed` TrainJob condition ([`trainjob_controller.go:443`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L443)). |
+| PodsReady | The sum of `ready + succeeded` in `status.jobsStatus` equals the sum of `replicas` of the child JobSet ([`trainjob_controller.go:453`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L453)). |
+| Reclaimable Pods | [`ReclaimablePods`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L470) |
+| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_multikueue_adapter.go#L44). `spec.managedBy` is defaulted when the `MultiKueue` gate is on ([`trainjob_controller.go:497`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L497)). |
+| Elastic | Not supported. The integration does not use WorkloadSlices. |
+| Dependency | `github.com/kubeflow/trainer/v2` v2.4.0 in `go.mod`. |
 
 ## What is TrainJob?
 
@@ -53,7 +77,7 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 
 ## PodSets
 
-TrainJob delegates PodSet discovery to its child **JobSet**. The TrainJob controller materializes a JobSet from the referenced `TrainingRuntime`/`ClusterTrainingRuntime`, then Kueue's TrainJob integration calls the JobSet integration's `PodSets()` method. Each replicated job in the JobSet becomes one PodSet (e.g. `chief`, `worker`, `parameter-server`).[^pkg-controller-jobs-trainjob-trainjob_controller.go]
+TrainJob delegates PodSet discovery to its child **JobSet**. Kueue does not wait for the Trainer controller to create the JobSet. Kueue builds the JobSet in memory from the referenced `TrainingRuntime` or `ClusterTrainingRuntime` with the Trainer runtime library (`getChildJobSet`). Then it calls the JobSet integration `PodSets()`. **Correction (2026-12-09)**: this page said that the TrainJob controller creates the JobSet first. Each replicated job in the JobSet becomes one PodSet (e.g. `chief`, `worker`, `parameter-server`).[^pkg-controller-jobs-trainjob-trainjob_controller.go]
 
 ### PodSet defaulting uses a dry-run Workload with a generated name
 
@@ -69,7 +93,7 @@ TrainJob has a `spec.suspend` field. On admission, Kueue calls `RunWithPodSetsIn
 
 ## Reclaimable pods
 
-The TrainJob integration implements `JobWithReclaimablePods`: completed replicated jobs (e.g. a parameter-server that finishes early) can release their quota back to the queue, while the remaining replicas continue running. This is the same mechanism used by [elastic-jobs](elastic-jobs.md).[^pkg-controller-jobs-trainjob-trainjob_controller.go]
+The TrainJob integration implements `JobWithReclaimablePods`: completed replicated jobs (e.g. a parameter-server that finishes early) can release their quota back to the queue, while the remaining replicas continue running. The count for each replicated job is `succeeded × PodsCountPerReplica`. This is the generic reclaimable-Pods mechanism. It is not [elastic-jobs](elastic-jobs.md): the TrainJob integration does not use WorkloadSlices[^pkg-controller-jobs-trainjob-trainjob_controller.go]. **Correction (2026-12-09)**: this page said that elastic jobs use the same mechanism.
 
 ## MultiKueue support
 
@@ -132,7 +156,7 @@ If the lookup of the TrainingRuntime or ClusterTrainingRuntime fails, the error 
 - [admission](admission.md)
 - [feature-gates](feature-gates.md)
 
-[^pkg-controller-jobs-trainjob-trainjob_controller.go]: [`pkg/controller/jobs/trainjob/trainjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/trainjob/trainjob_controller.go)
+[^pkg-controller-jobs-trainjob-trainjob_controller.go]: [`pkg/controller/jobs/trainjob/trainjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go)
 [^pr-17563]: [PR #17563](https://github.com/kubernetes-sigs/kueue/pull/17563)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
@@ -145,3 +169,4 @@ If the lookup of the TrainingRuntime or ClusterTrainingRuntime fails, the error 
 [^pr-20586]: [PR #20586](https://github.com/kubernetes-sigs/kueue/pull/20586)
 [^pr-20588]: [PR #20588](https://github.com/kubernetes-sigs/kueue/pull/20588)
 [^issue-20383]: [issue #20383](https://github.com/kubernetes-sigs/kueue/issues/20383)
+[^site-content-en-docs-overview-_index.md]: [`site/content/en/docs/overview/_index.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/overview/_index.md)

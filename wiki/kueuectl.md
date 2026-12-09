@@ -95,7 +95,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20629
   - id: issue-20625
     resource: https://github.com/kubernetes-sigs/kueue/issues/20625
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: cmd-kueuectl-app-cmd.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/cmd.go#L57
+  - id: cmd-kueuectl-app-stop-stop_clusterqueue.go-L155
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/stop/stop_clusterqueue.go#L155
+  - id: cmd-kueuectl-app-list-list_workload.go-L487
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/list/list_workload.go#L487
+  - id: cmd-kueuectl-app-passthrough-passthrough.go-L52
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/passthrough/passthrough.go#L52
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
 ---
 
 # kueuectl
@@ -106,13 +116,32 @@ Ships as a standalone binary and a `kubectl` plugin (`kubectl kueue ...`). The p
 
 ## Command surface
 
-The CLI grew incrementally during v0.6–v0.7. Representative tracking issues:
+`NewKueuectlCmd` (`cmd/kueuectl/app/cmd.go`) builds the root command. It adds `create`, `resume`, `stop`, `list`, the pass-through commands and `version`. It also registers shell completion for `--namespace`, `--context`, `--cluster` and `--user`[^cmd-kueuectl-app-cmd.go]. Each subcommand has its own package under `cmd/kueuectl/app/`.
 
-- **Create**: `kueuectl create clusterqueue`, `kueuectl create localqueue` ([issue #2113](https://github.com/kubernetes-sigs/kueue/issues/2113) — Allow create ClusterQueue).
-- **List**: `kueuectl list workload`, `kueuectl list clusterqueue` ([issue #2135](https://github.com/kubernetes-sigs/kueue/issues/2135), [issue #2114](https://github.com/kubernetes-sigs/kueue/issues/2114)).
-- **Stop / Resume**: `kueuectl stop workload`, `kueuectl stop clusterqueue`, `kueuectl stop localqueue`, and matching `resume` ([issue #2132](https://github.com/kubernetes-sigs/kueue/issues/2132), [issue #2133](https://github.com/kubernetes-sigs/kueue/issues/2133), [issue #2137](https://github.com/kubernetes-sigs/kueue/issues/2137), [issue #2138](https://github.com/kubernetes-sigs/kueue/issues/2138), [issue #2139](https://github.com/kubernetes-sigs/kueue/issues/2139)). Stop on a CQ can either drain (evict admitted) or just hold (let admitted finish); there's separate flaky-test coverage for both ([issue #2247](https://github.com/kubernetes-sigs/kueue/issues/2247), [issue #2245](https://github.com/kubernetes-sigs/kueue/issues/2245)).
-- **Pass-through**: "Add Pass-through commands" ([issue #2180](https://github.com/kubernetes-sigs/kueue/issues/2180)) — `get`, `describe`, `edit`, `patch` and `delete` on Kueue resource types are handed to `kubectl`. See [Pass-through commands](#pass-through-commands) below for the mechanism and the supported types.
-- **List pods for a job**: a convenience over `kubectl get pods -l` ([issue #2204](https://github.com/kubernetes-sigs/kueue/issues/2204)).
+| Command | What it does | Code |
+|---|---|---|
+| `create clusterqueue NAME` | Creates a ClusterQueue from flags (`--cohort`, `--queuing-strategy`, `--nominal-quota`, `--borrowing-limit`, `--lending-limit`, preemption flags) | `create/create_clusterqueue.go` |
+| `create localqueue NAME -c CQ` | Creates a LocalQueue. Without `--ignore-unknown-cq`, the ClusterQueue must exist | `create/create_localqueue.go` |
+| `create resourceflavor NAME` | Creates a ResourceFlavor with node labels, taints and tolerations | `create/create_resourceflavor.go` |
+| `list clusterqueue`, `list localqueue`, `list resourceflavor` | Lists the objects with filters (`--cohort`, `--clusterqueue`, `--active`, selectors) | `list/` |
+| `list workload` | Lists Workloads with `--status` (`all`, `pending`, `quotareserved`, `admitted`, `finished`) and `--for TYPE/NAME` | `list/list_workload.go` |
+| `list pods --for TYPE/NAME` | Lists the Pods of a job | `list/list_pods.go` |
+| `stop workload`, `resume workload` | Sets `spec.active` to `false` or `true` | `options/update_workload_activation_options.go` |
+| `stop clusterqueue`, `stop localqueue` | Sets `spec.stopPolicy` to `HoldAndDrain`. With `--keep-already-running`, it sets `Hold` | `stop/` |
+| `resume clusterqueue`, `resume localqueue` | Sets `spec.stopPolicy` to `None` | `resume/` |
+| `delete workload` | Kueue's own delete: it deletes the owner job too (see below) | `delete/delete_workload.go` |
+| `get`, `describe`, `edit`, `patch`, `delete` TYPE | Pass-through to `kubectl` | `passthrough/passthrough.go` |
+| `version` | Prints the client version and the controller-manager image | `version/version.go` |
+
+**Stop policies.** `HoldAndDrain` stops new admissions and evicts the admitted Workloads. `Hold` stops new admissions and lets the admitted Workloads finish[^cmd-kueuectl-app-stop-stop_clusterqueue.go-L155].
+
+**Queue position.** For each pending Workload, `list workload` calls the Visibility API endpoint `clusterqueues/<cq>/pendingworkloads` once for each ClusterQueue. It prints `positionInLocalQueue` in the "Position in Queue" column. If the endpoint returns NotFound, the column stays empty[^cmd-kueuectl-app-list-list_workload.go-L487]. The call uses the default `limit` of 1000, so a Workload after position 1000 gets no position (an inference from the code). See [visibility-api](visibility-api.md).
+
+**History.** The CLI grew during v0.6 and v0.7. The tracking issues are create ([issue #2113](https://github.com/kubernetes-sigs/kueue/issues/2113)), list ([issue #2135](https://github.com/kubernetes-sigs/kueue/issues/2135), [issue #2114](https://github.com/kubernetes-sigs/kueue/issues/2114)), stop and resume ([issue #2132](https://github.com/kubernetes-sigs/kueue/issues/2132), [issue #2133](https://github.com/kubernetes-sigs/kueue/issues/2133), [issue #2137](https://github.com/kubernetes-sigs/kueue/issues/2137), [issue #2138](https://github.com/kubernetes-sigs/kueue/issues/2138), [issue #2139](https://github.com/kubernetes-sigs/kueue/issues/2139)), pass-through ([issue #2180](https://github.com/kubernetes-sigs/kueue/issues/2180)) and `list pods` ([issue #2204](https://github.com/kubernetes-sigs/kueue/issues/2204)). The drain and hold modes have separate flaky-test issues ([issue #2247](https://github.com/kubernetes-sigs/kueue/issues/2247), [issue #2245](https://github.com/kubernetes-sigs/kueue/issues/2245)).
+
+**Shell completion (v0.21.0).** pr-19304 added completion for `--dry-run`, `--active` and `--status`, and for the enum flags of `create clusterqueue`[^CHANGELOG-CHANGELOG-0.21.md].
+
+The generated CLI reference comes from `cmd/kueuectl-docs` (`make generate-kueuectl-docs`). See [experimental-tools](experimental-tools.md) for the other tools in the repository.
 
 ## Pass-through commands
 
@@ -124,10 +153,15 @@ The CLI grew incrementally during v0.6–v0.7. Representative tracking issues:
 | `clusterqueue` | `cq` |
 | `localqueue` | `lq` |
 | `resourceflavor` | `rf` |
-| `cohort` | `co` (new) |
-| `topology` | `topo` (new) |
+| `cohort` | `co` |
+| `topology` | `topo` |
+| `admissioncheck` | `ac` |
+| `workloadpriorityclass` | `wpc` |
+| `multikueuecluster` | `mkc` |
+| `multikueueconfig` | `mkconf` |
+| `provisioningrequestconfig` | `prc` |
 
-**Cohort and Topology were added in this window**[^pr-17708] (fixes [issue #17707](https://github.com/kubernetes-sigs/kueue/issues/17707)). Before, `kueuectl get cohort` failed with `unknown command "cohort" for "kueuectl get"`. This is on main only: pr-17708 was not cherry-picked, so v0.20.x and v0.19.x still reject both types. Because the arguments go to `kubectl` unchanged, **an alias only works if the CRD declares it as a `shortName`**. The issue and PR first proposed `ch` for Cohort, and the reviewer had it changed to `co` to match `+kubebuilder:resource:scope=Cluster,shortName={co}` in `apis/kueue/v1beta2/cohort_types.go`. Topology declares `shortName={topo}`[^config-components-crd-bases] ([PR #17708](https://github.com/kubernetes-sigs/kueue/pull/17708) review). The generated CLI reference docs are rebuilt with `make generate-kueuectl-docs`.
+**Cohort and Topology were added in v0.21.0**[^pr-17708][^CHANGELOG-CHANGELOG-0.21.md] (fixes [issue #17707](https://github.com/kubernetes-sigs/kueue/issues/17707)). Before, `kueuectl get cohort` failed with `unknown command "cohort" for "kueuectl get"`. pr-17708 was not cherry-picked, so v0.20.x and v0.19.x still reject both types. **Correction (2026-12-09)**: this page previously said "main only"; the v0.21.0 changelog lists #17708. pr-19276 (also v0.21.0) added AdmissionCheck, WorkloadPriorityClass, MultiKueueCluster, MultiKueueConfig and ProvisioningRequestConfig. Their aliases match the CRD short names[^cmd-kueuectl-app-passthrough-passthrough.go-L52]. Because the arguments go to `kubectl` unchanged, **an alias only works if the CRD declares it as a `shortName`**. The issue and PR first proposed `ch` for Cohort, and the reviewer had it changed to `co` to match `+kubebuilder:resource:scope=Cluster,shortName={co}` in `apis/kueue/v1beta2/cohort_types.go`. Topology declares `shortName={topo}`[^config-components-crd-bases] ([PR #17708](https://github.com/kubernetes-sigs/kueue/pull/17708) review). The generated CLI reference docs are rebuilt with `make generate-kueuectl-docs`.
 
 **Test pattern** (`test/integration/singlecluster/kueuectl/passthrough_test.go`). The table runs every verb and alias against a real `kubectl` binary. ClusterQueue, ResourceFlavor, Cohort and Topology are cluster-scoped and reuse fixed names across entries and reruns. Cleanup used to rely on the CLI `delete` at the end of each entry, so a failed `get` or `patch` assertion left the object behind, and the next alias entry failed with `AlreadyExists`. Each entry now registers `ginkgo.DeferCleanup` right after `MustCreate`. The cleanup deletes with `client.IgnoreNotFound` and waits until the object is NotFound, so it is harmless once the CLI delete has already run[^pr-17818] (backported to release-0.19/0.20 as [PR #17829](https://github.com/kubernetes-sigs/kueue/pull/17829)/[PR #17830](https://github.com/kubernetes-sigs/kueue/pull/17830)). The PR text names `behavioral.ExpectObjectToBeDeleted`, but the merged code uses the inline `DeferCleanup` shown here (raw/kueue at kueue@966f00d21). General rule: register cleanup for cluster-scoped fixtures **immediately after creating them**, not at the end of the test body.
 
@@ -294,3 +328,8 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^issue-20623]: [issue #20623](https://github.com/kubernetes-sigs/kueue/issues/20623)
 [^pr-20629]: [PR #20629](https://github.com/kubernetes-sigs/kueue/pull/20629)
 [^issue-20625]: [issue #20625](https://github.com/kubernetes-sigs/kueue/issues/20625)
+[^cmd-kueuectl-app-cmd.go]: [`cmd/kueuectl/app/cmd.go#L57`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/cmd.go#L57)
+[^cmd-kueuectl-app-stop-stop_clusterqueue.go-L155]: [`cmd/kueuectl/app/stop/stop_clusterqueue.go#L155`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/stop/stop_clusterqueue.go#L155)
+[^cmd-kueuectl-app-list-list_workload.go-L487]: [`cmd/kueuectl/app/list/list_workload.go#L487`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/list/list_workload.go#L487)
+[^cmd-kueuectl-app-passthrough-passthrough.go-L52]: [`cmd/kueuectl/app/passthrough/passthrough.go#L52`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/passthrough/passthrough.go#L52)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)

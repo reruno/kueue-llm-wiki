@@ -273,7 +273,7 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-85594
   - id: CVE-2026-55225
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-55225
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Security in Kueue
@@ -341,7 +341,7 @@ Kueue still has no published CVE, but the 2026-08 pod-group fix ([PR #13960](htt
 - The victim's quota was released from the cache while its Pods kept running, and the victim's own Job reconciler then dropped the Job finalizer, so the Job ran completely untracked.
 - **No privileges beyond creating one Pod** in a namespace where the plain-Pod integration is active, with no queue name, no quota reservation and no admission. Creating and deleting a single throwaway Pod was enough.
 
-Full mechanism, reachability analysis and the two-condition fix predicate: [integration-plain-pod: PodGroup Workload adoption is guarded by `is-group-workload`](integration-plain-pod.md#podgroup-workload-adoption-is-guarded-by-is-group-workload).
+Full mechanism, reachability analysis and the two-condition fix predicate: [pod-group: PodGroup Workload adoption is guarded by `is-group-workload`](pod-group.md#podgroup-workload-adoption-is-guarded-by-is-group-workload).
 
 Reviewer takeaway, generalised: **any lookup keyed only on a name the tenant controls needs a second, Kueue-stamped condition** (an ownership marker, an owner-reference shape, or a UID). Three more instances of the same shape landed in this window:
 

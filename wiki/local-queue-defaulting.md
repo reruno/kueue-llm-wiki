@@ -1,7 +1,7 @@
 ---
 type: Feature
 title: LocalQueue Defaulting
-description: "Kueue (formerly behind the `LocalQueueDefaulting` gate, GA in v0.17 and since removed) automatically injects the `kueue.x-k8s.io/queue-name: default` label onto jobs that lack a queue-name label, as long as a LocalQueue named `default` exists in the same namespace."
+description: "If a LocalQueue named `default` exists in a namespace, the job webhooks add the label `kueue.x-k8s.io/queue-name: default` to new jobs without a queue name; the `LocalQueueDefaulting` gate went GA in v0.17 and is removed."
 tags: [operator-tooling]
 sources:
   - id: keps-2936-local-queue-defaulting-README.md
@@ -11,15 +11,29 @@ sources:
   - id: pr-13375
     resource: https://github.com/kubernetes-sigs/kueue/pull/13375
   - id: pkg-controller-jobframework-defaults.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go
+  - id: pkg-cache-queue-manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go
+  - id: pkg-controller-jobframework-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go
+  - id: pkg-controller-jobframework-base_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/base_webhook.go
+  - id: site-data-featuregates-removed_feature_list.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml
+  - id: pr-17865
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17865
+  - id: pr-17989
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17989
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
   - id: pr-15851
     resource: https://github.com/kubernetes-sigs/kueue/pull/15851
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
 ---
 
 # LocalQueue Defaulting
 
-> **Stage: Stable** — Feature gate `LocalQueueDefaulting`, GA in v0.17.[^keps-2936-local-queue-defaulting-kep.yaml]
+> **Stage: Stable** — Feature gate `LocalQueueDefaulting`, GA in v0.17.[^keps-2936-local-queue-defaulting-kep.yaml] The gate is now in the list of removed gates, so defaulting is always on. Do not set the gate.[^site-data-featuregates-removed_feature_list.yaml]
 
 ## Purpose
 
@@ -30,6 +44,25 @@ Without LocalQueue defaulting, users must explicitly label every job with `kueue
 1. The cluster admin creates a [local-queue](local-queue.md) named `default` in each namespace that should benefit from defaulting.
 2. (Historical) The `LocalQueueDefaulting` gate was required before GA; it is now removed and defaulting is always on — do not set it.
 3. Kueue's mutating webhook checks every new job: if the job lacks `kueue.x-k8s.io/queue-name` and a `default` LocalQueue exists in the job's namespace, the webhook injects `kueue.x-k8s.io/queue-name: default`.
+
+## The code path
+
+Each job webhook calls `IntegrationManager.ApplyDefaultLocalQueue`[^pkg-controller-jobframework-defaults.go] ([`defaults.go:60`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L60)). The shared `BaseWebhook` does it for the simple integrations[^pkg-controller-jobframework-base_webhook.go]. The function adds the label only when all of these are true:
+
+1. A LocalQueue named `default` is in the queue manager for the namespace: `Manager.DefaultLocalQueueExist`[^pkg-cache-queue-manager.go] ([`manager.go:533`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L533)).
+2. The job has no queue name.
+3. The owner of the job is not managed by Kueue. A child Job of a managed JobSet does not get its own queue name.
+4. The namespace matches `managedJobsNamespaceSelector`. The webhook reads the Namespace only at this step.
+
+The queue manager does not hold a LocalQueue whose `stopPolicy` is not `None` (see [local-queue](local-queue.md#active-condition-reasons)). So while the `default` LocalQueue is held, the webhook does not add the label to new jobs.
+
+### Updates to running workloads (pr-17865)
+
+For Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet, the webhook applies the default on an update only when `CanApplyDefaultLocalQueue` allows it ([`defaults.go:88`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L88)): the object has no ready replicas, or the old object had `queue-name: default`. Before pr-17865, the webhook added the label to a running object, and the validation then rejected the update, because a running object cannot get a queue name. So after a user created a `default` LocalQueue, every update to a running Deployment, StatefulSet or LeaderWorkerSet without the label failed. If a running object had `queue-name: default` and an update drops it, the webhook adds it again. The fix shipped in v0.21.0[^pr-17865][^CHANGELOG-CHANGELOG-0.21.md].
+
+### The label cannot be removed
+
+In a namespace with a `default` LocalQueue, the update validation rejects an update that removes the queue name: "queue-name must not be empty in namespace with default queue" (`validateUpdateForQueueName`[^pkg-controller-jobframework-validation.go], [`validation.go:250`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go#L250)).
 
 The `default` LocalQueue must be created manually by the admin — Kueue does not create it automatically.[^keps-2936-local-queue-defaulting-README.md]
 
@@ -50,7 +83,7 @@ Users can submit jobs without any Kueue-specific labels and they will be automat
 
 ## Namespace selector is now consistently respected
 
-`ManagedJobsNamespaceSelectorAlwaysRespected` (GA since 0.19) applies to both defaulting paths. `ApplyDefaultLocalQueue` was fixed first ([PR #13375](https://github.com/kubernetes-sigs/kueue/pull/13375), v0.20.0). Before that fix, the Job and `BaseWebhook` defaulters injected `queue-name: default` even in namespaces **excluded** by `managedJobsNamespaceSelector`; only the Pod webhook checked first. The labelled Job was then suspended, but the reconciler ignores excluded namespaces, so the Job hung suspended. The selector check now runs inside `ApplyDefaultLocalQueue`, after the cheap checks (a `default` LocalQueue exists, no queue name, owner not Kueue-managed). A Namespace read error is returned from the webhook[^pr-13375][^pkg-controller-jobframework-defaults.go]. **Correction (2026-10-21)**: the "Interaction with manage-jobs-selectively" section above described the intended behaviour; on releases before v0.20.0 defaulting did *not* respect the selector. The WorkloadPriorityClass defaulting path followed later, returning Namespace read errors from the webhook the same way; see [workload-priority: Defaulting respects the namespace selector](workload-priority.md#defaulting-respects-the-namespace-selector)[^pr-15851].
+`ManagedJobsNamespaceSelectorAlwaysRespected` (GA since 0.19) applies to both defaulting paths. v0.21.0 removed this gate; remove it from the feature gates before the upgrade, or Kueue fails to start (pr-17989)[^pr-17989][^CHANGELOG-CHANGELOG-0.21.md]. `ApplyDefaultLocalQueue` was fixed first ([PR #13375](https://github.com/kubernetes-sigs/kueue/pull/13375), v0.20.0). Before that fix, the Job and `BaseWebhook` defaulters injected `queue-name: default` even in namespaces **excluded** by `managedJobsNamespaceSelector`; only the Pod webhook checked first. The labelled Job was then suspended, but the reconciler ignores excluded namespaces, so the Job hung suspended. The selector check now runs inside `ApplyDefaultLocalQueue`, after the cheap checks (a `default` LocalQueue exists, no queue name, owner not Kueue-managed). A Namespace read error is returned from the webhook[^pr-13375][^pkg-controller-jobframework-defaults.go]. **Correction (2026-10-21)**: the "Interaction with manage-jobs-selectively" section above described the intended behaviour; on releases before v0.20.0 defaulting did *not* respect the selector. The WorkloadPriorityClass defaulting path followed later, returning Namespace read errors from the webhook the same way; see [workload-priority: Defaulting respects the namespace selector](workload-priority.md#defaulting-respects-the-namespace-selector)[^pr-15851].
 
 ## Related pages
 
@@ -63,5 +96,12 @@ Users can submit jobs without any Kueue-specific labels and they will be automat
 [^keps-2936-local-queue-defaulting-kep.yaml]: [`keps/2936-local-queue-defaulting/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2936-local-queue-defaulting/kep.yaml)
 [^keps-2936-local-queue-defaulting-README.md]: [`keps/2936-local-queue-defaulting/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2936-local-queue-defaulting/README.md)
 [^pr-13375]: [PR #13375](https://github.com/kubernetes-sigs/kueue/pull/13375)
-[^pkg-controller-jobframework-defaults.go]: [`pkg/controller/jobframework/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/defaults.go)
+[^pkg-controller-jobframework-defaults.go]: [`pkg/controller/jobframework/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go)
 [^pr-15851]: [PR #15851](https://github.com/kubernetes-sigs/kueue/pull/15851)
+[^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml#L121)
+[^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go)
+[^pkg-controller-jobframework-validation.go]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go)
+[^pkg-controller-jobframework-base_webhook.go]: [`pkg/controller/jobframework/base_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/base_webhook.go#L79)
+[^pr-17865]: [PR #17865](https://github.com/kubernetes-sigs/kueue/pull/17865)
+[^pr-17989]: [PR #17989](https://github.com/kubernetes-sigs/kueue/pull/17989)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)

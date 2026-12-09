@@ -4,6 +4,12 @@ title: ProvisioningRequest
 description: "ProvisioningRequest is the canonical admission-check that gates admission on node availability. Kueue creates a `ProvisioningRequest` (Cluster Autoscaler API) per Workload; when the autoscaler reports `Provisioned=True`, the check passes and the Workload can be admitted. It is how Kueue interoperates with cluster autoscalers to acquire GPU-class (or otherwise scarce) capacity just-in-time instead of forcing those nodes to sit idle."
 tags: [admission-and-scheduling]
 sources:
+  - id: pkg-controller-admissionchecks-provisioning-controller.go-272f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go
+  - id: apis-kueue-v1beta2-provisioningrequestconfig_types.go-272f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/provisioningrequestconfig_types.go
+  - id: pkg-controller-admissionchecks-provisioning-provisioning.go-272f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/provisioning.go
   - id: kueue-github
     resource: https://github.com/kubernetes-sigs/kueue/issues
     title: Issues and pull requests of kubernetes-sigs/kueue
@@ -69,7 +75,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20742
   - id: pr-20743
     resource: https://github.com/kubernetes-sigs/kueue/pull/20743
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T21:00:00Z" }
 ---
 
 # ProvisioningRequest
@@ -78,7 +84,18 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 
 Kueue ships a ProvisioningRequest admission-check controller. When a [cluster-queue](cluster-queue.md) declares an [admission-check](admission-check.md) of controller name `kueue.x-k8s.io/provisioning-request`, the controller creates a `ProvisioningRequest` object (from the `autoscaling.x-k8s.io` API group provided by cluster-autoscaler) for each Workload that reaches that check ([issue #2213](https://github.com/kubernetes-sigs/kueue/issues/2213) — illustrates the generated PR shape). The object references a `PodTemplate` built from the Workload's PodSet(s) and names a `provisioningClassName` (e.g. `queued-provisioning.gke.io` for GKE DWS).
 
-The check reads the PR's status and reflects it back into the Workload's `status.admissionChecks[]` entry: `Ready` once `Provisioned=True`, `Retry` on transient failures.
+The controller names each request `<workload>-<check>-<attempt>` (`ProvisioningRequestName`, [`provisioning.go:64`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/provisioning.go#L64)). It reads the conditions of the newest request and sets the state of the check (`syncCheckStateFromPR`, [`controller.go:846`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L846)):
+
+| Condition of the ProvisioningRequest | State of the check |
+|---|---|
+| `Failed` | `Retry` while the attempt is not more than `retryStrategy.backoffLimitCount`. Else `Rejected` (`retryOrReject`, [`controller.go:903`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L903)). |
+| `CapacityRevoked` | `Rejected`, if the Workload is active and not finished. The rejection deactivates the Workload, because Cluster Autoscaler already deleted the nodes. |
+| `BookingExpired` | The same as `Failed`, but only if the Workload is not admitted yet. An admitted Workload keeps its state. |
+| `Provisioned` | `Ready`, with `podSetUpdates` (see below). |
+| `Accepted` | `Pending`. The message shows the message of the `Provisioned` condition, for example an ETA. |
+| No condition | `Pending`. |
+
+A `Retry` state also sets the requeue time with exponential backoff from `backoffBaseSeconds` to `backoffMaxSeconds`. If the ProvisioningRequestConfig is missing, the check stays `Pending` with the message that the check is not active. If no PodSet requests a managed resource, the check becomes `Ready` without a request.[^pkg-controller-admissionchecks-provisioning-controller.go-272f]
 
 ## ProvisioningRequestConfig
 
@@ -95,6 +112,17 @@ spec:
   - nvidia.com/gpu
 ```
 
+The fields of `ProvisioningRequestConfigSpec` at `272f3f31d`:[^apis-kueue-v1beta2-provisioningrequestconfig_types.go-272f]
+
+| Field | Meaning |
+|---|---|
+| `provisioningClassName` | The class of the ProvisioningRequest. Required. |
+| `parameters` | Parameters for the class (at most 100). A Workload annotation with the prefix `provreq.kueue.x-k8s.io/` overrides a parameter of the same name. |
+| `managedResources` | The resources that need provisioning (at most 100). Empty means all resources. |
+| `retryStrategy` | `backoffLimitCount` (default 3), `backoffBaseSeconds` (default 60), `backoffMaxSeconds` (default 1800). |
+| `podSetUpdates.nodeSelector` | At most 8 entries. Each entry copies a value from `status.provisioningClassDetails` of the request into a node selector of the PodSet. |
+| `podSetMergePolicy` | `IdenticalPodTemplates` or `IdenticalWorkloadSchedulingRequirements`. It merges similar PodSets into one PodSet of the request. |
+
 `managedResources` narrows which resources trigger a PR — e.g. for an MPIJob, this avoids creating a PR for the non-GPU launcher replica while still requesting capacity for the GPU workers ([issue #2260](https://github.com/kubernetes-sigs/kueue/issues/2260)).
 
 ## Per-flavor gating via `admissionChecksStrategy`
@@ -105,7 +133,7 @@ A CQ that mixes pre-provisioned and autoscaled flavors should only gate admissio
 
 Tolerations and nodeSelectors declared on a [resource-flavor](resource-flavor.md) must flow into the PR's `PodTemplate`. Otherwise the autoscaler provisions nodes that the resulting Pods cannot schedule onto, and the Job fails ([issue #2572](https://github.com/kubernetes-sigs/kueue/issues/2572)).
 
-More broadly, a check can populate `status.admissionChecks[].podSetUpdates` (correction 2026-10-21: earlier text said `Workload.spec.podSetUpdates`; the field is on `AdmissionCheckState` in the status, source: apis/kueue/v1beta2/workload_types.go) with labels, annotations, tolerations, or node selectors that are merged into the Job's PodTemplate at unsuspend time; ProvisioningRequest uses this mechanism to inject node-affinity pointing at the specific provisioned capacity block.
+More broadly, a check can populate `status.admissionChecks[].podSetUpdates` (correction 2026-10-21: earlier text said `Workload.spec.podSetUpdates`; the field is on `AdmissionCheckState` in the status, source: apis/kueue/v1beta2/workload_types.go) with labels, annotations, tolerations, or node selectors that are merged into the Job's PodTemplate at unsuspend time; ProvisioningRequest uses this mechanism when the request is `Provisioned`. Each PodSet gets the annotations `autoscaling.x-k8s.io/consume-provisioning-request` and `autoscaling.x-k8s.io/provisioning-class-name`. It also gets the node selectors of `podSetUpdates.nodeSelector` in the ProvisioningRequestConfig (`podSetUpdates`, [`controller.go:946`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L946)). Kueue does not add a node affinity.[^pkg-controller-admissionchecks-provisioning-controller.go-272f]
 
 ## DWS (Dynamic Workload Scheduler) mode
 
@@ -162,7 +190,7 @@ After quota reservation the provisioning controller creates a ProvisioningReques
 
 ## PodTemplate ownership transfer survives informer-cache lag (pr-19803, fixes issue-19774; v0.20 pick pr-20157 merged, v0.21 pick pr-20155 still open; a second v0.21 pick, pr-20213, was merged 2026-12-01)
 
-After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` moves the PodTemplate's controller owner from the Workload to the ProvisioningRequest. It used to look the PodTemplate up in the informer cache and ignore NotFound, and nothing re-triggered a reconcile because PodTemplates were not watched, so the template could stay owned by the Workload and outlive its ProvisioningRequest. Now `ensurePodTemplate` and `createProvisioningRequest` **return** the PodTemplates they create or select and the transfer uses those objects, and the controller watches PodTemplates with `.Owns(&corev1.PodTemplate{})` so a later event retries a failed ownership update. The existing get/list/watch RBAC suffices[^pr-19803][^pr-19712].
+After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` moves the PodTemplate's controller owner from the Workload to the ProvisioningRequest. It used to look the PodTemplate up in the informer cache and ignore NotFound, and nothing re-triggered a reconcile because PodTemplates were not watched, so the template could stay owned by the Workload and outlive its ProvisioningRequest. Now `ensurePodTemplate` and `createProvisioningRequest` **return** the PodTemplates they create or select, and the transfer uses those objects (`transferPodTemplateOwnership`, [`controller.go:651`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L651)). An earlier revision of the PR also added `.Owns(&corev1.PodTemplate{})`. The merged code does not watch PodTemplates: `SetupWithManager` owns only `ProvisioningRequest` objects ([`controller.go:1127`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L1127)). (Correction 2026-12-09: earlier text said that the controller watches PodTemplates.)[^pr-19803][^pr-19712][^pkg-controller-admissionchecks-provisioning-controller.go-272f]
 
 ## `IdenticalWorkloadSchedulingRequirements` merge compares limits-derived requests (pr-18627)
 
@@ -196,6 +224,28 @@ Kueue compares the `spec.parameters` of an existing ProvisioningRequest with the
 
 - **Annotation overrides caused a delete and recreate loop.** A Job annotation with the `provreq.kueue.x-k8s.io/` prefix overrides a parameter of the `ProvisioningRequestConfig` of the [AdmissionCheck](admission-check.md). The comparison ignored the override. Thus, it found a difference on each reconcile, and it deleted and created the request again and again. The check stayed `Pending`. Now the comparison uses the same merged parameters (config plus annotation overrides) that Kueue uses to make a new request.
 - **Kueue finds parameters removed from the config.** The existing request can still have a parameter that was removed from `ProvisioningRequestConfig`. If the check is **Pending**, Kueue replaces the request. If the check is already **Ready**, Kueue **deletes the request and does not replace it**. Thus, an admitted Workload keeps its admission, and Kueue does not ask for new capacity.
+
+## Code map
+
+All links are at commit `272f3f31d`.
+
+| Type or function | What it does | Location |
+|---|---|---|
+| `Controller.Reconcile` | Entry point for each Workload. A Parent Workload under ConcurrentAdmission skips; its Variants own the requests. | [`controller.go:134`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L134) |
+| `activeOrLastPRForChecks` | Finds the newest request for each check. | [`controller.go:215`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L215) |
+| `deleteUnusedProvisioningRequests` | Deletes the requests that no check uses. | [`controller.go:250`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L250) |
+| `syncOwnedProvisionRequest` | Creates the next request and its PodTemplates. | [`controller.go:309`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L309) |
+| `ensurePodTemplate`, `buildPodTemplate` | Builds the PodTemplate `ppt-<request>-<podset>` from the PodSet. | [`controller.go:464`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L464), [`controller.go:554`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L554) |
+| `syncProvisionRequestsPodTemplates` | Moves the PodTemplate owner from the Workload to the request. | [`controller.go:628`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L628) |
+| `reqIsNeeded`, `hasManagedResources` | Decide if the Workload needs a request. | [`controller.go:681`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L681), [`controller.go:694`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L694) |
+| `syncCheckStates`, `syncCheckStateFromPR`, `retryOrReject` | Write the check states. | [`controller.go:753`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L753), [`controller.go:846`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L846), [`controller.go:903`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L903) |
+| `podSetUpdates` | Builds the annotations and node selectors for `Ready`. | [`controller.go:946`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L946) |
+| `mergePodSets`, `canMergePodSets` | Apply `podSetMergePolicy`. | [`controller.go:1200`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L1200), [`controller.go:1323`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L1323) |
+| `ProvisioningRequestName`, `getAttempt`, `provReqParameters` | Naming, attempt parsing, parameter overrides. | [`provisioning.go:64`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/provisioning.go#L64), [`provisioning.go:85`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/provisioning.go#L85), [`provisioning.go:125`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/provisioning.go#L125) |
+| `acReconciler.Reconcile` | Sets the `Active` condition of the AdmissionCheck, or `BadParametersRef`. | [`admissioncheck_reconciler.go:38`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/admissioncheck_reconciler.go#L38) |
+| Indexes | `RequestsOwnedByWorkloadKey`, `AdmissionCheckUsingConfigKey`. | [`indexer.go:34`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/indexer.go#L34) |
+
+[^pkg-controller-admissionchecks-provisioning-provisioning.go-272f]
 
 ## Related pages
 
@@ -234,3 +284,6 @@ Kueue compares the `spec.parameters` of an existing ProvisioningRequest with the
 [^pr-20685]: [PR #20685](https://github.com/kubernetes-sigs/kueue/pull/20685)
 [^pr-20742]: [PR #20742](https://github.com/kubernetes-sigs/kueue/pull/20742)
 [^pr-20743]: [PR #20743](https://github.com/kubernetes-sigs/kueue/pull/20743)
+[^pkg-controller-admissionchecks-provisioning-controller.go-272f]: [`pkg/controller/admissionchecks/provisioning/controller.go` at `272f3f31d`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go)
+[^apis-kueue-v1beta2-provisioningrequestconfig_types.go-272f]: [`apis/kueue/v1beta2/provisioningrequestconfig_types.go` at `272f3f31d`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/provisioningrequestconfig_types.go)
+[^pkg-controller-admissionchecks-provisioning-provisioning.go-272f]: [`pkg/controller/admissionchecks/provisioning/provisioning.go` at `272f3f31d`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/provisioning.go)

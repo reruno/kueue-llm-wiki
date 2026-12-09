@@ -94,7 +94,23 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19965
   - id: pr-20284
     resource: https://github.com/kubernetes-sigs/kueue/pull/20284
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pr-17526
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17526
+  - id: pr-16971
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16971
+  - id: pr-20327
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20327
+  - id: pkg-controller-core-workload_controller.go-272f3f31
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
+  - id: apis-kueue-v1beta2-workload_types.go-272f3f31
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go
+  - id: pkg-controller-jobframework-utils.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go
+  - id: pkg-workload-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
+  - id: pkg-cache-scheduler-cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # WaitForPodsReady: timeouts, per-workload overrides, unscheduled timeout, max not-ready
@@ -106,6 +122,18 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
 - `DisableWaitForPodsReady` (**Alpha, off by default, since 0.19, deprecated; formally announced in 0.21 (pr-19965), removal moved from 0.21 to 0.23**) is the migration escape hatch that turns the whole feature off again; `waitforpodsready.Enabled(cfg)` returns false when it is on[^pkg-features-kube_features.go]. The deprecation had never been announced, so pr-19965 (merged 2026-11-30, release note **ACTION REQUIRED**) marked the gate deprecated in 0.21 and pushed the removal version to 0.23: anyone setting it must drop it from their configuration before then[^pr-19965].
 - Timer start: `Admitted=True` transition time. Not-ready reasons on `PodsReady=False`: `WaitForStart`, `WaitForRecovery` (after a Pod failed post-start; measured from the last `PodsReady` transition against `recoveryTimeout`), and, with the unscheduled gate, `WaitForScheduling`. Expiry evicts with reason `PodsReadyTimeout` and requeues per `requeuingStrategy` (see [gang-scheduling](gang-scheduling.md), [workload](workload.md)).
 - Doc defaults for `timeout`/`recoveryTimeout` examples were refined in pr-15672 (docs only).
+- `blockAdmission: true` turns on `podsReadyTracking` in the scheduler cache. The scheduler then calls `Cache.WaitForPodsReady` and admits nothing new while any ClusterQueue has an admitted Workload that is not `PodsReady`. A Workload that waits for this gets `QuotaReserved=False` with reason `WaitingForPodsReady`[^pkg-cache-scheduler-cache.go].
+
+## Where the Workload reconciler enforces the timeout
+
+The Workload reconciler runs the timeout in `reconcileQuotaReserved`, so only for a Workload with a quota reservation ([workload-lifecycle](workload-lifecycle.md))[^pkg-controller-core-workload_controller.go-272f3f31]:
+
+1. `determineTimeouts` ([`pkg/controller/core/workload_controller.go:2235`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L2235)) takes `timeoutSeconds` and `recoveryTimeoutSeconds` from `spec.waitForPodsReady`, else from the legacy annotation, else from the Configuration. A per-Workload value is used only when it is above 0.
+2. `admittedNotReadyWorkload` ([`pkg/controller/core/workload_controller.go:2266`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L2266)) returns nothing for a Workload that is not `Admitted` or already `PodsReady`. For `WaitForStart` (or no `PodsReady` condition), the deadline is `Admitted.lastTransitionTime + timeout`. For `WaitForRecovery`, it is `PodsReady.lastTransitionTime + recoveryTimeout`. For `WaitForScheduling`, see the unscheduled timeout below.
+3. `reconcileNotReadyTimeout` ([`pkg/controller/core/workload_controller.go:1568`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1568)) returns the remaining time as a recheck. It skips inactive and evicted Workloads, and ConcurrentAdmission Variants (the Parent owns `PodsReady`).
+4. At the deadline, `triggerDeactivation` checks `requeuingStrategy.backoffLimitCount`. If `requeueState.count + 1` is above the limit, it sets `DeactivationTarget` with reason `RequeuingLimitExceeded`, and the Workload is deactivated, not requeued.
+5. Else the reconciler evicts with reason `PodsReadyTimeout` and the phase as the underlying cause. In the same patch, `UpdateRequeueState` increments `requeueState.count` and sets `requeueAt` to now plus `backoffBaseSeconds * 2^(count-1)`, capped at `backoffMaxSeconds`, with a small jitter[^pkg-workload-workload.go].
+6. The job reconciler releases the quota with `Requeued=False`. After `requeueAt`, `reconcileActive` sets `Requeued=True` with reason `BackoffFinished`, and the queue manager moves the Workload back to the active heap.
 
 ## Succeeded Pods count as ready (pr-15734)
 
@@ -121,14 +149,15 @@ The kubelet flips a Pod's `PodReady` to `False` once it completes, so the Pod in
 
 Rules[^pkg-util-waitforpodsready-waitforpodsready.go][^pkg-controller-jobframework-validation.go][^pkg-controller-core-workload_controller.go]:
 
-- `NewWorkload` copies the annotation onto the Workload only when the gate is enabled and the feature is not disabled. For Deployments the webhook mirrors the annotation into the Pod template (and deletes it there when removed from the Deployment). Unit tests added by pr-17451 (backport pr-17576/0.20; tests only) check that with the gate **off** the annotation is not propagated to the Workload on create or update, for batch Job, elastic Jobs, LeaderWorkerSet and StatefulSet[^pr-17451].
+- **Stored in `spec.waitForPodsReady` since pr-17526 (merged 2026-10-30, v0.21).** The Workload API has the alpha field `spec.waitForPodsReady` with `timeoutSeconds` and `recoveryTimeoutSeconds` (each `int64`, minimum 1; the object needs at least one field). With the gate on, `NewWorkload` ([`pkg/controller/jobframework/utils.go:260`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L260)) parses the job annotation into this field. Before, Kueue copied the annotation onto the Workload. The Workload reconciler reads the spec field first and falls back to an annotation on the Workload, for Workloads that are not migrated yet. The Job, LeaderWorkerSet and StatefulSet reconcilers migrate existing Workloads: they set the spec field and remove the old annotation[^pr-17526][^apis-kueue-v1beta2-workload_types.go-272f3f31][^pkg-controller-jobframework-utils.go]. On v0.20 the annotation on the Workload is the only store.
+- `NewWorkload` fills the field only when the gate is enabled and the feature is not disabled. For Deployments the webhook mirrors the annotation into the Pod template (and deletes it there when removed from the Deployment). Unit tests added by pr-17451 (backport pr-17576/0.20; tests only) check that with the gate **off** the annotation is not propagated to the Workload on create or update, for batch Job, elastic Jobs, LeaderWorkerSet and StatefulSet[^pr-17451].
 - Webhook validation (create, and update only when the annotation changed): must be valid JSON; `timeoutSeconds > 0`; `recoveryTimeoutSeconds > 0` when present; both `<= waitForPodsReady.maxTimeoutOnWorkload` (default 2h). An unparsable annotation on the Workload at reconcile time is logged and the cluster-level values are used.
 - `determineTimeouts`: an annotation replaces the cluster `timeout`; `recoveryTimeoutSeconds` present and >0 replaces `recoveryTimeout`; absent falls back to the cluster value. (An explicit `0` cannot arrive through the webhook.)
 - Config validation refuses enabling the gate together with `DisableWaitForPodsReady`.
 - `maxTimeoutOnWorkload` has no effect on Workloads without an override.
 - The Configuration never lacks a `waitForPodsReady` block: v1beta2 defaulting always creates it (`cmp.Or(cfg.WaitForPodsReady, &WaitForPodsReady{})`) and defaults `timeout` to 30m. So `determineTimeouts` cannot hit a nil config when the annotation omits `recoveryTimeoutSeconds`. [issue #16366](https://github.com/kubernetes-sigs/kueue/issues/16366) (a feared nil-config panic) was closed for this reason[^issue-16366][^apis-config-v1beta2-defaults.go].
-- **Adding a queue-name to an existing object re-validates the annotation (pr-19178; release-0.21 pick pr-20284, merged 2026-12-02).** Validation runs on update only when the annotation changed, so an object that was unmanaged (no `kueue.x-k8s.io/queue-name`) could carry an over-limit `kueue.x-k8s.io/wait-for-pods-ready` annotation and become managed when the label was added, bypassing `maxTimeoutOnWorkload`. The check now also runs when the queue-name label is added, even with an unchanged annotation. Affects unmanaged RayJob, RayCluster, RayService and SparkApplication that are later given a queue. Release note is **ACTION REQUIRED**: before adding the label to an object whose annotation exceeds the maximum, lower `timeoutSeconds` / `recoveryTimeoutSeconds` or raise `maxTimeoutOnWorkload`. An unchanged annotation on an object that already has the label is still accepted. Only relevant with `WorkloadLevelWaitForPodsReady` enabled[^pr-20284]. The release-0.20 pick (pr-20327) is still open and the first one (pr-20283) was closed unmerged.
-- Known gap, open as of this snapshot: a huge `timeoutSeconds` in the annotation can wrap around and bypass validation (issue-16970).
+- **Adding a queue-name to an existing object re-validates the annotation (pr-19178; release-0.21 pick pr-20284, merged 2026-12-02).** Validation runs on update only when the annotation changed, so an object that was unmanaged (no `kueue.x-k8s.io/queue-name`) could carry an over-limit `kueue.x-k8s.io/wait-for-pods-ready` annotation and become managed when the label was added, bypassing `maxTimeoutOnWorkload`. The check now also runs when the queue-name label is added, even with an unchanged annotation. Affects unmanaged RayJob, RayCluster, RayService and SparkApplication that are later given a queue. Release note is **ACTION REQUIRED**: before adding the label to an object whose annotation exceeds the maximum, lower `timeoutSeconds` / `recoveryTimeoutSeconds` or raise `maxTimeoutOnWorkload`. An unchanged annotation on an object that already has the label is still accepted. Only relevant with `WorkloadLevelWaitForPodsReady` enabled[^pr-20284]. The release-0.20 pick, pr-20327, merged on 2026-12-03. The first pick (pr-20283) was closed unmerged[^pr-20327].
+- **Huge values no longer wrap (pr-16971, merged 2026-11-02, v0.21; fixes issue-16970).** A very large `timeoutSeconds` or `recoveryTimeoutSeconds` used to overflow into a small duration and pass validation. Now the value saturates, and validation rejects it because it exceeds `maxTimeoutOnWorkload`[^pr-16971].
 
 ## Separate timeout for unscheduled Pods: `WaitForPodsReadyUnscheduledTimeout` (KEP-13502)
 
@@ -173,18 +202,18 @@ Release status: all of the above merged on main and was backported to release-0.
 
 ## Interactions found in the v0.20 line
 
-- **Pod groups with an oversized Pod.** With `PodIntegrationVerifyRoleRequests`, a group member that requests more than its role's PodSet stays gated. The group can then never become `PodsReady`, and `waitForPodsReady` evicts and requeues the Workload up to the requeue limit. See [integration-plain-pod: Role-hash forgery: requests are verified before ungating](integration-plain-pod.md#role-hash-forgery-requests-are-verified-before-ungating).
+- **Pod groups with an oversized Pod.** With `PodIntegrationVerifyRoleRequests`, a group member that requests more than its role's PodSet stays gated. The group can then never become `PodsReady`, and `waitForPodsReady` evicts and requeues the Workload up to the requeue limit. See [pod-group: Role-hash forgery: requests are verified before ungating](pod-group.md#role-hash-forgery-requests-are-verified-before-ungating).
 - **SparkApplication `SUBMISSION_FAILED`** no longer finishes the Workload, so an application the operator resubmits stays under `waitForPodsReady` (see [integration-spark](integration-spark.md)).
 - **Recovery-timeout eviction left quota reserved (issue-14811, fixed by pr-17147; v0.20.2 / v0.19.9).** A JobSet `Recreate` restart recreated already-succeeded child Jobs, lowering the reclaimable count; a `PodsReadyTimeout` eviction with `underlyingCause: WaitForRecovery` then suspended the JobSet, but the job reconciler kept failing on the webhook-rejected `reclaimablePods` decrease before it reached the eviction step, so `Admitted`, `QuotaReserved` and `Evicted` stayed `True` and the Workload was never requeued. Details on [workload: `reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)](workload.md#reclaimablepods-must-not-block-eviction-pr-17147-fixes-issue-14811).
 - Known gap, open as of this snapshot: controller-manager memory grows during repeated JobSet `PodsReadyTimeout` / requeue cycles (issue-16629, reopened).
 
 ## `timeoutSeconds` is optional in the per-Workload annotation (pr-18446)
 
-In the `kueue.x-k8s.io/wait-for-pods-ready` annotation (`WorkloadLevelWaitForPodsReady`) the field `timeoutSeconds` became optional, so an object can override only `recoveryTimeoutSeconds` and keep the cluster-level startup `timeout`. This continues the alpha2 plan of KEP-4803[^pr-18446]. The validation rules above ("`timeoutSeconds > 0`") now apply when the field is present; the exact handling in `determineTimeouts` for an absent value is not stated in the PR and is unverified.
+In the `kueue.x-k8s.io/wait-for-pods-ready` annotation (`WorkloadLevelWaitForPodsReady`) the field `timeoutSeconds` became optional, so an object can override only `recoveryTimeoutSeconds` and keep the cluster-level startup `timeout`. This continues the alpha2 plan of KEP-4803[^pr-18446]. The validation rules above ("`timeoutSeconds > 0`") now apply when the field is present. When the field is absent, `determineTimeouts` uses the cluster `timeout`[^pkg-controller-core-workload_controller.go-272f3f31].
 
 ## SparkApplication PodsReady
 
-SparkApplication counts ready executor Pods of the current submission (not `status.executorState`), and with dynamic allocation waits for the starting executors before falling back to `minExecutors`; see [integration-spark: Elastic SparkApplication (main, not in a release as of v0.20)](integration-spark.md#elastic-sparkapplication-main-not-in-a-release-as-of-v020)[^pr-18547][^pr-18772].
+SparkApplication counts ready executor Pods of the current submission (not `status.executorState`), and with dynamic allocation waits for the starting executors before falling back to `minExecutors`; see [integration-spark: Elastic SparkApplication (v0.21.0)](integration-spark.md#elastic-sparkapplication-v0210)[^pr-18547][^pr-18772].
 
 ## Related pages
 
@@ -197,6 +226,7 @@ SparkApplication counts ready executor Pods of the current submission (not `stat
 - [elastic-jobs](elastic-jobs.md) — slice selection for `PodsReady` during a scale-up.
 - [integration-rayjob](integration-rayjob.md) — `RayClusterHeadPodReady`.
 - [job-framework-interface](job-framework-interface.md) — `GenericJob.PodsReady` signature.
+- [workload-lifecycle](workload-lifecycle.md) — eviction, `Requeued` and deactivation.
 
 [^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/defaults.go)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
@@ -222,3 +252,11 @@ SparkApplication counts ready executor Pods of the current submission (not `stat
 [^pr-18446]: [PR #18446](https://github.com/kubernetes-sigs/kueue/pull/18446)
 [^pr-18547]: [PR #18547](https://github.com/kubernetes-sigs/kueue/pull/18547)
 [^pr-18772]: [PR #18772](https://github.com/kubernetes-sigs/kueue/pull/18772)
+[^pr-17526]: [PR #17526](https://github.com/kubernetes-sigs/kueue/pull/17526)
+[^pr-16971]: [PR #16971](https://github.com/kubernetes-sigs/kueue/pull/16971)
+[^pr-20327]: [PR #20327](https://github.com/kubernetes-sigs/kueue/pull/20327)
+[^pkg-controller-core-workload_controller.go-272f3f31]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
+[^apis-kueue-v1beta2-workload_types.go-272f3f31]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go)
+[^pkg-controller-jobframework-utils.go]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go)
+[^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go)

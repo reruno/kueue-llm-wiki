@@ -1,0 +1,246 @@
+---
+type: Guide
+title: Build system
+description: "The Kueue make targets for build, code generation, lint, verify, tests, images, Helm and release, with the hack/make fragments and the tool pins."
+tags: [developer-workflow]
+sources:
+  - id: Makefile
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile
+  - id: hack-make-deps.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/deps.mk
+  - id: hack-make-test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
+  - id: hack-make-verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/verify.mk
+  - id: hack-tools-installer-README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools-installer/README.md
+  - id: hack-processing-plan.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/processing-plan.yaml
+  - id: pr-14127
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14127
+  - id: pr-18137
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18137
+  - id: pr-18066
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18066
+  - id: pr-17694
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17694
+  - id: Makefile-include
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L147-L156
+  - id: Makefile-help
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L130-L145
+  - id: Makefile-vars
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L24-L125
+  - id: Makefile-dev
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L128-L382
+  - id: Makefile-gen
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L161-L227
+  - id: Makefile-img
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L244-L323
+  - id: Makefile-rel
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L385-L483
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+---
+
+# Build system
+
+Kueue builds, generates, tests and releases through GNU Make. This page lists the targets that a developer uses and the files that they write. All line references are at commit `272f3f31d`.
+
+## The Makefile and its fragments
+
+The top-level `Makefile` defines the build, generation, image, deployment and release targets. It includes five fragments from `hack/make/`[^Makefile-include]:
+
+| Fragment | Content |
+|---|---|
+| `hack/make/deps.mk` | The tool targets (`controller-gen`, `ginkgo`, `kind`, `helm`, ...), the `dep-crds` target that copies CRDs of other projects into `dep-crds/`, and the version variables of tools and operators. |
+| `hack/make/test.mk` | Unit, fuzz, integration, e2e and performance targets. See [testing](testing.md). |
+| `hack/make/verify.mk` | `make verify`, the lint targets and the checks that it runs. |
+| `hack/make/kueue-populator.mk` | Targets of the experimental `kueue-populator` component. |
+| `hack/make/kueue-priority-booster.mk` | Targets of the experimental `kueue-priority-booster` component. |
+
+[PR #14127](https://github.com/kubernetes-sigs/kueue/pull/14127) moved the old top-level `Makefile-deps.mk` and `Makefile-test.mk` into `hack/make/`[^pr-14127]. Old issues and PRs still use the old names.
+
+`make help` prints every target that has a `##` comment, grouped by the `##@` headings[^Makefile-help].
+
+### Shell and global variables
+
+| Variable | Value | Note |
+|---|---|---|
+| `SHELL`, `.SHELLFLAGS` | `/usr/bin/env bash -o pipefail`, `-ec` | A failed command or pipe stops the recipe. |
+| `MAKE_TIMING` | `1` when `CI` is truthy, else `0` | With `1`, `SHELL` is `hack/make-timed-shell.sh`, which logs a `make-timing` line for each recipe. |
+| `SED` | `gsed` if it exists, else `sed` | The Makefile stops if the `sed` is not GNU sed (`brew install gnu-sed` on macOS). |
+| `GIT_TAG` | `git describe --tags --dirty --always` | Image tag and version string. |
+| `BIN_DIR`, `ARTIFACTS`, `RELEASE_ARTIFACTS` | `bin/`, `artifacts/`, `release-artifacts/` | Tools go to `bin/`. Test reports and coverage go to `$(ARTIFACTS)`. |
+| `LD_FLAGS` | `-X sigs.k8s.io/kueue/pkg/version.{GitVersion,GitCommit,BuildDate}` | Each Go binary reports the build version. |
+| `RELEASE_VERSION`, `RELEASE_BRANCH` | `v0.21.0`, `main` on `main` | Edit both before `make prepare-release-branch`. `APP_VERSION` is `RELEASE_VERSION` without the `v`. |
+
+Sources: the variables are at the top of the `Makefile`[^Makefile-vars].
+
+## Everyday targets
+
+| Target | What it does |
+|---|---|
+| `make build` | Builds `bin/manager` from `cmd/kueue/main.go`. |
+| `make run` | Runs `compile-crd-manifests generate fmt vet`, then `go run cmd/kueue/main.go` against the current kubeconfig. |
+| `make all` | `generate fmt vet build`. |
+| `make kueuectl` | Builds `bin/kubectl-kueue` from `cmd/kueuectl/main.go`. See [kueuectl](kueuectl.md). |
+| `make importer-build` | Builds `bin/importer`. See [importer](importer.md). |
+| `make fmt`, `make vet` | `go fmt ./...` and `go vet ./...`. |
+| `make install`, `make uninstall` | Apply or delete the CRDs (`config/components/crd`) with `kubectl apply --server-side`. `install-alpha-crds` does the same for `config/components/crd/alpha`. |
+| `make deploy`, `make undeploy` | Apply or delete `config/default` in the current kubectl context, with the images of this build. See [deployment](deployment.md). |
+| `make prometheus` | Applies `config/prometheus` (the `ServiceMonitor`). |
+| `make site-server` | Runs the Hugo documentation site locally from `site/`. |
+
+Sources: `Makefile` lines 128–380[^Makefile-dev].
+
+## Generated code and manifests
+
+Most generated files are checked in. `make verify` fails when one of them is out of date (see [Verify and lint](#verify-and-lint)).
+
+| Target | Tool | Writes |
+|---|---|---|
+| `make generate-code` | `controller-gen object`, then `hack/tools/code-generator/generate.sh` | `zz_generated.deepcopy.go` under `apis/`, and the typed clients, listers, informers and apply configurations in `client-go/`. |
+| `make manifests` | `controller-gen` (runs `generate-code` first) | CRDs for `apis/kueue/v1beta2`, `apis/visibility` and `apis/config` into `config/components/crd/bases`; alpha CRDs (`apis/kueue/v1alpha1`) into `config/components/crd/alpha/bases`; the `manager-role` ClusterRole into `config/components/rbac`; the webhook configurations into `config/components/webhook`. The RBAC and webhook markers come from `pkg/controller`, `pkg/webhooks`, `pkg/util/cert`, `pkg/visibility` and `pkg/config`. |
+| `make compile-crd-manifests` | `kubectl kustomize` | `config/components/crd/_output/crds-with-webhooks.yaml` and `crds-alpha.yaml`. envtest and `update-helm` read these files. |
+| `make update-helm` | `bin/yaml-processor` with `hack/processing-plan.yaml` | The CRD, RBAC, webhook and other templates under `charts/kueue/templates/`. |
+| `make generate-mocks` | `mockgen` | `internal/mocks/` for `jobframework.GenericJob` and its optional interfaces, `core.ResourceFlavorUpdateWatcher`, and the scheduler simulator types. |
+| `make generate-apiref` | `genref` | The API reference under `site/content/en/docs/reference`. |
+| `make generate-kueuectl-docs` | `kueuectl-docs` | `site/content/en/docs/reference/kubectl-kueue/commands`. |
+| `make generate-helm-docs` | `helm-docs` | `charts/kueue/README.md` from `README.md.gotmpl` and the `# --` comments in `values.yaml`. |
+| `make generate-metrics-tables` | `bin/metricsdoc` | `site/content/en/docs/reference/metrics.md` from `pkg/metrics`. |
+| `make generate-featuregates` | `hack/tools/compatibility-lifecycle/generate.sh` | `test/compatibility_lifecycle/reference/versioned_feature_list.yaml` and the site copy, from `pkg/features/kube_features.go`. See [feature-gates](feature-gates.md). |
+| `make generate` | — | All of the above except `manifests` and `update-helm`: `generate-mocks generate-apiref generate-code generate-kueuectl-docs generate-helm-docs generate-metrics-tables generate-featuregates`. |
+| `make toc-update` | `mdtoc` | The tables of contents in KEP READMEs. |
+
+Sources: `Makefile` lines 161–227 and 609–636[^Makefile-gen].
+
+After an API change, run `make generate manifests update-helm`, in this order or together. A CRD change that skips `update-helm` leaves the Helm chart behind the kustomize manifests.
+
+### How `update-helm` works
+
+`hack/processing-plan.yaml` lists each input glob (for example `config/components/crd/bases/*.yaml`), its output folder in `charts/kueue/templates/`, and a list of operations. The operations insert Helm template text into the generated YAML. Examples: the CRD conversion webhook that points at `{{ include "kueue.fullname" . }}-webhook-service`, the `cert-manager.io/inject-ca-from` annotation inside `{{- if .Values.enableCertManager }}`, and the chart labels[^hack-processing-plan.yaml]. To change what the chart renders for a generated object, edit the processing plan, not the template file.
+
+## Tools and their versions
+
+Tools are installed into `bin/` on demand. Each tool target is a prerequisite of the targets that use it, so a fresh checkout needs only Go, Python 3, GNU Make and (for images and e2e) Docker or Podman.
+
+`hack/make/deps.mk` reads most tool versions from `hack/tools/go.mod` with `hack/tools-installer/module_version.py`. It reads the operator versions for e2e (JobSet, Kubeflow, KubeRay, AppWrapper, LWS, Spark operator, cert-manager, ...) from the main `go.mod`[^hack-make-deps.mk]. A Dependabot bump of `go.mod` therefore also changes the operator version that e2e installs.
+
+| Tool | Pin at `272f3f31d` | How it is installed |
+|---|---|---|
+| golangci-lint | v2.15.0[^pr-17694] | Upstream release binary with a SHA256 check (`install.py`). |
+| gotestsum | v1.13.0 | Release binary. |
+| kind | v0.33.0 | Release binary. |
+| yq | v4.54.3 | Release binary. |
+| mdtoc, helm-docs | v1.4.0, v1.15.1 | Release binary. |
+| helm | v4.3.2 | Release archive from `get.helm.sh` with its `.sha256sum`[^pr-18066]. |
+| controller-gen | controller-tools v0.23.0 | Built from source (`source.sh`). |
+| setup-envtest | v0.25.3 | Built from source. |
+| ginkgo | v2.35.0 | Built from source. |
+| mockgen | go.uber.org/mock v0.6.0 | Built from source. |
+| hugo | v0.171.1 | `go install -tags extended` (needs CGO). |
+| kubectl | `v$(E2E_K8S_FULL_VERSION)` (1.36.4 by default) | Downloaded for the e2e Kubernetes version. |
+
+`install.py` downloads the pinned release and checks the SHA256 from `hack/tools-installer/data.json`. If the download fails with HTTP 408, 429, 5xx or a network error, or the platform has no release, it builds the same version from source. A checksum mismatch always fails[^hack-tools-installer-README.md][^pr-18137]. `make verify-ci-tools` tests this logic without network.
+
+`golangci-lint-kal` (the Kubernetes API linter for `make lint-api`) is a custom golangci-lint build from `hack/testing/kal-linter/.custom-gcl.yaml`. It is built with `GOTOOLCHAIN=$(go env GOVERSION)` and rebuilt only when the Go version, the golangci-lint version or the config changes.
+
+Network steps (`go mod download`, envtest downloads, tool downloads) run through `hack/testing/retry.sh`. `ENVTEST_RETRY_ATTEMPTS` (default 7) controls the envtest download.
+
+## Verify and lint
+
+`make verify` is the presubmit check. It runs in three phases[^hack-make-verify.mk]:
+
+1. **Regenerate.** `verify-tree-prereqs` runs the targets that write checked-in files: `verify-go-prereqs` (`generate-code`, `generate-mocks`), `verify-docs-prereqs` (API reference, kueuectl docs, metrics tables, feature gates, `sync-hugo-version`, `toc-update`) and `verify-helm-prereqs` (`compile-crd-manifests`, `update-helm`, `prepare-release-branch`).
+2. **Check.** `verify-checks` runs the read-only checks with `make -j $(VERIFY_NPROCS)` (default 8) and `GOMAXPROCS=2`. Each check waits only for the generators of its own inputs. `hack/make-failure-summary.sh` repeats the failed targets at the end of the log.
+3. **Clean tree.** `git diff --exit-code` and a check for untracked files run on `PATHS_TO_VERIFY`: `config/components apis charts/kueue client-go keps site/ netlify.toml test/compatibility_lifecycle internal/mocks`.
+
+Lint and check targets that you can also run alone:
+
+| Target | Check |
+|---|---|
+| `make ci-lint` | golangci-lint with `.golangci.yaml` on every Go module. `make lint-fix` applies the automatic fixes. |
+| `make lint-api` | The Kubernetes API linter (`golangci-lint-kal`) on the API types. `make lint-api-fix` applies the fixes. |
+| `make fmt-verify` | `gofmt` on the files that `git ls-files` lists. |
+| `make shell-lint` | shellcheck in a container. |
+| `make helm-lint`, `make helm-verify`, `make helm-unit-test` | `helm lint`, rendering with many value combinations, and the helm-unittest suites in `charts/kueue/tests`. |
+| `make gomod-verify` | `go mod tidy` leaves `go.mod` and `go.sum` unchanged. |
+| `make verify-skills-lint` | skillsaw on the agent skills. |
+
+To add a new check, put a generator under one of the `verify-*-prereqs` targets, and a read-only check under `verify-checks`. The comment above `verify` in `hack/make/verify.mk` gives the rules. See [code-quality](code-quality.md#11-tooling-that-enforces-the-bar) for the linters and [testing](testing.md#presubmit-verification-not-tests-but-co-gated) for the history of the verify changes.
+
+## Tests
+
+The test targets are in `hack/make/test.mk`[^hack-make-test.mk]:
+
+| Target | Tier |
+|---|---|
+| `make test` | Unit tests with `-race`, `gotestsum`, JUnit and coverage. `GO_TEST_TARGET` narrows the packages. |
+| `make test-fuzz` | Every `Fuzz*` function, `FUZZTIME` each. |
+| `make test-integration`, `-baseline`, `-extended` | envtest suites under `test/integration/singlecluster`. |
+| `make test-multikueue-integration` | envtest suites under `test/integration/multikueue`. |
+| `make test-e2e-baseline`, `test-e2e-extended`, `test-multikueue-e2e-*`, `test-tas-e2e-*`, `test-e2e-sequential-*`, `test-e2e-dra-*`, ... | kind-based e2e suites. |
+| `make test-performance-scheduler`, `test-tas-performance-scheduler`, ... | Scheduler performance runs. |
+
+[testing](testing.md), [testing-integration](testing-integration.md), [testing-e2e](testing-e2e.md) and [testing-performance](testing-performance.md) give the knobs of each tier.
+
+## Images
+
+All images build with `docker buildx` (`DOCKER_BUILDX_CMD`). `IMAGE_BUILD_RETRY` retries a build when its output matches `REGISTRY_RETRIABLE_ERRORS` (timeouts, 5xx, `429`, stream resets).
+
+| Target | Result |
+|---|---|
+| `make image-build` | The manager image for `PLATFORMS` (`linux/amd64,linux/arm64,linux/s390x,linux/ppc64le`), tagged `$(IMAGE_REPO):$(GIT_TAG)` and `$(IMAGE_REPO):$(RELEASE_BRANCH)`. The builder image comes from `hack/images/golang/Dockerfile` and the base image from `hack/images/distroless/Dockerfile`. |
+| `make kind-image-build` | `image-build` for the host platform only, with `--load`. Use it before local e2e. |
+| `make image-push` | `image-build` with `--push`. |
+| `make importer-image`, `kueueviz-image`, `kueue-populator-image`, `kueue-priority-booster-image` | Host-platform images of the other components. The `*-image-build` and `*-image-push` variants build all platforms. |
+| `make image-presubmit` | All presubmit images in one buildx builder, with bounded Go parallelism. |
+| `make image-pushing-postsubmit` | What Cloud Build runs after a merge or a tag: `image-push`, `helm-chart-push`, `kueueviz-image-push`, `kueue-populator-image-push`, `kueue-priority-booster-image-push`. |
+
+`IMAGE_REGISTRY` defaults to the staging registry `us-central1-docker.pkg.dev/k8s-staging-images/kueue`. Override it to push to your own registry, for example `IMAGE_REGISTRY=ghcr.io/me make image-local-push`. Sources: `Makefile` lines 24–57 and 244–323[^Makefile-img].
+
+## Helm chart targets
+
+| Target | What it does |
+|---|---|
+| `make update-helm` | Regenerates the chart templates from the kustomize output (see above). |
+| `make generate-helm-docs` | Regenerates `charts/kueue/README.md`. |
+| `make helm-chart-package` | `hack/helm-chart-package.sh`: packages the `kueue`, `kueue-populator` and `kueue-priority-booster` charts with the image registry and tag of this build. |
+| `make helm-chart-push` | `helm-chart-package` with `HELM_CHART_PUSH=true`: pushes the charts as OCI artifacts to `<registry>/charts`. |
+
+See [deployment](deployment.md#helm-chart) for the chart values.
+
+## Release targets
+
+| Target | What it does |
+|---|---|
+| `make prepare-release-branch` | Writes `RELEASE_VERSION`, `APP_VERSION` and `RELEASE_BRANCH` into `README.md`, `site/hugo.toml`, `charts/kueue/Chart.yaml`, the image tags in `charts/kueue/values.yaml` and the kustomizations, the KueueViz `package.json` files and the experimental charts. On a `release-0.X` branch it also rewrites README docs links to `/v0.X/docs/`. |
+| `make artifacts` | `verify-git-tag`, then the packaged charts, the rendered manifests of each `config/` overlay and the `kubectl-kueue` binaries for `CLI_PLATFORMS`, into `$(ARTIFACTS)`. |
+| `make release-artifacts` | `artifacts` with `ARTIFACTS=release-artifacts`. `/create-draft-release` uploads this folder. |
+| `make update-security-insights` | Writes the release date, commit and SBOM URL into `SECURITY-INSIGHTS.yaml`. |
+
+`make verify` runs `prepare-release-branch`, so the version strings in the tree must match the `Makefile` variables. Sources: `Makefile` lines 385–483[^Makefile-rel]. [release-process](release-process.md#from-tag-to-published-release) describes how the release workflow uses these targets.
+
+## Related pages
+
+- [testing](testing.md) — the test tiers and their knobs.
+- [deployment](deployment.md) — the kustomize overlays and the Helm chart that the build produces.
+- [release-process](release-process.md) — the release workflow and the image promotion.
+- [code-quality](code-quality.md) — the review bar and the linters.
+- [feature-gates](feature-gates.md) — the source of `make generate-featuregates`.
+
+[^Makefile-include]: [`Makefile` L147-L156](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L147-L156)
+[^Makefile-help]: [`Makefile` L130-L145](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L130-L145)
+[^Makefile-vars]: [`Makefile` L24-L125](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L24-L125)
+[^Makefile-dev]: [`Makefile` L128-L382](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L128-L382)
+[^Makefile-gen]: [`Makefile` L161-L227](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L161-L227) and [L609-L636](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L609-L636)
+[^Makefile-img]: [`Makefile` L244-L323](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L244-L323)
+[^Makefile-rel]: [`Makefile` L385-L483](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L385-L483)
+[^hack-processing-plan.yaml]: [`hack/processing-plan.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/processing-plan.yaml)
+[^hack-make-deps.mk]: [`hack/make/deps.mk` L23-L55](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/deps.mk#L23-L55)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk)
+[^hack-make-verify.mk]: [`hack/make/verify.mk` L57-L131](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/verify.mk#L57-L131)
+[^hack-tools-installer-README.md]: [`hack/tools-installer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools-installer/README.md)
+[^pr-14127]: [PR #14127](https://github.com/kubernetes-sigs/kueue/pull/14127)
+[^pr-18137]: [PR #18137](https://github.com/kubernetes-sigs/kueue/pull/18137)
+[^pr-18066]: [PR #18066](https://github.com/kubernetes-sigs/kueue/pull/18066)
+[^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)

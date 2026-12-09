@@ -1,7 +1,7 @@
 ---
 type: Feature
 title: Admission Fair Sharing
-description: "Admission fair sharing orders workloads at admission time based on each LocalQueue's or ClusterQueue's historical resource consumption, ensuring teams that have used less get priority for new admissions — without requiring preemption."
+description: "Admission Fair Sharing orders the pending Workloads of a ClusterQueue by the decayed past resource usage of their LocalQueues, so that LocalQueues that used less get admitted first, without preemption."
 tags: [admission-and-scheduling]
 sources:
   - id: pr-19991
@@ -33,7 +33,7 @@ sources:
   - id: pr-12946
     resource: https://github.com/kubernetes-sigs/kueue/pull/12946
   - id: pkg-util-admissionfairsharing-admission_fair_sharing.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/admissionfairsharing/admission_fair_sharing.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/admissionfairsharing/admission_fair_sharing.go
   - id: pkg-util-resource-resource.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/resource/resource.go
   - id: pr-18838
@@ -43,13 +43,13 @@ sources:
   - id: issue-18837
     resource: https://github.com/kubernetes-sigs/kueue/issues/18837
   - id: apis-config-v1beta2-configuration_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go
   - id: apis-config-v1beta2-defaults.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pkg-controller-core-workload_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
   - id: pr-19697
     resource: https://github.com/kubernetes-sigs/kueue/pull/19697
   - id: pr-19698
@@ -62,7 +62,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20723
   - id: pr-20724
     resource: https://github.com/kubernetes-sigs/kueue/pull/20724
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: pkg-cache-queue-cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:17:19Z" }
 ---
 
 # Admission Fair Sharing
@@ -97,27 +99,44 @@ admissionFairSharing:
 
 ## AdmissionScope
 
-A ClusterQueue with `spec.admissionScope` (`admissionMode: UsageBasedAdmissionFairSharing`) collects all workloads under it and sorts them by:
-1. `ConsumedResources` usage (weighted by `resourceWeights`) — queues using less come first.
-2. Priority — higher priority within the same usage tier.
-3. Timestamp — FIFO within same priority.
+A ClusterQueue with `spec.admissionScope.admissionMode: UsageBasedAdmissionFairSharing` uses AFS, if the `Configuration` has an `admissionFairSharing` section and the gate is on ([`ResourceWeights`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/admissionfairsharing/admission_fair_sharing.go#L37)). The pending queue of that ClusterQueue sorts the Workloads with [`queueOrderingFunc`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L905)[^pkg-cache-queue-cluster_queue.go]:
+
+1. The lower LocalQueue usage first (see the code map below).
+2. Then `baseCompareFunc`: the sticky Workload first, then the higher effective priority, then the earlier queue-order timestamp.
 
 [^keps-4136-admission-fair-sharing-README.md]
 
+## Code map
+
+| Step | Function | Code |
+|---|---|---|
+| LocalQueue usage for ordering | `CalculateUsage`: the sum of `weight(resource) * (consumed + pending penalty)`, divided by the LocalQueue weight. A weight `<= 0` gives `+Inf`. | [`admission_fair_sharing.go:87`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/admissionfairsharing/admission_fair_sharing.go#L87) |
+| Decay of consumed usage | `CalculateDecayedConsumed`, with `alpha = 1 - 0.5^(elapsed / halfLife)` (`calculateAlphaRate`) | [`admission_fair_sharing.go:109`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/admissionfairsharing/admission_fair_sharing.go#L109) |
+| Entry penalty size | `CalculateEntryPenalty`: `alpha(samplingInterval) * requests` | [`admission_fair_sharing.go:54`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/admissionfairsharing/admission_fair_sharing.go#L54) |
+| Push of the entry penalty | The scheduler, when it assumes the Workload (`Scheduler.updateEntryPenalty`) | [`scheduler.go:1739`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1739) |
+| Settlement of the penalty | The workload controller at the AFS anchor (`reachedAfsAnchor`) | [`workload_controller.go:1987`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1987) |
+| Periodic sample | `LocalQueueReconciler.reconcileAfsUsage`, one sample in each `usageSamplingInterval` | [`localqueue_controller.go:230`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go#L230) |
+| Ledger | `AfsUsageLedger`: the consumed usage, the last update and the pending penalties of each LocalQueue | `pkg/cache/queue/afs/usage_ledger.go` |
+| Preemption order | `policy.CandidatesOrdering` compares LocalQueue usage between Workloads of one ClusterQueue | [`ordering.go:42`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/policy/ordering.go#L42) |
+
+Since #19950, AFS keeps usage as `afs.Usage`, a map of exact nano-unit amounts (`nanoAmount` in `pkg/cache/queue/afs/usage.go`). `MulFloatRoundDown` multiplies at 9 decimals and rounds down, as #13621 required[^pkg-util-admissionfairsharing-admission_fair_sharing.go].
+
 ## Usage tracking with decay
 
-`ConsumedResources` is updated periodically using an exponential decay (geometric average):
+Kueue updates `ConsumedResources` with an exponential decay (geometric average):
 
 ```
 usage_sum = (1 - A) * previous_usage_sum + A * current_usage
-A = 1 - 0.5 ^ (samplingInterval / halfLifeDecayTime)
+A = 1 - 0.5 ^ (elapsed / usageHalfLifeTime)
 ```
 
-A half-life of 24 hours means yesterday's usage counts half as much as today's. This prevents historical overconsumption from permanently penalizing a queue.[^keps-4136-admission-fair-sharing-README.md]
+The KEP writes `samplingInterval` in place of `elapsed`. The code uses the real time since the last update of the ledger entry, clamped to 0 or more. The LocalQueue controller samples one time in each `usageSamplingInterval` (default 5m), so `elapsed` is usually that interval[^pkg-util-admissionfairsharing-admission_fair_sharing.go].
+
+A half-life of 24 hours means that the usage of yesterday counts half as much as the usage of today. Thus, old overconsumption does not penalize a queue permanently.[^keps-4136-admission-fair-sharing-README.md]
 
 ## Entry penalty
 
-To prevent a tenant from exploiting the sampling delay (submitting thousands of jobs before the next usage update), Kueue adds an **entry penalty** immediately (on admission in v0.19 and earlier; on quota reservation by default since v0.20, see below):
+To prevent a tenant from exploiting the sampling delay (submitting thousands of jobs before the next usage update), Kueue adds an **entry penalty** immediately. The scheduler pushes the penalty as pending when it assumes the Workload. The workload controller folds it into the consumed usage at the anchor: admission in v0.19 and earlier, quota reservation by default since v0.20 (see below):
 
 ```
 penalty = A * requested_resource
@@ -215,17 +234,17 @@ Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInte
 
 [^keps-4136-admission-fair-sharing-kep.yaml]: [`keps/4136-admission-fair-sharing/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/4136-admission-fair-sharing/kep.yaml)
 [^keps-4136-admission-fair-sharing-README.md]: [`keps/4136-admission-fair-sharing/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/4136-admission-fair-sharing/README.md)
-[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/configuration_types.go)
-[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/defaults.go)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go)
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go)
 [^pr-15000]: [PR #15000](https://github.com/kubernetes-sigs/kueue/pull/15000)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
-[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/workload_controller.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
 [^pr-12786]: [PR #12786](https://github.com/kubernetes-sigs/kueue/pull/12786)
 [^pr-12946]: [PR #12946](https://github.com/kubernetes-sigs/kueue/pull/12946)
 [^pr-13621]: [PR #13621](https://github.com/kubernetes-sigs/kueue/pull/13621)
 [^pkg-util-resource-resource.go]: [`pkg/util/resource/resource.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/resource/resource.go)
 [^pr-13481]: [PR #13481](https://github.com/kubernetes-sigs/kueue/pull/13481)
-[^pkg-util-admissionfairsharing-admission_fair_sharing.go]: [`pkg/util/admissionfairsharing/admission_fair_sharing.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/admissionfairsharing/admission_fair_sharing.go)
+[^pkg-util-admissionfairsharing-admission_fair_sharing.go]: [`pkg/util/admissionfairsharing/admission_fair_sharing.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/admissionfairsharing/admission_fair_sharing.go)
 [^pr-18838]: [PR #18838](https://github.com/kubernetes-sigs/kueue/pull/18838)
 [^pr-19665]: [PR #19665](https://github.com/kubernetes-sigs/kueue/pull/19665)
 [^issue-18837]: [issue #18837](https://github.com/kubernetes-sigs/kueue/issues/18837)
@@ -236,3 +255,4 @@ Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInte
 [^pr-20660]: [PR #20660](https://github.com/kubernetes-sigs/kueue/pull/20660)
 [^pr-20723]: [PR #20723](https://github.com/kubernetes-sigs/kueue/pull/20723)
 [^pr-20724]: [PR #20724](https://github.com/kubernetes-sigs/kueue/pull/20724)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)

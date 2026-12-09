@@ -1,7 +1,7 @@
 ---
 type: Integration
 title: "Integration: Argo Workflows"
-description: "Argo Workflows runs multi-step DAGs where each step is a Pod. The Kueue integration gates the workflow at the Pod level, using Pod scheduling gates rather than `.spec.suspend` (Argo Workflows doesn't have a native suspend-the-whole-workflow semantics that matches Kueue's model)."
+description: "Kueue has no Argo Workflows integration code; with the `pod` integration on, Kueue gates and admits each Pod of a Workflow as a plain Pod."
 tags: [integrations]
 sources:
   - id: kueue-github
@@ -9,14 +9,29 @@ sources:
     title: Issues and pull requests of kubernetes-sigs/kueue
   - id: pr-17910
     resource: https://github.com/kubernetes-sigs/kueue/pull/17910
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: site-content-en-docs-tasks-run-external_workloads-argo_workflow.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/tasks/run/external_workloads/argo_workflow.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 ---
 
 # Integration: Argo Workflows
 
+## Code map
+
+Kueue has **no Argo Workflows integration code**. There is no package under `pkg/controller/jobs` and no framework name for Argo. The [Argo Workflow guide](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/tasks/run/external_workloads/argo_workflow.md) tells users to enable the `pod` integration. Kueue then manages each Pod that Argo creates as a plain Pod, through [integration-plain-pod](integration-plain-pod.md). Kueue does not read or change the `Workflow` object[^site-content-en-docs-tasks-run-external_workloads-argo_workflow.md].
+
+| Item | Value |
+| :--- | :--- |
+| Package | None. Uses `pkg/controller/jobs/pod`. |
+| Feature gate | None. Enable the `pod` framework. |
+| PodSets | One single-Pod Workload for each step Pod (PodSet `main`, `count: 1`). |
+| Suspend and resume | The Pod webhook gate, as for any plain Pod. Kueue does not use the Workflow `suspend` flag. |
+| Queue | `spec.podMetadata` labels for the whole Workflow, or `spec.templates[].metadata` labels for one template. |
+| MultiKueue, TAS, elastic | As for plain Pods. There is no Workflow-level support. |
+
 ## Why Pod-level gating
 
-A Workflow is not one object Kueue can toggle. Each step's Pod is what actually consumes quota; gating happens per Pod. Kueue attaches a scheduling gate to each step's Pod and removes it once a Workload has been admitted for that step.
+A Workflow is not one object that Kueue can suspend. Each step Pod uses the quota. The Pod webhook of the `pod` integration adds the scheduling gate to each step Pod. Kueue removes the gate after it admits the Workload of that Pod. Kueue does not read or change the `Workflow` object[^site-content-en-docs-tasks-run-external_workloads-argo_workflow.md].
 
 This makes Argo Workflow integration a close relative of the [integration-plain-pod](integration-plain-pod.md) path — both use scheduling gates.
 
@@ -26,7 +41,7 @@ A design choice: the integration handles quota at the step (Pod) level. Each ste
 
 ## Adoption
 
-Argo Workflow support was added to Kueue's integration list more recently than JobSet / batch Job; representative tracking issues focus on consistent inclusion in documentation and MultiKueue support.
+Argo Workflows is not a framework in `integrations.frameworks`. The docs describe it as an external workload that uses the `pod` integration[^site-content-en-docs-tasks-run-external_workloads-argo_workflow.md]. **Correction (2026-12-09)**: this section said that Argo Workflows is in the integration list.
 
 ## Which templates create Pods (pr-17910, docs correction)
 
@@ -37,5 +52,7 @@ The Argo guide wrongly said `suspend`, `http` and `resource` templates create no
 - [integration-plain-pod](integration-plain-pod.md) — same scheduling-gate mechanism.
 - [integrations](integrations.md) — integration mechanics.
 - [workload](workload.md) — one Workload per step.
+- [pod-group](pod-group.md) — the Pod integration can also admit a set of Pods as one Workload.
 
 [^pr-17910]: [PR #17910](https://github.com/kubernetes-sigs/kueue/pull/17910)
+[^site-content-en-docs-tasks-run-external_workloads-argo_workflow.md]: [`site/content/en/docs/tasks/run/external_workloads/argo_workflow.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/tasks/run/external_workloads/argo_workflow.md)

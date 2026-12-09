@@ -1,7 +1,7 @@
 ---
 type: API Object
 title: Workload
-description: "A Workload is the Kueue-internal CRD that wraps an underlying job (Job, JobSet, RayJob, …) and exposes the fields Kueue needs: PodSets, priority, queue-name, admission state, conditions. Every admitted job has exactly one Workload, owned by the job via an ownerReference."
+description: "A Workload is the namespaced Kueue object that represents one job for quota and admission: it holds the PodSets, the queue name, the priority, the admission result and the conditions, and the job usually owns it through an ownerReference."
 tags: [core-api-objects]
 sources:
   - id: kueue-github
@@ -60,7 +60,15 @@ sources:
   - id: pkg-controller-jobframework-reconciler.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go
   - id: pkg-webhooks-workload_webhook.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/webhooks/workload_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go
+  - id: apis-kueue-v1beta2-workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go
+  - id: pkg-controller-constants-constants.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
   - id: CHANGELOG-CHANGELOG-0.20.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md
@@ -77,7 +85,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/18722
   - id: pr-19661
     resource: https://github.com/kubernetes-sigs/kueue/pull/19661
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
 ---
 
 # Workload
@@ -89,14 +97,73 @@ Key fields:
 - `spec.queueName` — which [local-queue](local-queue.md) this Workload targets.
 - `spec.priorityClassRef` (`group`/`kind`/`name`) / `spec.priority` — see [workload-priority](workload-priority.md). The ref's group/kind distinguishes a stock `scheduling.k8s.io/PriorityClass` from a `kueue.x-k8s.io/WorkloadPriorityClass` (v1beta1 used `priorityClassName`/`priorityClassSource`; [issue #7342](https://github.com/kubernetes-sigs/kueue/issues/7342)).
 - `spec.podSets[]` — one entry per distinct Pod template the job needs, with `count` and `template`. A Workload has multiple PodSets when the job is multi-template (e.g. a JobSet, RayJob with head + workers, PyTorchJob with master + workers).
-- `spec.active` — can be flipped to `false` to deactivate a Workload (stop it from being admitted again after eviction).
+- `spec.active` — set it to `false` to deactivate the Workload. Kueue evicts a running Workload and does not admit it again until `spec.active` is `true`.
 - `status.admissionChecks[].podSetUpdates[]` (`AdmissionCheckState.PodSetUpdates`) — mutations that [admission-check](admission-check.md)s applied (additional tolerations, node selectors, labels, annotations) before admission, so the integration can patch them into the job's Pod template when unsuspending. **Correction (2026-10-21)**: this page listed it as `spec.podSetUpdates`; there is no such spec field (apis/kueue/v1beta2/workload_types.go at kueue@8922c563e).
 - `status.admission` — populated after QuotaReservation; records which CQ admitted the Workload and the flavor assignment per PodSet.
 - `status.conditions[]` — `QuotaReserved`, `Admitted`, `Evicted`, `Requeued`, `Finished`, `PodsReady`. See [admission](admission.md) for the state machine.
 
+## Field reference (v1beta2)
+
+The Go type is `Workload` in `apis/kueue/v1beta2/workload_types.go`[^apis-kueue-v1beta2-workload_types.go]. The object is namespaced, has the short names `kwl`, `kueueworkload` and `kueueworkloads`, and has a `status` subresource. `kubectl get kwl` shows `Queue`, `Reserved in`, `Admitted`, `Finished` and `Age`.
+
+### Spec
+
+| Field | Meaning |
+| :--- | :--- |
+| [`podSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L39) | 1 to 18 PodSets, keyed by `name` (default `main`). Each has `template`, `count` (default 1, can be 0), and optional `minCount`, `topologyRequest` and `partialPreemption`. |
+| [`queueName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L44) | The LocalQueue in the same namespace. |
+| [`priorityClassRef`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L49) | `group`, `kind`, `name`. `scheduling.k8s.io` needs kind `PriorityClass`; `kueue.x-k8s.io` needs kind `WorkloadPriorityClass` (CEL). |
+| [`priority`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L57) | The resolved priority. It must be set when `priorityClassRef` is set (CEL). |
+| [`priorityBoost`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L66) | Alpha (gate `PriorityBoost`). Added to `priority` to get the effective priority. |
+| [`active`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L77) | Default `true`. `false` deactivates the Workload. |
+| [`maximumExecutionTimeSeconds`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L86) | At least 1. After this admitted time, Kueue deactivates the Workload. See [workload-max-execution-time](workload-max-execution-time.md). |
+| [`preemptionGates`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L95) | At most 8 gates. A closed gate stops the Workload from causing preemption. |
+| [`waitForPodsReady`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L103) | Alpha (gate `WorkloadLevelWaitForPodsReady`). `timeoutSeconds` and `recoveryTimeoutSeconds` for this Workload. See [wait-for-pods-ready](wait-for-pods-ready.md). |
+
+PodSet fields ([`PodSet`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L631)):
+
+- `minCount` enables partial admission for this PodSet. Only one PodSet can set it. The API comment calls it alpha, but the `PartialAdmission` gate is Beta and on since v0.5[^pkg-features-kube_features.go]. The Workload webhook removes `minCount` when no feature that uses it applies ([`workload_webhook.go:64`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go#L64)).
+- `partialPreemption.minRetainedCount` is alpha (gate `PartialPreemption`, v0.21). It sets the smallest size to which partial preemption can shrink the PodSet.
+- `topologyRequest` holds the TAS request (`required`, `preferred`, `unconstrained`, slice and group fields). See [topology-aware-scheduling](topology-aware-scheduling.md).
+
+### Status
+
+| Field | Meaning |
+| :--- | :--- |
+| [`conditions`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L734) | At most 16. See the list below. |
+| [`admission`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L740) | `clusterQueue` and one `podSetAssignments` entry for each PodSet: `flavors`, `resourceUsage`, `count`, `topologyAssignment`, `delayedTopologyRequest`, `partialPreemption`. It can go back to null, but its fields cannot change. |
+| [`requeueState`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L746) | `count` and `requeueAt` for the requeue backoff. |
+| [`reclaimablePods`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L754) | For each PodSet, the Pods that no longer need quota. |
+| [`admissionChecks`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L763) | At most 8 check states: `name`, `state`, `message`, `podSetUpdates`, `requeueAfterSeconds`, `retryCount`. |
+| [`resourceRequests`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L774) | The requests that Kueue computed for a Workload without admission. Empty while `admission` is set. |
+| [`accumulatedPastExecutionTimeSeconds`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L780) | The admitted time of earlier admit and evict cycles. |
+| [`schedulingStats`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L785) | `evictions` counted by `reason` and `underlyingCause`. |
+| [`nominatedClusterNames`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L796), [`clusterName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L807) | MultiKueue placement. They are mutually exclusive, and `clusterName` cannot change once set (CEL). |
+| [`unhealthyNodes`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L818) | TAS nodes that failed while they ran Pods of this Workload. |
+| [`preemptionGates`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L826) | The state (`position`) of each preemption gate. |
+
+Condition types ([`workload_types.go:1032`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1032)): `QuotaReserved`, `Admitted`, `Finished`, `PodsReady`, `PodsScheduled`, `Evicted`, `Preempted`, `Requeued`, `DeactivationTarget`, `WaitingForReplacementPods`, `BlockedOnPreemptionGates`, and the alpha `PartiallyPreempted`. See [admission](admission.md) for the order in which Kueue sets them.
+
+### CEL rules on the object
+
+The rules are on the `Workload` type ([`workload_types.go:1360`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1360)):
+
+- With `QuotaReserved=True` and `status.admission` set, `podSetAssignments` must have one entry for each PodSet.
+- While quota is reserved, `priorityClassRef` cannot be added or removed, its `group` and `kind` cannot change, and the `name` of a `scheduling.k8s.io` PriorityClass cannot change.
+- While quota is reserved, `queueName` cannot change.
+- While the Workload is admitted, `maximumExecutionTimeSeconds` cannot change.
+
+The webhook makes `podSets` immutable only while the Workload has a quota reservation (`ValidateWorkloadUpdate`, [`workload_webhook.go:454`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go#L454)). Two exceptions apply: an elastic Workload can lower `count` (gate `ElasticJobsViaWorkloadSlices`), and a Pod template can add tolerations (gate `AllowAddingPodTemplateTolerations`, Beta in v0.21) ([`workload_webhook.go:641`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go#L641)). Without a quota reservation, the webhook lets `podSets` change, although the API comment says that they cannot change.
+
 ## Who creates a Workload
 
-Never the user. Integration controllers (one per supported job type — see [integrations](integrations.md)) watch their respective job objects, and when they see a job labeled with a queue-name, they create an owned Workload. On job deletion the Workload is garbage-collected.
+Usually an integration controller. Each integration (see [integrations](integrations.md)) watches its job type. When it sees a job that Kueue manages, the shared job reconciler creates a Workload that the job owns. On job deletion the Workload is garbage-collected.
+
+Other authors exist:
+
+- A user can create a Workload first and point the job at it with the `kueue.x-k8s.io/prebuilt-workload-name` label or annotation[^pkg-controller-constants-constants.go]. The job reconciler then adopts that Workload instead of making a new one.
+- The MultiKueue manager creates the Workloads on the worker clusters. These worker Workloads have no owner until the remote job exists (see the section on ownerless Workloads below).
+- Elastic jobs get a new Workload for each scale-up ([elastic-jobs](elastic-jobs.md)), and Concurrent Admission makes Variant Workloads that the Parent Workload owns ([concurrent-admission](concurrent-admission.md)). So one job can have more than one Workload for a short time.
 
 There was historical discussion about letting users supply a Workload directly via PodTemplate references ([issue #1004](https://github.com/kubernetes-sigs/kueue/issues/1004)), but it was closed as not-planned — integration controllers remain the canonical authors.
 
@@ -110,9 +177,9 @@ The `PodSetAssignments` in `status.admission.podSetAssignments[]` mirrors the Po
 
 For TAS-enabled flavors, each assignment also includes a `topologyAssignment` listing domain→count tuples — see [topology-aware-scheduling](topology-aware-scheduling.md).
 
-**Request arithmetic is exact.** The scheduler's `workload.Info.TotalRequests` (per PodSet `Requests`, plus `PerPodRequests` for pending PodSets) are `resources.Amount` values since pr-16479 (v0.20.1/v0.19.8), so `count x per-pod` totals past `int64` are no longer saturated to `MaxInt64`. Partial admission rebuilds a reduced PodSet as `PerPodRequests x newCount` (`PodSetResources.ScaledTo`, pr-14520) instead of dividing the total. The API record is still a `Quantity`, which cannot hold a non-CPU total above `MaxInt64` (or a CPU total above `MaxInt64` cores). Before pr-17195 that total was written capped, the cache under-counted, and the webhook's "`resourceUsage` divisible by `count`" rule could reject the admission on every retry (issue-16486). On main (backports pending the next patch) such a Workload is not admitted: `QuotaReserved=False`, reason `UnrecordableResourceUsage`. See [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety).
+**Request arithmetic is exact.** The scheduler's `workload.Info.TotalRequests` (per PodSet `Requests`, plus `PerPodRequests` for pending PodSets) are `resources.Amount` values since pr-16479 (v0.20.1/v0.19.8), so `count x per-pod` totals past `int64` are no longer saturated to `MaxInt64`. Partial admission rebuilds a reduced PodSet as `PerPodRequests x newCount` (`PodSetResources.ScaledTo`, pr-14520) instead of dividing the total. The API record is still a `Quantity`, which cannot hold a non-CPU total above `MaxInt64` (or a CPU total above `MaxInt64` cores). Before pr-17195 that total was written capped, the cache under-counted, and the webhook's "`resourceUsage` divisible by `count`" rule could reject the admission on every retry (issue-16486). Since v0.21.0, such a Workload is not admitted: `QuotaReserved=False`, reason `UnrecordableResourceUsage`[^CHANGELOG-CHANGELOG-0.21.md]. See [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety).
 
-**DRA resolution failures emit an event (pr-16857, main only).** When a Workload's DRA resources cannot be resolved, there is a Warning event with reason `DRAResourcesUnresolved`, or `Inadmissible` with `UnadmittedWorkloadsObservability` off, and the error as message, next to the `QuotaReserved=False` / `Requeued=False` conditions ([unadmitted-workloads-observability](unadmitted-workloads-observability.md), [dra](dra.md)).
+**DRA resolution failures emit an event (pr-16857, v0.21.0).** When a Workload's DRA resources cannot be resolved, there is a Warning event with reason `DRAResourcesUnresolved`, or `Inadmissible` with `UnadmittedWorkloadsObservability` off, and the error as message, next to the `QuotaReserved=False` / `Requeued=False` conditions ([unadmitted-workloads-observability](unadmitted-workloads-observability.md), [dra](dra.md)).
 
 **PodSet counts are keyed by name.** `workload.PodSetsCounts` (`map[PodSetReference]int32`, `pkg/workload/podsetscounts.go`) holds one requested, granted or reclaimable count per PodSet. Keying by name lets callers combine lists that are in different orders, such as `spec.podSets` and `status.admission.podSetAssignments`. Since pr-17573 / pr-17727 / pr-17810 (refactors, release note NONE, part of #16265, backported to 0.20 and 0.19), `ReclaimableCounts`, `podSetsCountsAfterReclaim`, the partial-admission reducer boundary into `AssignFlavors`, and `workloadslicing.PreviousAdmittedPodSetCounts` all use it. Edge cases pinned by tests: a PodSet missing from the map is left unscaled by the reducer, which is not the same as an explicit `0`. An admission assignment without `count` on a PodSet with reclaimable Pods falls back to the PodSet's spec count before reclaim[^pr-17573][^pr-17727][^pr-17810].
 
@@ -194,7 +261,7 @@ When a job's queue-name and WorkloadPriorityClass labels change together, the jo
 
 ## Evicted Workloads without an owner release their quota (pr-19661, part of #19072)
 
-A Workload with **zero** `OwnerReferences` has no job reconciler to clear its reservation. The common case is a MultiKueue worker Workload before `Admitted=True`, since the manager creates the remote Job only after the remote Workload is admitted. If it held quota (`QuotaReserved=True`, `Admitted=False`) and was evicted (AdmissionCheck `Retry`, preemption), it stuck at `Evicted=True, QuotaReserved=True`: `WorkloadReconciler.reconcileBackoff` returns early while the Workload has a quota reservation, so backoff and retry never progressed, and MultiKueue ignores remote evictions while its own check is `Pending`. Now the Workload reconciler releases the reservation of an evicted, unadmitted, **ownerless** Workload for any eviction reason, and marks it `Requeued` only for preemption or node-failure evictions. Excluded: Workloads with any owner reference (PodGroups, StatefulSets, LeaderWorkerSets, Jobs, ConcurrentAdmission variants owned by their parent) and already-admitted ownerless Workloads, so external controllers can finish stopping them first[^pr-19661] (main).
+A Workload with **zero** `OwnerReferences` has no job reconciler to clear its reservation. The common case is a MultiKueue worker Workload before `Admitted=True`, since the manager creates the remote Job only after the remote Workload is admitted. If it held quota (`QuotaReserved=True`, `Admitted=False`) and was evicted (AdmissionCheck `Retry`, preemption), it stuck at `Evicted=True, QuotaReserved=True`: `WorkloadReconciler.reconcileBackoff` returns early while the Workload has a quota reservation, so backoff and retry never progressed, and MultiKueue ignores remote evictions while its own check is `Pending`. Now the Workload reconciler releases the reservation of an evicted, unadmitted, **ownerless** Workload for any eviction reason, and marks it `Requeued` only for preemption or node-failure evictions. Excluded: Workloads with any owner reference (PodGroups, StatefulSets, LeaderWorkerSets, Jobs, ConcurrentAdmission variants owned by their parent) and already-admitted ownerless Workloads, so external controllers can finish stopping them first[^pr-19661] (v0.21.0).
 
 ## Related pages
 
@@ -226,3 +293,7 @@ A Workload with **zero** `OwnerReferences` has no job reconciler to clear its re
 [^pr-18723]: [PR #18723](https://github.com/kubernetes-sigs/kueue/pull/18723)
 [^issue-18722]: [issue #18722](https://github.com/kubernetes-sigs/kueue/issues/18722)
 [^pr-19661]: [PR #19661](https://github.com/kubernetes-sigs/kueue/pull/19661)
+[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go)
+[^pkg-controller-constants-constants.go]: [`pkg/controller/constants/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go#L33)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1192)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)

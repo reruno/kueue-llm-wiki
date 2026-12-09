@@ -70,7 +70,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19787
   - id: pr-19860
     resource: https://github.com/kubernetes-sigs/kueue/pull/19860
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-02T00:00:00Z" }
+  - id: pkg-scheduler-scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
+  - id: pkg-controller-constants-constants.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go
+  - id: pkg-cache-queue-cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
 ---
 
 # Concurrent Admission
@@ -99,13 +105,14 @@ A Parent has a 1:N relationship with its Variants. Each Variant is a distinct Ku
 
 ### Variant controller
 
-The ConcurrentAdmission controller (`variantReconciler`) manages the lifecycle of Variants:
-- **Creation**: creates Variant Workloads from the Parent, one per flavor of the ClusterQueue's single ResourceGroup, when `spec.concurrentAdmissionPolicy` is set[^pkg-controller-concurrentadmission-controller.go].
-- **Aggregation**: collects Variant statuses and rolls them up to the Parent.
-- **Policy enforcement**: ensures only one Variant is admitted at a time. If a preferred Variant becomes available (higher flavor), the currently admitted Variant is evicted.
-- **Eviction**: when the admitted Variant needs to be evicted (to migrate), the controller triggers eviction and re-queues the parent flow.
+The ConcurrentAdmission controller (`variantReconciler`, name `concurrent-admission-controller`) runs on every replica (`NeedLeaderElection` false). It does these tasks:
 
-[^keps-8691-concurrent-admission-README.md]
+- **Creation**: it creates one Variant from the Parent for each flavor of the first effective ResourceGroup of the ClusterQueue, when `spec.concurrentAdmissionPolicy` is set[^pkg-controller-concurrentadmission-controller.go].
+- **Activation and deactivation**: it deactivates (`spec.active: false`) the Variants that must not compete, and activates them again when no Variant is admitted. See [Migration policy](#migration-policy-how-an-admitted-variant-moves-to-a-better-flavor).
+- **Aggregation**: it copies the admission of the admitted Variant to the Parent, and evicts the Parent when no Variant is admitted.
+- **Preemption gates**: it opens the preemption gate of one Variant at a time.
+
+The controller does not evict an admitted Variant to migrate it. The Kueue scheduler does that (`issueMigration`) when a more favorable Variant fits.
 
 ## ClusterQueue API extension
 
@@ -115,7 +122,7 @@ The [cluster-queue](cluster-queue.md) spec gains `concurrentAdmissionPolicy` (`m
 
 Each Variant carries the annotation `kueue.x-k8s.io/workload-allowed-resource-flavors` naming its flavor[^pkg-controller-concurrentadmission-controller.go]. A `spec.admissionConstraints` field exists only as a KEP alternative for Beta[^keps-8691-concurrent-admission-README.md].
 
-Only one Variant per Parent may be admitted at a time. The Variant controller enforces this.[^keps-8691-concurrent-admission-README.md]
+Only one Variant per Parent may be admitted at a time. The scheduler (`skipForAdmittedVariant`, `issueMigration`) and the Variant controller (deactivation) enforce this[^keps-8691-concurrent-admission-README.md][^pkg-scheduler-scheduler.go].
 
 ## Key use cases
 
@@ -123,7 +130,7 @@ Only one Variant per Parent may be admitted at a time. The Variant controller en
 
 **Story 2 — Racing admission checks**: Two Variants target different GPU types. Each runs its [provisioning-request](provisioning-request.md) or custom [admission-check](admission-check.md) independently. The Variant whose check passes first wins; the other is deactivated.
 
-**Story 3 — Delay fallback**: Configure a timeout before falling back to a less preferred flavor, giving the preferred flavor a chance to free up.
+**Story 3 — Delay fallback** (KEP story): give the preferred flavor time to free up before a less preferred flavor is used. The code has no field for this timeout. The only delay is the fixed 5-minute `preemptionTimeout` between the preemption gates of two Variants (see [How it works in the code](#how-it-works-in-the-code)).
 
 [^keps-8691-concurrent-admission-README.md]
 
@@ -137,9 +144,9 @@ Only one Variant per Parent may be admitted at a time. The Variant controller en
 
 ## Migration policy: how an admitted Variant moves to a better flavor
 
-The ClusterQueue's `spec.concurrentAdmissionPolicy` controls what happens once one Variant is admitted. The policy has two modes (`migration.mode`), implemented in the ConcurrentAdmission controller (`pkg/controller/concurrentadmission/controller.go`):
+The ClusterQueue's `spec.concurrentAdmissionPolicy` controls what happens once one Variant is admitted. The field is immutable. The policy has two modes (`migration.mode`). The controller (`deactivateVariants`, `activateVariants`) and the scheduler (`isMigrationAllowed`, `issueMigration`) implement them:
 
-- **`TryPreferredFlavors`** (default) — keep trying to migrate the workload toward a more-favorable flavor. When a more-preferred Variant becomes admissible, the controller activates it and deactivates the currently admitted (less-favorable) Variant, so the job migrates upward.
+- **`TryPreferredFlavors`** (default): the Variants of more favorable flavors stay active and keep trying. The controller deactivates only the Variants of less favorable flavors than the admitted one, and, if `lastAcceptableFlavorName` is set, the Variants below that flavor. When a more favorable Variant fits, the scheduler evicts the admitted Variant (`issueMigration`, `Evicted` reason `FlavorMigration`) and requeues the more favorable Variant with reason `PendingMigration`. The more favorable Variant is admitted in a later cycle, after the old Variant releases its quota.
 - **`RetainFirstAdmission`** ([PR #11236](https://github.com/kubernetes-sigs/kueue/pull/11236), fixes [issue #10911](https://github.com/kubernetes-sigs/kueue/issues/10911)) — once **any** Variant is admitted, deactivate **every other** Variant and never migrate. The workload is pinned to its first admitted flavor permanently, even if a more-preferred flavor frees up later. Useful when migration churn (pod recreation) is more expensive than running on a sub-optimal flavor. (The mode was implemented as `HoldFirstAdmission` and renamed to `RetainFirstAdmission` just before merge.)
 
 ### Flavor floor: `lastAcceptableFlavorName` (renamed from `minPreferredFlavorName`)
@@ -150,13 +157,66 @@ The ClusterQueue's `spec.concurrentAdmissionPolicy` controls what happens once o
 
 A validation webhook rule ([PR #11126](https://github.com/kubernetes-sigs/kueue/pull/11126), `validateConcurrentAdmissionPolicy` in `clusterqueue_webhook.go`) rejects a ClusterQueue whose `lastAcceptableFlavorName` does not name a flavor that actually exists in the ResourceGroup's flavor list. This sits alongside the rule that a ConcurrentAdmission ClusterQueue must have a single ResourceGroup with **at most 32 resource flavors** (raised from 16 in v0.20; see below).
 
+## How it works in the code
+
+Key names (Alpha gate `ConcurrentAdmission`, off by default since v0.18):
+
+| Name | Value | Where |
+| :--- | :--- | :--- |
+| Parent label | `kueue.x-k8s.io/concurrent-admission-parent: "true"` | The Workload controller sets it (`setConcurrentAdmissionParentLabel`) on a Workload of a ClusterQueue with the policy that is not a Variant. Kueue never copies it from a job. |
+| Variant flavor annotation | `kueue.x-k8s.io/workload-allowed-resource-flavors` | Set on each Variant. The `FlavorAssigner` skips every other flavor (`IsFlavorAllowedForVariant`). |
+| Variant to Parent link | A controller owner reference of kind `Workload` | `IsVariant` and `GetParentWorkloadUID` read it ([`pkg/workload/concurrentadmission/concurrentadmission.go:44`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/concurrentadmission/concurrentadmission.go#L44)). |
+| Preemption gate | `kueue.x-k8s.io/concurrent-admission` | Each Variant starts with this closed gate in `spec.preemptionGates`. |
+| `preemptionTimeout` | 5 minutes | The minimum time between two opened preemption gates ([`controller.go:71`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L71)). |
+| Events | `CreatedVariant`, `DeletedVariant`, `ActivatedVariant`, `DeactivatedVariant`, `PreemptionUngatedVariant` | Recorded by the controller. |
+
+[^pkg-controller-constants-constants.go]
+
+The Parent never enters the scheduling loop. `ClusterQueue.PushOrUpdate` and `AddFromLocalQueue` do not push a Parent onto the heap, and the scheduler cache does not add a Parent as a Workload that uses quota. Only the Variants compete for quota[^pkg-cache-queue-cluster_queue.go].
+
+`variantReconciler.Reconcile` ([`controller.go:192`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L192)) runs these steps for a Parent:
+
+1. If the ClusterQueue has no policy, it runs `cleanupParentAndVariants` and stops.
+2. If the Parent is finished, it runs `syncFinished` on the Variants and stops. If the Parent is being deleted, it stops.
+3. `createVariants` ([line 375](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L375)) creates the missing Variants with `generateVariant` ([line 454](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L454)). A Variant copies the spec, labels, annotations and status of the Parent, removes the Parent label, adds the closed preemption gate and sets the flavor annotation.
+4. `deleteStaleVariants` deletes the Variants of flavors that the ClusterQueue no longer has, and stale reserved Variants of a queued Parent that changed (pr-18797).
+5. `syncVariantEvictionStatus` ([line 492](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L492)): if an admitted Variant is evicted, it evicts the Parent (`Evicted` reason `VariantEvicted`). When the Parent has no quota reservation, it clears the admission of the Variant.
+6. `deactivateVariants` ([line 572](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L572)) and `activateVariants` ([line 642](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L642)) apply the migration mode.
+7. `syncAdmissionStatus` ([line 760](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L760)) copies `status.admission`, `Admitted` and the AdmissionChecks of the admitted Variant to the Parent. If no Variant is admitted and the Parent is admitted, it evicts the Parent (`Evicted` reason `ConcurrentAdmission`, message "No variant is running").
+8. `selectVariantToOpenPreemptionGate` ([line 912](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L912)) picks the first Variant in flavor order that the scheduler evaluated and that needs preemption (it has the `BlockedOnPreemptionGates` condition). It opens the gate of that Variant only when no gate opened in the last 5 minutes, and only when every more favorable flavor has a Variant that is not being deleted. The reconcile requeues itself after the remaining wait.
+
+In the scheduler, three places handle Variants ([scheduler-internals: Phase 5](scheduler-internals.md#phase-5-process-each-entry)):
+
+- `skipForAdmittedVariant` skips a Variant when a more favorable sibling is admitted, or when a less favorable sibling is admitted and `isMigrationAllowed` is false.
+- `blockPreempt` stops a Variant in `Preempt` mode while its preemption gate is closed (reason `PreemptionGated`).
+- Before `admit`, if a less favorable sibling is admitted, `issueMigration` evicts that sibling instead of admitting.
+
+The refill pass of fair sharing stops after it admits a Variant, because the snapshot does not show the admissions of this cycle, and a refill could admit a second Variant of the same Parent.
+
+```mermaid
+sequenceDiagram
+    participant WC as Workload controller
+    participant VC as concurrent-admission-controller
+    participant S as Kueue scheduler
+    WC->>WC: set Parent label on the new Workload
+    VC->>VC: create one Variant per flavor (closed preemption gate)
+    S->>S: Variant "spot" fits: admit it
+    VC->>VC: copy admission of "spot" to the Parent
+    VC->>VC: deactivate Variants below "spot"
+    Note over S: later, Variant "reservation" fits
+    S->>S: issueMigration: evict "spot" (FlavorMigration)
+    VC->>VC: Variant evicted: evict the Parent (VariantEvicted)
+    S->>S: next cycle: admit "reservation"
+    VC->>VC: copy admission of "reservation" to the Parent
+```
+
 ## Implementation details (v0.18 hardening)
 
 ### Variant scheduling-equivalence hash
 
 Kueue's scheduler skips re-evaluating Workloads whose **scheduling hash** matches one already determined inadmissible in the same cycle (the `SchedulingEquivalenceHashing` optimization — graduated to **Beta, default on, in v0.18** via [PR #11097](https://github.com/kubernetes-sigs/kueue/pull/11097); see [feature-gates](feature-gates.md)). Variants of the same Parent share PodSets and most spec fields, so without an extra disambiguator they would all hash to the same value and only the first Variant's NoFit decision would matter — a pessimistic same-flavor result on Variant A would suppress Variant B even though B targets a different ResourceFlavor.
 
-[PR #10910](https://github.com/kubernetes-sigs/kueue/pull/10910) adds the Workload annotation `WorkloadAllowedResourceFlavorAnnotation` (its value in the tree is `kueue.x-k8s.io/workload-allowed-resource-flavors`, a comma-separated flavor list such as `reservation,spot`; the older `allowed-resource-flavor` spelling no longer matches the code) into the scheduling-hash computation, so each Variant gets its own bucket and is evaluated independently.
+[PR #10910](https://github.com/kubernetes-sigs/kueue/pull/10910) adds the Workload annotation `WorkloadAllowedResourceFlavorAnnotation` (its value in the tree is `kueue.x-k8s.io/workload-allowed-resource-flavors`; the older `allowed-resource-flavor` spelling no longer matches the code). The parser accepts a comma-separated list, but the controller writes one flavor for each Variant into the scheduling-hash computation, so each Variant gets its own bucket and is evaluated independently.
 
 ### Indexer for parent → Variant lookup
 
@@ -280,3 +340,6 @@ Each reservation obtained by a more-preferred Variant can settle another entry p
 [^pr-19075]: [PR #19075](https://github.com/kubernetes-sigs/kueue/pull/19075)
 [^pr-19787]: [PR #19787](https://github.com/kubernetes-sigs/kueue/pull/19787)
 [^pr-19860]: [PR #19860](https://github.com/kubernetes-sigs/kueue/pull/19860)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
+[^pkg-controller-constants-constants.go]: [`pkg/controller/constants/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)

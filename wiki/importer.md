@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Importer
-description: "`kueue-importer` is a one-shot tool for onboarding existing workloads into Kueue. Run it against a cluster that has jobs/Pods already running and it creates the corresponding workloads, wiring them up to the right local-queues, so the state is consistent without re-creating jobs."
+description: "The importer (`cmd/importer`) is a one-time CLI that creates admitted Workloads for plain Pods that ran before Kueue was installed, so that Kueue counts their quota."
 tags: [operator-tooling]
 sources:
   - id: kueue-github
@@ -31,7 +31,23 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20639
   - id: pr-20640
     resource: https://github.com/kubernetes-sigs/kueue/pull/20640
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: cmd-importer-README.md-L7
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/README.md#L7
+  - id: cmd-importer-main.go-L75
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L75
+  - id: cmd-importer-main.go-L204
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L204
+  - id: cmd-importer-cache-cache.go-L59
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/cache/cache.go#L59
+  - id: cmd-importer-pod-check.go-L55
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/check.go#L55
+  - id: cmd-importer-pod-import.go-L50
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L50
+  - id: cmd-importer-pod-import.go-L207
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L207
+  - id: cmd-importer-run-in-cluster-importer.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/run-in-cluster/importer.yaml
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
 ---
 
 # Importer
@@ -50,10 +66,50 @@ If you install Kueue on a cluster that already has batch jobs running, the integ
 
 The importer does not re-create Pods. With `--dry-run=false` it adds Kueue's queue-name and `kueue.x-k8s.io/managed` labels (plus `--add-labels`) to each Pod, creates a Workload for it and marks the Workload admitted[^cmd-importer-README.md][^cmd-importer-pod-import.go]. The running jobs appear to Kueue as "admitted" from that point on, contributing to quota usage.
 
+## Cluster requirements
+
+The README gives two requirements[^cmd-importer-README.md-L7]:
+
+- The cluster has the Kueue CRDs.
+- The `kueue-controller-manager` does not run, or its `pod` integration is off.
+
+The importer writes `status.admission` and the `Admitted` condition itself. The Pod integration would also manage the labelled Pods, so the two must not work on the same Pods at the same time. This is an inference from the README and the code.
+
+## Command-line flags
+
+`cmd/importer/main.go` defines one command, `import`, with these flags[^cmd-importer-main.go-L75]:
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `-n`, `--namespace` | (required) | The namespaces to import |
+| `--queuelabel` + `--queuemapping` | none | Simple mapping: a Pod label, and `<label value>=<LocalQueue>` pairs. Both flags go together |
+| `--queuemapping-file` | none | Advanced mapping: a YAML rules file. It cannot go with `--queuelabel`. One of the two mappings is required |
+| `--add-labels` | none | More `label=value` pairs for the Pods and the Workloads |
+| `--exclude-resource-prefixes` | none | Resource name prefixes that the quota check ignores. Use the same prefixes as the Kueue configuration |
+| `--qps`, `--burst` | 50, 50 | The client rate limits |
+| `-c`, `--concurrent-workers` | 8 | The worker count. It must be at least 1 |
+| `--dry-run` | `true` | Run only the check |
+| `-v` | 0 | Verbosity. Repeat it for more logs |
+
+## Flow
+
+1. `importCmd` rejects `--concurrent-workers=0`, builds the client and calls `loadMappingCache`[^cmd-importer-main.go-L204].
+2. `cache.Load` reads the LocalQueues, ClusterQueues, ResourceFlavors and PriorityClasses once. It records a flavor error for each ClusterQueue that references a missing ResourceFlavor. The check of a Pod in that ClusterQueue then fails[^cmd-importer-cache-cache.go-L59].
+3. `pod.Check` lists the Pods of each namespace with pagination, and runs `checkPodWorkload` on each Pod in parallel. The check maps the Pod to a LocalQueue, builds the Workload, checks that the ClusterQueue covers each requested resource, and picks the first ResourceFlavor that fits[^cmd-importer-pod-check.go-L55].
+4. If `--dry-run` is `true` (the default), the command stops after the check.
+5. `pod.Import` runs the same `checkPodWorkload` again for each Pod. Then it adds the labels (`addLabels`), creates the Workload (`createWorkload`) and calls `admitWorkload`[^cmd-importer-pod-import.go-L50].
+6. `admitWorkload` writes `status.admission` with one PodSetAssignment (count 1). It sets `QuotaReserved` and `Admitted` to `True` with reason `Imported` and the message `Imported into ClusterQueue <cq>`. It tries at most 5 times on conflicts[^cmd-importer-pod-import.go-L207].
+
+Import and Check share `checkPodWorkload`, so the two commands cannot disagree on which Pods can be imported.
+
+## Running in the cluster
+
+`cmd/importer/run-in-cluster/` has kustomize manifests. They run the importer as one Pod named `kueue-importer` in the `kueue-importer` namespace, with the `kueue-importer` ServiceAccount and ClusterRole (`deps.yaml`). A `configMapGenerator` makes the `importer-config` ConfigMap from `mapping.yaml`, the rules file[^cmd-importer-run-in-cluster-importer.yaml].
+
 ## Caveats
 
 - **Priority inference.** A Pod's `priorityClassName` is resolved to its PriorityClass (which must exist); otherwise priority is 0. WorkloadPriorityClass is not read.
-- **Missing LocalQueue.** If a namespace has no LocalQueue, the importer can't decide which CQ owns the workload. Operators need to create LocalQueues first.
+- **Missing LocalQueue.** The check fails for a Pod whose target LocalQueue does not exist, or whose LocalQueue points to a missing ClusterQueue. Create the LocalQueues and ClusterQueues first.
 - **Integration coverage.** The importer handles plain Pods only (`cmd/importer/pod`).
 
 ## Mapping rules can match on resource requests
@@ -105,6 +161,7 @@ A Pod can be deleted and created again with the same name between the listing an
 - [workload](workload.md) — what gets created.
 - [local-queue](local-queue.md) — what the importer resolves against.
 - [integrations](integrations.md) — the types the importer knows how to wrap.
+- [experimental-tools](experimental-tools.md) — other tools outside the main binary.
 
 [^cmd-importer-README.md]: [`cmd/importer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/README.md)
 [^cmd-importer-pod-import.go]: [`cmd/importer/pod/import.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/pod/import.go)
@@ -118,3 +175,11 @@ A Pod can be deleted and created again with the same name between the listing an
 [^pr-20614]: [PR #20614](https://github.com/kubernetes-sigs/kueue/pull/20614)
 [^pr-20639]: [PR #20639](https://github.com/kubernetes-sigs/kueue/pull/20639)
 [^pr-20640]: [PR #20640](https://github.com/kubernetes-sigs/kueue/pull/20640)
+[^cmd-importer-README.md-L7]: [`cmd/importer/README.md#L7`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/README.md#L7)
+[^cmd-importer-main.go-L75]: [`cmd/importer/main.go#L75`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L75)
+[^cmd-importer-main.go-L204]: [`cmd/importer/main.go#L204`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L204)
+[^cmd-importer-cache-cache.go-L59]: [`cmd/importer/cache/cache.go#L59`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/cache/cache.go#L59)
+[^cmd-importer-pod-check.go-L55]: [`cmd/importer/pod/check.go#L55`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/check.go#L55)
+[^cmd-importer-pod-import.go-L50]: [`cmd/importer/pod/import.go#L50`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L50)
+[^cmd-importer-pod-import.go-L207]: [`cmd/importer/pod/import.go#L207`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L207)
+[^cmd-importer-run-in-cluster-importer.yaml]: [`cmd/importer/run-in-cluster/importer.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/run-in-cluster/importer.yaml)

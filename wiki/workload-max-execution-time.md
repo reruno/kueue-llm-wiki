@@ -20,7 +20,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/18217
   - id: pr-18489
     resource: https://github.com/kubernetes-sigs/kueue/pull/18489
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-controller-core-workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
+  - id: pkg-workload-admissionchecks.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go
+  - id: pkg-workload-evict.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go
+  - id: pkg-scheduler-preemption-config-filters-time_filters.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/filters/time_filters.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
 ---
 
 # Workload Maximum Execution Time
@@ -57,18 +65,19 @@ status:
 
 ## How enforcement works
 
-The workload controller tracks time across preemption and re-admission cycles:
+Kueue counts the admitted time across eviction and re-admission cycles[^keps-3125-maximum-execution-time-README.md]:
 
-1. **On eviction/preemption**: the controller adds the time spent in `Admitted` state to `status.accumulatedPastExecutionTimeSeconds`.
-2. **While admitted**: the remaining budget is `spec.maximumExecutionTimeSeconds − status.accumulatedPastExecutionTimeSeconds − (now − admittedAt)`.
-3. **When budget ≤ 0**: the workload is **deactivated** (not re-queued) and an event is recorded. `accumulatedPastExecutionTimeSeconds` is reset to 0.
-4. **While budget > 0**: a reconcile is queued to fire in exactly `remainingTime` seconds.
+1. **When `Admitted` goes from `True` to `False`** (for any reason, for example an eviction and the release of the quota): `workload.SyncAdmittedCondition` ([`pkg/workload/admissionchecks.go:39`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go#L39)) adds the seconds since the last `Admitted=True` transition to `status.accumulatedPastExecutionTimeSeconds`[^pkg-workload-admissionchecks.go].
+2. **While admitted**: `reconcileMaxExecutionTime` ([`pkg/controller/core/workload_controller.go:1226`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1226)) computes the remaining time as `spec.maximumExecutionTimeSeconds − accumulatedPastExecutionTimeSeconds − (now − Admitted.lastTransitionTime)`. It runs only for an active Workload with `Admitted=True` and the field set. It is part of `reconcileQuotaReserved`[^pkg-controller-core-workload_controller.go].
+3. **While the remaining time is above 0**: `Reconcile` returns `RequeueAfter` with the remaining time. If the PodsReady timeout needs an earlier recheck, the earlier time wins.
+4. **When the remaining time is 0 or less**: the reconciler sets the `DeactivationTarget` condition with reason `MaximumExecutionTimeExceeded`, removes `accumulatedPastExecutionTimeSeconds` (it becomes absent, not 0), and records a Warning event `MaximumExecutionTimeExceeded`.
+5. **Next reconciles**: `reconcileActive` sets `spec.active: false`. Then `reconcileInactive` evicts the Workload with reason `DeactivatedDueToMaximumExecutionTimeExceeded` and removes `DeactivationTarget`. The eviction event is `EvictedDueToDeactivatedDueToMaximumExecutionTimeExceeded`[^pkg-controller-core-workload_controller.go][^pkg-workload-evict.go].
 
-[^keps-3125-maximum-execution-time-README.md]
+The `IsActive` check in step 2 matters: a deactivated Workload keeps `Admitted=True` until the job reconciler releases the quota. Without the check, every reconcile in that window would target the Workload again and repeat the warning event[^pkg-controller-core-workload_controller.go]. See [workload-lifecycle: Deactivation](workload-lifecycle.md#deactivation).
 
 ## Outcome: deactivation, not re-queue
 
-When the time limit expires the workload is **deactivated**, meaning `spec.active` is set to `false`. The job is suspended but stays in the system. This is different from preemption, which puts the workload back in the pending queue. Cluster admins or external tools must manually reactivate or delete the workload/job.[^keps-3125-maximum-execution-time-README.md]
+When the time limit expires the workload is **deactivated**, meaning `spec.active` is set to `false`. The job is suspended but stays in the system. This is different from preemption, which puts the workload back in the pending queue. Cluster admins or external tools must reactivate or delete the Workload or the job by hand[^keps-3125-maximum-execution-time-README.md]. The `afterDeactivatedByKueue` retention policy can delete such jobs automatically, because the eviction reason starts with `DeactivatedDueTo` ([workload-garbage-collection](workload-garbage-collection.md)).
 
 ## Webhook validation
 
@@ -79,6 +88,8 @@ The webhook rejects workloads with `maximumExecutionTimeSeconds ≤ 0`.[^keps-31
 ## Interaction with preemption
 
 If a workload is preempted before its budget expires, the elapsed time is accumulated. On re-admission, the remaining budget is smaller. A workload that is preempted many times will eventually exhaust its budget even if each individual run was short.[^keps-3125-maximum-execution-time-README.md]
+
+The same accumulator feeds the execution-time filters of [configurable-preemptions](configurable-preemptions.md) (Alpha): `cumulativeExecutionDuration` adds the past seconds and the current admitted time[^pkg-scheduler-preemption-config-filters-time_filters.go].
 
 ## Debugging
 
@@ -99,6 +110,8 @@ Per-admission run-duration limits (pr-18489) were closed without merging and are
 - [gang-scheduling](gang-scheduling.md)
 - [metrics](metrics.md) — execution-time histograms.
 - [api-versions](api-versions.md) — the CEL message fix.
+- [workload-lifecycle](workload-lifecycle.md) — the deactivation steps.
+- [workload-garbage-collection](workload-garbage-collection.md) — `afterDeactivatedByKueue`.
 
 [^keps-3125-maximum-execution-time-kep.yaml]: [`keps/3125-maximum-execution-time/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/3125-maximum-execution-time/kep.yaml)
 [^keps-3125-maximum-execution-time-README.md]: [`keps/3125-maximum-execution-time/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/3125-maximum-execution-time/README.md)
@@ -108,3 +121,7 @@ Per-admission run-duration limits (pr-18489) were closed without merging and are
 [^pr-18218]: [PR #18218](https://github.com/kubernetes-sigs/kueue/pull/18218)
 [^issue-18217]: [issue #18217](https://github.com/kubernetes-sigs/kueue/issues/18217)
 [^pr-18489]: [PR #18489](https://github.com/kubernetes-sigs/kueue/pull/18489)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
+[^pkg-workload-admissionchecks.go]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go)
+[^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go)
+[^pkg-scheduler-preemption-config-filters-time_filters.go]: [`pkg/scheduler/preemption/config/filters/time_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/filters/time_filters.go)

@@ -69,7 +69,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20686
   - id: pr-20687
     resource: https://github.com/kubernetes-sigs/kueue/pull/20687
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: apis-kueue-v1beta2-cohort_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go
+  - id: pkg-webhooks-cohort_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/cohort_webhook.go
+  - id: pkg-cache-hierarchy-manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/hierarchy/manager.go
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
+  - id: pr-7318
+    resource: https://github.com/kubernetes-sigs/kueue/pull/7318
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
 ---
 
 # Cohort
@@ -77,6 +87,26 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 ## Flat cohorts
 
 In the original design, a cohort was just a string: any ClusterQueue that set `spec.cohort: "team-alpha"` joined that cohort implicitly, and all such CQs could lend/borrow amongst themselves. No explicit `Cohort` object existed.
+
+This still works in v1beta2, where the field is `spec.cohortName` (renamed by pr-7318)[^pr-7318]. If a ClusterQueue or a Cohort names a Cohort that has no object, the cache makes an **implicit Cohort**: no quota, no limits, no parent. The cache deletes an implicit Cohort when it has no children. When a user deletes a Cohort object that still has children, the cache replaces it with an implicit Cohort of the same name and moves the children to it[^pkg-cache-hierarchy-manager.go] ([`manager.go:110`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/hierarchy/manager.go#L110)). The API comment on `cohortName` still says that a cohort "doesn't reference any object". That comment is older than the Cohort API.
+
+## Field reference (v1beta2)
+
+The Go type is `Cohort` in `apis/kueue/v1beta2/cohort_types.go`[^apis-kueue-v1beta2-cohort_types.go]. The object is cluster-scoped, has the short name `co`, and has a `status` subresource. It has no finalizer and no print columns.
+
+| Field | Meaning |
+| :--- | :--- |
+| [`spec.parentName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go#L36) | The parent Cohort. Empty makes this Cohort a root. A name without an object makes an implicit parent. A cycle makes all ClusterQueues in it inactive (see below). |
+| [`spec.resourceGroups`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go#L65) | At most 16 groups, with the same shape as on a ClusterQueue. The `nominalQuota` of a Cohort is extra quota on top of its children, shared by the subtree. `borrowingLimit` limits what the subtree can borrow from the parent. `lendingLimit` limits what the subtree can lend to the parent. |
+| [`spec.fairSharing.weight`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go#L71) | The weight of this Cohort in [fair-sharing](fair-sharing.md) among its siblings. Default `1`. |
+| [`status.conditions`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go#L85) | At most 16. DQO sets `EffectiveQuotaActive`. |
+| [`status.fairSharing.weightedShare`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go#L91) | The share of the Cohort, when fair sharing is on. |
+| [`status.effectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go#L100) | Alpha. Written by DQO, used instead of `spec.resourceGroups`. |
+
+The validating webhook `validateCohort`[^pkg-webhooks-cohort_webhook.go] ([`cohort_webhook.go:67`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/cohort_webhook.go#L67)) uses the same resource-group checks as the ClusterQueue webhook, with two differences:
+
+- A Cohort can set `borrowingLimit` and `lendingLimit` only when it has `parentName`.
+- A Cohort `lendingLimit` can be greater than its `nominalQuota` (`enforceNominalGreaterThanLending: false`), because the subtree can lend quota that its children own. A ClusterQueue `lendingLimit` cannot be greater than its `nominalQuota`.
 
 ## Hierarchical cohorts
 
@@ -90,7 +120,7 @@ Hierarchical cohorts complicate preemption: the "cohort to reclaim from" is not 
 - **Does** provide the scope for [fair-sharing](fair-sharing.md) if enabled; fair-share weights and usage are computed across cohort members.
 - **Does** provide a target for [preemption](preemption.md) reclaim — when a CQ needs to admit a workload using its nominal quota that's currently lent out, Kueue preempts borrowers in the same cohort ([issue #1874](https://github.com/kubernetes-sigs/kueue/issues/1874)).
 - **Does not** guarantee borrowing. A `borrowingLimit` on a CQ caps how much it can borrow. A `lendingLimit` on a CQ caps how much it will lend.
-- **Does not** mix resource types that aren't modeled in both CQs' `resourceGroups`. Borrowing is evaluated per resource group.
+- **Does not** lend quota for a (flavor, resource) pair that the borrowing ClusterQueue does not list in its own `resourceGroups`. Borrowing is evaluated for each (flavor, resource) pair, not for each resource group[^apis-kueue-v1beta2-clusterqueue_types.go].
 
 ## Subtree borrowing
 
@@ -126,7 +156,7 @@ In fair-sharing preemption a candidate ClusterQueue counts as a borrower of a co
 
 With fair sharing and `FairSharingPreemptWithinNominal` (Beta, on), the "within nominal, bypass DRS" preemption claim is evaluated at the preemptor's `AlmostLCA` with each target. If that node is a Cohort, it is within nominal when its usage does not exceed its `SubtreeQuota` (own `nominalQuota` plus lendable child quota) for every flavor-resource the incoming Workload requests. Descendants of a Cohort therefore get preferential access to that Cohort's quota against outside borrowers, even when the Cohort borrows on an unrelated flavor. Conversely, a ClusterQueue within its own nominal quota has no claim against a target reached through a **borrowing** parent Cohort. Main 2026-10-27; backports pr-17798 (0.20) and pr-17851 (0.19) pending the next patch[^pr-13307][^pr-17798][^pr-17851]. See [fair-sharing: Nominal claim is evaluated at the AlmostLCA with each target (pr-13307, fixes #9466)](fair-sharing.md#nominal-claim-is-evaluated-at-the-almostlca-with-each-target-pr-13307-fixes-9466).
 
-## Notification and requeue behaviour (v0.21 main)
+## Notification and requeue behaviour (v0.21.0)
 
 - A Cohort reconcile notifies its ClusterQueues only when the Cohort was created or its spec/quotas changed, or (with fair sharing) a CQ under it was created, deleted or had spec/quota changes; a CQ status write alone no longer re-sweeps the tree. With fair sharing the whole tree is enqueued since weighted share divides by the tree's lendable quota[^pr-17957].
 - `kueue_cohort_subtree_admitted_active_workloads` with `CustomMetricLabels`: each series counts only the CQs whose label values match; relabeling a CQ under the same parent moves its count at once via incremental per-label counts in the Cohort; an old series is deleted only when its last contributing CQ leaves[^pr-18078][^pr-18486] (see [metrics](metrics.md)).
@@ -174,3 +204,8 @@ When a user deletes a child Cohort, Kueue frees the quota that the child borrowe
 [^pr-19826]: [PR #19826](https://github.com/kubernetes-sigs/kueue/pull/19826)
 [^pr-20686]: [PR #20686](https://github.com/kubernetes-sigs/kueue/pull/20686)
 [^pr-20687]: [PR #20687](https://github.com/kubernetes-sigs/kueue/pull/20687)
+[^apis-kueue-v1beta2-cohort_types.go]: [`apis/kueue/v1beta2/cohort_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/cohort_types.go)
+[^pkg-webhooks-cohort_webhook.go]: [`pkg/webhooks/cohort_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/cohort_webhook.go)
+[^pkg-cache-hierarchy-manager.go]: [`pkg/cache/hierarchy/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/hierarchy/manager.go)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go#L104)
+[^pr-7318]: [PR #7318](https://github.com/kubernetes-sigs/kueue/pull/7318)

@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Webhooks
-description: "Kueue ships validating and mutating admission webhooks for every CRD it defines and for every job type it integrates with. Validation enforces API-level invariants (flavor existence, immutability of certain fields). Mutation defaults fields, stamps finalizers, and — crucially — injects `.spec.suspend` or Pod scheduling gates so jobs are gated the instant they are created."
+description: "The validating and mutating admission webhooks of Kueue: the webhooks of the Kueue CRDs, the shared defaulting and validation of the job integrations, how disabled integrations get a no-op webhook, and the validation history."
 tags: [operator-tooling]
 sources:
   - id: kueue-github
@@ -24,7 +24,7 @@ sources:
   - id: pr-16779
     resource: https://github.com/kubernetes-sigs/kueue/pull/16779
   - id: pkg-controller-jobframework-defaults.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go
   - id: pr-17090
     resource: https://github.com/kubernetes-sigs/kueue/pull/17090
   - id: pr-17201
@@ -36,7 +36,7 @@ sources:
   - id: pr-17147
     resource: https://github.com/kubernetes-sigs/kueue/pull/17147
   - id: pkg-webhooks-workload_webhook.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/webhooks/workload_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go
   - id: pr-18021
     resource: https://github.com/kubernetes-sigs/kueue/pull/18021
   - id: pr-18218
@@ -57,7 +57,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18038
   - id: pr-18803
     resource: https://github.com/kubernetes-sigs/kueue/pull/18803
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-webhooks-webhooks.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/webhooks.go
+  - id: pkg-controller-jobs-job-job_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_webhook.go
+  - id: pkg-controller-jobframework-tas-tas_validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas_validation.go
+  - id: pkg-controller-jobframework-setup.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/setup.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Webhooks
@@ -66,17 +74,40 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
 
 Webhooks run on:
 
-- **Kueue CRDs** — ClusterQueue, ResourceFlavor, Workload, Cohort (LocalQueue registers an empty webhook; AdmissionCheck and Topology rely on CRD/CEL validation). Defaulting and validation ([issue #171](https://github.com/kubernetes-sigs/kueue/issues/171) — original "Add webhook for APIs defaulting and validation"). AdmissionCheck webhook was added separately ([issue #1218](https://github.com/kubernetes-sigs/kueue/issues/1218)).
-- **Integration types** — batch/v1.Job, JobSet, RayJob, PyTorchJob, etc. Each integration's mutating webhook:
+- **Kueue CRDs**. `webhooks.Setup` (`pkg/webhooks/webhooks.go`) registers webhooks for Workload, ResourceFlavor, ClusterQueue, Cohort and LocalQueue. The LocalQueue registration has no defaulter and no validator. AdmissionCheck and Topology have no webhook at this commit; their CRDs use CEL rules (for example, `spec.controllerName` of an AdmissionCheck is immutable).[^pkg-webhooks-webhooks.go] The original request was [issue #171](https://github.com/kubernetes-sigs/kueue/issues/171) ("Add webhook for APIs defaulting and validation"). [Issue #1218](https://github.com/kubernetes-sigs/kueue/issues/1218) asked for an AdmissionCheck webhook and is closed.
+- **Integration types**: batch/v1 Job, JobSet, RayJob, the Kubeflow jobs and the other job types in [integrations](integrations.md). Each integration's mutating webhook:
   - Sets `.spec.suspend: true` on create if a queue-name label is present.
   - Defaults the queue-name (from a `default` LocalQueue), WorkloadPriorityClass and `managedBy`. (The Workload itself, and [resource-flavor](resource-flavor.md) node labels/tolerations at un-suspend, come from the job reconciler; see [job-framework-interface](job-framework-interface.md).)
-- **Plain Pods** — the mutating webhook stamps the `kueue.x-k8s.io/admission` scheduling gate (and the `kueue.x-k8s.io/managed` label) (see [integration-plain-pod](integration-plain-pod.md)).
+- **Plain Pods**: the mutating webhook stamps the `kueue.x-k8s.io/admission` scheduling gate (and the `kueue.x-k8s.io/managed` label) (see [integration-plain-pod](integration-plain-pod.md)).
+
+### Kueue CRD webhooks
+
+All have `failurePolicy: Fail` and serve `v1beta2`.[^pkg-webhooks-workload_webhook.go]
+
+| Object | Mutating webhook (verbs) | Validating webhook (verbs) | What the mutating webhook does |
+|---|---|---|---|
+| Workload | `mworkload.kb.io` (create) | `vworkload.kb.io` (create, update; also `workloads/status`) | Drops `minCount` from the PodSets unless partial admission or elastic partial scale-up can use it (`workload.MinCountsUsable`). |
+| ResourceFlavor | `mresourceflavor.kb.io` (create) | `vresourceflavor.kb.io` (create, update) | Adds the `kueue.x-k8s.io/resource-in-use` finalizer. |
+| ClusterQueue | `mclusterqueue.kb.io` (create) | `vclusterqueue.kb.io` (create, update) | Adds the `kueue.x-k8s.io/resource-in-use` finalizer. |
+| Cohort | none | `vcohort.kb.io` (create, update) | none |
+
+The Workload validating webhook also runs on `workloads/status`, so it checks the writes of the Kueue controllers: `status.admission`, `status.reclaimablePods` and the AdmissionCheck states. The paths follow the pattern `/mutate-kueue-x-k8s-io-v1beta2-<kind>` and `/validate-kueue-x-k8s-io-v1beta2-<kind>`.
+
+### Job integration webhooks
+
+Each integration registers one mutating webhook `m<kind>.kb.io` and one validating webhook `v<kind>.kb.io`, for example `mjob.kb.io` and `vjob.kb.io` for batch/v1 Job.[^pkg-controller-jobs-job-job_webhook.go]
+
+- The validating webhooks run on `create` and `update` for every job type.
+- The mutating webhooks run on `create` only, except for the serving types: Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet run on `create` and `update`.
+- The Pod mutating webhook runs on `create` only.
+
+The defaulting and validation logic is shared. `BaseWebhook` and the per-integration webhooks call the same `jobframework` helpers in the same order: `ApplyDefaultLocalQueue`, `ApplyDefaultWorkloadPriorityClass`, `ApplyDefaultForSuspend`, `ApplyDefaultForManagedBy`, then `ValidateJobOnCreate` or `ValidateJobOnUpdate`. [job-framework-interface: Webhook scaffolding](job-framework-interface.md#webhook-scaffolding) lists each rule with code links. Integrations add their own rules after the shared ones, for example the TAS annotation checks in `pkg/controller/jobframework/tas/tas_validation.go` (`ValidateTASPodSetRequest`, `ValidateSliceSizeAnnotationUpperBound`, `ValidatePodSetGroupingTopology`, `ValidateElasticJobTopologyRequest`).[^pkg-controller-jobframework-tas-tas_validation.go]
 
 ## Defaulting
 
 Defaulting happens on create and on spec mutation where allowed:
 
-- ResourceFlavor gets a finalizer so it can't be deleted while referenced ([issue #283](https://github.com/kubernetes-sigs/kueue/issues/283) — Add the finalizer via webhook when creating resourceFlavor).
+- ResourceFlavor and ClusterQueue get the `kueue.x-k8s.io/resource-in-use` finalizer, so that they cannot be deleted while Workloads use them ([issue #283](https://github.com/kubernetes-sigs/kueue/issues/283) — Add the finalizer via webhook when creating resourceFlavor).
 - Jobs (and Pods) get the default `kueue.x-k8s.io/queue-name` when a `default` LocalQueue exists (formerly the `LocalQueueDefaulting` gate; now unconditional; [PR #3652](https://github.com/kubernetes-sigs/kueue/pull/3652) — KEP-2936: LocalQueue defaulting).
 
 ## Validation
@@ -96,9 +127,14 @@ Validation enforces:
 
 A webhook that runs unconditionally even when its integration is disabled is a bug — "batch/job webhook runs even when the integration is disabled" ([issue #10314](https://github.com/kubernetes-sigs/kueue/issues/10314)) addresses it. "Missing create verb for job webhook" ([issue #1034](https://github.com/kubernetes-sigs/kueue/issues/1034)) is the mirror: a webhook registered without enough verbs.
 
+At this commit, `IntegrationManager.SetupControllers` handles the webhooks as follows:[^pkg-controller-jobframework-setup.go]
+
+- For a disabled integration, it registers a no-op webhook (`pkg/util/webhook/noop_webhook.go`). The installed webhook configuration names every job type with `failurePolicy: Fail`, and the no-op handler accepts these requests without a change.
+- For an enabled integration whose CRD is not installed yet, it registers the real webhook at once and starts the controller later, when the CRD appears. controller-runtime ignores a second registration on the same path, so the webhook must be the real one from the start.
+
 ## Namespace exclusion: `kube-system` and the install namespace (v0.18, action-required)
 
-Before v0.18 only the Pod, Deployment, and StatefulSet integration webhooks excluded `kube-system` and Kueue's own install namespace; **all other** workload integration webhooks (Job, JobSet, RayJob, the Kubeflow jobs, AppWrapper, LeaderWorkerSet, SparkApplication, etc.) ran in those namespaces. [PR #11192](https://github.com/kubernetes-sigs/kueue/pull/11192) (fixes [issue #11006](https://github.com/kubernetes-sigs/kueue/issues/11006)) makes the exclusion **consistent across every workload integration webhook** (both mutating `m*.kb.io` and validating `v*.kb.io`). Kueue's own CRD webhooks (ClusterQueue, etc.) are intentionally **not** changed — those objects aren't created by system components.
+Before v0.18 only the Pod, Deployment, and StatefulSet integration webhooks excluded `kube-system` and Kueue's own install namespace; **all other** workload integration webhooks (Job, JobSet, RayJob, the Kubeflow jobs, AppWrapper, LeaderWorkerSet, SparkApplication, etc.) ran in those namespaces. At this commit, `config/components/webhook/kustomization.yaml` copies the `vpod.kb.io` selector to every job webhook, DisaggregatedSet included. [PR #11192](https://github.com/kubernetes-sigs/kueue/pull/11192) (fixes [issue #11006](https://github.com/kubernetes-sigs/kueue/issues/11006)) makes the exclusion **consistent across every workload integration webhook** (both mutating `m*.kb.io` and validating `v*.kb.io`). Kueue's own CRD webhooks (ClusterQueue, etc.) are intentionally **not** changed — those objects aren't created by system components.
 
 The mechanism is a `namespaceSelector` on each webhook:
 
@@ -134,7 +170,7 @@ The `mworkload.kb.io` mutating webhook keeps `verbs=create`; an earlier attempt 
 
 ## Update-rejection webhooks added in v0.19/v0.20
 
-- Removing `kueue.x-k8s.io/queue-name` from a RayJob / RayCluster / RayService / SparkApplication is rejected — see [integration-rayjob: Removing the `queue-name` label is rejected](integration-rayjob.md#removing-the-queue-name-label-is-rejected) ([PR #13293](https://github.com/kubernetes-sigs/kueue/pull/13293), gate `ValidateRayAndSparkJobUpdates`, Beta/on).
+- Removing `kueue.x-k8s.io/queue-name` from a RayJob / RayCluster / RayService / SparkApplication is rejected — see [integration-rayjob: Removing the `queue-name` label is rejected](integration-rayjob.md#removing-the-queue-name-label-is-rejected) ([PR #13293](https://github.com/kubernetes-sigs/kueue/pull/13293), gate `ValidateRayAndSparkJobUpdates`, Beta/on then; GA and locked on since pr-18038).
 - A quota-reserved Workload's `priorityClassRef` is frozen by CRD CEL; Kueue skips writes the API server would refuse rather than retrying them forever ([PR #14565](https://github.com/kubernetes-sigs/kueue/pull/14565)). See [workload: `priorityClassRef` is frozen once quota is reserved](workload.md#priorityclassref-is-frozen-once-quota-is-reserved).
 - Admission webhooks should return **no warnings** on the valid paths; [PR #14688](https://github.com/kubernetes-sigs/kueue/pull/14688) / [PR #14715](https://github.com/kubernetes-sigs/kueue/pull/14715) ([issue #14665](https://github.com/kubernetes-sigs/kueue/issues/14665), [issue #14713](https://github.com/kubernetes-sigs/kueue/issues/14713)) added assertions across the Ray, Spark and remaining webhook validation tests to keep it that way.
 
@@ -145,7 +181,7 @@ The `mworkload.kb.io` mutating webhook keeps `verbs=create`; an earlier attempt 
 - **StatefulSet queue changes are rejected while the Workload holds quota**, even with zero ready replicas (#16320; v0.20.1 pr-16705, v0.19.8 pr-16710). See [integration-statefulset: Queue changes are rejected while the Workload holds quota](integration-statefulset.md#queue-changes-are-rejected-while-the-workload-holds-quota).
 - **RayService error paths** now use `spec.rayClusterConfig` ([PR #17060](https://github.com/kubernetes-sigs/kueue/pull/17060)). The **RayCluster autoscaling error** names the gate and annotation that make it valid ([PR #13996](https://github.com/kubernetes-sigs/kueue/pull/13996)). See [integration-rayjob](integration-rayjob.md).
 - **`integrations.labelKeysToCopy` naming internal labels** is accepted but logged at startup ([PR #16779](https://github.com/kubernetes-sigs/kueue/pull/16779)); see [job-framework-interface: Internal labels and annotations are never inherited](job-framework-interface.md#internal-labels-and-annotations-are-never-inherited).
-- **The Pod webhook does not rewrite `kueue.x-k8s.io/role-hash`.** Forged role hashes are caught at ungate time, not in the webhook (#13382); see [integration-plain-pod: Role-hash forgery: requests are verified before ungating](integration-plain-pod.md#role-hash-forgery-requests-are-verified-before-ungating).
+- **The Pod webhook does not rewrite `kueue.x-k8s.io/role-hash`.** Forged role hashes are caught at ungate time, not in the webhook (#13382); see [pod-group: Role-hash forgery: requests are verified before ungating](pod-group.md#role-hash-forgery-requests-are-verified-before-ungating).
 
 ## Additional validation (late v0.21 main)
 
@@ -168,3 +204,8 @@ The `mworkload.kb.io` mutating webhook keeps `verbs=create`; an earlier attempt 
 
 [^pr-13375]: [PR #13375](https://github.com/kubernetes-sigs/kueue/pull/13375)
 [^pr-18287]: [PR #18287](https://github.com/kubernetes-sigs/kueue/pull/18287)
+[^pkg-webhooks-webhooks.go]: [`pkg/webhooks/webhooks.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/webhooks.go)
+[^pkg-controller-jobs-job-job_webhook.go]: [`pkg/controller/jobs/job/job_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_webhook.go)
+[^pkg-controller-jobframework-tas-tas_validation.go]: [`pkg/controller/jobframework/tas/tas_validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas_validation.go)
+[^pkg-controller-jobframework-setup.go]: [`pkg/controller/jobframework/setup.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/setup.go)
+[^pkg-webhooks-workload_webhook.go]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go)

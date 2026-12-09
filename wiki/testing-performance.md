@@ -5,7 +5,7 @@ description: "Kueue has scheduler-focused performance benchmarks under `test/per
 tags: [developer-workflow]
 sources:
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
   - id: test-performance-scheduler
     resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/test/performance/scheduler
   - id: hack-testing-performance-test.sh
@@ -30,7 +30,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/12156
   - id: issue-15637
     resource: https://github.com/kubernetes-sigs/kueue/issues/15637
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+  - id: pr-19119
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19119
+  - id: pr-20259
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20259
+  - id: pr-19634
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19634
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
 ---
 
 # Performance tests
@@ -45,18 +51,23 @@ test/performance/
 │   ├── checker/         # assertions over a run's summary/cmd-stats
 │   ├── configs/
 │   │   ├── baseline/    # default generator + range spec
+│   │   ├── afs/         # Admission Fair Sharing: 2 cohorts x 10 CQs x 10 LocalQueues
 │   │   ├── large-scale/ # 10 cohorts x 100 CQs, 50,000 single-pod workloads
 │   │   ├── tas/         # TAS generator + range spec
-│   │   └── tas-dra/     # same topology/workloads as tas/, every pod also claims DRA devices
+│   │   ├── tas-dra/     # same topology/workloads as tas/, every pod also claims DRA devices
+│   │   └── tas-dra-attributes/ # same as tas-dra/, devices with attributes and an attribute selector
 │   ├── minimalkueue/    # a stripped-down controller binary used as the runner target
-│   └── runner/          # drives the scenario, collects metrics
-└── e2e/                 # (separate; exercises perf in a Kind cluster)
+│   └── runner/          # controller, generator, recorder, scraper, stats
+├── multikueue/          # MultiKueue throughput tool: checker/, config/, configs/baseline/, report/
+├── framework/           # shared controllers for the performance tools
+└── e2e/                 # (separate; job and pod-group manifests for perf runs in a cluster)
 ```
 
-Two binaries are built from this tree by `hack/make/test.mk` (formerly `Makefile-test.mk`, split up in #14127):
+Three binaries are built from this tree by `hack/make/test.mk` (formerly `Makefile-test.mk`, split up in #14127; see [build-system](build-system.md)):
 
 - `bin/performance-scheduler-runner` — the scenario driver (`make performance-scheduler-runner`).
 - `bin/minimalkueue` — a reduced Kueue that the runner targets (`make minimalkueue`).
+- `bin/performance-multikueue` — the MultiKueue throughput tool (`make performance-multikueue-runner`).
 
 ## Make targets
 
@@ -104,7 +115,15 @@ make test-tas-dra-performance-scheduler-once
 make test-tas-dra-performance-scheduler
 ```
 
-Controls: `SCALABILITY_TAS_DRA_GENERATOR_CONFIG`, `SCALABILITY_TAS_DRA_RANGE_FILE` (defaults under `configs/tas-dra/`). Runs pass `--enableTAS=true --enableDRA=true` with a 20-min timeout. The generator uses the same 640-node topology and 15,000 workloads as `configs/tas`, so the two runs compare directly. Each node publishes 8 devices; small and medium pods claim 1 and large pods 2. Device quota is twice the CPU quota, so CPU stays the binding quota. There is no kube-scheduler, so devices are never allocated: the run measures the cost of the per-node **device feasibility check** in each scheduling cycle, not device contention. Devices carry no attributes, so each is cheaper to evaluate than a real GPU with attribute selectors.
+Controls: `SCALABILITY_TAS_DRA_GENERATOR_CONFIG`, `SCALABILITY_TAS_DRA_RANGE_FILE` (defaults under `configs/tas-dra/`). Runs pass `--enableTAS=true --enableDRA=true` with a 20-min timeout. The generator uses the same 640-node topology and 15,000 workloads as `configs/tas`, so the two runs compare directly. Each node publishes 8 devices; small and medium pods claim 1 and large pods 2. Device quota is twice the CPU quota, so CPU stays the binding quota. The run mainly measures the cost of the per-node **device feasibility check** in each scheduling cycle. There is no kube-scheduler, so no claim is allocated. **Correction (2026-12-09):** this page said that devices are therefore never consumed. Since [PR #19634](https://github.com/kubernetes-sigs/kueue/pull/19634), Kueue holds the devices of admitted Workloads whose Pods are not bound, so held devices can limit later admissions in this run[^pr-19634][^pr-20259]. Devices carry no attributes, so each is cheaper to evaluate than a real GPU with attribute selectors.
+
+### TAS + DRA with device attributes
+
+`run-tas-dra-attributes-performance-scheduler` and `test-tas-dra-attributes-performance-scheduler[-once]` use `configs/tas-dra-attributes`: the `tas-dra` scenario, but each device carries string and version attributes, and the DeviceClass selector reads an attribute as well as the driver. Compare it with `tas-dra` to see the cost of attributes and selectors. Controls: `SCALABILITY_TAS_DRA_ATTRIBUTES_GENERATOR_CONFIG`, `SCALABILITY_TAS_DRA_ATTRIBUTES_RANGE_FILE`. No CI job runs it yet, so its thresholds are loose[^pr-20259][^hack-make-test.mk].
+
+### Admission Fair Sharing
+
+`run-afs-performance-scheduler` and `test-afs-performance-scheduler[-once]` use `configs/afs` with `--enableAdmissionFairSharing=true` and a 20-min timeout. The generator has 2 Cohorts of 10 ClusterQueues, each with 10 LocalQueues and `admissionMode: UsageBasedAdmissionFairSharing`. Two generator fields make this possible: `localQueuesCount` (Workloads go to the LocalQueues round-robin) and `admissionMode`. The flag sets an AFS configuration with a 10 s sampling interval and a 1 m half-life in both minimalkueue and the runner. Every LocalQueue gets the same Workload mix, so the run measures the scheduling cost of AFS, not fairness between tenants. The thresholds in `configs/afs/rangespec.yaml` were placeholders when the config was added, so the run checks only that it finishes[^pr-19119][^hack-make-test.mk]. See [admission-fair-sharing](admission-fair-sharing.md).
 
 The `rangespec.yaml` thresholds were set from **10 CI runs**: wall time and per-class average time-to-admission use mean + 20%, rounded up to 1000 ms (for example `maxWallMs: 436_000`; `small-required-rack` 288 s); ClusterQueue minimum usage uses mean − 7% (`cq: 49.7`%)[^pr-16652] (fixes [#16352](https://github.com/kubernetes-sigs/kueue/issues/16352)). The same method (mean ± a margin from repeated CI runs, with mean/stddev/CV recorded as comments) is the pattern to follow when adjusting any rangespec.
 
@@ -113,6 +132,9 @@ The `rangespec.yaml` thresholds were set from **10 CI runs**: wall time and per-
 `run-large-scale-performance-scheduler` / `test-large-scale-performance-scheduler[-once]` (and an `-in-cluster` variant with `--qps=1000 --burst=2000`) use `configs/large-scale`: 10 cohorts × 100 ClusterQueues = 1,000 CQs, with 50 single-pod Workloads per queue (50,000 total) and a 30-min timeout[^hack-make-test.mk][^test-performance-scheduler-configs-large-scale-generator.yaml].
 
 ### MultiKueue throughput floor
+
+Targets: `run-performance-multikueue`, `test-performance-multikueue-once` (unit tests of the tool, the run, then the checker against `configs/baseline/expectations.yaml`) and `test-performance-multikueue` (with retries). Controls: `MULTIKUEUE_PERFORMANCE_CONFIG`, `MULTIKUEUE_PERFORMANCE_EXPECTATIONS`, `MULTIKUEUE_PERFORMANCE_ARGS`[^hack-make-test.mk].
+
 
 The MultiKueue performance periodic (`periodic-kueue-test-multikueue-perf-main`, tool under `test/performance/multikueue/`) checks `minThroughputPerSecond: 35` in `configs/baseline/expectations.yaml`, about 22% below the slowest CI attempt (CI measured 44-47 workloads/s). A lint-enablement PR (#15982) had silently reverted this calibration to the 75 workloads/s floor measured on a laptop, which no CI run reaches; pr-17158 restored it (backport pr-17217). Replaying the restored checker on saved runs showed the floor catches a real regression from #16235 (29-34 workloads/s), addressed by pr-17157[^pr-17158][^test-performance-multikueue-README.md]. Lesson: thresholds must be calibrated on CI hardware, and the README records the calibration so a later diff can be checked against it.
 
@@ -156,7 +178,7 @@ For all other work, the normal integration and e2e tiers are sufficient.
 - [testing](testing.md) — the developer-workflow landing page.
 
 [^pr-16652]: [PR #16652](https://github.com/kubernetes-sigs/kueue/pull/16652)
-[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/test.mk)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk)
 [^test-performance-scheduler-configs-large-scale-generator.yaml]: [`test/performance/scheduler/configs/large-scale/generator.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/test/performance/scheduler/configs/large-scale/generator.yaml)
 [^pr-17158]: [PR #17158](https://github.com/kubernetes-sigs/kueue/pull/17158)
 [^test-performance-multikueue-README.md]: [`test/performance/multikueue/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/test/performance/multikueue/README.md)
@@ -164,3 +186,6 @@ For all other work, the normal integration and e2e tiers are sufficient.
 [^pr-16923]: [PR #16923](https://github.com/kubernetes-sigs/kueue/pull/16923)
 [^issue-12156]: [issue #12156](https://github.com/kubernetes-sigs/kueue/issues/12156)
 [^issue-15637]: [issue #15637](https://github.com/kubernetes-sigs/kueue/issues/15637)
+[^pr-19119]: [PR #19119](https://github.com/kubernetes-sigs/kueue/pull/19119)
+[^pr-20259]: [PR #20259](https://github.com/kubernetes-sigs/kueue/pull/20259)
+[^pr-19634]: [PR #19634](https://github.com/kubernetes-sigs/kueue/pull/19634)

@@ -30,7 +30,19 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17989
   - id: pr-18592
     resource: https://github.com/kubernetes-sigs/kueue/pull/18592
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: apis-config-v1beta2-defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go
+  - id: apis-config-v1beta2-configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go
+  - id: pkg-config-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go
+  - id: pkg-controller-jobframework-utils.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go
+  - id: pr-19270
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19270
+  - id: pr-19306
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19306
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:40:00Z" }
 ---
 
 # Managing Jobs Selectively
@@ -51,16 +63,35 @@ A namespace label selector that decides which namespaces Kueue manages at all; w
 
 [^keps-3589-manage-jobs-selectively-README.md]
 
+If you do not set it, `SetDefaults_Configuration` sets `kubernetes.io/metadata.name NotIn [kube-system, <Kueue namespace>]`.[^apis-config-v1beta2-defaults.go] Configuration validation rejects a selector that matches `kube-system` or the Kueue namespace (`validateManagedJobsNamespaceSelector`). When the `pod` integration is on, the selector is also required.[^pkg-config-validation.go] See [configuration-api](configuration-api.md).
+
 ## Behavior matrix
 
-| `manageJobsWithoutQueueName` | `managedJobsNamespaceSelector` | `ManagedJobsNamespaceSelectorAlwaysRespected` gate | Result |
-|---|---|---|---|
-| `false` | not set / set | any | Only labeled jobs managed (only in matching namespaces when the selector is set) |
-| `true` | not set | any | All jobs managed in all namespaces |
-| `true` | set | disabled | All labeled jobs managed everywhere; unlabeled jobs managed only in matching namespaces |
-| `true` | set | **enabled** | Jobs in non-matching namespaces not managed at all (even if labeled); jobs in matching namespaces managed per `manageJobsWithoutQueueName` |
+The `ManagedJobsNamespaceSelectorAlwaysRespected` gate is GA since v0.19 and removed in v0.21, so this matrix has no gate column.[^pr-17989]
 
-[^keps-3589-manage-jobs-selectively-README.md]
+| `manageJobsWithoutQueueName` | Namespace matches `managedJobsNamespaceSelector` | Job with `queue-name` | Job without `queue-name` |
+|---|---|---|---|
+| `false` | yes | managed | not managed |
+| `false` | no | not managed | not managed |
+| `true` | yes | managed | managed |
+| `true` | no | not managed | not managed |
+
+A nil selector matches all namespaces (`namespaceMatchesSelector`).[^pkg-controller-jobframework-utils.go]
+
+**Stale API comment.** The Go doc comment of `ManagedJobsNamespaceSelector` (`apis/config/v1beta2/configuration_types.go:55`) still says that, for non-Pod integrations, a job with a `queue-name` label is always managed. That was the behaviour before the gate went GA. The reconciler code below wins. PR #19270 notes this and leaves the comment unchanged.[^apis-config-v1beta2-configuration_types.go][^pr-19270]
+
+## Where the code checks the selector
+
+| Place | Code | What it does |
+|---|---|---|
+| Job reconciler | [`reconcileNamespaceSelector`, `pkg/controller/jobframework/reconciler.go:559`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L559), called from `ReconcileGenericJob` at [line 438](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L438) | Skips every job in a namespace that does not match, with or without a `queue-name` label. A Namespace that is not in the cache yet makes the reconcile return an error and retry (pr-16982). |
+| Job reconciler | `shouldIgnoreJobWithoutQueueName`, same file | With `manageJobsWithoutQueueName: true`, checks the selector again for a job without a `queue-name`. |
+| Suspend default (webhooks) | [`ApplyDefaultForSuspend`, `pkg/controller/jobframework/defaults.go:38`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L38) | Does not suspend a job in a namespace that does not match, so the job runs without Kueue (pr-19270, v0.21). Before, the webhook suspended it and nothing unsuspended it. |
+| `managedBy` default (webhooks) | [`ApplyDefaultForManagedBy`, `pkg/controller/jobframework/defaults.go:156`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L156) | Does not set `spec.managedBy: kueue.x-k8s.io/multikueue` for a job in a namespace that does not match (pr-19306, v0.21). |
+| LocalQueue and priority defaults | `ApplyDefaultLocalQueue`, `ApplyDefaultWorkloadPriorityClass`, same file | Do not add the default `queue-name` or priority class in a namespace that does not match (pr-13375). |
+| Suspend decision | [`WorkloadShouldBeSuspended`, `pkg/controller/jobframework/utils.go:128`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L128) | Returns `true` for any job with a `queue-name` (and no managed ancestor). It checks the selector only for jobs without a `queue-name`. The StatefulSet, Deployment, LeaderWorkerSet and DisaggregatedSet webhooks and reconcilers call it directly, so for them a queued object outside the selector is still handled (pr-19270 keeps this on purpose). |
+
+[^pr-19270][^pr-19306]
 
 ## Common operator patterns
 
@@ -104,7 +135,7 @@ A job is not managed by Kueue if:
 1. It has no `kueue.x-k8s.io/queue-name` label, AND
 2. `manageJobsWithoutQueueName` is `false` OR the namespace doesn't match the selector.
 
-The job starts immediately without any quota check. `ManagedJobsNamespaceSelectorAlwaysRespected` makes sure jobs in non-opted-in namespaces are never managed, even if someone labels them by hand. It was Alpha in 0.13 and Beta (on) in 0.15. It is **GA and locked on since v0.19.0** (#13021), so the reconciler always checks the selector[^pkg-features-kube_features.go][^CHANGELOG-CHANGELOG-0.19.md]. **Correction (2026-10-28)**: this paragraph said the gate has to be enabled.
+The job starts immediately without any quota check. A job with a `queue-name` label in a namespace that does not match is not managed either. `ManagedJobsNamespaceSelectorAlwaysRespected` made sure jobs in non-opted-in namespaces are never managed, even if someone labels them by hand. It was Alpha in 0.13 and Beta (on) in 0.15. It was **GA and locked on since v0.19.0** (#13021) and is removed in v0.21 (pr-17989), so the reconciler always checks the selector[^pkg-features-kube_features.go][^CHANGELOG-CHANGELOG-0.19.md]. **Correction (2026-10-28)**: this paragraph said the gate has to be enabled.
 
 ## The reconciler's Namespace read retries on a cache miss
 
@@ -116,7 +147,7 @@ To apply the selector, `ReconcileGenericJob` reads the job's Namespace from the 
 
 ## The `ManagedJobsNamespaceSelectorAlwaysRespected` gate is removed (pr-17989)
 
-The gate was GA and `LockToDefault` since v0.19 (#13021), and that PR already removed every `features.Enabled(...)` read, so the "disabled" row of the behaviour matrix above can no longer happen. The gate definition was deleted from main (v0.21) two releases later, following the normal feature-gate lifecycle; nothing in the code read it[^pr-17989]. In the matrix, read the **enabled** row as the only behaviour: with a selector set, jobs in non-matching namespaces are never managed, even when labeled.
+The gate was GA and `LockToDefault` since v0.19 (#13021), and that PR already removed every `features.Enabled(...)` read, so the "disabled" row of the behaviour matrix above can no longer happen. The gate definition was deleted from main (v0.21) two releases later, following the normal feature-gate lifecycle; nothing in the code read it[^pr-17989]. The behaviour matrix above shows the only behaviour that is left: with a selector set, jobs in non-matching namespaces are never managed, even when labeled.
 
 ## Inadmissible-Workload requeue retries Namespace lookup failures (pr-18592)
 
@@ -130,6 +161,7 @@ The worker that re-queues inadmissible Workloads reads each Workload's Namespace
 - [cluster-queue](cluster-queue.md)
 - [integrations](integrations.md)
 - [integration-plain-pod](integration-plain-pod.md)
+- [configuration-api](configuration-api.md) — where `manageJobsWithoutQueueName` and `managedJobsNamespaceSelector` sit in the Configuration.
 
 [^keps-3589-manage-jobs-selectively-kep.yaml]: [`keps/3589-manage-jobs-selectively/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/3589-manage-jobs-selectively/kep.yaml)
 [^keps-3589-manage-jobs-selectively-README.md]: [`keps/3589-manage-jobs-selectively/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/3589-manage-jobs-selectively/README.md)
@@ -142,3 +174,9 @@ The worker that re-queues inadmissible Workloads reads each Workload's Namespace
 [^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go)
 [^pr-17989]: [PR #17989](https://github.com/kubernetes-sigs/kueue/pull/17989)
 [^pr-18592]: [PR #18592](https://github.com/kubernetes-sigs/kueue/pull/18592)
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go#L135)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L55)
+[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go#L841)
+[^pkg-controller-jobframework-utils.go]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L157)
+[^pr-19270]: [PR #19270](https://github.com/kubernetes-sigs/kueue/pull/19270)
+[^pr-19306]: [PR #19306](https://github.com/kubernetes-sigs/kueue/pull/19306)

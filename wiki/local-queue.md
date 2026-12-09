@@ -41,7 +41,19 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20113
   - id: pr-20118
     resource: https://github.com/kubernetes-sigs/kueue/pull/20118
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: apis-kueue-v1beta2-localqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go
+  - id: pkg-controller-core-localqueue_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go
+  - id: pkg-cache-queue-manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go
+  - id: pr-13885
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13885
+  - id: pr-7449
+    resource: https://github.com/kubernetes-sigs/kueue/pull/7449
+  - id: pr-7793
+    resource: https://github.com/kubernetes-sigs/kueue/pull/7793
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
 ---
 
 # LocalQueue
@@ -54,13 +66,51 @@ This also means a single CQ can be reached from many namespaces (one LQ per name
 
 ## Defaulting and the `kueue.x-k8s.io/queue-name` label
 
-Jobs opt into Kueue by carrying `kueue.x-k8s.io/queue-name: <local-queue-name>`. If the label is absent, integration controllers ignore the job — it runs normally, outside any Kueue gating. This opt-in design is intentional: non-participating jobs on the cluster keep working.
+Jobs opt into Kueue by carrying `kueue.x-k8s.io/queue-name: <local-queue-name>`. If the label is absent and `manageJobsWithoutQueueName` is `false` (the default), integration controllers ignore the job. The job then runs outside Kueue. This opt-in design is intentional: non-participating jobs on the cluster keep working. With `manageJobsWithoutQueueName: true`, Kueue suspends such jobs in the namespaces that `managedJobsNamespaceSelector` selects. They do not start until they get a queue name and are admitted (see [manage-jobs-selectively](manage-jobs-selectively.md)).
 
-KEP-2936 ([feature-gates](feature-gates.md) `LocalQueueDefaulting`) added a per-namespace default LocalQueue so that jobs without the label can still be gated ([PR #3652](https://github.com/kubernetes-sigs/kueue/pull/3652), [issue #9633](https://github.com/kubernetes-sigs/kueue/issues/9633)). When a LocalQueue named `default` exists in the namespace, jobs without the label get admitted through it.
+KEP-2936 added a default LocalQueue for each namespace, so that jobs without the label still go through Kueue ([PR #3652](https://github.com/kubernetes-sigs/kueue/pull/3652), [issue #9633](https://github.com/kubernetes-sigs/kueue/issues/9633)). When a LocalQueue named `default` exists in the namespace, the job webhook adds `kueue.x-k8s.io/queue-name: default`. The `LocalQueueDefaulting` gate went GA in v0.17 and is now removed. See [local-queue-defaulting](local-queue-defaulting.md).
 
-## Status: summary of the CQ
+## Field reference (v1beta2)
 
-Recent versions added per-LQ status fields that mirror the CQ (pending/admitted counts, usage, fair-share weight) so tenants can query their own LQ without needing RBAC on the cluster-scoped CQ ([PR #10145](https://github.com/kubernetes-sigs/kueue/pull/10145)). Before this, observability was limited for non-admins.
+The Go type is `LocalQueue` in `apis/kueue/v1beta2/localqueue_types.go`[^apis-kueue-v1beta2-localqueue_types.go]. The object is namespaced, has the short names `queue`, `queues` and `lq`, and has a `status` subresource. No webhook validates it, and it has no finalizer.
+
+### Spec
+
+| Field | Default | Meaning |
+| :--- | :--- | :--- |
+| [`clusterQueue`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go#L37) | none | The name of the backing ClusterQueue. A CEL rule makes it immutable. |
+| [`stopPolicy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go#L51) | `None` | `None`, `Hold` or `HoldAndDrain`. `Hold` stops new quota reservations, and admitted Workloads run to completion. `HoldAndDrain` also evicts admitted Workloads with reason `LocalQueueStopped`. |
+| [`fairSharing.weight`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go#L57) | `1` | The weight for [admission-fair-sharing](admission-fair-sharing.md). |
+
+### Status
+
+| Field | Meaning |
+| :--- | :--- |
+| `conditions` | At most 16. The type is `Active`. See the reasons below. |
+| `pendingWorkloads` | Workloads of this LocalQueue that are not admitted. |
+| `reservingWorkloads`, `admittedWorkloads` | Workloads with a quota reservation, and admitted Workloads, that did not finish. |
+| `flavorsReservation`, `flavorsUsage` | The reserved and the used quota of this LocalQueue, for each flavor and resource (`total` only). |
+| `fairSharing.weightedShare` | A share value in the same format as on the ClusterQueue. |
+| `fairSharing.admissionFairSharingStatus` | `consumedResources` (usage with decay) and `lastUpdate`. Kueue writes it when Admission Fair Sharing is on. |
+
+These fields let tenants see their usage without RBAC on the cluster-scoped ClusterQueue ([PR #10145](https://github.com/kubernetes-sigs/kueue/pull/10145)). v1beta2 dropped the old `status.flavors` list (pr-7449) and added `LocalQueueFairSharingStatus` (pr-7793)[^pr-7449][^pr-7793]. The unused type `TopologyInfo` in the same file is left over from `status.flavors`.
+
+`kubectl get lq` shows `ClusterQueue`, `Pending Workloads` and `Admitted Workloads`. With `-o wide`, it also shows `Active` and `Reason`.
+
+### Active condition reasons
+
+The LocalQueue reconciler sets the condition[^pkg-controller-core-localqueue_controller.go] ([`localqueue_controller.go:175`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go#L175)):
+
+| Status | Reason | Cause |
+| :--- | :--- | :--- |
+| `True` | `Ready` | The ClusterQueue exists and is active. |
+| `False` | `Stopped` | `stopPolicy` is not `None`. |
+| `False` | `ClusterQueueDoesNotExist` | The reconciler cannot find the ClusterQueue object. |
+| `False` | `ClusterQueueIsInactive` | The `Active` condition of the ClusterQueue is not `True`. |
+
+A LocalQueue whose `stopPolicy` is not `None` is not in the queue manager. The `Create` and `Update` event handlers add it only when the policy is `None`, and remove it when the policy changes away from `None` ([`localqueue_controller.go:252`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go#L252), [`localqueue_controller.go:300`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go#L300)). The scheduler cache keeps it.
+
+The namespace of the LocalQueue must match the `namespaceSelector` of the ClusterQueue. Otherwise the Workloads of the LocalQueue are not admitted.
 
 ## Visibility
 
@@ -92,7 +142,9 @@ metadata:
 
 ## Moving a LocalQueue to another ClusterQueue
 
-Retargeting a LocalQueue's `spec.clusterQueue` used to leave the **previous** ClusterQueue counting the moved Workloads as pending. The inflight cleanup now happens inside `Manager.RequeueWorkload`, before `info.Update` clears the source ClusterQueue, which fixes both the retarget path and the `requeueAndUpdate` path ([PR #13885](https://github.com/kubernetes-sigs/kueue/pull/13885)). See [scheduler-internals: Popped heads must survive a snapshot failure](scheduler-internals.md#popped-heads-must-survive-a-snapshot-failure).
+The API rejects a change of `spec.clusterQueue` (CEL rule `self == oldSelf`). To move tenants to another ClusterQueue, delete the LocalQueue and create it again with the new `spec.clusterQueue`. The queue manager also handles a ClusterQueue change in `Manager.UpdateLocalQueue`[^pkg-cache-queue-manager.go] ([`manager.go:628`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L628)).
+
+A LocalQueue move used to leave the **previous** ClusterQueue counting the moved Workloads as pending. The inflight cleanup now happens inside `Manager.RequeueWorkload`, before `info.Update` clears the source ClusterQueue, which fixes both the move and the `requeueAndUpdate` path ([PR #13885](https://github.com/kubernetes-sigs/kueue/pull/13885))[^pr-13885]. See [scheduler-internals: Popped heads must survive a snapshot failure](scheduler-internals.md#popped-heads-must-survive-a-snapshot-failure).
 
 ## LocalQueue identity is `namespace/name`
 
@@ -114,7 +166,7 @@ With [admission-fair-sharing](admission-fair-sharing.md), pending Workloads in a
 
 Other AFS accounting fixes that show up in LocalQueue `status.fairSharing` (`admissionFairSharingStatus.consumedResources`): sub-milli CPU/GPU contributions are no longer truncated to 0 (pr-13621), and Workloads admitted via AdmissionChecks no longer keep their entry penalty forever (pr-12786). Both can change observed ordering after an upgrade ([admission-fair-sharing: Sub-milli usage is no longer truncated (pr-13621)](admission-fair-sharing.md#sub-milli-usage-is-no-longer-truncated-pr-13621)).
 
-## Metrics lifecycle across stop and delete (v0.21 main)
+## Metrics lifecycle across stop and delete (v0.21.0)
 
 - **Stop keeps counters, delete clears everything.** Stopping a LocalQueue (`stopPolicy: Hold`/`HoldAndDrain`) used to call `ClearLocalQueueMetrics()`, wiping cumulative counters (`kueue_local_queue_admitted_workloads_total`, `finished_workloads_total`, `evicted_workloads_total`) and histograms, and a later `kubectl delete` returned early from `Manager.DeleteLocalQueue()` (the queue was already out of the manager map), leaking counters recorded while stopped. `clearLQMetrics()` now calls `ClearLocalQueueGaugeMetrics()` (gauge scope only), and `LocalQueueReconciler.Delete()` explicitly calls `ClearLocalQueueMetrics()`[^pr-17968].
 - **Deleted queues are not resurrected.** Records for a Workload (e.g. `kueue_local_queue_evicted_workloads_total`) were checked against the scheduler cache, lock released, then recorded; nine call sites in `Evict` checked before the status write and recorded after, so a record after the clear recreated the series. They now go through `Cache.RecordLocalQueueMetricsForWorkload`, which checks the LocalQueue and `localQueueSelector` and records under one read lock; deletion clears under the write lock[^pr-18325] (fixes [issue #18322](https://github.com/kubernetes-sigs/kueue/issues/18322)).
@@ -129,6 +181,7 @@ LocalQueue `status.pendingWorkloads` and `kueue_local_queue_pending_workloads` c
 
 - [cluster-queue](cluster-queue.md) — the quota pool the LQ points to.
 - [workload](workload.md) — what gets created when an LQ-bound job is submitted.
+- [local-queue-defaulting](local-queue-defaulting.md) — the `default` LocalQueue.
 - [feature-gates](feature-gates.md) — `LocalQueueDefaulting` lifecycle.
 - [visibility-api](visibility-api.md) — how tenants query pending workloads.
 - [admission-fair-sharing](admission-fair-sharing.md) — LocalQueue usage-based ordering.
@@ -141,3 +194,9 @@ LocalQueue `status.pendingWorkloads` and `kueue_local_queue_pending_workloads` c
 [^pr-18608]: [PR #18608](https://github.com/kubernetes-sigs/kueue/pull/18608)
 [^pr-18295]: [PR #18295](https://github.com/kubernetes-sigs/kueue/pull/18295)
 [^pr-18806]: [PR #18806](https://github.com/kubernetes-sigs/kueue/pull/18806)
+[^apis-kueue-v1beta2-localqueue_types.go]: [`apis/kueue/v1beta2/localqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go)
+[^pkg-controller-core-localqueue_controller.go]: [`pkg/controller/core/localqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go)
+[^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go)
+[^pr-13885]: [PR #13885](https://github.com/kubernetes-sigs/kueue/pull/13885)
+[^pr-7449]: [PR #7449](https://github.com/kubernetes-sigs/kueue/pull/7449)
+[^pr-7793]: [PR #7793](https://github.com/kubernetes-sigs/kueue/pull/7793)

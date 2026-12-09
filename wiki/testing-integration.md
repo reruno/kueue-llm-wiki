@@ -5,7 +5,7 @@ description: "Integration tests run Kueue's controllers and webhooks against a c
 tags: [developer-workflow]
 sources:
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
   - id: test-integration
     resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/test/integration
   - id: test-util-constants.go
@@ -36,7 +36,7 @@ sources:
   - id: pr-16723
     resource: https://github.com/kubernetes-sigs/kueue/pull/16723
   - id: test-integration-framework-framework.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/test/integration/framework/framework.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/framework/framework.go
   - id: test-util-behavioral
     resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/test/util/behavioral
   - id: pr-17282
@@ -71,7 +71,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18308
   - id: pr-16481
     resource: https://github.com/kubernetes-sigs/kueue/pull/16481
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-18069
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18069
+  - id: test-integration-multikueue-suite_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/multikueue/suite_test.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
 ---
 
 # Integration tests
@@ -98,29 +102,26 @@ Under `test/integration/`:
 
 ```
 test/integration/
-├── framework/              # shared suite bootstrap
+├── framework/                 # Framework: envtest bootstrap, manager start/stop, log checks
 ├── singlecluster/
 │   ├── controller/
+│   │   ├── admissionchecks/   concurrentadmission/  core/  dra/
+│   │   ├── dynamicquotaorchestrator/  failover/  failurerecovery/
+│   │   └── jobframework/  jobs/
 │   ├── importer/
 │   ├── kueuectl/
-│   ├── scheduler/
-│   │   ├── delayedadmission/
-│   │   ├── excluderesources/
-│   │   ├── fairsharing/     # e.g. fair_sharing_test.go — see [[issue-9952]]
-│   │   ├── inadmissible/
-│   │   ├── podsready/
-│   │   ├── resourcetransformations/
-│   │   ├── preemption_test.go
-│   │   ├── scheduler_test.go
-│   │   └── workload_controller_test.go
+│   ├── scheduler/             # scheduler_test.go, preemption_test.go, ...
+│   │   ├── configurablepreemptions/  delayedadmission/  excluderesources/
+│   │   ├── fairsharing/       inadmissible/  podsready/
+│   │   └── quotacheckstrategy/  resourcetransformations/  was/
 │   ├── tas/
-│   └── webhook/
-└── multikueue/
-    ├── scheduler/           # scheduler_test.go — see [[issue-9954]]
-    └── ...
+│   └── webhook/               # core/, jobs/
+└── multikueue/                # one manager and two worker envtests
+    ├── scheduler/
+    └── tas/
 ```
 
-`INTEGRATION_TARGET` (default `./test/integration/singlecluster/...`) selects which subtree runs. `INTEGRATION_TARGET_MULTIKUEUE` (default `./test/integration/multikueue/...`) is used by `make test-multikueue-integration`.
+`INTEGRATION_TARGET` (default `./test/integration/singlecluster/...`) selects which subtree runs. When `INTEGRATION_TOTAL_SHARDS` is set, `hack/testing/shard-integration-tests.sh` computes `INTEGRATION_TARGET` for the shard `INTEGRATION_SHARD_INDEX`, and only the shard that contains the kueuectl suite builds `kubectl-kueue`[^hack-make-test.mk]. `INTEGRATION_TARGET_MULTIKUEUE` (default `./test/integration/multikueue/...`) is used by `make test-multikueue-integration`.
 
 ## CI variants
 
@@ -131,7 +132,7 @@ Four flavors exist in `hack/make/test.mk`. They differ only by label filter:
 | `make test-integration` | (none) | Full singlecluster suite. |
 | `make test-integration-baseline` | `!slow && !redundant` | What pre-submit blocks on. Same assertions as `main`, with slow/redundant specs excluded. Runs on release branches too, e.g. `pull-kueue-test-integration-baseline-release-0-16` ([issue #9952](https://github.com/kubernetes-sigs/kueue/issues/9952)). |
 | `make test-integration-extended` | `slow \|\| redundant` | Catches specs marked `slow` or `redundant` that `baseline` skips. |
-| `make test-multikueue-integration` | (none) | Two envtest instances — one acting as the MultiKueue manager, one as a worker. Has its own CI jobs `pull-kueue-test-integration-multikueue-main` (presubmit) and `periodic-kueue-test-integration-multikueue-main` (periodic) ([issue #9954](https://github.com/kubernetes-sigs/kueue/issues/9954)). |
+| `make test-multikueue-integration` | (none) | Three envtest instances: one MultiKueue manager and two workers (`managerTestCluster`, `worker1TestCluster`, `worker2TestCluster` in `test/integration/multikueue/suite_test.go`)[^test-integration-multikueue-suite_test.go]. Has its own CI jobs `pull-kueue-test-integration-multikueue-main` (presubmit) and `periodic-kueue-test-integration-multikueue-main` (periodic) ([issue #9954](https://github.com/kubernetes-sigs/kueue/issues/9954)). |
 
 There is no separate `feature-gates` integration variant in `hack/make/test.mk` — feature-gate combinations are exercised by enabling them inside specific specs rather than by a dedicated target.
 
@@ -153,7 +154,7 @@ INTEGRATION_FILTERS="--label-filter=area:core && !slow" make test-integration
 # Focus on a spec description
 GINKGO_ARGS="--focus=Scheduler" make test-integration
 
-# Parallelism (default 4; multikueue default 3)
+# Parallelism (default 5; multikueue default 3)
 INTEGRATION_NPROCS=1 make test-integration
 INTEGRATION_NPROCS_MULTIKUEUE=1 make test-multikueue-integration
 
@@ -223,11 +224,29 @@ var _ = ginkgo.Describe("Kueuectl Resume", ginkgo.Ordered, ginkgo.ContinueOnFail
 - **Assertion helpers from `test/util/behavioral`** (package `behavioral`): `behavioral.ExpectAdmittedWorkloadsTotalMetric`, `behavioral.ExpectWorkloadToFinish`, `behavioral.ExpectWorkloadsToBePending`, `behavioral.ExpectObjectToBeDeleted`, etc. They wrap `Eventually` with the right timeout and interval. Helpers that **simulate** kubelet or controller behaviour (valid only in envtest) live in `test/util/behavioral/integration`[^pr-16781][^pr-16791]. **Correction (2026-10-21)**: earlier text cited `test/util/util.go` and a `util.` prefix, which no longer exist after the helper reorganization.
 - **Never `time.Sleep`.** Use `gomega.Eventually(..., behavioral.Timeout, behavioral.Interval).Should(...)` or `gomega.Consistently(...)`.
 - **Do not call `Reconcile` directly**; let event handlers trigger the work. Retry only transient errors such as conflicts inside `Eventually`, and clean up so the spec can run in a loop[^pr-16723].
+- **Label your spec**. `ginkgo.It("...", ginkgo.Label("feature:fairsharing"), func(){})` lets baseline/extended pickups work.
+
+### The suite framework
+
+Each suite starts its control plane with `framework.Framework` (`test/integration/framework/framework.go`)[^test-integration-framework-framework.go]:
+
+| Item | What it does |
+|---|---|
+| `DepCRDs`, `DepCRDPaths` | CRDs of other projects (JobSet, Kubeflow, KubeRay, ...) that envtest installs together with the Kueue CRDs from `config/components/crd/_output` (built by `make compile-crd-manifests`). |
+| `WebhookPath` | The webhook manifests that envtest installs and serves. |
+| `APIServerFeatureGates`, `APIServerRuntimeConfig`, `APIServerAdmissionPlugins` | Extra `kube-apiserver` flags, for example a Kubernetes feature gate for DRA. |
+| `Init()` | Starts envtest and returns the `rest.Config`. It retries up to 3 times on a transient start error (connection reset or refused, EOF, timeout) and logs the tail of the `kube-apiserver` stderr on a failed start. |
+| `SetupClient(cfg)` | Returns the context and a `client.WithWatch` with the Kueue and dependency schemes. |
+| `StartManager(ctx, cfg, setup, opts...)` | Starts a controller-runtime manager and calls the suite's `ManagerSetup` function, which registers indexes, caches, controllers, webhooks and the scheduler. `WithNewClient` and `WithNewCache` change the manager options. |
+| `StartManagerForSpec(...)` | Registers `StopManager` with `DeferCleanup`, then calls `StartManager`. Use it in `BeforeEach`. |
+| `StopManager(ctx)` | Cancels the manager and waits until it stops. |
+| `Teardown()` | Stops envtest and checks the observed logs (see the next section). |
+
+`API_LOG_LEVEL` (from `INTEGRATION_API_LOG_LEVEL`) above 0 sends the `kube-apiserver` logs to the Ginkgo output at that verbosity.
 
 ### Suite teardown fails on Error-level write-conflict logs
 
 `Framework.Teardown()` stops envtest and then calls `verifyLogs(f.ObservedLogs)` (`test/integration/framework/framework.go`). It filters observed zap entries at `Error` level or above with `behavioral.IsLoggedEntryAConcurrentModification` and expects **none**. A controller that logs an optimistic-concurrency conflict at Error therefore fails the whole suite, which enforces the logging policy rule that handled `Conflict`s are diagnostics, not errors (see [code-quality: 7. Logging policy and verbosity](code-quality.md#7-logging-policy-and-verbosity)). The helper did an unchecked `.(string)` on the entry's `"error"` context value, so an Error entry whose `error` field was not a string (for example `zap.Bool("error", true)`) **panicked** the teardown. It now uses a checked assertion (`errLog, ok := ...(string); return ok && utillogging.IsWriteConflictError(errLog)`), and missing, nil or non-string values return false[^pr-16793] (fixes [issue #16789](https://github.com/kubernetes-sigs/kueue/issues/16789); cherry-picked to release-0.19/0.20).
-- **Label your spec**. `ginkgo.It("...", ginkgo.Label("feature:fairsharing"), func(){})` lets baseline/extended pickups work.
 
 ### Timeout constants
 
@@ -270,7 +289,7 @@ The [issue #9952](https://github.com/kubernetes-sigs/kueue/issues/9952) Prow log
 
 ### Parallel-spec state bleed
 
-With `INTEGRATION_NPROCS=4`, specs run in parallel within a suite. Cluster-scoped objects (ClusterQueue, Cohort, ResourceFlavor) need unique names per spec (use a `ginkgo.NodeName`-derived suffix or `rand.String(...)`), and namespaces need to be created per spec. The builders in `pkg/util/testing` handle this if you use them consistently.
+With `INTEGRATION_NPROCS=5` (the default since [PR #18069](https://github.com/kubernetes-sigs/kueue/pull/18069); it was 4), specs run in parallel within a suite[^pr-18069]. Cluster-scoped objects (ClusterQueue, Cohort, ResourceFlavor) need unique names per spec (use a `ginkgo.NodeName`-derived suffix or `rand.String(...)`), and namespaces need to be created per spec. The builders in `pkg/util/testing` handle this if you use them consistently.
 
 ### A sleep standing in for "the controller has seen it"
 
@@ -321,3 +340,7 @@ sudo apt install stress
 [^pr-16791]: [PR #16791](https://github.com/kubernetes-sigs/kueue/pull/16791)
 [^pr-16793]: [PR #16793](https://github.com/kubernetes-sigs/kueue/pull/16793)
 [^pr-17282]: [PR #17282](https://github.com/kubernetes-sigs/kueue/pull/17282)
+[^pr-18069]: [PR #18069](https://github.com/kubernetes-sigs/kueue/pull/18069)
+[^test-integration-multikueue-suite_test.go]: [`test/integration/multikueue/suite_test.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/multikueue/suite_test.go#L122-L124)
+[^test-integration-framework-framework.go]: [`test/integration/framework/framework.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/framework/framework.go#L87-L103)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk#L37-L57)

@@ -33,33 +33,80 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19940
   - id: issue-19939
     resource: https://github.com/kubernetes-sigs/kueue/issues/19939
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: apis-kueue-v1beta2-admissioncheck_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/admissioncheck_types.go
+  - id: pkg-cache-scheduler-clusterqueue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go
+  - id: apis-kueue-v1beta2-provisioningrequestconfig_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/provisioningrequestconfig_types.go
+  - id: apis-kueue-v1beta2-multikueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/multikueue_types.go
+  - id: apis-kueue-v1alpha1-capacitybufferconfig_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/capacitybufferconfig_types.go
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
+  - id: pkg-workload-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
+  - id: pkg-controller-core-workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
 ---
 
 # AdmissionCheck
 
 ## Shape
 
-`AdmissionCheck` is a cluster-scoped CRD identifying a controller that will supply Ready status per Workload. Key fields:
+`AdmissionCheck` is a cluster-scoped object. It names a controller that sets a check state on each Workload. The spec has two fields ([`apis/kueue/v1beta2/admissioncheck_types.go:48`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/admissioncheck_types.go#L48)):
 
-- `spec.controllerName` — the unique name the owning controller filters on.
-- `spec.parameters` — a ref to a controller-specific config object (e.g. `ProvisioningRequestConfig`).
+- `spec.controllerName`: the name that the owning controller filters on.
+- `spec.parameters`: an optional reference (`apiGroup`, `kind`, `name`) to a configuration object of the controller, for example a `ProvisioningRequestConfig`.
 
-A [cluster-queue](cluster-queue.md)'s `spec.admissionChecksStrategy.admissionChecks[]` references AdmissionChecks by `name`; an optional `onFlavors` list applies a check only to specific ResourceFlavors (v1beta1's plain `spec.admissionChecks` list was removed in v1beta2), so a CQ can gate an `h100` flavor on a ProvisioningRequest while leaving `cpu-on-demand` ungated.
+The controller sets the `Active` condition on the AdmissionCheck. The scheduler cache reads it. A ClusterQueue that refers to an AdmissionCheck that is not active is inactive, with reason `AdmissionCheckInactive`[^apis-kueue-v1beta2-admissioncheck_types.go][^pkg-cache-scheduler-clusterqueue.go].
 
-## Built-in check types
+A [cluster-queue](cluster-queue.md) refers to AdmissionChecks by `name` in `spec.admissionChecksStrategy.admissionChecks[]`. An optional `onFlavors` list applies a check only to some ResourceFlavors. v1beta2 removed the plain `spec.admissionChecks` list of v1beta1. So a ClusterQueue can gate an `h100` flavor on a ProvisioningRequest and leave `cpu-on-demand` ungated.
 
-- **ProvisioningRequest** — the canonical check. Kueue creates a `ProvisioningRequest` (Cluster Autoscaler API); when `Provisioned=True`, the check passes. Used to gate admission on node availability (e.g. GPU-class nodes). See [provisioning-request](provisioning-request.md) for the controller, `ProvisioningRequestConfig`, DWS mode, and tolerations flow-through.
-- **MultiKueue** — the check that dispatches a Workload to a worker cluster. See [multikueue](multikueue.md).
+## Built-in check controllers
+
+| Check | `controllerName` | Package | Stage |
+| :--- | :--- | :--- | :--- |
+| ProvisioningRequest | `kueue.x-k8s.io/provisioning-request` | `pkg/controller/admissionchecks/provisioning` | Kueue creates a `ProvisioningRequest` (Cluster Autoscaler API). When it is `Provisioned=True`, the check is `Ready`. See [provisioning-request](provisioning-request.md). |
+| MultiKueue | `kueue.x-k8s.io/multikueue` | `pkg/controller/admissionchecks/multikueue` | Dispatches the Workload to a worker cluster. See [multikueue](multikueue.md). |
+| CapacityBuffer | `kueue.x-k8s.io/capacity-buffer` | `pkg/controller/admissionchecks/capacitybuffer` | Alpha, gate `CapacityBufferACC` (off, since 0.21). Uses autoscaler CapacityBuffers to make sure that the cluster has capacity before admission (KEP-5133). |
+
+[^apis-kueue-v1beta2-provisioningrequestconfig_types.go][^apis-kueue-v1beta2-multikueue_types.go][^apis-kueue-v1alpha1-capacitybufferconfig_types.go][^pkg-features-kube_features.go]
+
+External controllers can implement their own checks with their own `controllerName`.
+
+## Lifecycle of a check state
+
+1. **Add the states.** `reconcileSyncAdmissionChecks` in the Workload controller ([`pkg/controller/core/workload_controller.go:1340`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1340)) adds a `Pending` state for each check that applies. `workload.AdmissionChecksForWorkload` decides which checks apply. Before the quota reservation, only the checks that apply to all flavors of the ClusterQueue apply. After the reservation, a check applies when its `onFlavors` intersect the assigned flavors[^pkg-workload-workload.go].
+2. **Set the state.** The controller of the check sets the state.
+3. **Admit.** When the Workload holds a quota reservation, is not evicted, and all its checks are `Ready`, the Workload controller sets `Admitted=True` with `workload.SyncAdmittedCondition`. If all checks are already `Ready` when the scheduler reserves quota, the scheduler sets `Admitted` in the same write.
+4. **Evict or deactivate.** `reconcileCheckBasedEviction` ([line 1292](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1292)) handles `Retry` and `Rejected`. See below.
+
+Each state in `status.admissionChecks[]` has these fields ([`apis/kueue/v1beta2/workload_types.go:897`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L897)):
+
+| Field | Meaning |
+| :--- | :--- |
+| `name` | The AdmissionCheck name. |
+| `state` | `Pending`, `Ready`, `Retry` or `Rejected`. |
+| `lastTransitionTime`, `message` | The last change and its message. |
+| `requeueAfterSeconds` | For `Retry`: the delay after `lastTransitionTime` before Kueue requeues the Workload. If it is nil, Kueue requeues at once. |
+| `retryCount` | Kueue increments it when it resets a `Retry` state to `Pending` after the eviction (`workload.ResetChecksOnEviction`). |
+| `podSetUpdates` | Labels, annotations, tolerations and node selectors for each PodSet (see below). At most 18 entries. |
 
 ## Check results and retry
 
-Each check writes to `status.admissionChecks[].state` as one of:
+The states have these effects:
 
-- `Pending` — not yet evaluated.
-- `Ready` — check passed. If all checks are Ready, Workload is `Admitted`.
-- `Retry` — check cannot pass right now; evict the Workload and requeue. Was motivated by "ProvisioningRequest can fail; try again in a different flavor" ([issue #10660](https://github.com/kubernetes-sigs/kueue/issues/10660) — interaction of Retry with PodsReadyTimeout is tricky). Improving the surfaced reason for Retry was tracked in [issue #10618](https://github.com/kubernetes-sigs/kueue/issues/10618).
-- `Rejected` — terminal. Workload is deactivated.
+- `Pending`: the check did not decide yet.
+- `Ready`: the check passed. If all checks are `Ready`, the Workload becomes `Admitted`.
+- `Retry`: the check cannot pass now. The Workload controller evicts the Workload with `Evicted` reason `AdmissionCheck`. Kueue releases the quota, resets the checks to `Pending`, and requeues the Workload after the backoff. An eviction by an AdmissionCheck also sets the queue-order timestamp to the eviction time ([queueing-strategy](queueing-strategy.md)). This state came from "ProvisioningRequest can fail; try again in a different flavor" ([issue #10660](https://github.com/kubernetes-sigs/kueue/issues/10660); the interaction of Retry with `PodsReadyTimeout` is hard). [Issue #10618](https://github.com/kubernetes-sigs/kueue/issues/10618) tracked a better reason for Retry.
+- `Rejected`: terminal. The Workload controller sets the `DeactivationTarget` condition with reason `AdmissionCheck` and records an `AdmissionCheckRejected` event. Then Kueue deactivates the Workload.
+
+The scheduler does not nominate a Workload that has a `Retry` or `Rejected` check. It requeues it with the `QuotaReserved` reason `PendingEvaluation` ([scheduler-internals: Phase 3](scheduler-internals.md#phase-3-nominate-flavor-assignment-and-preemption-targets)).
+
+The Workload controller does not process the checks of a Concurrent Admission Parent. The Parent copies the checks of its admitted Variant ([concurrent-admission](concurrent-admission.md))[^pkg-controller-core-workload_controller.go].
 
 ## Check-applied updates
 
@@ -126,3 +173,11 @@ Job start and the TAS node controller apply only the **first** `podSetUpdates` e
 [^pr-18116]: [PR #18116](https://github.com/kubernetes-sigs/kueue/pull/18116)
 [^pr-18021]: [PR #18021](https://github.com/kubernetes-sigs/kueue/pull/18021)
 [^issue-17899]: [issue #17899](https://github.com/kubernetes-sigs/kueue/issues/17899)
+[^apis-kueue-v1beta2-admissioncheck_types.go]: [`apis/kueue/v1beta2/admissioncheck_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/admissioncheck_types.go)
+[^pkg-cache-scheduler-clusterqueue.go]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go)
+[^apis-kueue-v1beta2-provisioningrequestconfig_types.go]: [`apis/kueue/v1beta2/provisioningrequestconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/provisioningrequestconfig_types.go)
+[^apis-kueue-v1beta2-multikueue_types.go]: [`apis/kueue/v1beta2/multikueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/multikueue_types.go)
+[^apis-kueue-v1alpha1-capacitybufferconfig_types.go]: [`apis/kueue/v1alpha1/capacitybufferconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/capacitybufferconfig_types.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)

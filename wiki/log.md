@@ -4,6 +4,28 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Cross-check against DeepWiki and the code
+
+Helper agents compared each page with the matching DeepWiki page and checked each difference in the Kueue code at `272f3f31d96bb09592f285fb2b36d5b6f29e3fb5`. The code decided each case. No DeepWiki text was copied: DeepWiki served only as a checklist of topics and claims.
+
+- **New pages** (topics that DeepWiki covers and the wiki did not): `configuration-api.md`, `labels-and-annotations.md`, `controller-manager.md`, `workload-lifecycle.md`, `pod-group.md`, `workload-aware-scheduling.md`, `experimental-tools.md`, `build-system.md`, `deployment.md`, `kep-index.md`.
+- **Code maps**: most pages now have tables of the key types and functions, with `file#L` links at the fixed commit. 15 pages have a Mermaid diagram of a flow or a state machine.
+- **Field tables**: `cluster-queue.md`, `local-queue.md`, `cohort.md`, `resource-flavor.md` and `workload.md` list the v1beta2 spec, status and validation rules. `metrics.md` lists all 75 metrics. `feature-gates.md` lists all 145 gates with their stage and dependencies.
+- **Wrong or stale facts that were fixed** (examples):
+  - The priority boost is the `spec.priorityBoost` field since PR #19177. Kueue ignores the annotation.
+  - The `preemption.md` description had `borrowWithinCohort` reversed. A preempted Workload gets `Requeued=True` at once, not after a backoff.
+  - The Dominant Resource Share formula in `fair-sharing.md` was wrong.
+  - TrainJob is Beta, not Alpha. Kueue has no Argo Workflows integration code. The JobSet Pod count uses `min(parallelism, completions)`.
+  - `KueueDRAIntegrationConsumableCapacity` is Beta in v0.21. `MultiKueueManagerQuotaAutomation`, `LocalQueueDefaulting` and `ManagedJobsNamespaceSelectorAlwaysRespected` are removed.
+  - The cache dump is a log dump on `SIGUSR2`, not an HTTP endpoint. The job reconciler sets `Finished`, not the Workload controller.
+  - The simulator section of `topology-aware-scheduling.md` is now a short summary that links to `workload-aware-scheduling.md`.
+  - Many "main only" notes are now "shipped in v0.21.0".
+- **Moved content**: the pod group logic moved from `integration-plain-pod.md` to `pod-group.md`. Stub headings keep the old anchors.
+- **DeepWiki errors found**: about 70 claims, for example a v1beta1 API that is no longer served, wrong framework names, wrong function and file names, wrong defaults (Visibility port, client `qps`), and a heap order that uses DRS.
+- `glossary.md`: about 35 new terms and 10 corrected entries.
+- `index.md`: the new pages, and new descriptions for plain Pods, Argo, TrainJob, DRA and priority boost.
+- **Possible Kueue issue (not a wiki fact)**: the failure-recovery Node trigger needs the `spec.nodeName` Pod index, but only the TAS setup registers it (`cmd/kueue/app/server.go`). See `failure-recovery.md`.
+
 ### Ingest of data-collection 183457496666e892aa8ecf14f3094299cb201a26
 
 - **Sources used**: `raw/github/pr-20214.md`, `raw/github/issue-18107.md`, `raw/github/pr-20451.md`, `raw/github/issue-20446.md`, `raw/github/pr-18397.md` (already in the wiki, no change), `raw/github/pr-20857.md` (cherry-pick link).

@@ -116,7 +116,25 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/queue/cluster_queue.go
   - id: pr-20113
     resource: https://github.com/kubernetes-sigs/kueue/pull/20113
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-17195
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17195
+  - id: pr-19384
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19384
+  - id: pkg-cache-scheduler-cache.go-272f3f31
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go
+  - id: pkg-cache-scheduler-clusterqueue.go-272f3f31
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go
+  - id: pkg-cache-queue-manager.go-272f3f31
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go
+  - id: pkg-cache-queue-cluster_queue.go-272f3f31
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go
+  - id: pkg-cache-queue-inadmissible_workloads.go-272f3f31
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/inadmissible_workloads.go
+  - id: pkg-controller-core-workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
+  - id: pkg-debugger-debugger.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/debugger/debugger.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
 ---
 
 # Cache Architecture
@@ -130,13 +148,30 @@ Kueue has two distinct caches:
 | **Scheduler cache** | `pkg/cache/scheduler` | Tracks admitted workloads and quota usage per ClusterQueue/Cohort |
 | **Queue manager** | `pkg/cache/queue` | Tracks pending workloads and their queue assignments |
 
-Both are in-memory; they are populated by controller-runtime informers watching Kubernetes objects and kept consistent through reconcile events.[^pkg-cache-scheduler]
+Both are in memory. The event handlers of the core controllers fill them from the controller-runtime informers, before the request goes into the work queue. `Reconcile` does not fill them[^pkg-cache-scheduler][^pkg-controller-core-workload_controller.go]. `cmd/kueue/app/server.go` creates the cache first and gives it to the queue manager as its `StatusChecker` ([controller-manager: Caches and queues](controller-manager.md#caches-and-queues)).
+
+The Workload reconciler routes each Workload by its status ([workload-lifecycle: Event handlers](workload-lifecycle.md#event-handlers-keep-the-cache-and-the-queues-current)):
+
+- A pending, admissible Workload goes to the queue manager.
+- A Workload with a quota reservation goes to the scheduler cache.
+- A finished or inactive Workload leaves both. The queue manager keeps only its key in a finished set.
 
 ## Scheduler cache
 
-The `Cache` struct (in `pkg/cache/scheduler`) maintains the current "admitted" state:
-- Per-ClusterQueue: nominal quota, usage (reserved + admitted), flavor assignments, admission check states.
-- Per-Cohort: aggregated usage across member ClusterQueues, borrowable capacity.
+The `Cache` struct ([`pkg/cache/scheduler/cache.go:163`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go#L163)) holds the state of Workloads with a quota reservation[^pkg-cache-scheduler-cache.go-272f3f31]. Main fields:
+
+| Field | Content |
+| :--- | :--- |
+| `hm` | `hierarchy.Manager[*clusterQueue, *cohort]`: the ClusterQueue and Cohort tree |
+| `resourceFlavors`, `admissionChecks` | the ResourceFlavors and AdmissionChecks that the cache knows |
+| `workloadAssignedQueues` | the ClusterQueue of each Workload with a quota reservation |
+| `podsReadyTracking`, `podsReadyCond` | `waitForPodsReady.blockAdmission`: the condition variable that `WaitForPodsReady` waits on |
+| `tasCache` | TAS topology and node state |
+| `initialSync` | the channels of the sources that `TrackInitialSync` wraps |
+
+Each internal `clusterQueue` ([`pkg/cache/scheduler/clusterqueue.go:59`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go#L59)) has `Workloads` (Workloads with a reservation), `WorkloadsNotReady`, `AdmittedUsage`, `resourceNode` (quota and usage for the Cohort tree), `Status` (`pending`, `active` or `terminating`, the `kueue_cluster_queue_status` metric) and `AllocatableResourceGeneration`. The cache increments the generation when an admitted Workload leaves or the resource groups change[^pkg-cache-scheduler-clusterqueue.go-272f3f31].
+
+With `waitForPodsReady.blockAdmission: true`, `podsReadyTracking` is on. Then `Cache.WaitForPodsReady` blocks the scheduler while any ClusterQueue has a Workload in `WorkloadsNotReady`[^pkg-cache-scheduler-cache.go-272f3f31]. See [wait-for-pods-ready](wait-for-pods-ready.md).
 
 ### Snapshot
 
@@ -181,7 +216,7 @@ When a Cohort's parent is set or changed, the hierarchy manager checks for cycle
 
 **Correction (2026-10-21)**: a cycle is *not* rejected. The cache applies the new parent and returns `ErrCohortHasCycle`; ClusterQueues under the cycle go `Active=False` with reason `CohortCycleDetected`, their usage is updated on their own node only (the recursive ancestor walk would not terminate), and ancestor usage is rebuilt once the cycle is resolved (#13774, backports pr-16375/pr-16376). Since pr-16438 the Cohort reconciler also records the cyclic parent in the **queue manager**, which tolerates cycles, so the two hierarchies stay identical when another Cohort later resolves the cycle. See [cohort: Cycles in the Cohort hierarchy](cohort.md#cycles-in-the-cohort-hierarchy)[^pr-16375][^pr-16438][^pkg-cache-scheduler-cache.go].
 
-**Ordering invariant, currently violated.** A ClusterQueue is registered in the hierarchy manager (`hm.AddClusterQueue`) *before* its scheduler-cache state is fully populated, so a `updateClusterQueue` that fails part-way leaves a cached CQ with a **nil `NamespaceSelector`**. `MatchingClusterQueues` dereferences it on the next Namespace event and the manager **panics**. Two paths reach that state: `updateCohortTreeResources` returning `ErrCohortHasCycle` before the selector is assigned, and `LabelSelectorAsSelector` failing on an unparsable selector (after `AddClusterQueue` has already run). Open bug #13553[^pr-13571] (open). Anyone adding a fallible step to `updateClusterQueue` should assign the selector before it, or default it to `labels.Nothing()`.
+**Ordering invariant (fixed by pr-13571, v0.20).** The cache registers a ClusterQueue in the hierarchy manager (`hm.AddClusterQueue`) before it fills the scheduler-cache state. Before the fix, an `updateClusterQueue` that failed part-way left a cached ClusterQueue with a nil `NamespaceSelector`. `MatchingClusterQueues` then dereferenced it on the next Namespace event, and the manager panicked (issue #13553). Two paths reached that state: `updateCohortTreeResources` returned `ErrCohortHasCycle` before the selector was set, or `LabelSelectorAsSelector` failed on a bad selector. Now `updateClusterQueue` sets the selector before the fallible Cohort step, and a new ClusterQueue starts with `labels.Nothing()`[^pr-13571][^pkg-cache-scheduler-cache.go-272f3f31]. If you add a fallible step to `updateClusterQueue`, put it after the selector.
 
 ## Initial-sync barrier and Cohorts on every replica
 
@@ -193,22 +228,43 @@ When a Cohort's parent is set or changed, the hierarchy manager checks for cycle
 
 ## Queue manager
 
-The queue manager (`pkg/cache/queue`) is the pending queue:
-- Holds all workloads that are not yet admitted.
-- Provides `Heads()` — one workload per ClusterQueue, the highest-priority pending workload.
-- Tracks inadmissible workloads separately (workloads that failed nomination); they are re-evaluated when a relevant change occurs (quota freed, flavor added).
-- Implements the requeueing reasons (`PendingPreemption`, `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`) that determine whether a workload re-enters the active queue immediately or after a delay.
+The queue manager (`Manager`, [`pkg/cache/queue/manager.go:155`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L155)) holds the pending Workloads[^pkg-cache-queue][^pkg-cache-queue-manager.go-272f3f31]:
 
-[^pkg-cache-queue]
+- `localQueues` and `workloadAssignedQueues` map each Workload to its LocalQueue. `hm` is a second ClusterQueue and Cohort tree, of the queue `ClusterQueue` type.
+- Each `ClusterQueue` ([`pkg/cache/queue/cluster_queue.go:171`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L171)) has a `PendingWorkloads` with an `active` heap, an `inadmissible` map and the `inflight` (popped) Workloads.
+- `Heads()` pops one Workload from each active ClusterQueue for the next scheduling cycle.
+
+**Heap order.** `queueOrderingFunc` and `baseCompareFunc` ([`pkg/cache/queue/cluster_queue.go:869`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L869)) compare two Workloads in this order[^pkg-cache-queue-cluster_queue.go-272f3f31]:
+
+1. The sticky preemptor Workload comes first (see below).
+2. With Admission Fair Sharing, the Workload of the LocalQueue with the lower weighted usage comes first ([admission-fair-sharing](admission-fair-sharing.md)).
+3. The higher effective priority comes first.
+4. The earlier queue-order timestamp comes first: the creation time, or the eviction time after a `PodsReadyTimeout` when `requeuingStrategy.timestamp: Eviction`.
+5. The UID breaks a tie.
+
+Fair Sharing (DRS) does not change the heap order. It acts in the scheduler and in preemption ([fair-sharing](fair-sharing.md)).
+
+**Preemptor Workload.** When a Workload is requeued with `PendingPreemption` or `PendingMigration`, the ClusterQueue stores it in `pw`. With `BestEffortFIFO`, it is sticky: it stays at the head until its preemptions complete, so that later Workloads do not take the freed quota. See [preemption: Preemptor tracking on the ClusterQueue](preemption.md#preemptor-tracking-on-the-clusterqueue).
+
+**Requeue reasons.** The scheduler gives a `RequeueReason` when it puts a head back. In `RequeueIfNotPresent` ([`pkg/cache/queue/cluster_queue.go:850`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L850)), the reason decides between the active heap and the inadmissible map[^pkg-cache-queue-cluster_queue.go-272f3f31]:
+
+| Queueing strategy | Back to the active heap at once | To the inadmissible map |
+| :--- | :--- | :--- |
+| `StrictFIFO` | all reasons except `NamespaceMismatch` | `NamespaceMismatch` |
+| `BestEffortFIFO` | `FailedAfterNomination`, `SnapshotFailed`, `PendingPreemption`, `PendingMigration`, `PreemptionFailed` | `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `NamespaceMismatch`, generic |
+
+A Workload also goes to the inadmissible map if `Requeued=False` or its `requeueState.requeueAt` is in the future (`backoffWaitingTimeExpired`). With `SchedulingEquivalenceHashing`, a `NoFit` or `PreemptionNoCandidates` Workload also moves all pending Workloads with the same scheduling hash to the inadmissible map.
+
+**Inadmissible requeuer.** Events that can free capacity (a Workload finishes, a ClusterQueue, Cohort or ResourceFlavor changes) call `notifyClusterQueue` or `notifyCohort` on the `workqueueRequeuer` ([`pkg/cache/queue/inadmissible_workloads.go:296`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/inadmissible_workloads.go#L296)). It waits one batch period, then moves the inadmissible Workloads of the ClusterQueue or of the whole root Cohort back to the active heap. Events in the wait join the same requeue. The batch period is 1 s by default. Since pr-19384 (KEP-16450, merged 2026-11-24, v0.21), `inadmissibleWorkloadRequeuer.batchPeriod` sets it, from above 0 s to 10 min, behind the `ConfigurableInadmissibleWorkloadRequeuer` gate (Beta, on)[^pr-19384][^pkg-cache-queue-inadmissible_workloads.go-272f3f31]. A longer period lets the scheduler reach Workloads deeper in a large `BestEffortFIFO` queue. `cmd/kueue/app/server.go` adds the requeuer to the manager as a runnable.
 
 ## Consistency with etcd
 
-Both caches are populated from controller-runtime informer caches, not direct API calls. The flow:
+Both caches are filled from controller-runtime informer caches, not from direct API calls. The flow:
 
-1. An object (Workload, ClusterQueue, etc.) is created/updated/deleted in etcd.
+1. An object (Workload, ClusterQueue, and so on) is created, updated or deleted.
 2. The API server notifies the informer.
-3. The informer triggers a reconcile event on the relevant controller.
-4. The controller updates the in-memory cache.
+3. The informer calls the event handler of the controller. The handler updates the in-memory cache or queue, then puts a request in the work queue.
+4. `Reconcile` runs later (on the leader only) and writes the status of the object.
 
 There is a brief window where the in-memory cache lags behind etcd. For quota accounting, this means Kueue may transiently over-admit by one workload if two admission cycles fire in rapid succession before a quota-consuming write is reconciled. This is mitigated by the expectations store (used by preemption) which tracks in-flight changes.[^pkg-scheduler-scheduler.go]
 
@@ -239,7 +295,7 @@ Behaviour changes operators can observe ([borrowing-and-lending](borrowing-and-l
 - **Metrics** report `+Inf` for an amount at or past `MaxInt64`, as before; for CPU the threshold moved from `MaxInt64/1000` cores to `MaxInt64` milli (0.807 cores apart).
 - **Fair sharing** was otherwise unchanged by pr-15026: a share that underflowed to zero still read as within quota, and `weightedShare` still went through `int64(math.Ceil(...))`. The saturating conversion and the underflow floor came later (pr-16487, pr-16528; see [fair-sharing: Weighted share edge cases (v0.20.1 / v0.19.8)](fair-sharing.md#weighted-share-edge-cases-v0201--v0198)).
 
-**Correction (2026-10-21)**: the workload-request side is no longer saturating. Since pr-16479 (v0.20.1/v0.19.8) `MapRequests` and `SliceRequests` store `Amount`, so totals stay exact past `int64` and quota fit checks see the real total; `AmountFromQuantity` keeps in-range non-negative values on an allocation-free `int64` path (pr-16492) and routes far-exponent values to the decimal path without building 10^n (pr-16527). The remaining cap is the API boundary: a non-CPU `resourceUsage` past `MaxInt64` is still written as `MaxInt64` (issue-16486, open). See [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety) and [workload-resource-adjustment](workload-resource-adjustment.md).
+**Correction (2026-10-21)**: the workload-request side is no longer saturating. Since pr-16479 (v0.20.1/v0.19.8) `MapRequests` and `SliceRequests` store `Amount`, so totals stay exact past `int64` and quota fit checks see the real total; `AmountFromQuantity` keeps in-range non-negative values on an allocation-free `int64` path (pr-16492) and routes far-exponent values to the decimal path without building 10^n (pr-16527). The API boundary had one more cap: a non-CPU `resourceUsage` past `MaxInt64` was written as `MaxInt64` (issue-16486). pr-17195 (merged 2026-10-23, v0.21) fixed it: the scheduler now sets `QuotaReserved=False` with reason `UnrecordableResourceUsage` when a PodSet total cannot be stored[^pr-17195]. See [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety) and [workload-resource-adjustment](workload-resource-adjustment.md).
 
 ## Per-cycle candidate-order cache in the snapshot (pr-16340)
 
@@ -277,7 +333,7 @@ Resolves a LocalQueue to its ClusterQueue from the scheduler cache. Unlike the q
 
 ## Debugging cache state
 
-The `pkg/debugger` package can dump the in-memory cache state. This is exposed via the Kueue manager's debug HTTP endpoint when enabled. Useful for diagnosing why the scheduler's view of quota doesn't match what you see in `kubectl get clusterqueue -o yaml`.[^pkg-scheduler-scheduler.go]
+The `pkg/debugger` package dumps the in-memory state. Send `SIGUSR2` to the manager process. `Dumper.DumpAll` then logs a cache snapshot and the queue manager state. It is not an HTTP endpoint[^pkg-debugger-debugger.go]. Use it when the view of the scheduler does not agree with `kubectl get clusterqueue -o yaml`.
 
 ## Cached TAS topology trees
 
@@ -310,6 +366,8 @@ An assumed Workload's reservation exists only in the scheduler cache. If it is d
 - [admission](admission.md)
 - [workload](workload.md)
 - [performance-and-scale](performance-and-scale.md)
+- [controller-manager](controller-manager.md) — where the cache, the queue manager and the requeuer are created.
+- [workload-lifecycle](workload-lifecycle.md) — the Workload event handlers that fill both.
 
 [^pkg-cache-scheduler]: [`pkg/cache/scheduler`](https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler)
 [^pkg-cache-hierarchy]: [`pkg/cache/hierarchy`](https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/hierarchy)
@@ -346,3 +404,12 @@ An assumed Workload's reservation exists only in the scheduler cache. If it is d
 [^pr-17957]: [PR #17957](https://github.com/kubernetes-sigs/kueue/pull/17957)
 [^pr-18748]: [PR #18748](https://github.com/kubernetes-sigs/kueue/pull/18748)
 [^pr-18806]: [PR #18806](https://github.com/kubernetes-sigs/kueue/pull/18806)
+[^pr-17195]: [PR #17195](https://github.com/kubernetes-sigs/kueue/pull/17195)
+[^pr-19384]: [PR #19384](https://github.com/kubernetes-sigs/kueue/pull/19384)
+[^pkg-cache-scheduler-cache.go-272f3f31]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go)
+[^pkg-cache-scheduler-clusterqueue.go-272f3f31]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go)
+[^pkg-cache-queue-manager.go-272f3f31]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go)
+[^pkg-cache-queue-cluster_queue.go-272f3f31]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)
+[^pkg-cache-queue-inadmissible_workloads.go-272f3f31]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/inadmissible_workloads.go)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
+[^pkg-debugger-debugger.go]: [`pkg/debugger/debugger.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/debugger/debugger.go)

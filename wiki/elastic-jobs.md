@@ -1,7 +1,7 @@
 ---
 type: Feature
 title: Elastic jobs
-description: "Elastic jobs let an already-admitted workload change its Pod count (scale up or down) without going back through admission from scratch. Implemented via **WorkloadSlices** (KEP-77), the feature splits a Workload's quota into slices so that a scale-down releases quota immediately and a scale-up only needs incremental admission."
+description: "Elastic jobs let an admitted job change its Pod count without suspension. With **WorkloadSlices** (KEP-77), a scale-down updates the admitted Workload in place, and a scale-up creates a replacement Workload that needs only the extra quota."
 tags: [admission-and-scheduling]
 sources:
   - id: kueue-github
@@ -102,23 +102,23 @@ sources:
   - id: pr-17460
     resource: https://github.com/kubernetes-sigs/kueue/pull/17460
   - id: pkg-workloadslicing
-    resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/pkg/workloadslicing
+    resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing
   - id: pkg-scheduler-scheduler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
   - id: pkg-scheduler-flavorassigner-flavorassigner.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go
   - id: pkg-controller-jobframework-reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go
   - id: pkg-controller-jobframework-interface.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/interface.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/interface.go
   - id: pkg-controller-jobs-job-job_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/job/job_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go
   - id: pkg-workload-workload.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
   - id: CHANGELOG-CHANGELOG-0.20.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.19.md
   - id: pr-18397
     resource: https://github.com/kubernetes-sigs/kueue/pull/18397
   - id: issue-18396
@@ -134,7 +134,7 @@ sources:
   - id: pr-18613
     resource: https://github.com/kubernetes-sigs/kueue/pull/18613
   - id: pkg-workloadslicing-manager.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workloadslicing/manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/manager.go
   - id: pr-16209
     resource: https://github.com/kubernetes-sigs/kueue/pull/16209
   - id: pr-16884
@@ -178,42 +178,127 @@ sources:
   - id: issue-13243
     resource: https://github.com/kubernetes-sigs/kueue/issues/13243
   - id: pkg-cache-scheduler-snapshot.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/snapshot.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pr-16466
     resource: https://github.com/kubernetes-sigs/kueue/pull/16466
   - id: pkg-controller-elasticjobs-elastic_job_ungater.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/elasticjobs/elastic_job_ungater.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/elasticjobs/elastic_job_ungater.go
   - id: pkg-controller-jobs-raycluster-common.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/raycluster/common.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/common.go
   - id: pr-18099
     resource: https://github.com/kubernetes-sigs/kueue/pull/18099
   - id: pr-19249
     resource: https://github.com/kubernetes-sigs/kueue/pull/19249
   - id: pr-20392
     resource: https://github.com/kubernetes-sigs/kueue/pull/20392
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pkg-workloadslicing-workloadslicing.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go
+  - id: pkg-controller-jobframework-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go
+  - id: pkg-controller-jobs-job-job_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_webhook.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Elastic jobs
 
 ## Why this is hard
 
-A vanilla Kueue [admission](admission.md) is binary: a Workload is either Admitted (quota reserved for its full size) or not. If a user wants to scale the underlying job — e.g. a RayCluster auto-scaling up, a Deployment scaling replicas — there's no good path: evicting and re-admitting a whole training job to change its replica count is too disruptive.
+A vanilla Kueue [admission](admission.md) is binary: a Workload is either Admitted (quota reserved for its full size) or not. If a user wants to scale the underlying job — e.g. a RayCluster auto-scaling up, or a `batch/v1` Job changing its parallelism — there's no good path: evicting and re-admitting a whole training job to change its replica count is too disruptive.
 
 WorkloadSlices (feature gate `ElasticJobsViaWorkloadSlices`) handle resizing without re-admission from scratch. A scale-down updates the admitted slice's counts in place and releases the freed quota. A scale-up creates a replacement slice for the full new size, which is admitted in its place; the old slice is finished only after that admission succeeds[^pkg-workloadslicing-manager.go].
 
 **Enablement is keyed off an annotation, not a label.** A managed Job opts into workload slicing via the `kueue.x-k8s.io/elastic-job` annotation (`workloadslicing.EnabledAnnotationKey`), and that annotation is **immutable** on an existing managed Job — the webhook (`validatedUpdateForEnabledWorkloadSlice` in `pkg/controller/jobframework/validation.go`) rejects adding/removing it with `apivalidation.FieldImmutableErrorMsg`. [PR #11342](https://github.com/kubernetes-sigs/kueue/pull/11342) fixed the validation to report the error against the correct field path `metadata.annotations[kueue.x-k8s.io/elastic-job]` (it previously pointed at `metadata.labels[...]`).
 
-## Opt-in per integration
+## Supported integrations
 
-Elastic behavior is opt-in per Workload / integration. The initial implementation tracks a couple of integrations:
+The job webhooks call `ValidateElasticJobAnnotation`. It rejects the `kueue.x-k8s.io/elastic-job: "true"` annotation for a kind that is not in `supportedElasticJobGVKs`. At the fixed commit, the list has `batch/v1` Job, RayCluster, RayJob, RayService and SparkApplication.[^pkg-controller-jobframework-validation.go] SparkApplication also needs the `ElasticJobsViaWorkloadSlicesForSparkApplication` gate (see [integration-spark](integration-spark.md)).
 
-- **RayCluster** — add/remove worker replicas dynamically ([issue #10170](https://github.com/kubernetes-sigs/kueue/issues/10170) — RayCluster with elastic jobs via workload-slices support should support scheduling pending workload after freeing capacity on scale-down).
-- **batch/v1 Job with parallelism changes** — scale parallelism while running ([issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161) — flaky integration test for elastic Job scale-down/up).
+The webhooks of Job, RayCluster, RayService and SparkApplication add the `kueue.x-k8s.io/elastic-job` scheduling gate to the Pod templates of an elastic job. For SparkApplication, only the executor template gets the gate.[^pkg-controller-jobs-job-job_webhook.go]
 
-KEP-77 adoption was tracked under [issue #5528](https://github.com/kubernetes-sigs/kueue/issues/5528) (Initial implementation of KEP-77: Elastic Jobs via WorkloadSlices).
+History: the first implementation covered only RayCluster ([issue #10170](https://github.com/kubernetes-sigs/kueue/issues/10170)) and `batch/v1` Job parallelism changes ([issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161)). KEP-77 adoption was tracked under [issue #5528](https://github.com/kubernetes-sigs/kueue/issues/5528).
+
+## Feature gates
+
+| Gate | Stage and default | Depends on | Purpose |
+|---|---|---|---|
+| `ElasticJobsViaWorkloadSlices` | Alpha, off (v0.13); Beta, on (v0.18) | none | WorkloadSlices for jobs with the elastic annotation. |
+| `ElasticJobsViaWorkloadSlicesWithTAS` | Alpha, off (v0.17) | `ElasticJobsViaWorkloadSlices`, `TopologyAwareScheduling` | Elastic jobs with TAS. |
+| `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` | Alpha, off (v0.20) | none in the dependency table | The `partial` scale-up strategy. |
+| `ElasticJobsViaWorkloadSlicesForProvisioningRequests` | Alpha, off (v0.20) | `ElasticJobsViaWorkloadSlices` | Incremental ProvisioningRequests for slices. |
+| `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` | Alpha, off (v0.20) | `ElasticJobsViaWorkloadSlices` | A PodSet that had zero Pods can change its flavor. |
+| `ElasticJobsViaWorkloadSlicesForSparkApplication` | Alpha, off (v0.21) | `ElasticJobsViaWorkloadSlices`, `SparkApplicationIntegration` | Elastic SparkApplication. |
+
+The table shows the gates at the fixed commit.[^pkg-features-kube_features.go] `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` has no entry in the dependency table. Its webhook check requires `ElasticJobsViaWorkloadSlices` when the job sets the strategy annotation.[^pkg-controller-jobframework-validation.go]
+
+## Annotations and constants
+
+| Name | Where | Meaning |
+|---|---|---|
+| `kueue.x-k8s.io/elastic-job: "true"` | Job annotation, copied to each slice | The job opts in. `workloadslicing.Enabled` also needs the gate. The annotation is immutable on a managed job. |
+| `kueue.x-k8s.io/elastic-job-scale-up-strategy` | Job annotation | `atomic` (default) or `partial`. Kueue validates it only with the partial scale-up gate. |
+| `kueue.x-k8s.io/workload-slice-name` | Workload and Pod annotation | The name of the origin slice of the chain. Pods and ungate expectations use it, so it does not change when a slice is replaced. |
+| `kueue.x-k8s.io/workload-slice-replacement-for` | Workload annotation | On a scale-up slice: the `namespace/name` key of the slice that it replaces. |
+| `kueue.x-k8s.io/elastic-job` | Pod scheduling gate | Holds the Pods until the active slice is admitted. |
+| `WorkloadSliceReplaced` | `Finished` condition reason on the old slice | The scheduler finished the slice after it admitted the replacement. |
+| `OutOfSync` | `Finished` condition reason | `normalizeActiveSlices` finished an extra slice. |
+
+The constants are in `pkg/constants`, `apis/kueue/v1beta2` and `pkg/workloadslicing`.[^pkg-workloadslicing-workloadslicing.go][^pkg-controller-jobframework-reconciler.go]
+
+## Scale-up and scale-down flow
+
+The job reconciler calls `Manager.EnsureWorkloadSlices` for an elastic job. It lists the not-finished Workloads of the job, oldest first (ties broken by UID). It then selects one of these outcomes:[^pkg-workloadslicing-manager.go]
+
+- No slice: the reconciler creates the first Workload. `prepareWorkloadSlice` sets `workload-slice-name` to the Workload's own name.
+- An evicted slice still holds quota and no admitted replacement took over: that slice is returned, so the normal eviction path suspends the job first.
+- More than one slice: `normalizeActiveSlices` keeps one and finishes the others.
+- The PodSet names changed: the slices are not compatible, and the reconciler uses the normal (non-slice) path.
+- The slice has no quota reservation, or the change is a scale-down: `resizeExistingSlice` writes the new counts into the slice. A scale-down releases the freed quota at once.
+- A scale-up of a slice with quota: the reconciler creates a new slice for the full new size. A partial-preemption request that is still pending defers the scale-up.
+
+`ScaledDown` is true only if at least one PodSet shrinks and no PodSet grows. A change that shrinks one PodSet and grows another is a scale-up.[^pkg-workloadslicing-workloadslicing.go]
+
+```mermaid
+sequenceDiagram
+  participant J as Job owner or autoscaler
+  participant R as JobReconciler
+  participant S as Scheduler
+  participant U as ElasticJobUngater
+  J->>R: Increase the replica count
+  R->>R: EnsureWorkloadSlices returns no slice
+  R->>R: ConstructWorkload and prepareWorkloadSlice
+  Note over R: New slice: full size, replacement-for = old slice
+  S->>S: ReplacedWorkloadSlice treats the old slice as a target
+  S->>S: Admit the new slice
+  S->>S: replaceWorkloadSlice finishes the old slice (WorkloadSliceReplaced)
+  U->>U: Active slice is Admitted
+  U->>U: Ungate gated Pods up to the admitted count
+```
+
+In the scheduler, `ReplacedWorkloadSlice` finds the replaced slice in the ClusterQueue snapshot. The scheduler releases its usage once in the cycle, so the new slice needs only the extra quota (see *Replacement accounting within one scheduling cycle*). The scheduler finishes the old slice only after the admission of the new slice succeeds.[^pkg-scheduler-scheduler.go]
+
+The `ElasticJobUngater` reconciles a Workload and resolves the active slice of its chain with `FindActiveWorkload`. It ungates Pods only when that slice is elastic, `Admitted`, not finished and not evicted. It copies the annotations and node selectors of the admission checks onto each Pod before it removes the gate.[^pkg-controller-elasticjobs-elastic_job_ungater.go]
+
+## Code map
+
+| Code | Role |
+| :--- | :--- |
+| [`workloadslicing.Enabled`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go#L65) | Gate on and elastic annotation `"true"`. |
+| [`Manager.EnsureWorkloadSlices`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/manager.go#L51) | Selects, resizes or normalizes the slices of a job. |
+| [`Manager.resizeExistingSlice`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/manager.go#L126) | In-place update, or a signal to create a new slice. |
+| [`normalizeActiveSlices`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go#L349) | Keeps the slice invariant when several slices exist. |
+| [`FindNotFinishedWorkloads`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go#L239) | Lists the slices of a job through the owner index. |
+| [`FindActiveWorkload`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go#L114) | Resolves a Workload key to the latest admitted slice of its chain. |
+| [`FindLatestActiveWorkload`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go#L274) | The newest slice with quota that is not evicted. |
+| [`prepareWorkloadSlice`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L2393) | Sets the elastic, slice-name and replacement-for annotations on a new slice. |
+| [`prepareWorkloadSliceForScaleUp`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L2348) | Partial strategy: copies `minCount` forward and names the scale-up probe. |
+| [`ReplacedWorkloadSlice`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go#L464) | Finds the replaced slice in the snapshot for the scheduler. |
+| [`Scheduler.replaceWorkloadSlice`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1680) | Finishes the old slice, records the event and the metric. |
+| [`FinishReplacedWorkloadSlices`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go#L304) | The recovery path for prebuilt Workloads on MultiKueue workers. |
+| [`elasticJobUngater.Reconcile`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/elasticjobs/elastic_job_ungater.go#L126) | Removes the elastic scheduling gate. |
+| [`ValidateElasticJobAnnotation`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go#L155) | Webhook check of the supported kinds and the strategy annotation. |
 
 ## Scheduling gates as the vehicle
 
@@ -232,7 +317,7 @@ Scale-up replaces the old admitted slice with a new, larger one. Two ordering/so
 
 - **Admit-first, finish-old-after** ([PR #11195](https://github.com/kubernetes-sigs/kueue/pull/11195), fixes #9015). The scheduler previously finished the old slice *before* the new slice's admission was confirmed. Admission is asynchronous, so if it then failed, the old slice was already `Finished` while the new one was not admitted — the job kept running unsuspended with no admitted slice holding quota. `replaceOldWorkloadSlice` now runs **inside `admit`'s success path** (after `PatchAdmissionStatus`). See [scheduler-internals](scheduler-internals.md). (Later the single-use `replaceOldWorkloadSlice` wrapper was inlined: the success path calls `s.replaceWorkloadSlice(ctx, cq, newWl, oldSlice.DeepCopy())` directly, only when `ElasticJobsViaWorkloadSlices` is on. Ordering is unchanged, and a cleanup failure is only logged and never rolls back the admission; source: pr-16521.md, backports pr-16541, pr-16542.) Residual window: if the *finish* of the old slice fails after the new one is admitted, both slices sit admitted in the cache until the job reconciler's `EnsureWorkloadSlices` finishes the old one on the next reconcile — this is conservative **over-counting** (sum, not max), which can cause brief excessive preemptions but never over-commits.
 
-- **Sort comparator antisymmetry** ([PR #11198](https://github.com/kubernetes-sigs/kueue/pull/11198), fixes [issue #11166](https://github.com/kubernetes-sigs/kueue/issues/11166)). The `slices.SortFunc` comparator inside `FindNotFinishedWorkloads` had a one-sided tiebreaker on the `WorkloadSliceReplacementFor` annotation: when two slices had **equal `CreationTimestamp`** and neither replaced the other, `cmp(a,b)==1` *and* `cmp(b,a)==1`, violating the strict-weak-ordering contract `slices.SortFunc` requires. The undefined ordering made `EnsureWorkloadSlices` swap old/new and **finish the wrong slice**, leaking quota. The fix adds the symmetric reverse check and returns `0` for the neutral case. Repro: a `v1→v2→v3` chain where `v2` is finished but `v1` is not, so `FindNotFinishedWorkloads` returns `[v1, v3]` and `v3` points to `v2` (not `v1`).
+- **Sort comparator antisymmetry** ([PR #11198](https://github.com/kubernetes-sigs/kueue/pull/11198), fixes [issue #11166](https://github.com/kubernetes-sigs/kueue/issues/11166)). The `slices.SortFunc` comparator inside `FindNotFinishedWorkloads` had a one-sided tiebreaker on the `WorkloadSliceReplacementFor` annotation: when two slices had **equal `CreationTimestamp`** and neither replaced the other, `cmp(a,b)==1` *and* `cmp(b,a)==1`, violating the strict-weak-ordering contract `slices.SortFunc` requires. The undefined ordering made `EnsureWorkloadSlices` swap old/new and **finish the wrong slice**, leaking quota. The fix adds the symmetric reverse check and returns `0` for the neutral case. Repro: a `v1→v2→v3` chain where `v2` is finished but `v1` is not, so `FindNotFinishedWorkloads` returns `[v1, v3]` and `v3` points to `v2` (not `v1`). At the fixed commit, `sortAndFilterNotFinishedWorkloads` no longer reads the annotation: it sorts by `CreationTimestamp` and breaks ties by UID.[^pkg-workloadslicing-workloadslicing.go]
 
 - **Duplicate replacement slices under rapid scaling** ([PR #11327](https://github.com/kubernetes-sigs/kueue/pull/11327), surfaced during beta stress testing). Rapidly scaling an elastic Job could leave duplicate replacement slices admitted indefinitely, leaking/reserving quota. The old two-active-slice `case 2` handling in `pkg/workloadslicing/workloadslicing.go` was replaced by a generic `normalizeActiveSlices()` that enforces the invariant: **exactly one** non-evicted admitted Workload (the latest), **at most one** non-evicted pending replacement directly replacing it, the newest non-evicted Workload kept when none is admitted, and **evicted Workloads always Finished** — reason `WorkloadFinishedReasonOutOfSync`, message "The workload slice is out of sync with its parent job" — so their quota is released. Note: "latest-admitted" (LA) selection deliberately *excludes* evicted workloads to preserve the preemption flow, and the slice DAG is **not necessarily linear** (forked replacements are possible).
 
@@ -423,7 +508,7 @@ Issue-17948 (closed 2026-11-02): an elastic Job's replacement Pod stayed gated w
 
 ## Elastic SparkApplication and partial scale-up
 
-Partial scale-up now also exists for SparkApplication, with `minCount = spec.dynamicAllocation.minExecutors` (superseded by pr-19250: `minCount` is now the initial executor count, so the first slice is all-or-nothing); see [integration-spark: Elastic SparkApplication (main, not in a release as of v0.20)](integration-spark.md#elastic-sparkapplication-main-not-in-a-release-as-of-v020)[^pr-18064]. Elastic RayCluster, RayJob, RayService and SparkApplication reject required/preferred topology at creation when `ElasticJobsViaWorkloadSlicesWithTAS` is on[^pr-18568][^pr-18569][^pr-18613].
+Partial scale-up now also exists for SparkApplication, with `minCount = spec.dynamicAllocation.minExecutors` (superseded by pr-19250: `minCount` is now the initial executor count, so the first slice is all-or-nothing); see [integration-spark: Elastic SparkApplication (v0.21.0)](integration-spark.md#elastic-sparkapplication-v0210)[^pr-18064]. Elastic RayCluster, RayJob, RayService and SparkApplication reject required/preferred topology at creation when `ElasticJobsViaWorkloadSlicesWithTAS` is on[^pr-18568][^pr-18569][^pr-18613].
 
 ## Partial scale-up: a pending scale-up slice follows scale-down below `minCount` (pr-19249, fixes issue-19247)
 
@@ -440,6 +525,8 @@ A scheduler panic when an elastic group's leader scales up from zero while the w
 - [workload](workload.md) — gets sliced when elastic.
 - [admission](admission.md) — per-slice.
 - [integration-rayjob](integration-rayjob.md) — primary elastic consumer.
+- [integration-spark](integration-spark.md) — elastic SparkApplication.
+- [integration-batchjob](integration-batchjob.md) — elastic `batch/v1` Job.
 - [gang-scheduling](gang-scheduling.md) — the anti-pattern.
 - [topology-aware-scheduling](topology-aware-scheduling.md) — elastic TAS placement and slice accounting.
 - [provisioning-request](provisioning-request.md) — ProvisioningRequest-backed elastic slices.
@@ -448,7 +535,7 @@ A scheduler panic when an elastic group's leader scales up from zero while the w
 - [wait-for-pods-ready](wait-for-pods-ready.md) — which slice carries `PodsReady` during a scale-up.
 - [scheduler-internals](scheduler-internals.md) — scheduling-equivalence hash and flavor assignment.
 
-[^pkg-workloadslicing-manager.go]: [`pkg/workloadslicing/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workloadslicing/manager.go)
+[^pkg-workloadslicing-manager.go]: [`pkg/workloadslicing/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/manager.go)
 [^pr-16189]: [PR #16189](https://github.com/kubernetes-sigs/kueue/pull/16189)
 [^pr-17224]: [PR #17224](https://github.com/kubernetes-sigs/kueue/pull/17224)
 [^pr-16209]: [PR #16209](https://github.com/kubernetes-sigs/kueue/pull/16209)
@@ -475,35 +562,35 @@ A scheduler panic when an elastic group's leader scales up from zero while the w
 [^pr-16315]: [PR #16315](https://github.com/kubernetes-sigs/kueue/pull/16315)
 [^issue-13243]: [issue #13243](https://github.com/kubernetes-sigs/kueue/issues/13243)
 [^pr-16125]: [PR #16125](https://github.com/kubernetes-sigs/kueue/pull/16125)
-[^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/snapshot.go)
+[^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go)
 [^pr-17460]: [PR #17460](https://github.com/kubernetes-sigs/kueue/pull/17460)
 [^pr-16371]: [PR #16371](https://github.com/kubernetes-sigs/kueue/pull/16371)
-[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/scheduler.go)
-[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
-[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
-[^pkg-scheduler-flavorassigner-flavorassigner.go]: [`pkg/scheduler/flavorassigner/flavorassigner.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.19.md)
+[^pkg-scheduler-flavorassigner-flavorassigner.go]: [`pkg/scheduler/flavorassigner/flavorassigner.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go)
 [^pr-17580]: [PR #17580](https://github.com/kubernetes-sigs/kueue/pull/17580)
 [^pr-16400]: [PR #16400](https://github.com/kubernetes-sigs/kueue/pull/16400)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
 [^issue-16443]: [issue #16443](https://github.com/kubernetes-sigs/kueue/issues/16443)
 [^pr-16466]: [PR #16466](https://github.com/kubernetes-sigs/kueue/pull/16466)
 [^pr-17107]: [PR #17107](https://github.com/kubernetes-sigs/kueue/pull/17107)
 [^pr-17146]: [PR #17146](https://github.com/kubernetes-sigs/kueue/pull/17146)
 [^pr-16514]: [PR #16514](https://github.com/kubernetes-sigs/kueue/pull/16514)
-[^pkg-controller-elasticjobs-elastic_job_ungater.go]: [`pkg/controller/elasticjobs/elastic_job_ungater.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/elasticjobs/elastic_job_ungater.go)
+[^pkg-controller-elasticjobs-elastic_job_ungater.go]: [`pkg/controller/elasticjobs/elastic_job_ungater.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/elasticjobs/elastic_job_ungater.go)
 [^pr-16771]: [PR #16771](https://github.com/kubernetes-sigs/kueue/pull/16771)
 [^pr-17643]: [PR #17643](https://github.com/kubernetes-sigs/kueue/pull/17643)
 [^pr-16754]: [PR #16754](https://github.com/kubernetes-sigs/kueue/pull/16754)
 [^pr-17591]: [PR #17591](https://github.com/kubernetes-sigs/kueue/pull/17591)
 [^pr-17161]: [PR #17161](https://github.com/kubernetes-sigs/kueue/pull/17161)
-[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go)
 [^pr-16780]: [PR #16780](https://github.com/kubernetes-sigs/kueue/pull/16780)
 [^pr-16743]: [PR #16743](https://github.com/kubernetes-sigs/kueue/pull/16743)
 [^pr-16473]: [PR #16473](https://github.com/kubernetes-sigs/kueue/pull/16473)
 [^pr-17690]: [PR #17690](https://github.com/kubernetes-sigs/kueue/pull/17690)
 [^pr-17700]: [PR #17700](https://github.com/kubernetes-sigs/kueue/pull/17700)
 [^pr-13996]: [PR #13996](https://github.com/kubernetes-sigs/kueue/pull/13996)
-[^pkg-controller-jobs-raycluster-common.go]: [`pkg/controller/jobs/raycluster/common.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/raycluster/common.go)
+[^pkg-controller-jobs-raycluster-common.go]: [`pkg/controller/jobs/raycluster/common.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/common.go)
 [^issue-14230]: [issue #14230](https://github.com/kubernetes-sigs/kueue/issues/14230)
 [^pr-18397]: [PR #18397](https://github.com/kubernetes-sigs/kueue/pull/18397)
 [^issue-17948]: [issue #17948](https://github.com/kubernetes-sigs/kueue/issues/17948)
@@ -514,3 +601,7 @@ A scheduler panic when an elastic group's leader scales up from zero while the w
 [^pr-18613]: [PR #18613](https://github.com/kubernetes-sigs/kueue/pull/18613)
 [^pr-19249]: [PR #19249](https://github.com/kubernetes-sigs/kueue/pull/19249)
 [^pr-20392]: [PR #20392](https://github.com/kubernetes-sigs/kueue/pull/20392)
+[^pkg-workloadslicing-workloadslicing.go]: [`pkg/workloadslicing/workloadslicing.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/workloadslicing.go)
+[^pkg-controller-jobframework-validation.go]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go)
+[^pkg-controller-jobs-job-job_webhook.go]: [`pkg/controller/jobs/job/job_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_webhook.go)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go)

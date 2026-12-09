@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Feature gates
-description: "Kueue follows the Kubernetes feature-gate convention: new features land alpha → beta → GA, with a named gate (`--feature-gates=Foo=true|false`) controlling the on/off switch. Each graduation updates the default (alpha defaults off, beta defaults on, GA locked on)."
+description: "Reference of the Kueue feature gates: how the manager loads them, the stage and default of each gate per version, their dependencies, and the history of their graduations and removals."
 tags: [start-here]
 sources:
   - id: pr-19990
@@ -12,9 +12,9 @@ sources:
   - id: site-data-featuregates-versioned_feature_list.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/data/featuregates/versioned_feature_list.yaml
   - id: site-data-featuregates-removed_feature_list.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/data/featuregates/removed_feature_list.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pr-15889
     resource: https://github.com/kubernetes-sigs/kueue/pull/15889
   - id: pr-15562
@@ -145,7 +145,49 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/12927
   - id: pr-19806
     resource: https://github.com/kubernetes-sigs/kueue/pull/19806
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: cmd-kueue-app-server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go
+  - id: pkg-config-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go
+  - id: pkg-metrics-metrics.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/metrics/metrics.go
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
+  - id: pr-15001
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15001
+  - id: pr-17676
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17676
+  - id: pr-17781
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17781
+  - id: pr-19384
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19384
+  - id: pr-19358
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19358
+  - id: pr-17675
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17675
+  - id: pr-16080
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16080
+  - id: pr-17127
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17127
+  - id: pr-19009
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19009
+  - id: pr-18863
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18863
+  - id: pr-15263
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15263
+  - id: pr-15867
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15867
+  - id: pr-19868
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19868
+  - id: pr-20215
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20215
+  - id: pr-17636
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17636
+  - id: pr-16339
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16339
+  - id: pr-19177
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19177
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Feature gates
@@ -160,38 +202,63 @@ For each gate:
 
 The graduation of gates is tracked via dedicated issues per gate per release — e.g. "KEP 2936 (LocalQueueDefaulting): stage not updated for GA promotion" ([issue #9633](https://github.com/kubernetes-sigs/kueue/issues/9633)) caught a missed graduation update.
 
+## How Kueue registers, loads and checks gates
+
+All Kueue gates live in `pkg/features/kube_features.go`. The file has three parts:
+
+- One `featuregate.Feature` constant for each gate, with an `owner`, a KEP or issue link, and a comment that tells what the gate does.
+- `defaultVersionedFeatureGates`: one `VersionedSpecs` list for each gate. Each entry has a Kueue version, a default and a stage (`Alpha`, `Beta`, `GA`, `Deprecated`). A GA entry also sets `LockToDefault: true`.[^pkg-features-kube_features.go]
+- `defaultFeatureGateDependencies`: the gates that each gate requires (see [Gate dependencies](#gate-dependencies-at-the-fixed-commit)).
+
+`init()` registers both maps in the process-wide registry with `AddVersioned` and `AddDependencies`.[^pkg-features-kube_features.go] Code reads a gate with `features.Enabled(features.Foo)`. `features.KueueFeatureGates()` returns only the Kueue gates, because the registry also holds gates of the Kubernetes libraries that Kueue links.
+
+The manager sets the gates at startup in `loadAndValidateConfig` (`cmd/kueue/app/server.go`):[^cmd-kueue-app-server.go]
+
+1. `parseFlagsAndInitLogger` reads `--config` and `--feature-gates`.
+2. `apply` calls `config.Load`, which decodes the Configuration file (or uses the defaults).
+3. `config.LoadAndValidateFeatureGates` applies either the `--feature-gates` string or the `featureGates` map of the Configuration. If you set both, the manager stops with the error "feature gates for CLI and configuration cannot both specified".[^pkg-config-validation.go] The two sources are not merged.
+4. `scheme.Default(&cfg)` runs a second time, so that defaults that depend on a gate (for example `metrics.accessControlMode` and `inadmissibleWorkloadRequeuer.batchPeriod`) see the configured gates. See [configuration-api](configuration-api.md).
+5. `config.Validate` checks the Configuration. Some checks read gates (see [configuration-api: Validation](configuration-api.md#validation)).
+6. `features.LogFeatureGates` logs all Kueue gates at `V(1)`.
+
+An unknown gate name, a value for a locked GA gate that differs from its default, or a broken dependency makes step 3 fail, and the manager exits. This is why a removed gate in your configuration blocks an upgrade.
+
+The `kueue_feature_enabled` gauge reports each Kueue gate as `1` or `0`, with the labels `name` and `stage` (`ALPHA`, `BETA`, `DEPRECATED`, or empty for GA). The metrics package records it once, after the gates are loaded, because gates do not change while the process runs (pr-15001).[^pkg-metrics-metrics.go][^pr-15001]
+
+In tests, use `features.SetFeatureGateDuringTest` or `SetFeatureGatesDuringTest`. When a test enables a gate, the helper also enables the gates that it requires. When a test disables a gate, the helper also disables the gates that require it. The runtime does not do this: at runtime a broken dependency is a configuration error.[^pkg-features-kube_features.go]
+
 ## Gates that have shipped
 
 Representative subset (not exhaustive):
 
 - **`QueueVisibility`** — the original [visibility-api](visibility-api.md) gate; later deprecated ([issue #2256](https://github.com/kubernetes-sigs/kueue/issues/2256) — Deprecate the QueueVisibility feature gate and corresponding API).
-- **`LocalQueueDefaulting`** (KEP-2936) — allows a namespace to designate a default LocalQueue for jobs without the `queue-name` label. Graduated to GA in v0.17 ([issue #9633](https://github.com/kubernetes-sigs/kueue/issues/9633) — confirms v0.17 GA). See [local-queue-defaulting](local-queue-defaulting.md).
+- **`LocalQueueDefaulting`** (KEP-2936) — allows a namespace to designate a default LocalQueue for jobs without the `queue-name` label. Graduated to GA in v0.17 ([issue #9633](https://github.com/kubernetes-sigs/kueue/issues/9633) — confirms v0.17 GA). The gate is now in the removed list, so the behaviour is unconditional. See [local-queue-defaulting](local-queue-defaulting.md).
 - **`FairSharing`** — see [fair-sharing](fair-sharing.md) and KEP-1714 ([PR #1773](https://github.com/kubernetes-sigs/kueue/pull/1773)).
 - **`AdmissionFairSharing`** (KEP-4136) — **Beta**. Admission-time ordering by historical usage; orthogonal to `FairSharing` (which is preemption-based). See [admission-fair-sharing](admission-fair-sharing.md).
 - **`TopologyAwareScheduling`** — see [topology-aware-scheduling](topology-aware-scheduling.md), Alpha-to-Beta tracked in [issue #3450](https://github.com/kubernetes-sigs/kueue/issues/3450).
 - **`MultiKueue`** — see [multikueue](multikueue.md); the MultiKueue admission check and its controller sit behind the gate.
 - **`MultiKueueOrchestratedPreemption`** (KEP-8303) — **Beta, on by default since v0.20** (Alpha v0.17-v0.19, [PR #16235](https://github.com/kubernetes-sigs/kueue/pull/16235)). Serializes preemption across MultiKueue worker clusters via preemption gates. See [multikueue-orchestrated-preemption](multikueue-orchestrated-preemption.md).
-- **`ElasticJobsViaWorkloadSlices`** (KEP-77) — graduating to **Beta**; [PR #11300](https://github.com/kubernetes-sigs/kueue/pull/11300) adds the webhook validations that guard the workload-slice elastic-job path (invalid configurations are now rejected at admission time), and [PR #11327](https://github.com/kubernetes-sigs/kueue/pull/11327) hardens the slice-normalization invariant exercised under beta stress testing. See [elastic-jobs](elastic-jobs.md).
+- **`ElasticJobsViaWorkloadSlices`** (KEP-77) — **Beta, on by default since v0.18** (Alpha 0.13-0.17); [PR #11300](https://github.com/kubernetes-sigs/kueue/pull/11300) adds the webhook validations that guard the workload-slice elastic-job path (invalid configurations are now rejected at admission time), and [PR #11327](https://github.com/kubernetes-sigs/kueue/pull/11327) hardens the slice-normalization invariant exercised under beta stress testing. See [elastic-jobs](elastic-jobs.md).
 - **`ConcurrentAdmission`** (KEP-8691) — **Alpha**. Lets one Workload pursue multiple ResourceFlavors concurrently via Variant Workloads. See [concurrent-admission](concurrent-admission.md).
 - **AdmissionCheck retries** (KEP-3258) — no feature gate; disabled through the Configuration API (`AdmissionCheckRetry` is an API type, not a gate). See [admission-check](admission-check.md).
 - **`AdmissionGatedBy`** (KEP-6915) — **Beta, on by default since v0.19** (Alpha 0.17–0.18). Honors the `kueue.x-k8s.io/admission-gated-by` annotation so external controllers can delay admission. See [admission-gated-by-annotation](admission-gated-by-annotation.md).
-- **`PriorityBoost`** (KEP-7990) — **Alpha**. Honors the `kueue.x-k8s.io/priority-boost` annotation; computes effective priority for scheduling and preemption candidate selection. See [preemption-cost](preemption-cost.md).
+- **`PriorityBoost`** (KEP-7990) — **Alpha**. Reads `spec.priorityBoost` of the Workload. Before v0.21 it read the `kueue.x-k8s.io/priority-boost` annotation, which Kueue no longer reads (pr-19177)[^pr-19177]. Computes effective priority for scheduling and preemption candidate selection. See [preemption-cost](preemption-cost.md).
 - **`FailureRecoveryPolicy`** (KEP-6757) — **Alpha**. Force-deletes zombie pods stuck `Terminating` after node failure when the pod opted in via `safe-to-forcefully-delete`. See [failure-recovery](failure-recovery.md).
 - **Maximum execution time** (KEP-3125) — no feature gate; Beta since v0.9, GA in v0.19. Enforces `spec.maximumExecutionTimeSeconds` per Workload. See [workload-max-execution-time](workload-max-execution-time.md).
 - **`ManagedJobsNamespaceSelectorAlwaysRespected`** (KEP-3589; GA in v0.19, **gate removed in v0.21**, pr-17989) — strengthens `managedJobsNamespaceSelector` so jobs in non-matching namespaces are never managed even if labeled. See [manage-jobs-selectively](manage-jobs-selectively.md).
 - **`KueueDRAIntegration` (was `DynamicResourceAllocation`) / KEP-2941** — **Beta, on by default since v0.18** (#10996). DRA support for [resource-flavor](resource-flavor.md) / partitionable devices ([PR #3071](https://github.com/kubernetes-sigs/kueue/pull/3071) — DRA design; [PR #8734](https://github.com/kubernetes-sigs/kueue/pull/8734) — extended resources design for DRA integration; [PR #10283](https://github.com/kubernetes-sigs/kueue/pull/10283) — partitionable devices). The gate was **renamed** in v0.18 to avoid a name collision with the *upstream Kubernetes* `DynamicResourceAllocation` gate, which broke the scheduler-library integration ([PR #11255](https://github.com/kubernetes-sigs/kueue/pull/11255), fixes [issue #11248](https://github.com/kubernetes-sigs/kueue/issues/11248)). See [dra](dra.md).
-- **`KueueDRAIntegrationExtendedResource` (was `DRAExtendedResources`)** (KEP-2941) — **Alpha (v0.18), off by default.** Companion gate that enables the extended-resource path for DRA; validation at startup (`validateDRAFeatureGateDependencies`) **rejects** enabling it unless `KueueDRAIntegration` is also enabled. See [dra](dra.md).
-- **DRA gate rename (v0.18)** — the old gate names `DynamicResourceAllocation` and `DRAExtendedResources` are **deprecated and `LockToDefault: true`** in v0.18 (slated for removal in v0.19). `cmd/kueue/main.go` calls `MigrateDeprecatedDRAFeatureGates` *before* config validation: it logs a deprecation warning and maps old→new. If an operator sets both an old and its new gate to conflicting values, the **new (canonical)** gate wins (decided via an `ExplicitlySet` check). ([PR #11255](https://github.com/kubernetes-sigs/kueue/pull/11255))
+- **`KueueDRAIntegrationExtendedResource` (was `DRAExtendedResources`)** (KEP-2941) — Alpha off in v0.18, **Beta on since v0.19**. Companion gate that enables the extended-resource path for DRA. It requires `KueueDRAIntegration`. Today `defaultFeatureGateDependencies` enforces this; the old `validateDRAFeatureGateDependencies` function no longer exists[^pkg-features-kube_features.go]. See [dra](dra.md).
+- **DRA gate rename (v0.18)** — the old gate names `DynamicResourceAllocation` and `DRAExtendedResources` were **deprecated and `LockToDefault: true`** in v0.18. They are removed: the removed list gives 0.18 as their last version, and `MigrateDeprecatedDRAFeatureGates` no longer exists in the code[^site-data-featuregates-removed_feature_list.yaml]. The text that follows is the v0.18 behaviour. `cmd/kueue/main.go` calls `MigrateDeprecatedDRAFeatureGates` *before* config validation: it logs a deprecation warning and maps old→new. If an operator sets both an old and its new gate to conflicting values, the **new (canonical)** gate wins (decided via an `ExplicitlySet` check). ([PR #11255](https://github.com/kubernetes-sigs/kueue/pull/11255))
 - **`SparkApplicationIntegration`** — **Alpha**. Enables the Kueue integration for Kubeflow Spark Operator v2 SparkApplication. See [integration-spark](integration-spark.md).
 - **`FairSharingPrioritizeNonBorrowing`** — see [fair-sharing](fair-sharing.md) ([issue #10126](https://github.com/kubernetes-sigs/kueue/issues/10126)).
 - **`BorrowWithinCohort` policies** — `LowerPriorityBorrowersOnly` proposed to protect nominal quota ([issue #10171](https://github.com/kubernetes-sigs/kueue/issues/10171)); its PR #10211 is not merged, so only `Never`/`LowerPriority` exist.
-- **`FinishOrphanedWorkloads`** — **Beta, default-on** once the structural fix landed. When enabled, the workload controller marks Workloads whose owning Job/JobSet/etc. cannot be found as `Finished=True` with `OwnerNotFound`. Was promoted to Beta as part of the [PR #10274](https://github.com/kubernetes-sigs/kueue/pull/10274) fix for stuck Deployment-evicted workloads, but a race between the JobReconciler's structured informer and the workload-controller's `PartialObjectMetadata` informer caused brand-new Workloads to be finished within milliseconds of creation. [PR #11010](https://github.com/kubernetes-sigs/kueue/pull/11010) temporarily downgraded the gate to Alpha (off by default) in v0.18.0 / v0.16.8 / v0.17.3 to stop the bleeding, and [PR #11014](https://github.com/kubernetes-sigs/kueue/pull/11014) independently strengthened `Manager.RequeueWorkload` to refuse to requeue Workloads that are already `Finished`. The structural fix is [PR #11296](https://github.com/kubernetes-sigs/kueue/pull/11296): `ReconcileGenericJob` (`pkg/controller/jobframework/reconciler.go`) now *finishes* an orphaned Workload only under the proper conditions (rather than right after owner creation), and the gate's spec was flipped back from `{0.18, Default:false, Alpha}` to `{0.18, Default:true, Beta}`. Tracked in [issue #10901](https://github.com/kubernetes-sigs/kueue/issues/10901). See [scheduler-internals: Admitted workloads must leave preemptionExpectations](scheduler-internals.md#admitted-workloads-must-leave-preemptionexpectations) for the requeue-guard context and [workload-garbage-collection](workload-garbage-collection.md).
-- **`QuotaCheckStrategy`** — **Alpha (new in v0.18)**. Gates the `resources.quotaCheckStrategy` configuration field on the [cluster-queue](cluster-queue.md); setting it to `IgnoreUndeclared` admits Workloads requesting resources the CQ does not list (those resources don't count against quota). PR #9808.
-- **`RejectUpdatesToCQWithInvalidOnFlavors`** — **Alpha (new in v0.18, action-required)**. When enabled, ClusterQueue updates that reference invalid flavors in `AdmissionCheckStrategy.OnFlavors` are rejected at the validation webhook. Operators must fix any pre-existing invalid references before flipping the gate on.
+- **`FinishOrphanedWorkloads`** — **Beta, default-on** once the structural fix landed. When enabled, the workload controller marks Workloads whose owning Job/JobSet/etc. cannot be found as `Finished=True` with `OwnerNotFound`. Was promoted to Beta as part of the [PR #10274](https://github.com/kubernetes-sigs/kueue/pull/10274) fix for stuck Deployment-evicted workloads, but a race between the JobReconciler's structured informer and the workload-controller's `PartialObjectMetadata` informer caused brand-new Workloads to be finished within milliseconds of creation. [PR #11010](https://github.com/kubernetes-sigs/kueue/pull/11010) temporarily downgraded the gate to Alpha (off by default) in v0.18.0 / v0.16.8 / v0.17.3 to stop the bleeding, and [PR #11014](https://github.com/kubernetes-sigs/kueue/pull/11014) independently strengthened `Manager.RequeueWorkload` to refuse to requeue Workloads that are already `Finished`. The structural fix is [PR #11296](https://github.com/kubernetes-sigs/kueue/pull/11296): `ReconcileGenericJob` (`pkg/controller/jobframework/reconciler.go`) now *finishes* an orphaned Workload only under the proper conditions (rather than right after owner creation), and the gate's spec was flipped back from `{0.18, Default:false, Alpha}` to `{0.18, Default:true, Beta}`. Tracked in [issue #10901](https://github.com/kubernetes-sigs/kueue/issues/10901). See [scheduler-internals](scheduler-internals.md) for the requeue-guard context and [workload-garbage-collection](workload-garbage-collection.md).
+- **`QuotaCheckStrategy`** — Alpha off in v0.18, **Beta on since v0.19**. Gates the `resources.quotaCheckStrategy` field of the Kueue Configuration (not a ClusterQueue field; see [configuration-api](configuration-api.md)). `IgnoreUndeclared` admits Workloads that request resources the [cluster-queue](cluster-queue.md) does not list, and those resources do not count against quota. `IgnoreUndeclared` together with `excludeResourcePrefixes` is a validation error[^pkg-config-validation.go]. PR #9808.
+- **`RejectUpdatesToCQWithInvalidOnFlavors`** — Alpha off in v0.18 (action-required), **Beta on since v0.20**. When enabled, ClusterQueue updates that reference invalid flavors in `AdmissionCheckStrategy.OnFlavors` are rejected at the validation webhook. Operators must fix any pre-existing invalid references before flipping the gate on.
 - **`SchedulingEquivalenceHashing`** — **Beta, default on, since v0.18** ([PR #11097](https://github.com/kubernetes-sigs/kueue/pull/11097), fixes [issue #10005](https://github.com/kubernetes-sigs/kueue/issues/10005)). When a Workload can't be admitted and is requeued to the inadmissible set, Workloads with the same scheduling hash are bulk-moved together instead of re-evaluated one at a time — an admission-throughput optimization. v0.18 **narrows** the trigger to two requeue reasons only — `RequeueReasonNoFit` and `RequeueReasonPreemptionNoCandidates` — so namespace-mismatched or preemption-gated Workloads are no longer incorrectly bulk-moved (the prior bug). See [scheduler-internals](scheduler-internals.md). Trade-off: a single Workload that consumes ~100% of a CQ's quota regresses on time-to-admission (it waits for the requeue batch / a capacity event). [PR #11399](https://github.com/kubernetes-sigs/kueue/pull/11399) folds each PodSet's **effective** `TotalRequests.Requests` (key `"requests"`) into `computeSchedulingHash`, not just the PodSet spec shape — necessary because [dra](dra.md) preprocessing rewrites a device-class resource into its DeviceClass-mapped logical resource in `TotalRequests` *without* mutating the pod spec, so two semantically different DRA Workloads would otherwise hash identically and wrongly share an equivalence-cache result.
 - **`TASHandleOverlappingFlavors`** — **GA/locked in v0.21 (pr-18193); Beta, on by default v0.18-v0.20** ([PR #11210](https://github.com/kubernetes-sigs/kueue/pull/11210); review discussed Alpha, but the merged commit 7b57e1111 registers `{0.18, Beta, on}`). Fixes node over-subscription when two TAS [resource-flavor](resource-flavor.md)s reference the same Topology and share the same hostname-leaf nodes. The whole aggregation path is guarded by this gate; with it off the old per-flavor usage tracking remains. See [topology-aware-scheduling](topology-aware-scheduling.md).
 - **`TASReplaceNodeOnNodeTaints`** — gates TAS NodeHotSwap on node taints: when a node assigned to an admitted Workload gains a `NoExecute`/`NoSchedule` taint the Workload's pods are relocated. [PR #11185](https://github.com/kubernetes-sigs/kueue/pull/11185) fixed it to evaluate taints against the Workload's **effective** tolerations (PodSet template + assigned ResourceFlavor + AdmissionCheck `PodSetUpdates`), not just the raw PodSet template. See [topology-aware-scheduling](topology-aware-scheduling.md).
-- **`MultiKueueManagerQuotaAutomation`** — **Alpha (new in v0.18), off by default** ([PR #11141](https://github.com/kubernetes-sigs/kueue/pull/11141), KEP-9988 "Alpha1" scope). When enabled (and opted in per-config via `MultiKueueConfig.spec.quotaManagement: Automated`; the field defaults to `Manual`. **Correction (2026-10-21):** this page earlier named the field `spec.quotaAutomation.mode`, which does not exist[^apis-kueue-v1beta2-multikueue_types.go]), a manager [cluster-queue](cluster-queue.md)'s nominal quota is kept equal to the sum of the corresponding worker-cluster quotas. See [multikueue](multikueue.md).
+- **`MultiKueueManagerQuotaAutomation`** — **removed in v0.21** (pr-18382; see the 2026-11 section). History: Alpha, off by default from v0.18 ([PR #11141](https://github.com/kubernetes-sigs/kueue/pull/11141), KEP-9988 "Alpha1" scope). When enabled (and opted in per-config via `MultiKueueConfig.spec.quotaManagement: Automated`; the field defaults to `Manual`. **Correction (2026-10-21):** this page earlier named the field `spec.quotaAutomation.mode`, which does not exist[^apis-kueue-v1beta2-multikueue_types.go]), a manager [cluster-queue](cluster-queue.md)'s nominal quota is kept equal to the sum of the corresponding worker-cluster quotas. See [multikueue](multikueue.md).
 - **`MultiKueueIncrementalDispatcherConfig`** — **Beta, on by default** ([PR #11208](https://github.com/kubernetes-sigs/kueue/pull/11208), KEP-9270, registered at v0.19). Enables the `multiKueue.incrementalDispatcherConfig.stepSize` config field controlling how many worker clusters the Incremental Dispatcher nominates per round (default 3, minimum 1). See [multikueue](multikueue.md).
 - **`KubeRayAccountForRedisCleanup`** — never shipped: proposed as a Beta bailout in [PR #11260](https://github.com/kubernetes-sigs/kueue/pull/11260) and dropped before merge. When KubeRay GCS fault tolerance is enabled, the Redis-cleanup Job requests (200m CPU / 256Mi memory) are always folded into the Ray head PodSet. See [integration-rayjob](integration-rayjob.md).
 - **`WorkloadIdentifierAnnotations`** — **default-enabled** ([PR #11409](https://github.com/kubernetes-sigs/kueue/pull/11409), cherry-picked to release-0.17 as the CP of #10311). Lets Kueue's PodGroup identifiers — `kueue.x-k8s.io/pod-group-name` and `kueue.x-k8s.io/prebuilt-workload-name` — be supplied as either labels (the existing API) **or** annotations. Motivation: setting them as *labels* meant they were subject to the 63-character label-value limit, so a [integration-leaderworkerset](integration-leaderworkerset.md) whose name exceeded 39 characters failed pod creation with `metadata.labels: Invalid value`. With the gate on, LWS uses the annotation counterparts, raising the supported name length to 52 characters; manual PodGroup definition via labels remains valid. See [integration-plain-pod](integration-plain-pod.md).
@@ -230,7 +297,7 @@ All entries below are **merged and shipped**. Where a gate has a different stage
 ### Scheduling / preemption
 
 - **`PrioritizePreemptorWorkloads`** — **Alpha, off by default** ([PR #13797](https://github.com/kubernetes-sigs/kueue/pull/13797), fixes #13662; cherry-picks [PR #14682](https://github.com/kubernetes-sigs/kueue/pull/14682)/0.19, [PR #14683](https://github.com/kubernetes-sigs/kueue/pull/14683)/0.18). Sorts a ClusterQueue's tracked *preemptor* Workload to the head of the scheduling iterator so the quota freed by staggered evictions is re-locked into the snapshot before competitors can steal it. Cures preemption thrashing when a preemptor needs several victims that finish evicting at different times. See [scheduler-internals: Preemptor prioritization](scheduler-internals.md#preemptor-prioritization) and [preemption](preemption.md).
-- **`RecomputeAssignmentUponPreemptionTargetsOverlap`** — **Beta** ([PR #14246](https://github.com/kubernetes-sigs/kueue/pull/14246)/0.19, [PR #14248](https://github.com/kubernetes-sigs/kueue/pull/14248); original #13863, fixes #13320). Recomputes an assignment produced during nomination when its preemption targets overlap targets already claimed earlier in the *same* cycle, instead of skipping the entry. Fixes starvation of a large "hero" Workload on a busy cluster. Previously such an entry was simply marked `skipped` (Phase 5, step 4 of [scheduler-internals](scheduler-internals.md)).
+- **`RecomputeAssignmentUponPreemptionTargetsOverlap`** — **Beta** ([PR #14246](https://github.com/kubernetes-sigs/kueue/pull/14246)/0.19, [PR #14248](https://github.com/kubernetes-sigs/kueue/pull/14248); original #13863, fixes #13320). Recomputes an assignment produced during nomination when its preemption targets overlap targets already claimed earlier in the *same* cycle, instead of skipping the entry. Fixes starvation of a large "hero" Workload on a busy cluster. Previously such an entry was marked `skipped` (Phase 5, item 8 "Overlap or no longer fits" of [scheduler-internals](scheduler-internals.md#phase-5-process-each-entry)). Now the gate recomputes the assignment in Phase 5, item 2.
 - **`TASRecomputeAssignmentWithinSchedulingCycle`** — the TAS counterpart. **Action required**: it could previously be enabled while `TopologyAwareScheduling` was off, which is meaningless; [PR #14256](https://github.com/kubernetes-sigs/kueue/pull/14256) (original #14237) makes it *depend* on `TopologyAwareScheduling`. If you disable TAS you must also set `TASRecomputeAssignmentWithinSchedulingCycle=false` before upgrading, or the manager refuses the configuration.
 - **`FairSharingReevaluatePreemptionCandidates`** — **Alpha, off by default in v0.20 and the 0.19/0.18 backports; Beta/on at 0.21 on main** (pr-17285; [PR #14128](https://github.com/kubernetes-sigs/kueue/pull/14128), fixes [issue #14122](https://github.com/kubernetes-sigs/kueue/issues/14122); cherry-picks [PR #14767](https://github.com/kubernetes-sigs/kueue/pull/14767), [PR #14768](https://github.com/kubernetes-sigs/kueue/pull/14768)). Re-runs the first fair-sharing strategy over the retry candidates when the first pass did not fit *and* it preempted Workloads from the preemptor's own ClusterQueue (which lowers the preemptor's DRS and can make previously-unfair candidates fair). The release note warns that enabling it increases exposure to the known fair-sharing preemption loop [issue #14543](https://github.com/kubernetes-sigs/kueue/issues/14543). **Update (2026-10-21)**: that loop is fixed by pr-16343 behind `FairSharingVerifyFinalTargets` (Beta/on; shipped in v0.20.1 and v0.19.8). See [fair-sharing](fair-sharing.md) and [fair-sharing: Re-evaluating candidates after preempting from the preemptor's own CQ](fair-sharing.md#re-evaluating-candidates-after-preempting-from-the-preemptors-own-cq).
 - **`SchedulingEquivalenceHashingIgnorePodSetName`** — **Beta, on by default on main (registered at 0.20)**; **Alpha, off by default on release-0.19** ([PR #14784](https://github.com/kubernetes-sigs/kueue/pull/14784); branch variants [PR #14804](https://github.com/kubernetes-sigs/kueue/pull/14804), [PR #14805](https://github.com/kubernetes-sigs/kueue/pull/14805)). Excludes each PodSet's `Name` from the scheduling-equivalence hash, because flavor assignment never reads it. Requires `SchedulingEquivalenceHashing`. Motivation: the Pod-group integration derives the PodSet name from the client-settable `kueue.x-k8s.io/role-hash` annotation, so a client that stamps a unique role hash per Workload got one equivalence class per Workload and the bulk-move-to-inadmissible optimization never matched. PodSet *ordering* and resource shape remain significant.
@@ -412,144 +479,264 @@ Not graduated: `PrioritySortingWithinCohort` (Beta/on since 0.6). The GA PR (pr-
 |---|---|---|
 | `DeclareWorkloadFailureOnUnretriablePodGroups` | main: **Beta/on** (pr-18195, 2026-11-02); release-0.20 / 0.19: **Alpha/off** (pr-18282 / pr-18281) | An unretriable pod group where not all Pods succeed produces a Workload with reason `Failed` (behaviour from pr-16156). Created as a gate so the fix could be cherry-picked. Shipped v0.20.5 / v0.19.12. Gate off keeps the previous "succeeded" outcome. |
 | `DisableMetricsAccessControl` | release-0.20 (pr-18310) / release-0.19 (pr-18290): **Alpha/off**, backport-only | Lets a trusted sidecar scrape HTTPS metrics without authN/authZ on an explicit loopback IP and port 1-65535 (wildcards, hostnames, non-loopback IPs, port 0 fail validation; `metrics.bindAddress: "0"` still disables metrics). It adapts main's pr-16035 without Configuration API changes. Removal planned v0.22. **Before upgrading to v0.21**, remove it and use `MetricsAccessControl` with `metrics.accessControlMode: None`; v0.21 does not recognise the old gate. Shipped v0.20.5 / v0.19.12. The alpha-enabled manifest sets it to `false` explicitly (#18399 / #18398) so `AllAlpha=true` does not break metrics bind-address validation (v0.20.6 / v0.19.13). |
-| `TASResidualPodAccounting` | release-0.20 (#18194) / release-0.19 (#18196): **Alpha/off** | Accounts bound Pods after a Workload releases quota to avoid extra preemptions while Pods are cleaned up. Requires `TopologyAwareScheduling`. Shipped v0.20.5 / v0.19.12. |
+| `TASResidualPodAccounting` | release-0.20 (#18194) / release-0.19 (#18196): **Alpha/off**; main: **0.21 Beta/on** (pr-16339) | Accounts bound Pods after a Workload releases quota to avoid extra preemptions while Pods are cleaned up. Requires `TopologyAwareScheduling`. Shipped v0.20.5 / v0.19.12. |
 | `RayClusterHeadPodReady` | release branches Alpha/off | Shipped v0.20.4 / v0.19.11 (see the 2026-10-28 section). |
 
 **Developer rule: gate PRs.** Changes that alter default behaviour are routinely given a gate after review ("as requested in this review": pr-18591, pr-18758). The PR template asks for a `Gate / Default / PreRelease / Version / Off-path test` block, and the off-path test (gate false) is expected. After editing `kube_features.go`, run `make generate-featuregates` to regenerate `site/data/featuregates/versioned_feature_list.yaml` and `test/compatibility_lifecycle/reference/versioned_feature_list.yaml`. A gate-off test must set the gate explicitly when the default flips (pr-18367, pr-18706 removed explicit `CustomMetricLabels` setup from tests).
 
-### Full stage table at kueue@966f00d21 (main, v0.21 development)
+### Gate changes in v0.21.0 and on main (2026-12 batch, kueue@272f3f31)
 
-**Rows reflect the stages at kueue@966f00d21 plus the graduations/removals listed in the 2026-11 section above; the new gates of that section (for example `DisableStatefulSetWorkloadNameFallback`, `WorkloadPriorityClassWatchesWorkloads`) are not repeated as rows.** Read from `defaultVersionedFeatureGates` in `pkg/features/kube_features.go` at the snapshot (re-verified 2026-10-28 against kueue@966f00d21: the only change since kueue@3bbb8cce4 is the new `RayClusterHeadPodReady`; earlier tables were at kueue@3bbb8cce4 and kueue@8922c563e). Entries with a `0.21` spec exist only on main; v0.20.x carries the gate (if at all) with a branch-specific spec (see below).
+v0.21.0 is released (`CHANGELOG/CHANGELOG-0.21.md`), and `main` now registers specs for 0.22.[^CHANGELOG-CHANGELOG-0.21.md] The sections above describe v0.21 as "main"; read them as v0.21.0. This batch adds the gates and stage changes that the earlier sections do not have. All PRs are merged.
 
-| Gate | Stage history (Kueue version, stage, default) |
+**New gates:**
+
+| Gate | Stage | What it does |
+|---|---|---|
+| `AllowAddingPodTemplateTolerations` | 0.21 Beta on | Allows adding tolerations to the PodSets of a Workload that holds a quota reservation, and to the Pod templates of a managed LeaderWorkerSet. Kueue copies them to the Workloads and, in MultiKueue, to the worker cluster. Removing or changing a toleration is still rejected (pr-17676).[^pr-17676] |
+| `CapacityBufferACC` | 0.21 Alpha off | Enables the CapacityBuffer AdmissionCheck controller (`kueue.x-k8s.io/capacity-buffer`, KEP-5133). It uses autoscaler CapacityBuffers and the alpha `CapacityBufferConfig` API (pr-17781).[^pr-17781] |
+| `ConfigurableInadmissibleWorkloadRequeuer` | 0.21 Beta on | Enables `inadmissibleWorkloadRequeuer.batchPeriod` in the Configuration (KEP-16450, default `1s`, at most `10m`) (pr-19384).[^pr-19384] See [configuration-api](configuration-api.md). |
+| `ConfigurablePreemptionLimits` | 0.21 Alpha off | Enables `PreemptionLimit` for [configurable-preemptions](configurable-preemptions.md) (KEP-16925). Requires `ConfigurablePreemptions` (pr-19358).[^pr-19358] |
+| `DisaggregatedSetIntegration` | 0.21 Alpha off | Enables the LWS DisaggregatedSet integration (KEP-11952). Kueue admits and preempts each slice as one Workload (pr-17675).[^pr-17675] |
+| `DQOLocalCapacityProvider` | 0.21 Alpha off | Enables the built-in `kueue.x-k8s.io/local-capacity` CapacityProvider, which publishes Node capacity for each ResourceFlavor. Requires `DynamicQuotaOrchestration` (pr-16080).[^pr-16080] See [dynamic-quota-orchestration](dynamic-quota-orchestration.md). |
+| `ElasticJobsViaWorkloadSlicesForSparkApplication` | 0.21 Alpha off | Enables elastic SparkApplications with dynamic allocation. Requires `ElasticJobsViaWorkloadSlices` and `SparkApplicationIntegration` (pr-17127).[^pr-17127] See [integration-spark](integration-spark.md). |
+| `FairSharingPreemptWithinClusterQueueFallback` | 0.21 Beta on | If the final check of `FairSharingVerifyFinalTargets` rejects the targets, Kueue searches again only in the Workloads of the own ClusterQueue that `withinClusterQueue` allows. Requires `FairSharingVerifyFinalTargets` (pr-19009).[^pr-19009] ACTION REQUIRED: if you disable `FairSharingVerifyFinalTargets`, disable this gate too. |
+| `PodGroupValidateTotalCountAnnotation` | 0.21 Beta on | Rejects a `kueue.x-k8s.io/pod-group-total-count` value above the `int32` maximum, which wrapped around in the PodSet count (pr-18863).[^pr-18863] |
+| `TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions` | 0.21 Beta on | Defers the fail-fast eviction of a TAS replacement while in-flight evictions can free a placement. It has no dependencies on purpose (pr-15263).[^pr-15263] |
+| `TASRejectInvalidPodIndexLabel` | 0.21 Beta on | Rejects a Pod whose `kueue.x-k8s.io/pod-group-pod-index-label` annotation names a label that does not hold the Pod index (pr-15867).[^pr-15867] |
+| `ValidateEffectiveRequestsOnPodTemplateUpdate` | **0.22** Beta on, main only | StatefulSet, LeaderWorkerSet and DisaggregatedSet webhooks reject a Pod template update that changes the quota that Kueue computes (pr-19868).[^pr-19868] |
+| `JobsWatchWorkloadPriorityClasses` | **0.22** Beta on, main only | Each job controller watches WorkloadPriorityClasses and reconciles the jobs whose `kueue.x-k8s.io/priority-class` label names a new class (pr-20215).[^pr-20215] |
+
+**Stage changes not listed above:**
+
+- `KueueDRAIntegrationConsumableCapacity`: 0.19 Alpha off → **0.21 Beta on** (pr-17636). It requires `KueueDRAIntegration`. ACTION REQUIRED: if you disable `KueueDRAIntegration`, disable this gate too, or the manager does not start.[^pr-17636]
+- `DisableWaitForPodsReady`: 0.19 Alpha off → **0.21 Deprecated off** (pr-19965). Kueue plans to remove it in 0.23.[^pkg-features-kube_features.go]
+- `TASResidualPodAccounting`: on main it is **0.21 Beta on** (pr-16339) and requires `TopologyAwareScheduling`. Only the 0.20 and 0.19 backports are Alpha off.[^pr-16339]
+- `PriorityBoost` (0.17 Alpha off): Kueue no longer reads the `kueue.x-k8s.io/priority-boost` annotation. The boost is now the `spec.priorityBoost` field of the Workload (pr-19177).[^pr-19177]
+
+### Full stage table at kueue@272f3f31 (main, after v0.21.0)
+
+The script that made this table read `defaultVersionedFeatureGates` in `pkg/features/kube_features.go` at the fixed commit. It has all 145 registered gates. "GA on (locked)" means `LockToDefault: true`. The "Spec" column links to the `VersionedSpecs` entry.[^pkg-features-kube_features.go] A spec with version `0.22` exists only on main. A release branch can carry a gate with a different spec (see the next section).
+
+| Gate | Stage history (Kueue version, stage, default) | Spec |
+|---|---|---|
+| `AdmissionFairSharing` | 0.12 Alpha off → 0.15 Beta on | [L1248](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1248) |
+| `AdmissionFairSharingAnchorAtQuotaReservation` | 0.20 Beta on | [L1252](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1252) |
+| `AdmissionGatedBy` | 0.17 Alpha off → 0.19 Beta on | [L1395](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1395) |
+| `AllowAddingPodTemplateTolerations` | 0.21 Beta on | [L1664](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1664) |
+| `AllowMutatingContainersWhenEffectiveRequestsDontChange` | 0.21 Beta on | [L1688](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1688) |
+| `AnnotationKeysToCopy` | 0.21 Beta on | [L1695](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1695) |
+| `AssignQueueLabelsForPods` | 0.17 Beta on → 0.21 GA on (locked) | [L1360](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1360) |
+| `CapacityBufferACC` | 0.21 Alpha off | [L1703](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1703) |
+| `ClassicalPreemptionCandidateOrderCache` | 0.21 Beta on | [L1523](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1523) |
+| `CleanupProvisioningRequestsOnEviction` | 0.19 Beta on | [L1445](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1445) |
+| `ConcurrentAdmission` | 0.18 Alpha off | [L1421](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1421) |
+| `ConfigurableInadmissibleWorkloadRequeuer` | 0.21 Beta on | [L1719](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1719) |
+| `ConfigurablePreemptionLimits` | 0.21 Alpha off | [L1707](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1707) |
+| `ConfigurablePreemptions` | 0.20 Alpha off | [L1609](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1609) |
+| `CustomMetricLabels` | 0.17 Alpha off → 0.21 Beta on | [L1381](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1381) |
+| `DeclareWorkloadFailureOnUnretriablePodGroups` | 0.21 Beta on | [L1648](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1648) |
+| `DeferRayServiceFinalizationForRedisCleanup` | 0.19 Beta on → 0.20 Deprecated off | [L1474](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1474) |
+| `DeploymentJobUIDLabel` | 0.20 Beta on | [L1605](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1605) |
+| `DisableStatefulSetWorkloadNameFallback` | 0.21 Beta on | [L1656](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1656) |
+| `DisableWaitForPodsReady` | 0.19 Alpha off → 0.21 Deprecated off | [L1206](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1206) |
+| `DisaggregatedSetIntegration` | 0.21 Alpha off | [L1691](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1691) |
+| `DQOLocalCapacityProvider` | 0.21 Alpha off | [L1594](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1594) |
+| `DQOMultiKueueCapacityProvider` | 0.21 Alpha off | [L1660](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1660) |
+| `DynamicQuotaOrchestration` | 0.20 Alpha off | [L1590](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1590) |
+| `ElasticJobsViaWorkloadSlices` | 0.13 Alpha off → 0.18 Beta on | [L1259](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1259) |
+| `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` | 0.20 Alpha off | [L1269](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1269) |
+| `ElasticJobsViaWorkloadSlicesForProvisioningRequests` | 0.20 Alpha off | [L1263](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1263) |
+| `ElasticJobsViaWorkloadSlicesForSparkApplication` | 0.21 Alpha off | [L1272](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1272) |
+| `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` | 0.20 Alpha off | [L1196](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1196) |
+| `ElasticJobsViaWorkloadSlicesWithTAS` | 0.17 Alpha off | [L1266](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1266) |
+| `EnforceProvisioningPodTemplateContents` | 0.20 Beta on | [L1527](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1527) |
+| `FailureRecoveryPolicy` | 0.15 Alpha off | [L1346](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1346) |
+| `FairSharingPreemptWithinClusterQueueFallback` | 0.21 Beta on | [L1715](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1715) |
+| `FairSharingPreemptWithinNominal` | 0.17 Beta on | [L1216](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1216) |
+| `FairSharingPrioritizeNonBorrowing` | 0.17 Beta on | [L1219](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1219) |
+| `FairSharingReevaluatePreemptionCandidates` | 0.20 Alpha off → 0.21 Beta on | [L1585](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1585) |
+| `FairSharingRefill` | 0.20 Alpha off | [L1222](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1222) |
+| `FairSharingVerifyFinalTargets` | 0.21 Beta on | [L1640](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1640) |
+| `FastQuotaReleaseInPodIntegration` | 0.17 Alpha off | [L1402](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1402) |
+| `FinalizeTerminatingPodGroups` | 0.20 Beta on | [L1405](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1405) |
+| `FinishOrphanedWorkloads` | 0.18 Beta on | [L1412](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1412) |
+| `FlavorFungibility` | 0.5 Beta on | [L1199](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1199) |
+| `FlavorFungibilityPreserveScanProgress` | 0.20 Beta on | [L1556](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1556) |
+| `HighMaxParallelismWithinReconcile` | 0.20 Beta on | [L1628](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1628) |
+| `JobsWatchWorkloadPriorityClasses` | 0.22 Beta on | [L1731](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1731) |
+| `KubeRayEvictOnInconsistentTopologyRequest` | 0.21 Alpha off | [L1636](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1636) |
+| `KubeRayServiceUsingTopLevelSuspend` | 0.21 Beta on | [L1487](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1487) |
+| `KueueDRADeviceFeasibility` | 0.20 Alpha off | [L1511](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1511) |
+| `KueueDRAExcludeDeviceClasses` | 0.21 Alpha off | [L1684](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1684) |
+| `KueueDRAIntegration` | 0.18 Beta on | [L1298](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1298) |
+| `KueueDRAIntegrationConsumableCapacity` | 0.19 Alpha off → 0.21 Beta on | [L1318](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1318) |
+| `KueueDRAIntegrationDeviceTaints` | 0.20 Alpha off | [L1515](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1515) |
+| `KueueDRAIntegrationExtendedResource` | 0.18 Alpha off → 0.19 Beta on | [L1301](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1301) |
+| `KueueDRAIntegrationPartitionableDevices` | 0.18 Alpha off → 0.19 Beta on | [L1313](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1313) |
+| `KueueDRAIntegrationPrioritizedList` | 0.20 Alpha off → 0.21 Beta on | [L1323](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1323) |
+| `KueueDRARejectWorkloadsWhenDRADisabled` | 0.18 Beta on | [L1309](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1309) |
+| `LeaderWorkerSetRejectGroupIdentityHash` | 0.21 Beta on | [L1676](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1676) |
+| `LocalQueueMetrics` | 0.10 Alpha off → 0.17 Beta on | [L1239](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1239) |
+| `LWSImmutableGroupSize` | 0.20 Beta on | [L1552](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1552) |
+| `MetricForWorkloadCreationLatency` | 0.18 Beta on → 0.21 GA on (locked) | [L1428](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1428) |
+| `MetricsAccessControl` | 0.21 Alpha off | [L1378](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1378) |
+| `MetricsForCohorts` | 0.18 Beta on | [L1442](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1442) |
+| `MultiKueue` | 0.6 Alpha off → 0.9 Beta on | [L1225](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1225) |
+| `MultiKueueAdaptersForCustomJobs` | 0.14 Alpha off → 0.15 Beta on | [L1328](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1328) |
+| `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` | 0.20 Alpha off | [L1229](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1229) |
+| `MultiKueueClusterProfile` | 0.15 Alpha off → 0.21 Beta on | [L1342](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1342) |
+| `MultiKueueIncrementalDispatcherConfig` | 0.19 Beta on | [L1415](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1415) |
+| `MultiKueueIncrementalDispatcherRespectConfigOrder` | 0.19 Beta on | [L1418](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1418) |
+| `MultiKueueJobSuspendedWorkaroundDisabled` | 0.21 Alpha off | [L1672](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1672) |
+| `MultiKueueKubeConfigPathValidation` | 0.19 Alpha off → 0.20 Beta on | [L1335](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1335) |
+| `MultiKueueOrchestratedPreemption` | 0.17 Alpha off → 0.20 Beta on | [L1388](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1388) |
+| `MultiKueueRayInTreeAutoscaling` | 0.20 Alpha off | [L1232](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1232) |
+| `MultiKueueRemoteSpecSync` | 0.20 Beta on | [L1568](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1568) |
+| `MultiKueueReuseClientConnectionConfigForWorkers` | 0.20 Beta on | [L1598](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1598) |
+| `PartialAdmission` | 0.4 Alpha off → 0.5 Beta on | [L1192](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1192) |
+| `PartialPreemption` | 0.21 Alpha off | [L1699](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1699) |
+| `PodGroupSchedulingShapeOrdering` | 0.20 Beta on | [L1375](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1375) |
+| `PodGroupValidateTotalCountAnnotation` | 0.21 Beta on | [L1723](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1723) |
+| `PodIntegrationCountSucceededPodsAsReady` | 0.20 Beta on | [L1613](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1613) |
+| `PodIntegrationValidateGroupOwner` | 0.18 Beta on | [L1576](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1576) |
+| `PodIntegrationVerifyRoleRequests` | 0.21 Beta on | [L1644](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1644) |
+| `PrioritizePreemptorWorkloads` | 0.20 Alpha off | [L1548](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1548) |
+| `PriorityBoost` | 0.17 Alpha off | [L1392](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1392) |
+| `PrioritySortingWithinCohort` | 0.6 Beta on | [L1213](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1213) |
+| `QuotaCheckStrategy` | 0.18 Alpha off → 0.19 Beta on | [L1424](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1424) |
+| `RayClusterHeadPodReady` | 0.21 Beta on | [L1479](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1479) |
+| `RayServiceValidateUpgradeStrategy` | 0.20 Beta on | [L1483](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1483) |
+| `ReclaimablePods` | 0.15 Beta on | [L1339](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1339) |
+| `RecomputeAssignmentUponPreemptionTargetsOverlap` | 0.20 Beta on | [L1572](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1572) |
+| `RejectUpdatesToCQWithInvalidOnFlavors` | 0.18 Alpha off → 0.20 Beta on | [L1408](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1408) |
+| `RemoveFinalizersWithStrictPatch` | 0.17 Beta on → 0.21 GA on (locked) | [L1353](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1353) |
+| `ReservedResourceNameValidation` | 0.20 Beta on | [L1305](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1305) |
+| `SchedulerLibraryDeepIntegration` | 0.21 Alpha off | [L1632](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1632) |
+| `SchedulerLibraryIntegration` | 0.19 Alpha off | [L1507](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1507) |
+| `SchedulingEquivalenceHashing` | 0.17 Beta off → 0.18 Beta on | [L1368](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1368) |
+| `SchedulingEquivalenceHashingIgnorePodSetName` | 0.20 Beta on | [L1372](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1372) |
+| `ShortWorkloadNames` | 0.17 Alpha off | [L1399](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1399) |
+| `SkipAncestorCheckForDeletedWorkloads` | 0.20 Beta on | [L1560](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1560) |
+| `SkipChildJobSuspension` | 0.20 Alpha off | [L1564](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1564) |
+| `SkipReassignmentForPodOwnedWorkloads` | 0.19 Beta on | [L1289](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1289) |
+| `SparkApplicationIntegration` | 0.17 Alpha off | [L1385](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1385) |
+| `TASAncestorCapacityTieBreak` | 0.21 Beta on | [L1668](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1668) |
+| `TASAssignmentsEncodingByHostnamePrefix` | 0.19 Beta on | [L1295](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1295) |
+| `TASBalancedPlacement` | 0.15 Alpha off | [L1292](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1292) |
+| `TASCacheNodeMatchResults` | 0.19 Beta on | [L1491](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1491) |
+| `TASCacheTopologyTree` | 0.20 Beta on | [L1499](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1499) |
+| `TASCachingRemainingResources` | 0.19 Beta on | [L1495](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1495) |
+| `TASFailedNodeReplacement` | 0.12 Alpha off → 0.14 Beta on | [L1255](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1255) |
+| `TASFailedNodeReplacementFailFast` | 0.13 Alpha off → 0.14 Beta on | [L1275](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1275) |
+| `TASGroupedPodSetSlicing` | 0.20 Beta on | [L1503](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1503) |
+| `TASHandleOverlappingFlavors` | 0.18 Beta on → 0.21 GA on (locked) | [L1448](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1448) |
+| `TASLeaderPodSetFeasibility` | 0.20 Beta on | [L1458](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1458) |
+| `TASMultiLayerTopology` | 0.17 Alpha off → 0.19 Beta on | [L1364](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1364) |
+| `TASNodeFeasibilityForAllLevels` | 0.20 Beta on | [L1455](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1455) |
+| `TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions` | 0.21 Beta on | [L1279](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1279) |
+| `TASPartialSlices` | 0.20 Beta on | [L1620](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1620) |
+| `TASProfileMixed` | 0.10 Alpha off → 0.15 Beta on → 0.21 GA on (locked) | [L1243](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1243) |
+| `TASRecomputeAssignmentWithinSchedulingCycle` | 0.19 Beta on | [L1466](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1466) |
+| `TASRejectFalseUnconstrainedTopology` | 0.20 Alpha off | [L1540](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1540) |
+| `TASRejectInvalidPodIndexLabel` | 0.21 Beta on | [L1652](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1652) |
+| `TASReplaceMultipleFailedNodes` | 0.20 Alpha off | [L1286](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1286) |
+| `TASReplaceNodeOnNodeTaints` | 0.17 Beta on | [L1357](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1357) |
+| `TASReplaceNodeOnPodTermination` | 0.13 Alpha off → 0.14 Beta on | [L1282](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1282) |
+| `TASResidualPodAccounting` | 0.21 Beta on | [L1452](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1452) |
+| `TASRespectNodeAffinityPreferred` | 0.18 Alpha off | [L1432](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1432) |
+| `TASTopologySpreading` | 0.20 Alpha off | [L1601](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1601) |
+| `TASValidateWorkloadSliceSize` | 0.20 Beta on → 0.21 GA on (locked) | [L1535](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1535) |
+| `TLSOptions` | 0.16 Beta on → 0.20 GA on (locked) | [L1349](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1349) |
+| `TopologyAwareScheduling` | 0.9 Alpha off → 0.14 Beta on | [L1235](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1235) |
+| `UnadmittedWorkloadsExplicitStatus` | 0.19 Alpha off | [L1470](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1470) |
+| `UnadmittedWorkloadsObservability` | 0.19 Alpha off → 0.20 Beta on | [L1461](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1461) |
+| `ValidateEffectiveRequestsOnPodTemplateUpdate` | 0.22 Beta on | [L1727](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1727) |
+| `ValidateRayAndSparkJobUpdates` | 0.18 Beta on → 0.21 GA on (locked) | [L1580](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1580) |
+| `VectorizedResourceRequests` | 0.19 Beta on | [L1519](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1519) |
+| `VisibilityOnDemand` | 0.6 Alpha off → 0.9 Beta on | [L1202](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1202) |
+| `WaitForPodsReadyMaxNotReady` | 0.20 Alpha off | [L1624](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1624) |
+| `WaitForPodsReadyUnscheduledTimeout` | 0.20 Alpha off | [L1210](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1210) |
+| `WorkloadIdentifierAnnotations` | 0.18 Beta on | [L1435](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1435) |
+| `WorkloadLevelWaitForPodsReady` | 0.20 Alpha off | [L1616](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1616) |
+| `WorkloadPriorityClassDefaulting` | 0.18 Alpha off → 0.20 Beta on | [L1438](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1438) |
+| `WorkloadPriorityClassWatchesWorkloads` | 0.21 Beta on | [L1680](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1680) |
+| `WorkloadRequestUseMergePatch` | 0.14 Alpha off | [L1332](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1332) |
+| `WorkloadValidateResourcesAreNonNegative` | 0.20 Beta on | [L1531](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1531) |
+| `WorkloadValidateUniquePodSetUpdates` | 0.21 Beta on | [L1711](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1711) |
+| `WorkloadValidationForPodSetMetadata` | 0.20 Beta on | [L1544](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1544) |
+
+#### Removed gates
+
+`site/data/featuregates/removed_feature_list.yaml` keeps the history of removed gates. Its `to` field is the last Kueue version that has the gate. Setting a removed gate makes the manager fail at startup.[^site-data-featuregates-removed_feature_list.yaml]
+
+| Gate | Last stage before removal | Last version with the gate |
+|---|---|---|
+| `AdmissionCheckValidationRules`, `KeepQuotaForProvReqRetry` | Deprecated | 0.12 |
+| `MultiplePreemptions`, `WorkloadResourceRequestsSummary` | GA | 0.13 |
+| `QueueVisibility` | Deprecated | 0.14 |
+| `ManagedJobsNamespaceSelector`, `ProvisioningACC` | GA | 0.15 |
+| `ExposeFlavorsInLocalQueue` | Deprecated | 0.15 |
+| `ConfigurableResourceTransformations` | GA | 0.16 |
+| `FlavorFungibilityImplicitPreferenceDefault`, `TASProfileLeastFreeCapacity` | Deprecated | 0.16 |
+| `LocalQueueDefaulting` | GA | not given (the entry has only `version: "0.17"`) |
+| `LendingLimit`, `MultiKueueBatchJobWithManagedBy`, `SanitizePodSets` | GA | 0.18 |
+| `DynamicResourceAllocation`, `DRAExtendedResources` | Deprecated (renamed to `KueueDRAIntegration*`) | 0.18 |
+| `HierarchicalCohorts`, `ObjectRetentionPolicies`, `SkipFinalizersForPodsSuspendedByParent` | GA | 0.19 |
+| `MultiKueueAllowInsecureKubeconfigs` | Deprecated | 0.19 |
+| `ManagedJobsNamespaceSelectorAlwaysRespected`, `MultiKueueRedoAdmissionOnEvictionInWorker`, `MultiKueueWaitForWorkloadAdmitted`, `PropagateBatchJobLabelsToWorkload` | GA | 0.20 (removed in 0.21; pr-17989 removed `ManagedJobsNamespaceSelectorAlwaysRespected`) |
+| `MultiKueueManagerQuotaAutomation`, `SchedulerLongRequeueInterval`, `SchedulerTimestampPreemptionBuffer` | Alpha | 0.20 (removed in 0.21; pr-18382 removed `MultiKueueManagerQuotaAutomation`) |
+| `TASReplaceNodeDueToNotReadyOverFixedTime` | Deprecated | 0.20 |
+
+### Gate dependencies at the fixed commit
+
+`defaultFeatureGateDependencies` lists 39 gates that require other gates. If a required gate is off while the dependent gate is on, the manager does not start.[^pkg-features-kube_features.go] The map leaves out GA TAS gates (`TASProfileMixed`, `TASHandleOverlappingFlavors`), because a locked GA gate cannot depend on the Beta `TopologyAwareScheduling`. Their code stays inactive when TAS is off.
+
+| Gate | Requires |
 |---|---|
-| `AdmissionFairSharing` | 0.12 Alpha off → 0.15 Beta on |
-| `AdmissionFairSharingAnchorAtQuotaReservation` | 0.20 Beta on |
-| `AdmissionGatedBy` | 0.17 Alpha off → 0.19 Beta on |
-| `AssignQueueLabelsForPods` | 0.17 Beta on → **0.21 GA on (locked; removal planned v0.23)** (pr-18180) |
-| `ClassicalPreemptionCandidateOrderCache` | 0.21 Beta on |
-| `CleanupProvisioningRequestsOnEviction` | 0.19 Beta on |
-| `ConcurrentAdmission` | 0.18 Alpha off |
-| `ConfigurablePreemptions` | 0.20 Alpha off |
-| `CustomMetricLabels` | 0.17 Alpha off → **0.21 Beta on** (pr-18706) |
-| `DeferRayServiceFinalizationForRedisCleanup` | 0.19 Beta on → 0.20 Deprecated off |
-| `DeploymentJobUIDLabel` | 0.20 Beta on |
-| `DisableWaitForPodsReady` | 0.19 Alpha off |
-| `DynamicQuotaOrchestration` | 0.20 Alpha off |
-| `ElasticJobsViaWorkloadSlices` | 0.13 Alpha off → 0.18 Beta on |
-| `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` | 0.20 Alpha off |
-| `ElasticJobsViaWorkloadSlicesForProvisioningRequests` | 0.20 Alpha off |
-| `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` | 0.20 Alpha off |
-| `ElasticJobsViaWorkloadSlicesWithTAS` | 0.17 Alpha off |
-| `EnforceProvisioningPodTemplateContents` | 0.20 Beta on |
-| `FailureRecoveryPolicy` | 0.15 Alpha off |
-| `FairSharingPreemptWithinNominal` | 0.17 Beta on |
-| `FairSharingPrioritizeNonBorrowing` | 0.17 Beta on |
-| `FairSharingReevaluatePreemptionCandidates` | 0.20 Alpha off → 0.21 Beta on |
-| `FairSharingRefill` | 0.20 Alpha off |
-| `FairSharingVerifyFinalTargets` | 0.21 Beta on |
-| `FastQuotaReleaseInPodIntegration` | 0.17 Alpha off |
-| `FinalizeTerminatingPodGroups` | 0.20 Beta on (Beta/on since v0.20.0; Alpha/off only on release-0.19) |
-| `FinishOrphanedWorkloads` | 0.18 Beta on |
-| `FlavorFungibility` | 0.5 Beta on |
-| `FlavorFungibilityPreserveScanProgress` | 0.20 Beta on |
-| `HighMaxParallelismWithinReconcile` | 0.20 Beta on |
-| `KubeRayEvictOnInconsistentTopologyRequest` | 0.21 Alpha off |
-| `KubeRayServiceUsingTopLevelSuspend` | 0.21 Beta on |
-| `KueueDRADeviceFeasibility` | 0.20 Alpha off |
-| `KueueDRAIntegration` | 0.18 Beta on |
-| `KueueDRAIntegrationConsumableCapacity` | 0.19 Alpha off |
-| `KueueDRAIntegrationDeviceTaints` | 0.20 Alpha off |
-| `KueueDRAIntegrationExtendedResource` | 0.18 Alpha off → 0.19 Beta on |
-| `KueueDRAIntegrationPartitionableDevices` | 0.18 Alpha off → 0.19 Beta on |
-| `KueueDRAIntegrationPrioritizedList` | 0.20 Alpha off; 0.21 Beta on |
-| `KueueDRARejectWorkloadsWhenDRADisabled` | 0.18 Beta on |
-| `LocalQueueMetrics` | 0.10 Alpha off → 0.17 Beta on |
-| `LWSImmutableGroupSize` | 0.20 Beta on |
-| `ManagedJobsNamespaceSelectorAlwaysRespected` | **removed** from main in v0.21 (pr-17989); was 0.13 Alpha off → 0.15 Beta on → 0.19 GA on (locked) |
-| `MetricForWorkloadCreationLatency` | 0.18 Beta on → 0.21 GA on (locked) |
-| `MetricsAccessControl` | 0.21 Alpha off |
-| `MetricsForCohorts` | 0.18 Beta on |
-| `MultiKueue` | 0.6 Alpha off → 0.9 Beta on |
-| `MultiKueueAdaptersForCustomJobs` | 0.14 Alpha off → 0.15 Beta on |
-| `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` | 0.20 Alpha off |
-| `MultiKueueClusterProfile` | 0.15 Alpha off → **0.21 Beta on** (pr-18367) |
-| `MultiKueueIncrementalDispatcherConfig` | 0.19 Beta on |
-| `MultiKueueIncrementalDispatcherRespectConfigOrder` | 0.19 Beta on |
-| `MultiKueueKubeConfigPathValidation` | 0.19 Alpha off → 0.20 Beta on |
-| `MultiKueueManagerQuotaAutomation` | **removed** in v0.21 (pr-18382) |
-| `MultiKueueOrchestratedPreemption` | 0.17 Alpha off → 0.20 Beta on |
-| `MultiKueueRayInTreeAutoscaling` | 0.20 Alpha off |
-| `MultiKueueRemoteSpecSync` | 0.20 Beta on |
-| `MultiKueueReuseClientConnectionConfigForWorkers` | 0.20 Beta on |
-| `PartialAdmission` | 0.4 Alpha off → 0.5 Beta on |
-| `PodGroupSchedulingShapeOrdering` | 0.20 Beta on (backports Alpha off in v0.19.7 / v0.18.11: pr-16358, pr-16365) |
-| `PodIntegrationCountSucceededPodsAsReady` | 0.20 Beta on |
-| `PodIntegrationValidateGroupOwner` | 0.18 Beta on |
-| `PodIntegrationVerifyRoleRequests` | 0.21 Beta on |
-| `PrioritizePreemptorWorkloads` | 0.20 Alpha off |
-| `PriorityBoost` | 0.17 Alpha off |
-| `PrioritySortingWithinCohort` | 0.6 Beta on |
-| `QuotaCheckStrategy` | 0.18 Alpha off → 0.19 Beta on |
-| `RayClusterHeadPodReady` | 0.21 Beta on (release-0.20/0.19 backports: Alpha off) |
-| `RayServiceValidateUpgradeStrategy` | 0.20 Beta on |
-| `ReclaimablePods` | 0.15 Beta on |
-| `RecomputeAssignmentUponPreemptionTargetsOverlap` | 0.20 Beta on |
-| `RejectUpdatesToCQWithInvalidOnFlavors` | 0.18 Alpha off → 0.20 Beta on |
-| `RemoveFinalizersWithStrictPatch` | 0.17 Beta on → **0.21 GA on (locked; removal planned v0.23)** (pr-18176) |
-| `ReservedResourceNameValidation` | 0.20 Beta on |
-| `SchedulerLibraryDeepIntegration` | 0.21 Alpha off |
-| `SchedulerLibraryIntegration` | 0.19 Alpha off |
-| `SchedulingEquivalenceHashing` | 0.17 Beta off → 0.18 Beta on |
-| `SchedulingEquivalenceHashingIgnorePodSetName` | 0.20 Beta on |
-| `ShortWorkloadNames` | 0.17 Alpha off |
-| `SkipAncestorCheckForDeletedWorkloads` | 0.20 Beta on |
-| `SkipChildJobSuspension` | 0.20 Alpha off |
-| `SkipReassignmentForPodOwnedWorkloads` | 0.19 Beta on |
-| `SparkApplicationIntegration` | 0.17 Alpha off |
-| `TASAssignmentsEncodingByHostnamePrefix` | 0.19 Beta on |
-| `TASBalancedPlacement` | 0.15 Alpha off |
-| `TASCacheNodeMatchResults` | 0.19 Beta on |
-| `TASCacheTopologyTree` | 0.20 Beta on |
-| `TASCachingRemainingResources` | 0.19 Beta on |
-| `TASFailedNodeReplacement` | 0.12 Alpha off → 0.14 Beta on |
-| `TASFailedNodeReplacementFailFast` | 0.13 Alpha off → 0.14 Beta on |
-| `TASGroupedPodSetSlicing` | 0.20 Beta on |
-| `TASHandleOverlappingFlavors` | 0.18 Beta on → **0.21 GA on (locked)** (pr-18193) |
-| `TASLeaderPodSetFeasibility` | 0.20 Beta on |
-| `TASMultiLayerTopology` | 0.17 Alpha off → 0.19 Beta on |
-| `TASNodeFeasibilityForAllLevels` | 0.20 Beta on |
-| `TASPartialSlices` | 0.20 Beta on |
-| `TASProfileMixed` | 0.10 Alpha off → 0.15 Beta on → **0.21 GA on (locked)** (pr-18193) |
-| `TASRecomputeAssignmentWithinSchedulingCycle` | 0.19 Beta on |
-| `TASRejectFalseUnconstrainedTopology` | 0.20 Alpha off |
-| `TASReplaceMultipleFailedNodes` | 0.20 Alpha off |
-| `TASReplaceNodeDueToNotReadyOverFixedTime` | 0.17 Beta on → 0.19 Deprecated off → **removed in 0.21** (pr-19806) |
-| `TASReplaceNodeOnNodeTaints` | 0.17 Beta on |
-| `TASReplaceNodeOnPodTermination` | 0.13 Alpha off → 0.14 Beta on |
-| `TASRespectNodeAffinityPreferred` | 0.18 Alpha off |
-| `TASTopologySpreading` | 0.20 Alpha off |
-| `TASValidateWorkloadSliceSize` | 0.20 Beta on → 0.21 GA on (locked) |
-| `TLSOptions` | 0.16 Beta on → 0.20 GA on (locked) |
-| `TopologyAwareScheduling` | 0.9 Alpha off → 0.14 Beta on |
-| `UnadmittedWorkloadsExplicitStatus` | 0.19 Alpha off |
-| `UnadmittedWorkloadsObservability` | 0.19 Alpha off → 0.20 Beta on |
-| `ValidateRayAndSparkJobUpdates` | 0.18 Beta on → **0.21 GA on (locked)** (pr-18038) |
-| `VectorizedResourceRequests` | 0.19 Beta on |
-| `VisibilityOnDemand` | 0.6 Alpha off → 0.9 Beta on |
-| `WaitForPodsReadyMaxNotReady` | 0.20 Alpha off |
-| `WaitForPodsReadyUnscheduledTimeout` | 0.20 Alpha off |
-| `WorkloadIdentifierAnnotations` | 0.18 Beta on |
-| `WorkloadLevelWaitForPodsReady` | 0.20 Alpha off |
-| `WorkloadPriorityClassDefaulting` | 0.18 Alpha off → 0.20 Beta on |
-| `WorkloadRequestUseMergePatch` | 0.14 Alpha off |
-| `WorkloadValidateResourcesAreNonNegative` | 0.20 Beta on |
-| `WorkloadValidationForPodSetMetadata` | 0.20 Beta on |
+| `AdmissionFairSharingAnchorAtQuotaReservation` | `AdmissionFairSharing` |
+| `ConfigurablePreemptionLimits` | `ConfigurablePreemptions` |
+| `DQOLocalCapacityProvider` | `DynamicQuotaOrchestration` |
+| `DQOMultiKueueCapacityProvider` | `DynamicQuotaOrchestration`, `MultiKueue` |
+| `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` | `ElasticJobsViaWorkloadSlices` |
+| `ElasticJobsViaWorkloadSlicesForProvisioningRequests` | `ElasticJobsViaWorkloadSlices` |
+| `ElasticJobsViaWorkloadSlicesForSparkApplication` | `ElasticJobsViaWorkloadSlices`, `SparkApplicationIntegration` |
+| `ElasticJobsViaWorkloadSlicesWithTAS` | `ElasticJobsViaWorkloadSlices`, `TopologyAwareScheduling` |
+| `FairSharingPreemptWithinClusterQueueFallback` | `FairSharingVerifyFinalTargets` |
+| `FlavorFungibilityPreserveScanProgress` | `FlavorFungibility` |
+| `KueueDRADeviceFeasibility` | `KueueDRAIntegration`, `TopologyAwareScheduling`, `TASNodeFeasibilityForAllLevels` |
+| `KueueDRAExcludeDeviceClasses` | `KueueDRAIntegration` |
+| `KueueDRAIntegrationConsumableCapacity` | `KueueDRAIntegration` |
+| `KueueDRAIntegrationDeviceTaints` | `KueueDRADeviceFeasibility` |
+| `KueueDRAIntegrationExtendedResource` | `KueueDRAIntegration` |
+| `KueueDRAIntegrationPartitionableDevices` | `KueueDRAIntegration` |
+| `KueueDRAIntegrationPrioritizedList` | `KueueDRAIntegration` |
+| `MultiKueueRayInTreeAutoscaling` | `MultiKueue`, `ElasticJobsViaWorkloadSlices`, `SkipChildJobSuspension` |
+| `MultiKueueReuseClientConnectionConfigForWorkers` | `MultiKueue` |
+| `SchedulerLibraryDeepIntegration` | `SchedulerLibraryIntegration` |
+| `SchedulerLibraryIntegration` | `TopologyAwareScheduling` |
+| `SchedulingEquivalenceHashingIgnorePodSetName` | `SchedulingEquivalenceHashing` |
+| `TASBalancedPlacement` | `TopologyAwareScheduling` |
+| `TASFailedNodeReplacement` | `TopologyAwareScheduling` |
+| `TASFailedNodeReplacementFailFast` | `TopologyAwareScheduling`, `TASFailedNodeReplacement` |
+| `TASGroupedPodSetSlicing` | `TopologyAwareScheduling` |
+| `TASLeaderPodSetFeasibility` | `TopologyAwareScheduling` |
+| `TASMultiLayerTopology` | `TopologyAwareScheduling` |
+| `TASNodeFeasibilityForAllLevels` | `TopologyAwareScheduling` |
+| `TASPartialSlices` | `TopologyAwareScheduling` |
+| `TASRecomputeAssignmentWithinSchedulingCycle` | `TopologyAwareScheduling` |
+| `TASRejectFalseUnconstrainedTopology` | `TopologyAwareScheduling` |
+| `TASReplaceMultipleFailedNodes` | `TopologyAwareScheduling`, `TASFailedNodeReplacement` |
+| `TASReplaceNodeOnNodeTaints` | `TopologyAwareScheduling` |
+| `TASReplaceNodeOnPodTermination` | `TopologyAwareScheduling`, `TASFailedNodeReplacement` |
+| `TASResidualPodAccounting` | `TopologyAwareScheduling` |
+| `TASRespectNodeAffinityPreferred` | `TopologyAwareScheduling` |
+| `TASTopologySpreading` | `TopologyAwareScheduling` |
+| `UnadmittedWorkloadsExplicitStatus` | `UnadmittedWorkloadsObservability` |
 
 
 ## Registering a gate on a release branch
 
-Kueue never sets an emulation version, so the effective version used by `featureSpecAtEmulationAndMinCompatVersion` is Kubernetes' `DefaultKubeBinaryVersion` (1.36 at the time of writing), **not** the Kueue version. `featureSpecAtEmulationAndMinCompatVersion` selects the highest spec at or below that version, so a spec written as `{0.20, Default: true, Beta}` is still selected on a release-0.19 build and the gate lands **enabled by default there too**. A cherry-pick that wants the gate off on the branch must therefore rewrite the spec as `{0.19, Default: false, Alpha}` rather than reuse the main spec. ([PR #14804](https://github.com/kubernetes-sigs/kueue/pull/14804))
+Kueue never sets an emulation version, so the effective version used by `featureSpecAtEmulationAndMinCompatVersion` is Kubernetes' `DefaultKubeBinaryVersion` (1.37 in the vendored `k8s.io/component-base` at kueue@272f3f31; it was 1.36 when this section was first written), **not** the Kueue version. `featureSpecAtEmulationAndMinCompatVersion` selects the highest spec at or below that version, so a spec written as `{0.20, Default: true, Beta}` is still selected on a release-0.19 build and the gate lands **enabled by default there too**. A cherry-pick that wants the gate off on the branch must therefore rewrite the spec as `{0.19, Default: false, Alpha}` rather than reuse the main spec. ([PR #14804](https://github.com/kubernetes-sigs/kueue/pull/14804))
 
 Examples: `RayClusterHeadPodReady` is `{0.21, Beta, on}` on main and `{0.20, Alpha, off}` / `{0.19, Alpha, off}` in pr-17603 / pr-17604; `ClassicalPreemptionCandidateOrderCache` is `{0.21, Beta, on}` on main and Alpha/off in its 0.20/0.19 backports (pr-17295, pr-17296); `PodIntegrationVerifyRoleRequests` shipped Alpha/off in v0.20.2 / v0.19.9. Earlier: `SkipChildJobSuspension` is `{0.20, Alpha, off}` on main but its 0.19/0.18 backports (pr-16460, pr-16461) rewrite the introduction version to `0.19`; `KubeRayServiceUsingTopLevelSuspend` is `{0.21, Beta, on}` on main but shipped in v0.20.1 as Alpha/off[^pr-16460][^CHANGELOG-CHANGELOG-0.20.md]. Always read the gate stage from the branch you run, not from main.
 
@@ -567,6 +754,8 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 ## Related pages
 
 - [release-process](release-process.md) — when gates graduate.
+- [configuration-api](configuration-api.md) — the `featureGates` field and the Configuration fields that gates control.
+- [labels-and-annotations](labels-and-annotations.md) — labels and annotations that some gates control.
 - [fair-sharing](fair-sharing.md), [topology-aware-scheduling](topology-aware-scheduling.md), [multikueue](multikueue.md), [elastic-jobs](elastic-jobs.md) — feature-area pages that reference their gates.
 
 [^apis-kueue-v1beta2-multikueue_types.go]: [`apis/kueue/v1beta2/multikueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1beta2/multikueue_types.go)
@@ -575,8 +764,30 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^pr-13719]: [PR #13719](https://github.com/kubernetes-sigs/kueue/pull/13719)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^issue-12927]: [issue #12927](https://github.com/kubernetes-sigs/kueue/issues/12927)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
 [^pr-18179]: [PR #18179](https://github.com/kubernetes-sigs/kueue/pull/18179)
 [^pr-16460]: [PR #16460](https://github.com/kubernetes-sigs/kueue/pull/16460)
 [^pr-19806]: [PR #19806](https://github.com/kubernetes-sigs/kueue/pull/19806)
 [^pr-19990]: [PR #19990](https://github.com/kubernetes-sigs/kueue/pull/19990)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go)
+[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go)
+[^pkg-metrics-metrics.go]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/metrics/metrics.go)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
+[^pr-15001]: [PR #15001](https://github.com/kubernetes-sigs/kueue/pull/15001)
+[^pr-17676]: [PR #17676](https://github.com/kubernetes-sigs/kueue/pull/17676)
+[^pr-17781]: [PR #17781](https://github.com/kubernetes-sigs/kueue/pull/17781)
+[^pr-19384]: [PR #19384](https://github.com/kubernetes-sigs/kueue/pull/19384)
+[^pr-19358]: [PR #19358](https://github.com/kubernetes-sigs/kueue/pull/19358)
+[^pr-17675]: [PR #17675](https://github.com/kubernetes-sigs/kueue/pull/17675)
+[^pr-16080]: [PR #16080](https://github.com/kubernetes-sigs/kueue/pull/16080)
+[^pr-17127]: [PR #17127](https://github.com/kubernetes-sigs/kueue/pull/17127)
+[^pr-19009]: [PR #19009](https://github.com/kubernetes-sigs/kueue/pull/19009)
+[^pr-18863]: [PR #18863](https://github.com/kubernetes-sigs/kueue/pull/18863)
+[^pr-15263]: [PR #15263](https://github.com/kubernetes-sigs/kueue/pull/15263)
+[^pr-15867]: [PR #15867](https://github.com/kubernetes-sigs/kueue/pull/15867)
+[^pr-19868]: [PR #19868](https://github.com/kubernetes-sigs/kueue/pull/19868)
+[^pr-20215]: [PR #20215](https://github.com/kubernetes-sigs/kueue/pull/20215)
+[^pr-17636]: [PR #17636](https://github.com/kubernetes-sigs/kueue/pull/17636)
+[^pr-16339]: [PR #16339](https://github.com/kubernetes-sigs/kueue/pull/16339)
+[^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
+[^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)

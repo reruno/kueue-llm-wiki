@@ -42,7 +42,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go
   - id: pr-16857
     resource: https://github.com/kubernetes-sigs/kueue/pull/16857
-generated: { by: kueue-llm-wiki/agent, at: "2026-10-28T00:00:00Z" }
+  - id: pkg-metrics-metrics.go-L1048
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/metrics/metrics.go#L1048
+  - id: pkg-cache-queue-unadmitted_workloads.go-L57
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L57
+  - id: pkg-cache-queue-unadmitted_workloads.go-L270
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L270
+  - id: pkg-cache-queue-unadmitted_workloads.go-L306
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L306
+  - id: pkg-cache-queue-unadmitted_workloads.go-L159
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L159
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
 ---
 
 # Unadmitted workloads observability (tiered QuotaReserved reasons)
@@ -61,16 +71,26 @@ pr-15562 and pr-15623 (fixing issue-15564.md) only clean up the gate's declared 
 Precedence, strongest first (KEP README, `workload_types.go`):
 
 1. **Workload-wide** (evaluated before any flavor): `Deactivated`, `OnHold` (quota intentionally released, e.g. StatefulSet scale-to-zero), `Misconfigured` (missing LocalQueue/ClusterQueue, invalid namespace selector, admissibility validation failure such as LimitRange violations), `NoMatchingFlavor`, `Suspended` (queue inactive or stop policy), `AdmissionGated` (see [admission-gated-by-annotation](admission-gated-by-annotation.md)), `WaitingForPodsReady` (blockAdmission, see [wait-for-pods-ready](wait-for-pods-ready.md)).
-2. **Nominated flavor**: `ExceedsMaxQuota`, `WaitingForQuota`, `TopologyPlacementFailed` (TAS only), `WaitingForPreemptedWorkloads`, and on main `UnrecordableResourceUsage` (pr-17195: a PodSet total that fits quota but cannot be stored in `resourceUsage`, see [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety)). With several PodSet groups the most severe reason among the evaluated groups wins. The flavor assigner's severity order, least to most severe: `SchedulingSimulationFailed` < `TopologyPlacementFailed` < `WaitingForQuota` < `ExceedsMaxQuota` < `UnrecordableResourceUsage` < `NoMatchingFlavor`[^pkg-scheduler-flavorassigner-flavorassigner.go].
+2. **Nominated flavor**: `ExceedsMaxQuota`, `WaitingForQuota`, `TopologyPlacementFailed` (TAS only), `WaitingForPreemptedWorkloads`, and since v0.21.0 `UnrecordableResourceUsage` (pr-17195: a PodSet total that fits quota but cannot be stored in `resourceUsage`, see [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety)). With several PodSet groups the most severe reason among the evaluated groups wins. The flavor assigner's severity order, least to most severe: `SchedulingSimulationFailed` < `TopologyPlacementFailed` < `WaitingForQuota` < `ExceedsMaxQuota` < `UnrecordableResourceUsage` < `NoMatchingFlavor`[^pkg-scheduler-flavorassigner-flavorassigner.go].
 3. **`PendingEvaluation`**: active in the queue, not yet evaluated by the scheduler.
 
 `Admitted=False` uses `NoReservation`, `UnsatisfiedAdmissionChecks`, `PendingDelayedTopologyRequests`; the hybrid `NoReservationUnsatisfiedChecks` is deliberately not used. The legacy reasons `Pending` and `Inadmissible` are deprecated in the API; with the gate off `requeueAndUpdate` collapses every scheduler verdict to `Pending`.
 
-Controller behaviour (`resolveGranularUnadmittedQuotaReservedCondition`, `schedulerSetReasons`): the workload controller keeps scheduler-set reasons (`WaitingForQuota`, `NoMatchingFlavor`, `ExceedsMaxQuota`, `UnrecordableResourceUsage` (main, pr-17195), `TopologyPlacementFailed`, `WaitingForPreemptedWorkloads`, `WaitingForPodsReady`, `PendingEvaluation`, `SchedulingSimulationFailed`, `PreemptionGated`) until the next scheduler cycle, but deliberately re-evaluates `Suspended` and `Misconfigured` so they can return to `PendingEvaluation` once the blockage is fixed. A Workload whose scheduling hash is in the no-fit set is given the recorded no-fit reason with message "Bypassed scheduling evaluation because an equivalent workload recently failed"; this can leave a stale reason until a cluster event clears the hashes ([scheduler-internals: Scheduling-equivalence hash: what it does and does not include](scheduler-internals.md#scheduling-equivalence-hash-what-it-does-and-does-not-include)).
+Controller behaviour (`resolveGranularUnadmittedQuotaReservedCondition`, `schedulerSetReasons`): the workload controller keeps scheduler-set reasons (`WaitingForQuota`, `NoMatchingFlavor`, `ExceedsMaxQuota`, `UnrecordableResourceUsage` (v0.21.0, pr-17195), `TopologyPlacementFailed`, `WaitingForPreemptedWorkloads`, `WaitingForPodsReady`, `PendingEvaluation`, `SchedulingSimulationFailed`, `PreemptionGated`) until the next scheduler cycle, but deliberately re-evaluates `Suspended` and `Misconfigured` so they can return to `PendingEvaluation` once the blockage is fixed. A Workload whose scheduling hash is in the no-fit set is given the recorded no-fit reason with message "Bypassed scheduling evaluation because an equivalent workload recently failed"; this can leave a stale reason until a cluster event clears the hashes ([scheduler-internals: Scheduling-equivalence hash: what it does and does not include](scheduler-internals.md#scheduling-equivalence-hash-what-it-does-and-does-not-include)).
 
 ## Metrics
 
-`kueue_unadmitted_workloads{cluster_queue, reason, underlying_cause, replica_role, ...custom labels}` and `kueue_local_queue_unadmitted_workloads{name, namespace, cluster_queue, reason, underlying_cause, ...}` are gauges, emitted only when the gate is on. They count Workloads that never entered a queue structure (missing queues) unlike `kueue_pending_workloads`, which only sees `active` and `inadmissible` (KEP README, `metrics.go`). See [metrics](metrics.md).
+`kueue_unadmitted_workloads{cluster_queue, reason, underlying_cause, replica_role, ...custom labels}` and `kueue_local_queue_unadmitted_workloads{name, namespace, cluster_queue, reason, underlying_cause, ...}` are gauges. The queue manager updates them only when the gate is on[^pkg-metrics-metrics.go-L1048]. See [metrics](metrics.md).
+
+The queue manager keeps one status for each tracked Workload in `unadmittedWorkloads`, and counts for each ClusterQueue and each LocalQueue[^pkg-cache-queue-unadmitted_workloads.go-L57]:
+
+- **Which Workloads count.** `getUnadmittedWorkloadStatus` skips Variant Workloads, and Workloads that are admitted, finished or being deleted[^pkg-cache-queue-unadmitted_workloads.go-L270].
+- **`reason`.** It is the reason of the `Admitted` condition, for example `NoReservation` or `UnsatisfiedAdmissionChecks`. If the Workload has no `Admitted` condition yet (the `UnadmittedWorkloadsExplicitStatus` gate is off), the reason is `NoReservation`.
+- **`underlying_cause`.** It is the reason of `QuotaReserved=False`, for example `WaitingForQuota`. It is `PendingEvaluation` if the condition is missing. It is empty if `QuotaReserved` is `True`, for example while AdmissionChecks are pending[^pkg-cache-queue-unadmitted_workloads.go-L306].
+- **ClusterQueue series.** The manager reports a series only if the ClusterQueue resolves and exists. The status of a Workload whose ClusterQueue is missing stays in memory, and `resyncCQMetrics` reports it when the ClusterQueue appears[^pkg-cache-queue-unadmitted_workloads.go-L159].
+- **LocalQueue series.** The manager reports a series only when LocalQueue metrics are on and the LocalQueue exists.
+
+**Correction (2026-12-09)**: this page previously said that the gauges count Workloads with missing queues. A Workload whose LocalQueue or ClusterQueue does not exist has a tracked status, but it is in no series until the queue exists. `kueue_pending_workloads` counts only the `active` and `inadmissible` entries of existing ClusterQueues.
 
 ## Dependent behaviour: ConcurrentAdmission variants (pr-15553)
 
@@ -88,11 +108,11 @@ pr-13063 (merged 2026-08-03, shipped in v0.20.0) flipped `UnadmittedWorkloadsObs
 
 Read from `apis/kueue/v1beta2/workload_types.go` at the snapshot and the v0.20 changelogs:
 
-- **`DRAResourcesUnresolved`** — set on `QuotaReserved=False` and on `Requeued=False` when the Workload's DRA resources cannot be resolved (with this gate on); the `underlying_cause` label of the unadmitted metrics changes accordingly (#16123, v0.20.0). Since pr-16857 (main only) the Workload controller also emits a **Warning event** whose reason is the `Requeued` reason, `DRAResourcesUnresolved`, and whose message is the (truncated) resolution error, for example a DeviceClass missing from `deviceClassMappings`. With the gate off, the condition and event reason fall back to `Inadmissible` (`draConditionReasonsWithLegacyFallback`)[^pr-16857][^pkg-controller-core-workload_controller.go]. See [dra](dra.md).
+- **`DRAResourcesUnresolved`** — set on `QuotaReserved=False` and on `Requeued=False` when the Workload's DRA resources cannot be resolved (with this gate on); the `underlying_cause` label of the unadmitted metrics changes accordingly (#16123, v0.20.0). Since pr-16857 (v0.21.0) the Workload controller also emits a **Warning event** whose reason is the `Requeued` reason, `DRAResourcesUnresolved`, and whose message is the (truncated) resolution error, for example a DeviceClass missing from `deviceClassMappings`. With the gate off, the condition and event reason fall back to `Inadmissible` (`draConditionReasonsWithLegacyFallback`)[^pr-16857][^pkg-controller-core-workload_controller.go]. See [dra](dra.md).
 - **`AssignmentError`** — Kueue failed to build an assignment because of an unexpected downstream error.
 - **`PreemptionGated`** — a Workload blocked by a closed preemption gate used to keep a stale `QuotaReserved` condition and `status.resourceRequests` and showed `AdmissionGated`; since v0.20.1 (#16699) it reports `PreemptionGated` on `QuotaReserved` (the separate `BlockedOnPreemptionGates` condition also uses `PreemptionGated`). See [multikueue-orchestrated-preemption](multikueue-orchestrated-preemption.md).
 
-- **`SchedulingSimulationFailed`** — main only (v0.21 dev): with the Alpha `SchedulerLibraryDeepIntegration` gate, the scheduler-library planner reports this reason when its scheduling simulation cannot place the Workload's Pods[^apis-kueue-v1beta2-workload_types.go][^pr-16483]. See [topology-aware-scheduling](topology-aware-scheduling.md).
+- **`SchedulingSimulationFailed`** — since v0.21.0 (pr-16483, merged 2026-10-16): with the Alpha `SchedulerLibraryDeepIntegration` gate, the scheduler-library planner reports this reason when its scheduling simulation cannot place the Workload's Pods[^apis-kueue-v1beta2-workload_types.go][^pr-16483]. See [topology-aware-scheduling](topology-aware-scheduling.md).
 
 ## Logging of reason changes (pr-17093)
 
@@ -120,3 +140,8 @@ issue-11843 asked for one; it was closed in favour of this feature's `kueue_unad
 [^pr-17093]: [PR #17093](https://github.com/kubernetes-sigs/kueue/pull/17093)
 [^pr-17294]: [PR #17294](https://github.com/kubernetes-sigs/kueue/pull/17294)
 [^issue-11843]: [issue #11843](https://github.com/kubernetes-sigs/kueue/issues/11843)
+[^pkg-metrics-metrics.go-L1048]: [`pkg/metrics/metrics.go#L1048`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/metrics/metrics.go#L1048)
+[^pkg-cache-queue-unadmitted_workloads.go-L57]: [`pkg/cache/queue/unadmitted_workloads.go#L57`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L57)
+[^pkg-cache-queue-unadmitted_workloads.go-L270]: [`pkg/cache/queue/unadmitted_workloads.go#L270`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L270)
+[^pkg-cache-queue-unadmitted_workloads.go-L306]: [`pkg/cache/queue/unadmitted_workloads.go#L306`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L306)
+[^pkg-cache-queue-unadmitted_workloads.go-L159]: [`pkg/cache/queue/unadmitted_workloads.go#L159`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L159)

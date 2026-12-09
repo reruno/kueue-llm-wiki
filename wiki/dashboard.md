@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Dashboard (KueueViz)
-description: "KueueViz is a web UI for Kueue: it reads the Kueue API (pending counts come from ClusterQueue/LocalQueue status, not the visibility-api) to show per-cluster-queue usage, pending workloads, cohort utilization, and per-namespace quotas. It's a separate component (backend + frontend) deployed alongside Kueue, not part of the controller-manager."
+description: "KueueViz is a read-only web UI for Kueue, with a Go backend that streams Kueue objects over WebSockets and a React frontend; it is separate from the controller-manager."
 tags: [operator-tooling]
 sources:
   - id: kueue-github
@@ -165,15 +165,75 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20599
   - id: pr-20601
     resource: https://github.com/kubernetes-sigs/kueue/pull/20601
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
+  - id: cmd-kueueviz-backend-main.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/main.go
+  - id: cmd-kueueviz-backend-kubernetes_client.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/kubernetes_client.go#L92
+  - id: cmd-kueueviz-frontend-Dockerfile
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/frontend/Dockerfile#L45
+  - id: cmd-kueueviz-backend-handlers-handlers.go-L62
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/handlers.go#L62
+  - id: cmd-kueueviz-backend-handlers-websocket_handler.go-L43
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/websocket_handler.go#L43
+  - id: cmd-kueueviz-backend-handlers-handlers.go-L56
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/handlers.go#L56
+  - id: cmd-kueueviz-backend-handlers-dashboard_pagination.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/dashboard_pagination.go#L28
+  - id: cmd-kueueviz-backend-config-server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/config/server.go
+  - id: cmd-kueueviz-backend-main.go-L121
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/main.go#L121
+  - id: cmd-kueueviz-backend-middleware-cors.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/middleware/cors.go#L63
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
 ---
 
 # Dashboard (KueueViz)
 
-## Components
+## Architecture
 
-- **Backend** — service account with read access to Kueue CRDs and Workloads; exposes a JSON API consumed by the frontend.
-- **Frontend** — a web UI for cluster admins and tenants.
+KueueViz has two images in `cmd/kueueviz/`. They are not part of the `kueue-controller-manager`[^cmd-kueueviz-backend-main.go].
+
+- **Backend** (`cmd/kueueviz/backend`, Go, Gin). It has its own `go.mod`.
+  - `kubernetes_client.go` starts a controller-runtime manager. The manager supplies the informer cache. Its metrics server is off (`BindAddress: "0"`)[^cmd-kueueviz-backend-kubernetes_client.go].
+  - `config/server.go` reads the flags and the `KUEUEVIZ_*` environment variables.
+  - `handlers/` has one file for each view (Workloads, LocalQueues, ClusterQueues, Cohorts, ResourceFlavors, namespaces) and the WebSocket loop.
+  - `middleware/auth.go` has the authentication, the authorization and the rate limiter. `middleware/cors.go` checks the origin.
+- **Frontend** (`cmd/kueueviz/frontend`). It is a React 19 app with MUI 9, built with Vite 8. The image serves the static build with `serve` on port 8080[^cmd-kueueviz-frontend-Dockerfile].
+
+### Routes
+
+| Route | Auth | Purpose |
+|---|---|---|
+| `/ws/namespaces` | protected | Namespaces for the selector |
+| `/ws/workloads`, `/ws/workloads/dashboard` | protected | Workload list; the dashboard view has pagination |
+| `/ws/workload/:namespace/:workload_name[/events]` | protected | One Workload and its events |
+| `/ws/local-queues`, `/ws/local-queue/:namespace/:queue_name[/workloads]` | protected | LocalQueues |
+| `/ws/cluster-queues`, `/ws/cluster-queue/:name` | protected | ClusterQueues |
+| `/ws/cohorts`, `/ws/cohort/:name` | protected | Cohorts |
+| `/ws/resource-flavors`, `/ws/resource-flavor/:name` | protected | ResourceFlavors |
+| `/api/:resourceType/:name` | protected | YAML or JSON of one object |
+| `/healthz`, `/auth/status` | public | Health probe and the auth mode |
+
+The routes are in `handlers/handlers.go` (L62 to L201)[^cmd-kueueviz-backend-handlers-handlers.go-L62].
+
+### Update loop
+
+1. `GenericWebSocketHandler` upgrades the request and sends the first data.
+2. `handleInformerUpdates` registers informer event handlers for the GroupVersionKinds of the view.
+3. Each event starts a debounce timer of 200 ms. When the timer ends, the handler runs the data fetcher again and writes the result to the socket.
+4. A ticker sends a WebSocket ping every 30 s, also when no data changed[^cmd-kueueviz-backend-handlers-websocket_handler.go-L43][^cmd-kueueviz-backend-handlers-handlers.go-L56].
+
+The dashboard Workload view has pages: the default page size is 25 and the maximum is 100[^cmd-kueueviz-backend-handlers-dashboard_pagination.go].
+
+### Authentication and limits
+
+- `KUEUEVIZ_AUTH_MODE` is `Disabled` (default) or `TokenReview`. Another value stops the start-up[^cmd-kueueviz-backend-config-server.go].
+- In `TokenReview` mode, `main.go` adds a rate limiter to the protected routes: 100 requests per second (burst 100) for each client IP, and 500 (burst 500) in total. The limit stops a flood of TokenReview calls. Then the authenticator and the SubjectAccessReview authorizer run[^cmd-kueueviz-backend-main.go-L121].
+- The client sends the token in the `Authorization: Bearer` header. A browser WebSocket cannot set headers, so the client can also send the subprotocol `kueueviz.auth.<base64url token>` next to `kueueviz.v1`[^cmd-kueueviz-backend-middleware-auth.go].
+- `KUEUEVIZ_AUTH_TOKEN_REVIEW_CACHE_TTL` (default 60 s) and `KUEUEVIZ_AUTH_TOKEN_REVIEW_NEGATIVE_CACHE_TTL` (default 5 s) set the cache time for allowed and denied decisions. `KUEUEVIZ_AUTH_TOKEN_REVIEW_AUDIENCES` sets the token audiences[^cmd-kueueviz-backend-config-server.go].
+- `KUEUEVIZ_ALLOWED_ORIGINS` sets the allowed origins for CORS and the WebSocket upgrade[^cmd-kueueviz-backend-middleware-cors.go].
+- The HTTP server has these timeouts: `ReadHeaderTimeout` 32 s, `ReadTimeout` and `WriteTimeout` 120 s (WebSockets are not affected), `IdleTimeout` 90 s. Shutdown waits at most 30 s[^cmd-kueueviz-backend-main.go].
 
 ## Backend listen address and log level
 
@@ -353,6 +413,7 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 
 ## Related pages
 
+- [experimental-tools](experimental-tools.md) — other tools outside the main binary.
 - [visibility-api](visibility-api.md) — the separate pending-workload API (not used by KueueViz).
 - [metrics](metrics.md) — alternate Prometheus-based visibility.
 - [cluster-queue](cluster-queue.md), [cohort](cohort.md) — core entities shown.
@@ -404,3 +465,13 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^pr-20585]: [PR #20585](https://github.com/kubernetes-sigs/kueue/pull/20585)
 [^pr-20599]: [PR #20599](https://github.com/kubernetes-sigs/kueue/pull/20599)
 [^pr-20601]: [PR #20601](https://github.com/kubernetes-sigs/kueue/pull/20601)
+[^cmd-kueueviz-backend-main.go]: [`cmd/kueueviz/backend/main.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/main.go)
+[^cmd-kueueviz-backend-kubernetes_client.go]: [`cmd/kueueviz/backend/kubernetes_client.go#L92`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/kubernetes_client.go#L92)
+[^cmd-kueueviz-frontend-Dockerfile]: [`cmd/kueueviz/frontend/Dockerfile#L45`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/frontend/Dockerfile#L45)
+[^cmd-kueueviz-backend-handlers-handlers.go-L62]: [`cmd/kueueviz/backend/handlers/handlers.go#L62`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/handlers.go#L62)
+[^cmd-kueueviz-backend-handlers-websocket_handler.go-L43]: [`cmd/kueueviz/backend/handlers/websocket_handler.go#L43`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/websocket_handler.go#L43)
+[^cmd-kueueviz-backend-handlers-handlers.go-L56]: [`cmd/kueueviz/backend/handlers/handlers.go#L56`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/handlers.go#L56)
+[^cmd-kueueviz-backend-handlers-dashboard_pagination.go]: [`cmd/kueueviz/backend/handlers/dashboard_pagination.go#L28`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/handlers/dashboard_pagination.go#L28)
+[^cmd-kueueviz-backend-config-server.go]: [`cmd/kueueviz/backend/config/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/config/server.go)
+[^cmd-kueueviz-backend-main.go-L121]: [`cmd/kueueviz/backend/main.go#L121`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/main.go#L121)
+[^cmd-kueueviz-backend-middleware-cors.go]: [`cmd/kueueviz/backend/middleware/cors.go#L63`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/middleware/cors.go#L63)

@@ -43,7 +43,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18827
   - id: pkg-metrics-metrics.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/metrics/metrics.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-cache-scheduler-resource_node.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go
+  - id: pkg-webhooks-clusterqueue_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/clusterqueue_webhook.go
+  - id: pkg-webhooks-cohort_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/cohort_webhook.go
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
 ---
 
 # Borrowing and lending
@@ -57,7 +65,38 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
 ## Limits
 
 - `borrowingLimit` (per resource) caps how much a CQ can consume *above* its nominal. `nil` means unlimited; `0` disables borrowing.
-- `lendingLimit` caps how much of the CQ's nominal quota can be loaned out. Without a lending limit, the entire nominal is available for siblings; with a limit, some of the nominal is "protected" and can't be borrowed even if idle.
+- `lendingLimit` caps how much of the CQ's nominal quota can be loaned out. Without a lending limit, the entire nominal is available for siblings; with a limit, `nominalQuota - lendingLimit` is "protected" and can't be borrowed even if idle.
+
+### Validation of the limits
+
+- A ClusterQueue without `cohortName` cannot set `borrowingLimit` (CEL on the spec, [`clusterqueue_types.go:85`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go#L85)) or `lendingLimit` (webhook `validateLimit`, [`clusterqueue_webhook.go:382`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/clusterqueue_webhook.go#L382))[^apis-kueue-v1beta2-clusterqueue_types.go][^pkg-webhooks-clusterqueue_webhook.go].
+- A ClusterQueue `lendingLimit` cannot be greater than its `nominalQuota` ([`clusterqueue_webhook.go:397`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/clusterqueue_webhook.go#L397)).
+- A Cohort can set both limits only when it has a `parentName`. Its `lendingLimit` can be greater than its own `nominalQuota`, because the subtree lends quota that its children own[^pkg-webhooks-cohort_webhook.go]. See [cohort](cohort.md#field-reference-v1beta2).
+- The limits and the quota must not be negative.
+
+The API comment on `lendingLimit` still says "This field is in beta stage". That comment is stale: the field has no gate (see below).
+
+## How the cache computes what a ClusterQueue can use
+
+ClusterQueues and Cohorts share one type, `resourceNode`, in `pkg/cache/scheduler/resource_node.go`[^pkg-cache-scheduler-resource_node.go] ([`resource_node.go:31`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go#L31)). For each (flavor, resource) pair it keeps:
+
+- `Quotas`: the `nominalQuota`, `borrowingLimit` and `lendingLimit` of the node.
+- `SubtreeQuota`: for a ClusterQueue, its `nominalQuota`. For a Cohort, its own `nominalQuota` plus, for each child, the child's `SubtreeQuota` minus the child's local quota (`accumulateFromChild`, [`resource_node.go:254`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go#L254)).
+- `Usage`: for a ClusterQueue, the usage of its Workloads. For a Cohort, the sum of the child usage above the child's local quota.
+
+The **local quota** of a node is `SubtreeQuota - lendingLimit` (at least 0), or 0 when there is no `lendingLimit` (`localQuota`, [`resource_node.go:80`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go#L80)). Only the subtree of the node can use it. The rest of `SubtreeQuota` is "stored in the parent", where siblings can borrow it.
+
+`available(node, fr)` ([`resource_node.go:119`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go#L119)) gives the capacity that a node can still use:
+
+1. At a root, it is `SubtreeQuota - Usage`.
+2. Otherwise, it is the unused local quota (`LocalAvailable`) plus what the parent has available.
+3. If the node has a `borrowingLimit`, the part from the parent is at most the node's quota stored in the parent, minus its usage in the parent, plus `borrowingLimit`.
+
+The recursion goes up to the root, so every Cohort level applies its own `borrowingLimit`. There is no "siblings first" order: the parent's `available` already includes the unused quota of all its children. `available` can be negative after quota was removed or the node moved to another Cohort, because admitted Workloads stay (see [Shrinking capacity does not evict](#shrinking-capacity-does-not-evict)).
+
+`addUsage` and `removeUsage` ([`resource_node.go:157`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go#L157)) keep the tree current: usage above the local quota of a node goes up to its parent, and so on to the root. `potentialAvailable` ([`resource_node.go:142`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go#L142)) is the same computation with no usage. [fair-sharing](fair-sharing.md) uses it for the lendable capacity of a Cohort.
+
+Example: Cohort `root` (no quota) has `cq-a` (`nominalQuota` 10, `lendingLimit` 4) and `cq-b` (`nominalQuota` 6, no limits). `cq-a` has local quota 6 and stores 4 in `root`. `cq-b` has local quota 0 and stores 6 in `root`. So `root` has `SubtreeQuota` 10. With no usage, `cq-a` can use 6 + 10 = 16, and `cq-b` can use 0 + 10 = 10.
 
 ### Oversized limits are no longer collapsed to "unlimited" (pr-15026, v0.20)
 
@@ -77,7 +116,7 @@ A pending workload at the head of a StrictFIFO CQ can block borrowing by other f
 
 ## Hierarchical cohorts
 
-When cohorts have parents, borrowing walks up: sibling CQs in the immediate cohort first, then the parent cohort's other subtrees, subject to each level's group limits. Hierarchical borrowing math is tricky enough that dedicated validation is needed ([issue #3644](https://github.com/kubernetes-sigs/kueue/issues/3644) — HierarchicalCohort: Support validations to avoid accidental parent cohort removal).
+When cohorts have parents, `available` walks up the tree, and each Cohort level applies its own `borrowingLimit` and `lendingLimit` (see [How the cache computes what a ClusterQueue can use](#how-the-cache-computes-what-a-clusterqueue-can-use)). Hierarchical borrowing math is tricky enough that dedicated validation is needed ([issue #3644](https://github.com/kubernetes-sigs/kueue/issues/3644) — HierarchicalCohort: Support validations to avoid accidental parent cohort removal).
 
 ## Monitoring
 
@@ -99,7 +138,7 @@ Reparenting a cohort under a smaller root, dropping an ancestor's nominal quota 
 
 Fair-sharing preemption only targets ClusterQueues that borrow the flavor-resources the preemptor actually needs, and only if every Cohort between the candidate and the LCA with the preemptor is also borrowing them (pr-16738, fixes issue-16665 / issue-16666). Borrowing on an unrelated flavor, or borrowing from a sibling inside a sub-cohort that is itself within quota, no longer exposes Workloads within nominal quota to outside preemption. See [fair-sharing: Candidate ClusterQueues are pruned by the *contested* flavor-resources (pr-16738)](fair-sharing.md#candidate-clusterqueues-are-pruned-by-the-contested-flavor-resources-pr-16738). **Update (2026-10-21)**: the mismatch where preemption (`FairSharingPreemptWithinNominal`, contested resources only) and admission ordering (any requested resource) defined "borrowing" differently, and looped, is fixed by pr-17034 (issue-17022): the within-nominal preemption shortcut now applies only if the preemptor CQ borrows **none** of the flavor-resources the incoming Workload requests. Main and both backports (pr-17349, pr-17390) merged after v0.20.2 / v0.19.9 and shipped in v0.20.3 / v0.19.10 ([fair-sharing: Fixed: preemption loop from partial borrowing (issue-17022, pr-17034)](fair-sharing.md#fixed-preemption-loop-from-partial-borrowing-issue-17022-pr-17034)). **Update (2026-10-28)**: since pr-13307, "within nominal" for this shortcut is checked at the preemptor's AlmostLCA with each target. For a Cohort, that means its `SubtreeQuota` against its usage. Quota a parent Cohort holds in its own `nominalQuota` is therefore reclaimable by its descendants even when the Cohort's DRS is inflated by an unrelated flavor. A ClusterQueue within its own nominal quota no longer bypasses DRS against a target reached through a borrowing parent Cohort. Main 2026-10-27; backports pr-17798 (0.20) and pr-17851 (0.19) pending the next patch ([fair-sharing: Nominal claim is evaluated at the AlmostLCA with each target (pr-13307, fixes #9466)](fair-sharing.md#nominal-claim-is-evaluated-at-the-almostlca-with-each-target-pr-13307-fixes-9466)).
 
-## Flavor with one borrowed and one preempted resource (v0.21 main)
+## Flavor with one borrowed and one preempted resource (v0.21.0)
 
 Within one flavor, preemption mode and borrowing level are tracked independently (worst preemption mode, deepest borrowing level). Previously a Workload borrowing cpu and needing preemption for memory under `PreemptionOverBorrowing` was reported as `Fit` and never admitted; see [scheduler-internals](scheduler-internals.md)[^pr-18823].
 
@@ -117,3 +156,7 @@ Usage on flavors a ClusterQueue no longer has quota for is treated as borrowed a
 [^pkg-metrics-metrics.go]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/metrics/metrics.go)
 [^pr-18823]: [PR #18823](https://github.com/kubernetes-sigs/kueue/pull/18823)
 [^pr-18827]: [PR #18827](https://github.com/kubernetes-sigs/kueue/pull/18827)
+[^pkg-cache-scheduler-resource_node.go]: [`pkg/cache/scheduler/resource_node.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go)
+[^pkg-webhooks-clusterqueue_webhook.go]: [`pkg/webhooks/clusterqueue_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/clusterqueue_webhook.go)
+[^pkg-webhooks-cohort_webhook.go]: [`pkg/webhooks/cohort_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/cohort_webhook.go#L67)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go)

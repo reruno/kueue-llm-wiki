@@ -48,7 +48,7 @@ sources:
   - id: pr-17513
     resource: https://github.com/kubernetes-sigs/kueue/pull/17513
   - id: pkg-controller-jobs-raycluster-common.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/raycluster/common.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/common.go
   - id: pkg-controller-jobs-rayservice-rayservice_multikueue_adapter.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayservice/rayservice_multikueue_adapter.go
   - id: pkg-controller-jobs-ray-ray_multikueue_adapter.go
@@ -56,7 +56,7 @@ sources:
   - id: CHANGELOG-CHANGELOG-0.19.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
   - id: pkg-controller-jobs-rayservice-rayservice_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayservice/rayservice_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayservice/rayservice_controller.go
   - id: CHANGELOG-CHANGELOG-0.20.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
   - id: pr-17591
@@ -68,9 +68,9 @@ sources:
   - id: pr-17643
     resource: https://github.com/kubernetes-sigs/kueue/pull/17643
   - id: pkg-controller-jobs-raycluster-raycluster_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/raycluster/raycluster_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/raycluster_controller.go
   - id: pkg-controller-jobs-rayjob-rayjob_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayjob/rayjob_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
   - id: pr-18568
@@ -107,10 +107,34 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16042
   - id: pkg-controller-jobs-rayservice-rayservice_webhook.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayservice/rayservice_webhook.go
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-02T00:00:00Z" }
+  - id: go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 ---
 
 # Integration: RayJob and RayCluster
+
+## Code map
+
+The table lists the code that implements this integration.[^pkg-controller-jobs-rayjob-rayjob_controller.go][^pkg-controller-jobs-raycluster-raycluster_controller.go][^pkg-controller-jobs-raycluster-common.go][^pkg-controller-jobs-rayservice-rayservice_controller.go]
+
+All links are at commit `272f3f31`.
+
+| Item | Code |
+| :--- | :--- |
+| Packages | `pkg/controller/jobs/rayjob`, `pkg/controller/jobs/raycluster` (with the shared `common.go`), `pkg/controller/jobs/rayservice`, and `pkg/controller/jobs/ray` (shared MultiKueue adapter) |
+| Framework names | `ray.io/rayjob`, `ray.io/raycluster`, `ray.io/rayservice` |
+| Feature gate | None for the integrations. RayService suspend uses `KubeRayServiceUsingTopLevelSuspend` (Beta, on). RayCluster PodsReady uses `RayClusterHeadPodReady` (Beta, on). |
+| Interfaces | RayJob: `GenericJob`, `JobWithManagedBy`, `JobWithSkip`, `JobWithCustomAnnotations`, `ElasticWorkloadNameProvider`, `JobWithCustomEquivalenceOptions`, `JobWithPartialPreemption` ([`rayjob_controller.go:95`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L95)). RayCluster and RayService have similar lists ([`raycluster_controller.go:82`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/raycluster_controller.go#L82), [`rayservice_controller.go:90`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayservice/rayservice_controller.go#L90)). |
+| PodSets | [`BuildPodSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/common.go#L103): PodSet `head` (count 1), then one PodSet for each worker group, named after `groupName`, with count [`effectiveWorkerCount`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/common.go#L86). The head PodSet also counts the autoscaler sidecar (in-tree autoscaling), the history-server collector, and the Redis cleanup Job (GCS fault tolerance). |
+| RayJob extras | In `K8sJobMode`, a last PodSet `submitter` (count 1). In `SidecarMode`, a submitter container is added to the head PodSet ([`addSubmitterPodSet`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L302)). A RayJob with `clusterSelector` is skipped ([`rayjob_controller.go:128`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L128)). |
+| Suspend | RayJob and RayCluster: `spec.suspend` ([`rayjob_controller.go:115`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L115), [`raycluster_controller.go:95`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/raycluster_controller.go#L95)). RayService: `spec.suspend`, or `spec.rayClusterConfig.suspend` with the gate off ([`rayservice_controller.go:106`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayservice/rayservice_controller.go#L106)). |
+| Resume | `RunWithPodSetsInfo` sets suspend to false and merges the PodSetInfos into the head and worker templates ([`RayJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L178), [`RayCluster`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/raycluster_controller.go#L131), [`RayService`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayservice/rayservice_controller.go#L163)). |
+| Finished | RayJob: `jobDeploymentStatus` is terminal; success is `jobStatus: SUCCEEDED` ([`rayjob_controller.go:235`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L235)). RayCluster and RayService never finish by themselves. |
+| On hold | RayJob `jobDeploymentStatus: ValidationFailed` ([`rayjob_controller.go:231`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L231)). |
+| MultiKueue | One generic adapter for the three kinds ([`adapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/ray/ray_multikueue_adapter.go#L214)). |
+| Elastic | RayCluster, RayJob and RayService support WorkloadSlices with `ElasticJobsViaWorkloadSlices` and the `kueue.x-k8s.io/elastic-job: "true"` annotation. Partial preemption (`PartialPreemption`, Alpha) is for worker groups only. |
+| Dependency | `github.com/ray-project/kuberay/ray-operator` v1.8.0 in `go.mod`. |
 
 ## Shape
 
@@ -179,7 +203,7 @@ Controlled by the `ValidateRayAndSparkJobUpdates` feature gate, **Beta and enabl
 
 The bundled `github.com/ray-project/kuberay/ray-operator` dependency moved **v1.6.2 → v1.7.0** ([PR #14669](https://github.com/kubernetes-sigs/kueue/pull/14669)). `hack/make/deps.mk` derives both the e2e `KUBERAY_VERSION` and the generated `dep-crds/ray-operator` from this module version, so the operator and CRDs used by the KubeRay e2e suite move with it — no separate bump. No Kueue source changes were needed. `go mod tidy` dropped `github.com/hashicorp/golang-lru/v2` and `github.com/smallnest/chanx` from the indirect set.
 
-v1.7.0 is the first KubeRay release shipping the top-level `RayService.Spec.Suspend` field and its `Suspending`/`Suspended` lifecycle (kuberay#4841), which the RayService upgrade-gating work depends on.
+v1.7.0 is the first KubeRay release shipping the top-level `RayService.Spec.Suspend` field and its `Suspending`/`Suspended` lifecycle (kuberay#4841), which the RayService upgrade-gating work depends on. At commit `272f3f31`, `go.mod` has **v1.8.0**[^go.mod].
 
 ## Elastic RayCluster specifics
 
@@ -294,7 +318,7 @@ Locked to `true`; it was Beta and default-on since v0.18. See [integration-spark
 - [job-framework-interface](job-framework-interface.md)
 - [wait-for-pods-ready](wait-for-pods-ready.md) — RayCluster readiness and elastic slices.
 
-[^pkg-controller-jobs-raycluster-common.go]: [`pkg/controller/jobs/raycluster/common.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/raycluster/common.go)
+[^pkg-controller-jobs-raycluster-common.go]: [`pkg/controller/jobs/raycluster/common.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/common.go)
 [^pr-16897]: [PR #16897](https://github.com/kubernetes-sigs/kueue/pull/16897)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
@@ -315,7 +339,7 @@ Locked to `true`; it was Beta and default-on since v0.18. See [integration-spark
 [^pr-16315]: [PR #16315](https://github.com/kubernetes-sigs/kueue/pull/16315)
 [^pr-16042]: [PR #16042](https://github.com/kubernetes-sigs/kueue/pull/16042)
 [^pr-16870]: [PR #16870](https://github.com/kubernetes-sigs/kueue/pull/16870)
-[^pkg-controller-jobs-rayservice-rayservice_controller.go]: [`pkg/controller/jobs/rayservice/rayservice_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayservice/rayservice_controller.go)
+[^pkg-controller-jobs-rayservice-rayservice_controller.go]: [`pkg/controller/jobs/rayservice/rayservice_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayservice/rayservice_controller.go)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
 [^pr-17060]: [PR #17060](https://github.com/kubernetes-sigs/kueue/pull/17060)
 [^pr-17205]: [PR #17205](https://github.com/kubernetes-sigs/kueue/pull/17205)
@@ -323,10 +347,10 @@ Locked to `true`; it was Beta and default-on since v0.18. See [integration-spark
 [^pr-16259]: [PR #16259](https://github.com/kubernetes-sigs/kueue/pull/16259)
 [^pr-17466]: [PR #17466](https://github.com/kubernetes-sigs/kueue/pull/17466)
 [^pr-17513]: [PR #17513](https://github.com/kubernetes-sigs/kueue/pull/17513)
-[^pkg-controller-jobs-raycluster-raycluster_controller.go]: [`pkg/controller/jobs/raycluster/raycluster_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/raycluster/raycluster_controller.go)
+[^pkg-controller-jobs-raycluster-raycluster_controller.go]: [`pkg/controller/jobs/raycluster/raycluster_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/raycluster_controller.go)
 [^pr-17603]: [PR #17603](https://github.com/kubernetes-sigs/kueue/pull/17603)
 [^pr-17604]: [PR #17604](https://github.com/kubernetes-sigs/kueue/pull/17604)
-[^pkg-controller-jobs-rayjob-rayjob_controller.go]: [`pkg/controller/jobs/rayjob/rayjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayjob/rayjob_controller.go)
+[^pkg-controller-jobs-rayjob-rayjob_controller.go]: [`pkg/controller/jobs/rayjob/rayjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go)
 [^pr-17591]: [PR #17591](https://github.com/kubernetes-sigs/kueue/pull/17591)
 [^pr-17643]: [PR #17643](https://github.com/kubernetes-sigs/kueue/pull/17643)
 [^pr-16854]: [PR #16854](https://github.com/kubernetes-sigs/kueue/pull/16854)
@@ -334,3 +358,4 @@ Locked to `true`; it was Beta and default-on since v0.18. See [integration-spark
 [^pr-18613]: [PR #18613](https://github.com/kubernetes-sigs/kueue/pull/18613)
 [^issue-18566]: [issue #18566](https://github.com/kubernetes-sigs/kueue/issues/18566)
 [^pr-18038]: [PR #18038](https://github.com/kubernetes-sigs/kueue/pull/18038)
+[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod)

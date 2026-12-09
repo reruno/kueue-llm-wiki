@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Integrations
-description: "An \"integration\" is a per-job-type controller inside Kueue that observes a particular CRD (batch/v1 Job, JobSet, RayJob, PyTorchJob, etc.), wraps each labeled instance in a workload, and toggles `.spec.suspend` or scheduling gates when Kueue admits the Workload. Each integration handles the quirks of its target API — how many PodSets to emit, how tolerations flow, how status mirrors back — while the core scheduler stays generic."
+description: "The per-job-type controllers and webhooks in Kueue: what each integration does, the table of all built-in framework names with their packages and feature gates, and recent cross-integration changes."
 tags: [integrations]
 sources:
   - id: kueue-github
@@ -18,7 +18,7 @@ sources:
   - id: issue-16517
     resource: https://github.com/kubernetes-sigs/kueue/issues/16517
   - id: CHANGELOG-CHANGELOG-0.20.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.20.md
   - id: pr-16937
     resource: https://github.com/kubernetes-sigs/kueue/pull/16937
   - id: pr-17035
@@ -48,9 +48,9 @@ sources:
   - id: pr-17147
     resource: https://github.com/kubernetes-sigs/kueue/pull/17147
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: CHANGELOG-CHANGELOG-0.19.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.19.md
   - id: pr-17059
     resource: https://github.com/kubernetes-sigs/kueue/pull/17059
   - id: pr-16612
@@ -109,7 +109,23 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13015
   - id: pr-16096
     resource: https://github.com/kubernetes-sigs/kueue/pull/16096
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-controller-jobs-jobs.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobs.go
+  - id: config-components-manager-controller_manager_config.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/manager/controller_manager_config.yaml
+  - id: apis-config-v1beta2-defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go
+  - id: pkg-controller-jobframework-integrationmanager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/integrationmanager.go
+  - id: pkg-controller-jobframework-utils.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go
+  - id: pr-17274
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17274
+  - id: pr-17675
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17675
+  - id: site-content-en-docs-overview-_index.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/overview/_index.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Integrations
@@ -119,32 +135,50 @@ generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
 For each supported job type, the integration:
 
 1. Watches objects of that type in the API server.
-2. On create, if the object carries `kueue.x-k8s.io/queue-name: <lq>`, sets `.spec.suspend: true` (or injects scheduling gates on Pods) and creates an owned [workload](workload.md) describing the PodSets.
-3. On Workload `Admitted`, patches the object to un-suspend (or removes gates). May apply `podSetUpdates` from [admission-check](admission-check.md)s (extra tolerations, node selectors).
-4. Mirrors job status back to the Workload: `Finished` when the job completes, `PodsReady` when all Pods are ready.
-5. On Workload `Evicted`, re-suspends the object and deletes Pods.
+2. On create, its mutating webhook suspends a job that has `kueue.x-k8s.io/queue-name: <lq>` (`.spec.suspend: true`, or scheduling gates on Pods). The reconciler then creates an owned [workload](workload.md) that describes the PodSets.
+3. When the Workload is `Admitted`, the reconciler unsuspends the job (or removes the gates). It writes the flavor node selectors and tolerations, and the `podSetUpdates` of [admission-check](admission-check.md)s, into the Pod templates.
+4. It copies the job state to the Workload: `Finished` when the job completes, and `PodsReady` when WaitForPodsReady is on.
+5. When the Workload is `Evicted`, the reconciler suspends the job again and restores the Pod templates. The job controller then deletes the Pods. For plain Pods, Kueue deletes the Pods itself.
 
-## Enabled integrations
+[job-framework-interface: The base reconciler](job-framework-interface.md#the-base-reconciler-reconcilegenericjob-step-by-step) gives each step with code links.
 
-Integrations are enabled via `integrations.frameworks` in the Kueue configuration. Each can be independently disabled.
+## Built-in integrations
 
-See dedicated pages:
+`RegisterIntegrations` in `pkg/controller/jobs/jobs.go` registers 19 framework names from 15 package entries. The Kubeflow v1 entry registers five names.[^pkg-controller-jobs-jobs.go] The table lists each framework name, the constant that defines it, the feature gate, and the wiki page.
 
-- [integration-batchjob](integration-batchjob.md) — batch/v1 Job (the baseline).
-- [integration-jobset](integration-jobset.md) — JobSet (the recommended multi-template primitive).
-- [integration-kubeflow](integration-kubeflow.md) — PyTorchJob, TFJob, MPIJob, PaddleJob, XGBoostJob, JAXJob.
-- [integration-trainjob](integration-trainjob.md) — **[Alpha]** TrainJob (Training Operator v2; successor to the Kubeflow v1 jobs).
-- [integration-rayjob](integration-rayjob.md) — RayJob and RayCluster.
-- [integration-leaderworkerset](integration-leaderworkerset.md) — LeaderWorkerSet (LWS).
-- [integration-appwrapper](integration-appwrapper.md) — AppWrapper (Project CodeFlare), used to wrap unsupported types.
-- [integration-argo-workflow](integration-argo-workflow.md) — Argo Workflows (via the `pod` integration; Pod-level gating, no `integrations.frameworks` entry of its own).
-- [integration-plain-pod](integration-plain-pod.md) — plain Pods and PodGroups.
-- [integration-statefulset](integration-statefulset.md) — **[Stable]** StatefulSet (uses pod scheduling gates instead of `spec.suspend`).
-- [integration-spark](integration-spark.md) — **[Alpha]** SparkApplication (Kubeflow Spark Operator v2).
+- "In shipped config" means that the name is in `integrations.frameworks` of the default manifest config (`config/components/manager/controller_manager_config.yaml`).[^config-components-manager-controller_manager_config.yaml] If the configuration has no `frameworks` list, the API default is `batch/job` only.[^apis-config-v1beta2-defaults.go]
+- "enables `pod`" means that the registration sets `ImplicitlyEnabledFrameworkNames: ["pod"]`. Kueue then enables the Pod integration with it.
+- An integration with a feature gate fails at startup if the gate is off and the name is in `integrations.frameworks` (`CanSupportIntegration`).
+
+| Framework name | Constant | Feature gate | In shipped config | MultiKueue adapter | Wiki page |
+|---|---|---|---|---|---|
+| `batch/job` | [`pkg/controller/jobs/job/job_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L60) | none | yes (API default) | yes | [integration-batchjob](integration-batchjob.md) |
+| `jobset.x-k8s.io/jobset` | [`pkg/controller/jobs/jobset/jobset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go#L44) | none | yes | yes | [integration-jobset](integration-jobset.md) |
+| `kubeflow.org/mpijob` | [`pkg/controller/jobs/mpijob/mpijob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go#L42) | none | yes | yes | [integration-kubeflow](integration-kubeflow.md) |
+| `kubeflow.org/pytorchjob` | [`pkg/controller/jobs/kubeflow/jobs/pytorchjob/pytorchjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/jobs/pytorchjob/pytorchjob_controller.go#L36) | none | no | yes | [integration-kubeflow](integration-kubeflow.md) |
+| `kubeflow.org/tfjob` | [`pkg/controller/jobs/kubeflow/jobs/tfjob/tfjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/jobs/tfjob/tfjob_controller.go#L36) | none | no | yes | [integration-kubeflow](integration-kubeflow.md) |
+| `kubeflow.org/paddlejob` | [`pkg/controller/jobs/kubeflow/jobs/paddlejob/paddlejob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/jobs/paddlejob/paddlejob_controller.go#L36) | none | no | yes | [integration-kubeflow](integration-kubeflow.md) |
+| `kubeflow.org/xgboostjob` | [`pkg/controller/jobs/kubeflow/jobs/xgboostjob/xgboostjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/jobs/xgboostjob/xgboostjob_controller.go#L36) | none | no | yes | [integration-kubeflow](integration-kubeflow.md) |
+| `kubeflow.org/jaxjob` | [`pkg/controller/jobs/kubeflow/jobs/jaxjob/jaxjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/jobs/jaxjob/jaxjob_controller.go#L36) | none | no | yes | [integration-kubeflow](integration-kubeflow.md) |
+| `trainer.kubeflow.org/trainjob` | [`pkg/controller/jobs/trainjob/trainjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/trainjob/trainjob_controller.go#L60) | none | yes | yes | [integration-trainjob](integration-trainjob.md) |
+| `ray.io/rayjob` | [`pkg/controller/jobs/rayjob/rayjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayjob/rayjob_controller.go#L52) | none | yes | yes | [integration-rayjob](integration-rayjob.md) |
+| `ray.io/raycluster` | [`pkg/controller/jobs/raycluster/raycluster_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/raycluster/raycluster_controller.go#L48) | none | yes | yes | [integration-rayjob](integration-rayjob.md) |
+| `ray.io/rayservice` | [`pkg/controller/jobs/rayservice/rayservice_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/rayservice/rayservice_controller.go#L49) | none | yes | yes | [integration-rayjob](integration-rayjob.md) |
+| `workload.codeflare.dev/appwrapper` | [`pkg/controller/jobs/appwrapper/appwrapper_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/appwrapper/appwrapper_controller.go#L49) | none | yes | yes | [integration-appwrapper](integration-appwrapper.md) |
+| `sparkoperator.k8s.io/sparkapplication` | [`pkg/controller/jobs/sparkapplication/sparkapplication_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L59) | `SparkApplicationIntegration` (Alpha, off, v0.17) | no | yes | [integration-spark](integration-spark.md) |
+| `pod` | [`pkg/controller/jobs/pod/pod_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L77) | none | yes | yes | [integration-plain-pod](integration-plain-pod.md) |
+| `deployment` | [`pkg/controller/jobs/deployment/constants/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/deployment/constants/constants.go#L21) | none; enables `pod` | yes | no | [integration-plain-pod: Deployments](integration-plain-pod.md#deployments-job-uid-label) |
+| `statefulset` | [`pkg/controller/jobs/statefulset/statefulset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/statefulset/statefulset_controller.go#L41) | none; enables `pod` | yes | yes | [integration-statefulset](integration-statefulset.md) |
+| `leaderworkerset.x-k8s.io/leaderworkerset` | [`pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go#L39) | none; enables `pod` | yes | yes | [integration-leaderworkerset](integration-leaderworkerset.md) |
+| `disaggregatedset.x-k8s.io/disaggregatedset` | [`pkg/controller/jobs/disaggregatedset/disaggregatedset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/disaggregatedset/disaggregatedset_controller.go#L37) | `DisaggregatedSetIntegration` (Alpha, off, v0.21); enables `pod` | no | no | none yet (see [integration-leaderworkerset](integration-leaderworkerset.md)) |
+
+Argo Workflows has no framework name. It uses the `pod` integration ([integration-argo-workflow](integration-argo-workflow.md)). The batch Job, JobSet, MPIJob, Kubeflow v1 jobs, TrainJob, Ray types, AppWrapper, SparkApplication and Pod use the generic `JobReconciler`. Deployment has only webhooks and a no-op reconciler; the Pod integration manages its Pods. StatefulSet, LeaderWorkerSet and DisaggregatedSet have their own reconcilers and also rely on the Pod integration. See [job-framework-interface](job-framework-interface.md) for the registration API.
+
+`integrations.externalFrameworks` adds job types that an external controller manages. Kueue registers them with `RegisterExternalJobType`. It then treats them as Kueue-managed owners, for example when it looks for the ancestor of a Pod.[^pkg-controller-jobframework-integrationmanager.go]
 
 ## `manageJobsWithoutQueueName`
 
-A global config toggle: if true, Kueue manages every job of supported types even without the `queue-name` label, using a default LocalQueue. Historically the interaction of `manageJobsWithoutQueueName` with RayJob left admitted RayJobs in pending state ([issue #1568](https://github.com/kubernetes-sigs/kueue/issues/1568)), so operators should enable this deliberately and test integrations that lag its semantics.
+A global configuration field. If it is `true`, Kueue also manages jobs without the `kueue.x-k8s.io/queue-name` label. The webhook suspends such a job, and the reconciler creates a Workload with an empty queue name. The job stays suspended until a user sets a queue name and Kueue admits the Workload. The field does not assign a LocalQueue. LocalQueue defaulting is a separate mechanism: a LocalQueue named `default` in the namespace ([local-queue-defaulting](local-queue-defaulting.md)). Jobs without a queue name are managed only in namespaces that `managedJobsNamespaceSelector` selects.[^pkg-controller-jobframework-utils.go] Historically the interaction of `manageJobsWithoutQueueName` with RayJob left admitted RayJobs in pending state ([issue #1568](https://github.com/kubernetes-sigs/kueue/issues/1568)), so test each integration before you enable it.
 
 ## PodSets per integration
 
@@ -184,7 +218,7 @@ Most of these went to `main`, release-0.20 and release-0.19 after v0.20.2 / v0.1
 
 - **Prebuilt Workloads:** a job no longer adopts an unrelated prebuilt Workload that is already finished ([job-framework-interface: A finished prebuilt Workload is not adopted](job-framework-interface.md#a-finished-prebuilt-workload-is-not-adopted), pr-16994).
 - **Single Pods:** with `SkipReassignmentForPodOwnedWorkloads`, a Workload evicted while its Pod is still gated is requeued instead of parked forever. Shipped in v0.20.2 / v0.19.9 ([integration-plain-pod: Single-Pod Workloads evicted while still gated are requeued](integration-plain-pod.md#single-pod-workloads-evicted-while-still-gated-are-requeued), pr-17053).
-- **Pod groups:** a new group Workload is not built from Pods that are still terminating on a node ([integration-plain-pod: Mixed groups: terminating Pods do not shape a new Workload](integration-plain-pod.md#mixed-groups-terminating-pods-do-not-shape-a-new-workload), pr-17454).
+- **Pod groups:** a new group Workload is not built from Pods that are still terminating on a node ([pod-group: Mixed groups: terminating Pods do not shape a new Workload](pod-group.md#mixed-groups-terminating-pods-do-not-shape-a-new-workload), pr-17454).
 - **StatefulSet:** scale-to-zero keeps quota until owned Pods are inactive ([integration-statefulset: Scale-to-zero keeps quota while owned Pods are active](integration-statefulset.md#scale-to-zero-keeps-quota-while-owned-pods-are-active), pr-16044).
 - **LeaderWorkerSet:** a queue-name change is rejected while any group Workload holds quota ([integration-leaderworkerset](integration-leaderworkerset.md), pr-17255).
 - **Ray:** worker PodSet counts respect `minReplicas` / `maxReplicas` ([integration-rayjob: Worker counts respect `minReplicas` and `maxReplicas`](integration-rayjob.md#worker-counts-respect-minreplicas-and-maxreplicas), pr-16884). MultiKueue RayService worker autoscaling is supported (`main` and release-0.20 only), and `serveConfigV2` edits reach the worker while it autoscales ([multikueue: RayService worker autoscaling](multikueue.md#rayservice-worker-autoscaling), pr-16259, pr-17464).
@@ -209,10 +243,13 @@ The integrations overview page in the docs now lists each in-tree integration's 
 | Level | Integrations |
 |---|---|
 | Stable | AppWrapper, batch/v1 Job, Deployment, JobSet, LeaderWorkerSet, MPIJob, Pod and pod groups, RayCluster, RayJob, RayService, StatefulSet |
-| Alpha | SparkApplication, TrainJob (Kubeflow Trainer v2) |
+| Beta | TrainJob (Kubeflow Trainer v2) |
+| Alpha | DisaggregatedSet, SparkApplication |
 | Deprecated | JAXJob, PaddleJob, PyTorchJob, TFJob, XGBoostJob (Kubeflow Trainer v1): migrate to TrainJob or JobSet |
 
-Reviewers asked why JobSet is Stable while TrainJob is still Alpha; the table was merged as is. The level describes the integration code in Kueue, not the stability of the upstream operator.
+[PR #17274](https://github.com/kubernetes-sigs/kueue/pull/17274) changed the TrainJob level from Alpha to Beta (v0.21). [PR #17675](https://github.com/kubernetes-sigs/kueue/pull/17675) added DisaggregatedSet as Alpha (v0.21)[^pr-17274][^pr-17675][^site-content-en-docs-overview-_index.md].
+
+When the table was added, reviewers asked why JobSet was Stable while TrainJob was Alpha; the table was merged as is. The level describes the integration code in Kueue, not the stability of the upstream operator.
 
 ## Recent integration changes (v0.21 main)
 
@@ -221,11 +258,12 @@ Reviewers asked why JobSet is Stable while TrainJob is still Alpha; the table wa
 - **Deployment**: adding `kueue.x-k8s.io/priority-class` to a running Deployment is allowed; removal is still rejected (pr-18287). See [webhooks](webhooks.md).
 - **LeaderWorkerSet**: container/init-container changes allowed when effective requests are unchanged (pr-17903); `groupIdentity: Hash` rejected, gate `LeaderWorkerSetRejectGroupIdentityHash` (pr-18250, pr-18591); `AlreadyExists` on create ignored (pr-18783). See [integration-leaderworkerset](integration-leaderworkerset.md).
 - **StatefulSet**: gate `DisableStatefulSetWorkloadNameFallback` (pr-17937); TAS request refreshed before quota reservation (pr-18868). See [integration-statefulset](integration-statefulset.md).
+- **DisaggregatedSet**: new Alpha integration behind gate `DisaggregatedSetIntegration` (pr-17675). It implicitly enables the `pod` integration and has no MultiKueue adapter.
 - **SparkApplication**: elastic support on main with partial scale-up, sparkConf resolution and executor-Pod based PodsReady ([integration-spark](integration-spark.md)).
 - **RayCluster/RayJob/RayService**: elastic + required/preferred topology rejected at creation ([integration-rayjob](integration-rayjob.md)).
 - **AppWrapper**: implicit TAS no longer causes repeated suspension (pr-18600, [integration-appwrapper](integration-appwrapper.md)).
 - **Argo**: docs now list which templates create Pods (pr-17910, [integration-argo-workflow](integration-argo-workflow.md)).
-- **TrainJob**: shared runtime patch helper package (pr-18730, [integration-trainjob](integration-trainjob.md)).
+- **TrainJob**: shared runtime patch helper package (pr-18730, [integration-trainjob](integration-trainjob.md)). The docs list TrainJob as Beta (pr-17274).
 - **`ValidateRayAndSparkJobUpdates`** is GA; **`AssignQueueLabelsForPods`** is GA in v0.21 (pr-18038, pr-18180).
 (the PRs cited in each bullet)
 
@@ -246,7 +284,15 @@ Reviewers asked why JobSet is Stable while TrainJob is still Alpha; the table wa
 [^pr-16779]: [PR #16779](https://github.com/kubernetes-sigs/kueue/pull/16779)
 [^pr-15412]: [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412)
 [^pr-16096]: [PR #16096](https://github.com/kubernetes-sigs/kueue/pull/16096)
-[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
-[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.19.md)
 [^pr-16937]: [PR #16937](https://github.com/kubernetes-sigs/kueue/pull/16937)
 [^pr-17035]: [PR #17035](https://github.com/kubernetes-sigs/kueue/pull/17035)
+[^pkg-controller-jobs-jobs.go]: [`pkg/controller/jobs/jobs.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobs.go)
+[^config-components-manager-controller_manager_config.yaml]: [`config/components/manager/controller_manager_config.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/manager/controller_manager_config.yaml)
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go)
+[^pkg-controller-jobframework-integrationmanager.go]: [`pkg/controller/jobframework/integrationmanager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/integrationmanager.go)
+[^pkg-controller-jobframework-utils.go]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go)
+[^pr-17274]: [PR #17274](https://github.com/kubernetes-sigs/kueue/pull/17274)
+[^pr-17675]: [PR #17675](https://github.com/kubernetes-sigs/kueue/pull/17675)
+[^site-content-en-docs-overview-_index.md]: [`site/content/en/docs/overview/_index.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/overview/_index.md)

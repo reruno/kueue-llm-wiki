@@ -1,7 +1,7 @@
 ---
 type: Feature
 title: Fair sharing
-description: "Fair sharing (KEP-1714) is an optional admission policy that distributes unused cohort capacity across ClusterQueues in proportion to configured weights, DRF-style. Without it, first-come-first-served + nominal quota is the rule; with it, a noisy CQ borrowing heavily cannot starve its siblings."
+description: "Fair Sharing (KEP-1714) orders admission and preemption in a Cohort tree by the weighted Dominant Resource Share of each ClusterQueue and Cohort, so that a ClusterQueue that borrows much cannot starve its siblings."
 tags: [admission-and-scheduling]
 sources:
   - id: kueue-github
@@ -68,23 +68,23 @@ sources:
   - id: CHANGELOG-CHANGELOG-0.19.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
   - id: pkg-scheduler-preemption-preemption.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pkg-scheduler-preemption-fair_strategy.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fair_strategy.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go
   - id: pkg-scheduler-preemption-fairsharing-ordering.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fairsharing/ordering.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go
   - id: pkg-cache-scheduler-fair_sharing.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/fair_sharing.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go
   - id: pkg-scheduler-preemption-fairsharing-target.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fairsharing/target.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/target.go
   - id: pkg-scheduler-preemption-fairsharing-least_common_ancestor.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go
   - id: pkg-cache-scheduler-cohort_snapshot.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/cohort_snapshot.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cohort_snapshot.go
   - id: pkg-cache-scheduler-resource_node.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/resource_node.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go
   - id: issue-14090
     resource: https://github.com/kubernetes-sigs/kueue/issues/14090
   - id: issue-18826
@@ -107,7 +107,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/15957
   - id: CHANGELOG-CHANGELOG-0.18.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.18.md
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: pkg-scheduler-preemption-fairsharing-strategy.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/strategy.go
+  - id: pkg-scheduler-fair_sharing_iterator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:17:19Z" }
 ---
 
 # Fair sharing
@@ -120,7 +124,81 @@ The KEP-1714 PR ([PR #1773](https://github.com/kubernetes-sigs/kueue/pull/1773))
 
 ## How it works
 
-Each ClusterQueue gets a `fairSharing.weight` (default 1). The cohort's idle capacity is divided across members in proportion to weight. A CQ whose *consumption / weight* is lowest among siblings is preferred when admitting the next workload. This generalizes to multi-resource (dominant-resource) and to subtree weights in hierarchical cohorts.
+Fair Sharing is on when the Kueue `Configuration` has a `fairSharing` section (`fairsharing.Enabled`). It changes two things[^pkg-scheduler-preemption-fairsharing-strategy.go]:
+
+1. **Admission order.** In each scheduling cycle, a tournament in the Cohort tree selects the next Workload. The child with the lowest Dominant Resource Share (DRS), after the simulated admission of its head Workload, wins at each level.
+2. **Preemption.** A pending Workload can preempt Workloads of ClusterQueues with a higher DRS, if a fair sharing strategy allows it. See [preemption](preemption.md#fair-sharing-algorithm).
+
+Each ClusterQueue and each Cohort has a `fairSharing.weight` (default 1). A higher weight divides the share, so the node can borrow more before it looks unfair.
+
+## How Kueue computes the Dominant Resource Share
+
+The code is [`dominantResourceShare`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go#L166) in `pkg/cache/scheduler/fair_sharing.go`. `ClusterQueueSnapshot.DominantResourceShare()` and `CohortSnapshot.DominantResourceShare()` call it[^pkg-cache-scheduler-fair_sharing.go]. For a node N (a ClusterQueue or a Cohort) with the parent Cohort P:
+
+1. If N has no parent, the DRS is 0, and N does not borrow.
+2. For each flavor-resource in `N.Usage`, Kueue computes `borrowed = Usage - SubtreeQuota`. For a ClusterQueue, `SubtreeQuota` is the nominal quota. For a Cohort, it is the Cohort quota plus what its children can lend. A flavor-resource without quota counts as quota 0 (pr-18827).
+3. Kueue adds the positive `borrowed` values for each resource name, over all flavors. It records the borrowed flavor-resources in `borrowedFRs`.
+4. If N borrows nothing, the DRS is 0.
+5. For each resource name, `ratio = borrowed * 1000 / P.Lendable[resource]` ([`Amount.PerThousandOf`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/resources/amount.go#L371)). Kueue skips a resource with no lendable capacity.
+6. The dominant resource is the resource with the largest ratio. For equal ratios, the resource name that comes first in alphabetical order wins.
+7. The weighted share is `ratio / weight` ([`PreciseWeightedShare`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go#L97)).
+
+`P.Lendable` is the sum, over all flavors of a resource, of `potentialAvailable(P, flavor-resource)`. That is the most capacity that P can get with no usage, with the borrowing limits on the path to the root. The cache keeps it per Cohort in `resourceNode.Lendable`. [`updateCohortLendable`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go#L237) rebuilds it together with `SubtreeQuota`. [`computeLendable`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go#L210) does the calculation[^pkg-cache-scheduler-resource_node.go].
+
+The `DRS` struct ([`fair_sharing.go:47`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go#L47)) holds `fairWeight`, `unweightedRatio`, `dominantResource`, `borrowing` and `borrowedFRs`. Its methods:
+
+| Method | Use |
+|---|---|
+| `CompareDRS(a, b)` | Orders two shares. A zero-weight node that borrows is above all other nodes. Two such nodes compare by the unweighted ratio. Else the weighted shares compare ([`fair_sharing.go:126`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go#L126)). |
+| `ZeroWeightBorrows()` | Weight 0 and `borrowing`. The share is `+Inf`. |
+| `IsBorrowing()`, `IsBorrowingOn(frq)`, `IsBorrowingOnAny(frs)` | Borrowing on any flavor-resource, or on the given ones. The tournament and the preemption ordering use the last two. |
+| `PreciseWeightedShare()` | The float64 share. A positive share never rounds down to 0 (pr-16528). |
+| `PreciseWeightedShareSerialized()` | The share as a string for logs, so that `+Inf` does not break JSON. |
+| `roundedWeightedShare()` | The int64 value (ceiling, saturated at `MaxInt64`) for `status.fairSharing.weightedShare`. |
+
+The weight comes from `spec.fairSharing.weight` of the ClusterQueue or Cohort ([`parseFairWeight`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go#L228), default `1.0`).
+
+Example: the parent Cohort has a `Lendable` of 100 CPU and 400Gi. Its child ClusterQueue has 10 CPU nominal and uses 30 CPU and 40Gi of 50Gi nominal. Only CPU is borrowed: 20 CPU. The ratio is `20 * 1000 / 100 = 200`. With weight 2, the weighted share is 100.
+
+## Admission order: the tournament
+
+`fairSharingIterator` ([`pkg/scheduler/fair_sharing_iterator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go#L162)) orders the heads of the ClusterQueues in one cycle[^pkg-scheduler-fair_sharing_iterator.go]:
+
+1. [`computeDRS`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go#L265) adds the usage of each ClusterQueue's first entry to the snapshot. It records the DRS of the ClusterQueue and of each ancestor, keyed by the parent Cohort. Then it removes the usage again.
+2. `runTournament` recurses from the root Cohort. Each child Cohort nominates its winner. At each Cohort, the child values compare with `entryComparer.less`.
+3. `pop` returns the root winner and removes it from its ClusterQueue list. The next `pop` computes the DRS again.
+
+[`entryComparer.less`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go#L214) uses these rules in order:
+
+1. With `PrioritizePreemptorWorkloads` (Alpha, off): the Workload that waits for its preemptions to finish.
+2. With `FairSharingPrioritizeNonBorrowing` (Beta, on): the Workload whose subtree at this level does not borrow on the flavor-resources that the Workload requests (`IsBorrowingOn`).
+3. The lower DRS (`CompareDRS`).
+4. With `PrioritySortingWithinCohort` (Beta, on): the higher effective priority.
+5. The earlier queue-order timestamp.
+
+The weight of a node applies at the level where the node competes with its siblings in the parent Cohort.
+
+## How fair sharing preemption selects targets
+
+**Strategies.** The `fairSharing.preemptionStrategies` list of the `Configuration` accepts `[LessThanOrEqualToFinalShare]`, `[LessThanInitialShare]`, or both in this order (the default)[^pkg-scheduler-preemption-fairsharing-strategy.go]. With P = `AlmostLCA(preemptor, target)` and T = `AlmostLCA(target, preemptor)`:
+
+| Strategy | KEP rule | Passes when | Code |
+|---|---|---|---|
+| `LessThanOrEqualToFinalShare` | S2-a | share(P) with the preemptor admitted `<=` share(T) without the target Workload | [`strategy.go:41`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/strategy.go#L41) |
+| `LessThanInitialShare` | S2-b | share(P) with the preemptor admitted `<` share(T) with the target Workload | [`strategy.go:46`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/strategy.go#L46) |
+
+**AlmostLCA.** [`AlmostLCAs`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go#L36) finds the lowest common ancestor (LCA) Cohort of the two ClusterQueues. It returns the child of the LCA on each side. That child is a ClusterQueue if both ClusterQueues have the same parent, else a Cohort[^pkg-scheduler-preemption-fairsharing-least_common_ancestor.go].
+
+**Target order.** [`TargetClusterQueueOrdering`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go#L48) yields the next target ClusterQueue[^pkg-scheduler-preemption-fairsharing-ordering.go]:
+
+1. [`nextTarget`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go#L209) starts at the root Cohort and keeps the children with the highest DRS.
+2. It prunes a ClusterQueue that has no candidate left, or that does not borrow on a flavor-resource of `frsNeedPreemption`. It never prunes the preemptor ClusterQueue for the borrowing check.
+3. It prunes a Cohort that does not borrow on those flavor-resources, unless the Cohort is on the path from the root to the preemptor.
+4. A candidate Workload counts only if its ClusterQueue, and each Cohort up to the first ancestor of the preemptor, borrows a flavor-resource that the Workload uses (`candidateBorrowsFromLCA`, pr-16738).
+5. For equal DRS values, [`bestTargetOf`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go#L294) selects the child whose next candidate comes first in `CandidatesOrdering` (pr-19658).
+6. The iteration stops when the root Cohort is pruned. A ClusterQueue without a Cohort yields only its own candidates.
+
+For each target ClusterQueue, `ComputeShares` gives share(P) and share(T). `ComputeTargetShareAfterRemoval` simulates the removal of one Workload, because the usage of a Cohort depends on the lending limits of its children ([`target.go:95`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/target.go#L95))[^pkg-scheduler-preemption-fairsharing-target.go]. The full step list of the strategy is on [preemption](preemption.md#fair-sharing-algorithm).
 
 ## Where you can set `fairSharing.weight` — CQ vs Cohort
 
@@ -129,7 +207,7 @@ Each ClusterQueue gets a `fairSharing.weight` (default 1). The cohort's idle cap
 - The **cohort weight** governs how the parent cohort's headroom is split among its **child cohorts**.
 - The **CQ weight** governs how a leaf cohort's headroom is split among its **child ClusterQueues**.
 
-Reading the comparison goes top-down. At each cohort node, the iterator (`pkg/scheduler/fair_sharing_iterator.go`) computes share = consumption / weight per child and visits the lowest-share child next. Children that are themselves cohorts apply the same logic to their own children using the per-CQ (or sub-cohort) weights. If you set a weight on a CQ but leave the cohort unset, the cohort defaults to weight 1, which means peer cohorts each get an equal slice regardless of how skewed their child-CQ weights are. To make a multi-level cohort tree behave the way you expect, you generally need to set weights at **every** level you care about. ([issue #10872](https://github.com/kubernetes-sigs/kueue/issues/10872) tracks the documentation gap; the canonical implementation reference is `fair_sharing_iterator.go` lines 63–97.)
+Reading the comparison goes top-down. At each Cohort, the tournament compares the DRS of each child after the simulated admission of the child's nominee, and the lowest DRS wins (see [Admission order: the tournament](#admission-order-the-tournament)). If you set a weight on a ClusterQueue but leave the Cohort weight unset, the Cohort has weight 1. Then sibling Cohorts compete with equal weights, whatever the weights of their ClusterQueues are. To get the expected behaviour in a multi-level tree, set the weights at each level that you care about ([issue #10872](https://github.com/kubernetes-sigs/kueue/issues/10872) tracks the documentation gap).
 
 ## `FairSharingPrioritizeNonBorrowing`
 
@@ -164,7 +242,7 @@ Concretely, S2-a reads: the value of `AlmostLCA(y, x)` without target `z` is sti
 
 ## Unsatisfiable tournaments are skipped (`+Inf` dominant resource share)
 
-A preemptor whose `DominantResourceShare` is `+Inf` — it borrows while its cohort's fair weight is zero — is ranked above **every** finite-share target by `CompareDRS`, so both default strategies reject every candidate. Before [PR #14490](https://github.com/kubernetes-sigs/kueue/pull/14490) (fixes #14487) `runFirstFsStrategy` still walked the full per-candidate tournament (each walk goes to the cohort root) and `runSecondFsStrategy` iterated the same candidates again, all provably failing. On a saturated cluster this is `O(candidate workloads)` of wasted work per attempt, every cycle, and it was the dominant source of the `Evaluating FairSharing strategy` log line at `V(4)`.
+A preemptor whose `DominantResourceShare` is `+Inf` — it borrows while its cohort's fair weight is zero — is ranked above **every** finite-share target by `CompareDRS`, so both default strategies reject every candidate. Before [PR #14490](https://github.com/kubernetes-sigs/kueue/pull/14490) (fixes #14487) `runFirstFsStrategy` (now `iterateWithFirstFsStrategy`) still walked the full per-candidate tournament (each walk goes to the cohort root) and `runSecondFsStrategy` (now `iterateWithSecondFsStrategy`) iterated the same candidates again, all provably failing. On a saturated cluster this is `O(candidate workloads)` of wasted work per attempt, every cycle, and it was the dominant source of the `Evaluating FairSharing strategy` log line at `V(4)`.
 
 `fsStrategyUnsatisfiable` now detects the case and skips the per-candidate loop, **draining the candidates into `retryCandidates`** so rule S2-b still runs against a snapshot the loop may have mutated (it deliberately does not `DropQueue`).
 
@@ -186,13 +264,13 @@ Under the `FairSharingReevaluatePreemptionCandidates` gate, the first strategy i
 
 Counter-example from the PR analysis: Cohort of 100 CPU, `QP` and `QT` both with nominal 0 and weight 1, default strategies `[LessThanOrEqualToFinalShare, LessThanInitialShare]`. `QP` runs `P_small` (30 CPU) and receives `P_hero` (60 CPU), so its share with `P_hero` is 0.90; `QT` runs `T_hero` (70 CPU, share 0.70). `QP` cannot preempt `T_hero` at 0.90, so it evicts `P_small` (share drops to 0.60), now `0.60 < 0.70` passes and `T_hero` is chosen; fill-back then restores `P_small`, leaving `QP` at 0.90 against an empty `QT`, and `T_hero` preempts `P_hero` on the next cycle[^pr-16343].
 
-**The fix ("fast path").** `fairPreemptionStrategy` now attaches a `verify` callback to its `PreemptionStrategy` (`withVerify`). In `Preemptor.getTargets`, after a candidate set fits and `fillBackWorkloads` has run, `verifyFairSharingTargets` re-simulates the incoming Workload's usage and checks **every surviving cross-CQ target** against the **final** state: preemptor share = `AlmostLCA(preemptor, target)` DRS, `TargetNewShare` = target-side AlmostLCA DRS with the target removed, `TargetOldShare` = same with the target's usage temporarily added back. At least one configured strategy must still pass for each target. If any target fails, the whole target set is discarded (V(6) log "Discarding preemption targets: strategy verification failed" with the shares, serialized via `PreciseWeightedShareSerialized`) and no preemption is issued this attempt[^pkg-scheduler-preemption-fair_strategy.go][^pkg-scheduler-preemption-preemption.go].
+**The fix ("fast path").** `fairPreemptionStrategy` now attaches a `verify` callback to its `PreemptionStrategy` (`withVerify`). In `Preemptor.getTargets`, after a candidate set fits and `fillBackWorkloads` has run, `verifyFairSharingTargets` re-simulates the incoming Workload's usage and checks **every surviving cross-CQ target** against the **final** state: preemptor share = `AlmostLCA(preemptor, target)` DRS, `TargetNewShare` = target-side AlmostLCA DRS with the target removed, `TargetOldShare` = same with the target's usage temporarily added back. At least one configured strategy must still pass for each target. If any target fails, the whole target set is discarded (V(6) log "Discarding preemption targets: strategy verification failed" with the shares, serialized via `PreciseWeightedShareSerialized`) and no preemption is issued this attempt. At commit 272f3f3 that log line is at V(5), and the check runs in `PreemptionStrategy.accepts`, called from `searchTargets`[^pkg-scheduler-preemption-fair_strategy.go][^pkg-scheduler-preemption-preemption.go].
 
 Targets that are **not** re-verified: reason `InClusterQueue`, reason `ConfigurablePreemption` ([configurable-preemptions](configurable-preemptions.md)), and `InCohortReclamation` when `FairSharingPreemptWithinNominal` gives the preemptor a nominal claim against **that target** (since pr-13307: `AlmostLCA(preemptor, target)`, with the incoming Workload simulated, does not borrow **any** flavor-resource the Workload requests; pr-17034 had checked the preemptor CQ itself; see the two sections below)[^pkg-scheduler-preemption-fair_strategy.go][^pr-13307].
 
 **Gate.** `FairSharingVerifyFinalTargets`, **Beta, default on** (registered at version `0.21` in `kube_features.go`); disabling it restores the old behaviour. The gate was added at reviewers' request as a mitigation[^pr-16343][^pkg-features-kube_features.go]. Backported to release-0.20 (pr-16912.md) and release-0.19 (pr-16911.md); shipped in **v0.20.1** and **v0.19.8**[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
-**Accepted trade-off.** Some "own-only" scenarios — where the only fair answer evicts only the preemptor's own Workloads — are no longer admitted, because the candidate walk still visits cross-CQ targets first and verification then rejects the set. Reviewers framed it as choosing guarantee 1 ("no infinite preemption loops") over guarantee 2 ("a CQ can always use up to its nominal quota") for these cases; a "fast-path + locking" variant was rejected as too invasive. Treat a preemptor stuck pending behind repeated "strategy verification failed" V(6) lines as this limitation; turning the gate off unsticks it at the cost of re-exposing the loop[^pr-16343].
+**Accepted trade-off.** Some "own-only" scenarios — where the only fair answer evicts only the preemptor's own Workloads — are no longer admitted, because the candidate walk still visits cross-CQ targets first and verification then rejects the set. Reviewers framed it as choosing guarantee 1 ("no infinite preemption loops") over guarantee 2 ("a CQ can always use up to its nominal quota") for these cases; a "fast-path + locking" variant was rejected as too invasive. Treat a preemptor stuck pending behind repeated "strategy verification failed" V(5) lines as this limitation; turning the gate off unsticks it at the cost of re-exposing the loop[^pr-16343].
 
 ## Candidate ClusterQueues are pruned by the *contested* flavor-resources (pr-16738)
 
@@ -283,12 +361,12 @@ In a Cohort tree the target search walks down from the root and enters the child
 
 ## Own-ClusterQueue fallback after a rejected plan (`FairSharingPreemptWithinClusterQueueFallback`)
 
-Cherry-picked to release-0.20 as an **Alpha, off by default** gate (pr-19567, from main pr-19009; its main-branch stage was not checked in this ingest). When on and the final fair-sharing check (`FairSharingVerifyFinalTargets`, which it depends on) rejects the targets, Kueue retries using only Workloads of the preemptor's own ClusterQueue that `withinClusterQueue` lets it preempt[^pr-19567].
+When the final fair sharing check (`FairSharingVerifyFinalTargets`) rejects the targets, Kueue runs the same search again on the Workloads of the preemptor ClusterQueue only, as `withinClusterQueue` allows. It does this only if the eviction of all of those Workloads frees enough quota. The gate depends on `FairSharingVerifyFinalTargets`. On main (pr-19009) the gate is **Beta, on, since 0.21**. The release-0.20 pick (pr-19567) registers it as **Alpha, off**[^pr-19567][^pkg-features-kube_features.go][^pkg-scheduler-preemption-fair_strategy.go].
 
 ## Related pages
 
-- [configurable-preemptions](configurable-preemptions.md) — **[Alpha]** configurable candidates are merged after both fair-sharing strategies fail.
-
+- [configurable-preemptions](configurable-preemptions.md) — **[Alpha]** Kueue appends the configurable candidates after both fair sharing strategies fail.
+- [admission-fair-sharing](admission-fair-sharing.md) — ordering by past LocalQueue usage, without preemption.
 - [cohort](cohort.md) — the scope fair-share is computed over.
 - [borrowing-and-lending](borrowing-and-lending.md) — what unused capacity means.
 - [cluster-queue](cluster-queue.md) — where `fairSharing.weight` is set.
@@ -297,9 +375,9 @@ Cherry-picked to release-0.20 as an **Alpha, off by default** gate (pr-19567, fr
 [^pr-10776]: [PR #10776](https://github.com/kubernetes-sigs/kueue/pull/10776)
 [^pr-16343]: [PR #16343](https://github.com/kubernetes-sigs/kueue/pull/16343)
 [^pr-17285]: [PR #17285](https://github.com/kubernetes-sigs/kueue/pull/17285)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
-[^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fair_strategy.go)
-[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go)
+[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go)
 [^pr-13307]: [PR #13307](https://github.com/kubernetes-sigs/kueue/pull/13307)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
@@ -310,9 +388,9 @@ Cherry-picked to release-0.20 as an **Alpha, off by default** gate (pr-19567, fr
 [^pr-17034]: [PR #17034](https://github.com/kubernetes-sigs/kueue/pull/17034)
 [^pr-17349]: [PR #17349](https://github.com/kubernetes-sigs/kueue/pull/17349)
 [^pr-17390]: [PR #17390](https://github.com/kubernetes-sigs/kueue/pull/17390)
-[^pkg-scheduler-preemption-fairsharing-target.go]: [`pkg/scheduler/preemption/fairsharing/target.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fairsharing/target.go)
-[^pkg-cache-scheduler-cohort_snapshot.go]: [`pkg/cache/scheduler/cohort_snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/cohort_snapshot.go)
-[^pkg-cache-scheduler-resource_node.go]: [`pkg/cache/scheduler/resource_node.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/resource_node.go)
+[^pkg-scheduler-preemption-fairsharing-target.go]: [`pkg/scheduler/preemption/fairsharing/target.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/target.go)
+[^pkg-cache-scheduler-cohort_snapshot.go]: [`pkg/cache/scheduler/cohort_snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cohort_snapshot.go)
+[^pkg-cache-scheduler-resource_node.go]: [`pkg/cache/scheduler/resource_node.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/resource_node.go)
 [^pr-17798]: [PR #17798](https://github.com/kubernetes-sigs/kueue/pull/17798)
 [^pr-17851]: [PR #17851](https://github.com/kubernetes-sigs/kueue/pull/17851)
 [^pr-16487]: [PR #16487](https://github.com/kubernetes-sigs/kueue/pull/16487)
@@ -332,3 +410,8 @@ Cherry-picked to release-0.20 as an **Alpha, off by default** gate (pr-19567, fr
 [^pr-18827]: [PR #18827](https://github.com/kubernetes-sigs/kueue/pull/18827)
 [^pr-19658]: [PR #19658](https://github.com/kubernetes-sigs/kueue/pull/19658)
 [^pr-19567]: [PR #19567](https://github.com/kubernetes-sigs/kueue/pull/19567)
+[^pkg-scheduler-preemption-fairsharing-strategy.go]: [`pkg/scheduler/preemption/fairsharing/strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/strategy.go)
+[^pkg-scheduler-fair_sharing_iterator.go]: [`pkg/scheduler/fair_sharing_iterator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go)
+[^pkg-cache-scheduler-fair_sharing.go]: [`pkg/cache/scheduler/fair_sharing.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go)
+[^pkg-scheduler-preemption-fairsharing-least_common_ancestor.go]: [`pkg/scheduler/preemption/fairsharing/least_common_ancestor.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go)
+[^pkg-scheduler-preemption-fairsharing-ordering.go]: [`pkg/scheduler/preemption/fairsharing/ordering.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go)

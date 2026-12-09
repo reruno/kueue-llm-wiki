@@ -387,20 +387,18 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/evaluator.go
   - id: pkg-util-tas-spreading_validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/tas/spreading_validation.go
-  - id: pkg-controller-jobframework-tas_validation.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/tas_validation.go
+  - id: pkg-controller-jobframework-tas-tas_validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas_validation.go
   - id: keps-13746-tas-topology-spreading-README.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/13746-tas-topology-spreading/README.md
   - id: pr-16601
     resource: https://github.com/kubernetes-sigs/kueue/pull/16601
   - id: pkg-scheduler-scheduler.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/scheduler.go
-  - id: cache.go
-    resource: "Kueue file cache.go; the page does not give its full path"
-  - id: tas.go
-    resource: "Kueue file tas.go; the page does not give its full path"
-  - id: jobframework-tas.go
-    resource: "Kueue file jobframework/tas.go; the page does not give its full path"
+  - id: pkg-cache-scheduler-cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go
+  - id: pkg-controller-jobframework-tas-tas.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas.go
   - id: pkg-resources-requests.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/resources/requests.go
   - id: pkg-webhooks-workload_webhook.go
@@ -441,7 +439,27 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20591
   - id: pr-20592
     resource: https://github.com/kubernetes-sigs/kueue/pull/20592
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: apis-kueue-v1beta2-topology_types.go-272f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/topology_types.go
+  - id: pkg-features-kube_features.go-272f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
+  - id: pkg-cache-scheduler-native_node_evaluator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/native_node_evaluator.go
+  - id: pkg-cache-scheduler-tas_nodes_cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_nodes_cache.go
+  - id: pr-19152
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19152
+  - id: pr-19877
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19877
+  - id: pr-19154
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19154
+  - id: pr-17679
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17679
+  - id: pr-17680
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17680
+  - id: pr-17681
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17681
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # Topology-Aware Scheduling (TAS)
@@ -454,22 +472,81 @@ TAS shipped as Alpha in Kueue v0.9 ([issue #2724](https://github.com/kubernetes-
 
 ## Shape of the API
 
-- **`Topology`** (cluster-scoped CRD) — declares an ordered list of levels (e.g. `[datacenter, zone, block, rack, node]`). Nodes are assumed to carry labels matching each level.
+- **`Topology`** (cluster-scoped CRD) — declares an ordered list of 1 to 16 levels, from the highest to the lowest (e.g. `[block, rack, kubernetes.io/hostname]`). Each level is a node label key. `kubernetes.io/hostname` can only be the lowest level, and the levels are mutable only when it is the lowest level before and after the change.[^apis-kueue-v1beta2-topology_types.go-272f] A node belongs to a TAS flavor only when it has a label for every level (`nodesSnapshot.find`, [`tas_nodes_cache.go#L62`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_nodes_cache.go#L62)).
 - **ResourceFlavor opt-in** — a [resource-flavor](resource-flavor.md) with `spec.topologyName: <topology>` participates in TAS. Only flavors that reference a Topology run through the TAS algorithm.
-- **Workload PodSet annotations** — PodSets carry:
-  - `kueue.x-k8s.io/podset-required-topology` — admission fails if pods can't fit entirely within one domain of this level.
-  - `kueue.x-k8s.io/podset-preferred-topology` — attempt required-topology first, but fall back to higher levels if needed.
-  - `kueue.x-k8s.io/podset-unconstrained-topology` — opt into TAS but without a specific locality requirement (useful for "use a TAS flavor's elastic behavior").
+- **Workload PodSet annotations** — the PodSet template carries them (constants in [`topology_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/topology_types.go#L28)). The job integration copies them into `spec.podSets[].topologyRequest` (`NewPodSetTopologyRequest`, [`jobframework/tas/tas.go#L65`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas.go#L65)):
+  - `kueue.x-k8s.io/podset-required-topology` — all Pods of the PodSet must fit in one domain of this level, or the placement fails.
+  - `kueue.x-k8s.io/podset-preferred-topology` — Kueue tries one domain of this level first. If no domain fits, it tries the next higher level. At the highest level it can split the PodSet over several domains.
+  - `kueue.x-k8s.io/podset-unconstrained-topology: "true"` — the PodSet uses TAS without a locality request. Kueue places it with the LeastFreeCapacity order to fill the most used domains first and so keep free domains whole.
+  - `kueue.x-k8s.io/podset-slice-required-topology` and `kueue.x-k8s.io/podset-slice-size` — each slice of `size` Pods must fit in one domain of the slice level. `kueue.x-k8s.io/podset-slice-required-topology-constraints` gives up to 3 slice layers (`TASMultiLayerTopology`).
+  - `kueue.x-k8s.io/podset-group-name` — two PodSets with the same group name (for example a leader and its workers) are placed together.
+- **Implicit TAS** — if every flavor of the ClusterQueue is a TAS flavor, a PodSet without a TAS annotation uses TAS as if it were unconstrained (`isTASImplied`, [`tas_flavorassigner.go#L257`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/tas_flavorassigner.go#L257)).
 - **Rank-based ordering** — some jobs (MPI-style) need Pod rank → topology-domain assignment stability. Support for rank-based ordering is tracked per integration ([issue #3533](https://github.com/kubernetes-sigs/kueue/issues/3533) for Pods, [issue #3663](https://github.com/kubernetes-sigs/kueue/issues/3663) for custom CRDs). How the topology ungater maps ranks to domains, and the fixes of October 2026, are in *Rank-based ungating* below.
 
 ## What Kueue picks, what kube-scheduler does
 
 At [admission](admission.md) time, TAS:
 
-1. Reads the current per-domain free capacity from the cache.
-2. Finds the smallest domain at the requested level that fits all PodSets (combined).
-3. Writes `status.admission.podSetAssignments[].topologyAssignment`: `levels` (the level keys) plus compressed `slices`, each with `domainCount`, `valuesPerLevel` (one universal or per-domain value list per level) and `podCounts` (universal or per-domain)[^apis-kueue-v1beta2-workload_types.go].
-4. Pods start with the `kueue.x-k8s.io/topology` scheduling gate. The topology ungater assigns each Pod to a domain of the assignment, adds that domain's level labels to the Pod's `nodeSelector`, and removes the gate, so `kube-scheduler` places it only on nodes within the domain[^pkg-controller-tas-topology_ungater.go].
+1. Builds one `TASFlavorSnapshot` for each TAS flavor at the start of the scheduling cycle. The free capacity of a leaf is the node allocatable minus the usage of non-TAS Pods (DaemonSets, static Pods). The TAS usage of admitted Workloads is tracked separately.
+2. Places each PodSet, or each PodSet group, one at a time. Usage that earlier PodSets of the same Workload took counts against later ones. PodSet groups are placed in group order, and flavors in sorted order.
+3. For each PodSet, it counts how many Pods and slices fit in each domain (phase 1), picks the fit level and domains (phase 2a), and goes down level by level to the leaves (phase 2b). With required and preferred requests it uses the BestFit order. With unconstrained requests it uses LeastFreeCapacity. The diagram below shows the choice.
+4. Writes `status.admission.podSetAssignments[].topologyAssignment`: `levels` (the level keys) plus compressed `slices`, each with `domainCount`, `valuesPerLevel` (one universal or per-domain value list per level) and `podCounts` (universal or per-domain)[^apis-kueue-v1beta2-workload_types.go].
+5. Before it admits, the scheduler checks the assignment again against the usage of Workloads that it admitted earlier in the same cycle (`ClusterQueueSnapshot.Fits`, then `TASFlavorSnapshot.Fits`). A failure gives `FitsCheckNoTAS`.
+6. Pods start with the `kueue.x-k8s.io/topology` scheduling gate. The topology ungater assigns each Pod to a domain of the assignment, adds that domain's level labels to the Pod's `nodeSelector`, and removes the gate, so `kube-scheduler` places it only on nodes within the domain[^pkg-controller-tas-topology_ungater.go].
+
+The level choice in phase 2a (`findLevelWithFitDomains`):
+
+```mermaid
+flowchart TD
+    A["Search the requested level"] --> U{"Unconstrained?"}
+    U -- yes --> L{"A domain holds the PodSet?<br/>(LeastFreeCapacity order)"}
+    L -- yes --> OK["Use that one domain"]
+    L -- no --> S["Split over several domains<br/>at this level"]
+    U -- no --> B{"Best-fit domain holds the PodSet?"}
+    B -- yes --> OK
+    B -- no --> R{"Required?"}
+    R -- yes --> F["Fail: topology does not allow to fit"]
+    R -- no --> T{"Is there a higher level?"}
+    T -- yes --> UP["Search one level higher"] --> B
+    T -- no --> S
+```
+
+With `TASBalancedPlacement` (Alpha, off), a preferred request without a tail slice tries balanced placement before this flow. If balanced placement fails, the flow above runs.
+
+## Code map
+
+All links are at commit `272f3f31d`.
+
+| Area | Type or function | Location |
+|---|---|---|
+| Controller setup | `SetupControllers` (Topology, ResourceFlavor, Node, Pod usage, ungater) | [`pkg/controller/tas/controllers.go:55`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/controllers.go#L55) |
+| Cache | `tasCache` (flavors, topologies, `nonTasUsageCache`, `nodesCache`, reservations) | [`pkg/cache/scheduler/tas_cache.go:37`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_cache.go#L37) |
+| Cache | `TASFlavorCache` (TAS usage per domain, cached `topologyTree`) | [`pkg/cache/scheduler/tas_flavor.go:71`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor.go#L71) |
+| Cache | `nonTasUsageCache` (non-TAS and bound TAS Pod usage per node) | [`pkg/cache/scheduler/tas_non_tas_pod_cache.go:40`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_non_tas_pod_cache.go#L40) |
+| Cache | `nodesCache` (stripped Nodes, unschedulable or NotReady set) | [`pkg/cache/scheduler/tas_nodes_cache.go:79`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_nodes_cache.go#L79) |
+| Snapshot | `Cache.snapshotTASFlavors` (cross-flavor usage, residual Pods) | [`pkg/cache/scheduler/snapshot.go:386`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go#L386) |
+| Snapshot | `TASFlavorCache.snapshot` | [`pkg/cache/scheduler/tas_flavor.go:176`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor.go#L176) |
+| Snapshot | `topologyTree` (shared, read-only domain tree) | [`pkg/cache/scheduler/tas_topology_tree.go:79`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_topology_tree.go#L79) |
+| Snapshot | `TASFlavorSnapshot` | [`pkg/cache/scheduler/tas_flavor_snapshot.go:281`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L281) |
+| Snapshot | `domainState`, `leafCapacity`, `obligationMask` | [`tas_flavor_snapshot.go:105`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L105), [`:231`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L231), [`:61`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L61) |
+| Scheduler entry | `FlavorAssigner.AssignTopology` (Fit and Preempt modes) | [`pkg/scheduler/flavorassigner/flavorassigner.go:608`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L608) |
+| Scheduler entry | `Assignment.WorkloadsTopologyRequests` | [`pkg/scheduler/flavorassigner/tas_flavorassigner.go:37`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/tas_flavorassigner.go#L37) |
+| Scheduler entry | `Assignment.FindTopologyAssignments` (removes the TAS usage of a replaced slice) | [`pkg/scheduler/flavorassigner/assignment.go:93`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/assignment.go#L93) |
+| Placement | `ClusterQueueSnapshot.FindTopologyAssignmentsForWorkload` (loop over flavors) | [`pkg/cache/scheduler/clusterqueue_snapshot.go:237`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue_snapshot.go#L237) |
+| Placement | `TASFlavorSnapshot.FindTopologyAssignmentsForFlavor` (loop over PodSet groups) | [`tas_flavor_snapshot.go:977`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L977) |
+| Placement | `findTopologyAssignment` (phases 1, 2a, 2b) | [`tas_flavor_snapshot.go:1825`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L1825) |
+| Placement | `fillInCounts`, `findFitDomains`, `findLevelWithFitDomains`, `descendToLeaves` | [`:3071`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L3071), [`:2040`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L2040), [`:2445`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L2445), [`:2084`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L2084) |
+| Placement | Domain order: `sortedDomainsWithAncestorTieBreak` (BestFit or LeastFreeCapacity) | [`tas_flavor_snapshot.go:3020`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L3020) |
+| Placement | Balanced placement: `tryBalancedPlacement`, `findBestDomainsForBalancedPlacement` | [`tas_flavor_snapshot.go:2070`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L2070), [`tas_balanced_placement.go:259`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_balanced_placement.go#L259) |
+| Placement | Failed-node replacement: `findReplacementAssignment` | [`tas_flavor_snapshot.go:1396`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L1396) |
+| Placement | Node filter without the scheduler library: `nativeNodeEvaluator.FindFeasibleNodes` | [`pkg/cache/scheduler/native_node_evaluator.go:41`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/native_node_evaluator.go#L41) |
+| Result | `TASAssignmentsResult` (`Failure()` picks the first failed PodSet by name) | [`pkg/cache/scheduler/tas_assignments_result.go:39`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_assignments_result.go#L39) |
+| Final check | `ClusterQueueSnapshot.Fits`, `TASFlavorSnapshot.Fits` | [`clusterqueue_snapshot.go:167`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue_snapshot.go#L167), [`tas_flavor_snapshot.go:718`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L718) |
+| Ungating | `topologyUngater.Reconcile`, `assignGatedPodsToDomains`, `rankToDomainID` | [`pkg/controller/tas/topology_ungater.go:191`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/topology_ungater.go#L191), [`:512`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/topology_ungater.go#L512), [`:714`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/topology_ungater.go#L714) |
+| Node failures | `nodeReconciler.Reconcile` (unhealthy nodes, taints, eviction) | [`pkg/controller/tas/node_controller.go:149`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/node_controller.go#L149) |
+| Cache feeders | `rfReconciler`, `topologyReconciler`, `PodUsageReconciler` | [`resource_flavor.go:217`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/resource_flavor.go#L217), [`topology_controller.go:98`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/topology_controller.go#L98), [`pod_usage_controller.go:121`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/pod_usage_controller.go#L121) |
+| Job webhooks | `ValidateTASPodSetRequest` | [`pkg/controller/jobframework/tas/tas_validation.go:36`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas_validation.go#L36) |
+| Assignment format | `utiltas.TopologyAssignment` (internal, uncompressed form) | [`pkg/util/tas/tas_assignment.go:34`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/tas/tas_assignment.go#L34) |
 
 ## Supported integrations
 
@@ -492,13 +569,13 @@ Default placement is greedy. "Optimal bin-packing in TAS" ([issue #10574](https:
 
 ### Balanced placement → BestFit fallback
 
-There are two placement algorithms in `findTopologyAssignment` (`pkg/cache/scheduler/tas_flavor_snapshot.go`): **BestFit** (pack tightly) and **Balanced Placement** (spread pods across domains to meet a per-domain `bestThreshold`). Before [PR #11136](https://github.com/kubernetes-sigs/kueue/pull/11136), if Balanced Placement could not satisfy the precomputed threshold it returned the failure reason and the assignment failed outright. Now it logs `Balanced placement algorithm failed, falling back to Best Fit` at V(3) and proceeds with BestFit instead of failing.
+There are two placement algorithms in `findTopologyAssignment` (`pkg/cache/scheduler/tas_flavor_snapshot.go`): **BestFit** (pack tightly) and **Balanced Placement** (spread pods across domains to meet a per-domain `bestThreshold`). Balanced placement is not a PodSet annotation. It runs only with the `TASBalancedPlacement` gate (Alpha, off since v0.15), and only for a preferred request without a tail slice (`findFitDomains`, [`tas_flavor_snapshot.go#L2040`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L2040))[^pkg-features-kube_features.go-272f]. Before [PR #11136](https://github.com/kubernetes-sigs/kueue/pull/11136), if Balanced Placement could not satisfy the precomputed threshold it returned the failure reason and the assignment failed outright. Now it logs `Balanced placement algorithm failed, falling back to Best Fit` at V(3) and proceeds with BestFit instead of failing.
 
 The non-obvious trigger this fixed (part of #7494): `bestThreshold` is computed *earlier* in the flow while more candidate domains are still in play, then placement is narrowed (e.g. a leader pod that only fits on one node forces the assignment into a single block), at which point the original threshold can become unsatisfiable. Example: a LeaderWorkerSet leader consuming most of one node's capacity narrows the workers to a single block where the previously-computed spread threshold can no longer be met — Balanced Placement fails, BestFit succeeds.
 
 ## Snapshot internals (`tas_flavor_snapshot.go`)
 
-TAS placement is computed off a per-cycle topology snapshot. At the time of the fixes below, each topology domain (region/spine/hostname leaf) carried three counters (now `domainState.podCount`, `podCountWithLeader`, `leaderCount`, plus `sliceCount [4]int32`; see *Partial slices*)[^pkg-cache-scheduler-tas_flavor_snapshot.go]:
+TAS placement is computed off a per-cycle topology snapshot. At the time of the fixes below, each topology domain (region/spine/hostname leaf) carried three counters. At `272f3f31d` the per-snapshot state of a domain is `domainState` ([`tas_flavor_snapshot.go#L105`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_flavor_snapshot.go#L105)): `podCount [2]int32` (indexed by `obligationNone` and `obligationLeader`), `sliceCount [4]int32` (every combination of the leader and tail obligations; see *Partial slices*), `leaderCount`, `affinityScore`, `devicePodLimit`, `spread` and `capacityBound`. The domain tree itself (`topologyTree`) is shared and read-only. The old counters were:
 
 - `state` — capacity assuming a non-leader pod (worker-only).
 - `stateWithLeader` — capacity assuming a leader pod is also placed in the domain. Smaller than `state` because the leader consumes some quota.
@@ -514,7 +591,7 @@ Aggregation iterated **all** children including `state=0, stateWithLeader=0` res
 2. `workerCount × workerRequest ≤ nodeCapacity` (workers fit alone)
 3. `leaderRequest + workerCount × workerRequest > nodeCapacity` (together they don't)
 
-The fix in [PR #10841](https://github.com/kubernetes-sigs/kueue/pull/10841) (cherry-pick of #10783; preparatory cleanups [PR #10843](https://github.com/kubernetes-sigs/kueue/pull/10843)) restricts the penalty computation to children with `leaderState > 0` and clamps `stateWithLeader` to 0 when no child can host a leader. Tracked under [issue #10778](https://github.com/kubernetes-sigs/kueue/issues/10778); #7446 still tracks the broader phase-1/phase-2 inconsistency. A follow-up cleanup ([issue #10812](https://github.com/kubernetes-sigs/kueue/issues/10812)) is decoupling non-leader TAS from `stateWithLeader` plumbing.
+In the current code, `stateWithLeader` is `podCount[obligationLeader]` and `leaderState` is `leaderCount`. The fix in [PR #10841](https://github.com/kubernetes-sigs/kueue/pull/10841) (cherry-pick of #10783; preparatory cleanups [PR #10843](https://github.com/kubernetes-sigs/kueue/pull/10843)) restricts the penalty computation to children with `leaderState > 0` and clamps `stateWithLeader` to 0 when no child can host a leader. Tracked under [issue #10778](https://github.com/kubernetes-sigs/kueue/issues/10778); #7446 still tracks the broader phase-1/phase-2 inconsistency. A follow-up cleanup ([issue #10812](https://github.com/kubernetes-sigs/kueue/issues/10812)) is decoupling non-leader TAS from `stateWithLeader` plumbing.
 
 ### Negative state propagating into `TopologyAssignment.podCounts.individual`
 
@@ -567,7 +644,7 @@ Cross-flavor overlap is only supported when both flavors reference the **same** 
 
 ## Defaults
 
-"TAS: reduce friction by defaulting the PodSet annotations" ([issue #3754](https://github.com/kubernetes-sigs/kueue/issues/3754)) — for a flavor that's already TAS-enabled, defaulting the annotation to "unconstrained" rather than requiring the user to repeat it.
+"TAS: reduce friction by defaulting the PodSet annotations" ([issue #3754](https://github.com/kubernetes-sigs/kueue/issues/3754)) asked to default the annotation to "unconstrained" on a TAS flavor. The shipped form is implicit TAS: on a ClusterQueue whose flavors are all TAS flavors (`ClusterQueueSnapshot.IsTASOnly`), a PodSet without a TAS annotation is placed as unconstrained at the lowest level (`isTASImplied`, `levelKeyWithImpliedFallback`). See *Shape of the API*.
 
 ## Cached topology trees (`TASCacheTopologyTree`)
 
@@ -615,22 +692,47 @@ The gate could previously be enabled with `TopologyAwareScheduling` off, which i
 
 With the Alpha `SchedulerLibraryIntegration` gate on, Kueue no longer applies node-readiness and `spec.unschedulable` checks when building the TAS node cache — the scheduler library performs them instead ([PR #14203](https://github.com/kubernetes-sigs/kueue/pull/14203), [PR #14613](https://github.com/kubernetes-sigs/kueue/pull/14613)). With the gate off (the default) TAS keeps doing its own filtering.
 
-## Feature-gate stages (main / v0.20 development)
+At `272f3f31d` the node cache always keeps all nodes and records the unschedulable or NotReady ones in a set. The native evaluator skips those nodes during feasibility[^pkg-cache-scheduler-native_node_evaluator.go]. With `SchedulerLibraryIntegration`, `nodesSnapshot.find` drops them from the tree only when the lowest level is not `kubernetes.io/hostname`[^pkg-cache-scheduler-tas_nodes_cache.go].
 
-Stages read from `pkg/features/kube_features.go`[^pkg-features-kube_features.go]. All TAS gates below depend on `TopologyAwareScheduling` (Beta, on since v0.14).
+## Feature-gate stages (main, commit `272f3f31d`)
 
-| Gate | Stage / default | Effect |
+Stages read from `pkg/features/kube_features.go` at `272f3f31d`[^pkg-features-kube_features.go-272f]. "Lock" means GA with `LockToDefault: true`: the gate cannot be turned off. "Dep" marks the gates that `defaultFeatureGateDependencies` ties to `TopologyAwareScheduling`, so the manager rejects a configuration that enables them with TAS off. A locked GA gate cannot depend on a Beta gate, so `TASProfileMixed` and `TASHandleOverlappingFlavors` have no dependency entry, and their code stays inactive with TAS off[^pr-18193].
+
+| Gate | History | Effect |
 |---|---|---|
-| `TASHandleOverlappingFlavors` | Beta, on (since v0.18) | Shared per-Topology usage; registered Beta/on from the start (commit 7b57e1111) |
-| `TASNodeFeasibilityForAllLevels` | Beta, on (v0.20) | Per-node capacity/feasibility checks even when the Topology's lowest level is not `kubernetes.io/hostname` |
-| `TASLeaderPodSetFeasibility` | Beta, on (v0.20) | Leader PodSet's own node filters are applied when picking a domain |
-| `TASPartialSlices` | Beta, on (v0.20) | Slice size need not divide PodSet count |
-| `TASGroupedPodSetSlicing` | Beta, on (v0.20) | Slicing together with PodSet groups |
-| `TASTopologySpreading` | Alpha, off (v0.20) | Cross-Workload spreading annotation |
-| `TASRejectFalseUnconstrainedTopology` | Alpha, off (v0.20) | Reject `podset-unconstrained-topology: "false"` |
-| `TASValidateWorkloadSliceSize` | Beta, on (v0.20); **GA, locked to default on main for 0.21** (removal planned for 0.22) | Reject non-positive slice sizes on Workloads (see *Slice-size and subGroupCount validation*). On main the webhook checks can no longer be switched off[^pr-17167][^pkg-features-kube_features.go] |
-| `SchedulerLibraryIntegration` | Alpha, off (v0.19) | Delegate node feasibility to scheduler-library (see *Workload-aware scheduling simulator* below). Since v0.20.0 it **depends on `TopologyAwareScheduling`** in `defaultFeatureGateDependencies`[^pr-16362] |
-| `SchedulerLibraryDeepIntegration` | Alpha, off (introduced on main for 0.21; not in any release) | Use the WAS planner (`ScheduleWorkload()`) for topology assignment; depends on `SchedulerLibraryIntegration`[^pr-16347][^pkg-features-kube_features.go]. At this snapshot it places Fit-mode TAS Workloads but rejects any plan that needs preemption, and preferred topology (see *Deep integration*). Registered as `{Version: 0.21, Alpha, Default: false}` (kube_features.go at kueue@966f00d21) |
+| `TopologyAwareScheduling` | Alpha 0.9, Beta/on 0.14 | The whole TAS feature |
+| `TASProfileMixed` | Alpha 0.10, Beta/on 0.15, GA lock 0.21 | BestFit for required and preferred, LeastFreeCapacity for unconstrained |
+| `TASFailedNodeReplacement` | Alpha 0.12, Beta/on 0.14, dep | Replace a failed node of an admitted Workload (second pass) |
+| `TASFailedNodeReplacementFailFast` | Alpha 0.13, Beta/on 0.14, dep | Evict when the first replacement attempt fails |
+| `TASReplaceNodeOnPodTermination` | Alpha 0.13, Beta/on 0.14, dep | Treat a NotReady node as failed once its Pods terminate |
+| `TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions` | Beta/on 0.21 | Defer fail-fast eviction while useful evictions are in flight |
+| `TASBalancedPlacement` | Alpha/off 0.15, dep | Balanced placement for preferred requests |
+| `ElasticJobsViaWorkloadSlicesWithTAS` | Alpha/off 0.17, dep | TAS for elastic workload slices; also needs `ElasticJobsViaWorkloadSlices` |
+| `TASReplaceNodeOnNodeTaints` | Beta/on 0.17, dep | Relocate when an assigned node gets an untolerated taint |
+| `TASMultiLayerTopology` | Alpha 0.17, Beta/on 0.19, dep | Up to 3 slice layers |
+| `TASHandleOverlappingFlavors` | Beta/on 0.18, GA lock 0.21 | Shared hostname-level usage for flavors on the same nodes |
+| `TASRespectNodeAffinityPreferred` | Alpha/off 0.18, dep | Use preferred node affinity scores in the domain order |
+| `TASAssignmentsEncodingByHostnamePrefix` | Beta/on 0.19 | Compress `valuesPerLevel` with a common hostname prefix |
+| `TASRecomputeAssignmentWithinSchedulingCycle` | Beta/on 0.19, dep | Recompute an assignment in the same cycle when it does not fit |
+| `TASCacheNodeMatchResults` | Beta/on 0.19 | Reuse node-match results within a cycle |
+| `TASCachingRemainingResources` | Beta/on 0.19 | Cache the remaining capacity of leaves in the snapshot |
+| `SchedulerLibraryIntegration` | Alpha/off 0.19, dep | Node feasibility from the scheduler library (see *Workload-aware scheduling simulator*); depends on `TopologyAwareScheduling` since v0.20.0[^pr-16362] |
+| `TASReplaceMultipleFailedNodes` | Alpha/off 0.20, dep | Up to 8 unhealthy nodes per Workload |
+| `TASNodeFeasibilityForAllLevels` | Beta/on 0.20, dep | Per-node capacity checks when the lowest level is not `kubernetes.io/hostname` |
+| `TASLeaderPodSetFeasibility` | Beta/on 0.20, dep | The leader PodSet's own node filters when a domain is picked for a group |
+| `TASCacheTopologyTree` | Beta/on 0.20 | Reuse the topology tree across cycles |
+| `TASGroupedPodSetSlicing` | Beta/on 0.20, dep | Slicing together with PodSet groups |
+| `TASPartialSlices` | Beta/on 0.20, dep | A slice size that does not divide the PodSet count |
+| `TASTopologySpreading` | Alpha/off 0.20, dep | Cross-Workload spreading annotation |
+| `TASRejectFalseUnconstrainedTopology` | Alpha/off 0.20, dep | Reject `podset-unconstrained-topology: "false"` |
+| `TASValidateWorkloadSliceSize` | Beta/on 0.20, GA lock 0.21 | Reject non-positive slice sizes on Workloads (see *Slice-size and subGroupCount validation*); removal planned for 0.22[^pr-17167] |
+| `TASResidualPodAccounting` | Beta/on 0.21, dep | Charge bound Pods after their reservation ends |
+| `TASRejectInvalidPodIndexLabel` | Beta/on 0.21 | Reject a Pod whose `pod-group-pod-index-label` does not hold its index in the group |
+| `TASAncestorCapacityTieBreak` | Beta/on 0.21 | Break domain ties by ancestor free capacity |
+| `SchedulerLibraryDeepIntegration` | Alpha/off 0.21 | Lets a ClusterQueue select the WAS planner (`ScheduleWorkload()`) for the assignment and preemption; depends on `SchedulerLibraryIntegration`. The planner rejects a preferred topology. See [workload-aware-scheduling](workload-aware-scheduling.md)[^pr-16347][^pr-19877] |
+| `KubeRayEvictOnInconsistentTopologyRequest` | Alpha/off 0.21 | Strict Ray topology-request comparison |
+
+`TASReplaceNodeDueToNotReadyOverFixedTime` is removed in v0.21 (see *Node-failure delay*).
 
 ## Annotations belong on the PodTemplate
 
@@ -650,7 +752,7 @@ Cross-**Workload** spreading (KEP 13746, [issue #13746](https://github.com/kuber
 
 - `workloadLabelSelectors` — list of `LabelSelectorRequirement`s selecting, among Workloads **in the same namespace**, which count against each other (empty means the default group). Alpha validation (`validateSpreadingSelectors`) accepts at most one requirement (`maxSpreadingSelectorRequirements`), only with operator `In` and at least one value[^pkg-util-tas-spreading_validation.go].
 - `rules` — 1 to 2 entries (`minSpreadingRules=1`, `maxSpreadingRules=2`), each `{topologyKey, maxShareAllowingPlacement, enforcementMode}`. `maxShareAllowingPlacement` must be strictly in (0, 1). `enforcementMode` is `Required` (default, applied at parse time; domains over the share are excluded) or `Preferred` (over-share domains are only deprioritised by spread-aware ordering).
-- Must be combined with `podset-required-topology`: a PodSet group is counted as occupying one domain per rule level, which only holds for required topology. A Job without it is rejected by the job webhook (`may only be set together with 'kueue.x-k8s.io/podset-required-topology'`). A rule whose level is **below** the requested level is not caught by the webhook, which cannot know the flavor's Topology. At scheduling time the placement fails with `topology spreading level ... is below the podset topology ...` and the Workload stays pending with `TopologyPlacementFailed`[^pkg-controller-jobframework-tas_validation.go][^pkg-cache-scheduler-tas_spreading.go][^pr-16578].
+- Must be combined with `podset-required-topology`: a PodSet group is counted as occupying one domain per rule level, which only holds for required topology. A Job without it is rejected by the job webhook (`may only be set together with 'kueue.x-k8s.io/podset-required-topology'`). A rule whose level is **below** the requested level is not caught by the webhook, which cannot know the flavor's Topology. At scheduling time the placement fails with `topology spreading level ... is below the podset topology ...` and the Workload stays pending with `TopologyPlacementFailed`[^pkg-controller-jobframework-tas-tas_validation.go][^pkg-cache-scheduler-tas_spreading.go][^pr-16578].
 - `ExceedsShare(count,total)` is `count > maxShare * total` in exact `inf.Dec` arithmetic; `total == 0` (cold start) never exceeds. Before [PR #15862](https://github.com/kubernetes-sigs/kueue/pull/15862) it used `Quantity.ScaledValue(milli)`, which rounds *up*, so `0.4501` became `451m` and 45.1% was allowed (fixes [issue #15789](https://github.com/kubernetes-sigs/kueue/issues/15789)).
 - `NewSpreadingSpec` now defaults an empty enforcement mode to `Required` like `ParseSpreadingAnnotation` (and clones its input) so `HasRequiredSpreadingLevels` and placement checks do not skip those rules ([PR #15860](https://github.com/kubernetes-sigs/kueue/pull/15860), [issue #15788](https://github.com/kubernetes-sigs/kueue/issues/15788)).
 - **PodSet-group constraint**: a shared group used for spreading must have exactly two PodSets, at least one with `Count == 1` (`ValidatePodSetGroupingTopology`; documented in [PR #15859](https://github.com/kubernetes-sigs/kueue/pull/15859)).
@@ -711,7 +813,7 @@ A PodSet with slice topology previously required `count % sliceSize == 0`; with 
 - **Second-pass hardening** (all shipped v0.19.8 / v0.20.1; the second pass covers delayed topology assignment and failed-node replacement):
   - *Keep the reservation when a pass is already pending*[^pr-16462] (fixes [issue #16330](https://github.com/kubernetes-sigs/kueue/issues/16330); backports [PR #16491](https://github.com/kubernetes-sigs/kueue/pull/16491)/0.20, [PR #16494](https://github.com/kubernetes-sigs/kueue/pull/16494)/0.19; regression). `QueueSecondPassIfNeeded` returned `false` when the Workload was already prequeued. `requeueAndUpdate` read that as "not requeued", and because `RequeueWorkload` refuses a Workload that still holds a reservation, a `notNominated` or `skipped` entry fell through and **unset the quota reservation**. For a failed-node replacement it could also clear the **admission**. An already-prequeued pass now counts as handled (`true`): the pending pass re-reads and retries the Workload, and `prequeueIfAbsent` still keeps a single pending timer (the #13745 behaviour).
   - *No lost request during re-read*[^pr-16468] (related [issue #15658](https://github.com/kubernetes-sigs/kueue/issues/15658); backports [PR #16503](https://github.com/kubernetes-sigs/kueue/pull/16503)/0.20, [PR #16533](https://github.com/kubernetes-sigs/kueue/pull/16533)/0.19). `queueSecondPass` re-reads the Workload before deciding. A new request arriving between that read and the decision saw the old pass as pending, and the old pass then dropped the Workload based on its earlier read, so the retry was lost until the Workload changed again. The `secondPassQueue` lock is now held across the re-read and the queue decision, nested under the manager lock. This works because informer updates are stored before handlers run: a concurrent request is either seen by the re-read or arrives later and arms a new pass.
-  - *Abort a stale admission write* (main #15761, carried here by backports pr-16858.md/0.20 and pr-16859.md/0.19). A second pass computed from an outdated Workload could overwrite a newer admission or drop status set in the meantime, such as an `Evicted` condition. When `workload.NeedsSecondPass(wl)`, `patchWorkloadAdmission` now sends the Workload's `resourceVersion` **without retry-on-conflict**, so an outdated write fails with `Conflict`. On that conflict the scheduler puts the version it read back into the cache with `Cache.UpdateWorkloadIfUnchanged`. That call stores it only if the cache still holds the same `resourceVersion`, so it is skipped when an event already replaced or removed the entry. The reservation is kept, a Warning event `OutdatedScheduleCycle` is emitted ("Skipped admission write because the workload changed while it was being scheduled"), and the pass is requeued[^pkg-scheduler-scheduler.go][^cache.go]. On release-0.19 `admit()` picks the strict patch options itself, and its `UnhealthyNodes` clearing applies only to the version the pass read.
+  - *Abort a stale admission write* (main #15761, carried here by backports pr-16858.md/0.20 and pr-16859.md/0.19). A second pass computed from an outdated Workload could overwrite a newer admission or drop status set in the meantime, such as an `Evicted` condition. When `workload.NeedsSecondPass(wl)`, `patchWorkloadAdmission` now sends the Workload's `resourceVersion` **without retry-on-conflict**, so an outdated write fails with `Conflict`. On that conflict the scheduler puts the version it read back into the cache with `Cache.UpdateWorkloadIfUnchanged`. That call stores it only if the cache still holds the same `resourceVersion`, so it is skipped when an event already replaced or removed the entry. The reservation is kept, a Warning event `OutdatedScheduleCycle` is emitted ("Skipped admission write because the workload changed while it was being scheduled"), and the pass is requeued[^pkg-scheduler-scheduler.go][^pkg-cache-scheduler-cache.go]. On release-0.19 `admit()` picks the strict patch options itself, and its `UnhealthyNodes` clearing applies only to the version the pass read.
 - **Node replacement waited on unrelated Pods**[^pr-15365] (fixes [issue #15360](https://github.com/kubernetes-sigs/kueue/issues/15360); shipped v0.20.0, cherry-pick to 0.18/0.19 requested). `workloadslicing.ListPodsForWorkloadSlice` dropped the caller's field selectors. With `TASReplaceNodeOnPodTermination`, replacement therefore waited for running Pods of *other* Workloads or unmanaged Pods on the failed node. Only the affected Workload's Pods are checked now.
 - **Ungater ignores stuck Pods outside the current assignment**[^pr-16788] (backports [PR #16795](https://github.com/kubernetes-sigs/kueue/pull/16795)/0.19, [PR #16796](https://github.com/kubernetes-sigs/kueue/pull/16796)/0.20; shipped v0.19.8 / v0.20.1). Before assigning domains by rank, the topology ungater lists the Workload's non-terminated Pods. That list can include a Pod from a previous admission still **terminating on a failed node**. If it shares a rank with a new Pod, `readRanksIfAvailable` fails and the ungater falls back to greedy assignment, breaking rank-based placement after node replacement or re-admission. Pods that are already ungated and placed in a domain outside the current `TopologyAssignment` (`sets.New(slices.Collect(utiltas.DomainIDs(psa.TopologyAssignment))...)`) are now ignored, with a `V(3)` log. **Update (2026-10-21)**: the gap listed here before, keeping rank-based ordering when a Pod's rank has no domain, is fixed for elastic Workloads by pr-16771 (see *Rank-based ungating* below).
 - **Replacement never completed once some Pods had succeeded**[^pr-17375] (fixes [issue #17372](https://github.com/kubernetes-sigs/kueue/issues/17372); backports [PR #17502](https://github.com/kubernetes-sigs/kueue/pull/17502)/0.20 and [PR #17503](https://github.com/kubernetes-sigs/kueue/pull/17503)/0.19, both manual; shipped v0.20.3 / v0.19.10 per CHANGELOG-0.20.md, CHANGELOG-0.19.md). With `status.reclaimablePods` set, the failed-node second pass built its PodSet assignments from requests scaled down by the reclaimable Pods, e.g. `count` 3 to 1 and `resourceUsage` 30m to 10m. The Workload webhook lets only `topologyAssignment` and `delayedTopologyRequest` change on an existing admission, so every retry was rejected with `status.admission: Invalid value: ...: field is immutable`. The failed node stayed in `status.unhealthyNodes` and the recreated Pod stayed `SchedulingGated` although free nodes existed. Now `Assignment.ToAPI(log, wl)` (`pkg/scheduler/flavorassigner/assignment.go`) checks `workload.NeedsSecondPass(wl)`. If true, it deep-copies the admitted `PodSetAssignments` and overwrites only `TopologyAssignment` and `DelayedTopologyRequest`, matched by PodSet name. The first admission does not take this path. Invariant: a second pass may change only the two topology fields of an admission[^pkg-scheduler-flavorassigner-assignment.go][^pkg-scheduler-scheduler.go].
@@ -734,7 +836,7 @@ Lending is also what keeps an Indexed Job with `completions > parallelism` runni
 
 - If the first listed Pod carries `kueue.x-k8s.io/pod-index-offset`, that value **replaces** the group offset (a non-integer value is a reconcile error). Without the annotation the old group offset applies, so existing LWS and MPIJob Workloads are unchanged.
 - `jobframework.DefaultPodIndexOffsetForPodSetGroup` sets `pod-index-offset: "0"` on a Pod template that has `kueue.x-k8s.io/podset-group-name` and no offset, only when `TopologyAwareScheduling` is on. JobSet (`jobset_controller.go`) and RayCluster/RayJob (`raycluster/common.go`, head and workers) call it **when Kueue starts an admitted job**, after `podset.Merge`. It is not done in the webhook, so during a rolling upgrade an old replica that still rejects the annotation fails a retried job update, not the user's request. So only Workloads admitted after the upgrade benefit.
-- Validation (`validatePodIndexOffsetAnnotation`) now allows the annotation next to `podset-group-name`; it must be a non-negative int32. The LWS webhook still sets `"1"` and the MPIJob webhook sets the worker offset[^tas.go][^pkg-controller-jobframework-tas_validation.go][^pkg-controller-tas-topology_ungater.go].
+- Validation (`validatePodIndexOffsetAnnotation`) now allows the annotation next to `podset-group-name`; it must be a non-negative int32. The LWS webhook still sets `"1"` and the MPIJob webhook sets the worker offset[^pkg-controller-jobframework-tas-tas.go][^pkg-controller-jobframework-tas-tas_validation.go][^pkg-controller-tas-topology_ungater.go].
 
 Contradiction: a PR comment says the JobSet and Ray *webhooks* set the annotation; the merged code and release note set it at job start. Follow the code.
 
@@ -742,7 +844,7 @@ Contradiction: a PR comment says the JobSet and Ray *webhooks* set the annotatio
 
 - *Kubeflow v1 Jobs* (e.g. a PyTorchJob with a grouped Master and Worker) and *MPIJobs without `runLauncherAsWorker`*: `RunWithPodSetsInfo` now calls `DefaultPodIndexOffsetForPodSetGroup` on every replica template after `podset.Merge` (`kubeflowjob_controller.go`, `mpijob_controller.go`). For an MPIJob the call is skipped when `runLauncherAsWorker` is true, because its worker indexes start from 1 and already match the group offset[^pr-17689] (backports [PR #17730](https://github.com/kubernetes-sigs/kueue/pull/17730)/0.20, [PR #17731](https://github.com/kubernetes-sigs/kueue/pull/17731)/0.19).
 - *TrainJob*: Kueue does not edit a TrainJob's Pod templates directly. It writes them through its own Trainer RuntimePatch. Trainer runs a TrainJob as a JobSet, so each replicated job numbers Pods from 0. The PodSet group can come from the runtime or from a user RuntimePatch, so the check runs on the **resolved** replicated-job Pod template (`jobframework.NeedsDefaultPodIndexOffset`, split out of `DefaultPodIndexOffsetForPodSetGroup` for this). If it is grouped and has no offset, `pod-index-offset: "0"` is added to the annotations of the Kueue `ReplicatedJobPatch`. Admission-provided annotations are copied over it, so they win[^pr-17862][^pkg-controller-jobs-trainjob-trainjob_controller.go] (backports [PR #17871](https://github.com/kubernetes-sigs/kueue/pull/17871)/0.20, [PR #17872](https://github.com/kubernetes-sigs/kueue/pull/17872)/0.19).
-- As with JobSet and Ray, this happens when Kueue starts the job and applies only to Workloads admitted after the upgrade. `NeedsDefaultPodIndexOffset` is false when `TopologyAwareScheduling` is off, when the template has no `podset-group-name`, or when it already carries an offset[^jobframework-tas.go].
+- As with JobSet and Ray, this happens when Kueue starts the job and applies only to Workloads admitted after the upgrade. `NeedsDefaultPodIndexOffset` is false when `TopologyAwareScheduling` is off, when the template has no `podset-group-name`, or when it already carries an offset[^pkg-controller-jobframework-tas-tas.go].
 
 **`pod-index-offset` in the elastic ungater**[^pr-18982] (backports [PR #19668](https://github.com/kubernetes-sigs/kueue/pull/19668)/0.20 and [PR #19667](https://github.com/kubernetes-sigs/kueue/pull/19667)/0.19, merged 2026-11-25, pending the next patch releases). For an elastic Workload, Pods are ungated by `ElasticJobUngater` (`pkg/controller/elasticjobs/elastic_job_ungater.go`), not by `TopologyUngater`. Only `TopologyUngater` used to honour `kueue.x-k8s.io/pod-index-offset` (the private `podIndexOffsetFromAnnotation`). For a grouped PodSet whose Pods are indexed from 0 (offset `"0"`), `ElasticJobUngater` subtracted the positive group offset from `PodSetRankOffsets`, got negative ranks and **silently** fell back to name-based ordering, so rank order was not kept (TAS x `ElasticJobsViaWorkloadSlices`). Offset resolution (`resolveOffset`, `ErrParseOffsetAnnotation`) now lives in the shared `utiltasranks.ReadRanksForLabels` (`pkg/util/tas/ranks/ranks.go`), which both ungaters call. The error contract differs by caller: `TopologyUngater` propagates `ErrParseOffsetAnnotation` as a reconcile error, `ElasticJobUngater` only logs it and falls back to name order. When adding another ungater or rank reader, go through `ReadRanksForLabels` instead of computing offsets locally.
 
@@ -794,7 +896,7 @@ Job webhooks already rejected a `kueue.x-k8s.io/podset-slice-size` annotation be
 
 ## PodSet slicing alongside grouping (`TASGroupedPodSetSlicing`, Beta/on in v0.20)
 
-`ValidateTASPodSetRequest` (`pkg/controller/jobframework/tas_validation.go`) used to reject combining `kueue.x-k8s.io/podset-group-name` with `podset-slice-size` / `podset-slice-required-topology` (#6242). The placement algorithm already supported it. A typical case is a [integration-leaderworkerset](integration-leaderworkerset.md) whose leader and workers share a required or preferred group domain (e.g. `cloud.com/block`) while the workers are also sliced at an inner level (e.g. `kubernetes.io/hostname`). The change only relaxes validation behind the gate, and the tests show the existing algorithm behaves correctly. Covered cases: hostname slicing with a leader that needs less; node-failure replacement that keeps co-location with the intact leader; best-fit block choice (1 leader + 19 workers, slice size 5); a GPU-less leader next to GPU-sliced workers; rejection when leader plus sliced workers fit no single required block; and preferred-block fallback that still honours required hostname slicing. With the gate off, the combination is still rejected[^pr-15111] (cherry-picks prepared because the limitation affected users).
+`ValidateTASPodSetRequest` (now `pkg/controller/jobframework/tas/tas_validation.go`; the `jobframework/tas` package was split out by #18972) used to reject combining `kueue.x-k8s.io/podset-group-name` with `podset-slice-size` / `podset-slice-required-topology` (#6242). The placement algorithm already supported it. A typical case is a [integration-leaderworkerset](integration-leaderworkerset.md) whose leader and workers share a required or preferred group domain (e.g. `cloud.com/block`) while the workers are also sliced at an inner level (e.g. `kubernetes.io/hostname`). The change only relaxes validation behind the gate, and the tests show the existing algorithm behaves correctly. Covered cases: hostname slicing with a leader that needs less; node-failure replacement that keeps co-location with the intact leader; best-fit block choice (1 leader + 19 workers, slice size 5); a GPU-less leader next to GPU-sliced workers; rejection when leader plus sliced workers fit no single required block; and preferred-block fallback that still honours required hostname slicing. With the gate off, the combination is still rejected[^pr-15111] (cherry-picks prepared because the limitation affected users).
 
 ## Non-adjacent PodSet groups: remaining positional pairings
 
@@ -815,76 +917,27 @@ See [dra](dra.md).
 
 ## Workload-aware scheduling simulator
 
-With `SchedulerLibraryIntegration` (Alpha), TAS feasibility is answered by a simulator backed by `sigs.k8s.io/scheduler-library` (`pkg/cache/scheduler/was`). Existing wiki coverage of the gate: [scheduler-internals](scheduler-internals.md). Behaviour and structure now in main:
+**Stage: alpha.** The gates `SchedulerLibraryIntegration` and `SchedulerLibraryDeepIntegration` are off by default.
+[workload-aware-scheduling](workload-aware-scheduling.md) is the main page for the simulator, the planners and the deep integration. This section gives a short summary and the history of the fixes that changed TAS results.
 
-- **Structure**: `simulator.SchedulerSimulator` (`FindFeasibleNodes`, `PreemptWorkload`, `Simulate`; since October 2026 also `ScheduleWorkload`, `AddPodGroup`, `RemovePodGroup`, and `AddCompositePodGroup`/`RemoveCompositePodGroup` (pr-17550) for the deep integration). The two modes are mutually exclusive in `wasSimulator`: `FindFeasibleNodes` returns `errFindFeasibleNodesNotAllowed` when `SchedulerLibraryDeepIntegration` is on, and `ScheduleWorkload` returns `errScheduleWorkloadNotAllowed` when it is off. The guards return these sentinel errors since pr-17554, so tests compare errors instead of messages with a default implementation (`scheduling_simulator_default.go`) and `wasSimulator`. `wasSimulator` holds a cluster snapshot with every tracked Pod on its node, `podsByWorkload` (the only Pods `PreemptWorkload` can release) and a lazily-built `emptyCluster` (same nodes, no Pods) used when `requirements.SimulateEmpty` is set. It calls `MakePlacement(candidateNodeNames)` then `CanSchedulePod`; `NodeExclusionStats.SchedulerLibraryNoFit` counts rejects. The interface was renamed from snapshot to a factory of simulators ([PR #16064](https://github.com/kubernetes-sigs/kueue/pull/16064), backport [PR #16117](https://github.com/kubernetes-sigs/kueue/pull/16117)); `SchedulingSimulator.Snapshot` takes variadic `SnapshotOption`s such as `WithAssumedWorkloads` ([PR #16009](https://github.com/kubernetes-sigs/kueue/pull/16009)); pod-removal simulation moved to `Snapshot` and `forgetSimulatedFeasibility` became private ([PR #16267](https://github.com/kubernetes-sigs/kueue/pull/16267)).
-- **Merged constraints reach the simulator** ([PR #15456](https://github.com/kubernetes-sigs/kueue/pull/15456), fixes [issue #15455](https://github.com/kubernetes-sigs/kueue/issues/15455), [issue #15629](https://github.com/kubernetes-sigs/kueue/issues/15629)): `PodRequirements.PodTemplate` is a plain deep copy of the PodSet template, while the TAS snapshot merges `ResourceFlavor.spec.tolerations` and AdmissionCheck `PodSetUpdates` only into the field form (`Tolerations`, `Selector`). The WAS path read the template, so flavor-only tolerations were ignored (never admitted) and ProvisioningRequest `nodeSelector` was ignored (wrong placement). The template's `tolerations` and `nodeSelector` are now overwritten with the merged values right after the copy. Still open for worker clusters: [issue #15450](https://github.com/kubernetes-sigs/kueue/issues/15450).
-- **Scheduler name ignored** ([PR #15635](https://github.com/kubernetes-sigs/kueue/pull/15635), fixes [issue #15630](https://github.com/kubernetes-sigs/kueue/issues/15630); backport [PR #15643](https://github.com/kubernetes-sigs/kueue/pull/15643)): the simulator builds a single `default-scheduler` profile, so a PodSet with another `spec.schedulerName` failed with `profile not found for scheduler name ...`. The name is now forced to `default-scheduler` for feasibility.
-- **Preemption-aware feasibility** ([PR #15436](https://github.com/kubernetes-sigs/kueue/pull/15436), part of [issue #12422](https://github.com/kubernetes-sigs/kueue/issues/12422)): "would it fit if everything were preempted" was answered against the current cluster, so a host port held by the would-be victim made the node look unusable and preemption was never attempted. Feasibility now uses the cluster preemption would leave behind while preserving unmanaged-Pod occupancy. [PR #15651](https://github.com/kubernetes-sigs/kueue/pull/15651) (fixes [issue #15631](https://github.com/kubernetes-sigs/kueue/issues/15631)) likewise removes selected victims' Pods from the simulator during TAS overlap recomputation and restores simulator state, including on error paths.
-- **Virtual pods** ([PR #15720](https://github.com/kubernetes-sigs/kueue/pull/15720), part of #13700): admitted or quota-reserved Workloads without running Pods are synthesised (`virtual_pods.go`, `VirtualPodsForWorkload`): PodSet template and namespace copied, `Spec.NodeName` from the `TopologyAssignment`, deterministic truncated name. Per Workload, virtual Pods replace real Pods if any could be generated; otherwise real Pods from the `podTracker` are kept. This makes node reservations accurate in feasibility and preemption simulations.
-- **Planner** ([PR #16158](https://github.com/kubernetes-sigs/kueue/pull/16158), part of #5333): new `assignment.Planner` interface (`Plan(ctx, initialAssignment, opts...) Plan`, with `Plan.Assignment` and `PreemptionTargets`; `CanFit()` is true for `Fit`, or `Preempt` with at least one target) abstracts "fit the workload given flavors, topology requests and preemption". At that point only the native implementation existed. [PR #16000](https://github.com/kubernetes-sigs/kueue/pull/16000) made preemption rely on a `Strategy` producing a dynamically computed candidate iterator to accommodate future integrations.
-- **Cleanup**: `newTASFlavorSnapshot` takes a `flavorInformation` struct ([PR #15545](https://github.com/kubernetes-sigs/kueue/pull/15545)). The scheduler-library import alias `schedLibSnapshot` was renamed to `schedlib`[^pr-16839] (backports [PR #16844](https://github.com/kubernetes-sigs/kueue/pull/16844), [PR #16933](https://github.com/kubernetes-sigs/kueue/pull/16933)).
-- **hostPort feasibility**[^pr-13555] (partly addresses [issue #13534](https://github.com/kubernetes-sigs/kueue/issues/13534); shipped v0.20.0). The simulator's single `default-scheduler` profile (`newWASSchedulerConfig` in `pkg/cache/scheduler/was/simulator_factory.go`) enables the `NodePorts` plugin at PreFilter and Filter, next to `NodeUnschedulable`, `TaintToleration` and `NodeAffinity`. Nodes whose requested `hostPort`/protocol is already taken are skipped. The simulator keeps per-Pod state as tracked Pods are added, updated or removed, so a removed Pod frees its ports. At merge time, reviewers noted this Pod awareness did not cover preemption simulations or in-flight (quota-reserved, Pod-less) Workloads. They chose not to add a separate gate, because Alpha carries no compatibility promise. Both gaps were then addressed by the preemption-aware feasibility ([PR #15436](https://github.com/kubernetes-sigs/kueue/pull/15436)) and virtual-pod ([PR #15720](https://github.com/kubernetes-sigs/kueue/pull/15720)) work above.
-- **Waiting Workloads stuck after a deactivated Workload's Pods terminated**[^pr-17581] (backport [PR #17608](https://github.com/kubernetes-sigs/kueue/pull/17608) shipped in **v0.20.3**; no 0.19 backport in this batch). When a running TAS Workload is evicted or deactivated, its admission is cleared and waiting Workloads are retried at once, while the old Pods are still in their grace period. The simulator still sees those Pods on their nodes, but their Workload is gone from the snapshot, so there is nothing to preempt and the waiting Workload goes to inadmissible. When the Pods finally terminated, nothing moved it back to the heap, so it could stay pending indefinitely on an otherwise unchanged cluster. Now `UntrackPod` returns the node name of a Pod it actually removed. `PodUsageReconciler` passes that name to `notifyFreedNode`, the same batched path that non-TAS Pod usage already used. The periodic drainer requeues the inadmissible Workloads of ClusterQueues using a TAS flavor that matches the node. Applies whenever `SchedulerLibraryIntegration` is on.
-- **Pod tracker extracted** (pr-17809 and pr-17812, both refactors with release note NONE; 0.20 cherry-picks pr-17870, pr-17815). The event-driven Pod store moved from `was` to **`pkg/cache/scheduler/podtracker`** (`Tracker`, which indexes Pods by their Workload annotation; `PodsForWorkload`, `Pods`, `Clone`). The `simulator.PodTracker` interface (`TrackPod`, `UntrackPod(ctx, key) string`) is embedded in `simulator.Factory`. `Cache` now implements `PodTracker` by delegating to the simulator factory. `tasCache` no longer holds the factory, and `PodUsageReconciler` calls `r.cache.TrackPod` / `r.cache.UntrackPod`. A Pod is tracked while it has a `nodeName` and is not terminated. Otherwise it is untracked[^pkg-controller-tas-pod_usage_controller.go][^pkg-cache-scheduler-simulator-interface.go]. Package doc: the tracker "does not decide which Pods consume capacity or are covered by reservations".
-- Test harness: `runTASScheduleTestCases` installs the recording simulator only when a case enables `SchedulerLibraryIntegration`. It now fails fast when a case sets simulator expectations with the gate off, and three cases in `scheduler_tas_schedlib_test.go` that silently skipped their simulator assertions now enable the gate[^pr-17527] (fixes [issue #17482](https://github.com/kubernetes-sigs/kueue/issues/17482); 0.20 cherry-pick [PR #17673](https://github.com/kubernetes-sigs/kueue/pull/17673)).
+Summary at commit `272f3f31d`:
 
-### Deep integration (`SchedulerLibraryDeepIntegration`, Alpha, main only)
+- With `SchedulerLibraryIntegration`, the TAS code asks a simulator backed by `sigs.k8s.io/scheduler-library` (`pkg/cache/scheduler/was`) which nodes are feasible. The Kueue TAS algorithm still calculates the assignment.
+- `simulator.Factory` has one method, `NewSimulator`. `SchedulerSimulator` has `FindFeasibleNodes`, `Simulate`, `PreemptWorkload`, `PreemptPods`, `ScheduleWorkload`, and the methods that add and remove PodGroups and CompositePodGroups.
+- The simulator has two kube-scheduler profiles: one for feasibility and one for placement. Thus `FindFeasibleNodes` and `ScheduleWorkload` work in the same scheduling cycle. Before PR #19152, the simulator had one `default-scheduler` profile, and the deep gate made the two methods exclusive.[^pr-19152]
+- Each ClusterQueue gets one of three assignment planners: `KueueNative`, `KubeSchedulerShallowIntegration` or `KubeSchedulerDeepIntegration`. When the deep gate is on, the ClusterQueue annotation `kueue.x-k8s.io/scheduling-assignment-planner` selects the planner. This replaced the old cluster-wide mode table of PR #16347.[^pr-19877][^pr-16347]
+- The deep planner (`wasPlanner`) gives placement to the library `ScheduleWorkload()`. It can preempt: it tries the Kueue preemption strategies as candidate victims, for missing topology capacity and for missing quota.[^pr-17679][^pr-17680][^pr-17681] The first draft (PR #16483) rejected all preemption.[^pr-16483]
+- The deep planner builds a tree of virtual PodGroups and CompositePodGroups only in the simulator (PR #17605).[^pr-17605] It returns `PreferredTopologyNotSupported` for a preferred topology request. The Workload webhook does not reject a preferred topology. PR #17419 added that webhook check, and PR #19154 removed it, because the planner is now selected per ClusterQueue.[^pr-17419][^pr-19154]
 
-Deep integration aims to let the scheduler library's `ScheduleWorkload()` decide topology assignments and preemption targets, not just node feasibility (issue-15333, umbrella issue-13151; a KEP is planned for v0.21). The gate added in pr-16347.md selects among four modes:
+History of the fixes that changed TAS results:
 
-| `TopologyAwareScheduling` | `SchedulerLibraryIntegration` | `SchedulerLibraryDeepIntegration` | Mode |
-|---|---|---|---|
-| off | (any) | (any) | non-TAS scheduling |
-| on | off | (any) | `tas-internal` (native TAS) |
-| on | on | off | `tas-schedlib-feasibility` (WAS answers node feasibility only) |
-| on | on | on | `tas-schedlib-deep` |
-
-**Current state at this snapshot**[^pr-16483][^pr-17397][^pkg-scheduler-scheduler.go][^pkg-scheduler-assignment-was-was_planner.go]. **Correction (2026-10-21)**: the earlier text here described an inert stub that rejected every TAS Workload. pr-16483 (merged 2026-10-16, "early draft") replaced it with a real planner. In `getAssignments`, the gate picks `wasplanner.NewPlanner(wl, snap)` instead of `nativeplanner.NewPlanner(...)`. `wasPlanner.Plan`:
-
-1. Returns the initial flavor assignment untouched for `NoFit`.
-2. For `Preempt`, sets `Plan.Error = "WAS Planner does not support preemptions"`. So with the gate on, a Workload that needs preemption is never admitted. Any `Plan.Error` surfaces as the log `Failed to compute the initial assignment` and `QuotaReserved` reason `AssignmentError`[^pkg-scheduler-scheduler.go].
-3. **Update (2026-10-28)**: builds the virtual **PodGroup hierarchy** with `was.BuildVirtualPodGroups(wl)` (see *Virtual PodGroup hierarchy* below; pr-17153, wired in by pr-17605). A build error (for example preferred topology, or a hierarchy deeper than 4) becomes `Plan.Error` `virtualization error: unable to build virtual pod groups: ...`. A Workload with zero total Pods gets `nil` groups and its assignment is returned as is.
-4. Builds the Workload's **candidate virtual Pods** (`Assignment.CandidateVirtualPods(wl, cq, vPgs.LeafPGForPod)`). It needs exactly one TAS flavor per PodSet, and merges flavor `nodeLabels`/tolerations and the `PodSetUpdates` of `Ready` admission checks into each Pod. Each Pod's `spec.schedulingGroup.podGroupName` is set to its **leaf** PodGroup (`LeafPGForPod(podSetName, replicaIdx)`). No Pods means the assignment is returned as is.
-5. Registers every CompositePodGroup (`AddCompositePodGroup`) and then every PodGroup (`AddPodGroup`) in the simulator. If one fails, the groups already added are rolled back. A deferred revert removes PodGroups, then CompositePodGroups, and joins any removal error into `Plan.Error`.
-6. Calls `SchedulerSimulator.ScheduleWorkload(ctx, pods)`. `wasSimulator.ScheduleWorkload` forces `default-scheduler`, calls scheduler-library `ScheduleWorkload` with `DryRun: true`, and returns a per-Pod `PodPlacement` (node, or error plus reasons). A Pod the library did not report gets reason `skipped` (`FailedReasonSkipped`). It returns an error when `SchedulerLibraryDeepIntegration` is off.
-7. If any Pod fails, the failing PodSets are resolved as `NoFit` with reason **`SchedulingSimulationFailed`** (`WorkloadQuotaReservedReasonSimulationFailed`), and the whole assignment becomes `NoFit`. With `UnadmittedWorkloadsObservability`, every flavor of a failing PodSet also records a `NoFit` attempt with that reason.
-8. Otherwise the per-node Pod counts per PodSet become `TopologyAssignment`s via `TASFlavorCache.BuildTopologyAssignmentsForPodSet`, applied with `Assignment.UpdateForTASResult`.
-
-Supporting changes, all main-only, with release note NONE unless stated:
-
-- `ScheduleWorkload` was added to the simulator interface (pr-16482). With the deep gate on, the simulator profile also enables the `NodeResourcesFit` filter (`LeastAllocated` scoring), so `ScheduleWorkload` checks node resources. Feasibility-only mode keeps `NodeAffinity`, `NodePorts`, `NodeUnschedulable` and `TaintToleration`[^pr-17183][^pkg-cache-scheduler-was-simulator_factory.go] (fixes [issue #17112](https://github.com/kubernetes-sigs/kueue/issues/17112)).
-- `AddPodGroup`/`RemovePodGroup` on `SchedulerSimulator` (pr-17209, pr-17400; error-message tests pr-17437), after the scheduler-library bump to commit `a854c84b3c77` that brought PodGroup and CompositePodGroup mutation methods (pr-17188).
-- Candidate virtual Pods set `spec.schedulingGroup.podGroupName` to the Workload's virtual PodGroup name (pr-17181). Only candidate Pods get it; virtual Pods of already-assumed Workloads have node placements and no gang link (pr-17250). **Update (2026-10-28)**: the name is now the Pod's *leaf* PodGroup in the hierarchy, not one Workload-wide PodGroup (pr-17605).
-- `SchedulingSimulationFailed` was added to the workload controller's `schedulerSetReasons`, so the controller keeps it on `QuotaReserved=False` until the next scheduling cycle instead of resetting it (pr-17397).
-- `ResolveNoFitReason` (with `UnadmittedWorkloadsObservability`) moved from `nativePlanner.Plan` to `Scheduler.getAssignments`, so it runs on the final assignment of either planner (pr-17278; backported to release-0.20 as pr-17286, no behaviour change there). A duplicate call left by the pr-16483 merge was dropped (pr-17499).
-- e2e: a TAS baseline "basic fit" suite for the deep mode (pr-17083), adjusted to accept `SchedulingSimulationFailed` as well as `TopologyPlacementFailed` (pr-17268).
-- **Workload webhook rejects new preferred topology** while the deep gate is on[^pr-17419][^pkg-webhooks-workload_webhook.go] (fixes [issue #17409](https://github.com/kubernetes-sigs/kueue/issues/17409), has a release note). `validatePreferredTopologyForWAS` returns `Forbidden` on `spec.podSets[].topologyRequest.preferred` (`preferred topology is not supported when SchedulerLibraryDeepIntegration is enabled`). On update it allows a `preferred` value that is unchanged from the old PodSet, so status and cleanup updates of existing Workloads still work after the gate is enabled. The planner refuses preferred topology anyway (`PreferredTopologyNotSupported`, below). The webhook only makes the failure visible at creation.
-- The simulator profile now enables the `TopologyAware` plugin at the **PlacementGenerate** extension point, in both scheduler-library modes[^pr-17678][^pkg-cache-scheduler-was-simulator_factory.go].
-- scheduler-library bumps: to include scheduler-library#41 (pr-17551), and to commit `cfdf0bfcdd8a` with scheduler-library#63 (pr-17621). The PR says #63 is needed before WAS can trigger preemptions for insufficient quota. The planner still rejects `Preempt` at this snapshot.
-- e2e: `tas_requirements_test.go` (label `feature:was-deepintegration`, target `test-tas-e2e-deepintegration`, installs JobSet and LWS) covers JobSets with 2- and 3-level slice-required topology next to other PodSets and PodSet groups, a JobSet where only one PodSet has TAS annotations, and a JobSet with 2-level slice-required topology that must stay pending although neither slice level alone is the bottleneck. `basic_fit_test.go` gained the deactivate-then-terminate requeue case[^pr-17678][^pr-17581].
-
-Do not enable the gate outside development: the planner is an early draft and cannot preempt.
-
-#### Virtual PodGroup hierarchy (`BuildVirtualPodGroups`)
-
-Since pr-17153 (builder) and pr-17605 (wiring, which removed the single-gang `BuildVirtualPodGroup`), the planner turns the Workload's TAS requests into a tree of `scheduling.k8s.io/v1beta1` **PodGroups** (leaves, `gang.minCount`) and `scheduling.k8s.io/v1alpha3` **CompositePodGroups** (inner nodes, `gang.minGroupCount`). Each group can carry `schedulingConstraints.topology[{key}]`. Children point up through `spec.parentCompositePodGroupName`. Everything is built in memory and registered only in the simulator[^pkg-cache-scheduler-was-virtual_podgroups.go][^pkg-scheduler-assignment-was-was_planner.go]:
-
-- PodSets with `Count == 0` are skipped. A **preferred** topology request on any PodSet returns `ErrUnsupportableWorkload{Reason: PreferredTopologyNotSupported}`. The other PodSets are grouped by `GroupKeyForPodSet` (PodSet group or PodSet name), in spec order.
-- A PodSet **without** slice constraints becomes one leaf PodGroup with `minCount = count` and the topology of its `required` level, if any. All its Pods map to that leaf.
-- A PodSet **with** `podsetSliceRequiredTopologyConstraints` gets one leaf PodGroup per innermost slice, sized `min(sliceSize, remaining)`, so a tail slice can be smaller. Above it, one CompositePodGroup per outer slice groups `outerSize / innerSize` children. Every size must be positive, and each inner size must divide the outer one. `LeafPGForPod` maps replica `i` to leaf `i / innermostSliceSize`.
-- A PodSet group gets an enclosing CompositePodGroup with the group's `required` topology when it has slices and a required level, or when it has no slices but more than one root. If more than one top-level group remains, a root CompositePodGroup (no topology) joins them.
-- Height above 4 (`maxWASHierarchyDepth`) returns `ErrUnsupportableWorkload{Reason: HierarchyDepthExceeded}`.
-- Names: `virtual-pg-<wl>-<id>-<hash>` / `virtual-cpg-<wl>-<id>-<hash>`, where `<hash>` is the first 5 hex characters of SHA-1 over the Workload name and id. The id is `p.<podset>`, `s.ps<podset>-l<level>-s<index>`, `g.<group>` or `r.root`. The Workload name is truncated so the whole name fits in 253 characters (`maxPodNameLength`).
-
-Real PodGroups are still ignored. See [gang-scheduling](gang-scheduling.md).
-
-Preparatory pieces merged with it:
-
-- `assignment.Plan` gained an **`Error`** field. A set `Error` invalidates the whole plan, and `CanFit()` returns false. `getAssignments` now propagates the error, and partial admission is attempted only when `!CanFit() && Error == nil`[^pr-16801].
-- The flavor assigner was prepared for the WAS planner[^pr-16688] (backport [PR #17021](https://github.com/kubernetes-sigs/kueue/pull/17021)/0.20). The `Assignment` struct and dependent types moved into `pkg/scheduler/flavorassigner/assignment.go` with no logic change[^pr-16847].
-- `was.BuildVirtualPodGroup(wl)` builds an **in-memory gang `PodGroup`** (`scheduling.k8s.io/v1beta1`) for a whole Workload. `ScheduleWorkload()` needs PodGroups in its `ClusterSnapshot`, but real ones may not exist yet, for example because the job is suspended or has no WAS integration. The builder sets `MinCount` to the sum of all PodSet counts and rejects totals `<= 0` or above `MaxInt32`. Its name is `VirtualPodGroupName`: `virtual-pg-<workload>` truncated to fit, plus a SHA-1 suffix. **Update (2026-10-21)**: the WAS planner called it on every Plan; it was registered only in the simulator, never written to the API server. **Update (2026-10-28)**: pr-17605 removed `BuildVirtualPodGroup` in favour of the hierarchy builder `BuildVirtualPodGroups` (see *Virtual PodGroup hierarchy* above); `VirtualPodGroupName` remains[^pr-16904][^pr-16483][^pr-17605][^pkg-cache-scheduler-was-virtual_podgroups.go]. See [gang-scheduling](gang-scheduling.md).
-- Makefile targets `test-e2e-was-deep-tas-*` run the `singlecluster/tasapi` e2e suites with both scheduler-library gates on via `E2E_EXTRA_KUEUE_FEATURE_GATES`[^pr-16753].
+- **Merged constraints reach the simulator** ([PR #15456](https://github.com/kubernetes-sigs/kueue/pull/15456), fixes [issue #15455](https://github.com/kubernetes-sigs/kueue/issues/15455) and [issue #15629](https://github.com/kubernetes-sigs/kueue/issues/15629)). The TAS snapshot merged the ResourceFlavor tolerations and the AdmissionCheck `PodSetUpdates` only into the `Tolerations` and `Selector` fields. The simulator read the PodSet template, so it ignored them. Now Kueue writes the merged values into the template copy. Worker clusters still have the problem ([issue #15450](https://github.com/kubernetes-sigs/kueue/issues/15450)).
+- **Scheduler name ignored** ([PR #15635](https://github.com/kubernetes-sigs/kueue/pull/15635), fixes [issue #15630](https://github.com/kubernetes-sigs/kueue/issues/15630)). A PodSet with a custom `spec.schedulerName` failed with `profile not found`. Now the simulator sets the profile name on each simulated Pod.
+- **hostPort feasibility**[^pr-13555] (v0.20.0). The simulator enables the `NodePorts` plugin, so a node with a used `hostPort` is not feasible.
+- **Preemption-aware feasibility** ([PR #15436](https://github.com/kubernetes-sigs/kueue/pull/15436)). The question "does it fit if Kueue preempts all Workloads?" used the current cluster. A `hostPort` that a victim held made the node look unusable, so Kueue never tried preemption. Now the simulator uses an "empty" cluster that keeps only the Pods of no Workload. [PR #15651](https://github.com/kubernetes-sigs/kueue/pull/15651) also removes the Pods of the selected victims during the TAS recalculation after preemption.
+- **Virtual Pods** ([PR #15720](https://github.com/kubernetes-sigs/kueue/pull/15720)). For a Workload that holds quota but has no running Pods, the simulator makes Pods from its `TopologyAssignment`. Thus feasibility counts the capacity of that Workload.
+- **Waiting Workloads stuck after Pods terminated**[^pr-17581] (v0.20.3). After an eviction, a waiting Workload could go to inadmissible while the old Pods were still terminating. Nothing requeued it later. Now `UntrackPod` returns the freed node, and a batch drainer requeues the inadmissible Workloads of the matching TAS ClusterQueues.
+- **Pod tracker extracted** (PR #17809). The Pod store moved to `pkg/cache/scheduler/podtracker`.[^pr-17809]
 
 ## Domain tie-breaking by ancestor free capacity (`TASAncestorCapacityTieBreak`)
 
@@ -1005,7 +1058,7 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an e
 [^apis-kueue-v1beta2-topology_types.go]: [`apis/kueue/v1beta2/topology_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1beta2/topology_types.go)
 [^pkg-util-tas-spreading.go]: [`pkg/util/tas/spreading.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/tas/spreading.go)
 [^pkg-util-tas-spreading_validation.go]: [`pkg/util/tas/spreading_validation.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/tas/spreading_validation.go)
-[^pkg-controller-jobframework-tas_validation.go]: [`pkg/controller/jobframework/tas_validation.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/tas_validation.go)
+[^pkg-controller-jobframework-tas-tas_validation.go]: [`pkg/controller/jobframework/tas/tas_validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas_validation.go)
 [^pkg-cache-scheduler-tas_spreading.go]: [`pkg/cache/scheduler/tas_spreading.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/tas_spreading.go)
 [^pr-16578]: [PR #16578](https://github.com/kubernetes-sigs/kueue/pull/16578)
 [^keps-13746-tas-topology-spreading-README.md]: [`keps/13746-tas-topology-spreading/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/13746-tas-topology-spreading/README.md)
@@ -1023,18 +1076,17 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an e
 [^pr-16462]: [PR #16462](https://github.com/kubernetes-sigs/kueue/pull/16462)
 [^pr-16468]: [PR #16468](https://github.com/kubernetes-sigs/kueue/pull/16468)
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/scheduler.go)
-[^cache.go]: [`cache.go`](Kueue file cache.go; the page does not give its full path)
+[^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go)
 [^pr-15365]: [PR #15365](https://github.com/kubernetes-sigs/kueue/pull/15365)
 [^pr-16788]: [PR #16788](https://github.com/kubernetes-sigs/kueue/pull/16788)
 [^pr-17375]: [PR #17375](https://github.com/kubernetes-sigs/kueue/pull/17375)
 [^pkg-scheduler-flavorassigner-assignment.go]: [`pkg/scheduler/flavorassigner/assignment.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/assignment.go)
 [^pr-16771]: [PR #16771](https://github.com/kubernetes-sigs/kueue/pull/16771)
 [^pr-17289]: [PR #17289](https://github.com/kubernetes-sigs/kueue/pull/17289)
-[^tas.go]: [`tas.go`](Kueue file tas.go; the page does not give its full path)
+[^pkg-controller-jobframework-tas-tas.go]: [`pkg/controller/jobframework/tas/tas.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas.go)
 [^pr-17689]: [PR #17689](https://github.com/kubernetes-sigs/kueue/pull/17689)
 [^pr-17862]: [PR #17862](https://github.com/kubernetes-sigs/kueue/pull/17862)
 [^pkg-controller-jobs-trainjob-trainjob_controller.go]: [`pkg/controller/jobs/trainjob/trainjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/trainjob/trainjob_controller.go)
-[^jobframework-tas.go]: [`jobframework/tas.go`](Kueue file jobframework/tas.go; the page does not give its full path)
 [^pr-18982]: [PR #18982](https://github.com/kubernetes-sigs/kueue/pull/18982)
 [^pr-17640]: [PR #17640](https://github.com/kubernetes-sigs/kueue/pull/17640)
 [^pr-14443]: [PR #14443](https://github.com/kubernetes-sigs/kueue/pull/14443)
@@ -1105,3 +1157,14 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an e
 [^issue-20705]: [issue #20705](https://github.com/kubernetes-sigs/kueue/issues/20705)
 [^pr-20591]: [PR #20591](https://github.com/kubernetes-sigs/kueue/pull/20591)
 [^pr-20592]: [PR #20592](https://github.com/kubernetes-sigs/kueue/pull/20592)
+[^apis-kueue-v1beta2-topology_types.go-272f]: [`apis/kueue/v1beta2/topology_types.go` at 272f3f31d](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/topology_types.go#L122)
+[^pkg-features-kube_features.go-272f]: [`pkg/features/kube_features.go` at 272f3f31d](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^pkg-cache-scheduler-native_node_evaluator.go]: [`pkg/cache/scheduler/native_node_evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/native_node_evaluator.go#L56)
+[^pkg-cache-scheduler-tas_nodes_cache.go]: [`pkg/cache/scheduler/tas_nodes_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/tas_nodes_cache.go#L62)
+[^pr-19152]: [PR #19152](https://github.com/kubernetes-sigs/kueue/pull/19152)
+[^pr-19877]: [PR #19877](https://github.com/kubernetes-sigs/kueue/pull/19877)
+[^pr-19154]: [PR #19154](https://github.com/kubernetes-sigs/kueue/pull/19154)
+[^pr-17679]: [PR #17679](https://github.com/kubernetes-sigs/kueue/pull/17679)
+[^pr-17680]: [PR #17680](https://github.com/kubernetes-sigs/kueue/pull/17680)
+[^pr-17681]: [PR #17681](https://github.com/kubernetes-sigs/kueue/pull/17681)
+[^pr-17809]: [PR #17809](https://github.com/kubernetes-sigs/kueue/pull/17809)

@@ -45,49 +45,66 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17346
   - id: pr-19275
     resource: https://github.com/kubernetes-sigs/kueue/pull/19275
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-19568
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19568
+  - id: cmd-kueue-app-server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go
+  - id: pkg-controller-core-core.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/core.go
+  - id: pkg-scheduler-scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
+  - id: pkg-controller-jobframework-reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go
+  - id: pkg-workload-evict.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
 ---
 
 # Architecture
 
 ## The binary
 
-Kueue ships as a single `kueue-controller-manager` Deployment with leader election. It uses controller-runtime and exposes `/metrics` for Prometheus. The in-memory `cache` and `queue` packages are the scheduling source-of-truth; reconcilers write to them, and the scheduling loop reads from them.
+Kueue ships as one `kueue-controller-manager` Deployment with leader election. It uses controller-runtime and exposes `/metrics` for Prometheus. `cmd/kueue/main.go` only calls `app.Run`. The startup code is in `cmd/kueue/app/server.go` since pr-19568 (merged 2026-11-30, a refactor without a change in behaviour)[^pr-19568][^cmd-kueue-app-server.go]. [controller-manager](controller-manager.md) gives the startup order step by step.
 
-Scale hardening over time has focused on making those in-memory structures cheaper: node reconciler rewrites for TAS ([issue #10037](https://github.com/kubernetes-sigs/kueue/issues/10037)), cohort hierarchy manager refactors ([issue #2996](https://github.com/kubernetes-sigs/kueue/issues/2996)), and generic controller-cache tuning.
+The in-memory scheduler cache (`pkg/cache/scheduler`) and queue manager (`pkg/cache/queue`) are the source of truth for scheduling. The event handlers of the reconcilers write to them, and the scheduling loop reads from them.
+
+Scale work has focused on making those in-memory structures cheaper: node reconciler rewrites for TAS ([issue #10037](https://github.com/kubernetes-sigs/kueue/issues/10037)), cohort hierarchy manager refactors ([issue #2996](https://github.com/kubernetes-sigs/kueue/issues/2996)), and generic controller-cache tuning.
 
 ## Reconciliation flow
 
-At the level of a single job, the pipeline is:
+For one job, the pipeline is as follows. [workload-lifecycle](workload-lifecycle.md) has the full state machine and the writer of each condition.
 
-1. **User** creates an `X` (e.g. `batch/v1` Job, JobSet, RayJob, …) in a namespace that has a [local-queue](local-queue.md).
-2. **Job-specific integration controller** observes the new object. If it carries `kueue.x-k8s.io/queue-name: <local-queue>`, the controller sets `.spec.suspend: true` (or injects Pod scheduling gates for Pod-level integrations), and creates a corresponding [workload](workload.md) object owned by the job. See [integrations](integrations.md).
-3. **Webhooks** validate the Workload/ClusterQueue/LocalQueue/ResourceFlavor, inject finalizers, default missing fields. See [webhooks](webhooks.md).
-4. **Workload controller** reconciles the Workload, mirroring status from the underlying job (finished, PodsReady, etc.).
-5. **Scheduler** (Kueue's own scheduling loop, not `kube-scheduler`) picks the next admissible Workload for a ClusterQueue based on the [queueing-strategy](queueing-strategy.md), verifies quota, and sets `QuotaReservation`. Any configured [admission-check](admission-check.md)s run next; once they pass, the Workload is marked `Admitted`. See [admission](admission.md).
-6. **Job-specific integration controller** observes `Admitted=True`, sets `.spec.suspend: false` (or removes scheduling gates), and `kube-scheduler` now sees the Pods and places them.
-7. **On completion**, the Workload controller marks the Workload `Finished`, quota is released, and the next Workload in the ClusterQueue is reconsidered.
-8. **On preemption**, the scheduler marks the Workload `Evicted`, the integration re-suspends the job, Pods are deleted, quota is released, and the Workload is requeued ([issue #1874](https://github.com/kubernetes-sigs/kueue/issues/1874)).
+1. **User** creates an `X` (for example a `batch/v1` Job, JobSet or RayJob) in a namespace that has a [local-queue](local-queue.md).
+2. **Job reconciler of the integration** sees the new object. If it has `kueue.x-k8s.io/queue-name: <local-queue>`, the job webhook and the reconciler keep the job suspended (`.spec.suspend: true`, or Pod scheduling gates for Pod-level integrations). It creates a [workload](workload.md) that the job owns, with the `kueue.x-k8s.io/resource-in-use` finalizer. See [integrations](integrations.md).
+3. **Webhooks** default and validate the job, the Workload and the queue objects. The ResourceFlavor webhook adds the finalizer of the flavor. See [webhooks](webhooks.md).
+4. **Workload reconciler** puts the Workload in the queue manager through its event handlers. `Reconcile` syncs the AdmissionCheck states with the ClusterQueue, writes the `QuotaReserved=False` reason for a missing or stopped queue, and runs the PodsReady and maximum-execution-time timers.
+5. **Scheduler** (the Kueue scheduler, not `kube-scheduler`) takes the head of each ClusterQueue per the [queueing-strategy](queueing-strategy.md), checks the quota, and sets `QuotaReserved=True` with `status.admission`. If no AdmissionCheck applies, it sets `Admitted=True` in the same write. Else the Workload reconciler sets `Admitted=True` when all [admission-check](admission-check.md)s are `Ready`. See [admission](admission.md).
+6. **Job reconciler** sees `Admitted=True`, sets `.spec.suspend: false` (or removes the scheduling gates), and `kube-scheduler` places the Pods. The job reconciler also writes `PodsReady`.
+7. **On completion**, the job reconciler sets `Finished=True`[^pkg-controller-jobframework-reconciler.go]. The Workload reconciler then removes the Workload from the cache, which frees the quota, and requeues the inadmissible Workloads of the ClusterQueue.
+8. **On preemption**, the preemptor in the scheduler sets `Evicted=True` (reason `Preempted`) and `Preempted=True` on the victim[^pkg-workload-evict.go]. The job reconciler suspends the job. When no Pods are active, it releases the quota and sets `Requeued=True`, so the victim competes again at once, without backoff ([issue #1874](https://github.com/kubernetes-sigs/kueue/issues/1874)).
 
 ## In-memory state
 
-Two packages hold state that the scheduler reads on every cycle:
+Two packages hold the state that the scheduler reads on every cycle:
 
-- **`cache`** — per-[cluster-queue](cluster-queue.md) and per-[cohort](cohort.md) accounting of admitted usage, nominal quota, borrowing limits, and lending limits. The cache is also where [topology-aware-scheduling](topology-aware-scheduling.md) tracks per-topology-domain free capacity.
-- **`queue`** — per-ClusterQueue heap of pending Workloads, ordered by the [queueing-strategy](queueing-strategy.md). The priority of a Workload comes from its PriorityClass or [workload-priority](workload-priority.md) class.
+- **Scheduler cache** (`pkg/cache/scheduler`, type `Cache`): the admitted usage, nominal quota, borrowing limits and lending limits of each [cluster-queue](cluster-queue.md) and [cohort](cohort.md). The [topology-aware-scheduling](topology-aware-scheduling.md) cache of free capacity per topology domain is also here. The scheduler takes a snapshot of it at the start of each cycle.
+- **Queue manager** (`pkg/cache/queue`, type `Manager`): a heap of pending Workloads for each ClusterQueue, plus an inadmissible list. The [queueing-strategy](queueing-strategy.md) and the [workload-priority](workload-priority.md) set the order.
 
-These structures are kept consistent with API state via the reconcilers. Bugs here manifest as over-admission or under-admission ([issue #2678](https://github.com/kubernetes-sigs/kueue/issues/2678) — overadmission after deleting resources from a borrowing CQ).
+The event handlers of the reconcilers keep these structures in sync with the API objects. Bugs here show as over-admission or under-admission ([issue #2678](https://github.com/kubernetes-sigs/kueue/issues/2678): over-admission after resources were deleted from a borrowing ClusterQueue). See [cache-architecture](cache-architecture.md).
 
 ## Controllers at a glance
 
+`core.SetupControllers` registers the core reconcilers in this order: ResourceFlavor, AdmissionCheck, WorkloadPriorityClass, LocalQueue, Cohort, ClusterQueue, Workload[^pkg-controller-core-core.go]. Gated controllers (TAS, MultiKueue, ProvisioningRequest, elastic jobs, ConcurrentAdmission, DQO and others) and the job integrations follow. See [controller-manager: Controllers](controller-manager.md#controllers).
+
 | Controller | Watches | Writes |
 |---|---|---|
-| ClusterQueue | ClusterQueue | Status: active, pendingWorkloads, admittedWorkloads |
-| LocalQueue | LocalQueue | Status summary of ClusterQueue it points to |
-| Workload | Workload | Conditions: QuotaReserved, Admitted, Evicted, Finished |
-| Job integrations (one per supported type) | batch/v1 Job, JobSet, RayJob, PyTorchJob, … | `.spec.suspend`, scheduling gates, owned Workload |
-| Scheduler loop | internal queues + cache | QuotaReservation, Admitted, preemption |
-| AdmissionCheck | AdmissionCheck, Workload | Workload.status.admissionChecks |
+| ClusterQueue | ClusterQueue, plus updates from ResourceFlavor, AdmissionCheck, Cohort and Workload | Status: `Active` condition, pending and admitted counts, fair sharing |
+| Cohort | Cohort | Status: fair sharing; notifies the ClusterQueues below it |
+| LocalQueue | LocalQueue | Status of the LocalQueue: counts and flavors of its ClusterQueue |
+| Workload | Workload, LimitRange, RuntimeClass, ClusterQueue, LocalQueue | Conditions: `Admitted` (with checks), `QuotaReserved=False` reasons, `Evicted` (PodsReady timeout, checks, stop policies, deactivation), `Requeued`, `DeactivationTarget` |
+| Job integrations (one for each type) | `batch/v1` Job, JobSet, RayJob, PyTorchJob, ... | `.spec.suspend`, scheduling gates, the owned Workload, `PodsReady`, `Finished`, quota release after eviction |
+| Scheduler loop (leader only) | queue manager and cache | `QuotaReserved=True`, `status.admission`, `Admitted` (no checks); `Evicted` and `Preempted` on victims[^pkg-scheduler-scheduler.go] |
+| AdmissionCheck controllers | AdmissionCheck, Workload | `status.admissionChecks[].state` |
 
 ## Startup: the scheduler waits for the initial cache
 
@@ -143,6 +160,8 @@ Details per release are in [release-process](release-process.md). Architecture-r
 - [debugging-guide](debugging-guide.md) — diagnosing workloads stuck in pending.
 - [scheduler-internals](scheduler-internals.md) — the 6-phase scheduling cycle.
 - [cache-architecture](cache-architecture.md) — in-memory cache and per-cycle snapshot.
+- [controller-manager](controller-manager.md) — the startup order of the binary.
+- [workload-lifecycle](workload-lifecycle.md) — Workload states, conditions and the Workload reconciler.
 
 [^pr-16630]: [PR #16630](https://github.com/kubernetes-sigs/kueue/pull/16630)
 [^pr-17346]: [PR #17346](https://github.com/kubernetes-sigs/kueue/pull/17346)
@@ -151,3 +170,9 @@ Details per release are in [release-process](release-process.md). Architecture-r
 [^pr-16312]: [PR #16312](https://github.com/kubernetes-sigs/kueue/pull/16312)
 [^charts-kueue-values.yaml]: [`charts/kueue/values.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/charts/kueue/values.yaml)
 [^pr-19275]: [PR #19275](https://github.com/kubernetes-sigs/kueue/pull/19275)
+[^pr-19568]: [PR #19568](https://github.com/kubernetes-sigs/kueue/pull/19568)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go)
+[^pkg-controller-core-core.go]: [`pkg/controller/core/core.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/core.go)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go)
+[^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go)

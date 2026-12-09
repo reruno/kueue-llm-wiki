@@ -4,6 +4,12 @@ title: MultiKueue
 description: "MultiKueue dispatches workloads from a **manager cluster** to one of several **worker clusters**. Users submit jobs on the manager as usual; MultiKueue (implemented as an admission-check) picks a worker cluster with capacity, forwards the job, and mirrors status back. It's how one Kueue installation governs a fleet of clusters."
 tags: [advanced-scheduling]
 sources:
+  - id: pkg-controller-admissionchecks-multikueue-workload.go-272f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go
+  - id: pkg-controller-workloaddispatcher-incrementaldispatcher.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/workloaddispatcher/incrementaldispatcher.go
+  - id: pkg-features-kube_features.go-272f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pr-19991
     resource: https://github.com/kubernetes-sigs/kueue/pull/19991
   - id: pr-19990
@@ -231,7 +237,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20451
   - id: issue-20446
     resource: https://github.com/kubernetes-sigs/kueue/issues/20446
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T19:27:22Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
 ---
 
 # MultiKueue
@@ -244,13 +250,51 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T19:27:22Z" }
 
 ## Flow
 
-1. User creates a Job on the manager cluster, labeled with a [local-queue](local-queue.md).
-2. Manager's integration controller creates a suspended Workload with QuotaReserved.
-3. MultiKueue check kicks in: the dispatcher nominates worker clusters (all of them for AllAtOnce, a growing subset for Incremental, or an external choice) and creates a remote Workload in each. When one worker admits it, the manager deletes the other remote Workloads and creates the Job copy in that worker.
-4. Worker cluster's Kueue admits the mirror Workload through its own pipeline.
-5. Once the worker Workload is Admitted, the MultiKueue check on the manager returns Ready.
-6. The manager Workload is Admitted; the integration unsuspends the manager Job (cosmetically — Pods don't exist on the manager).
-7. Status (conditions, active Pods, completion) is mirrored from the worker Workload back to the manager Workload on a reconcile loop.
+1. A user creates a Job on the manager cluster, labeled with a [local-queue](local-queue.md). The job webhook sets `spec.managedBy: kueue.x-k8s.io/multikueue` when the ClusterQueue has a MultiKueue AdmissionCheck.
+2. The integration controller on the manager creates the Workload. The Kueue scheduler on the manager reserves quota for it. The MultiKueue check stays `Pending`.
+3. The MultiKueue workload controller (`wlReconciler`) waits until all other AdmissionChecks of the Workload are `Ready` (`allNonMKAdmissionChecksReady`, [`pkg/controller/admissionchecks/multikueue/workload.go:2008`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L2008)).
+4. The dispatcher nominates worker clusters in `status.nominatedClusterNames`: all connected clusters for AllAtOnce, a growing subset for Incremental, or a choice of an external controller. The manager creates a copy of the Workload in each nominated worker (`cloneForCreate`, [`pkg/controller/admissionchecks/multikueue/workload.go:1988`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L1988)). The copy has the `kueue.x-k8s.io/multikueue-origin` label and, with `MultiKueueOrchestratedPreemption`, a closed preemption gate.
+5. The Kueue of each worker admits its copy through its own pipeline. The manager picks the copy whose `Admitted` condition has the earliest `lastTransitionTime` (`bestMatchByCondition`, [`pkg/controller/admissionchecks/multikueue/workload.go:177`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L177)).
+6. The manager deletes the copies on the other workers. It creates the Job copy on the chosen worker with the adapter's `SyncJob`. The Job copy points at the remote Workload with the `kueue.x-k8s.io/prebuilt-workload-name` label.
+7. The manager sets the check to `Ready`, sets `status.clusterName`, and clears `status.nominatedClusterNames` (`syncAdmittingRemoteState`, [`pkg/controller/admissionchecks/multikueue/workload.go:1860`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L1860)). The manager Workload is admitted, and the manager Job is unsuspended. No Pods run on the manager.
+8. On each reconcile, `SyncJob` copies the status of the worker Job to the manager Job. When the remote Workload finishes, the manager Workload finishes, and the remote objects are deleted.[^pkg-controller-admissionchecks-multikueue-workload.go-272f]
+
+## Code map
+
+All links are at commit `272f3f31d`.
+
+| Area | Type or function | Location |
+|---|---|---|
+| API | `MultiKueueClusterSpec` (`clusterSource.kubeConfig` or `clusterSource.clusterProfileRef`) | [`apis/kueue/v1beta2/multikueue_types.go:76`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/multikueue_types.go#L76) |
+| API | `MultiKueueConfigSpec` (`clusters`; `quotaManagement` is deprecated and ignored) | [`apis/kueue/v1beta2/multikueue_types.go:149`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/multikueue_types.go#L149) |
+| Config | `Configuration.multiKueue` (`gcInterval` 1m, `origin` `multikueue`, `workerLostTimeout` 15m, `dispatcherName`, `externalFrameworks`, `clusterProfile`, `incrementalDispatcherConfig`) | [`apis/config/v1beta2/configuration_types.go:387`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L387) |
+| Setup | `SetupControllers` (cluster, AdmissionCheck, workload and, with `DQOMultiKueueCapacityProvider`, CapacityProvider reconcilers) | [`pkg/controller/admissionchecks/multikueue/controllers.go:138`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/controllers.go#L138) |
+| AdmissionCheck | `ACReconciler.Reconcile` (sets `Active` from the `MultiKueueConfig` and its clusters) | [`pkg/controller/admissionchecks/multikueue/admissioncheck.go:56`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/admissioncheck.go#L56) |
+| Workers | `clustersReconciler`, `remoteClient` (one for each `MultiKueueCluster`) | [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go:906`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L906), [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go:191`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L191) |
+| Workers | `updateConfigAndRefreshWatchers` (connect, open the watches) | [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go:375`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L375) |
+| Workers | `retryAfter`, `initialEstablishTimeout` (backoff) | [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go:118`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L118), [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go:99`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L99) |
+| Workers | `remoteClient.runGC` (deletes remote objects whose manager Workload is gone) | [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go:819`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L819) |
+| Workload sync | `wlReconciler`, `wlGroup` (local Workload, remote copies, remote clients, adapter) | [`pkg/controller/admissionchecks/multikueue/workload.go:100`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L100), [`pkg/controller/admissionchecks/multikueue/workload.go:131`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L131) |
+| Workload sync | `wlReconciler.Reconcile` (adapter lookup, rejection, deleted Workloads) | [`pkg/controller/admissionchecks/multikueue/workload.go:323`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L323) |
+| Workload sync | `reconcileGroup` (the steps below) | [`pkg/controller/admissionchecks/multikueue/workload.go:691`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L691) |
+| Workload sync | `reconcileAdmittingRemote`, `reconcileAdmittingRemoteLost`, `reconcileRemoteEviction`, `reconcileRemoteFinished` | [`pkg/controller/admissionchecks/multikueue/workload.go:973`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L973), [`pkg/controller/admissionchecks/multikueue/workload.go:948`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L948), [`pkg/controller/admissionchecks/multikueue/workload.go:886`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L886), [`pkg/controller/admissionchecks/multikueue/workload.go:825`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L825) |
+| Dispatch | `nominateAndSynchronizeWorkers` (AllAtOnce nomination, remote Workload creation) | [`pkg/controller/admissionchecks/multikueue/workload.go:1367`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L1367) |
+| Dispatch | `IncrementalDispatcherReconciler.Reconcile` (5 min round timeout, step size 3) | [`pkg/controller/workloaddispatcher/incrementaldispatcher.go:92`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/workloaddispatcher/incrementaldispatcher.go#L92) |
+| Preemption | `openNextPreemptionGate`, `workloadToOpenPreemptionGate` | [`pkg/controller/admissionchecks/multikueue/workload.go:1052`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L1052), [`pkg/controller/admissionchecks/multikueue/workload.go:1929`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go#L1929) |
+| Adapters | `jobframework.MultiKueueAdapter` (`SyncJob`, `DeleteRemoteObject`, `IsJobManagedByKueue`, `GVK`) and the optional interfaces | [`pkg/controller/jobframework/multikueue.go:31`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/multikueue.go#L31) |
+| Adapters | Generic adapter for `externalFrameworks` | [`pkg/controller/admissionchecks/multikueue/externalframeworks/adapter.go:43`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/externalframeworks/adapter.go#L43) |
+
+`reconcileGroup` runs these steps in order:
+
+1. Skip a replaced elastic slice, or a slice that scales up.
+2. If the local Workload is finished or has no quota reservation, delete the remote Workloads.
+3. If a remote Workload is finished, finish the local Workload.
+4. If a remote Workload is evicted, handle the eviction (`reconcileRemoteEviction`).
+5. Update a remote Workload that is out of sync in a field that Kueue can change in place (priority, priority boost, tolerations, elastic scale-down). Delete the other out-of-sync remote Workloads.
+6. If a remote Workload is admitted, converge on it (`reconcileAdmittingRemote`). If the check is `Ready` but no admitted remote is visible, handle the lost worker (`reconcileAdmittingRemoteLost`). Else reset the status that the manager job copied from an earlier remote.
+7. Open the next preemption gate (`MultiKueueOrchestratedPreemption`).
+8. Skip the nomination while an eviction is in progress (`workload.ShouldSkipClusterNomination`).
+9. Copy the reasons why no worker reserved quota into the check message. Then nominate the workers and create the missing remote Workloads.[^pkg-controller-admissionchecks-multikueue-workload.go-272f]
 
 ## Why a check rather than a scheduler plugin
 
@@ -258,11 +302,11 @@ Using the [admission-check](admission-check.md) extension point kept MultiKueue 
 
 ## Which integrations are supported
 
-Not every job integration trivially mirrors. MultiKueue has specific integration work per job type:
+At `272f3f31d` these integrations have a MultiKueue adapter (`pkg/controller/jobs/*/*_multikueue_adapter.go`): batch/v1 Job, JobSet, plain Pod and Pod group, Kubeflow PyTorchJob, TFJob, XGBoostJob, PaddleJob and JAXJob, MPIJob, TrainJob, RayJob, RayCluster, RayService, AppWrapper, LeaderWorkerSet, StatefulSet and SparkApplication. Other CRDs can use the generic adapter through `multiKueue.externalFrameworks` (`MultiKueueAdaptersForCustomJobs`, Beta since v0.15). History of the rollout:
 
 - batch/v1 Job, JobSet — early and stable.
 - Kubeflow jobs (PyTorchJob, MPIJob, TFJob, etc.) — rolled out later.
-- SparkApplication — adapter added in [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214) (v0.22). See [integration-spark: MultiKueue support](integration-spark.md#multikueue-support).[^pr-20214]
+- SparkApplication — adapter added in [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214), merged to main on 2026-12-09 with the milestone v0.22. No release has it yet: `CHANGELOG-0.21.md` does not list it. See [integration-spark: MultiKueue support](integration-spark.md#multikueue-support).[^pr-20214]
 - RayJob, RayCluster — worker-side reconciliation is complex because Ray's state is non-trivial.
 - Plain Pods and PodGroups — added with caveats ([issue #2341](https://github.com/kubernetes-sigs/kueue/issues/2341), [issue #4719](https://github.com/kubernetes-sigs/kueue/issues/4719)).
 - Priority class mutation on managed workloads ([issue #7429](https://github.com/kubernetes-sigs/kueue/issues/7429) — support mutating the priority class for workloads managed by MultiKueue).
@@ -271,7 +315,15 @@ A general tracking theme: "Fair Share Preemption with MultiKueue + Plain Pods - 
 
 ## Worker cluster selection
 
-Worker choice is per-Workload and made by the dispatcher: AllAtOnce creates the remote Workload on every worker and the first one to admit it wins; Incremental adds `stepSize` clusters per round; an external dispatcher sets `status.nominatedClusterNames`. Kueue does not query worker capacity before dispatching[^pkg-controller-admissionchecks-multikueue-workload.go][^site-content-en-docs-concepts-multikueue.md]. There's no cross-worker global optimization — each admission cycle picks independently.
+Worker choice is per-Workload and made by the dispatcher that `multiKueue.dispatcherName` names:
+
+| `dispatcherName` | Who nominates | Behaviour |
+|---|---|---|
+| `kueue.x-k8s.io/multikueue-dispatcher-all-at-once` (default) | `wlReconciler` | Nominates every connected cluster of the config. The first worker that admits the copy wins. |
+| `kueue.x-k8s.io/multikueue-dispatcher-incremental` | `IncrementalDispatcherReconciler` | Nominates `stepSize` clusters (default 3) for each round. It adds more clusters when no worker admits within 5 minutes. With `MultiKueueIncrementalDispatcherRespectConfigOrder` (Beta, on) it follows the order of `spec.clusters`. |
+| Any other value | An external controller | The controller writes `status.nominatedClusterNames`. Kueue only creates the copies. |
+
+An elastic Workload that already has a `status.clusterName` always stays on that cluster.[^pkg-controller-workloaddispatcher-incrementaldispatcher.go][^pkg-features-kube_features.go-272f] Kueue does not query worker capacity before dispatching[^pkg-controller-admissionchecks-multikueue-workload.go][^site-content-en-docs-concepts-multikueue.md]. There's no cross-worker global optimization — each admission cycle picks independently.
 
 ## KEP tracker and graduation
 
@@ -300,7 +352,7 @@ A re-established watch does not replay events missed while it was down. Before [
 
 The code on `main` works like this[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]:
 
-- `updateConfigAndRefreshWatchers` now returns `(refreshed bool, retryAfter *time.Duration, err error)`. `refreshed` is true only when the client was rebuilt **and** every watcher was established: the Workload watcher, the adapter watchers and, with `MultiKueueManagerQuotaAutomation`, the queue watchers. It is false on the no-op path (same config, still connected) and on every error or deferred attempt.
+- `updateConfigAndRefreshWatchers` now returns `(refreshed bool, retryAfter *time.Duration, err error)`. `refreshed` is true only when the client was rebuilt **and** every watcher was established: the Workload watcher, the adapter watchers and, with `DQOMultiKueueCapacityProvider` (Alpha, off), the remote ClusterQueue and LocalQueue watchers. (Before pr-18382 removed it, `MultiKueueManagerQuotaAutomation` controlled the queue watchers.) It is false on the no-op path (same config, still connected) and on every error or deferred attempt.
 - `setRemoteClientConfig` runs under the per-cluster `updateConfigLock`. It records `hadClientBefore := client.getClient() != nil` before the refresh. A resync runs only when `hadClientBefore && refreshed`, which means a reconnect or a kubeconfig change of an existing client. The first connection does not trigger one.
 - `requeueWorkloadsForCluster` lists the **manager** Workloads through the local client. Nothing is listed on the worker. It sends each Workload whose `status.clusterName` is the cluster, or whose `status.nominatedClusterNames` contains it, to `queueWorkloadEvent`, which resolves the active workload slice. The normal Workload reconcile then reads the remote state again. The List has no selector, so it covers every manager Workload.
 - If the List fails, `remoteClient.resyncPending` stays true and the reconcile returns `RequeueAfter: resyncRetryInterval` (5s) with no error, so the new watches are kept. The next reconcile sees `refreshed == false`, but `resyncPending` makes it retry the resync anyway.
@@ -362,7 +414,9 @@ The default **AllAtOnce** dispatcher nominates *all* candidate worker clusters a
 
 RayService has been a MultiKueue-managed integration since v0.17.0, but the worker-cluster ClusterRole generated by `create-multikueue-kubeconfig.sh` (Hugo-included into the MultiKueue setup docs) lacked `rayservices` / `rayservices/status` rules, so dispatched RayService workloads failed at the API level on the worker. [PR #11400](https://github.com/kubernetes-sigs/kueue/pull/11400) adds those rules. If you maintain a hand-written worker kubeconfig/ClusterRole, add `rayservices` and `rayservices/status` to it.
 
-- **Kubeconfigs.** The manager needs credentials to each worker. These live in a Secret referenced by `MultiKueueCluster`.
+### Operational notes
+
+- **Kubeconfigs.** The manager needs credentials to each worker. These live in a Secret (`clusterSource.kubeConfig`, `locationType: Secret`) or a file path (`locationType: Path`) referenced by `MultiKueueCluster`, or come from a `ClusterProfile` (`clusterSource.clusterProfileRef`).
 - **Version skew.** Worker clusters must run a Kueue version compatible with the manager — cross-version mirror-Workload fields can drift.
 - **Observability.** Metrics expose both manager-side admission and mirror-side dispatch; both should be scraped for end-to-end visibility. See [metrics](metrics.md).
 - **Plain Pods caveat.** Because plain Pods aren't owned by a controller the manager can suspend, enabling MultiKueue for plain Pods required extra glue ([issue #2341](https://github.com/kubernetes-sigs/kueue/issues/2341)).
@@ -525,7 +579,7 @@ pr-15288 adds counter `multikueue_workloads_evicted_total{cluster_queue, cluster
 The same pattern behind the AdmissionCheck fix above was found in two more reconcilers: they skipped the status write whenever the condition's status/reason/message were unchanged, so an updated spec that was evaluated and left the condition `True` left `observedGeneration` stale.
 
 - **`MultiKueueCluster`** `Active` condition: refreshed after configuration updates that keep the connection healthy (pr-15962; backports pr-15986, pr-15989).
-- **Manager `ClusterQueue`** `MultiKueueManagerQuotaAutomation` condition: refreshed after a spec change that leaves the condition unchanged (pr-16140).
+- **Manager `ClusterQueue`** `MultiKueueManagerQuotaAutomation` condition: refreshed after a spec change that leaves the condition unchanged (pr-16140). The condition is removed on `main` with the quota automation (pr-18382).
 
 Clients that wait for `observedGeneration == metadata.generation` before trusting a condition depend on this. `cmpConditionState` (renamed `isConditionEqual` in pr-15985) is still used by event handlers to detect meaningful health transitions and must not be broadened.
 
@@ -724,3 +778,7 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^issue-18107]: [Issue #18107](https://github.com/kubernetes-sigs/kueue/issues/18107)
 [^pr-20451]: [PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451)
 [^issue-20446]: [Issue #20446](https://github.com/kubernetes-sigs/kueue/issues/20446)
+
+[^pkg-controller-admissionchecks-multikueue-workload.go-272f]: [`pkg/controller/admissionchecks/multikueue/workload.go` at `272f3f31d`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/workload.go)
+[^pkg-controller-workloaddispatcher-incrementaldispatcher.go]: [`pkg/controller/workloaddispatcher/incrementaldispatcher.go` at `272f3f31d`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/workloaddispatcher/incrementaldispatcher.go)
+[^pkg-features-kube_features.go-272f]: [`pkg/features/kube_features.go` at `272f3f31d`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)

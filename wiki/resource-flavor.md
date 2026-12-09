@@ -33,7 +33,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20734
   - id: pr-20735
     resource: https://github.com/kubernetes-sigs/kueue/pull/20735
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+  - id: apis-kueue-v1beta2-resourceflavor_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/resourceflavor_types.go
+  - id: pkg-webhooks-resourceflavor_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/resourceflavor_webhook.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
 ---
 
 # ResourceFlavor
@@ -46,6 +50,24 @@ A `ResourceFlavor` object has:
 - `nodeTaints` — taints the flavor's nodes carry; a PodSet must tolerate them (NoSchedule/NoExecute) to be assigned this flavor, unless the flavor's own `tolerations` cover them.
 - `tolerations` — Pod tolerations that Kueue mutates onto admitted Pods so they can run on tainted nodes. The tolerations also need to flow into any PodTemplate attached to a ProvisioningRequest ([admission-check](admission-check.md)) so that autoscaled nodes match ([issue #2572](https://github.com/kubernetes-sigs/kueue/issues/2572)).
 - `topologyName` (with TAS) — a reference to a [topology-aware-scheduling](topology-aware-scheduling.md) Topology object. Only flavors that reference a Topology participate in topology-aware placement.
+
+## Field reference (v1beta2)
+
+The Go type is `ResourceFlavor` in `apis/kueue/v1beta2/resourceflavor_types.go`[^apis-kueue-v1beta2-resourceflavor_types.go]. The object is cluster-scoped and has the short names `flavor`, `flavors` and `rf`. It has only `spec`: there is no `status`.
+
+| Field | Limit | Meaning |
+| :--- | :--- | :--- |
+| [`nodeLabels`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/resourceflavor_types.go#L64) | at most 8 | Labels of the nodes of this flavor. Kueue matches them against the `nodeSelector` and the required node affinity of the PodSet, and adds them to the Pods of an admitted Workload. |
+| [`nodeTaints`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/resourceflavor_types.go#L84) | at most 8 | Taints of the nodes of this flavor. A PodSet must tolerate the `NoSchedule` and `NoExecute` taints to get this flavor. Kueue ignores `PreferNoSchedule`. |
+| [`tolerations`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/resourceflavor_types.go#L102) | at most 8 | Tolerations that Kueue adds to the Pods of an admitted Workload. If they match a `nodeTaints` entry, Kueue does not check that taint during admission. |
+| [`topologyName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/resourceflavor_types.go#L109) | none | The Topology for TAS. It needs at least one `nodeLabels` entry. |
+
+Validation rules:
+
+- CEL: `topologyName` needs at least one node label. When `topologyName` is set, it cannot change or be removed. CEL allows adding it to a flavor that had none ([`resourceflavor_types.go:48`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/resourceflavor_types.go#L48)).
+- CEL on `tolerations`: an empty `key` needs `operator: Exists`; `tolerationSeconds` needs `effect: NoExecute`; `operator` is `Equal` or `Exists`; `Exists` has no `value`.
+- Webhook `validateResourceFlavor`[^pkg-webhooks-resourceflavor_webhook.go] ([`resourceflavor_webhook.go:89`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/resourceflavor_webhook.go#L89)): `nodeLabels` must be valid labels, `nodeTaints` must be valid taints, and toleration values must be valid label values (see below).
+- The mutating webhook adds the `kueue.x-k8s.io/resource-in-use` finalizer ([`resourceflavor_webhook.go:52`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/resourceflavor_webhook.go#L52)).
 
 ## Flavors inside ClusterQueue
 
@@ -64,12 +86,12 @@ Recent fixes to flavor selection (details on [scheduler-internals: FlavorAssigne
 
 ## Updating a flavor in place (v0.20.0)
 
-- **TAS flavors (`spec.topologyName` set)**: `spec.tolerations` became mutable (pr-13622, part of #3733). The TAS ResourceFlavor controller updates the cached flavor *in place* before retrying inadmissible Workloads, so topology usage and per-Workload usage stay accounted across additions and removals. pr-13622 kept `nodeLabels` and `topologyName` immutable; a later v0.20.0 change (#13738) also allowed `spec.nodeLabels` updates: admitted Workloads keep their reservation and topology assignment, pending Workloads are requeued against the new node set, and usage on overlapping flavors is counted once. `topologyName` stays immutable[^pr-13622][^CHANGELOG-CHANGELOG-0.20.md].
+- **TAS flavors (`spec.topologyName` set)**: `spec.tolerations` became mutable (pr-13622, part of #3733). The TAS ResourceFlavor controller updates the cached flavor *in place* before retrying inadmissible Workloads, so topology usage and per-Workload usage stay accounted across additions and removals. pr-13622 kept `nodeLabels` and `topologyName` immutable; a later v0.20.0 change (#13738) also allowed `spec.nodeLabels` updates: admitted Workloads keep their reservation and topology assignment, pending Workloads are requeued against the new node set, and usage on overlapping flavors is counted once. `topologyName` stays immutable once set[^pr-13622][^CHANGELOG-CHANGELOG-0.20.md].
 - **Non-TAS flavors**: editing `nodeTaints` (#13670) or `tolerations`/`nodeLabels` (#13734) now retries Workloads that the previous spec left inadmissible, instead of waiting for an unrelated event[^CHANGELOG-CHANGELOG-0.20.md].
 
 ## Deletion safety
 
-A ResourceFlavor cannot be deleted while any ClusterQueue still references it — Kueue puts a finalizer on the RF ([issue #249](https://github.com/kubernetes-sigs/kueue/issues/249), [issue #283](https://github.com/kubernetes-sigs/kueue/issues/283)). This prevents silently breaking a CQ's quota definition.
+A ResourceFlavor cannot be deleted while any ClusterQueue still references it. The mutating webhook puts the `kueue.x-k8s.io/resource-in-use` finalizer on the RF, and the ResourceFlavor reconciler removes it only when no ClusterQueue uses the flavor ([issue #249](https://github.com/kubernetes-sigs/kueue/issues/249), [issue #283](https://github.com/kubernetes-sigs/kueue/issues/283)). This prevents silently breaking a CQ's quota definition.
 
 ## Tolerations in integrations
 
@@ -109,3 +131,5 @@ The validating webhook of ResourceFlavor now rejects a `spec.tolerations` entry 
 [^pr-17962]: [PR #17962](https://github.com/kubernetes-sigs/kueue/pull/17962)
 [^pr-20734]: [PR #20734](https://github.com/kubernetes-sigs/kueue/pull/20734)
 [^pr-20735]: [PR #20735](https://github.com/kubernetes-sigs/kueue/pull/20735)
+[^apis-kueue-v1beta2-resourceflavor_types.go]: [`apis/kueue/v1beta2/resourceflavor_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/resourceflavor_types.go)
+[^pkg-webhooks-resourceflavor_webhook.go]: [`pkg/webhooks/resourceflavor_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/resourceflavor_webhook.go)

@@ -5,9 +5,9 @@ description: "How to run, focus, and debug Kueue's three test tiers (unit, integ
 tags: [developer-workflow]
 sources:
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
   - id: hack-testing
-    resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/hack/testing
+    resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing
   - id: site-content-en-community-contribution_guidelines-testing.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/content/en/community/contribution_guidelines/testing.md
   - id: test-util-constants.go
@@ -70,7 +70,7 @@ sources:
   - id: pr-17148
     resource: https://github.com/kubernetes-sigs/kueue/pull/17148
   - id: hack-make-verify.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make/verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/verify.mk
   - id: hack-make-failure-summary.sh
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/make-failure-summary.sh
   - id: site-content-en-community-contribution_guidelines-writing_tests.md
@@ -127,14 +127,22 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18308
   - id: pr-16626
     resource: https://github.com/kubernetes-sigs/kueue/pull/16626
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
+  - id: pr-18069
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18069
+  - id: pr-17694
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17694
+  - id: pr-20500
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20500
+  - id: hack-tools-ruleguard-rules.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
 ---
 
 # Testing
 
 ## The test pyramid
 
-Kueue has three tiers. Each tier's make targets live in `hack/make/test.mk`. **Correction (2026-10-21)**: the Makefile system was refactored (#14127). The test targets now live in `hack/make/test.mk`, and verify targets in `hack/make/verify.mk`, both included from the top-level `Makefile`. Earlier references to `Makefile-test.mk` now mean `hack/make/test.mk` (targets verified against `raw/kueue` at kueue@3bbb8cce4).
+Kueue has three tiers. The make targets of each tier are in `hack/make/test.mk`. The top-level `Makefile` includes it together with `hack/make/deps.mk`, `hack/make/verify.mk` and two fragments for experimental components. The old `Makefile-test.mk` and `Makefile-deps.mk` files no longer exist (#14127). [build-system](build-system.md) describes all make targets and the tool pins.
 
 | Tier | What it exercises | Runtime | Where |
 |---|---|---|---|
@@ -183,14 +191,24 @@ See [testing-e2e](testing-e2e.md) for the full dev-mode flow including `E2E_SKIP
 ### Unit
 
 ```shell
-make test                                         # all unit tests, -race, gotestsum + coverage
+make test                                         # all unit tests, -race, gotestsum + coverage, 11m timeout
 GO_TEST_TARGET=./pkg/scheduler make test          # restrict to one package tree
 go test ./pkg/webhooks                            # single package, no gotestsum
 go test ./pkg/webhooks -run TestValidateClusterQueue   # regex on test name
 go test ./pkg/scheduler/preemption/ -race         # explicit race detector
 ```
 
-`make test` excludes `./test/` and writes a coverage profile to `$ARTIFACTS/cover.out` (`hack/make/test.mk`).
+`make test` runs the packages that `hack/testing/filter-unit-test-packages.sh` selects. It leaves out packages under `test/`, except the performance-tool packages, `test/util/behavioral` and `test/manifests`. It writes these files to `$ARTIFACTS`[^hack-make-test.mk]:
+
+- `junit.xml` and the coverage profile `cover.out`.
+- `filtered.cov` and `filtered.html`: the coverage without generated code, `client-go`, mocks and test helpers. The Prow coverage lens shows them.
+- `race.<pid>`: a race detector report. `GORACE=log_path=...` writes it only when a race occurs. Before, `gotestsum` dropped the report when a package failed without a failed test (issue 13290).
+
+Other unit-test knobs:
+
+- `UNIT_TEST_TIMEOUT` (default `11m`) and `GO_TEST_FLAGS` (default `-race`).
+- `UNIT_TOTAL_SHARDS` and `UNIT_SHARD_INDEX` (0-based): `hack/testing/shard-unit-tests.sh` gives each shard a round-robin part of the packages. Each output file then has a `-shard-<n>` suffix. `make test-unit-coverage-merge` merges the coverage of the Prow shards.
+- `make test-fuzz` runs each `Fuzz*` function with `go test -fuzz` for `FUZZTIME` (default `1000x`, a fixed iteration count until golang/go#75804 is fixed).
 
 ### Integration
 
@@ -203,8 +221,9 @@ make test-integration-extended        # --label-filter="slow || redundant"
 
 Knobs (all read by `hack/make/test.mk`):
 
-- `INTEGRATION_NPROCS` (default `4`) — parallel specs within a suite. Suites still run sequentially.
-- `INTEGRATION_NPROCS_MULTIKUEUE` (default `3`).
+- `INTEGRATION_NPROCS` (default `5`) — parallel specs within a suite. Suites still run sequentially. Each process starts its own envtest API server. The default was `4`. [PR #18069](https://github.com/kubernetes-sigs/kueue/pull/18069) raised it to `5`: five workers limit the concurrent API server starts and the OOM risk in the seven-CPU CI jobs[^pr-18069]. Set `1` to run without parallelism.
+- `INTEGRATION_NPROCS_MULTIKUEUE` (default `3`) and `INTEGRATION_COMPILERS_MULTIKUEUE` (default `1`).
+- `INTEGRATION_TOTAL_SHARDS` and `INTEGRATION_SHARD_INDEX` — split the singlecluster packages into shards (`hack/testing/shard-integration-tests.sh`, at most 16). CI runs them as `pull-kueue-test-integration-shard-<n>-main`.
 - `INTEGRATION_TARGET` (default `./test/integration/singlecluster/...`) — narrow to a directory.
 - `INTEGRATION_FILTERS` — Ginkgo `--label-filter` expression.
 - `INTEGRATION_API_LOG_LEVEL` — apiserver log verbosity (`0` = off).
@@ -229,7 +248,7 @@ make test-e2e-networkpolicy          # opt-in NetworkPolicies (pr-14142)
 make test-e2e-sequential-baseline    # customconfigs baseline
 make test-e2e-sequential-extended    # customconfigs extended
 make test-e2e-dra-baseline           # DynamicResourceAllocation path (also -counter, -capacity)
-make test-e2e-kueueviz               # KueueViz dashboard ([[dashboard]])
+make test-e2e-kueueviz               # KueueViz dashboard, see dashboard.md
 ```
 
 Add `-helm` to install via Helm instead of kustomize (e.g. `make test-e2e-baseline-helm`, `make test-tas-e2e-baseline-helm`, `make test-e2e-sequential-baseline-helm`), or set `E2E_USE_HELM=true`.
@@ -273,8 +292,8 @@ Taxonomies come from `hack/make/test.mk`:
 - Integration jobs: `job:{batch,pod,jobset,pytorch,tensorflow,mpi,paddle,xgboost,jax,train,ray,appwrapper,sparkapplication}`.
 - Integration features: `feature:{tas,multikueue,provisioning,fairsharing,admissionfairsharing}`.
 - Integration areas: `area:{core,jobs,admissionchecks,multikueue}`.
-- E2E singlecluster features: baseline (`test-e2e-baseline`): `certs, deployment, job, fairsharing, kueuectl, metrics, pod, statefulset, visibility, ha`. Extended (`test-e2e-extended`): `appwrapper, jaxjob, jobset, kuberay, leaderworkerset, pytorchjob, trainjob, mpijob`.
-- E2E customconfigs features (baseline): `admissionfairsharing, certs, failurerecoverypolicy, localqueuemetrics, managejobswithoutqueuename, objectretentionpolicies, podintegrationautoenablement, reconcile, visibility, waitforpodsready`. Extended: `managejobswithoutqueuename, workloadidentifierannotations, spark`.
+- E2E singlecluster features: baseline (`test-e2e-baseline`): `certs, deployment, job, fairsharing, kueuectl, metrics, pod, statefulset, visibility, ha`. Extended (`test-e2e-extended`): `appwrapper, capacitybuffer, jaxjob, jobset, kuberay, leaderworkerset, disaggregatedset, pytorchjob, trainjob, mpijob` (the label filter of `test-e2e-extended-shard-1` plus KubeRay; the taxonomy comment in `test.mk` lists only the first eight).
+- E2E customconfigs features (baseline): `admissionfairsharing, certs, failurerecoverypolicy, localqueuemetrics, managejobswithoutqueuename, objectretentionpolicies, podintegrationautoenablement, reconcile, visibility, waitforpodsready`. Extended: `managejobswithoutqueuename, workloadidentifierannotations, disaggregatedset, spark`.
 
 ### 2. Ginkgo `--focus`
 
@@ -352,7 +371,7 @@ Ginkgo suites under `test/integration/`. Shared fixtures live under `test/util/b
 - Single-cluster integration specs no longer use `ginkgo.Ordered`: each spec starts its manager with `fwk.StartManagerForSpec` (stop registered via `DeferCleanup`) and uses generated namespaces; see [testing-integration](testing-integration.md) (pr-18311, pr-18660, pr-18545, pr-18707). `ginkgo.Ordered, ginkgo.ContinueOnFailure` remains acceptable for kueuectl and MultiKueue suites that depend on earlier setup.
 - One `ginkgo.It` per independent scenario. `ginkgo.DescribeTable` still appears in older suites, but the writing-tests guide keeps table-driven style for unit tests only, and CodeRabbit no longer suggests converting `It` blocks to `DescribeTable`[^pr-16481].
 - `ginkgo.DeferCleanup(...)` over manual teardown.
-- `gomega.Eventually(func(g gomega.Gomega) { ... }, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())` rather than `time.Sleep`.
+- `gomega.Eventually(func(g gomega.Gomega) { ... }, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())` rather than `time.Sleep`. A lint rule enforces this form: the `ruleguard` rule `asyncAssertionFunc` (run by `gocritic` in `make ci-lint`) rejects an `Eventually` or `Consistently` callback without a `g gomega.Gomega` parameter[^pr-20500][^hack-tools-ruleguard-rules.go]. The same rule file also rejects slice-based table tests that name subtests with a field (`mapTableTests`) and `Quantity.Cmp(...) == 0` (`quantityEqual`).
 - Builders from `pkg/util/testing` and the versioned `pkg/util/testing/v1beta2` (imported as `utiltestingapi`, e.g. `utiltestingapi.MakeClusterQueue("cq").Obj()`), plus `pkg/util/testingjobs`; assertion helpers from `test/util/behavioral` (e.g. `behavioral.ExpectAdmittedWorkloadsTotalMetric`, `behavioral.ExpectWorkloadsToBePending`, `behavioral.ExpectObjectToBeDeleted`).
 
 **Correction (2026-10-21)**: earlier text named `test/util/util.go`, `test/util/constants.go` and the `util.` prefix. Helpers were reorganized in October 2026[^pr-16626][^pr-16781][^pr-16791][^pr-16823] (fixes [#15172](https://github.com/kubernetes-sigs/kueue/issues/15172)):
@@ -478,13 +497,14 @@ Other verify-workflow changes in this window:
 - `verify-e2e-common-test` (`hack/testing/e2e-common_test.sh`, which fakes `docker` and `kind`) prints its output only when it fails. Its expected `net/http: TLS handshake timeout` for `registry.example.com` used to appear in **every** verify log and was repeatedly mistaken for a registry flake while the real failure was a lint or typecheck error[^pr-17283] (fixes [issue #16959](https://github.com/kubernetes-sigs/kueue/issues/16959)). If you see a TLS timeout in a verify log now, it is real.
 - `verify-skills-lint` runs skillsaw (0.22.0+) with `-q`: a clean run prints nothing; the full report is in `$ARTIFACTS/skillsaw-summary.html`. Its config is `cmd/experimental/skills/.skillsaw.yaml`, owned by the skills sub-approvers, and the container runs with rootless-Podman user-namespace options[^pr-17352][^pr-17477][^pr-17487].
 - The standalone `make skills-lint` and `make ray-version-verify` targets were removed; use `make verify-skills-lint` and `make verify-ray-version`. Convention: a separate `X` target exists next to `verify-X` only when `verify-X` depends on `verify-tree-prereqs`[^pr-17431].
-- golangci-lint is pinned to **v2.14.0** in `hack/tools/go.mod`. Go 1.27.2 writes export data v5, which v2.13.x cannot read, so every package failed with `typecheck`[^pr-17148]. The custom API linter (`make golangci-lint-kal`) is built with `GOTOOLCHAIN=$(go env GOVERSION)`; otherwise an older local Go could build it and it refused to analyse Kueue (`built with go1.26.x`)[^pr-17377].
+- golangci-lint was pinned to **v2.14.0** in `hack/tools/go.mod`, because Go 1.27.2 writes export data v5, which v2.13.x cannot read: every package failed with `typecheck`[^pr-17148]. Dependabot later moved the pin to v2.15.0[^pr-17694]. The custom API linter (`make golangci-lint-kal`) is built with `GOTOOLCHAIN=$(go env GOVERSION)`; otherwise an older local Go could build it and it refused to analyse Kueue (`built with go1.26.x`)[^pr-17377].
 
 ## Related pages
 
 - [testing-integration](testing-integration.md) — envtest-based integration suites.
 - [testing-e2e](testing-e2e.md) — Kind-based e2e: dev mode, MultiKueue recipe, per-suite matrix.
 - [testing-performance](testing-performance.md) — scheduler benchmarks.
+- [build-system](build-system.md) — all make targets, the `hack/make/` fragments and the tool pins.
 - [architecture](architecture.md) — what the integration tests are actually testing.
 - [feature-gates](feature-gates.md) — baseline vs extended integration variants exercise different feature-gate combinations.
 - [release-process](release-process.md) — how release branches (`release-0-16`, …) map to CI jobs.
@@ -510,3 +530,8 @@ Other verify-workflow changes in this window:
 [^pr-17431]: [PR #17431](https://github.com/kubernetes-sigs/kueue/pull/17431)
 [^pr-17148]: [PR #17148](https://github.com/kubernetes-sigs/kueue/pull/17148)
 [^pr-17377]: [PR #17377](https://github.com/kubernetes-sigs/kueue/pull/17377)
+[^pr-18069]: [PR #18069](https://github.com/kubernetes-sigs/kueue/pull/18069)
+[^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)
+[^pr-20500]: [PR #20500](https://github.com/kubernetes-sigs/kueue/pull/20500)
+[^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk#L121-L136)

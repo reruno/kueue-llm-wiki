@@ -65,7 +65,7 @@ sources:
   - id: pkg-scheduler-preemption-config-filters-factory.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/factory.go
   - id: pkg-scheduler-preemption-config-evaluator.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/evaluator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/evaluator.go
   - id: pr-18271
     resource: https://github.com/kubernetes-sigs/kueue/pull/18271
   - id: pr-19011
@@ -79,20 +79,20 @@ sources:
   - id: pkg-cache-scheduler-clusterqueue.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/clusterqueue.go
   - id: pkg-scheduler-preemption-preemption.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go
   - id: pkg-scheduler-preemption-config-filters-numeric_label_filters.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/numeric_label_filters.go
   - id: pkg-scheduler-flavorassigner-flavorassigner.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go
   - id: issue-16147
     resource: https://github.com/kubernetes-sigs/kueue/issues/16147
   - id: pkg-cache-scheduler-snapshot.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/snapshot.go
   - id: pkg-scheduler-preemption-fair_strategy.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fair_strategy.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go
   - id: pr-20608
     resource: https://github.com/kubernetes-sigs/kueue/pull/20608
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:17:19Z" }
 ---
 
 # Configurable preemptions (PreemptionConfig)
@@ -102,6 +102,21 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:52:37Z" }
 - `ConfigurablePreemptions`: Alpha, default `false`, since 0.20. It has no gate dependency on `TopologyAwareScheduling`; a topology trigger used without TAS is meant to be an error on the trigger, not a gate dependency[^pr-15889].
 - The gate was first added as a no-op[^pr-15889], then the API (pr-15913), evaluator (pr-16062), selector filters (pr-16139), scheduler integration (pr-16130), eviction reasons (pr-16208) and RBAC (pr-15992, pr-16202) merged as separate PRs.
 - Beta graduation is tracked in issue-15892.md. Planned for Beta: a real `ClusterQueue` field instead of the annotation, and making configurable preemption **exclusive** with classical/fair-sharing preemption so the merge code can be deleted (issue-15893.md, the `TODO(#15893)` markers in `flavorassigner.go` and `fair_strategy.go`).
+
+## Code map
+
+| Step | Code |
+|---|---|
+| Gate stages: `ConfigurablePreemptions` (Alpha, off, 0.20), `ConfigurablePreemptionLimits` (Alpha, off, 0.21, needs `ConfigurablePreemptions`) | [`kube_features.go:1609`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1609), [`kube_features.go:1707`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1707), [`kube_features.go:1181`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1181) |
+| One evaluator for each preemption attempt (`Preemptor.newConfigurableEvaluator`) | [`preemption.go:445`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L445) |
+| Read the `PreemptionConfig`; fail closed on bad limits (`NewEvaluatorForPreemptionConfig`) | [`evaluator.go:104`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/evaluator.go#L104) |
+| Yield candidates trigger by trigger (`PreemptionEvaluator.FindCandidates`) | [`evaluator.go:183`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/evaluator.go#L183) |
+| Match the preemptor (`matchesPreemptor`) | [`evaluator.go:473`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/evaluator.go#L473) |
+| Classical: append after each borrowing attempt | [`classical_strategy.go:91`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical_strategy.go#L91) |
+| Fair Sharing: append after the fair sharing strategies | [`fair_strategy.go:143`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go#L143) |
+| Let the flavor assigner enter `Preempt` mode while borrowing (`usesConfigurablePreemption`) | [`flavorassigner.go:1401`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L1401) |
+
+The candidate selection of the classical and Fair Sharing algorithms is on [preemption](preemption.md#candidate-selection-and-ordering)[^pkg-scheduler-preemption-config-evaluator.go].
 
 ## Opting a ClusterQueue in
 
@@ -242,7 +257,7 @@ A candidate selector can carry `timeConstraints` with `execution` and/or `sinceC
 - Protection applies **only** to candidates selected by a config that sets `timeConstraints`. A peer ClusterQueue's rule with `scope: AnyClusterQueue` and no constraints can still pick a protected Workload, and `reclaimWithinCohort: Never` or `borrowWithinCohort.policy: Never` on the peer does not block that path. To protect across queues, every rule that can select the Workload must set the same constraints. To keep classical preemption from bypassing them, also set `spec.preemption.withinClusterQueue: Never` on the protected queue.
 - When time constraints (or exhausted `PreemptionLimit` windows) are the only thing blocking candidates, the scheduler computes the earliest `retryAt` across all evaluated flavors and skipped candidates and requeues the Workload then.
 
-The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `PreemptionConfig` candidates are appended tier by tier (`Always`, then `InsufficientQuota`, then `QuotaFeasibleAndInsufficientTopology`) **after** classical/fair-sharing candidates, not merged with them. `PreemptionLimit` (`ConfigurablePreemptionLimits`) was still being wired on main and is not described here[^pr-19673][^pr-19686].
+The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `PreemptionConfig` candidates are appended tier by tier (`Always`, then `InsufficientQuota`, then `QuotaFeasibleAndInsufficientTopology`) **after** classical/fair-sharing candidates, not merged with them. The next section describes `PreemptionLimit` (`ConfigurablePreemptionLimits`)[^pr-19673][^pr-19686].
 
 ## `PreemptionLimit` wiring on main (Alpha, `ConfigurablePreemptionLimits`, off)
 
@@ -270,8 +285,8 @@ If several limits are exhausted at the same time, the Workload condition message
 [^pr-15913]: [PR #15913](https://github.com/kubernetes-sigs/kueue/pull/15913)
 [^pr-16139]: [PR #16139](https://github.com/kubernetes-sigs/kueue/pull/16139)
 [^pkg-cache-scheduler-clusterqueue.go]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/clusterqueue.go)
-[^pkg-scheduler-preemption-config-evaluator.go]: [`pkg/scheduler/preemption/config/evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/evaluator.go)
-[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/preemption.go)
+[^pkg-scheduler-preemption-config-evaluator.go]: [`pkg/scheduler/preemption/config/evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/evaluator.go)
+[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go)
 [^pkg-scheduler-preemption-config-filters-numeric_label_filters.go]: [`pkg/scheduler/preemption/config/filters/numeric_label_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/numeric_label_filters.go)
 [^pr-16124]: [PR #16124](https://github.com/kubernetes-sigs/kueue/pull/16124)
 [^pr-16684]: [PR #16684](https://github.com/kubernetes-sigs/kueue/pull/16684)
@@ -280,7 +295,7 @@ If several limits are exhausted at the same time, the Workload condition message
 [^pkg-scheduler-preemption-config-filters-priority_filters.go]: [`pkg/scheduler/preemption/config/filters/priority_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/priority_filters.go)
 [^pkg-scheduler-preemption-config-filters-factory.go]: [`pkg/scheduler/preemption/config/filters/factory.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/factory.go)
 [^pr-17128]: [PR #17128](https://github.com/kubernetes-sigs/kueue/pull/17128)
-[^pkg-scheduler-flavorassigner-flavorassigner.go]: [`pkg/scheduler/flavorassigner/flavorassigner.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/flavorassigner/flavorassigner.go)
+[^pkg-scheduler-flavorassigner-flavorassigner.go]: [`pkg/scheduler/flavorassigner/flavorassigner.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go)
 [^issue-16295]: [issue #16295](https://github.com/kubernetes-sigs/kueue/issues/16295)
 [^pr-16324]: [PR #16324](https://github.com/kubernetes-sigs/kueue/pull/16324)
 [^pr-16269]: [PR #16269](https://github.com/kubernetes-sigs/kueue/pull/16269)
@@ -289,7 +304,7 @@ If several limits are exhausted at the same time, the Workload condition message
 [^pr-15992]: [PR #15992](https://github.com/kubernetes-sigs/kueue/pull/15992)
 [^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/snapshot.go)
 [^pr-16695]: [PR #16695](https://github.com/kubernetes-sigs/kueue/pull/16695)
-[^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/fair_strategy.go)
+[^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go)
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
 [^pr-19011]: [PR #19011](https://github.com/kubernetes-sigs/kueue/pull/19011)
 [^pr-19673]: [PR #19673](https://github.com/kubernetes-sigs/kueue/pull/19673)

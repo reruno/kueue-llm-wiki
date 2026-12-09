@@ -190,79 +190,183 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/clusterqueue_snapshot.go
   - id: pr-19167
     resource: https://github.com/kubernetes-sigs/kueue/pull/19167
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-01T00:00:00Z" }
+  - id: apis-kueue-v1beta2-constants.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go
+  - id: pkg-util-wait-backoff.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/wait/backoff.go
+  - id: pkg-scheduler-flavorassigner-assignment.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/assignment.go
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
+  - id: pr-19154
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19154
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
 ---
 
 # Scheduler Internals
 
 ## The scheduling cycle
 
-The scheduler runs as a single goroutine via `wait.UntilWithBackoff`. Each call to `schedule()` is one cycle. The cycle number is tracked in `schedulingCycle` for log correlation.[^pkg-scheduler-scheduler.go]
+The Kueue scheduler is one goroutine. `Scheduler.Start` starts it with `wait.UntilWithBackoff`, and each call of `Scheduler.schedule` is one cycle. The `schedulingCycle` counter numbers the cycles for the logs.[^pkg-scheduler-scheduler.go]
+
+This section follows one cycle through the code at commit `272f3f31`. The phases 1 to 5 below match the numbered comments in `schedule`. Phase 6 is the `admit` part of comment 5, and phase 7 is comment 6.
+
+Key types:
+
+| Type | File | Role |
+| :--- | :--- | :--- |
+| `Scheduler` | [`pkg/scheduler/scheduler.go:84`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L84) | Holds the queue manager, the cache, the `Preemptor`, the workload ordering and the cycle counter. |
+| `qcache.Head` | [`pkg/cache/queue/manager.go:1058`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L1058) | One popped `workload.Info`, its ClusterQueue, and `IsPreemptor`. |
+| `schdcache.Snapshot` | [`pkg/cache/scheduler/snapshot.go:316`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go#L316) | A copy of the quota, usage, Cohort tree and TAS state for one cycle. |
+| `entry` | [`pkg/scheduler/scheduler.go:926`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L926) | A head plus its `flavorassigner.Assignment`, preemption targets, status and requeue reason. |
+| `flavorassigner.FlavorAssigner` | [`pkg/scheduler/flavorassigner/flavorassigner.go:263`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L263) | Picks a ResourceFlavor for each resource of each PodSet group. |
+| `assignment.Planner` | [`pkg/scheduler/assignment/planner.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/planner.go) | Adds the topology assignment and the preemption targets to the flavor assignment. |
+| `preemption.Preemptor` | [`pkg/scheduler/preemption/preemption.go:262`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L262) | Finds the preemption targets and evicts them. |
+
+```mermaid
+flowchart TD
+    A["Manager.Heads<br/>(blocks while all heaps are empty)"] --> B["Cache.Snapshot"]
+    B -- error --> R0["requeueHeadsAfterSnapshotError<br/>reason SnapshotFailed"]
+    B --> C["nominate: for each head<br/>getAssignments = FlavorAssigner + Planner"]
+    C -- "validation or assignment error" --> I["inadmissibleEntries"]
+    C --> D["makeIterator<br/>classical or fair sharing"]
+    D --> E["processEntry for each entry"]
+    E -- "NoFit, skipped, gated" --> F["requeueAndUpdate"]
+    E -- "Preempt with targets" --> P["IssuePreemptions<br/>reason PendingPreemption"]
+    E -- "Fit" --> G["admit: assume in cache,<br/>then patch status in a goroutine"]
+    P --> F
+    I --> F
+    G --> H["entry status assumed"]
+```
 
 ### Phase 0: wait for the initial cache sync (pr-16630)
 
-`Scheduler.Start` (a leader-elected Runnable) now blocks on `Cache.WaitForInitialSync(ctx)` before it launches the loop, then logs `Cache event handlers synced, starting the scheduling loop` at V(2) with the time waited. **Why**: controller-runtime's informer sync only means the informer store is full; the event handlers that fill Kueue's cache could still be walking the initial list when the scheduler took the lease. `AddClusterQueue` backfills only the queue being added and `isTASSynced` only checks that queue, so after a cold leader start a ClusterQueue could go active while ClusterQueues whose admitted Workloads occupy the same nodes (or the same Cohort quota) were still missing. TAS then double-booked nodes, and missing Cohort quota could cause over-admission followed by preemption storms (a reviewer reported 3k of 6k ClusterQueues in the cache when scheduling started)[^pr-16630][^issue-16624].
+`Scheduler.Start` ([`pkg/scheduler/scheduler.go:269`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L269)) is a leader-elected Runnable. It blocks on `Cache.WaitForInitialSync(ctx)` ([`pkg/cache/scheduler/initial_sync.go:46`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/initial_sync.go#L46)) before it starts the loop. Then it logs `Cache event handlers synced, starting the scheduling loop` at V(1) with the wait time.
 
-How the barrier works ([cache-architecture: Initial-sync barrier and Cohorts on every replica](cache-architecture.md#initial-sync-barrier-and-cohorts-on-every-replica)): the ClusterQueue, Cohort, ResourceFlavor, Workload and LocalQueue controllers, plus the TAS Topology and TAS ResourceFlavor controllers when TAS runs, wrap their `source.Kind` with `Cache.TrackInitialSync`. A Kind source reports synced only after its handler has returned for every object in the informer's initial list. There is no polling, no list comparison and no timeout of its own; a source that never syncs fails the manager through `CacheSyncTimeout`, which cancels the wait. Those controllers run on every replica (`NeedLeaderElection` false), so a warm follower is already synced when it takes the lease and does not wait. No feature gate[^pkg-cache-scheduler-initial_sync.go][^pkg-scheduler-scheduler.go].
+**Why**: the informer sync of controller-runtime only means that the informer store is full. The event handlers that fill the Kueue cache could still process the initial list when the scheduler took the lease. `AddClusterQueue` backfills only the queue that it adds, and `isTASSynced` only checks that queue. So after a cold leader start, a ClusterQueue could become active while other ClusterQueues were still missing, although their admitted Workloads used the same nodes or the same Cohort quota. TAS then double-booked nodes, and missing Cohort quota could cause over-admission and then preemption storms. A reviewer saw 3k of 6k ClusterQueues in the cache when scheduling started[^pr-16630][^issue-16624].
 
-Release note: "TAS: Fix double-booking of nodes when the scheduler starts before every ClusterQueue is in the cache..." Main merged 2026-10-19. Backports: pr-17455 (release-0.20, merged 2026-10-19) and pr-17582 (release-0.19, merged 2026-10-22). **Shipped in v0.20.3 (#17455) and v0.19.10** (the 0.19 changelog lists the entry as #16630)[^pr-16630][^pr-17455][^pr-17582][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
+How the barrier works ([cache-architecture: Initial-sync barrier and Cohorts on every replica](cache-architecture.md#initial-sync-barrier-and-cohorts-on-every-replica)): the ClusterQueue, Cohort, ResourceFlavor, Workload and LocalQueue controllers wrap their `source.Kind` with `Cache.TrackInitialSync`. When TAS runs, the TAS Topology and TAS ResourceFlavor controllers do the same. A Kind source reports synced only after its handler returned for each object in the initial list of the informer. The barrier has no polling, no list comparison and no timeout of its own. A source that never syncs fails the manager through `CacheSyncTimeout`, which cancels the wait. Those controllers run on every replica (`NeedLeaderElection` false), so a warm follower is already synced when it takes the lease and does not wait. No feature gate[^pkg-cache-scheduler-initial_sync.go][^pkg-scheduler-scheduler.go].
 
-### Phase 1: Get heads
+Release note: "TAS: Fix double-booking of nodes when the scheduler starts before every ClusterQueue is in the cache...". Main merged 2026-10-19. Backports: pr-17455 (release-0.20) and pr-17582 (release-0.19). **Shipped in v0.20.3 (#17455) and v0.19.10** (the 0.19 changelog lists the entry as #16630)[^pr-16630][^pr-17455][^pr-17582][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
-```go
-headWorkloads := s.queues.Heads(ctx)  // blocks while queue is empty
-```
+### Phase 1: get the heads from the queue manager
 
-`Heads()` returns one workload per ClusterQueue — the highest-priority workload at the front of each queue. All ready second-pass Workloads (delayed TAS assignment, failed-node replacement) are also included as additional heads[^pkg-scheduler-scheduler.go][^pkg-cache-queue-manager.go].
+`schedule` ([`pkg/scheduler/scheduler.go:381`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L381)) calls `s.queues.Heads(ctx)` ([line 393](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L393)). `Manager.Heads` ([`pkg/cache/queue/manager.go:1074`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L1074)) holds the manager lock and waits on a condition variable while no heap has a Workload. An empty result means that the context is done, and the cycle returns.
 
-### Phase 2: Snapshot
+`Manager.heads` ([`pkg/cache/queue/manager.go:1094`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L1094)) builds the list in this order:
 
-```go
-snapshot, err := s.cache.Snapshot(ctx, snapshotOpts...)
-```
+1. All ready second-pass Workloads (delayed TAS assignment, failed-node replacement), from `secondPassQueue.takeAllReady()`.
+2. One head from the heap of each **active** ClusterQueue (`ClusterQueue.Pop`). An inactive ClusterQueue gives no head.
 
-An immutable snapshot of all ClusterQueue/Cohort usage and quotas is taken. The scheduler works entirely against this snapshot — it does not re-read from the live cache during a cycle. If [admission-fair-sharing](admission-fair-sharing.md) is enabled, AFS penalties and consumed-resource data are injected into the snapshot here.[^pkg-scheduler-scheduler.go]
+The heap order inside one ClusterQueue is on [queueing-strategy](queueing-strategy.md). `newHead` sets `IsPreemptor` when the ClusterQueue records this Workload, at the same generation, as its active preemptor. `takePopped` removes the copy of the Workload from its LocalQueue and records the Workload as inflight (one entry for each Workload, pr-15844)[^pkg-cache-queue-manager.go].
 
-`Snapshot()` runs under the cache's **read lock** and must not mutate cache state. A TAS ClusterQueue whose TAS usage is not yet synced is therefore *skipped* rather than synced inline — see [cache-architecture: Snapshot is strictly read-only](cache-architecture.md#snapshot-is-strictly-read-only) ([PR #11286](https://github.com/kubernetes-sigs/kueue/pull/11286)).[^pkg-scheduler-scheduler.go]
+### Phase 2: take the snapshot
 
-### Phase 3: Nominate
+The cycle calls `s.cache.Snapshot(ctx, ...)` ([`pkg/scheduler/scheduler.go:407`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L407)). With [admission-fair-sharing](admission-fair-sharing.md) on, the option `WithAfsUsageLedger` adds the AFS usage. Then `s.preemptor.SnapshotPreemptionLimits()` copies the state of the PreemptionLimits for this cycle. The scheduler reads only this snapshot during the cycle. It changes the snapshot in memory (`AddUsage`, simulated removals), but never the cache.[^pkg-scheduler-scheduler.go]
 
-```go
-entries, inadmissibleEntries := s.nominate(ctx, headWorkloads, snapshot)
-```
+`Cache.Snapshot` ([`pkg/cache/scheduler/snapshot.go:316`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go#L316)) runs under the **read lock** of the cache and must not change cache state. So it skips a TAS ClusterQueue whose TAS usage is not synced yet, and does not sync it inline. See [cache-architecture: Snapshot is strictly read-only](cache-architecture.md#snapshot-is-strictly-read-only) ([PR #11286](https://github.com/kubernetes-sigs/kueue/pull/11286)).
 
-For each head workload, the FlavorAssigner runs (see below). Workloads that cannot fit (NoFit) are immediately moved to `inadmissibleEntries`. Workloads that can fit or preempt become `entries`.[^pkg-scheduler-scheduler.go]
+If `Snapshot` returns an error, `requeueHeadsAfterSnapshotError` ([line 472](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L472)) puts every popped head back with reason `SnapshotFailed`, and the cycle returns `SlowDown`. See [Popped heads must survive a snapshot failure](#popped-heads-must-survive-a-snapshot-failure).
 
-### Phase 4: Iterator
+### Phase 3: nominate (flavor assignment and preemption targets)
 
-```go
-iterator := makeIterator(ctx, entries, s.workloadOrdering, fairsharing.Enabled(s.fairSharing))
-```
+`nominate` ([`pkg/scheduler/scheduler.go:1032`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1032)) makes one `entry` for each head and splits the heads into `entries` and `inadmissibleEntries`:
 
-The iterator orders `entries` for processing. With [fair-sharing](fair-sharing.md) disabled, entries are processed in priority+timestamp order. With fair sharing enabled, a `fairSharingIterator` interleaves ClusterQueues by weighted DRS share, so no single CQ monopolizes the cycle.[^pkg-scheduler-scheduler.go]
+1. `dropIfAlreadyAccounted` ([line 1054](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1054)) drops a head that the cache already has and that does not need a second pass. It releases the inflight claim.
+2. `nominateWorkload` ([line 1067](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1067)) puts the head in `inadmissibleEntries` if one of these is true, in this order:
+   - The Workload has a `Retry` or `Rejected` AdmissionCheck (reason `PendingEvaluation`).
+   - The ClusterQueue is inactive (`Suspended`) or not in the snapshot (`Misconfigured`).
+   - `workload.ValidateAdmissibility` fails: missing namespace, namespace selector mismatch (requeue reason `NamespaceMismatch`), invalid resources, or a LimitRange violation. An internal error skips the status update.
+   - `getAssignments` returns an error (`AssignmentError`).
+3. Otherwise the head is an entry, **also when its mode is `NoFit`**. `processEntry` skips a `NoFit` entry later, in Phase 5.
 
-### Phase 5: processEntry (per workload)
+`getAssignments` ([line 1886](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1886)) calls `computeAssignmentPlan` ([line 1910](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1910)), which does this:
 
-For each entry the iterator yields, `processEntry` runs the admission pipeline:
+1. It clears `FlavorScanState` if `IsOutdated` says so ([Flavor scan progress across cycles](#flavor-scan-progress-across-cycles-flavorscanstate)).
+2. It makes a `FlavorAssigner` and a planner. `plannerfactory.NewPlanner` ([`pkg/scheduler/assignment/plannerfactory/planner_factory.go:34`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/plannerfactory/planner_factory.go#L34)) selects the planner from the ClusterQueue `AssignmentPlanner`: `KueueNative` (default), `KubeSchedulerShallowIntegration`, or `KubeSchedulerDeepIntegration` (the WAS planner). The annotation `kueue.x-k8s.io/scheduling-assignment-planner` on the ClusterQueue sets the preference, and only the Alpha gates `SchedulerLibraryIntegration` and `SchedulerLibraryDeepIntegration` make it take effect[^apis-kueue-v1beta2-constants.go].
+3. `FlavorAssigner.AssignFlavors` ([`pkg/scheduler/flavorassigner/flavorassigner.go:295`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L295)) computes the quota-only assignment. See [FlavorAssigner](#flavorassigner).
+4. `planner.Plan` adds the rest. For `KueueNative`, `nativePlanner.Plan` ([`pkg/scheduler/assignment/native/native.go:59`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/native/native.go#L59)) runs `AssignTopology` (TAS), and in `Preempt` mode it gets the targets with `Preemptor.GetPreemptionStrategyIterator` and `GetTargetsWithStrategy` ([`pkg/scheduler/preemption/preemption.go:307`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L307)). The `Preemptor` uses `fairPreemptionStrategy` when fair sharing is on, else `classicalPreemptionStrategy`. See [preemption](preemption.md).
+5. If the plan cannot fit (`Plan.CanFit` is false) and the PodSets have a usable `minCount`, a `PodSetReducer` searches for the largest counts that fit ([line 1937](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1937)). This is [partial admission](glossary.md).
+6. With `UnadmittedWorkloadsObservability`, `ResolveNoFitReason` records why the Workload does not fit.
 
-1. **TAS unhealthy node check** — if topology assignment requires a failing node and mode is not Fit, the workload is evicted.
-2. **NoFit** — skip immediately.
-3. **Preemption gate** — if mode is Preempt and the workload has a closed preemption gate (MultiKueueOrchestratedPreemption), mark `preemptionGated` and return.
-4. **Overlapping targets** — if this cycle already issued preemptions that overlap with this workload's targets, mark `skipped`.
-5. **Fits check** — verify the snapshot still accommodates this workload (earlier admissions in this cycle may have consumed quota).
-6. **Issue preemptions** (Preempt mode) — send delete requests to preemption targets; mark entry as pending.
-7. **WaitForPodsReady** — block admission if the previous workload cycle left pods not ready.
-8. **Admit** — write `status.admission` and the `QuotaReserved` condition (`Admitted` follows once AdmissionChecks pass); the job integration then sets `.spec.suspend = false`. Admission is **asynchronous** (`admissionRoutineWrapper.Run()` launches a goroutine; `admit` returns `nil` before `PatchAdmissionStatus` completes). On a write error the first-pass rollback uses `Cache.DeleteWorkloadIfUnchanged`, not an unconditional delete; see [scheduler-internals: Admission write errors keep a committed admission in the cache (pr-17041)](scheduler-internals.md#admission-write-errors-keep-a-committed-admission-in-the-cache-pr-17041).
-9. **WorkloadSlice replacement** — for elastic jobs, finish the *old* slice. As of [PR #11195](https://github.com/kubernetes-sigs/kueue/pull/11195) (fixes #9015) this happens **inside `admit`'s success path**, after `PatchAdmissionStatus` succeeds — i.e. the old slice is finished only once the new (larger) slice is confirmed admitted. Doing it before admission could leave the old slice `Finished` while the new one failed to admit, leaking quota (the job keeps running unsuspended with no admitted slice holding quota). `admit` now takes the `oldWorkloadSlice *preemption.Target`. pr-16521 (behaviour-preserving; backports pr-16541/0.19, pr-16542/0.20) inlined the single-use `replaceOldWorkloadSlice` wrapper: the success path calls `replaceWorkloadSlice` directly when `ElasticJobsViaWorkloadSlices` is on and an old slice exists; a failure is only logged and recovery is left to the job reconciler, no admission rollback. See [elastic-jobs](elastic-jobs.md).
-10. **Second-pass writes are fenced (TAS).** For a second pass (failed-node replacement, delayed topology assignment) the admission write now carries the entry's `resourceVersion` (strict patch) and the assume goes through `Cache.UpdateWorkloadIfUnchanged`; on Conflict the scheduler keeps the reservation, emits an `OutdatedScheduleCycle` warning event and requeues the second pass. First-pass writes are unchanged (#15761; backports pr-16858/0.20, pr-16859/0.19; v0.20.1). Details on [topology-aware-scheduling](topology-aware-scheduling.md).
+`Plan.CanFit` is true for `Fit`, and for `Preempt` only when the plan has at least one target. `getAssignments` always drains `Preemptor.TakeRetryAt()`, so a `retryAt` from a skipped flavor does not leak into the next Workload.
 
-[^pkg-scheduler-scheduler.go]
+### Phase 4: order the entries
 
-### Phase 6: Requeue
+`makeIterator` ([`pkg/scheduler/scheduler.go:1455`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1455)) returns one of two iterators:
 
-All entries not `assumed` (successfully admitted) or `evicted` are re-queued with appropriate reasons: `PendingPreemption`, `PreemptionFailed`, `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`. The queue manager uses these reasons to decide delay and ordering. A preemption-gated entry writes `QuotaReserved=False` with reason `PreemptionGated` (not `AdmissionGated`, which the workload controller rewrote to `PendingEvaluation`), and its `QuotaReserved`/`resourceRequests` updates are no longer dropped when `BlockedOnPreemptionGates` is already set ([preemption: Preemption-gated Workloads report `PreemptionGated` (pr-16627)](preemption.md#preemption-gated-workloads-report-preemptiongated-pr-16627)).
+- **Classical** (fair sharing off): `makeClassicalIterator` sorts the entries once with `compareEntries` ([line 1487](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1487)).
+- **Fair sharing** (fair sharing on): `fairSharingIterator` ([`pkg/scheduler/fair_sharing_iterator.go:50`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go#L50)) groups the entries by ClusterQueue and sorts each group with `compareEntries`. Each `pop` runs `runTournament` ([line 162](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go#L162)) again on the current snapshot. At each Cohort level the child with the lowest DRS after the admission wins. See [fair-sharing](fair-sharing.md).
 
-**Scheduling-equivalence bulk requeue.** When the `SchedulingEquivalenceHashing` gate is on (**Beta, default on, since v0.18** — [PR #11097](https://github.com/kubernetes-sigs/kueue/pull/11097)), a Workload requeued to the inadmissible set carries its other scheduling-equivalent Workloads (same `SchedulingHash`) with it, so they aren't re-evaluated one-by-one. v0.18 **narrows** this to two requeue reasons only — `RequeueReasonNoFit` and `RequeueReasonPreemptionNoCandidates`. The earlier broad `!immediate` condition also bulk-moved `NamespaceMismatch` and `PreemptionGated` Workloads, which was wrong: it cross-contaminated namespace-mismatched Workloads and broke MultiKueue per-item processing ([issue #10005](https://github.com/kubernetes-sigs/kueue/issues/10005)). Side effect: a single Workload that needs ~100% of a CQ's quota now waits for the requeue batch (≈1s) or a capacity event, so its time-to-admission regresses.[^pkg-scheduler-scheduler.go]
+`compareEntries` puts an entry first when it wins the first rule that differs:
+
+| Rule | Classical (`compareEntries`) | Fair sharing tournament (`entryComparer.less`) |
+| :--- | :--- | :--- |
+| 1 | Already has a quota reservation (second pass) | (second pass order comes from `compareEntries` inside the ClusterQueue) |
+| 2 | `IsPreemptor`, with the Alpha `PrioritizePreemptorWorkloads` gate | `IsPreemptor`, same gate |
+| 3 | Does not borrow (`Assignment.Borrows()` is lower) | Not borrowing on its flavors, with `FairSharingPrioritizeNonBorrowing` |
+| 4 | Higher effective priority, with `PrioritySortingWithinCohort` (Beta, on) | Lower DRS |
+| 5 | Older queue-order timestamp (FIFO) | Higher effective priority, then FIFO |
+
+With the Alpha `FairSharingRefill` gate, the fair-sharing iterator can also take more Workloads during the cycle. `newRefillPass` ([`pkg/scheduler/refill.go:65`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/refill.go#L65)) is nil for the classical iterator and when `blockAdmission` of WaitForPodsReady is on. After each fresh admission, `tryRefill` ([line 133](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/refill.go#L133)) pops the next Workload of the same ClusterQueue with `Manager.PopFrom`, nominates it, and pushes it into the tournament. The budget is 8 Workloads for each cycle (`defaultRefillBudget`). A refilled entry is admitted only on `Fit`; other modes go to the next cycle.
+
+### Phase 5: process each entry
+
+The loop calls `processEntry` ([`pkg/scheduler/scheduler.go:506`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L506)) for each entry that the iterator returns. The checks run in this order. The first check that applies ends the processing of the entry.
+
+1. **Concurrent Admission variant.** `skipForAdmittedVariant` ([line 613](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L613)) skips a Variant when a more favorable sibling is admitted, or when a less favorable sibling is admitted and migration is not allowed. See [concurrent-admission](concurrent-admission.md).
+2. **Recompute when needed.** `updateAssignmentIfNeeded` ([line 1102](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1102)) checks the assignment against the snapshot, which earlier entries changed. It computes the assignment again in three cases: the preemption targets overlap targets that an earlier entry took (`RecomputeAssignmentUponPreemptionTargetsOverlap`, Beta, on), the targets exceed the remaining PreemptionLimits (`ConfigurablePreemptionLimits`, Alpha), or TAS no longer fits (`TASRecomputeAssignmentWithinSchedulingCycle`, Beta, on). An overlap recompute that gives `Fit` becomes `DeferredFit`, because it assumed that the earlier preemptions are complete.
+3. **Refilled entry.** `deferRefilledEntry` ([line 638](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L638)) defers a refilled entry whose mode is not `Fit`.
+4. **Failed TAS node replacement.** With `TASFailedNodeReplacementFailFast` (Beta, on), a Workload with an unhealthy node whose mode is not `Fit` is evicted (`handleFailedTASReplacement`). `tryDeferFailedTASReplacement` ([line 754](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L754)) can defer it instead, if in-flight evictions will free a placement.
+5. **`NoFit`.** The entry gets requeue reason `NoFit` and the `NoFitReason` of the assignment.
+6. **`Preempt` that cannot preempt.** `blockPreempt` ([line 660](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L660)) stops the entry if it has no targets (reason `PreemptionNoCandidates`), or if its preemption gate is closed (reason `PreemptionGated`, with `ConcurrentAdmission` or `MultiKueueOrchestratedPreemption`). Without targets, `reserveCapacityForUnreclaimablePreempt` can still book quota in the snapshot, so that lower-priority Workloads in other ClusterQueues of the Cohort do not take it.
+7. **`DeferredFit`.** `deferUntilPreemptionsComplete` ([line 680](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L680)) books the usage in the snapshot and requeues with reason `PendingPreemption`.
+8. **Overlap or no longer fits.** `skipOverlappingOrNoLongerFits` ([line 716](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L716)) skips the entry if its targets overlap the targets of an earlier entry, or if it does not fit the snapshot after the earlier entries.
+9. **Book the usage.** The entry adds its targets to `preemptedWorkloads`. `bookUsage` ([line 999](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L999)) adds its usage to the snapshot (`Snapshot.AddUsage`). For a WorkloadSlice replacement, it also releases the usage of the old slice.
+10. **Issue preemptions.** In `Preempt` mode, `issuePreemptions` ([line 862](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L862)) calls `Preemptor.IssuePreemptions` ([`pkg/scheduler/preemption/preemption.go:513`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L513)). It evicts at most 8 targets in parallel (`parallelPreemptions`) with `workload.Evict` and reason `Preempted`. It does not delete them. A target that is already evicted, or whose eviction the `preemptionExpectations` store did not observe yet, counts as preempted and gets no second write. The entry is requeued with reason `PendingPreemption` (or `PreemptionFailed` if all writes failed). The Workload is not admitted in this cycle.
+11. **WaitForPodsReady.** With `blockAdmission`, `waitForPodsReadyIfNeeded` ([line 881](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L881)) unsets the quota reservation with reason `WaitingForPodsReady` and blocks the loop until all admitted Workloads are `PodsReady`. A second-pass Workload does not wait.
+12. **Flavor migration.** For a Concurrent Admission Variant with an admitted, less favorable sibling, `issueMigration` ([line 842](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L842)) evicts the sibling with `Evicted` reason `FlavorMigration` (event `EvictedDueToFlavorMigration`), and the entry waits with reason `PendingMigration`.
+13. **Admit.** `admit` runs (Phase 6).
+
+### Phase 6: admit (assume, then the API update)
+
+`admit` ([`pkg/scheduler/scheduler.go:1293`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1293)) does not make the Workload `Admitted` in all cases. It does these steps:
+
+1. It builds `kueue.Admission` with the ClusterQueue and `Assignment.ToAPI` (the PodSetAssignments).
+2. `assumeWorkload` ([line 1425](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1425)) applies `prepareWorkload` to a copy and adds the copy to the cache (`AddOrUpdateWorkload`). A second pass uses `UpdateWorkloadIfUnchanged` instead. The entry status becomes `assumed`. With AFS, it pushes the entry penalty ([AFS entry penalties are pushed only where they will be settled](#afs-entry-penalties-are-pushed-only-where-they-will-be-settled-pr-13844)).
+3. `prepareWorkload` ([line 1417](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1417)) calls `workload.SetQuotaReservation` (`status.admission` and `QuotaReserved=True`). If the Workload already has all the required AdmissionChecks `Ready`, it also sets `Admitted=True`. Else the [admission-check](admission-check.md) controllers and the Workload controller set `Admitted` later.
+4. `admissionRoutineWrapper.Run` writes the status **in a new goroutine**: `patchWorkloadAdmission` ([line 1362](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1362)) calls `workloadpatching.PatchAdmissionStatus`. `admit` returns `nil` before the write completes. A first pass uses retry on conflict and a loose apply. A second pass sends the `resourceVersion` (strict patch, no retry).
+5. If the write succeeds, the goroutine satisfies the preemption expectation of the Workload, records the metrics and the `QuotaReserved` and `Admitted` events, and logs `Saved Workload admission status`. For an elastic job it then finishes the old WorkloadSlice with `replaceWorkloadSlice`.
+6. If the write fails, the goroutine rolls back the cache. A first pass (or NotFound) uses `Cache.DeleteWorkloadIfUnchanged`, and a second pass uses `UpdateWorkloadIfUnchanged`. Then it removes the AFS entry penalty and calls `requeueAndUpdate`. See [Admission write errors keep a committed admission in the cache (pr-17041)](#admission-write-errors-keep-a-committed-admission-in-the-cache-pr-17041).
+
+The job integration unsuspends the Job only after `Admitted=True` ([admission](admission.md)).
+
+Details from PRs:
+
+- **WorkloadSlice replacement after the admission write (PR #11195, fixes #9015).** The scheduler finishes the *old* slice only after `PatchAdmissionStatus` of the new slice succeeds. If it finished the old slice first and the new slice failed to admit, the job kept running unsuspended with no admitted slice that holds quota, so quota leaked. pr-16521 (no behaviour change; backports pr-16541/0.19, pr-16542/0.20) inlined the wrapper `replaceOldWorkloadSlice`. A failure only logs, and the job reconciler does the recovery. See [elastic-jobs](elastic-jobs.md).
+- **Second-pass writes are fenced (TAS).** For a second pass (failed-node replacement, delayed topology assignment), the write carries the `resourceVersion` of the entry, and the assume uses `Cache.UpdateWorkloadIfUnchanged`. On Conflict the scheduler keeps the reservation, emits an `OutdatedScheduleCycle` warning event and requeues the second pass. First-pass writes do not change (#15761; backports pr-16858/0.20, pr-16859/0.19; v0.20.1). See [topology-aware-scheduling](topology-aware-scheduling.md).
+
+### Phase 7: requeue what was not admitted
+
+After the loop, `finishEntry` ([`pkg/scheduler/scheduler.go:493`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L493)) looks at each entry, the refilled entries and the inadmissible entries. An `assumed` or `evicted` entry needs nothing more. All other entries go to `requeueAndUpdate` ([line 1546](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1546)):
+
+1. A nominated entry with no reason gets `FailedAfterNomination`.
+2. `QueueSecondPassIfNeeded` returns a second-pass Workload to the second-pass queue, with a `SecondPassFailed` event.
+3. `Manager.RequeueWorkload` ([`pkg/cache/queue/manager.go:840`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L840)) puts the Workload back. `ClusterQueue.RequeueIfNotPresent` ([`pkg/cache/queue/cluster_queue.go:850`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L850)) decides if the requeue is "immediate" (back to the heap) or not (to `inadmissibleWorkloads`). See the table on [queueing-strategy](queueing-strategy.md#what-happens-to-a-head-that-is-not-admitted).
+4. With a `retryAt` and reason `NoFit`, `PreemptionNoCandidates` or generic, it arms a timed retry (`NotifyRetryInadmissibleAfter`).
+5. For a `notNominated`, `skipped` or `preemptionGated` entry, it writes `QuotaReserved=False` with the reason and message, updates `resourceRequests`, and records a Warning event with the same reason. A `preemptionGated` entry also gets the `BlockedOnPreemptionGates` condition.
+
+Requeue reasons that the scheduler sets: `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `PendingPreemption`, `PreemptionFailed`, `PendingMigration`, `NamespaceMismatch`, `FailedAfterNomination`, `SnapshotFailed`, and the generic reason `""` ([`pkg/cache/queue/cluster_queue.go:58`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L58)).
+
+A preemption-gated entry writes `QuotaReserved=False` with reason `PreemptionGated` (not `AdmissionGated`, which the Workload controller rewrote to `PendingEvaluation`). Its `QuotaReserved` and `resourceRequests` updates are no longer dropped when `BlockedOnPreemptionGates` is already set ([preemption: Preemption-gated Workloads report `PreemptionGated` (pr-16627)](preemption.md#preemption-gated-workloads-report-preemptiongated-pr-16627)).
+
+**Scheduling-equivalence bulk requeue.** With the `SchedulingEquivalenceHashing` gate (**Beta, default on, since v0.18**, [PR #11097](https://github.com/kubernetes-sigs/kueue/pull/11097)), a Workload that goes to the inadmissible set takes the other Workloads with the same `SchedulingHash` with it. This applies only in `BestEffortFIFO` ClusterQueues. v0.18 limits it to two requeue reasons: `NoFit` and `PreemptionNoCandidates`. The earlier broad `!immediate` condition also bulk-moved `NamespaceMismatch` and `PreemptionGated` Workloads. That was wrong: it mixed namespace-mismatched Workloads and broke MultiKueue per-item processing ([issue #10005](https://github.com/kubernetes-sigs/kueue/issues/10005)). Side effect: a single Workload that needs about 100% of the quota of a ClusterQueue now waits for the requeue batch (about 1 s) or a capacity event, so its time to admission is longer.[^pkg-scheduler-scheduler.go]
+
+### Speed signal
+
+`schedule` returns `KeepGoing` if at least one entry ended `assumed` or `evicted`, and `SlowDown` otherwise. It also returns `SlowDown` after a snapshot error. `UntilWithBackoff` ([`pkg/util/wait/backoff.go:63`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/wait/backoff.go#L63)) runs the next cycle at once after `KeepGoing`. After `SlowDown` it waits with an exponential backoff from 1 ms to 10 ms (`maxBackoff`; the function comment says 100 ms, but the constant is 10 ms)[^pkg-util-wait-backoff.go].
+
+The loop does not wait for events. `Manager.Heads` blocks only when no active ClusterQueue has a Workload in its heap. These events move inadmissible Workloads back to the heaps, so that they get a head slot again: a Workload finishes or is evicted, ClusterQueue or Cohort quota changes, a ResourceFlavor or Topology changes, a LimitRange or PreemptionConfig changes, the backoff of a Workload expires, or a timed retry (`retryAt`) fires.
 
 ### Inadmissible-workload requeue guard
 
@@ -272,7 +376,7 @@ The same issue motivated the [failure-recovery](failure-recovery.md)-related FG 
 
 ### Admitted workloads must leave `preemptionExpectations`
 
-When the scheduler issues preemptions for a workload, it records the targets in an in-memory `preemptionExpectations` map and refuses to re-issue the same preemption until it has *observed* the eviction (this is what produces the "Preemption already issued, waiting for observation" head-of-line behaviour). Because admission is asynchronous (Phase 8), a subtle race existed ([issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480), fixed by [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502) on main; manual cherry-picks [PR #11648](https://github.com/kubernetes-sigs/kueue/pull/11648)/0.17, [PR #11647](https://github.com/kubernetes-sigs/kueue/pull/11647)/0.16): the admission patch for a lower-priority workload `wl1` is written with Server-Side Apply and **omits** the `Evicted` condition, so a lagging admission goroutine from an earlier cycle could overwrite a concurrent eviction of `wl1` triggered by a higher-priority `wl2`. The consequences were severe and observed in production:
+When the scheduler issues preemptions for a workload, it records the targets in an in-memory `preemptionExpectations` map and refuses to re-issue the same preemption until it has *observed* the eviction (this is what produces the "Preemption already issued, waiting for observation" head-of-line behaviour). Because admission is asynchronous (Phase 6), a subtle race existed ([issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480), fixed by [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502) on main; manual cherry-picks [PR #11648](https://github.com/kubernetes-sigs/kueue/pull/11648)/0.17, [PR #11647](https://github.com/kubernetes-sigs/kueue/pull/11647)/0.16): the admission patch for a lower-priority workload `wl1` is written with Server-Side Apply and **omits** the `Evicted` condition, so a lagging admission goroutine from an earlier cycle could overwrite a concurrent eviction of `wl1` triggered by a higher-priority `wl2`. The consequences were severe and observed in production:
 
 - **Stuck preemption / head-of-line blocking** — `wl1` keeps its quota reservation, `wl2`'s eviction is never observed in `preemptionExpectations`, so `wl2` waits indefinitely and the ClusterQueue stops admitting entirely.
 - **Quota oversubscription** — alternatively, the goroutine admits an already-evicted workload with no quota check.
@@ -281,27 +385,40 @@ The fix guarantees that once a workload is Admitted it is removed from `preempti
 
 ## FlavorAssigner
 
-The `flavorassigner.FlavorAssigner` runs during Phase 3. For each [workload](workload.md)'s PodSets, it evaluates ResourceGroups in the [cluster-queue](cluster-queue.md) and assigns a [resource-flavor](resource-flavor.md) to each resource.
+The `flavorassigner.FlavorAssigner` runs in Phase 3, and again when Phase 5 computes an assignment again. It groups the PodSets (PodSets with the same `podset-group-name` are one group) and, for each group and each resource, picks a [resource-flavor](resource-flavor.md) from the ResourceGroup of the [cluster-queue](cluster-queue.md) that covers the resource. TAS placement and preemption targets are not part of `AssignFlavors`: the planner adds them (Phase 3).
 
 ### Assignment modes
 
-| Mode | Meaning |
-|---|---|
-| `Fit` | Workload fits in unused quota without preemption, possibly by borrowing |
-| `DeferredFit` | Fits once preemptions already issued this cycle complete; admission waits |
-| `Preempt` | Workload can fit if some lower-priority workloads are preempted |
-| `NoFit` | Workload cannot fit regardless |
+`FlavorAssignmentMode` ([`pkg/scheduler/flavorassigner/assignment.go:601`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/assignment.go#L601)) has four values, from the worst to the best:
 
-The "representative mode" across all PodSets determines the entry's overall mode.[^pkg-scheduler-flavorassigner-flavorassigner.go]
+| Mode | Meaning | Who sets it |
+|---|---|---|
+| `NoFit` | The Workload cannot fit, also with preemption. Or it must preempt while it borrows, and the policy does not allow that. | `FlavorAssigner` |
+| `Preempt` | The quota allows the Workload, if Kueue preempts other Workloads. The policy can still find no candidates. | `FlavorAssigner` |
+| `DeferredFit` | The Workload fits, but it must wait in this cycle, for example for preemptions that an earlier entry issued, or for Pods of released TAS reservations. | The scheduler (`updateAssignmentIfNeeded`, `tryDeferFailedTASReplacement`) and `nativePlanner` (residual TAS Pods) |
+| `Fit` | The Workload fits in unused quota without preemption. It can borrow. | `FlavorAssigner` |
+
+`Assignment.RepresentativeMode()` is the worst mode of all PodSets, unless the scheduler sets the mode directly with `SetRepresentativeMode`[^pkg-scheduler-flavorassigner-assignment.go].
+
+Inside the assigner, a finer `granularMode` keeps the preemption mode (`noFit`, `noPreemptionCandidates`, `preempt`, `reclaim`, `fit`) and the borrowing level (0 means no borrowing; a higher value means quota from a Cohort higher in the tree). `fitsResourceQuota` ([`pkg/scheduler/flavorassigner/flavorassigner.go:1333`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L1333)) computes it for one flavor and resource:
+
+1. If the request goes above the maximum capacity of the ClusterQueue and its Cohorts, the result is `noFit`.
+2. If the request fits in `Available` (unused nominal quota plus what the Cohort can lend), the result is `fit` with the borrowing level.
+3. Else, if the request fits in the nominal quota, or the hierarchy allows reclaim, or `canPreemptWhileBorrowing()` is true, the preemption oracle simulates preemption (`SimulatePreemption`) and gives `preempt`, `reclaim` or `noPreemptionCandidates`.
+4. Else, if `withinClusterQueue` is not `Never`, the oracle simulates preemption inside the ClusterQueue. The result is a preempt mode only if it finds candidates.
+5. Else the result is `noFit`.
 
 ### Flavor scoring
 
-Within a ResourceGroup, flavors are tried in order. The assigner scores each flavor:
-- Prefer flavors that don't require borrowing.
-- Prefer flavors that don't require preemption.
-- Within a tie, follow the order defined in the ClusterQueue's `resourceGroups[*].flavors` list.
+`findFlavorForPodSets` ([`pkg/scheduler/flavorassigner/flavorassigner.go:874`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L874)) walks the flavors of the ResourceGroup in the order of `resourceGroups[*].flavors`. It skips a flavor that the scan state marks as tried, or whose taints, node labels or `NominationMapping` do not match. For each other flavor it evaluates all the resources of the group, and keeps the worst preemption mode and the deepest borrowing level.
 
-The `FlavorFungibility` field (`whenCanPreempt`, `whenCanBorrow`) controls how aggressively the assigner searches beyond the first candidate.[^pkg-scheduler-flavorassigner-flavorassigner.go]
+With the `FlavorFungibility` gate (Beta, on by default since v0.5), `updateBestAssignment` stops at the first flavor for which `shouldTryNextFlavor` ([line 1240](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/flavorassigner.go#L1240)) is false. It is true in these cases:
+
+- The mode is `noFit` or `noPreemptionCandidates`.
+- The flavor needs preemption, and `whenCanPreempt` is `TryNextFlavor` (the default).
+- The flavor needs borrowing, and `whenCanBorrow` is `TryNextFlavor`. The default `whenCanBorrow` is `MayStopSearch`.
+
+If the scan reaches the end, the best flavor by `isPreferred` wins. So with the defaults, the scan stops at the first flavor that fits (also with borrowing), and it uses the best preempt flavor only if no flavor fits[^apis-kueue-v1beta2-clusterqueue_types.go][^pkg-scheduler-flavorassigner-flavorassigner.go].
 
 **`isPreferred` ordering (pr-13616, v0.20.0; backports pr-13896/0.19, pr-13903/0.18).** Comparison of two candidate flavors (`granularMode` = preemption mode + borrowing level) is: `noFit` is always worst; then a flavor whose preemption simulation found **no candidates** (`noPreemptionCandidates`) ranks below every viable mode; only then the configured preference applies. `BorrowingOverPreemption` (and the default) compares preemption mode first, then borrowing level; `PreemptionOverBorrowing` compares borrowing level first. Before the fix, `PreemptionOverBorrowing` let a no-candidates flavor at a shallower borrowing level beat a later flavor that **fits**, so the Workload stayed pending forever with idle quota (needs a two-level cohort to reproduce; in a flat cohort both flavors tie on level). Noted but not changed: the implementation compares the full `borrowingLevel` depth, so in a hierarchy `(Preempt, level 1)` still beats `(Fit, level 2)`, unlike the binary borrow key in the KEP/docs[^pr-13616][^pkg-scheduler-flavorassigner-flavorassigner.go].
 
@@ -348,13 +465,13 @@ PodSets that share a `podset-group-name` are assigned together. When group membe
 
 ## Quota tiers
 
-The scheduler evaluates three tiers of capacity in order:
+For one flavor and resource, the assigner compares the request with three amounts, in this order:
 
-1. **Nominal** — quota the ClusterQueue owns outright; never needs borrowing or preemption.
-2. **Borrowing** — unused nominal quota from other ClusterQueues in the same [cohort](cohort.md); requires borrowing.
-3. **Preemption** — quota held by lower-priority workloads; requires evicting them.
+1. **Nominal quota**: the quota that the ClusterQueue owns. A fit here is `Fit` with borrowing level 0.
+2. **Borrowable quota**: unused quota that the [cohort](cohort.md) tree can lend, within `borrowingLimit` and the `lendingLimit` of the lenders. A fit here is `Fit` with a borrowing level above 0.
+3. **Quota that preemption can free**: quota that other Workloads use. The preemption policies of the ClusterQueue (`withinClusterQueue`, `reclaimWithinCohort`, `borrowWithinCohort`) or fair sharing decide which Workloads are candidates. If the simulation finds candidates, the mode is `Preempt`.
 
-If a workload can fit in tier 1 or 2 → `Fit`. If it needs tier 3 → `Preempt`. If none fit → `NoFit`.
+If none of these is possible, the mode is `NoFit`. See [borrowing-and-lending](borrowing-and-lending.md) and [preemption](preemption.md).
 
 ## Quota arithmetic and integer-overflow safety
 
@@ -402,23 +519,6 @@ Preemption target selection (`GetTargetsWithStrategy` -> `getTargets`; the publi
 
 `Manager.Heads` pops heads before the snapshot; the queue now records each popped Workload in an `inflight` map keyed by `workload.Reference` instead of a single slot per ClusterQueue (pr-15844). Behaviour is unchanged today; it enables popping more than one head per cycle for the fair-sharing refill KEP (issue-14596, open, `scheduler/refill.go` still has a `TODO(#14190)` for making it configurable). Inflight cleanup still happens inside `RequeueWorkload` ([cache-architecture: `RequeueWorkload` owns the inflight cleanup](cache-architecture.md#requeueworkload-owns-the-inflight-cleanup)).
 
-## Fair-sharing iterator
-
-When fair sharing is enabled, the iterator uses DRS (Dominant Resource Share) to order ClusterQueues. The queue with the lowest share (least over its nominal quota) gets to admit next. This prevents any single ClusterQueue from monopolizing borrowable capacity across a cycle. See [fair-sharing](fair-sharing.md) for the DRF algorithm details.
-
-## Speed signal
-
-The `schedule()` function returns `KeepGoing` if at least one workload was admitted, and `SlowDown` otherwise. The `wait.UntilWithBackoff` caller uses this to add a brief pause when no progress was made, reducing wasted CPU cycles.[^pkg-scheduler-scheduler.go]
-
-## What triggers a new cycle
-
-- A new workload enters the queue.
-- A workload is evicted or preempted (freeing quota).
-- A ClusterQueue's `nominalQuota` or `borrowingLimit` is updated.
-- A ResourceFlavor is created/deleted.
-- A cohort membership changes.
-- A WaitForPodsReady timeout fires.
-
 ## Preemptor prioritization
 
 Guarded by the Alpha, off-by-default `PrioritizePreemptorWorkloads` gate ([PR #13797](https://github.com/kubernetes-sigs/kueue/pull/13797), fixes #13662).
@@ -444,7 +544,7 @@ Consistency of preemptor state between the queue snapshot and second-pass schedu
 
 ## Recompute an assignment when preemption targets overlap
 
-Phase 5 step 4 used to simply mark an entry `skipped` when its nomination-time preemption targets overlapped targets already claimed earlier in the same cycle. On a busy cluster a large "hero" Workload collided with earlier entries every cycle and never got scheduled (#13320). Under the **Beta** `RecomputeAssignmentUponPreemptionTargetsOverlap` gate the scheduler instead **recomputes** the assignment against the already-updated snapshot ([PR #14246](https://github.com/kubernetes-sigs/kueue/pull/14246), [PR #14248](https://github.com/kubernetes-sigs/kueue/pull/14248); original #13863). The TAS-specific counterpart is `TASRecomputeAssignmentWithinSchedulingCycle`, which now requires `TopologyAwareScheduling` to be enabled ([PR #14256](https://github.com/kubernetes-sigs/kueue/pull/14256)).
+The overlap check of Phase 5 (item 8) used to mark an entry `skipped` when its nomination-time preemption targets overlapped targets already claimed earlier in the same cycle. On a busy cluster a large "hero" Workload collided with earlier entries every cycle and never got scheduled (#13320). Under the **Beta** `RecomputeAssignmentUponPreemptionTargetsOverlap` gate the scheduler instead **recomputes** the assignment against the already-updated snapshot (Phase 5, item 2) ([PR #14246](https://github.com/kubernetes-sigs/kueue/pull/14246), [PR #14248](https://github.com/kubernetes-sigs/kueue/pull/14248); original #13863). The TAS-specific counterpart is `TASRecomputeAssignmentWithinSchedulingCycle`, which now requires `TopologyAwareScheduling` to be enabled ([PR #14256](https://github.com/kubernetes-sigs/kueue/pull/14256)).
 
 ## Popped heads must survive a snapshot failure
 
@@ -499,6 +599,9 @@ The full list is on [debugging-guide: Step 4: Check Kueue manager logs](debuggin
 
 ## Workload-aware scheduling (`SchedulerLibraryIntegration`, Alpha)
 
+The full description is on [workload-aware-scheduling](workload-aware-scheduling.md).
+
+
 Two pieces have shipped behind the Alpha, off-by-default `SchedulerLibraryIntegration` gate:
 
 - Kueue stops filtering unready / `spec.unschedulable` nodes when building the TAS node cache and lets the scheduler library apply those checks ([PR #14203](https://github.com/kubernetes-sigs/kueue/pull/14203), [PR #14613](https://github.com/kubernetes-sigs/kueue/pull/14613)).
@@ -509,7 +612,7 @@ Two pieces have shipped behind the Alpha, off-by-default `SchedulerLibraryIntegr
 - The cycle-local `released` set (Workloads whose elastic-predecessor usage was already released in this cycle) is now on `ClusterQueueSnapshot`, not `Snapshot` (pr-17460)[^pkg-cache-scheduler-clusterqueue_snapshot.go].
 - When several PodSets fail TAS placement, the reported PodSet is chosen deterministically, in alphabetical order (`TASAssignmentsResult.Failure()`, pr-17579). `TopologyPlacementFailed` is set through `assignment.ResolvePodSetFailure` even when another PodSet needs preemption (pr-17398).
 - With `SchedulerLibraryIntegration` (Alpha), `UntrackPod` returns the node name, which feeds the `notifyFreedNode` requeue in `pkg/controller/tas/pod_usage_controller.go`, so a terminating Pod moves inadmissible Workloads back to the heap (pr-17581; shipped in v0.20.3 as #17608).
-- With `SchedulerLibraryDeepIntegration` (Alpha) on, the Workload webhook rejects a new or changed `topologyRequest.preferred` (pr-17419).
+- pr-17419 made the Workload webhook reject a new or changed `topologyRequest.preferred` while `SchedulerLibraryDeepIntegration` (Alpha) is on. PR #19154 removed that check. Now a ClusterQueue that uses the WAS planner reports an assignment error for a preferred topology, and a `KueueNative` ClusterQueue admits the Workload[^pr-19154].
 
 ## Flavor mode aggregation keeps preemption and borrowing separately (v0.21 main)
 
@@ -548,6 +651,7 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 - [cache-architecture](cache-architecture.md)
 - [workload](workload.md)
 - [concurrent-admission](concurrent-admission.md) — Variant Workloads racing in the same scheduling cycle.
+- [workload-aware-scheduling](workload-aware-scheduling.md) — the planners of the scheduler library integration.
 - [debugging-guide](debugging-guide.md) — translating scheduler decisions into operator-visible symptoms.
 
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/scheduler.go)
@@ -605,3 +709,8 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
 [^pr-19167]: [PR #19167](https://github.com/kubernetes-sigs/kueue/pull/19167)
 [^pr-18180]: [PR #18180](https://github.com/kubernetes-sigs/kueue/pull/18180)
+[^apis-kueue-v1beta2-constants.go]: [`apis/kueue/v1beta2/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go)
+[^pkg-util-wait-backoff.go]: [`pkg/util/wait/backoff.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/wait/backoff.go)
+[^pkg-scheduler-flavorassigner-assignment.go]: [`pkg/scheduler/flavorassigner/assignment.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/assignment.go)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go)
+[^pr-19154]: [PR #19154](https://github.com/kubernetes-sigs/kueue/pull/19154)
