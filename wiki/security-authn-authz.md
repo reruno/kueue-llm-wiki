@@ -54,9 +54,9 @@ sources:
   - id: pkg-controller-jobframework-validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go
   - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1146-L1175
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1146-L1306
   - id: CHANGELOG-CHANGELOG-0.20.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md#L314
+    resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md
   - id: pkg-config-config.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/config/config.go#L202-L227
   - id: pkg-visibility-server.go
@@ -215,7 +215,7 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-118760
   - id: CVE-2026-127080
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-127080
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:31:02Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
@@ -332,7 +332,7 @@ Roughly two dozen operator and gateway CVEs added on 2026-09-29 share one shape:
 - **Warpgate 0.23.0-0.27.3, CVE-2026-91164** (CWE-284/863, 4.3): API-token auth skipped the owning user's `allowed_ip_ranges`[^CVE-2026-91164].
 - **Envoy Gateway, CVE-2026-53715** (CWE-362, 5.3): see [security-denial-of-service](security-denial-of-service.md).
 
-Kueue has no header-based identity and no unauthenticated data endpoint by default. Metrics use TokenReview and SubjectAccessReview unless an admin sets `metrics.accessControlMode: None` (see below)[^pkg-config-metrics.go]; the check is that the [visibility-api](visibility-api.md) aggregated server delegates to the API server's authenticator and never reads `X-Remote-*` itself. Any future Kueue endpoint that mutates state on first-come semantics (single-use token, one-time approval) needs an optimistic-concurrency write.
+Kueue has no header-based identity and no unauthenticated data endpoint by default. KueueViz is not installed by default; if it is installed, its backend has no authentication unless `KUEUEVIZ_AUTH_MODE` is `TokenReview`. Metrics use TokenReview and SubjectAccessReview unless an admin sets `metrics.accessControlMode: None` (see below)[^pkg-config-metrics.go]; the check is that the [visibility-api](visibility-api.md) aggregated server delegates to the API server's authenticator and never reads `X-Remote-*` itself. Any future Kueue endpoint that mutates state on first-come semantics (single-use token, one-time approval) needs an optimistic-concurrency write.
 
 
 ## 2026-10 additions: UPDATE-path gaps, kubeconfig trust and identity fallback
@@ -401,16 +401,16 @@ The OpenBao case below (CVE-2026-115356) is the generic form: a session or token
 - The periodic check covers **authentication** only. The route-level SubjectAccessReview and the secondary-informer `watch` decisions are made once, when the socket opens. A caller whose RBAC is revoked keeps the informers they were granted until the socket closes. This comes from reading the code at kueue@631bb41e4 and is not a documented guarantee either way.
 - Any new long-lived endpoint (stream, watch proxy, cached session) should copy this pattern. Re-validate on a bounded interval, and treat an error as revoked.
 
-## Metrics listener: opting out of authentication (main, Alpha)
+## Metrics listener: opting out of authentication
 
-The metrics endpoint is protected by controller-runtime's `filters.WithAuthenticationAndAuthorization` (TokenReview + SubjectAccessReview on `/metrics`). pr-16035 (KEP-16029, fixes issue-16029, merged 2026-10-21, main only) adds `metrics.accessControlMode` to the v1beta2 Configuration[^apis-config-v1beta2-configuration_types.go][^pkg-config-metrics.go][^pkg-config-validation.go]:
+The metrics endpoint is protected by controller-runtime's `filters.WithAuthenticationAndAuthorization` (TokenReview + SubjectAccessReview on `/metrics`). pr-16035 (KEP-16029, fixes issue-16029, released in v0.21.0) adds `metrics.accessControlMode` to the v1beta2 Configuration. The release-0.19 and release-0.20 branches have the backport-only gate `DisableMetricsAccessControl` instead[^apis-config-v1beta2-configuration_types.go][^pkg-config-metrics.go][^pkg-config-validation.go]:
 
 - `Delegated` (default) keeps TokenReview/SubjectAccessReview. `None` removes the filter, so any process that can reach the listener can scrape.
 - Setting the field at all requires the Alpha `MetricsAccessControl` gate (0.21, off). With the gate off, an explicit value is a validation error (`requires the MetricsAccessControl feature gate`). With the gate on, an omitted value means `Delegated`, and any value other than the two is rejected.
 - `None` requires `metrics.bindAddress` to be a **literal loopback IP with a port 1-65535** (`netip.ParseAddrPort`, `Addr().Unmap().IsLoopback()`; IPv4, IPv6 and IPv4-mapped accepted). Hostnames, wildcards, non-loopback IPs and port 0 fail validation. `bindAddress: "0"` (metrics off) skips the address check.
 - HTTPS stays mandatory (`SecureServing: true`); only authentication and authorization are dropped. At startup the manager logs a `WARNING` that metrics may expose tenant information to other processes sharing the network namespace.
 
-Threat-model note: loopback is not a tenant boundary. Every container in the manager Pod, node processes using `hostNetwork`, and anyone with `pods/exec` or `pods/portforward` on the manager can reach it. Metrics carry tenant data (queue names, namespaces, custom label values). Treat `None` as a decision to trust everything in the manager's network namespace[^pr-16035][^pr-16535]. Issue-17432 asked for client-certificate authentication as an alternative. PR #17459 proposes it.
+Threat-model note: loopback is not a tenant boundary. Every container in the manager Pod, node processes using `hostNetwork`, and anyone with `pods/exec` or `pods/portforward` on the manager can reach it. Metrics carry tenant data (queue names, namespaces, custom label values). Treat `None` as a decision to trust everything in the manager's network namespace[^pr-16035][^pr-16535]. Issue-17432 asked for client-certificate authentication as an alternative and was closed as not planned. PR #17459 proposes it.
 
 ## Opt-in NetworkPolicies (pr-14142)
 
@@ -480,12 +480,12 @@ The 20 CVEs added by the 2026-10-21 data-collection are all non-Kueue and none a
 - [visibility-api](visibility-api.md)
 - [dashboard](dashboard.md)
 
-[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md#L314)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md)
 [^pkg-config-config.go]: [`pkg/config/config.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/config/config.go#L202-L227)
 [^pkg-visibility-server.go]: [`pkg/visibility/server.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/visibility/server.go#L106-L129)
 [^config-components-rbac-manager_secrets_role.yaml]: [`config/components/rbac/manager_secrets_role.yaml`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/config/components/rbac/manager_secrets_role.yaml)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1342-L1345) and [L1580-L1582](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1580-L1582)
-[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1146-L1175)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1146-L1306)
 [^CVE-2026-19274]: [CVE-2026-19274](https://nvd.nist.gov/vuln/detail/CVE-2026-19274)
 [^CVE-2026-85596]: [CVE-2026-85596](https://nvd.nist.gov/vuln/detail/CVE-2026-85596)
 [^CVE-2026-19283]: [CVE-2026-19283](https://nvd.nist.gov/vuln/detail/CVE-2026-19283)

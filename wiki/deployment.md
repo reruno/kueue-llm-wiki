@@ -140,7 +140,7 @@ With kustomize, there is no ready overlay. Set `internalCertManagement.enable: f
 
 ## Metrics and Prometheus
 
-The manager serves metrics on `:8443` over HTTPS (`metrics.bindAddress`). The `controller-manager-metrics-service` exposes the port. By default the endpoint requires authentication and authorization. Under the Alpha `MetricsAccessControl` gate, `metrics.accessControlMode: None` removes this check on a loopback listener only (see [security-authn-authz](security-authn-authz.md#metrics-listener-opting-out-of-authentication-main-alpha)).
+The manager serves metrics on `:8443` over HTTPS (`metrics.bindAddress`). The `controller-manager-metrics-service` exposes the port. By default the endpoint requires authentication and authorization. Under the Alpha `MetricsAccessControl` gate, `metrics.accessControlMode: None` removes this check on a loopback listener only (see [security-authn-authz](security-authn-authz.md#metrics-listener-opting-out-of-authentication)).
 
 The kustomize `ServiceMonitor` scrapes `/metrics` on the `https` port with the Pod service account token and `insecureSkipVerify: true`[^config-components-prometheus-monitor.yaml]. With cert-manager, uncomment the `[PROMETHEUS-WITH-CERTS]` patch in `config/components/prometheus/kustomization.yaml`. The patch makes Prometheus verify the cert in the `metrics-server-cert` Secret. In the chart, `enablePrometheus: true` adds the same `ServiceMonitor`. The chart verifies the metrics cert from cert-manager when `enableCertManager` is on, and skips the check otherwise. If you set `metrics.serviceMonitor.tlsConfig`, the chart uses it instead, and adds `insecureSkipVerify: true` when the value does not set that key. See [metrics](metrics.md) for the metrics.
 

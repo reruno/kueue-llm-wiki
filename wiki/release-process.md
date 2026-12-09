@@ -231,7 +231,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.21.md
   - id: pkg-config-validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/98dcc5c9a9f45f074e66caced7a4c50865900819/pkg/config/validation.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:35:08Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
@@ -447,7 +447,7 @@ Dates are when the release-prep PR merged into the release branch.
 
 [^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md] (CHANGELOG-0.18.md at kueue@8922c563e; v0.20.2 / v0.19.9 rows at kueue@3bbb8cce4; v0.20.3 / v0.19.10 rows at kueue@966f00d21). **Changelog oddity:** some v0.19.10 entries cite the main PR rather than the release-0.19 backport, for example #16630 (cold-start cache wait) and #17346 (Cohorts in the cache on every replica). Look up the backport when you need the release-0.19 commit. `main` and `website` were re-synced by pr-17261 / pr-17262 (and website pr-17263 / pr-17267). For v0.20.3 / v0.19.10, pr-17616 / pr-17615 updated `main`: the CHANGELOG, version parameters in the English and Chinese docs, and, for the latest minor, the Helm chart and installation examples.
 
-**Patch cadence in this window.** Release-prep PRs ("Prepare release vX.Y.Z", `area/release`, release-note NONE, `prepare-release-0.19` / `prepare-release-0.20` branches into the release branch, part of the per-release tracking issue such as #17628 / #17622 / #18390) carry no changelog text in the PR; the notes live in `CHANGELOG/CHANGELOG-0.NN.md`, copied to `main` afterwards. Cadence was weekly: 2026-10-29, 2026-11-05, 2026-11-12, with 0.19 and 0.20 cut within minutes of each other[^pr-17965][^pr-17966][^pr-18353][^pr-18354][^pr-18693][^pr-18694]. Rows for v0.19.12/13 abbreviate the changelog; some changelog entries cite the main PR rather than the backport. The pending items listed in the next paragraph (KueueViz informer gating pr-17755, owner reference pr-17667/17669, `RayClusterHeadPodReady` backports) **shipped in v0.20.4 / v0.19.11 (2026-10-29)** except that the informer gating is release-0.20 only.
+**Patch cadence in this window.** Release-prep PRs ("Prepare release vX.Y.Z", `area/release`, release-note NONE, `prepare-release-0.19` / `prepare-release-0.20` branches into the release branch, part of the per-release tracking issue such as #17628 / #17622 / #18390) carry no changelog text in the PR; the notes live in `CHANGELOG/CHANGELOG-0.NN.md`, copied to `main` afterwards. Cadence was weekly: 2026-10-29, 2026-11-05, 2026-11-12, with 0.19 and 0.20 cut within minutes of each other[^pr-17965][^pr-17966][^pr-18353][^pr-18354][^pr-18693][^pr-18694]. Rows for v0.19.12/13 abbreviate the changelog; some changelog entries cite the main PR rather than the backport. The items listed in the next paragraph (KueueViz informer gating pr-17755, owner reference pr-17667/17669, `RayClusterHeadPodReady` backports) **shipped in v0.20.4 / v0.19.11 (2026-10-29)** except that the informer gating is release-0.20 only.
 
 **Release automation changes (2026-10-29 to 2026-11-17).**
 - `hack/cherry_pick_pull.sh` skips `NONE`, `N/A`, `NA` and empty release-note blocks when combining several PRs, writing a single `NONE` if nothing is left, so `/sync-release-notes` no longer publishes a stray `NONE` line (pr-18065).
@@ -479,12 +479,12 @@ Further action-required items from the v0.20.0 changelog[^CHANGELOG-CHANGELOG-0.
 - **TrainJob:** Trainer v2.3 is required; v2.2 is API-incompatible (#14504).
 - **Custom integrations:** `ComposableJob.Load` now returns `(*jobframework.LoadResult, error)`; use `jobframework.NewLoadResult(shouldFinalize, found)` (#12849).
 
-## v0.21.0: selected action-required changes
+## v0.21.0: selected upgrade-relevant changes
 
 These changes shipped in v0.21.0 (released 2026-11-30). The full list is in the v0.21.0 changelog[^CHANGELOG-CHANGELOG-0.21.md].
 
 
-- **Logging:** eight scheduler progress messages moved from V(2) to **V(3)**: `Scheduling cycle starts`, `Obtained heads`, `Snapshot taken`, `Nomination done`, `Attempting to schedule workload`, `Workload re-queued`, `Workload processing done`, `Scheduling cycle complete`. Dashboards or log alerts built on them need `-v=3`. Motivation: a Workload waiting for preemption is retried about every 10 ms, and one Workload produced 26,184 of these lines in 35 s[^pr-17227][^pkg-scheduler-scheduler.go]. Unconditional on main. The release branches shipped the same move as opt-in behind the Alpha `LogLevelForSchedulerMainLoop` gate in v0.20.3 / v0.19.10 (#17370 / #17371). Main has no such gate.
+- **Logging:** eight scheduler progress messages moved from V(2) to **V(3)**: `Scheduling cycle starts`, `Obtained heads`, `Snapshot taken`, `Nomination done`, `Attempting to schedule workload`, `Workload re-queued`, `Workload processing done`, `Scheduling cycle complete`. Dashboards or log alerts built on them need `--zap-log-level=3` (Helm: `controllerManager.manager.logLevel: 3`). Motivation: a Workload waiting for preemption is retried about every 10 ms, and one Workload produced 26,184 of these lines in 35 s[^pr-17227][^pkg-scheduler-scheduler.go]. Unconditional on main. The release branches shipped the same move as opt-in behind the Alpha `LogLevelForSchedulerMainLoop` gate in v0.20.3 / v0.19.10 (#17370 / #17371). Main has no such gate.
 - **RayCluster:** the Beta `RayClusterHeadPodReady` gate (on by default) bases `PodsReady` on the head Pod's `HeadPodReady` condition. It **requires KubeRay v1.3.0+**; with an older KubeRay set `RayClusterHeadPodReady=false` (pr-17591; release-note-action-required). See [feature-gates](feature-gates.md).
 - **FairSharing (behaviour change):** the `FairSharingPreemptWithinNominal` claim is evaluated at the preemptor's almostLCA with each target. A ClusterQueue within its own nominal quota no longer preempts across a borrowing parent Cohort (pr-13307). See [fair-sharing](fair-sharing.md).
 - **Kubernetes 1.34 is no longer supported or tested** (pr-17807, above).
@@ -492,7 +492,7 @@ These changes shipped in v0.21.0 (released 2026-11-30). The full list is in the 
 
 ## Cherry-pick mechanics worth knowing
 
-Feature-gate specs generally **cannot** be cherry-picked verbatim. Kueue never sets an emulation version, so the effective version is Kubernetes' `DefaultKubeBinaryVersion`; `featureSpecAtEmulationAndMinCompatVersion` therefore still selects a spec written as `{0.20, Default: true, Beta}` on a release-0.19 build, silently enabling the gate there. A backport that must stay opt-in has to rewrite the spec as `{0.19, Default: false, Alpha}`, On release-0.19, gate *dependencies* move from `main`'s `defaultFeatureGateDependencies` map to `validateFeatureGateDependency` in `pkg/config/validation.go`[^pkg-config-validation.go]. release-0.20 uses the `defaultFeatureGateDependencies` map, as `main` does. ([PR #14804](https://github.com/kubernetes-sigs/kueue/pull/14804))
+Feature-gate specs generally **cannot** be cherry-picked verbatim. Kueue never sets an emulation version, so the effective version is Kubernetes' `DefaultKubeBinaryVersion`; `featureSpecAtEmulationAndMinCompatVersion` therefore still selects a spec written as `{0.20, Default: true, Beta}` on a release-0.19 build, silently enabling the gate there. A backport that must stay opt-in has to rewrite the spec as `{0.19, Default: false, Alpha}`. On release-0.19, gate *dependencies* move from `main`'s `defaultFeatureGateDependencies` map to `validateFeatureGateDependency` in `pkg/config/validation.go`[^pkg-config-validation.go]. release-0.20 uses the `defaultFeatureGateDependencies` map, as `main` does. ([PR #14804](https://github.com/kubernetes-sigs/kueue/pull/14804))
 
 **Go language version on release branches.** `release-0.19` pins `-lang=go1.26` in `go.mod`. Test code on `main` that uses promoted fields in composite literals (for example `&kueue.WorkloadList{Continue: "page2"}` or `&batchv1.Job{Name: ..., UID: ...}`, described in review as a Go 1.27+ language feature) does not compile there. The manual cherry-pick must spell out the embedded struct: `ListMeta: metav1.ListMeta{Continue: ...}`, `ObjectMeta: metav1.ObjectMeta{...}`[^pr-16850] (which hit this on its release-0.19 pick).
 

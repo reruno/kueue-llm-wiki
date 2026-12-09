@@ -83,7 +83,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/core/workload_controller.go
   - id: pr-10666
     resource: https://github.com/kubernetes-sigs/kueue/pull/10666
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:28:41Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
@@ -155,7 +155,7 @@ See [integration-plain-pod](integration-plain-pod.md) and [integration-kubeflow]
 
 ## Interaction with Retry
 
-If the PR cannot be provisioned, the check sets state `Retry`, which evicts and requeues the Workload so it can try a different flavor or wait. The Workload controller evicts a Workload with a `Retry` check also when the Workload is admitted. It skips the eviction only when an eviction is already in progress (`reconcileCheckBasedEviction`, [`workload_controller.go:1292`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/core/workload_controller.go#L1292)).[^pkg-controller-core-workload_controller.go-631b] History: before [PR #10666](https://github.com/kubernetes-sigs/kueue/pull/10666), an early return kept an admitted TAS Workload with a `Retry` check and unhealthy nodes admitted for too long ([issue #10660](https://github.com/kubernetes-sigs/kueue/issues/10660)).[^pr-10666] See the `Retry` state on [admission-check](admission-check.md).
+If the PR cannot be provisioned, the check sets state `Retry`, which evicts and requeues the Workload so it can try a different flavor or wait. The Workload controller evicts a Workload with a `Retry` check also when the Workload is admitted. It skips the eviction when an eviction is already in progress, and for a Parent Workload under Concurrent Admission. A `Rejected` check takes precedence and deactivates the Workload (`reconcileCheckBasedEviction`, [`workload_controller.go:1292`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/core/workload_controller.go#L1292)).[^pkg-controller-core-workload_controller.go-631b] History: before [PR #10666](https://github.com/kubernetes-sigs/kueue/pull/10666), an early return kept an admitted TAS Workload with a `Retry` check and unhealthy nodes admitted for too long ([issue #10660](https://github.com/kubernetes-sigs/kueue/issues/10660)).[^pr-10666] See the `Retry` state on [admission-check](admission-check.md).
 
 ## PodTemplate contents are enforced by Kueue
 

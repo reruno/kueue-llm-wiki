@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Review of the audit changes of 2026-12-09 against kueue@631bb41e4: 14 fixes on 5 pages.
+
+- multikueue: the child-job race is a known limitation on main (issue #19572, PR #20212 proposes a fix), not "unverified"; the preemption-gate paths name `cloneForCreate` exactly; no cherry-pick states.
+- provisioning-request: `reconcileCheckBasedEviction` also skips Parent Workloads, and a `Rejected` check deactivates the Workload.
+- security-authn-authz: `metrics.accessControlMode` shipped in v0.21.0 (release-0.19 and release-0.20 have `DisableMetricsAccessControl`); KueueViz has no authentication by default when installed; issue #17432 was closed as not planned; two footnote targets corrected.
+- review-practices: the PR #10082 examples are marked as review comments.
+- release-process: the v0.21.0 section lists upgrade-relevant changes, not only action-required ones; the log level flag is `--zap-log-level=3`; two wording fixes.
+- deployment, metrics, security-denial-of-service: link anchors follow the renamed heading.
+
 ### Audit of release-process.md against kueue@631bb41e4: 72 claims checked, 9 fixed.
 
 - Fixed (wrong): the `release-utils.yml` `authorize` job filters on the issue title (`Release v` / `📦 Release v`), not on the `area/release` label.

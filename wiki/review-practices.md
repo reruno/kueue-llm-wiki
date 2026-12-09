@@ -120,7 +120,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18712
   - id: pr-18799
     resource: https://github.com/kubernetes-sigs/kueue/pull/18799
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:51:17Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
@@ -252,7 +252,7 @@ The lifecycle of a gate is on [Feature Gates](feature-gates.md) and [Code Qualit
 
 ## Correctness and consistency
 
-- Before you change the scheduler or the cache, list the invariants that the change can break. Examples are sticky Workloads, the prevention of preemption loops, and cache coherency under churn[^pr-7392][^pr-10082][^pr-8484]. See [Code Quality: Scheduler/cache performance and correctness](code-quality.md#6-schedulercache-performance-and-correctness).
+- Before you change the scheduler or the cache, list the invariants that the change can break. Examples are sticky Workloads, the prevention of preemption loops, and cache coherency under churn (the last from a review comment on PR #10082)[^pr-7392][^pr-10082][^pr-8484]. See [Code Quality: Scheduler/cache performance and correctness](code-quality.md#6-schedulercache-performance-and-correctness).
 - If code checks one member of a family of annotations, examine the other members too. For TAS, a check for `podset-slice-required-topology` must also cover `podset-slice-required-topology-constraints`[^pr-10282].
 - Keep code that existing cluster objects need for two releases. Add a `TODO` with the target version and an issue for the removal[^pr-8530].
 - If a change moves which object owns a Workload, test the upgrade on a real cluster with an existing job[^pr-8341].
@@ -276,7 +276,7 @@ The full rules are on [Testing](testing.md) and in the community guide for writi
 - If the behaviour shows through a command or a controller, add a row to the integration table, not only to a unit test[^pr-17708].
 - Test what users can see. A new metric needs a test that it is exposed on `/metrics`, not only that it is incremented[^pr-16743][^pr-10323].
 - If a test depends on time or order, run it in a loop on your computer before the merge, for example 50 times[^pr-9619].
-- If reasoning cannot explain a regression, do an experiment. For example, change one batching delay in the integration tests and compare the results[^pr-10082].
+- If reasoning cannot explain a regression, do an experiment. For example, change one batching delay in the integration tests and compare the results (review comment on PR #10082)[^pr-10082].
 
 ## Performance
 
