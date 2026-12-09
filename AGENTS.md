@@ -56,7 +56,21 @@ wiki/                  The OKF bundle.
 
 `collect_gh.py` needs a GitHub token: `GITHUB_TOKEN`, `.env`, or `gh auth token`.
 
-The JSON cache in `.cache/` is not in git. A fresh clone does not need it for `sync`, because `raw/github/.../.sync-state.json` records the state of each item. The cache is necessary only to render all files again (`render`). `seed` downloads the newest GitHub release with a `cache-` tag from `CACHE_RELEASE_REPO` (default `reruno/kueue-llm-wiki`). It first compares the small manifest with the local cache, and downloads the tar file only if the release has newer items. Do not run `scripts/publish_cache.sh` unless a person tells you to: it makes a public release.
+The JSON cache in `.cache/` is not in git. A fresh clone does not need it for `sync`, because `raw/github/.../.sync-state.json` records the state of each item. The cache is necessary only to render all files again (`render`).
+
+`sync` and `backfill` run `seed` first, so nobody has to run it by hand. `seed` finds the newest GitHub release with a `cache-` tag in `CACHE_RELEASE_REPO` (default `reruno/kueue-llm-wiki`). If `.cache/github/<repo>/.seeded-release` already names that release, it stops after one API call. Else it compares the small manifest with the local cache, and downloads the tar file only if the release has newer items. If the seed fails, the sync continues and fetches from GitHub.
+
+Do not run `scripts/publish_cache.sh` unless a person tells you to: it makes a public release.
+
+### When an item is updated
+
+The sync never stops to watch an issue or a PR, also after it is closed or merged. Each sync fetches an item in full again when one of these is true:
+
+1. Its `updatedAt` changed. GitHub changes it for each new comment, comment edit, review, inline comment, label, assignment, review request, title change, close, reopen, merge, force-push and draft change.
+2. It is an open PR. GitHub does not change `updatedAt` for CI results or thread resolutions, so the sync fetches each open PR on each run.
+3. New text in a fetched item mentions it. GitHub does not change `updatedAt` for a "referenced in" event.
+
+Two changes on closed PRs can stay stale until the next activity on that PR: some edits of inline review comments, and thread resolutions. The docstring of `scripts/collect_gh.py` gives the measurements.
 
 ## The raw GitHub data
 

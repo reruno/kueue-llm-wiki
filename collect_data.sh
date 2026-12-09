@@ -2,6 +2,10 @@
 # Data collection for kueue-llm-wiki.
 #
 # 1. scripts/collect_gh.py syncs the GitHub issues and PRs into raw/github/.
+#    It first checks for a new cache release and takes the newer items from
+#    it (one API call when there is nothing new). Then it fetches the items
+#    that changed after the last sync, all open PRs, and the items that new
+#    text mentions. See the docstring of scripts/collect_gh.py for details.
 # 2. The raw/kueue submodule moves to the latest Kueue main.
 # 3. scripts/collect_cve.py gets the ecosystem CVEs into raw/cve/.
 # 4. The script commits the changes in raw/ with the prefix [data-collection].

@@ -14,16 +14,19 @@ needs only `render`. It needs no new download.
 
 Commands:
 
-  sync      Default. Lists the items that changed after the last sync (REST,
-            filtered by `since`, skips items the state has), adds all open
-            PRs (resolving a review thread does not always change the PR
-            `updatedAt`), fetches them and renders them.
+  sync      Default. Runs `seed`. Lists the items that changed after the
+            last sync (REST, filtered by `since`; it skips the items that
+            the state has at the same time). Adds all open PRs, and the
+            items that new text mentions (see "What changes updatedAt"
+            below). Fetches them and renders them.
   backfill  Fetches each known item that has no cache file of the current
             schema. You can stop it and start it again; it continues.
   render    Renders all Markdown files from the cache. Uses no network.
   seed      Downloads the latest cache release (see `pack`) and takes from it
             only the items that the local cache does not have, or has in an
-            older version. `backfill` runs it first. Set SEED=false to skip.
+            older version. `sync` and `backfill` run it first, so you do not
+            need to run it by hand. It costs one API call when there is no
+            new release. Set SEED=false to skip it.
   pack      Writes the cache as a release asset (a tar file and a manifest)
             into .cache/github/release/. scripts/publish_cache.sh uploads it.
 
@@ -39,7 +42,24 @@ Environment:
   REFRESH_OPEN               "false" stops the refresh of open PRs.
   CACHE_RELEASE_REPO         The repo with the cache releases.
                              Default: reruno/kueue-llm-wiki.
-  SEED                       "false" stops `backfill` from running `seed`.
+  SEED                       "false" stops `sync` and `backfill` from running `seed`.
+
+What changes updatedAt (measured on 8,948 items on 2026-12-09):
+
+  GitHub changes the `updatedAt` of an issue or PR for each new comment,
+  comment edit, review, inline review comment, label, assignment, review
+  request, title change, close, reopen, merge, force-push and draft change.
+  The listing finds these items. The script never stops to watch an item,
+  also when the item is closed or merged.
+
+  GitHub does NOT change `updatedAt` for:
+  - CI results (35% of the checks finished after the PR `updatedAt`).
+  - A mention from another issue or PR (27% of "referenced in" events).
+  - Some edits of inline review comments (10 of 3,808).
+  - Resolving a review thread (not measurable: the API gives no time).
+  Thus `sync` fetches all open PRs on each run, and the items that new text
+  mentions. Inline-comment edits and thread resolutions on closed PRs
+  appear at the next activity on that PR.
 
 Example:
 
@@ -552,8 +572,36 @@ def list_open_prs(repo: str) -> list[int]:
 OVERLAP_SECONDS = 600
 
 
+def new_references(store: Store, numbers: list[int], since: str) -> set[int]:
+    """Return the item numbers that new text in these items mentions.
+
+    A mention makes a "referenced in" event on the mentioned item, but GitHub
+    does not change the `updatedAt` of the mentioned item. Thus the sync
+    fetches the mentioned items too. Only text created or edited after
+    `since` counts, so old mentions do not cost a fetch on each run.
+    """
+    owner, name = store.repo.split("/", 1)
+    ref = re.compile(rf"(?:(?<![\w/&])#|github\.com/{owner}/{name}/(?:issues|pull)/)(\d+)\b")
+    keys = store.known_numbers()
+    found: set[int] = set()
+    for n in numbers:
+        doc = store.load(keys.get(n, "")) if n in keys else None
+        if not doc:
+            continue
+        item = doc["item"]
+        texts = [item] + (item.get("comments") or {}).get("nodes", []) + (item.get("reviews") or {}).get("nodes", [])
+        for t in (item.get("reviewThreads") or {}).get("nodes", []):
+            texts += t["comments"]["nodes"]
+        for t in texts:
+            if max(t.get("createdAt") or "", t.get("lastEditedAt") or "") >= since:
+                found |= {int(m) for m in ref.findall(t.get("body") or "")}
+    return found - set(numbers)
+
+
 def cmd_sync(store: Store) -> int:
     run_started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - OVERLAP_SECONDS))
+    if SEED:
+        seed(store)
     log(f"Listing items updated since {store.high_water or 'the start'}…")
     changed_numbers, complete = list_changed(store)
     numbers = list(dict.fromkeys(changed_numbers))
@@ -561,6 +609,14 @@ def cmd_sync(store: Store) -> int:
         numbers = list(dict.fromkeys(numbers + list_open_prs(store.repo)))
     log(f"{len(changed_numbers)} changed items, {len(numbers)} to fetch (with open PRs).")
     fetched, changed, failed = fetch_all(store, numbers)
+    if store.high_water:
+        known = store.known_numbers()
+        refs = sorted(n for n in new_references(store, numbers, store.high_water)
+                      if not store.items.get(known.get(n, ""), {}).get("missing"))
+        if refs:
+            log(f"{len(refs)} items have new mentions from other items; fetching them.")
+            more = fetch_all(store, refs)
+            fetched, changed, failed = fetched + more[0], changed + more[1], failed + more[2]
     if complete and not failed:
         store.high_water = run_started
         store.save()
@@ -627,39 +683,61 @@ def latest_cache_release(slug: str) -> dict | None:
 
 
 def seed(store: Store) -> int:
-    """Fill the cache from the latest cache release. Returns the files added.
+    """Fill the cache from the newest cache release. Returns the files added.
 
-    The script first downloads the small manifest and compares it with the
-    local cache. It downloads the tar file only if the release has items that
-    the local cache does not have, or has in an older version.
+    `sync` and `backfill` call this function first, so that a person never
+    has to run it by hand. It is cheap when there is nothing new:
+
+    1. One API call finds the newest release with a "cache-" tag.
+    2. If the file .cache/github/<repo>/.seeded-release already names that
+       release, the function stops.
+    3. Else it downloads the small manifest and compares it with the local
+       cache. It downloads the tar file only if the release has items that
+       the local cache does not have, or has in an older version.
+
+    A failure here never stops a sync: the sync then fetches from GitHub.
     """
     slug = store.cache.name
-    manifest_name, tar_name = asset_names(slug)
+    marker = store.cache / ".seeded-release"
     try:
         release = latest_cache_release(slug)
-    except Exception as e:  # A seed is optional; fetching still works.
-        log(f"Seed: cannot list the releases of {CACHE_RELEASE_REPO}: {str(e)[:120]}")
+        if not release:
+            log(f"Seed: {CACHE_RELEASE_REPO} has no cache release for {store.repo}.")
+            return 0
+        tag = release["tag_name"]
+        if marker.exists() and marker.read_text().strip() == tag:
+            log(f"Seed: the cache already includes {tag}.")
+            return 0
+        added = apply_release(store, release)
+        marker.write_text(tag + "\n")
+        return added
+    except Exception as e:  # The seed is optional; fetching still works.
+        log(f"Seed: skipped ({type(e).__name__}: {str(e)[:120]}).")
         return 0
-    if not release:
-        log(f"Seed: {CACHE_RELEASE_REPO} has no cache release for {store.repo}.")
-        return 0
+
+
+def apply_release(store: Store, release: dict) -> int:
+    """Take the newer items of one cache release into the local cache."""
+    slug = store.cache.name
+    manifest_name, tar_name = asset_names(slug)
+    tag = release["tag_name"]
     assets = {a["name"]: a for a in release["assets"]}
     manifest = json.loads(download(assets[manifest_name]["browser_download_url"]))
     if manifest.get("schema") != SCHEMA:
-        log(f"Seed: {release['tag_name']} has schema {manifest.get('schema')}, not {SCHEMA}. Skipped.")
+        log(f"Seed: {tag} has schema {manifest.get('schema')}, not {SCHEMA}. Skipped.")
         return 0
     local = store.versions()
     wanted = {key for key, updated in manifest["items"].items()
               if local.get(key, (None, ""))[0] != SCHEMA or local[key][1] < updated}
     if not wanted:
-        log(f"Seed: the local cache already has all items of {release['tag_name']}.")
+        log(f"Seed: the local cache already has all items of {tag}.")
         return 0
     size = assets[tar_name]["size"] / 1e6
-    log(f"Seed: downloading {release['tag_name']} ({size:.0f} MB) for {len(wanted)} items…")
+    log(f"Seed: downloading {tag} ({size:.0f} MB) for {len(wanted)} items…")
     part = CACHE_ROOT / f".{tar_name}.part"
+    added = 0
     try:
         download(assets[tar_name]["browser_download_url"], part)
-        added = 0
         with tarfile.open(part) as tar:
             for member in tar:
                 m = re.fullmatch(rf"{re.escape(slug)}/((?:issue|pr)-\d+)\.json\.gz", member.name)
@@ -668,7 +746,7 @@ def seed(store: Store) -> int:
                     added += 1
     finally:
         part.unlink(missing_ok=True)
-    log(f"Seed: added {added} items to the cache.")
+    log(f"Seed: added {added} items from {tag} to the cache.")
     return added
 
 

@@ -63,7 +63,7 @@ python3 scripts/lint_wiki.py           # check the format
 A fresh clone does not need to fetch all issues and PRs: `collect_data.sh` fetches only the items that changed after the last committed sync. If you change `scripts/render_gh.py` and want to render all items again, get the JSON cache first:
 
 ```sh
-python3 scripts/collect_gh.py seed     # download the latest cache release
+python3 scripts/collect_gh.py seed     # download the latest cache release (sync also does this)
 python3 scripts/collect_gh.py render   # render all items from the cache
 ```
 
