@@ -1375,3 +1375,20 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - Test, CI, lint and cleanup: issue-15333, 20363, 20559, 20569, 20661, 20662, 20581, 20641, 20655, 20664, 20636 (tracking or flake); pr-20560, 20562, 20563, 20565-20568, 20570-20572, 20574, 20577-20579, 20583, 20584, 20587, 20590, 20593-20598, 20600, 20603, 20606, 20610-20613, 20617-20620, 20637, 20638, 20642-20650, 20652, 20654, 20656-20658, 20672, 20674, 20684, 20688-20691, 20693-20696, 20698. Release note NONE or administrative.
 - Ownership self-nominations and docs: pr-20602, 20604, 20605, 20607, 20609, 20615, 20616, 20621, 20622, 20630, 20631, 20633, 20676-20683 (`[website]` MultiKueue worker-side preemption docs, pr-20618, 20630/20631/20633, add no behaviour).
 - **Open or unmerged, not recorded as shipped**: issue-20626 / pr-20627 (held default LocalQueue treated as missing), issue-20663 / pr-20670 (MultiKueue v0.21.0 upgrade deletes running remote workloads because `spec.waitForPodsReady` differs; a gotcha until merged), issue-20667 / pr-20668 (flavor assignment stops at a PodSet whose requests are all skipped), pr-20371, pr-20628, pr-20634, pr-20666, pr-20669, pr-20673, pr-20675, pr-20692, pr-20700 (open); pr-20665 (MultiKueue watcher leak, closed unmerged), pr-20671 and pr-20697 (closed unmerged).
+
+## 2026-12-09 — Ingest of data-collection 816e4e50d117e115dbf7f9e581c47afbc7eac2a3: 2 pages updated
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 816e4e50d117e115dbf7f9e581c47afbc7eac2a3
+- **Method**: descriptions, release notes and metadata read for every file; diffs are not in the raw files.
+- **Source files analysed**: raw/github/kubernetes-sigs__kueue/issue-20353, 20702, 20703, 20705, 20718, 20719, 20722, 20725, 20726, 20730; pr-20496, 20701, 20704, 20706, 20707, 20708, 20709, 20710, 20711, 20712, 20713, 20714, 20715, 20716, 20717, 20720, 20721, 20723, 20724, 20727, 20728, 20729, 20731, 20732, 20733.
+
+**Pages updated (no new pages created)**
+- `admission-fair-sharing.md`: new section on the removed sampling-interval bypass for a LocalQueue with a pending entry penalty (pr-20723, pr-20724 pick #19911); corrected the earlier "branches lack #19911" sentence.
+- `topology-aware-scheduling.md`: reservation-index backports to 0.21 / 0.20 (pr-20708, pr-20717; pr-20707 closed unmerged); new section on indexing bound TAS Pods directly by Workload with benchmarks and the remaining open scan cost (pr-20716, issue-20705).
+- `index.md`: one-line descriptions refreshed for the two pages.
+
+**Excluded**
+- Open or unmerged, not recorded as shipped: issue-20353 (SchedulingEquivalenceHashing ignores relative `timeConstraints`), issue-20703 / pr-20704 (Ray/Spark webhooks ignore `managedJobsNamespaceSelector`), issue-20719 (`managedResources` vs DRA logical resources), issue-20722, issue-20725, issue-20726 / pr-20728 (WAS observability), issue-20730 (no requeue on `preemption-config-name` change), pr-20727 (ConcurrentAdmission PodsReady timeout), pr-20701 (KEP), pr-20496 (closed unmerged cleanup).
+- Test, CI, website and flake fixes: issue-20702, issue-20718, pr-20706, 20709, 20710, 20711, 20712, 20713, 20715, 20720, 20721, 20732, 20733.
+- Ownership changes: pr-20714, pr-20729, pr-20731.

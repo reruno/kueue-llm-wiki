@@ -32,7 +32,7 @@
 - [[queueing-strategy]] — StrictFIFO vs BestEffortFIFO and priority-within-queue behavior.
 - [[preemption]] — Within-ClusterQueue, reclaim-within-cohort, and preemption-while-borrowing; a target deleted mid-eviction counts as preempted.
 - [[fair-sharing]] — DRF-style sharing of unused quota across a cohort; preemption strategies, final-target verification, partial-borrowing loop fix, weighted-share edge cases, equal-share Cohort tie-break.
-- [[admission-fair-sharing]] — **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix; usage sampling continues while the ClusterQueue is inactive; sampling continues while a LocalQueue is held.
+- [[admission-fair-sharing]] — **[Beta]** Admission-time ordering by historical usage; fairness without preemption; per-ClusterQueue candidate sorting fix; usage sampling continues while the ClusterQueue is inactive; sampling continues while a LocalQueue is held; a pending entry penalty no longer bypasses the sampling interval.
 - [[borrowing-and-lending]] — Borrowing limits, lending limits, and how cohorts redistribute idle capacity.
 - [[workload-priority]] — PriorityClass vs WorkloadPriorityClass, priority-sorting within cohort; `JobsWatchWorkloadPriorityClasses` reconciles jobs when their class is created.
 - [[preemption-cost]] — **[Alpha]** External controllers dynamically boost a workload's effective priority via annotation; `kueue-priority-booster` rejects negative `negativeBoost`.
@@ -47,7 +47,7 @@
 
 ## Advanced scheduling
 
-- [[topology-aware-scheduling]] — Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash. Elastic from-zero leader panic fixed; non-TAS Pod resource drop requeues; shallow PodSet template copy; bound Pods on recovered nodes, snapshot-stable reservation index, elastic ungater fix.
+- [[topology-aware-scheduling]] — Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash. Elastic from-zero leader panic fixed; non-TAS Pod resource drop requeues; shallow PodSet template copy; bound Pods on recovered nodes, snapshot-stable reservation index (backported to 0.21/0.20), bound Pods indexed directly by Workload, elastic ungater fix.
 - [[multikueue]] — Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue, no nomination while evicting, `managedBy` defaulted for jobs created in a held LocalQueue, open churn/shared-Job gaps. Terminal RayJob status through replaced slices; deferred cleanup when a shared-worker cluster entry disconnects. `Active` condition updates when a ClusterProfile is deleted.
 - [[multikueue-orchestrated-preemption]] — **[Beta]** Serialize preemption across MultiKueue worker clusters to avoid unnecessary disruptions; a missing gate state means closed.
 - [[dra]] — **[Beta]** Quota management for DRA-based devices (docs corrections: constraints/config/adminAccess accepted, path separation) (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21; device-feasibility preemption release, per-resource extended-resource decisions; recreated ResourceClaimTemplate requeues pending Workloads.

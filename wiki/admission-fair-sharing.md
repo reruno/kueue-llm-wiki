@@ -2,7 +2,7 @@
 
 **Summary**: Admission fair sharing orders workloads at admission time based on each LocalQueue's or ClusterQueue's historical resource consumption, ensuring teams that have used less get priority for new admissions — without requiring preemption.
 
-**Sources**: pr-19991.md, `raw/kueue/keps/4136-admission-fair-sharing/README.md`, `raw/kueue/keps/4136-admission-fair-sharing/kep.yaml`, pr-15000.md, pr-16034.md, pr-16241.md, issue-15221.md, issue-13602.md, pr-12786.md, pr-13844.md, pr-13621.md, pr-13481.md, pr-13433.md, pr-12946.md, raw/kueue/pkg/util/admissionfairsharing/admission_fair_sharing.go, raw/kueue/pkg/util/resource/resource.go, pr-18838.md, pr-19665.md, issue-18837.md; 2026-12-09 batch: pr-20659.md, pr-20660.md
+**Sources**: pr-19991.md, `raw/kueue/keps/4136-admission-fair-sharing/README.md`, `raw/kueue/keps/4136-admission-fair-sharing/kep.yaml`, pr-15000.md, pr-16034.md, pr-16241.md, issue-15221.md, issue-13602.md, pr-12786.md, pr-13844.md, pr-13621.md, pr-13481.md, pr-13433.md, pr-12946.md, raw/kueue/pkg/util/admissionfairsharing/admission_fair_sharing.go, raw/kueue/pkg/util/resource/resource.go, pr-18838.md, pr-19665.md, issue-18837.md; 2026-12-09 batch: pr-20659.md, pr-20660.md; 2026-12-09 batch 2: pr-20723.md, pr-20724.md
 
 **Last updated**: 2026-12-09
 
@@ -138,7 +138,11 @@ A LocalQueue whose ClusterQueue was inactive (for example `stopPolicy: Hold`) st
 
 ## Sampling continues while a LocalQueue itself is stopped (pr-19267 picks pr-20659 / pr-20660)
 
-The earlier fix covered an inactive ClusterQueue. A LocalQueue with `stopPolicy` `Hold` or `HoldAndDrain` also stopped sampling its consumed usage, so a Workload that finished or was evicted during the stop was undercounted after resume. Sampling now continues, and while the queue is stopped its running Workloads are ranked as preemption victims by the usage sampled so far, not the value frozen at stop. On release-0.21 and release-0.20, `reconcileAfsUsage` takes a flag: a stopped LocalQueue always waits for the sampling interval because it writes status on every sample. An active LocalQueue with a pending entry penalty still skips the interval there, since those branches lack #19911. The ledger field is `UsageLedgerEntry.Resources` on those branches (source: pr-20659.md, pr-20660.md).
+The earlier fix covered an inactive ClusterQueue. A LocalQueue with `stopPolicy` `Hold` or `HoldAndDrain` also stopped sampling its consumed usage, so a Workload that finished or was evicted during the stop was undercounted after resume. Sampling now continues, and while the queue is stopped its running Workloads are ranked as preemption victims by the usage sampled so far, not the value frozen at stop. On release-0.21 and release-0.20, `reconcileAfsUsage` takes a flag: a stopped LocalQueue always waits for the sampling interval because it writes status on every sample. An active LocalQueue with a pending entry penalty skipped the interval there until #19911 was picked (see the next section). The ledger field is `UsageLedgerEntry.Resources` on those branches (source: pr-20659.md, pr-20660.md).
+
+## A pending entry penalty no longer bypasses the sampling interval (pr-19911 picks pr-20723 / pr-20724)
+
+A LocalQueue with a pending AFS entry penalty used to skip `usageSamplingInterval`. Each LocalQueue status write then triggered another immediate reconcile, so the status was rewritten in a tight loop while the penalty stayed pending, notably while the ClusterQueue was inactive. The bypass and the `penaltySkipsInterval` parameter of `reconcileAfsUsage(ctx, lq, penaltySkipsInterval)` are removed, so every LocalQueue samples once per interval. Consequence: the LocalQueue AFS status can lag by up to one interval while a penalty is pending. Fixed on main, release-0.21 (pr-20723, manual pick after a conflict) and release-0.20 (pr-20724); it also contributed to the DRA AFS ordering flake (issue-20702 / issue-20718, test-only fix pr-20713). Release-branch tests use the ledger names `Resources` / `initialConsumedResources` / `wantConsumedResources` instead of `Usage` / `initialLedgerEntry` / `wantLedgerEntry` (source: pr-20723.md, pr-20724.md).
 
 ## Related pages
 
