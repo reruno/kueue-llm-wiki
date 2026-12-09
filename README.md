@@ -3,7 +3,7 @@
 A knowledge base about [Kueue](https://github.com/kubernetes-sigs/kueue), the Kubernetes-native job queueing system. AI agents write the wiki from the GitHub history and the source code of Kueue. People and agents use it to learn how Kueue works and why it works that way.
 
 > [!NOTE]
-> This is a community project. It is not an official project of Kubernetes, SIG Scheduling or Kueue. AI agents write most pages. Each page shows its sources, who wrote it, and whether a person checked it. Examine the sources before you depend on a fact.
+> This is a community project. It is not an official project of Kubernetes, SIG Scheduling or Kueue. AI agents write most pages, so expect errors. Each page shows its sources, who wrote it, and the Kueue commit that an audit checked it against. [`STATUS.md`](STATUS.md) lists the facts that disagree with the current code. Examine the sources before you depend on a fact.
 
 ## What is in the wiki
 
@@ -26,7 +26,19 @@ NVD CVEs ──────────┘
    - The Kueue repository is a submodule in `raw/kueue`.
    - `scripts/collect_cve.py` gets the CVEs of related projects from NVD.
 2. `gen_wiki.sh` gives the new raw files to an AI agent. The agent updates the pages in `wiki/`, and the script commits them as `[wiki-update]`. The script works with Claude Code, Codex, OpenCode, or any command that reads a prompt on stdin.
-3. `scripts/lint_wiki.py` checks the format of the wiki.
+3. `scripts/lint_wiki.py` checks the format, and compares the pages with the current Kueue code. It writes the result to [`STATUS.md`](STATUS.md).
+4. `audit_wiki.sh` gives the pages that need it most to an AI agent. The agent checks each claim against the code, fixes the wrong ones, and commits the page as `[wiki-audit]`.
+
+## How the wiki handles errors
+
+The wiki documents what the Kueue code on main does. The code is the truth: if a KEP or a PR description says something different, the wiki writes what the code does, and notes the difference.
+
+AI agents make mistakes, and the code changes every day. So the wiki expects errors and finds them in four ways:
+
+- **Sources.** Each fact has a footnote. Code links use a fixed commit, so you can see what the writer read.
+- **Fact checks.** After each data collection, `lint_wiki.py` compares the pages with the code: code links and the functions that they name, file paths, labels, metrics, feature gates, and PR states. It also counts the Kueue commits that changed the code of each page after the last audit.
+- **Audit.** An agent checks the pages with the most problems against the code, and sets `x-code-commit` on each page that it checked.
+- **Errata.** People and agents report each wrong fact with proof from the code, in an [errata issue](https://github.com/reruno/kueue-llm-wiki/issues/new?template=errata.md). The maintainer reviews the reports, and the audit fixes those pages first.
 
 ## Format: Open Knowledge Format
 
@@ -36,6 +48,7 @@ NVD CVEs ──────────┘
 - `sources` lists the GitHub URLs of the facts. Footnotes in the text point to these entries.
 - `generated` tells which agent changed the page last, and when.
 - `verified` tells which person checked the page, and when.
+- `x-code-commit` tells which Kueue commit an audit checked the full page against.
 
 Tools that read OKF can use the wiki directly. Any Markdown viewer can show it, also GitHub and Obsidian.
 
@@ -50,7 +63,9 @@ Tools that read OKF can use the wiki directly. Any Markdown viewer can show it, 
   Before you review, fix, design or explain Kueue code, read the page for that
   area in `<path>/kueue-llm-wiki/wiki/` (start at `index.md`). Do not only grep
   the wiki. Use the page for the "why", the history and the code map, then check
-  the facts that matter in the code.
+  the facts that matter in the code. If the page and the code disagree, the code
+  is correct: say so, and report the error as an errata issue on
+  reruno/kueue-llm-wiki (see "Errata" in its AGENTS.md).
   ```
 
 ## Update the wiki yourself
@@ -65,7 +80,8 @@ gh auth login                          # or: echo 'GITHUB_TOKEN=...' > .env
 ./collect_data.sh                      # collect and commit new data
 ./gen_wiki.sh                          # update the wiki with Claude Code
 ./gen_wiki.sh --agent codex            # or with another agent
-python3 scripts/lint_wiki.py           # check the format
+python3 scripts/lint_wiki.py           # check the format and the facts
+./audit_wiki.sh                        # an agent checks 3 pages against the code
 ```
 
 A fresh clone does not need to fetch all issues and PRs: `collect_data.sh` fetches only the items that changed after the last committed sync. If you change `scripts/render_gh.py` and want to render all items again, get the JSON cache first:
@@ -79,7 +95,7 @@ Without the cache release, `python3 scripts/collect_gh.py backfill` fetches all 
 
 ## Help with the wiki
 
-- If a page is wrong, open an issue or a PR with the correct fact and its source.
+- If a page is wrong, open an [errata issue](https://github.com/reruno/kueue-llm-wiki/issues/new?template=errata.md): one issue for each wrong fact, with the exact quote, the proof from the code, and the correct text. You can also send a PR that fixes the page.
 - If you checked a page against its sources, add a `verified` entry with your GitHub login, for example `verified: { by: "human:<login>", at: "2026-12-10T09:00:00Z" }`.
 - Write in [ASD-STE100 Simplified Technical English](AGENTS.md#writing-style).
 

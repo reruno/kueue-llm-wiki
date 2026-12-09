@@ -15,9 +15,18 @@ The wiki has two readers:
 
 Write for these readers: precise, clear and about the implementation. Give concrete details (field names, controller names, reconcile logic, edge cases, error conditions). Do not give summaries that a reader can get from a README.
 
+## The code is the truth
+
+The wiki documents what the code on Kueue main does. The code is in `raw/kueue`.
+
+- Before you write a behaviour as a fact, find it in `raw/kueue` and cite the code at the commit of `raw/kueue` (`git -C raw/kueue rev-parse HEAD`).
+- A PR description, a KEP, an issue or a review comment tells what a person intended. If it disagrees with the code, write what the code does. Add a short note that the source says something different, with links to both.
+- If the code and the source agree, cite both.
+- If you cannot find a behaviour in the code, do not write it as a fact. Mark it as "not confirmed in the code".
+
 ## Include
 
-- Merged and shipped behaviour only.
+- Behaviour that is in the code on main. Give the feature gate and its stage (Alpha, Beta, GA) when a gate controls the behaviour.
 - Bug fixes that show a constraint or an invariant that is not obvious, also when the fix is small.
 - API fields with their meaning, their defaults and how they interact.
 - What each controller and reconciler does, and the order of its operations.
@@ -27,8 +36,7 @@ Write for these readers: precise, clear and about the implementation. Give concr
 
 ## Exclude
 
-- Proposals, KEPs, design documents, draft PRs, open issues and planned work.
-- Alpha or experimental features that are not in a stable release.
+- Proposals, KEPs, design documents, draft PRs, open issues and planned work, as facts. You can name them as open work, with the label "not merged" or "not implemented".
 - Administrative content (CI fixes, test infrastructure, release bookkeeping).
 - Content that the wiki already has, unless it adds new detail.
 
@@ -38,9 +46,11 @@ Write for these readers: precise, clear and about the implementation. Give concr
 2. Find what is new or what makes a wiki page more correct.
 3. Create or update pages in `wiki/`. Add depth to existing pages before you create thin new pages.
    - For each changed page, set `generated: { by: kueue-llm-wiki/{{AGENT}}, at: "{{NOW}}" }`.
+   - Do not change `x-code-commit`. Only the audit sets it, after it checks the full page against the code.
+   - If you find a fact on a page that the code contradicts, correct it. If the fix is not in your scope, write an errata report in `errata/` (see "Errata" in `AGENTS.md`).
    - Use GitHub URLs in `sources`, for example `https://github.com/kubernetes-sigs/kueue/pull/<n>`. For a fact from one comment, use the comment permalink from the raw file.
 4. Add new pages to `wiki/index.md`. Add new terms to `wiki/glossary.md`.
 5. Add ONE entry at the top of `wiki/log.md`, under the `## {{DATE}}` heading (make the heading if it is not there). Give the data-collection commit {{COMMIT}}, the source files that you used, and one line for each page that you created or changed.
-6. Run `python3 scripts/lint_wiki.py` and correct all errors.
+6. Run `python3 scripts/lint_wiki.py --no-facts` and correct all errors.
 
-Write only in `wiki/`. Never change `raw/`. Do not create pages for small changes. Write new text in ASD-STE100 Simplified Technical English, as `AGENTS.md` says.
+Write only in `wiki/` and `errata/`. Never change `raw/`. Do not create pages for small changes. Write new text in ASD-STE100 Simplified Technical English, as `AGENTS.md` says.

@@ -21,14 +21,19 @@ AGENTS.md              This file.
 README.md              The project description for people.
 collect_data.sh        Step 1: copies the sources into raw/ and commits them.
 gen_wiki.sh            Step 2: an agent updates wiki/ from the new raw files.
+audit_wiki.sh          Step 3: an agent checks pages against the code and fixes them.
+errata/                Gitignored. The local errata reports of the maintainer.
+.github/ISSUE_TEMPLATE/errata.md   The template of an errata report.
+STATUS.md              The status report of lint_wiki.py: fact findings and stale pages.
 scripts/
   collect_gh.py        Fetches GitHub issues and PRs (GraphQL) into .cache/ and renders raw/github/.
   render_gh.py         Renders one issue or PR as Markdown.
   collect_cve.py       Fetches CVEs from NVD into raw/cve/.
-  lint_wiki.py         Checks the wiki against the format rules below.
+  lint_wiki.py         Checks the format, compares the pages with the code, writes STATUS.md.
+  agent.sh             The agent runner that gen_wiki.sh and audit_wiki.sh share.
   okf_migrate.py       Converts pages in the old pre-OKF format.
   publish_cache.sh     Publishes the JSON cache as a GitHub release (by hand only).
-  prompts/             Prompts that gen_wiki.sh gives to the agent.
+  prompts/             Prompts that gen_wiki.sh and audit_wiki.sh give to the agent.
 raw/                   Source material. Scripts write it. Never edit it by hand.
   github/{issue,pr}-<n>.md
   github/.sync-state.json   The sync state of each item.
@@ -50,7 +55,12 @@ wiki/                  The OKF bundle.
 | Collect new data and commit it | `./collect_data.sh` |
 | Collect, do not commit | `./collect_data.sh --no-commit` |
 | Update the wiki with an agent | `./gen_wiki.sh` (`--agent claude\|codex\|opencode\|custom`) |
-| Check the wiki format | `python3 scripts/lint_wiki.py` |
+| Check the format and the facts | `python3 scripts/lint_wiki.py` |
+| Check only the format | `python3 scripts/lint_wiki.py --no-facts` |
+| Write the status report | `python3 scripts/lint_wiki.py --report STATUS.md` |
+| Show the pages that need an audit most | `python3 scripts/lint_wiki.py --queue 10` |
+| Audit the first 3 pages of the queue with an agent | `./audit_wiki.sh` (`--pages <n>`, or page paths) |
+| Measure errors, change nothing | `./audit_wiki.sh --check-only <dir> <page> ...` |
 | Render raw/github again from the cache (no network) | `python3 scripts/collect_gh.py render` |
 | Get the cache from the latest cache release | `python3 scripts/collect_gh.py seed` |
 | Fetch items that the cache does not have (runs `seed` first) | `python3 scripts/collect_gh.py backfill` |
@@ -128,6 +138,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/<commit>/pkg/scheduler/preemption/preemption.go
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T10:00:00Z" }
 verified: { by: "human:<github-login>", at: "2026-12-10T09:00:00Z" }
+x-code-commit: "<commit>"
 ---
 
 # Preemption
@@ -151,12 +162,47 @@ Rules:
 4. Cite each fact with a footnote `[^id]`. Each id must have an entry in `sources`. In the footnote text, give a Markdown link, so that a reader on GitHub can click it.
 5. Source ids: `pr-<n>`, `issue-<n>`, `CVE-<id>`, or a code path with `/` changed to `-`. Link code at a fixed commit (`blob/<commit>/<path>`), not at `main`.
 6. When you change the content of a page, set `generated` to your agent name and the current UTC time (`YYYY-MM-DDTHH:MM:SSZ`). Do not change `verified`. Only a person adds a `verified` entry, after the person checks the page. A `verified` entry that is older than `generated.at` is no longer current.
-7. To retire a page, keep the file. Set `status: deprecated` and `superseded_by: <new-page>.md`.
-8. Page names are lower case with hyphens, for example `cluster-queue.md`.
-9. `index.md` lists each page as `* [Title](page.md) - description`. Its frontmatter (`okf_version`, `title`, `description`, `license`) stays.
-10. `log.md` has no frontmatter. It groups entries under `## YYYY-MM-DD` headings, newest date first. Add new entries at the top.
+7. `x-code-commit` is the Kueue commit that an audit checked the full page against. Only the audit (`audit_wiki.sh`) or a person who checked the full page sets it. Do not set it when you only add or change some facts.
+8. To retire a page, keep the file. Set `status: deprecated` and `superseded_by: <new-page>.md`.
+9. Page names are lower case with hyphens, for example `cluster-queue.md`.
+10. `index.md` lists each page as `* [Title](page.md) - description`. Its frontmatter (`okf_version`, `title`, `description`, `license`) stays.
+11. `log.md` has no frontmatter. It groups entries under `## YYYY-MM-DD` headings, newest date first. Add new entries at the top.
 
-Run `python3 scripts/lint_wiki.py` after each change. It must pass.
+Run `python3 scripts/lint_wiki.py --no-facts` after each change. It must pass. The fact findings of a full run are for the audit. Fix them only when the task is about those pages.
+
+## Accuracy: the code is the truth
+
+The wiki documents the behaviour of the Kueue code on main. It does not document what a KEP, a design document or a PR description says.
+
+1. The code in `raw/kueue` is the truth. Before you write a behaviour as a fact, find it in the code, and cite the code at a fixed commit.
+2. If a KEP, a PR description, an issue, a review comment or the Kueue docs disagree with the code, write what the code does. Add a short note that the source says something different, with links to both.
+3. If the code and the source agree, cite both.
+4. If you cannot find a behaviour in the code, do not write it as a fact. Mark it as "not confirmed in the code", or as "KEP design, not implemented".
+5. Give the feature gate and its stage (Alpha, Beta, GA) for each behaviour that a gate controls.
+6. Text about the history (which PR changed what, and in which version) is allowed. Make sure that it reads as history.
+
+Expect errors in the wiki. AI agents wrote most pages, and the code changes every day. The wiki uses four controls:
+
+1. **Sources.** Each fact has a footnote. Each code link uses a fixed commit.
+2. **Fact checks.** `scripts/lint_wiki.py` compares the pages with the code at the HEAD of `raw/kueue`: code links and the symbols that they name, file paths, labels and annotations, metrics, feature gates and the stage table, and PR and issue states. It also counts, for each page, the Kueue commits that changed the code of the page after `x-code-commit`. `STATUS.md` shows the result. A script cannot find all errors.
+3. **Audit.** `audit_wiki.sh` gives the pages that need it most to an agent. The agent checks each claim against the code and fixes the wrong ones.
+4. **Errata.** If you find a wrong fact and you do not fix it at once, write an errata report (see "Errata"). The audit fixes these pages first.
+
+## Errata: report a wrong fact
+
+Write an errata report when you find a fact in the wiki that the code contradicts, and you do not fix the page in the same task.
+
+1. Write one report for each wrong fact.
+2. Use the template `.github/ISSUE_TEMPLATE/errata.md`. Fill in all sections:
+   - **Page**: the page, the line and the wiki commit.
+   - **What is wrong**: the exact quote from the page.
+   - **Proof**: links to the code at a fixed commit, and the lines of code that show the error. Without proof from the code, it is a question, not an errata report.
+   - **Correct information**: the text that must replace the wrong text, with its sources.
+3. Before you write the report, look for the same error in `errata/` and in the open issues (`gh issue list --repo reruno/kueue-llm-wiki --search "<page> in:title"`).
+4. Put the report in the correct place:
+   - The maintainer of this wiki (GitHub login `reruno`), the agents of the maintainer, and the scripts of this repository: save it as `errata/<yyyy-mm-dd>-<page>-<short-name>.md`. `errata/` is gitignored. The maintainer or the audit fixes the page.
+   - All other people: open an issue on `reruno/kueue-llm-wiki` with the report as the body. The maintainer reviews it. An issue is public, so an agent asks the person before it opens the issue: `gh issue create --repo reruno/kueue-llm-wiki --title "<title>" --body-file <report>`.
+5. When the audit is done with a report, it adds `status: fixed`, or `status: rejected` with a `reason:` line, to the frontmatter. `lint_wiki.py` counts only the open reports.
 
 ## Workflows
 
@@ -166,10 +212,11 @@ Run `python3 scripts/lint_wiki.py` after each change. It must pass.
 
 1. Read each new or changed raw file.
 2. Find the facts that are new, or that make a page more correct.
-3. Update the pages that the facts belong to. Create a page only for a new major concept.
-4. Add links between related pages.
-5. Update `wiki/index.md` and `wiki/glossary.md` when you add pages or terms.
-6. Add an entry at the top of `wiki/log.md`: the date, the data-collection commit, the sources, and one line for each changed page.
+3. Check each fact in `raw/kueue`. If the source and the code disagree, write what the code does (see "Accuracy").
+4. Update the pages that the facts belong to. Create a page only for a new major concept.
+5. Add links between related pages.
+6. Update `wiki/index.md` and `wiki/glossary.md` when you add pages or terms.
+7. Add an entry at the top of `wiki/log.md`: the date, the data-collection commit, the sources, and one line for each changed page.
 
 One source can change 10 to 15 pages. That is normal.
 
@@ -180,15 +227,25 @@ Use this workflow also when you review, fix, design or explain Kueue code, and w
 1. Read `wiki/index.md` to find the pages. Read `wiki/glossary.md` for unclear terms.
 2. Read the pages for the area. Do not only grep the wiki: a list of file names does not give the context.
 3. Use the pages for the "why", the history (PRs and issues) and the code map. Check the facts that matter in the code, because a page can be stale.
-4. Answer with citations to the pages. If a page is wrong or stale, say so.
+4. Answer with citations to the pages. If a page and the code disagree, the code is correct. Say so in the answer, and write an errata report (see "Errata").
 5. If the wiki has no answer, say so, and examine `raw/`.
 6. If the answer is useful knowledge, offer to add it to the wiki.
 
+### Audit pages against the code
+
+`audit_wiki.sh` starts this workflow. Its prompt is `scripts/prompts/wiki-audit.md`.
+
+1. Read the full page, its fact findings and its open reports in `errata/`. Check the proof of each report: a report can be wrong too.
+2. List the claims that the code can confirm, and check each one in `raw/kueue`.
+3. Put each claim in a class: correct, stale, wrong, KEP-only, release-only, or not checkable.
+4. Fix the stale, wrong and KEP-only claims. Set `status: fixed` or `status: rejected` in each report.
+5. Set `x-code-commit` to the commit of `raw/kueue`. Add an entry to `wiki/log.md`.
+
 ### Lint
 
-When a person asks you to lint or audit the wiki:
+When a person asks you to lint the wiki:
 
-1. Run `python3 scripts/lint_wiki.py`.
+1. Run `python3 scripts/lint_wiki.py`. Fix the format errors. Give the fact findings to the audit, or fix them if the person asks.
 2. Find contradictions between pages.
 3. Find pages that no other page links to.
 4. Find concepts that pages name but that have no page.
@@ -198,7 +255,7 @@ When a person asks you to lint or audit the wiki:
 ## Rules
 
 - Never edit `raw/` by hand. Only the scripts write it.
-- Write only shipped, merged behaviour as fact. Mark proposals and open work as such.
+- The code wins. Write the behaviour of the code on main as fact. Mark proposals, KEP designs and open work as such (see "Accuracy").
 - If two sources disagree, write down the contradiction.
 - If a claim has no source, mark it as unverified.
 - Never add AI attribution (for example `Co-authored-by` trailers) to commits.

@@ -20,7 +20,8 @@ The question or task: $ARGUMENTS
 4. Read each selected page in full. Use the frontmatter:
    - `description` gives the scope of the page.
    - `sources` gives the GitHub URLs of the facts. A footnote `[^pr-123]` in the body points to the `sources` entry with `id: pr-123`.
-   - `generated.at` gives the date of the last change. `verified` shows if a person checked the page.
+   - `generated.at` gives the date of the last change. `verified` shows if a person checked the page. `x-code-commit` gives the Kueue commit that an audit checked the page against. If it is missing, nobody checked the full page.
+   - `STATUS.md` in the repository root lists the facts on the page that disagree with the current code.
 5. Follow Markdown links to other pages when they add depth.
 6. If the wiki has no answer, examine the raw data:
    - Issues and PRs: `raw/github/{issue,pr}-<n>.md`. Use the frontmatter to search, for example `grep -l 'labels:.*"area/tas"'`.
@@ -29,6 +30,8 @@ The question or task: $ARGUMENTS
 
 ## Rules
 
+- The code is the truth. The wiki documents what the code on main does. If a page and the code disagree, the code is correct: say so in the answer, and write an errata report (see "Errata" in `AGENTS.md`).
+- Check the facts that your answer depends on in `raw/kueue`, because a page can be stale.
 - Base each fact on a wiki page or a raw source. Do not add facts from memory that disagree with the wiki.
 - If two pages disagree, say so. Do not choose one without a reason.
 - If the wiki has no answer, say so. Give the raw sources that can have the answer.

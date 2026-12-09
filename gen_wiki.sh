@@ -59,37 +59,8 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-run_agent() {
-    local prompt="$1"
-    case "$AGENT" in
-        claude)
-            local args=(--print --model "${MODEL:-sonnet}" --permission-mode bypassPermissions
-                --allowedTools "Read,Grep,Glob,Edit(wiki/**),Write(wiki/**),Bash(python3 scripts/lint_wiki.py*)")
-            [[ -n "$MAX_BUDGET" ]] && args+=(--max-budget-usd "$MAX_BUDGET")
-            [[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")
-            # Give the prompt on stdin: --allowedTools takes all words after it.
-            claude "${args[@]}" <<< "$prompt"
-            ;;
-        codex)
-            local args=(exec --sandbox workspace-write)
-            [[ -n "$MODEL" ]] && args+=(--model "$MODEL")
-            codex "${args[@]}" "$prompt"
-            ;;
-        opencode)
-            local args=(run)
-            [[ -n "$MODEL" ]] && args+=(--model "$MODEL")
-            opencode "${args[@]}" "$prompt"
-            ;;
-        custom)
-            [[ -n "${WIKI_AGENT_CMD:-}" ]] || { echo "WIKI_AGENT_CMD is not set." >&2; exit 1; }
-            bash -c "$WIKI_AGENT_CMD" <<< "$prompt"
-            ;;
-        *)
-            echo "Unknown agent: $AGENT" >&2
-            exit 1
-            ;;
-    esac
-}
+ALLOWED_TOOLS="Read,Grep,Glob,Edit(wiki/**),Write(wiki/**),Write(errata/**),Bash(python3 scripts/lint_wiki.py*),Bash(git -C raw/kueue log*),Bash(git -C raw/kueue show*),Bash(git -C raw/kueue rev-parse*),Bash(git -C raw/kueue grep*)"
+source scripts/agent.sh
 
 # Find the [data-collection] commits that no [wiki-update] commit covers.
 LAST_WIKI_COMMIT="$(git log --format='%H' --grep='^\[wiki-update\]' -1 || true)"
@@ -138,7 +109,7 @@ for DC_HASH in "${DATA_COMMITS[@]}"; do
     echo "    Running agent: ${AGENT}${MODEL:+ (model ${MODEL})}"
     run_agent "$PROMPT"
 
-    if ! python3 scripts/lint_wiki.py; then
+    if ! python3 scripts/lint_wiki.py --no-facts; then
         echo "    Warning: lint_wiki.py found errors after the agent run." >&2
     fi
 
