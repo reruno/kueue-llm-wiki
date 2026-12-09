@@ -67,7 +67,8 @@ run_agent() {
                 --allowedTools "Read,Grep,Glob,Edit(wiki/**),Write(wiki/**),Bash(python3 scripts/lint_wiki.py*)")
             [[ -n "$MAX_BUDGET" ]] && args+=(--max-budget-usd "$MAX_BUDGET")
             [[ -n "$EFFORT" ]] && args+=(--effort "$EFFORT")
-            claude "${args[@]}" "$prompt"
+            # Give the prompt on stdin: --allowedTools takes all words after it.
+            claude "${args[@]}" <<< "$prompt"
             ;;
         codex)
             local args=(exec --sandbox workspace-write)
