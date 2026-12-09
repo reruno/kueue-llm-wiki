@@ -2,9 +2,10 @@
 # Wiki audit for kueue-llm-wiki: an AI agent checks pages against the code.
 #
 # The wiki can contain errors, and pages go stale when the code changes. The
-# audit takes the pages that need a check most (`lint_wiki.py --queue`): pages
-# with open reports in errata/ (gitignored), then pages with fact findings, then pages whose
-# code changed most, then pages that nobody checked. For each page, an agent
+# audit takes the pages that need a check most (`lint_wiki.py --queue`): all
+# pages with open reports in errata/ (gitignored), then n more pages: pages
+# with fact findings, then pages whose code changed most, then pages that
+# nobody checked. For each page, an agent
 # checks each claim in raw/kueue, fixes the wrong ones, and sets
 # `x-code-commit` to the commit of raw/kueue. The script commits each page as
 # "[wiki-audit] <page> at kueue@<commit>".
@@ -13,7 +14,7 @@
 # page into a directory. Use it to measure the error rate of the wiki.
 #
 # Usage:
-#   ./audit_wiki.sh                         (the first 3 pages of the queue)
+#   ./audit_wiki.sh                         (the pages with errata, plus 3 more pages)
 #   ./audit_wiki.sh --pages 5
 #   ./audit_wiki.sh wiki/preemption.md wiki/cohort.md
 #   ./audit_wiki.sh --check-only <dir> wiki/preemption.md
@@ -38,7 +39,7 @@ usage() {
 Usage: $0 [options] [PAGE ...]
 
 Options:
-  --pages <n>          Audit the first n pages of the queue (default: 3)
+  --pages <n>          Audit the pages with open errata, plus n more pages (default: 3)
   --check-only <dir>   Change nothing. Write one report for each page into <dir>
   --agent <name>       claude (default), codex, opencode or custom
   --model <model>      Model for the agent (default: the agent's default; claude: sonnet)

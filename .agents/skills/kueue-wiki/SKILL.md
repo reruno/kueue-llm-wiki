@@ -30,7 +30,7 @@ The question or task: $ARGUMENTS
 
 ## Rules
 
-- The code is the truth. The wiki documents what the code on main does. If a page and the code disagree, the code is correct: say so in the answer, and write an errata report (see "Errata" in `AGENTS.md`).
+- The code is the truth. The wiki documents what the code on main does. If a page and the code disagree, the code is correct: say so in the answer, and write an errata report (see "Errata" in `AGENTS.md`). If the person is not the maintainer (`reruno`), suggest that they open the report as an issue. Open it only with their OK.
 - Check the facts that your answer depends on in `raw/kueue`, because a page can be stale.
 - Base each fact on a wiki page or a raw source. Do not add facts from memory that disagree with the wiki.
 - If two pages disagree, say so. Do not choose one without a reason.

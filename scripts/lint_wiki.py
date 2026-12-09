@@ -6,7 +6,8 @@ Usage: scripts/lint_wiki.py [options] [WIKI_DIR | PAGE ...]   (default: wiki)
 Options:
   --no-facts      Check only the format. Do not compare the pages with the code.
   --report FILE   Write the status report (Markdown) to FILE, for example STATUS.md.
-  --queue N       Print only the N pages that need an audit most, one on each line.
+  --queue N       Print only the pages that need an audit most, one on each line:
+                  all pages with open errata reports, then N more pages.
   --code DIR      The Kueue repository (default: raw/kueue). The facts use its HEAD.
   --errata        Write one errata report into errata/ for each new fact finding,
                   and close the reports of findings that are gone.
@@ -772,7 +773,8 @@ def main():
         write_errata(wiki.parent / "errata", code, wiki, full_run=len(targets) == 1 and targets[0].is_dir())
     errata = read_errata(wiki.parent / "errata", wiki)
     if quiet:
-        for p in rank(pages, errata)[: args.queue]:
+        order = rank(pages, errata)
+        for p in order[: sum(1 for p in order if errata.get(p)) + args.queue]:
             print(p)
         return
     for p in sorted(facts):

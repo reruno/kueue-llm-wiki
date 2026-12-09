@@ -27,7 +27,9 @@ NVD CVEs ──────────┘
    - `scripts/collect_cve.py` gets the CVEs of related projects from NVD.
 2. `gen_wiki.sh` gives the new raw files to an AI agent. The agent updates the pages in `wiki/`, and the script commits them as `[wiki-update]`. The script works with Claude Code, Codex, OpenCode, or any command that reads a prompt on stdin.
 3. `scripts/lint_wiki.py` checks the format, and compares the pages with the current Kueue code. It writes the result to [`STATUS.md`](STATUS.md).
-4. `audit_wiki.sh` gives the pages that need it most to an AI agent. The agent checks each claim against the code, fixes the wrong ones, and commits the page as `[wiki-audit]`.
+4. `audit_wiki.sh` gives the pages that need it most to an AI agent: all pages with open errata reports, plus 3 more pages. The agent checks each claim against the code, fixes the wrong ones, and commits the page as `[wiki-audit]`.
+
+The maintainer runs these steps each morning: data collection, audit, wiki update and lint. Then the maintainer pushes the result.
 
 ## How the wiki handles errors
 
@@ -64,8 +66,9 @@ Tools that read OKF can use the wiki directly. Any Markdown viewer can show it, 
   area in `<path>/kueue-llm-wiki/wiki/` (start at `index.md`). Do not only grep
   the wiki. Use the page for the "why", the history and the code map, then check
   the facts that matter in the code. If the page and the code disagree, the code
-  is correct: say so, and report the error as an errata issue on
-  reruno/kueue-llm-wiki (see "Errata" in its AGENTS.md).
+  is correct: say so. Then write an errata report and suggest that I open it as
+  an issue on reruno/kueue-llm-wiki (see "Errata" in its AGENTS.md). Do not
+  open the issue without my OK.
   ```
 
 ## Update the wiki yourself
@@ -81,7 +84,7 @@ gh auth login                          # or: echo 'GITHUB_TOKEN=...' > .env
 ./gen_wiki.sh                          # update the wiki with Claude Code
 ./gen_wiki.sh --agent codex            # or with another agent
 python3 scripts/lint_wiki.py           # check the format and the facts
-./audit_wiki.sh                        # an agent checks 3 pages against the code
+./audit_wiki.sh                        # an agent checks the pages with errata, plus 3 more
 ```
 
 A fresh clone does not need to fetch all issues and PRs: `collect_data.sh` fetches only the items that changed after the last committed sync. If you change `scripts/render_gh.py` and want to render all items again, get the JSON cache first:
