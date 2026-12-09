@@ -1346,3 +1346,32 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - Dependency and image bumps, all merged 2026-12-07, administrative only: pr-20554 (kueueviz frontend node image), pr-20555 (golang build image), pr-20556 (agnhost e2e image 2.67.0 to 2.68.0), pr-20557 (cypress base image).
 - Closed unmerged: pr-20558 (shellcheck-alpine v0.12.0 bump).
 - **Open, test-only, not recorded**: pr-20553 (use the `simulatortesting.WrapForTest` SchedulerSimulator contract harness in WAS and DRA tests, release note NONE). The wrapper itself came from pr-17330; no shipped behaviour changes.
+
+## 2026-12-09 — Ingest of data-collection b8342ff8c04f76491c4322066b28f9a2b30d7d1c: 13 pages updated
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: b8342ff8c04f76491c4322066b28f9a2b30d7d1c
+- **Method**: descriptions, release notes and metadata read for every file; diffs are not in the raw files. Many items are release-branch cherry-picks, so each fix is recorded once, citing the picks.
+- **Source files analysed**: raw/cve/CVE-2026-102644, 138810, 72635, 82297; raw/github/kubernetes-sigs__kueue/issue-15333, 20363, 20383, 20559, 20569, 20573, 20575, 20581, 20623, 20625, 20626, 20636, 20641, 20655, 20661, 20662, 20663, 20664, 20667; pr-20371 and pr-20560 through pr-20700 (all files in the batch list).
+
+**Pages updated (no new pages created)**
+- `workload-priority.md`: `JobsWatchWorkloadPriorityClasses` (Beta, on) reconciles jobs when the WorkloadPriorityClass they name is created (pr-20561, pr-20564).
+- `metrics.md`: TAS delayed second pass now observes the real wait in the two admission-check wait-time histograms (pr-20576, issue-20575).
+- `topology-aware-scheduling.md`: bound Pods on recovered nodes stay charged (pr-20580, pr-20589); `tasReservations` index kept across snapshots with benchmark (pr-20699); stuck elastic replacement Pods fix (pr-20591, pr-20592).
+- `dashboard.md`: KueueViz `Upgrade: websocket` authn/authz bypass fix, restricted to `/ws/` routes (pr-20585, pr-20599, pr-20601).
+- `preemption-cost.md`: `kueue-priority-booster` rejects a negative `timeSharing.negativeBoost` (ACTION REQUIRED; pr-20582, pr-20651, pr-20653).
+- `integration-trainjob.md`: runtime lookup errors keep their cause; webhook returns that status (pr-20586, pr-20588).
+- `kueuectl.md`: `list workload` slice capacity and `--for` type error; empty-key tolerations rejected (pr-20624, pr-20629).
+- `importer.md`: `errPodReplaced` for the replaced-Pod conflict (pr-20614, pr-20639, pr-20640).
+- `dra.md`: recreated ResourceClaimTemplate requeues pending Workloads (pr-20632, pr-20635).
+- `cohort.md`: child-Cohort deletion requeues the former parent (pr-20686, pr-20687).
+- `configurable-preemptions.md`: deterministic blocking `PreemptionLimit` selection (pr-20608).
+- `provisioning-request.md`: CapacityBuffer shares the PodTemplate sanitising fixes (pr-20685).
+- `admission-fair-sharing.md`: AFS sampling continues while a LocalQueue is `Hold` / `HoldAndDrain` (pr-20659, pr-20660).
+- `index.md`: one-line descriptions refreshed for the pages above.
+
+**Excluded**
+- CVEs: CVE-2026-102644 (Portainer), CVE-2026-138810, 72635, 82297 (Elastic Cloud on Kubernetes). Not Kueue code or dependencies.
+- Test, CI, lint and cleanup: issue-15333, 20363, 20559, 20569, 20661, 20662, 20581, 20641, 20655, 20664, 20636 (tracking or flake); pr-20560, 20562, 20563, 20565-20568, 20570-20572, 20574, 20577-20579, 20583, 20584, 20587, 20590, 20593-20598, 20600, 20603, 20606, 20610-20613, 20617-20620, 20637, 20638, 20642-20650, 20652, 20654, 20656-20658, 20672, 20674, 20684, 20688-20691, 20693-20696, 20698. Release note NONE or administrative.
+- Ownership self-nominations and docs: pr-20602, 20604, 20605, 20607, 20609, 20615, 20616, 20621, 20622, 20630, 20631, 20633, 20676-20683 (`[website]` MultiKueue worker-side preemption docs, pr-20618, 20630/20631/20633, add no behaviour).
+- **Open or unmerged, not recorded as shipped**: issue-20626 / pr-20627 (held default LocalQueue treated as missing), issue-20663 / pr-20670 (MultiKueue v0.21.0 upgrade deletes running remote workloads because `spec.waitForPodsReady` differs; a gotcha until merged), issue-20667 / pr-20668 (flavor assignment stops at a PodSet whose requests are all skipped), pr-20371, pr-20628, pr-20634, pr-20666, pr-20669, pr-20673, pr-20675, pr-20692, pr-20700 (open); pr-20665 (MultiKueue watcher leak, closed unmerged), pr-20671 and pr-20697 (closed unmerged).

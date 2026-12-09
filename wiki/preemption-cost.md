@@ -2,9 +2,9 @@
 
 **Summary**: External controllers can set the `kueue.x-k8s.io/priority-boost` annotation on a Workload to dynamically adjust its effective scheduling priority, influencing both admission ordering and preemption candidate selection within a ClusterQueue.
 
-**Sources**: `raw/kueue/keps/7990-preemption-cost/README.md`, `raw/kueue/keps/7990-preemption-cost/kep.yaml`
+**Sources**: `raw/kueue/keps/7990-preemption-cost/README.md`, `raw/kueue/keps/7990-preemption-cost/kep.yaml`; 2026-12-09 batch: pr-20582.md, pr-20651.md, pr-20653.md, issue-20573.md
 
-**Last updated**: 2026-10-28
+**Last updated**: 2026-12-09
 
 ---
 
@@ -66,6 +66,10 @@ If two workloads repeatedly preempt each other (A preempts B → B's boost incre
 ## Interaction with fair sharing
 
 Priority boost affects scheduling order and preemption eligibility but does **not** affect DRS (Dominant Resource Share) calculations used by [[fair-sharing]]. Fair sharing operates on actual resource usage, not priority. (source: keps/7990-preemption-cost/README.md)
+
+## `kueue-priority-booster`: `timeSharing.negativeBoost` must be >= 0 (pr-20582; picks pr-20651 / pr-20653; issue-20573)
+
+`timeSharing.negativeBoost` is the size of the priority decrease the booster applies to admitted Workloads after each time-sharing interval. A negative value was accepted and the booster then **raised** `spec.priorityBoost`. The configuration loader now rejects it: `Parse` returns the exported `ErrInvalidNegativeBoost` (message includes the value) and the booster fails to start. Zero and positive values are unchanged. Release note is ACTION REQUIRED: replace a configured `-100000` with `100000` before upgrading on release-0.20, release-0.21 and main. The `PriorityBoost` gate itself is still Alpha (source: pr-20582.md, pr-20651.md, pr-20653.md, issue-20573.md).
 
 ## Related pages
 

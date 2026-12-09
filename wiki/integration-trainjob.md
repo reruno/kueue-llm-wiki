@@ -2,9 +2,9 @@
 
 **Summary**: Kueue integrates with the Kubernetes Training Operator v2's `TrainJob` CRD, delegating PodSet discovery to the child JobSet and supporting MultiKueue cross-cluster dispatch with full status synchronization.
 
-**Sources**: `raw/kueue/pkg/controller/jobs/trainjob/trainjob_controller.go`, `raw/kueue/pkg/controller/jobs/trainjob/trainjob_multikueue_adapter.go`, `raw/kueue/pkg/controller/jobs/trainjob/trainjob_webhook.go`, pr-17563.md, pr-17571.md, pr-17572.md, pr-17862.md, pr-17871.md, pr-17872.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-18730.md
+**Sources**: `raw/kueue/pkg/controller/jobs/trainjob/trainjob_controller.go`, `raw/kueue/pkg/controller/jobs/trainjob/trainjob_multikueue_adapter.go`, `raw/kueue/pkg/controller/jobs/trainjob/trainjob_webhook.go`, pr-17563.md, pr-17571.md, pr-17572.md, pr-17862.md, pr-17871.md, pr-17872.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-18730.md; 2026-12-09 batch: pr-20586.md, pr-20588.md, issue-20383.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-09
 
 ---
 
@@ -78,6 +78,10 @@ Kueue lacked `delete` on JAXJob and TrainJob, so jobs deactivated by Kueue were 
 ## Shared Kueue runtime patch helper (pr-18730)
 
 The Kueue runtime patch manager name and the helper that finds the Kueue runtime patch in a TrainJob now live once in `pkg/util/trainjob` (previously duplicated in the integration and in the test wrappers). The controller, webhook, MultiKueue adapter, test wrappers and tests use it; it cannot sit in the integration package because that package's unit tests import the wrappers (import cycle). Refactor only, no behaviour change (source: pr-18730.md).
+
+## Runtime lookup errors keep their cause (pr-20515 picks pr-20586 / pr-20588)
+
+When the TrainingRuntime or ClusterTrainingRuntime lookup fails, the reported error now wraps the underlying API error instead of always saying "not found". With `TopologyAwareScheduling` enabled the TrainJob webhook returns the status of that error, so a real NotFound surfaces as 404 rather than 403 Forbidden (source: pr-20586.md, pr-20588.md, issue-20383.md).
 
 ## Related pages
 

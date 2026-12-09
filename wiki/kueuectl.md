@@ -2,9 +2,9 @@
 
 **Summary**: `kueuectl` (installable as the `kubectl-kueue` plugin) is Kueue's CLI for day-to-day operator and user tasks: creating ClusterQueues and LocalQueues, listing/stopping/resuming workloads, draining queues, and passing `get`/`describe`/`edit`/`patch`/`delete` on Kueue resource types through to `kubectl`.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-15376.md, pr-16040.md, pr-16510.md, pr-16531.md, pr-16609.md, pr-16633.md, pr-16667.md, pr-16850.md, pr-16981.md, pr-17055.md, issue-17054.md; 2026-10-28 batch: pr-17708.md, issue-17707.md, pr-17818.md, pr-17829.md, pr-17830.md, `raw/kueue/cmd/kueuectl/app/passthrough/passthrough.go`, `raw/kueue/test/integration/singlecluster/kueuectl/passthrough_test.go`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`.; 2026-11-24 batch: pr-18174.md, pr-18054.md, pr-18057.md, pr-18075.md, pr-18197.md, pr-18138.md, pr-18296.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md; 2026-12-01 batch: pr-19943.md, issue-19942.md, pr-19966.md, pr-19967.md; 2026-12-01 (second) batch: pr-20041.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-15376.md, pr-16040.md, pr-16510.md, pr-16531.md, pr-16609.md, pr-16633.md, pr-16667.md, pr-16850.md, pr-16981.md, pr-17055.md, issue-17054.md; 2026-10-28 batch: pr-17708.md, issue-17707.md, pr-17818.md, pr-17829.md, pr-17830.md, `raw/kueue/cmd/kueuectl/app/passthrough/passthrough.go`, `raw/kueue/test/integration/singlecluster/kueuectl/passthrough_test.go`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`.; 2026-11-24 batch: pr-18174.md, pr-18054.md, pr-18057.md, pr-18075.md, pr-18197.md, pr-18138.md, pr-18296.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md; 2026-12-01 batch: pr-19943.md, issue-19942.md, pr-19966.md, pr-19967.md; 2026-12-01 (second) batch: pr-20041.md; 2026-12-09 batch: pr-20624.md, pr-20629.md, issue-20623.md, issue-20625.md
 
-**Last updated**: 2026-12-02
+**Last updated**: 2026-12-09
 
 ---
 
@@ -153,6 +153,11 @@ The coveredResources ordering fix and `delete workload` background propagation s
 ## `kueuectl delete workload` confirmation order (pr-19848, fixes issue-19847)
 
 The confirmation prompt listed Workloads in map-iteration order and inserted blank lines (trailing `\n` plus `strings.Join(..., "\n")`). Owner resources are now held in an ordered slice: the prompt and the deletions follow the order given on the command line, or list order with `--all`. It does **not** sort by namespace or name. Workloads without associated resources are skipped in the prompt; UID preconditions, dry-run and NotFound handling are unchanged (source: pr-19848.md).
+
+## `list workload` and `create resourceflavor` fixes (pr-20624, pr-20629; 2026-12)
+
+- `WorkloadOptions.filterList` (`cmd/kueuectl/app/list/list_workload.go`) preallocated `filteredItems` with `len(o.LocalQueueFilter)`; it now uses `len(list.Items)`. `WorkloadOptions.Complete` returns `unexpected type %T` when the `--for` object is not `*unstructured.Unstructured`, as `list_pods.go` does. It used to print a nil value and exit 0. The early return in `filterList` requested in issue-20623 was not implemented (source: pr-20624.md).
+- `parseToleration` (`cmd/kueuectl/app/create/create_resourceflavor.go`) rejects `--tolerations` specs with an empty key when they contain `=` or have no effect (`=`, `=:NoSchedule`, `:`), failing with `invalid toleration spec`. `:NoSchedule` stays valid (source: pr-20629.md, issue-20625.md).
 
 ## Related pages
 

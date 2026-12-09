@@ -2,9 +2,9 @@
 
 **Summary**: `PreemptionConfig` (KEP-13396, `kueue.x-k8s.io/v1alpha1`, cluster-scoped) lets an administrator declare extra preemption rules with triggers and candidate selectors; a [[cluster-queue]] opts in through an annotation. **Alpha, feature gate `ConfigurablePreemptions`, off by default, new in v0.20.** Rules add *fallback candidates* on top of the classical and fair-sharing algorithms; they never replace them.
 
-**Sources**: pr-15889.md, pr-15913.md, pr-15992.md, pr-16062.md, pr-16124.md, pr-16130.md, pr-16139.md, pr-16202.md, pr-16208.md, pr-16269.md, pr-16324.md, issue-15892.md, issue-15893.md, issue-16295.md, raw/kueue/apis/kueue/v1alpha1/preemptionconfig_types.go, raw/kueue/pkg/scheduler/preemption/config/, raw/kueue/keps/13396-configurable-preemptions/README.md, pr-16374.md, pr-16390.md, pr-16598.md, pr-17091.md, pr-16695.md, pr-16343.md, pr-17216.md, pr-17128.md, pr-16684.md, pr-17019.md, pr-17746.md, raw/kueue/pkg/scheduler/preemption/config/filters/priority_filters.go, raw/kueue/pkg/scheduler/preemption/config/filters/factory.go, raw/kueue/pkg/scheduler/preemption/config/evaluator.go, pr-18271.md, pr-19011.md, pr-17600.md, pr-19673.md, pr-19686.md
+**Sources**: pr-15889.md, pr-15913.md, pr-15992.md, pr-16062.md, pr-16124.md, pr-16130.md, pr-16139.md, pr-16202.md, pr-16208.md, pr-16269.md, pr-16324.md, issue-15892.md, issue-15893.md, issue-16295.md, raw/kueue/apis/kueue/v1alpha1/preemptionconfig_types.go, raw/kueue/pkg/scheduler/preemption/config/, raw/kueue/keps/13396-configurable-preemptions/README.md, pr-16374.md, pr-16390.md, pr-16598.md, pr-17091.md, pr-16695.md, pr-16343.md, pr-17216.md, pr-17128.md, pr-16684.md, pr-17019.md, pr-17746.md, raw/kueue/pkg/scheduler/preemption/config/filters/priority_filters.go, raw/kueue/pkg/scheduler/preemption/config/filters/factory.go, raw/kueue/pkg/scheduler/preemption/config/evaluator.go, pr-18271.md, pr-19011.md, pr-17600.md, pr-19673.md, pr-19686.md; 2026-12-09 batch: pr-20608.md
 
-**Last updated**: 2026-12-01
+**Last updated**: 2026-12-09
 
 ---
 
@@ -163,6 +163,10 @@ The runtime pieces merged on 2026-11-25..27 (KEP #16925; source: pr-19756.md, pr
 - **Evaluator and `Preemptor` (pr-19777).** `NewEvaluatorForPreemptionConfig` **fails closed** when the gate is on and the limits snapshot is nil or contains an invalid `PreemptionLimit`. `FindCandidates` shares one `PreemptionLimitBudget` across candidate iteration, attaches `ConsumedLimits` to selected targets, and records the earliest `RetryAt()` and the `BlockingLimit()` when candidates are skipped because of limits. `IssuePreemptions` records confirmed configurable preemptions in both the tracker and the cycle's snapshot. Constructor errors only reach the logs (open, issue-19800: not visible to end users).
 - **Scheduler (pr-19762).** The limits are snapshotted once per scheduling cycle. When a limit blocked candidate selection and the Workload cannot fit, `BlockingPreemptionLimit.Message()` is appended to the inadmissible message while `retryAt` still drives the delayed requeue. If earlier preemptions in the same cycle exhaust a limit, `updateAssignmentIfNeeded` recomputes the entry's assignment: it can fall back to another flavor, and defers via `DeferredFit` when the recomputed fit still relies on in-flight preemptions. `processEntry` has a dedicated `waitingForOverlappingPreemptions` branch so the `default` branch keeps a caller-set `inadmissibleMsg`.
 - Metrics for limit recomputations are only requested (issue-19855, open).
+
+## Blocking `PreemptionLimit` is chosen deterministically (pr-20336 pick pr-20608)
+
+When several limits are exhausted at once, the one named in the Workload condition message (`BlockingPreemptionLimit.Message()`) was not stable between cycles. The selection is now deterministic. Picked to release-0.21; the gate remains Alpha (source: pr-20608.md).
 
 ## Related pages
 

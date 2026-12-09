@@ -2,9 +2,9 @@
 
 **Summary**: A cohort is a group of [[cluster-queue]]s that can share unused quota with each other. Cohorts can be flat (CQs point to a cohort name) or hierarchical (cohorts have parents). The cohort is the scope in which [[fair-sharing]] and [[borrowing-and-lending]] are computed.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-16375.md, pr-16376.md, pr-16438.md, pr-16409.md, pr-15107.md, pr-16738.md, issue-16666.md, pr-16360.md, pr-16488.md, pr-17079.md, pr-17080.md, pr-17346.md, pr-17404.md, pr-17407.md, pr-16630.md, pr-13307.md, pr-17798.md, pr-17851.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, raw/kueue/pkg/controller/core/cohort_controller.go, raw/kueue/pkg/cache/scheduler/cache.go, pr-17957.md, pr-18078.md, pr-18314.md, pr-18486.md, pr-18594.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`, pr-16375.md, pr-16376.md, pr-16438.md, pr-16409.md, pr-15107.md, pr-16738.md, issue-16666.md, pr-16360.md, pr-16488.md, pr-17079.md, pr-17080.md, pr-17346.md, pr-17404.md, pr-17407.md, pr-16630.md, pr-13307.md, pr-17798.md, pr-17851.md, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, raw/kueue/pkg/controller/core/cohort_controller.go, raw/kueue/pkg/cache/scheduler/cache.go, pr-17957.md, pr-18078.md, pr-18314.md, pr-18486.md, pr-18594.md; 2026-12-09 batch: pr-20686.md, pr-20687.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-09
 
 ---
 
@@ -74,6 +74,10 @@ Opt-in expiration: `spec.capacityDistribution.effectiveQuotasTTLSeconds` on the 
 ## Requeue when a member leaves a Cohort (pr-18834, backports pr-19824 / pr-19826)
 
 When a ClusterQueue, or a child Cohort, that had **borrowed** quota from a Cohort left it or moved to another Cohort, pending Workloads in the old Cohort were not retried, so they stayed pending after the quota was freed. The Cohort the member leaves is now requeued. Backported to release-0.20 and release-0.19 (source: pr-19824.md, pr-19826.md).
+
+## Requeue after a child Cohort is deleted (pr-20501 picks pr-20686 / pr-20687)
+
+Deleting a child Cohort frees the quota it borrowed from its parent Cohort. Workloads pending in the former parent could wait for an unrelated scheduling event. The parent is now requeued when the child is deleted, as in the member-leaves case above. Backported to release-0.21 and release-0.20 (source: pr-20686.md, pr-20687.md).
 
 ## Related pages
 

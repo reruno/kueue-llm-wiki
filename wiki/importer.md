@@ -2,9 +2,9 @@
 
 **Summary**: `kueue-importer` is a one-shot tool for onboarding existing workloads into Kueue. Run it against a cluster that has jobs/Pods already running and it creates the corresponding [[workload]]s, wiring them up to the right [[local-queue]]s, so the state is consistent without re-creating jobs.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`.
+**Sources**: `raw/github/kubernetes-sigs__kueue/`; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`.; 2026-12-09 batch: pr-20614.md, pr-20639.md, pr-20640.md
 
-**Last updated**: 2026-12-07
+**Last updated**: 2026-12-09
 
 ---
 
@@ -67,6 +67,10 @@ All of these shipped in v0.20.0 (source: CHANGELOG-0.20.md):
 ## Logging: `End pods list` per namespace (pr-18183; release-0.21 pick pr-20293, release-0.20 pick pr-20295)
 
 The `End pods list` log line used to appear only after all namespaces had been listed, and in reverse order, so it could not be used to follow progress. The importer now logs it as each namespace's Pod listing finishes (source: pr-20293.md).
+
+## Replaced-Pod conflict has its own error (pr-20614; picks pr-20639 / pr-20640)
+
+If a Pod is deleted and recreated with the same name between listing and labelling, the UID check in `addLabels` returns a conflict wrapped as `errPodReplaced` (message contains "pod was replaced during import"). It is still an API conflict, so `apierrors.IsConflict` callers are unaffected, and `errors.Is(err, errPodReplaced)` distinguishes it from an ordinary update conflict. The earlier test only checked `IsConflict` and passed even when conflicts were not retried (source: pr-20614.md, pr-20639.md, pr-20640.md).
 
 ## Related pages
 

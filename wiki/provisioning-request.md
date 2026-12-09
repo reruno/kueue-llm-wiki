@@ -2,9 +2,9 @@
 
 **Summary**: ProvisioningRequest is the canonical [[admission-check]] that gates admission on node availability. Kueue creates a `ProvisioningRequest` (Cluster Autoscaler API) per Workload; when the autoscaler reports `Provisioned=True`, the check passes and the Workload can be admitted. It is how Kueue interoperates with cluster autoscalers to acquire GPU-class (or otherwise scarce) capacity just-in-time instead of forcing those nodes to sit idle.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, pr-20068.md, pr-20070.md, issue-20045.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md; pr-19633.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/` (cited inline; this update: pr-16514.md, pr-16543.md, pr-17119.md, pr-17359.md), `raw/kueue/pkg/controller/elasticjobs/elastic_job_ungater.go`, `raw/kueue/pkg/controller/admissionchecks/provisioning/controller.go`., pr-17855.md, pr-20068.md, pr-20070.md, issue-20045.md, issue-18241.md, pr-17859.md, issue-18243.md, pr-18803.md; pr-19633.md; 2026-12-09 batch: pr-20685.md
 
-**Last updated**: 2026-12-07
+**Last updated**: 2026-12-09
 
 ---
 
@@ -114,6 +114,10 @@ Under `podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets merg
 - **Block-mode `volumeClaimTemplates`** (pr-17853, picks pr-20550 (0.21), pr-20552 (0.20)): PodTemplates for workloads using block-mode volume claim templates could fail to be created because `volumeDevices` referenced volumes that are not in the template; the unbacked `volumeDevices` are now dropped from the PodTemplate (source: pr-20550.md, pr-20552.md).
 
 **Still open**: the Job's ProvisioningRequest PodTemplate itself carries no RuntimeClass overhead (issue-20407, pr-20425).
+
+## CapacityBuffer shares the PodTemplate sanitising (pr-20256 pick pr-20685)
+
+The CapacityBuffer admission check builds its PodTemplate with the same fixes as the ProvisioningRequest controller. Before, the template could not be created, so the Workload was not admitted, when a PodSet had a `volumeMount` with no matching volume, an ephemeral container, a container without an image, or a `volumeDevice` not backed by a PersistentVolumeClaim or Ephemeral volume (source: pr-20685.md).
 
 ## Related pages
 

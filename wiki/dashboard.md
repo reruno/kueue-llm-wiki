@@ -2,9 +2,9 @@
 
 **Summary**: KueueViz is a web UI for Kueue: it reads the Kueue API (pending counts come from ClusterQueue/LocalQueue status, not the [[visibility-api]]) to show per-[[cluster-queue]] usage, pending workloads, cohort utilization, and per-namespace quotas. It's a separate component (backend + frontend) deployed alongside Kueue, not part of the controller-manager.
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-13970.md, pr-16392.md, pr-16394.md, pr-16696.md, pr-16739.md, pr-16608.md; 2026-10-21 batch: pr-17088.md, pr-17135.md, pr-17143.md, pr-17230.md, pr-17246.md, pr-17249.md, pr-16849.md, pr-17104.md, pr-17105.md, pr-17175.md, pr-17235.md, pr-17236.md, pr-17272.md, pr-17273.md, pr-17491.md, pr-17493.md, pr-16278.md, issue-17073.md, issue-17142.md, issue-17178.md, issue-17248.md, issue-16694.md, issue-17102.md, issue-17103.md, issue-17232.md, issue-17270.md, issue-17271.md, issue-17492.md and their backports; 2026-10-28 batch: pr-17207.md, pr-17755.md, issue-17177.md, pr-17536.md, pr-17667.md, pr-17669.md, issue-17532.md, pr-17537.md, pr-17555.md, pr-17568.md, issue-17533.md, pr-16522.md, pr-17791.md, pr-14142.md; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`; `raw/kueue/cmd/kueueviz/backend/`, `raw/kueue/cmd/kueueviz/OWNERS`, `raw/kueue/charts/kueue/templates/networkpolicy/` (CHANGELOG v0.20.3 / v0.19.10 read at kueue@966f00d21).; 2026-11-24 batch: pr-17906.md, pr-17908.md, pr-18014.md, pr-18349.md, pr-18678.md, pr-18679.md, pr-18633.md, pr-18667.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`; pr-13970.md, pr-16392.md, pr-16394.md, pr-16696.md, pr-16739.md, pr-16608.md; 2026-10-21 batch: pr-17088.md, pr-17135.md, pr-17143.md, pr-17230.md, pr-17246.md, pr-17249.md, pr-16849.md, pr-17104.md, pr-17105.md, pr-17175.md, pr-17235.md, pr-17236.md, pr-17272.md, pr-17273.md, pr-17491.md, pr-17493.md, pr-16278.md, issue-17073.md, issue-17142.md, issue-17178.md, issue-17248.md, issue-16694.md, issue-17102.md, issue-17103.md, issue-17232.md, issue-17270.md, issue-17271.md, issue-17492.md and their backports; 2026-10-28 batch: pr-17207.md, pr-17755.md, issue-17177.md, pr-17536.md, pr-17667.md, pr-17669.md, issue-17532.md, pr-17537.md, pr-17555.md, pr-17568.md, issue-17533.md, pr-16522.md, pr-17791.md, pr-14142.md; `raw/kueue/CHANGELOG/CHANGELOG-0.20.md`, `CHANGELOG-0.19.md`, `CHANGELOG-0.18.md`; `raw/kueue/cmd/kueueviz/backend/`, `raw/kueue/cmd/kueueviz/OWNERS`, `raw/kueue/charts/kueue/templates/networkpolicy/` (CHANGELOG v0.20.3 / v0.19.10 read at kueue@966f00d21).; 2026-11-24 batch: pr-17906.md, pr-17908.md, pr-18014.md, pr-18349.md, pr-18678.md, pr-18679.md, pr-18633.md, pr-18667.md, CHANGELOG-0.20.md, CHANGELOG-0.19.md; 2026-12-09 batch: pr-20585.md, pr-20599.md, pr-20601.md
 
-**Last updated**: 2026-12-07
+**Last updated**: 2026-12-09
 
 ---
 
@@ -178,6 +178,16 @@ The ClusterQueue detail page rendered each LocalQueue link inside its reservatio
 ## Implicit Cohorts (pr-17778)
 
 Cohorts referenced by a ClusterQueue or another Cohort without a `Cohort` object were missing from the Cohorts page and failed to open; they are now listed and open. Picks: pr-20469 (0.21), pr-20468 (0.20) (source: pr-20468.md, pr-20469.md).
+
+## Auth bypass through a client-supplied `Upgrade: websocket` header (pr-20585; picks pr-20599 / pr-20601)
+
+`AbortWithWebSocketAwareStatus` deferred an authentication or authorization rejection (stored in `ContextKeyWSError` / `ContextKeyWSStatus`) whenever the request carried `Upgrade: websocket`. That header is client-controlled and non-WebSocket handlers such as `GET /api/:resourceType/:name` never read those keys, so in `TokenReview` mode a client could skip both authentication and authorization by adding the header. Now:
+
+- Deferred WebSocket error handling (`isWebSocketUpgrade`) applies only to routes under the `/ws/` prefix **with** `Upgrade: websocket`. Every other route aborts at once with HTTP 401, 403 or 503.
+- `gvksWithAuthorizedSecondaryWatches` skips the secondary-watch SubjectAccessReview checks when `ContextKeyWSError` is already set. A rejected WebSocket no longer issues SARs with an empty identity, and its `WSCloseUnauthorized` (4001) is not overwritten by `WSCloseServiceUnavailable` (4002).
+- `AuthModeDisabled` is unchanged. Regression tests: `TestAuthMiddlewareFlow`, `TestGetResourceDeniesUnauthorizedCaller`, `TestWebSocketRoutesRejectUnauthenticatedRequests`.
+
+Picked to release-0.21 and release-0.20, the two lines that have per-user authorization (source: pr-20585.md, pr-20599.md, pr-20601.md).
 
 ## Related pages
 

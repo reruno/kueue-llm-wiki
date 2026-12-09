@@ -2,9 +2,9 @@
 
 **Summary**: A [[workload]]'s priority is the integer used by the [[queueing-strategy]] heap and by [[preemption]]. It comes from either a stock `scheduling.k8s.io/PriorityClass` (via the Pod template) or, more commonly for Kueue, a `kueue.x-k8s.io/WorkloadPriorityClass` — the latter decouples "how does this job queue?" from "how does the Pod preempt other Pods on the node?"
 
-**Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-13775.md, pr-13719.md, pr-16422.md, pr-14411.md, pr-16474.md, pr-17309.md, pr-17313.md, issue-16333.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/controller/jobframework/validation.go, raw/kueue/pkg/controller/jobs/deployment/deployment_webhook.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-17991.md, pr-18127.md, pr-18287.md, pr-18329.md, pr-18758.md
+**Sources**: `raw/github/kubernetes-sigs__kueue/`., pr-13775.md, pr-13719.md, pr-16422.md, pr-14411.md, pr-16474.md, pr-17309.md, pr-17313.md, issue-16333.md, raw/kueue/pkg/controller/jobframework/reconciler.go, raw/kueue/pkg/controller/jobframework/validation.go, raw/kueue/pkg/controller/jobs/deployment/deployment_webhook.go, raw/kueue/CHANGELOG/CHANGELOG-0.20.md, raw/kueue/CHANGELOG/CHANGELOG-0.19.md, pr-17991.md, pr-18127.md, pr-18287.md, pr-18329.md, pr-18758.md; 2026-12-09 batch: pr-20561.md, pr-20564.md
 
-**Last updated**: 2026-11-24
+**Last updated**: 2026-12-09
 
 ---
 
@@ -120,6 +120,10 @@ Changes to `kueue.x-k8s.io/priority-boost` re-evaluate pending Workloads for cla
 ## Deployments: adding the priority class to a running Deployment
 
 The Deployment webhook no longer rejects adding `kueue.x-k8s.io/priority-class` to a Deployment with ready replicas (it used to say "WorkloadPriorityClass cannot be added to a non-suspended workload"); only removing the label is rejected. Every Pod has its own Workload from the template labels, so the label change causes a normal rolling update: new Pods are admitted with the priority, running Pods keep theirs. Shared validation for Jobs, StatefulSets and LeaderWorkerSets is unchanged (source: pr-18287.md).
+
+## Jobs are reconciled when the WorkloadPriorityClass they name is created (`JobsWatchWorkloadPriorityClasses`, Beta, on; pr-20215 picks pr-20561 / pr-20564)
+
+A job that names a `WorkloadPriorityClass` (`kueue.x-k8s.io/priority-class` label) before that class exists fails Workload construction and is retried with backoff, so it waited up to about 17 minutes after the class appeared. With the `JobsWatchWorkloadPriorityClasses` gate (Beta, enabled by default; listed under version 0.22 on main), the job controllers watch WorkloadPriorityClass objects and re-reconcile the jobs that name a class when it is **created**. The change covers the framework-based integrations, including LeaderWorkerSet and StatefulSet (integration tests added in the picks). The DisaggregatedSet reconciler change exists on main only: DisaggregatedSet is absent from release-0.20, so that part and its test were dropped from pr-20564 (source: pr-20561.md, pr-20564.md).
 
 ## Related pages
 
