@@ -86,6 +86,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from http.client import IncompleteRead
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -289,7 +290,8 @@ def http(url: str, payload: dict | None = None) -> tuple[Any, dict[str, str]]:
                 time.sleep(2 ** attempt)
                 continue
             raise
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, IncompleteRead) as e:
+            # A cut-off response body is a network error too: retry it.
             if attempt < 5:
                 time.sleep(2 ** attempt)
                 continue
