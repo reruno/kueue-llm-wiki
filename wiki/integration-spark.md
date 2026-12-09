@@ -68,7 +68,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20148
   - id: pr-20460
     resource: https://github.com/kubernetes-sigs/kueue/pull/20460
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pr-20214
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20214
+  - id: issue-18107
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18107
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T19:27:22Z" }
 ---
 
 # Integration: SparkApplication
@@ -96,7 +100,16 @@ Kueue suspends a SparkApplication by setting `spec.suspend = true`. Dynamic allo
 
 ## MultiKueue support
 
-**Not supported** — no `multiKueueAdapter` exists for SparkApplication.[^pkg-controller-jobs-sparkapplication]
+MultiKueue supports SparkApplication since [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214) (fixes [issue #18107](https://github.com/kubernetes-sigs/kueue/issues/18107); milestone v0.22, on `main` at the time of writing). The adapter lives in `sparkapplication_multikueue_adapter.go`[^pr-20214][^issue-18107].
+
+- **Defaulting.** On the manager cluster, Kueue defaults `spec.managedBy` to `kueue.x-k8s.io/multikueue`. The Spark Operator on the manager then does not submit the application. Only the worker that admits the Workload runs it.
+- **Dispatch and status.** The adapter creates the SparkApplication in the worker cluster that admits the Workload. It copies the worker status back to the manager.
+- **PodsReady on the manager.** The executor Pods exist only in the worker cluster. On the manager, `PodsReady` is true once the application is `RUNNING`.
+- **Elastic applications are rejected.** The webhook rejects an elastic SparkApplication that MultiKueue manages, on creation. MultiKueue does not sync the executor count.
+- **Worker set-up.** Install the SparkApplication CRD in each worker cluster. Give the MultiKueue service account in each worker permission to manage `sparkapplications` and to read `sparkapplications/status`. A worker without these has an inactive `MultiKueueCluster`. The integration is opt-in. A reviewer decided that it needs no ACTION REQUIRED release note[^pr-20214] ([comment](https://github.com/kubernetes-sigs/kueue/pull/20214#issuecomment-7558304308)).
+- **E2E.** The e2e test runs in `test-multikueue-e2e-extended-shard-0`. It checks that no driver Pod runs in the manager namespace.
+
+See [multikueue: Which integrations are supported](multikueue.md#which-integrations-are-supported).[^pkg-controller-jobs-sparkapplication]
 
 ## Required labels
 
@@ -198,3 +211,5 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 [^pr-19562]: [PR #19562](https://github.com/kubernetes-sigs/kueue/pull/19562)
 [^pr-20148]: [PR #20148](https://github.com/kubernetes-sigs/kueue/pull/20148)
 [^pr-20460]: [PR #20460](https://github.com/kubernetes-sigs/kueue/pull/20460)
+[^pr-20214]: [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214)
+[^issue-18107]: [Issue #18107](https://github.com/kubernetes-sigs/kueue/issues/18107)

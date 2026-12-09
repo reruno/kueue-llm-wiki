@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Ingest of data-collection 183457496666e892aa8ecf14f3094299cb201a26
+
+- **Sources used**: `raw/github/pr-20214.md`, `raw/github/issue-18107.md`, `raw/github/pr-20451.md`, `raw/github/issue-20446.md`, `raw/github/pr-18397.md` (already in the wiki, no change), `raw/github/pr-20857.md` (cherry-pick link).
+- **Not used**: open PRs and issues, KEPs, test and CI cleanups, cherry-pick bookkeeping, and the nine CVEs in `raw/cve/`. The CVEs concern OpenShift, NGINX Gateway Fabric, Traefik, RabbitMQ operator and Kubernetes CRD or GC issues. They add no new Kueue pattern.
+- `integration-spark.md`: replaced "MultiKueue: not supported" with the new adapter (defaulting of `managedBy`, status copy, `PodsReady` on the manager, elastic rejection, worker set-up).
+- `multikueue.md`: added SparkApplication to the supported integrations. Added the section on the manager `status.startTime` (keep rules, nil case, `completionTime` clamp, Kubernetes versions without the resume exemption).
+- `integration-batchjob.md`: added a short note and a link for the kept manager `startTime`.
+
 ### Review practices replace the reviewer profiles
 
 The wiki is for the community, so it does not profile named people.

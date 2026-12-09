@@ -223,7 +223,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20113
   - id: pr-20118
     resource: https://github.com/kubernetes-sigs/kueue/pull/20118
-generated: { by: kueue-llm-wiki/agent, at: "2026-12-07T00:00:00Z" }
+  - id: pr-20214
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20214
+  - id: issue-18107
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18107
+  - id: pr-20451
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20451
+  - id: issue-20446
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20446
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T19:27:22Z" }
 ---
 
 # MultiKueue
@@ -254,6 +262,7 @@ Not every job integration trivially mirrors. MultiKueue has specific integration
 
 - batch/v1 Job, JobSet — early and stable.
 - Kubeflow jobs (PyTorchJob, MPIJob, TFJob, etc.) — rolled out later.
+- SparkApplication — adapter added in [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214) (v0.22). See [integration-spark: MultiKueue support](integration-spark.md#multikueue-support).[^pr-20214]
 - RayJob, RayCluster — worker-side reconciliation is complex because Ray's state is non-trivial.
 - Plain Pods and PodGroups — added with caveats ([issue #2341](https://github.com/kubernetes-sigs/kueue/issues/2341), [issue #4719](https://github.com/kubernetes-sigs/kueue/issues/4719)).
 - Priority class mutation on managed workloads ([issue #7429](https://github.com/kubernetes-sigs/kueue/issues/7429) — support mutating the priority class for workloads managed by MultiKueue).
@@ -487,6 +496,22 @@ A batch/Job that is re-dispatched after an eviction (for example `EvictedDueToNo
 
 Shipped in **v0.20.3** (#17569) and **v0.19.10** (listed as #17059; release-0.19 cherry-pick [PR #17574](https://github.com/kubernetes-sigs/kueue/pull/17574))[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md][^pr-17569][^pr-17574].
 
+## batch/Job: the manager's `status.startTime` is kept (pr-20451, fixes issue-20446)
+
+The worker may preempt a Workload and re-admit it within a second. The manager does not see the eviction, so its Job stays unsuspended with the old `status.startTime`. The worker Job was suspended and resumed, so it has a new `startTime` (or none, while it is evicted). The adapter copied the worker status, and the API server then rejected every sync. The error is `status.startTime: Required value: startTime cannot be removed for unsuspended job`. The check is `RejectStartTimeUpdateForUnsuspendedJob` (Kubernetes 1.35+). It rejects any change of a non-nil `startTime`, not only a removal[^issue-20446].
+
+Effect: the manager Job stays `active: 1`, the Workload stays `Admitted` and holds quota, and the final sync after the worker Job completes also fails. If the worker Job has `ttlSecondsAfterFinished`, the TTL controller deletes the finished worker Job later. The manager may then create the Job on the worker again, so a finished Job can run a second time. The workaround was to delete the manager Job by hand[^issue-20446].
+
+[PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451) (merged 2026-12-09, milestone v0.22) changes `determineStatusUpdate`. Everything else still comes from the worker through `mergeJobStatus`. While the local Job is **unsuspended**, `status.startTime` follows these rules:
+
+1. Keep the manager `startTime` when it is set. The API cannot change it, and on the manager it is informational only.
+2. If the manager `startTime` is nil, take the worker value. Kueue does not set the manager `startTime`. The API allows nil to set. A finished Job without `startTime` is rejected (`RejectFinishedJobWithoutStartTime`).
+3. If the worker `completionTime` is before the kept `startTime`, raise `completionTime` to the `startTime`. The clocks of the two clusters can differ. The API requires `completionTime >= startTime` (`RejectCompletionTimeBeforeStartTime`). The adapter logs the clamp at V(3).
+
+There is no resume exception. The API server allows a `startTime` change while a Job resumes, but the `isJobResuming` exemption does not exist in Kubernetes 1.32.0-1.32.9, 1.33.0-1.33.5 and 1.34.0-1.34.1. It also depends on a sync landing inside the short suspension window. When the local Job is suspended, `startTime` is still synced as before[^pr-20451]. A cherry-pick to release-0.21 is open ([PR #20857](https://github.com/kubernetes-sigs/kueue/pull/20857)).
+
+Constraint for new code: when you copy a worker status onto a `managedBy` Job, check which status fields the API server validates for an unsuspended Job (`failed`, `startTime`, `completionTime`). See [batch/Job: the manager's `status.failed` never decreases](#batchjob-the-managers-statusfailed-never-decreases).
+
 ## `MultiKueueKubeConfigPathValidation` is Beta (v0.20)
 
 [PR #13706](https://github.com/kubernetes-sigs/kueue/pull/13706) (fixes #13704) graduated the gate to **Beta, on by default in v0.20** (Alpha since 0.19). `MultiKueueCluster` kubeconfigs with `locationType: Path` must then live under **`/etc/multikueue/kubeconfigs/`**. Disabling the gate restores any file path, which can expose sensitive files readable by the manager[^pr-13706][^pkg-features-kube_features.go]. See [security](security.md).
@@ -695,3 +720,7 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pr-20113]: [PR #20113](https://github.com/kubernetes-sigs/kueue/pull/20113)
 [^pr-20118]: [PR #20118](https://github.com/kubernetes-sigs/kueue/pull/20118)
 [^pr-19990]: [PR #19990](https://github.com/kubernetes-sigs/kueue/pull/19990)
+[^pr-20214]: [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214)
+[^issue-18107]: [Issue #18107](https://github.com/kubernetes-sigs/kueue/issues/18107)
+[^pr-20451]: [PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451)
+[^issue-20446]: [Issue #20446](https://github.com/kubernetes-sigs/kueue/issues/20446)

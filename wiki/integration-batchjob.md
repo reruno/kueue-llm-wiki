@@ -33,7 +33,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16111
   - id: pr-15444
     resource: https://github.com/kubernetes-sigs/kueue/pull/15444
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pr-20451
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20451
+  - id: issue-20446
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20446
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T19:27:22Z" }
 ---
 
 # Integration: batch/v1 Job
@@ -55,6 +59,8 @@ With the `ElasticJobsViaWorkloadSlices` feature gate (see [elastic-jobs](elastic
 The batch/v1 Job adapter is the canonical MultiKueue adapter: the manager creates a mirror Job on the worker; status is mirrored back. See [multikueue](multikueue.md).
 
 **Re-dispatch keeps `status.failed` from decreasing.** A re-dispatched worker Job starts at `status.failed=0`. On Kubernetes 1.35+ the API server rejects a status update that lowers `failed` on a `managedBy` Job. The rejected sync left the manager Job without the new worker's active and ready Pods, so the Workload hit the `PodsReady` timeout and was evicted again, in a loop ([issue #17047](https://github.com/kubernetes-sigs/kueue/issues/17047)). Since [PR #17059](https://github.com/kubernetes-sigs/kueue/pull/17059), `determineStatusUpdate` builds the status with `mergeJobStatus`. It copies the worker status but keeps `Failed = max(local, remote)`. `succeeded` is still copied verbatim. Shipped in **v0.20.3** and **v0.19.10**[^pr-17059][^pkg-controller-jobs-job-job_multikueue_adapter.go][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. Details: [multikueue: batch/Job: the manager's `status.failed` never decreases](multikueue.md#batchjob-the-managers-statusfailed-never-decreases).
+
+**The manager `status.startTime` is kept.** While the manager Job is unsuspended, the adapter keeps its `startTime` and does not copy the new worker value. Otherwise the API server rejects the sync after a quick worker-side preempt and re-admit. If the manager value is nil, the worker value is used. The adapter clamps `completionTime` up to `startTime`. Details: [multikueue: the manager's `status.startTime` is kept](multikueue.md#batchjob-the-managers-statusstarttime-is-kept-pr-20451-fixes-issue-20446)[^pr-20451].
 
 ## MultiKueue does not copy `spec.ttlSecondsAfterFinished`
 
@@ -96,3 +102,4 @@ The Job-to-Workload equivalence check added in #14585 compares the topology requ
 [^pr-18218]: [PR #18218](https://github.com/kubernetes-sigs/kueue/pull/18218)
 [^issue-18217]: [issue #18217](https://github.com/kubernetes-sigs/kueue/issues/18217)
 [^pr-18503]: [PR #18503](https://github.com/kubernetes-sigs/kueue/pull/18503)
+[^pr-20451]: [PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451)
