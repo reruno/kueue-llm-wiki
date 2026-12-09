@@ -3,8 +3,7 @@
 Download CVEs from the NVD API v2.0 for Kueue's ecosystem and related
 batch/job-queue projects, writing one Markdown file per CVE into raw/cve/.
 
-Each file is structured to be maximally useful for training a security
-evaluation domain (security.md) inside the code-eval skill.  The fields
+The wiki security pages (wiki/security*.md) use these files. The fields
 captured go beyond the raw NVD data: attack category, root-cause class,
 Go/Kubernetes-specific code patterns, and mitigation guidance are derived
 from the CVE description and CVSS vector.

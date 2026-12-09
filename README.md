@@ -42,7 +42,7 @@ Tools that read OKF can use the wiki directly. Any Markdown viewer can show it, 
 ## Use the wiki with an AI agent
 
 - Open this repository in your agent. [`AGENTS.md`](AGENTS.md) tells the agent how to use and update the wiki. `CLAUDE.md` imports it.
-- Skills are in [`.agents/skills/`](.agents/skills/). The `kueue-wiki` skill answers Kueue questions from the wiki.
+- The [`kueue-wiki`](.agents/skills/kueue-wiki/SKILL.md) skill answers Kueue questions from the wiki.
 - You can also point an agent at `wiki/` from another repository, for example from a clone of Kueue.
 
 ## Update the wiki yourself

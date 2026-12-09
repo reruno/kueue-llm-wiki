@@ -39,7 +39,7 @@ wiki/                  The OKF bundle.
   log.md               History of wiki changes, newest first.
   glossary.md          Kueue terms. Read it when a term is not clear.
   <page>.md            One concept for each page.
-.agents/skills/        Skills (SKILL.md). `.claude/skills` is a link to this folder.
+.agents/skills/        The `kueue-wiki` skill. `.claude/skills` is a link to this folder.
 .cache/                Gitignored. The JSON cache of collect_gh.py.
 ```
 
