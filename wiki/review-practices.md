@@ -121,6 +121,7 @@ sources:
   - id: pr-18799
     resource: https://github.com/kubernetes-sigs/kueue/pull/18799
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:51:17Z" }
+x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
 # Review Practices in Kueue

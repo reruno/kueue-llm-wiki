@@ -4,6 +4,10 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of review-practices.md against kueue@631bb41e4: 24 claims checked, 0 fixed.
+
+- No fixes. The code confirms the `OWNERS` filters and aliases, the `jobframework` `OWNERS` exclusions, the local `OWNERS` files, the `AGENTS.md` canary and Contribution Workflow, the reviewer and PR evidence skills, and the `requiredfields` linter rule.
+
 ### Audit of security-authn-authz.md against kueue@631bb41e4: 46 claims checked, 13 fixed.
 
 - Webhook trust boundary: the webhook server uses server-side TLS only and checks no client certificate; removed "mutual TLS" (two places).
