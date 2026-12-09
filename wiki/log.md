@@ -4,6 +4,11 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-09
 
+### Audit of provisioning-request.md against kueue@631bb41e4: 45 claims checked, 2 fixed.
+
+- Fixed the state of PR #20155: it was closed without a merge, not open. Fixed the merge date of PR #20213 (2026-12-02).
+- Added the stage of `EnforceProvisioningPodTemplateContents` (Beta, default on) and the behaviour with the gate off.
+
 ### Audit of job-framework-interface.md against kueue@631bb41e4: 60 claims checked, 2 fixed.
 
 - `job-framework-interface.md`: issue #16457 (graduate `SkipChildJobSuspension` to Beta) is closed. The gate stays Alpha, off. The text now says this.

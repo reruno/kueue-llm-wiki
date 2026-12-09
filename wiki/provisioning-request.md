@@ -75,7 +75,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20742
   - id: pr-20743
     resource: https://github.com/kubernetes-sigs/kueue/pull/20743
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T21:00:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T22:14:09Z" }
+x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
 # ProvisioningRequest
@@ -155,7 +156,7 @@ The controller computes a deterministic PodTemplate name (`ppt-<workload>-<check
 - `createPodTemplate` is split into a pure `buildPodTemplate` (deep-copies the PodSet template because `podset.Merge` mutates in place).
 - On reconcile: **create** when absent; **skip** when equivalent to the Kueue-derived contents (shared `equality.ComparePodTemplate`, same strategy as Job to Workload); **replace** (delete then create) when a pre-existing object differs. Replace rather than Retry avoids blocking re-admission after preemption when attempt 1 collides with a leftover template from a prior flavor. A recreate racing the still-finalizing delete returns the error and controller-runtime retries with backoff; no admission-check Retry is involved.
 - Ownership/label checks are deliberately not the trust boundary, because a tenant who can write PodTemplates can forge them.
-- Gated by `EnforceProvisioningPodTemplateContents` (renamed from `RetryProvisioningDueInconsistentPodTemplate` before release). Out of scope: ProvisioningRequest name squatting and post-creation tampering.
+- Gated by `EnforceProvisioningPodTemplateContents` (Beta, on by default since v0.20; [`kube_features.go:1527`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1527)); with the gate off, Kueue reuses the divergent PodTemplate. Renamed from `RetryProvisioningDueInconsistentPodTemplate` before release. Out of scope: ProvisioningRequest name squatting and post-creation tampering.
 
 ## Name truncation and the attempt suffix
 
@@ -188,7 +189,7 @@ After quota reservation the provisioning controller creates a ProvisioningReques
 
 `syncPodTemplate` (CapacityBuffer) compared the PodTemplate built from the Workload with the stored object. The API server defaults container fields such as `imagePullPolicy`, so a template Kueue had just created looked divergent and was deleted and recreated on the next reconcile. CapacityBuffer and ProvisioningRequest now share `CompareProvisioningPodTemplates`: it checks node selector and affinity, then applies the PodTemplate API defaults to a copy of the desired template before comparing containers. An owned template that differs only by defaults is kept (same UID); a template left over from another flavor is still replaced. **Known gap (open, issue-19799):** the comparison can keep a PodTemplate whose `volumes` differ[^pr-19694][^issue-19799].
 
-## PodTemplate ownership transfer survives informer-cache lag (pr-19803, fixes issue-19774; v0.20 pick pr-20157 merged, v0.21 pick pr-20155 still open; a second v0.21 pick, pr-20213, was merged 2026-12-01)
+## PodTemplate ownership transfer survives informer-cache lag (pr-19803, fixes issue-19774; v0.20 pick pr-20157 merged, v0.21 pick pr-20155 was closed without a merge on 2026-12-01; a second v0.21 pick, pr-20213, was merged 2026-12-02)
 
 After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` moves the PodTemplate's controller owner from the Workload to the ProvisioningRequest. It used to look the PodTemplate up in the informer cache and ignore NotFound, and nothing re-triggered a reconcile because PodTemplates were not watched, so the template could stay owned by the Workload and outlive its ProvisioningRequest. Now `ensurePodTemplate` and `createProvisioningRequest` **return** the PodTemplates they create or select, and the transfer uses those objects (`transferPodTemplateOwnership`, [`controller.go:651`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L651)). An earlier revision of the PR also added `.Owns(&corev1.PodTemplate{})`. The merged code does not watch PodTemplates: `SetupWithManager` owns only `ProvisioningRequest` objects ([`controller.go:1127`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/provisioning/controller.go#L1127)). (Correction 2026-12-09: earlier text said that the controller watches PodTemplates.)[^pr-19803][^pr-19712][^pkg-controller-admissionchecks-provisioning-controller.go-272f]
 
