@@ -1,5 +1,5 @@
 {
-  "high_water": "2026-12-09T19:14:07Z",
+  "high_water": "2026-12-09T20:14:31Z",
   "items": {
     "issue-10": {
       "state": "open",
@@ -8692,6 +8692,10 @@
     "issue-20859": {
       "state": "open",
       "updated_at": "2026-12-09T17:55:50Z"
+    },
+    "issue-20866": {
+      "state": "open",
+      "updated_at": "2026-12-09T20:08:12Z"
     },
     "issue-2094": {
       "state": "closed",
@@ -44786,7 +44790,7 @@
     },
     "pr-19938": {
       "state": "open",
-      "updated_at": "2026-12-02T17:48:26Z"
+      "updated_at": "2026-12-09T19:50:19Z"
     },
     "pr-19940": {
       "state": "merged",
@@ -46270,7 +46274,7 @@
     },
     "pr-20398": {
       "state": "open",
-      "updated_at": "2026-12-09T01:32:06Z"
+      "updated_at": "2026-12-09T20:13:22Z"
     },
     "pr-20399": {
       "state": "merged",
@@ -47530,7 +47534,7 @@
     },
     "pr-20740": {
       "state": "open",
-      "updated_at": "2026-12-09T19:25:05Z"
+      "updated_at": "2026-12-09T19:38:01Z"
     },
     "pr-20741": {
       "state": "merged",
@@ -47574,7 +47578,7 @@
     },
     "pr-20755": {
       "state": "open",
-      "updated_at": "2026-12-09T14:49:47Z"
+      "updated_at": "2026-12-09T19:39:29Z"
     },
     "pr-20756": {
       "state": "open",
@@ -47610,7 +47614,7 @@
     },
     "pr-20764": {
       "state": "open",
-      "updated_at": "2026-12-09T11:16:08Z"
+      "updated_at": "2026-12-09T20:09:43Z"
     },
     "pr-20765": {
       "state": "open",
@@ -47746,7 +47750,7 @@
     },
     "pr-20803": {
       "state": "open",
-      "updated_at": "2026-12-09T18:31:33Z"
+      "updated_at": "2026-12-09T20:00:23Z"
     },
     "pr-20804": {
       "state": "merged",
@@ -47967,6 +47971,18 @@
     "pr-20863": {
       "state": "open",
       "updated_at": "2026-12-09T19:21:31Z"
+    },
+    "pr-20864": {
+      "state": "open",
+      "updated_at": "2026-12-09T19:42:36Z"
+    },
+    "pr-20865": {
+      "state": "open",
+      "updated_at": "2026-12-09T20:20:19Z"
+    },
+    "pr-20867": {
+      "state": "open",
+      "updated_at": "2026-12-09T20:23:15Z"
     },
     "pr-2087": {
       "state": "merged",
