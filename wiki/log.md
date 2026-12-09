@@ -1413,3 +1413,17 @@ Cross-slice facts were relayed between slices or applied by the coordinator (`jo
 - **Merged but no release note and no behaviour description**: pr-20792 / 20795 (nil-pointer panic in `SetNodeCondition` when the condition is missing; the raw files give only the title), pr-20790 (LWS dependency bump to v1.1.0), pr-20744 (staging image build service account).
 - Test, CI, lint, dependency and cleanup: issue-20736, 20751, 20771, 20776, 20778, 20780, 20791, 20800, 20807, 20808, 20817, 20822, 20826, 20827; pr-20706-20713, 20715, 20716 (already recorded), 20720-20721, 20732, 20741, 20764, 20766, 20767, 20772-20775, 20777, 20779, 20781-20789, 20794-20799, 20805-20806, 20811-20823, 20825, 20828, 20830-20838, 20840-20847 (TrainJob reconciler data race pr-20823 / 20831 / 20832 is test-only: Kubeflow Trainer globals raced in the MultiKueue integration suite).
 - Ownership and website: pr-20729, 20757-20759, 20819, 20820, 20733, 20738.
+
+## 2026-12-09 — Ingest of data-collection 84f99b16b9631097d2103063527b3c61ba245c1b: no wiki pages changed
+
+- **Date**: 2026-12-09
+- **Data-collection commit**: 84f99b16b9631097d2103063527b3c61ba245c1b
+- **Method**: descriptions, release notes, labels and merge state read for every file; diffs are not in the raw files.
+- **Source files analysed**: raw/cve/CVE-2026-127317, CVE-2026-133354, CVE-2026-136558; raw/github/kubernetes-sigs__kueue/issue-20856; pr-20848, 20849, 20850, 20851, 20852, 20853, 20854, 20855, 20857, 20858.
+
+**Pages created or updated**: none. `index.md` is unchanged.
+
+**Excluded**
+- **Open or unmerged, not recorded as shipped**: pr-20857 (release-0.21 cherry-pick of #20451, MultiKueue: keep the manager Job `startTime` when the local Job is unsuspended; fixes a batch/Job staying active on the manager and holding quota after the worker preempted and quickly re-admitted it). It is open and not approved. Record it once merged, together with #20451 on main. pr-20849 (open draft; test-only cherry-pick).
+- **Unrelated CVEs**: CVE-2026-127317 (Portworx Spec Generator input validation), CVE-2026-133354 (OpenShift OLMv0 aggregated ClusterRole privilege escalation), CVE-2026-136558 (Azure Kubernetes Service incorrect authorization). None affects Kueue code, and none adds a Kueue-specific pattern beyond what `security*.md` already covers.
+- **Test, cleanup and rename only (`release-note-none`)**: pr-20848 / 20850 / 20851 (table-driven `TestDynamicQuotaOrchestratorReconcile`), pr-20852 (DRA `firstAvailable` claim-charge test cleanup and integration suite rename, #20428), pr-20853 (`TASFlavorSnapshot.FindTopologyAssignmentsForFlavor` split into smaller helpers, #20519; refactor, no behaviour change), pr-20854 / 20855 (TrainJob `runtimepatch` library renames, #20847), pr-20858 / issue-20856 (`cmp.Diff` in `TestCustomLogProcessor`).
