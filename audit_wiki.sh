@@ -95,9 +95,11 @@ for PAGE in "${PAGES[@]}"; do
 
     FINDINGS="$(python3 scripts/lint_wiki.py "$PAGE" | sed -n 's/^stale: [^:]*:\([0-9]*\): /- line \1: /p')"
     ERRATA=""
+    REPORTS=()
     for REPORT_FILE in errata/*.md; do
         [[ -f "$REPORT_FILE" ]] && grep -qF "$PAGE" "$REPORT_FILE" || continue
         grep -qE '^status:[[:space:]]*(fixed|rejected)' "$REPORT_FILE" && continue
+        REPORTS+=("$REPORT_FILE")
         ERRATA+="### \`${REPORT_FILE}\`"$'\n\n'"$(cat "$REPORT_FILE")"$'\n\n'
     done
     NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -133,6 +135,11 @@ for PAGE in "${PAGES[@]}"; do
 
     [[ -n "$CHECK_DIR" ]] && continue
 
+    # A report that stays open puts the page at the top of the queue again tomorrow.
+    for REPORT_FILE in "${REPORTS[@]}"; do
+        grep -qE '^status:[[:space:]]*(fixed|rejected)' "$REPORT_FILE" ||
+            echo "    Warning: the agent did not close ${REPORT_FILE}. The next audit takes ${PAGE} again." >&2
+    done
     if ! python3 scripts/lint_wiki.py --no-facts; then
         echo "    Warning: lint_wiki.py found errors after the audit." >&2
     fi

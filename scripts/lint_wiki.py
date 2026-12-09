@@ -26,7 +26,8 @@ can be wrong also when the script finds nothing.
 
 The script also gives each page a staleness score: the number of Kueue commits
 that changed the code of the page after the commit that the page was checked
-against (`x-code-commit`, or else the commit of its code links).
+against (`x-code-commit`, or else the commit of its code links). Commits that
+change only `_test.go` files do not count.
 """
 
 import argparse
@@ -318,10 +319,14 @@ class Code:
         return [line.split(":", 1)[1] for line in out.splitlines()]
 
     def churn(self, base, paths):
-        """Return the number of commits after base that changed one of paths."""
+        """Return the number of commits after base that changed one of paths.
+
+        Commits that change only tests do not count: they do not change what a page says.
+        """
         if not paths or not self.has_commit(base):
             return None
-        return int(self.git("rev-list", "--count", f"{base}..HEAD", "--", *sorted(paths)).strip())
+        return int(self.git("rev-list", "--count", f"{base}..HEAD", "--", *sorted(paths),
+                            ":!*_test.go").strip())
 
 
 def symbol_of(text, file):
