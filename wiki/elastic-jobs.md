@@ -4,6 +4,12 @@ title: Elastic jobs
 description: "Elastic jobs let an admitted job change its Pod count without suspension. With **WorkloadSlices** (KEP-77), a scale-down updates the admitted Workload in place, and a scale-up creates a replacement Workload that needs only the extra quota."
 tags: [admission-and-scheduling]
 sources:
+  - id: pr-16921
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16921
+  - id: pkg-controller-jobs-job-job_controller.go-L497
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L497
+  - id: pkg-controller-jobframework-utils.go-L349
+    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L349
   - id: kueue-github
     resource: https://github.com/kubernetes-sigs/kueue/issues
     title: Issues and pull requests of kubernetes-sigs/kueue
@@ -199,7 +205,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go
   - id: pkg-controller-jobs-job-job_webhook.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_webhook.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:52:20Z" }
 ---
 
 # Elastic jobs
@@ -341,7 +347,7 @@ The OpenAPI `Minimum` for `PodSet.minCount` was 1 while `PodSet.count` already a
 
 The elastic-job ungater used to ungate `podSet.count` Pods. [PR #14835](https://github.com/kubernetes-sigs/kueue/pull/14835) makes it read the count from **`status.admission.podSetAssignments[].count`** instead, so it never ungates more Pods than the admission actually granted. This matters once partial scale-up exists, where `admission.count` can be lower than `podSet.count`; it also fixes accounting after a scale-down. Workloads with no admission data, or with an unset count, fall back safely. Scale-down coverage was added in [PR #14897](https://github.com/kubernetes-sigs/kueue/pull/14897) / [PR #14899](https://github.com/kubernetes-sigs/kueue/pull/14899) / [PR #14900](https://github.com/kubernetes-sigs/kueue/pull/14900) ([issue #14896](https://github.com/kubernetes-sigs/kueue/issues/14896)).
 
-## Partial scale-up (Alpha, RayCluster only so far)
+## Partial scale-up (Alpha)
 
 [PR #14909](https://github.com/kubernetes-sigs/kueue/pull/14909) (part of #12100) adds the Alpha, off-by-default gate **`ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`** plus two annotation constants:
 
@@ -350,7 +356,7 @@ The elastic-job ungater used to ungate `podSet.count` Pods. [PR #14835](https://
 
 When the gate is on, the annotation is `partial`, and the RayCluster worker group sets `minReplicas`, `BuildPodSets` sets the worker PodSet's `MinCount` to the effective minimum worker count. With the gate off there is no behaviour change.
 
-End-to-end coverage for partial scale-up was added on main and release-0.20 with a real KubeRay operator: `test/e2e/.../extended/kuberay_partial_scaleup_test.go` checks that a RayCluster, RayJob and RayService scale-up above free quota is admitted partially and finished opportunistically once quota frees up[^pr-16189][^pr-17224] (fixes [issue #15323](https://github.com/kubernetes-sigs/kueue/issues/15323); tests only). Per the issue thread, partial scale-up for `batch/v1` Jobs is a Beta goal of the KEP, not part of the Alpha.
+End-to-end coverage for partial scale-up was added on main and release-0.20 with a real KubeRay operator: `test/e2e/.../extended/kuberay_partial_scaleup_test.go` checks that a RayCluster, RayJob and RayService scale-up above free quota is admitted partially and finished opportunistically once quota frees up[^pr-16189][^pr-17224] (fixes [issue #15323](https://github.com/kubernetes-sigs/kueue/issues/15323); tests only). **Correction (2026-12-09)**: this page said that partial scale-up for `batch/v1` Jobs is a later Beta goal. That is out of date. [PR #16921](https://github.com/kubernetes-sigs/kueue/pull/16921) (merged 2026-11-02) added it. When `ElasticPartialScaleUpEnabled` is true, the Job integration sets the PodSet `minCount` to the Pod count of the Job[^pr-16921][^pkg-controller-jobs-job-job_controller.go-L497]. The helper is true when the partial scale-up gate is on, the Job is elastic, and the scale-up strategy annotation is `partial`[^pkg-controller-jobframework-utils.go-L349]. SparkApplication also uses this helper for dynamic allocation.
 
 > **Superseded detail.** The `minReplicas` requirement above no longer holds: since [Partial scale-up: the baseline/target model](#partial-scale-up-the-baselinetarget-model) (pr-16209), `BuildPodSets` bootstraps a worker group's `MinCount` to its own `Replicas` whenever the partial annotation is set, and `MinReplicas` is not consulted at all[^pr-16209]. Since pr-16884 (backports pr-17366/0.20, pr-17367/0.19; shipped in v0.20.3 / v0.19.10 per the CHANGELOGs) that "own count" is `effectiveWorkerCount`, i.e. `Replicas` clamped to `[minReplicas, maxReplicas]`, not the raw `Replicas`; see [integration-rayjob](integration-rayjob.md)[^pr-16884].
 
@@ -605,3 +611,6 @@ A scheduler panic when an elastic group's leader scales up from zero while the w
 [^pkg-controller-jobframework-validation.go]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go)
 [^pkg-controller-jobs-job-job_webhook.go]: [`pkg/controller/jobs/job/job_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_webhook.go)
 [^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go)
+[^pr-16921]: [PR #16921](https://github.com/kubernetes-sigs/kueue/pull/16921)
+[^pkg-controller-jobs-job-job_controller.go-L497]: [`pkg/controller/jobs/job/job_controller.go#L497`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L497)
+[^pkg-controller-jobframework-utils.go-L349]: [`pkg/controller/jobframework/utils.go#L349`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L349)
