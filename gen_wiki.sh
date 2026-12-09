@@ -38,7 +38,7 @@ Usage: $0 [options]
 
 Options:
   --agent <name>       claude (default), codex, opencode or custom
-  --model <model>      Model for the agent (default: the agent's default; claude: sonnet)
+  --model <model>      Model for the agent (default: the agent's default; claude: opus)
   --max-budget <usd>   claude only: maximum USD for each call
   --effort <level>     claude only: low, medium, high or max
   --dry-run            Show the prompts and do not call the agent

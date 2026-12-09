@@ -2,7 +2,7 @@
 #
 # Variables:
 #   AGENT          claude, codex, opencode or custom
-#   MODEL          Model for the agent (claude: sonnet when empty)
+#   MODEL          Model for the agent (claude: opus when empty)
 #   MAX_BUDGET     claude only: maximum USD for each call
 #   EFFORT         claude only: low, medium, high or max
 #   ALLOWED_TOOLS  claude only: the --allowedTools value
@@ -12,7 +12,7 @@ run_agent() {
     local prompt="$1"
     case "$AGENT" in
         claude)
-            local args=(--print --model "${MODEL:-sonnet}" --permission-mode bypassPermissions
+            local args=(--print --model "${MODEL:-opus}" --permission-mode bypassPermissions
                 --allowedTools "$ALLOWED_TOOLS")
             [[ -n "${MAX_BUDGET:-}" ]] && args+=(--max-budget-usd "$MAX_BUDGET")
             [[ -n "${EFFORT:-}" ]] && args+=(--effort "$EFFORT")
