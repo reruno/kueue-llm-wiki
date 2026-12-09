@@ -477,10 +477,11 @@ class Store:
 
     def render(self, item: dict) -> bool:
         path = self.out / f"{key_of(item)}.md"
-        md = render_gh.render(item, self.repo)
-        if path.exists() and path.read_text() == md:
+        # Compare bytes: read_text() turns a "\r" in the item text into "\n".
+        md = render_gh.render(item, self.repo).encode()
+        if path.exists() and path.read_bytes() == md:
             return False
-        path.write_text(md)
+        path.write_bytes(md)
         return True
 
     def mark_missing(self, key: str) -> None:
