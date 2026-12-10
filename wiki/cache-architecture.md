@@ -134,7 +134,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
   - id: pkg-debugger-debugger.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/debugger/debugger.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
+  - id: pr-20355
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20355
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
 # Cache Architecture
@@ -337,7 +339,7 @@ The `pkg/debugger` package dumps the in-memory state. Send `SIGUSR2` to the mana
 
 ## Cached TAS topology trees
 
-With `TASCacheTopologyTree` (Beta/on from v0.20) the cache holds an **immutable topology tree per TAS flavor** and hands it to successive scheduler snapshots instead of rebuilding it each cycle. Mutable scheduling state stays in the snapshot, so concurrently created snapshots remain isolated; invalidation is driven by semantic node changes only (labels, taints, allocatable). Measured −71.7% CPU and −61.0% allocated bytes on a 2,500-node / 15-flavor benchmark. See [topology-aware-scheduling: Cached topology trees (`TASCacheTopologyTree`)](topology-aware-scheduling.md#cached-topology-trees-tascachetopologytree) ([PR #13819](https://github.com/kubernetes-sigs/kueue/pull/13819)).
+With `TASCacheTopologyTree` (Beta/on from v0.20) the cache holds an **immutable topology tree per TAS flavor** and hands it to successive scheduler snapshots instead of rebuilding it each cycle. Mutable scheduling state stays in the snapshot, so concurrently created snapshots remain isolated; invalidation is driven by semantic node changes only (labels, taints, allocatable, `spec.unschedulable`, Ready state). Since PR #20355, `Cache.Snapshot` takes one immutable `nodesSnapshot` of the TAS node cache, and all TAS parts of the cycle read the same nodes (see [topology-aware-scheduling: One node snapshot for each scheduling cycle](topology-aware-scheduling.md#one-node-snapshot-for-each-scheduling-cycle-pr-20355))[^pr-20355]. Measured −71.7% CPU and −61.0% allocated bytes on a 2,500-node / 15-flavor benchmark. See [topology-aware-scheduling: Cached topology trees (`TASCacheTopologyTree`)](topology-aware-scheduling.md#cached-topology-trees-tascachetopologytree) ([PR #13819](https://github.com/kubernetes-sigs/kueue/pull/13819)).
 
 ## `RequeueWorkload` owns the inflight cleanup
 
@@ -413,3 +415,4 @@ An assumed Workload's reservation exists only in the scheduler cache. If it is d
 [^pkg-cache-queue-inadmissible_workloads.go-272f3f31]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/inadmissible_workloads.go)
 [^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
 [^pkg-debugger-debugger.go]: [`pkg/debugger/debugger.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/debugger/debugger.go)
+[^pr-20355]: [PR #20355](https://github.com/kubernetes-sigs/kueue/pull/20355)

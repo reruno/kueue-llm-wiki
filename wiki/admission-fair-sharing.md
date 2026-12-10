@@ -72,6 +72,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/manager.go
   - id: issue-20454
     resource: https://github.com/kubernetes-sigs/kueue/issues/20454
+  - id: issue-20897
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20897
+  - id: pkg-cache-queue-cluster_queue.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go
+  - id: pkg-cache-scheduler-clusterqueue.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/clusterqueue.go
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
@@ -215,6 +221,15 @@ The pending heap and the visibility snapshot both read LocalQueue weights from t
 
 Scheduling-equivalence hashing does not compose correctly with usage-based admission fair sharing ([issue #14231](https://github.com/kubernetes-sigs/kueue/issues/14231), open).
 
+## Known problem: an `admissionScope` change does not change the queue order
+
+`spec.admissionScope` of a ClusterQueue is mutable. The scheduler cache copies the new value on update (`c.AdmissionScope = in.Spec.AdmissionScope` in `pkg/cache/scheduler/clusterqueue.go`)[^pkg-cache-scheduler-clusterqueue.go-68f4]. The queue manager does not:
+
+- `newClusterQueue` calls `afs.ResourceWeights(cq.Spec.AdmissionScope, afsConfig)` one time. The result goes into `compareFunc` of the active heap and into `snapshotSort` ([`cluster_queue.go:256`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go#L256)).
+- `ClusterQueue.Update` ([`cluster_queue.go:332`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go#L332)) updates the name, the queueing strategy, the namespace selector, the active state, the `ConcurrentAdmissionPolicy` and the configured resources. It does not read `spec.admissionScope`, and it does not rebuild the heap.
+
+So after a change of `admissionMode`, the pending queue keeps the order of the old mode until the Kueue manager restarts. This is true in both directions. The AFS usage accounting and the preemption order of the scheduler cache use the new mode[^pkg-cache-queue-cluster_queue.go-68f4][^issue-20897]. Work-around: restart the Kueue manager after the change, or recreate the ClusterQueue.
+
 ## Sampling continues while the ClusterQueue is inactive (pr-19307, backports pr-19697 / pr-19698)
 
 A LocalQueue whose ClusterQueue was inactive (for example `stopPolicy: Hold`) stopped sampling its consumed usage, so a Workload that finished or was evicted in that window was undercounted once the ClusterQueue became active again. Sampling now continues while the ClusterQueue is inactive[^pr-19697][^pr-19698] (flake [issue #19705](https://github.com/kubernetes-sigs/kueue/issues/19705) covered the held-ClusterQueue test).
@@ -285,3 +300,6 @@ Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInte
 [^pkg-controller-core-localqueue_controller.go]: [`pkg/controller/core/localqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/localqueue_controller.go)
 [^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/manager.go)
 [^issue-20454]: [Issue #20454](https://github.com/kubernetes-sigs/kueue/issues/20454)
+[^issue-20897]: [Issue #20897](https://github.com/kubernetes-sigs/kueue/issues/20897)
+[^pkg-cache-queue-cluster_queue.go-68f4]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go#L332-L348)
+[^pkg-cache-scheduler-clusterqueue.go-68f4]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/clusterqueue.go#L258)

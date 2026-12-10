@@ -4,6 +4,19 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-10
 
+### Ingest of data-collection d06bf41975c4fb7dd8372d2f9e48de27149a5980
+
+Sources: pr-20298, issue-20267, pr-20355, pr-20656, pr-20878, issue-20778, issue-20886, issue-20887, pr-20890 (named as a proposed fix), issue-20897, issue-14206, pr-20860, issue-18504, pr-20895 (named as a proposal), pr-15682 (named as a proposal). Read, no change to facts: pr-18547, pr-20392, pr-20451, pr-20870, issue-20868, pr-20882 (already in the wiki); open PRs, KEPs and feature requests (pr-13846, 14180, 14770, 15247, 16093, 16824, 17711, 18565, 18595, 19176, 19182, 19237, 19708, 19741, 19926, 20153, 20211, 20391, 20398, 20411, 20675, 20756, 20798, 20861, 20873; issue-12692, 13640, 14190, 14201, 15369, 15404, 16368, 18825, 20440, 8249, 9402); release, test, CI and cleanup items and cherry-picks (the rest of the list). Code checked at kueue@68f405c26057.
+
+- [multikueue](multikueue.md): new subsection on the batch/Job `ResetLocalStatus` (pr-20298): what it clears, when it does nothing, the elastic exclusion, and the step 6c wait for all workers with `workerLostTimeout`.
+- [integration-batchjob](integration-batchjob.md): MultiKueue paragraph on the reset of the copied `active` count (pr-20298).
+- [job-framework-interface](job-framework-interface.md): `MultiKueueLocalStatusResetter` now has two implementations (Pod, batch/Job).
+- [topology-aware-scheduling](topology-aware-scheduling.md): new subsection on the single `nodesSnapshot` for each cycle (pr-20355). Corrected the list of node changes that invalidate the cached tree. Helper split of `findLevelWithFitDomains` (pr-20656, pr-20878). Known problem: spreading does not count same-cycle placements (issue-20886, issue-20887).
+- [cache-architecture](cache-architecture.md): cached TAS trees section names the full invalidation set and the node snapshot (pr-20355).
+- [admission-fair-sharing](admission-fair-sharing.md): known problem, a change of `spec.admissionScope` does not change the pending queue order (issue-20897, checked in the code).
+- [dra](dra.md): the format of the unmapped DeviceClass error (issue-14206, checked in the code and tests).
+- [integration-rayjob](integration-rayjob.md): the webhook requires `shutdownAfterJobFinishes`, so `deletionRules` cannot be used (issue-18504).
+
 ### Ingest of data-collection cd7e6632787d18efd737d36bbb958e931bc07215
 
 Sources: pr-15263, pr-20870, pr-19267, issue-20868, issue-18521, issue-13974, issue-20454 (via pr-20462). Read, no change to facts: pr-19237, pr-20398, pr-20803, pr-20861 (open; proposals or KEP), pr-20857 (closed, not merged), pr-20858, pr-20862, pr-20864, pr-20865, pr-20867, pr-20869, pr-20871, pr-20872 (tests, docs or cleanup). Code checked at kueue@68f405c26057.

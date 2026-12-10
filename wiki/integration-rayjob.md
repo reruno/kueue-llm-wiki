@@ -109,7 +109,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/rayservice/rayservice_webhook.go
   - id: go.mod
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
+  - id: issue-18504
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18504
+  - id: pr-20895
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20895
+  - id: pkg-controller-jobs-rayjob-rayjob_webhook.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/rayjob/rayjob_webhook.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
 # Integration: RayJob and RayCluster
@@ -148,6 +154,12 @@ Kueue's RayCluster integration produces:
 The RayJob integration further accounts for the **submitter Pod** — a transient Pod that drives the job via the Ray client. "PodSets for RayJobs should account for submitter Job Pod" ([issue #1434](https://github.com/kubernetes-sigs/kueue/issues/1434)) tracked making that accounting explicit so the cluster's quota picture doesn't omit it.
 
 **Worker-group cap.** Because each worker group becomes its own PodSet and the head reserves one PodSet, the number of worker groups is bounded by the [workload](workload.md) `spec.podSets` length limit. [PR #11388](https://github.com/kubernetes-sigs/kueue/pull/11388) raised that limit from 8 to **10**, so a RayCluster/RayJob/RayService can now declare up to **9 worker groups** (was 7). #12819 (v0.19.0) raised it again to **18**, so up to **17 worker groups** on main.
+
+## RayJob must set `shutdownAfterJobFinishes`
+
+The RayJob webhook validates a RayJob that has `rayClusterSpec` and no `clusterSelector`. If `spec.shutdownAfterJobFinishes` is `false`, it rejects the RayJob with `a kueue managed job should delete the cluster after finishing`. Kueue releases the quota when the RayJob finishes, so a RayCluster that stays would use resources that Kueue does not count. A RayJob with `clusterSelector` and no `rayClusterSpec` uses an existing cluster, and the webhook skips this check ([`rayjob_webhook.go:156`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/rayjob/rayjob_webhook.go#L142-L158))[^pkg-controller-jobs-rayjob-rayjob_webhook.go-68f4].
+
+Because of this rule, a Kueue-managed RayJob cannot use KubeRay `spec.deletionStrategy.deletionRules`. KubeRay does not allow `deletionRules` together with `shutdownAfterJobFinishes: true`. KubeRay also requires `shutdownAfterJobFinishes: true` for a RayJob with `suspend: true`, and Kueue creates RayJobs suspended. Only the deprecated `onSuccess`/`onFailure` strategy is left. These KubeRay rules are from issue #18504 (KubeRay v1.7.1), not from the Kueue code[^issue-18504]. PR #20895 proposes to accept deletion rules in place of `shutdownAfterJobFinishes`[^pr-20895].
 
 ## Adding RayCluster support
 
@@ -359,3 +371,6 @@ Locked to `true`; it was Beta and default-on since v0.18. See [integration-spark
 [^issue-18566]: [issue #18566](https://github.com/kubernetes-sigs/kueue/issues/18566)
 [^pr-18038]: [PR #18038](https://github.com/kubernetes-sigs/kueue/pull/18038)
 [^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod)
+[^issue-18504]: [Issue #18504](https://github.com/kubernetes-sigs/kueue/issues/18504)
+[^pr-20895]: [PR #20895](https://github.com/kubernetes-sigs/kueue/pull/20895)
+[^pkg-controller-jobs-rayjob-rayjob_webhook.go-68f4]: [`pkg/controller/jobs/rayjob/rayjob_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/rayjob/rayjob_webhook.go#L142-L158)

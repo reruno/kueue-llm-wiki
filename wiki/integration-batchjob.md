@@ -33,6 +33,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16111
   - id: pr-15444
     resource: https://github.com/kubernetes-sigs/kueue/pull/15444
+  - id: pr-20298
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20298
+  - id: pkg-controller-jobs-job-job_multikueue_adapter.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/job/job_multikueue_adapter.go
   - id: pr-20451
     resource: https://github.com/kubernetes-sigs/kueue/pull/20451
   - id: issue-20446
@@ -41,7 +45,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
 # Integration: batch/v1 Job
@@ -86,6 +90,8 @@ The batch/v1 Job adapter is the canonical MultiKueue adapter: the manager create
 
 **The manager `status.startTime` is kept.** While the manager Job is unsuspended, the adapter keeps its `startTime` and does not copy the new worker value. Otherwise the API server rejects the sync after a quick worker-side preempt and re-admit. If the manager value is nil, the worker value is used. The adapter clamps `completionTime` up to `startTime`. Details: [multikueue: the manager's `status.startTime` is kept](multikueue.md#batchjob-the-managers-statusstarttime-is-kept-pr-20451-fixes-issue-20446)[^pr-20451].
 
+**The copied `active` count is reset when the remote is gone.** No job controller updates the manager Job. If the remote Job is removed before its final status is copied back, `status.active` stays above zero, and an evicted Workload keeps its quota. Since PR #20298 the adapter implements `ResetLocalStatus`. It sets `active` to 0, and `ready` to 0 when it is set. It does not change a finished Job or a Job with a deletion timestamp. The reconciler skips the reset for elastic Workloads, and it waits while any worker cluster cannot be read. Details: [multikueue: batch/Job: the copied `active` count is reset](multikueue.md#batchjob-the-copied-active-count-is-reset-pr-20298-fixes-issue-20267)[^pr-20298][^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4].
+
 ## MultiKueue does not copy `spec.ttlSecondsAfterFinished`
 
 When a `batch/v1` Job is dispatched through [multikueue](multikueue.md), the remote worker Job is created **without** `spec.ttlSecondsAfterFinished`, so the worker's TTL controller cannot delete the completed remote Job before its terminal status has been synced back to the manager. The manager Job keeps its own TTL and remains authoritative for cleanup. Behind `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` — Alpha/off on all branches (introduced Beta/on by pr-14734 but downgraded by #15126 before v0.20.0); enable it explicitly. See [multikueue: Worker Job TTL](multikueue.md#worker-job-ttl) ([PR #14734](https://github.com/kubernetes-sigs/kueue/pull/14734), [PR #14827](https://github.com/kubernetes-sigs/kueue/pull/14827), [PR #14828](https://github.com/kubernetes-sigs/kueue/pull/14828)).
@@ -127,5 +133,7 @@ The Job-to-Workload equivalence check added in #14585 compares the topology requ
 [^issue-18217]: [issue #18217](https://github.com/kubernetes-sigs/kueue/issues/18217)
 [^pr-18503]: [PR #18503](https://github.com/kubernetes-sigs/kueue/pull/18503)
 [^pr-20451]: [PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451)
+[^pr-20298]: [PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298)
+[^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4]: [`pkg/controller/jobs/job/job_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262)
 [^pkg-controller-jobs-job-job_controller.go]: [`pkg/controller/jobs/job/job_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)

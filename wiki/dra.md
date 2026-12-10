@@ -196,6 +196,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/resourceslice_controller.go
   - id: pkg-cache-scheduler-cache.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/cache.go
+  - id: issue-14206
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14206
+  - id: pkg-dra-claims.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/dra/claims.go
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
@@ -526,6 +530,16 @@ CEL availability, counter and capacity paths share one pool-eligibility helper. 
 
 kube-scheduler fails a whole claim if any named class is missing (in a request or a `firstAvailable` alternative), so admitting such a Workload left Pods unscheduled while holding quota. `GetResourceRequestsForResourceClaimTemplates` now checks every DeviceClass (in `exactly` requests and `firstAvailable` alternatives, empty names skipped) before the CEL check and returns a `NotFound` field error; QuotaReserved reports `DeviceClass does not exist`. The DeviceClass watcher is now registered whenever `KueueDRAIntegration` is on (previously required `KueueDRAIntegrationExtendedResource`); on DeviceClass creation it requeues, after one second, Workloads with claim templates, `QuotaReserved=False`, held back by DRA. Extended-resource processing in that handler still needs `KueueDRAIntegrationExtendedResource`[^pr-18809].
 
+## The message for an unmapped DeviceClass
+
+When a DeviceClass of an `exactly` request has no `deviceClassMappings` entry, `chargesForClaimSpec` returns a `NotFound` error on `...exactly.deviceClassName` with the class as the value and the origin `deviceClassNotFound`. `GetResourceRequestsForResourceClaimTemplates` replaces this error. The new error has the path `spec.podSets[i].template.spec.resourceClaims[j].resourceClaimTemplateName`, and the full sentence as its value ([`claims.go:323`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/dra/claims.go#L323-L328))[^pkg-dra-claims.go-68f4]. The Workload condition then reads:
+
+```text
+spec.podSets[0].template.spec.resourceClaims[0].resourceClaimTemplateName: Not found: "DeviceClass gpu.example.com is not mapped in DRA configuration for podset main"
+```
+
+Issue #14206 reports that the value is a sentence and that the path names a field that was found. The user docs (`setup_dra.md`) and `TestReconcileDRA` quote this string, so a change of the format must also change them[^issue-14206].
+
 ## Note on device tests and LimitRange
 
 A LimitRange-derived device request depends on the Workload and LimitRange watches; they are unordered, so the scheduler can admit from empty requests before the LimitRange reaches the manager cache (a test flake, not a product bug)[^pr-18749].
@@ -636,3 +650,5 @@ Two queues can hold a DRA Workload back. They react to a ResourceSlice event in 
 [^issue-17583]: [issue #17583](https://github.com/kubernetes-sigs/kueue/issues/17583)
 [^pkg-controller-core-resourceslice_controller.go]: [`pkg/controller/core/resourceslice_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/resourceslice_controller.go)
 [^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/cache.go)
+[^issue-14206]: [Issue #14206](https://github.com/kubernetes-sigs/kueue/issues/14206)
+[^pkg-dra-claims.go-68f4]: [`pkg/dra/claims.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/dra/claims.go#L160-L164)

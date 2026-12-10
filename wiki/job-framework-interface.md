@@ -64,6 +64,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/multikueue.go
   - id: pr-17420
     resource: https://github.com/kubernetes-sigs/kueue/pull/17420
+  - id: pr-20298
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20298
   - id: pr-17738
     resource: https://github.com/kubernetes-sigs/kueue/pull/17738
   - id: pr-16612
@@ -148,7 +150,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19034
   - id: pr-17747
     resource: https://github.com/kubernetes-sigs/kueue/pull/17747
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:25:53Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
@@ -236,7 +238,7 @@ A MultiKueue adapter (`IntegrationCallbacks.MultiKueueAdapter`) implements `Mult
 | `MultiKueueTerminalJobStatusSyncer` (`multikueue.go:62`) | `SyncTerminalJobStatus`: copy the terminal job status back when a worker still points at a replaced elastic Workload slice. It must not create or change remote objects. Only the Ray adapter implements it ([PR #18555](https://github.com/kubernetes-sigs/kueue/pull/18555), v0.21)[^pr-18555] |
 | `MultiKueueWatcher` | `GetEmptyList`, `WorkloadKeysFor`: watch remote objects and map them to manager Workloads |
 | `MultiKueueLocalJobWatcher` | `NewEmptyLocalJob`: watch the manager job so spec edits sync promptly (see [multikueue: Manager-side gate `MultiKueueRemoteSpecSync`](multikueue.md#manager-side-gate-multikueueremotespecsync)) |
-| `MultiKueueLocalStatusResetter` | `ResetLocalStatus`: clear the status copied from a remote object off a local object that stays in place while its Workload is requeued. It may run on every reconcile, so it must not write when there is nothing to reset, and a missing object is not an error. Only the single-Pod adapter implements it ([PR #17420](https://github.com/kubernetes-sigs/kueue/pull/17420); see [multikueue: Manager-side status reset after a requeue (`MultiKueueLocalStatusResetter`)](multikueue.md#manager-side-status-reset-after-a-requeue-multikueuelocalstatusresetter)) |
+| `MultiKueueLocalStatusResetter` | `ResetLocalStatus`: clear the status copied from a remote object off a local object that stays in place while its Workload is requeued. It may run on every reconcile, so it must not write when there is nothing to reset, and a missing object is not an error. The single-Pod adapter ([PR #17420](https://github.com/kubernetes-sigs/kueue/pull/17420)) and the batch/Job adapter ([PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298), clears `status.active` and `status.ready`) implement it. The reconciler does not call it for elastic Workloads[^pr-20298] (see [multikueue: Manager-side status reset after a requeue (`MultiKueueLocalStatusResetter`)](multikueue.md#manager-side-status-reset-after-a-requeue-multikueuelocalstatusresetter)) |
 | `MultiKueueMultiWorkloadAdapter` | `GetExpectedWorkloadCount`, `GetWorkloadIndex`: the job creates one Workload per component and they share one remote object. The reconciler then keeps that remote object until the last component Workload leaves the cluster ([PR #16612](https://github.com/kubernetes-sigs/kueue/pull/16612); see [multikueue: Remote cleanup for jobs with several Workloads (LeaderWorkerSet)](multikueue.md#remote-cleanup-for-jobs-with-several-workloads-leaderworkerset)). Only LeaderWorkerSet implements it |
 
 [^pkg-controller-jobframework-multikueue.go]
@@ -598,3 +600,4 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 [^pr-19138]: [PR #19138](https://github.com/kubernetes-sigs/kueue/pull/19138)
 [^pr-19034]: [PR #19034](https://github.com/kubernetes-sigs/kueue/pull/19034)
 [^pr-17747]: [PR #17747](https://github.com/kubernetes-sigs/kueue/pull/17747)
+[^pr-20298]: [PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298)

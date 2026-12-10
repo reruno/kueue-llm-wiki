@@ -461,6 +461,26 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17681
   - id: pr-15263
     resource: https://github.com/kubernetes-sigs/kueue/pull/15263
+  - id: pr-20355
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20355
+  - id: pr-20656
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20656
+  - id: pr-20878
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20878
+  - id: pr-20890
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20890
+  - id: issue-20886
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20886
+  - id: issue-20887
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20887
+  - id: pkg-cache-scheduler-snapshot.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/snapshot.go
+  - id: pkg-cache-scheduler-tas_nodes_cache.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_nodes_cache.go
+  - id: pkg-cache-scheduler-tas_flavor.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor.go
+  - id: pkg-cache-scheduler-tas_flavor_snapshot.go-68f4
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor_snapshot.go
   - id: pr-20870
     resource: https://github.com/kubernetes-sigs/kueue/pull/20870
   - id: pkg-util-waitforpodsready-waitforpodsready.go
@@ -518,6 +538,8 @@ flowchart TD
 ```
 
 With `TASBalancedPlacement` (Alpha, off), a preferred request without a tail slice tries balanced placement before this flow. If balanced placement fails, the flow above runs.
+
+On main, `findLevelWithFitDomains` only makes the decision. Helpers do each part: `sortedLevelDomains` (the domains that spreading does not ban, in placement order), `topFitDomain` and `bestFitDomain` (the domain for the whole PodSet), `firstFittingDomainIdx` and `reorderedFitDomain` (a later fitting domain after a reorder by preferred affinity or spreading), `levelNotFitReason` (the failure message), and `selectDomainsForSlices` (the split: leaders first, then workers, then a domain for the partial slice). `selectLeaderDomains` and `selectWorkerDomains` share `selectSliceDomain`. When the best-fit algorithm is in use and the first candidate can hold all remaining slices, it picks the best-fit domain of the top spreading tier instead (`findBestFitDomainForSlices`) ([`tas_flavor_snapshot.go:2445`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor_snapshot.go#L2445)). PR #20656 and PR #20878 made this split with no change of behaviour. The author of PR #20656 found two paths that the unit tests do not catch: a `levelNotFitReason` that does not count the partial slice, and a `selectLeaderDomains` that skips best fit[^pr-20656][^pr-20878][^pkg-cache-scheduler-tas_flavor_snapshot.go-68f4].
 
 ## Code map
 
@@ -660,7 +682,7 @@ The gate (**Beta/on from v0.20, Alpha/off on release-0.19** — cherry-picks [PR
 
 - the tree is reused while scheduling-relevant Node data is unchanged;
 - **mutable** scheduling state stays in each snapshot, so concurrently created snapshots remain isolated;
-- invalidation is driven by *semantic* node changes — labels, taints, allocatable resources. Node updates that cannot affect TAS placement do not invalidate.
+- invalidation is driven by *semantic* node changes. On main, `nodesCache.generation` increments when a node is added or removed, when its labels, taints, allocatable resources or `spec.unschedulable` change, and when it turns Ready or not Ready. Node updates that cannot affect TAS placement do not invalidate[^pkg-cache-scheduler-tas_nodes_cache.go-68f4].
 
 Benchmark, 2,500 nodes / 15 TAS flavors / one non-TAS pod per node:
 
@@ -671,6 +693,18 @@ Benchmark, 2,500 nodes / 15 TAS flavors / one non-TAS pod per node:
 | Invalidated every 2nd cycle | −32.54% | −25.05% | −20.28% |
 
 The pathological case (invalidation every cycle) is a small *regression*, which is why the gate ships off on the release branch.
+
+### One node snapshot for each scheduling cycle (pr-20355)
+
+`Cache.Snapshot` takes one immutable `nodesSnapshot` of the node cache when `TopologyAwareScheduling` is on ([`snapshot.go:333`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/snapshot.go#L333)). All TAS parts of the cycle read nodes from it: the native node evaluator, the scheduler simulator (`SchedulerLibraryIntegration`, Alpha), the DRA checker (`KueueDRADeviceFeasibility`, Alpha) and the flavor snapshots[^pkg-cache-scheduler-snapshot.go-68f4][^pr-20355].
+
+- **The bug that it fixes.** `nodesCache` has its own lock, separate from the `Cache` lock. Before PR #20355, `setupTAS` read the nodes with `getAllNodes`, and each flavor called `find` on the live cache later. A node event between these reads gave different node sets in one cycle. For example, a node that turned Ready could be in the topology tree of a flavor but not in the ready set of the native evaluator. Two flavors could also see different nodes[^pr-20355].
+- **`nodesSnapshot`** ([`tas_nodes_cache.go:33`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_nodes_cache.go#L33)) holds the cache `generation`, the stripped nodes, and `unschedulableOrNotReadyNodes`. The set is `nil` when all nodes are schedulable and Ready, so a snapshot does not clone a large map. `isSchedulableAndReady` returns `false` for a nil snapshot[^pkg-cache-scheduler-tas_nodes_cache.go-68f4].
+- **The cache tracks the bad nodes, not the good ones.** `nodesCache` now keeps `unschedulableOrNotReadyNodes` (it was `schedulableAndReadyNodes`). With `SchedulerLibraryIntegration` off, `sync` deletes an unschedulable or not-Ready node from the cache, so the set stays empty. With the gate on, the node stays in the cache and in the set. `find` then skips it, except when the lowest topology level is the hostname[^pkg-cache-scheduler-tas_nodes_cache.go-68f4].
+- **`setupTAS` returns early** when neither `SchedulerLibraryIntegration` nor `KueueDRADeviceFeasibility` is on. It sets only the native evaluator, and it does not read the node list or the assumed Workloads[^pkg-cache-scheduler-snapshot.go-68f4].
+- **`storeTree` keeps the newest tree** ([`tas_flavor.go:247`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor.go#L247)). A tree with a higher generation replaces the cached tree. For an equal generation, the caller gets the cached tree. For a lower generation (a concurrent caller with an older `nodesSnapshot`), the cache keeps the newer tree, and the caller gets its own tree, which agrees with its evaluators. With `TASCacheTopologyTree` off, `cachedOrBuiltTree` neither reads nor writes the cache[^pkg-cache-scheduler-tas_flavor.go-68f4].
+
+The release note of PR #20355 describes it as a race fix. Merged to main for v0.22[^pr-20355].
 
 ## Elastic workloads: the leader's assignment is preserved
 
@@ -783,6 +817,9 @@ Validation and enforcement points hardened in this cycle:
 - **Preemption**: spreading bans blocked preemption. In the `Preempt` representative-mode check `FindTopologyAssignmentsForWorkload` runs with `simulateEmpty=true` but `topologySpreadCountsForFlavor` ignored it and counted existing Workloads, banning domains and yielding `NoFit`; and `updateAssignmentForTAS` used `SimulateWorkloadUsageRemoval`, which left victims in `cq.Workloads`. Fix: spread counts are zero when `simulateEmpty`, and `SimulateWorkloadRemoval` removes victims (and their Pods) from `cq.Workloads` during assignment then restores them ([PR #16061](https://github.com/kubernetes-sigs/kueue/pull/16061), [issue #16021](https://github.com/kubernetes-sigs/kueue/issues/16021)).
 - The two `filterOutBannedDomains` calls in the descent loops of `findTopologyAssignment` were no-ops and were removed; the only ban filter is in `findLevelWithFitDomains` (`bannedBySpreading` walks ancestors; counts are filled once in `fillInCounts`). Invariants: spreading rules exist only in Required mode (so the fit level equals the requested level), balanced placement requires `!required`, and rules below the requested level are rejected ([PR #16306](https://github.com/kubernetes-sigs/kueue/pull/16306), [issue #16305](https://github.com/kubernetes-sigs/kueue/issues/16305)).
 - **Observability of spreading bans**[^pr-16421] (refactor with release-note NONE). When a Required rule banned domains and the rest lacked capacity, the pending message only mentioned capacity. `filterOutBannedDomains` now returns both the allowed and the banned domains. The banned ones are kept on the placement state (`spreadBannedDomains`), and the failure reason gets a suffix such as `; topology spreading excluded 1 topology domain(s) at level: cloud.com/topology-block`. A `V(3)` log also lists the Workload, PodSet, searched level, banned domains and rules[^pkg-cache-scheduler-tas_flavor_snapshot.go]. `domainIDs` moved from test code into production code for this log.
+- **Known problem: same-cycle placements are not counted.** `topologySpreadCountsForFlavor` counts only the Workloads in the ClusterQueue snapshot. Two cases are reported where a `Required` rule is violated:
+  - With `FairSharingRefill` (Alpha, off), a Workload that the refill admits in the same cycle does not see the Workloads admitted earlier in that cycle. Two Workloads with `maxShareAllowingPlacement: "0.5"` can go to the same block ([issue #20886](https://github.com/kubernetes-sigs/kueue/issues/20886)). PR #20890 proposes a fix[^issue-20886][^pr-20890].
+  - Without the refill, Workloads with delayed topology requests can get their second-pass assignments in the same cycle. These assignments are computed before any of the Workloads is admitted, so they do not see each other. The reporter saw this with `TASRecomputeAssignmentWithinSchedulingCycle` on and off ([issue #20887](https://github.com/kubernetes-sigs/kueue/issues/20887)). The reporter reproduced both cases in scheduler unit tests. Not confirmed in the code by this wiki[^issue-20887].
 - Known gap closed as not planned: with *Preferred* topology, a parent domain whose capacity lies only in children banned by a Required spreading rule can yield an incomplete assignment without failure reason ([issue #15787](https://github.com/kubernetes-sigs/kueue/issues/15787)). Tracker for remaining work: [issue #15740](https://github.com/kubernetes-sigs/kueue/issues/15740).
 
 ## Partial slices (`TASPartialSlices`, Beta/on in v0.20)
@@ -1186,3 +1223,13 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an e
 [^pr-15263]: [PR #15263](https://github.com/kubernetes-sigs/kueue/pull/15263)
 [^pr-20870]: [PR #20870](https://github.com/kubernetes-sigs/kueue/pull/20870)
 [^pkg-util-waitforpodsready-waitforpodsready.go]: [`pkg/util/waitforpodsready/waitforpodsready.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/util/waitforpodsready/waitforpodsready.go)
+[^pr-20355]: [PR #20355](https://github.com/kubernetes-sigs/kueue/pull/20355)
+[^pr-20656]: [PR #20656](https://github.com/kubernetes-sigs/kueue/pull/20656)
+[^pr-20878]: [PR #20878](https://github.com/kubernetes-sigs/kueue/pull/20878)
+[^pr-20890]: [PR #20890](https://github.com/kubernetes-sigs/kueue/pull/20890)
+[^issue-20886]: [Issue #20886](https://github.com/kubernetes-sigs/kueue/issues/20886)
+[^issue-20887]: [Issue #20887](https://github.com/kubernetes-sigs/kueue/issues/20887)
+[^pkg-cache-scheduler-snapshot.go-68f4]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/snapshot.go#L465-L480)
+[^pkg-cache-scheduler-tas_nodes_cache.go-68f4]: [`pkg/cache/scheduler/tas_nodes_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_nodes_cache.go#L31-L171)
+[^pkg-cache-scheduler-tas_flavor.go-68f4]: [`pkg/cache/scheduler/tas_flavor.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor.go#L218-L263)
+[^pkg-cache-scheduler-tas_flavor_snapshot.go-68f4]: [`pkg/cache/scheduler/tas_flavor_snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor_snapshot.go#L2445-L2684)
