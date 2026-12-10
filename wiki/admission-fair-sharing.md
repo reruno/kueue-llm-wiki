@@ -64,7 +64,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20724
   - id: pkg-cache-queue-cluster_queue.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:17:19Z" }
+  - id: pr-19267
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19267
+  - id: pkg-controller-core-localqueue_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/localqueue_controller.go
+  - id: pkg-cache-queue-manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/manager.go
+  - id: issue-20454
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20454
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
 # Admission Fair Sharing
@@ -218,6 +226,23 @@ A LocalQueue whose ClusterQueue was inactive (for example `stopPolicy: Hold`) st
 
 The earlier fix covered an inactive ClusterQueue. A LocalQueue with `stopPolicy` `Hold` or `HoldAndDrain` also stopped the sampling of its consumed usage. Thus, after the LocalQueue resumed, Kueue undercounted a Workload that finished or was evicted during the stop. Now the sampling continues. While the LocalQueue is stopped, Kueue ranks its running Workloads as preemption victims by the usage sampled so far, not by the value at the stop. On release-0.21 and release-0.20, `reconcileAfsUsage` takes a flag: a stopped LocalQueue always waits for the sampling interval, because it writes status on each sample. On those branches, an active LocalQueue with a pending entry penalty skipped the interval until the pick of [PR #19911](https://github.com/kubernetes-sigs/kueue/pull/19911) (see the next section). The ledger field on those branches is `UsageLedgerEntry.Resources`[^pr-20659][^pr-20660].
 
+**On main (pr-19267)**[^pr-19267]. The order in `LocalQueueReconciler.Reconcile` for a LocalQueue with `stopPolicy` other than `None` ([localqueue_controller.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/localqueue_controller.go#L192-L201)):
+1. Set the `Active` condition to `False` with reason `Stopped`.
+2. If AFS is enabled, call `reconcileAfsUsage` and return its result. Else return without a requeue.
+
+A stopped LocalQueue does not read its ClusterQueue first, and it uses the same `usageSamplingInterval` as an active one. Edge cases[^pkg-controller-core-localqueue_controller.go]:
+- If the ClusterQueue is not in the cache, `reconcileConsumedUsage` returns `ErrCqNotFound`. `reconcileAfsUsage` skips the sample, returns no error and requeues after the sampling interval. This is the same path as for an active LocalQueue (pr-19307).
+- `reportAfsUsage` does not report `kueue_local_queue_admission_fair_sharing_usage` while the LocalQueue is stopped. Stopping the LocalQueue clears its gauges, and a sample must not create the series again.
+- When `stopPolicy` changes back to `None`, the `Update` event handler reports the series from the `AfsUsageLedger` entry at once ([L361-L367](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/localqueue_controller.go#L361-L367)). It does not wait for the next sample.
+- A stopped LocalQueue is not in the queue manager (`DeleteLocalQueue` on stop). `Manager.UpdateLocalQueueAfsUsage` writes the ledger entry and rebuilds the ClusterQueue heap only for a registered LocalQueue, so a sample of a stopped LocalQueue only updates the ledger ([manager.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/manager.go#L486-L509))[^pkg-cache-queue-manager.go].
+- With `AdmissionFairSharingAnchorAtQuotaReservation`, the sample of a stopped LocalQueue also counts its quota-reserved Workloads, as for an active one.
+
+A ClusterQueue on `Hold` is a separate case: the LocalQueue stays registered and is sampled through the inactive-ClusterQueue path above ([follow-up issue #19286](https://github.com/kubernetes-sigs/kueue/issues/19286)).
+
+## Known problem: continuous admissions can delay the sampling
+
+`reconcileAfsUsage` compares `usageSamplingInterval` with `UsageLedgerEntry.LastUpdate` ([L230-L239](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/localqueue_controller.go#L230-L239)). The Workload controller also sets `LastUpdate` to now in `updateAfsConsumedUsage`, when it settles an entry penalty at admission ([workload_controller.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/workload_controller.go#L2007-L2050))[^pkg-controller-core-workload_controller.go]. Thus, if Workloads of one LocalQueue are admitted more often than `usageSamplingInterval`, the LocalQueue sample, its status and its metric can stay late for a long time ([issue #20454](https://github.com/kubernetes-sigs/kueue/issues/20454)). The decay of the ledger itself still runs at each settlement. [PR #20462](https://github.com/kubernetes-sigs/kueue/pull/20462) proposes a separate `LastSample` timestamp for the interval check[^issue-20454].
+
 ## A pending entry penalty no longer skips the sampling interval (pr-19911 picks pr-20723 / pr-20724)
 
 Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInterval`. Each status write on the LocalQueue then started another immediate reconcile. Thus, Kueue wrote the status again and again in a tight loop while the penalty stayed pending, for example while the ClusterQueue was inactive. The fix removes the bypass and the `penaltySkipsInterval` parameter of `reconcileAfsUsage(ctx, lq, penaltySkipsInterval)`. Now each LocalQueue samples one time in each interval. As a result, the AFS status of the LocalQueue can be up to one interval late while a penalty is pending. The fix is on main, release-0.21 (pr-20723, a manual pick after a conflict) and release-0.20 (pr-20724). The loop also caused part of the DRA AFS ordering flake ([issue #20702](https://github.com/kubernetes-sigs/kueue/issues/20702), [issue #20718](https://github.com/kubernetes-sigs/kueue/issues/20718); test-only fix [PR #20713](https://github.com/kubernetes-sigs/kueue/pull/20713)). On the release branches, the tests use the ledger names `Resources`, `initialConsumedResources` and `wantConsumedResources`, not `Usage`, `initialLedgerEntry` and `wantLedgerEntry`[^pr-20723][^pr-20724].
@@ -256,3 +281,7 @@ Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInte
 [^pr-20723]: [PR #20723](https://github.com/kubernetes-sigs/kueue/pull/20723)
 [^pr-20724]: [PR #20724](https://github.com/kubernetes-sigs/kueue/pull/20724)
 [^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)
+[^pr-19267]: [PR #19267](https://github.com/kubernetes-sigs/kueue/pull/19267)
+[^pkg-controller-core-localqueue_controller.go]: [`pkg/controller/core/localqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/localqueue_controller.go)
+[^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/manager.go)
+[^issue-20454]: [Issue #20454](https://github.com/kubernetes-sigs/kueue/issues/20454)

@@ -459,7 +459,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17680
   - id: pr-17681
     resource: https://github.com/kubernetes-sigs/kueue/pull/17681
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+  - id: pr-15263
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15263
+  - id: pr-20870
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20870
+  - id: pkg-util-waitforpodsready-waitforpodsready.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/util/waitforpodsready/waitforpodsready.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
 # Topology-Aware Scheduling (TAS)
@@ -961,6 +967,15 @@ Three fixes keep the aggregated per-domain score honest:
 - **Cordoned or NotReady-but-running nodes.** A cordoned node of the same assignment (Pods still running) is absent from the TAS snapshot, so the assignment looked stale; replacement failed, or with `TASFailedNodeReplacementFailFast` the Workload was evicted. Nodes missing from the snapshot are now ignored during replacement, with or without `TASReplaceMultipleFailedNodes`. Not covered: required topology with all remaining nodes cordoned, and slices with a cordoned node[^pr-18123] (fixes [issue #17783](https://github.com/kubernetes-sigs/kueue/issues/17783)).
 - **`status.unhealthyNodes` cleanup.** With `TASReplaceMultipleFailedNodes` a PodSet group is re-placed as a whole, so one admission can leave more than the head of `unhealthyNodes`. `updateUnhealthyNodesAfterTASReplacement` removed only the head; it now drops every unhealthy node that no hostname-scoped `PodSetAssignment` (domains with `Count == 0` ignored) in the new admission uses. A node still assigned is kept for a later pass; with no hostname-scoped assignment only the head is dropped. A stale entry used to hold one of the 8 slots and kept `HasUnhealthyNodes` true, causing earlier eviction[^pr-18118] (fixes [issue #18114](https://github.com/kubernetes-sigs/kueue/issues/18114)).
 - **Second-pass preemptor not double-counted.** A Workload in its second pass (delayed topology assignment after a ProvisioningRequest, or node replacement) already holds quota that the snapshot counts, yet `buildContext` sized it at full request; in a full queue it found no targets and requeued as `PreemptionNoCandidates`. A preemptor with `NeedsSecondPass` now adds zero quota (flavor-resources stay in `workloadUsage` with zero amount so borrowing checks still run; `requestedQuota` keeps the real request for Fair Sharing). The guard is `NeedsSecondPass`, not `HasQuotaReservation`[^pr-18598] (fixes [issue #18597](https://github.com/kubernetes-sigs/kueue/issues/18597); release-0.20 pick [PR #20190](https://github.com/kubernetes-sigs/kueue/pull/20190) merged 2026-12-01).
+- **Fail-fast eviction is deferred while in-flight evictions can free a placement** (gate `TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions`, Beta, on by default in 0.21; fixes [issue #14187](https://github.com/kubernetes-sigs/kueue/issues/14187))[^pr-15263]. A failed-node replacement has no preemption targets, so the overlap recompute and its `DeferredFit` path never ran for it. With `TASFailedNodeReplacementFailFast`, the scheduler evicted the Workload when the mode was not `Fit`, also when a victim of an earlier preemption was about to free the node that the replacement needs. Now, before `handleFailedTASReplacement`, the scheduler calls [`tryDeferFailedTASReplacement`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/scheduler/scheduler.go#L748-L819). The steps:
+  1. It returns `false` (fail-fast as before) if the gate is off, or if the recovery timeout is not positive.
+  2. `inFlightEvictionVictims` collects each Workload in the snapshot that has the `Evicted` condition and still holds quota or TAS usage. An evicted Workload keeps its usage until it is gone, so this set is the in-flight evictions. The set comes from the snapshot, not from `preemptionExpectations`, so it survives a leader change. It also contains evictions that are not preemptions, for example by an admin; the fit check limits the effect.
+  3. `Snapshot.SimulateRemovals` ([snapshot.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/snapshot.go#L672-L683)) removes their quota usage (`SimulateWorkloadRemoval`) and their Pods (`SimulatePodRemoval`). The scheduler clears `FlavorScanState`, pins the current flavors through `NominationMapping`, calls `getAssignments`, and then reverts the simulation.
+  4. If the result is not `Fit`, the Workload is evicted as before. If it is `Fit`, the scheduler records the assignment with mode `DeferredFit`, quota-reserved reason `WaitingForPreemptedWorkloads`, requeue reason `PendingPreemption`, and the message "Workload has an unhealthy node, but will fit after in-flight evictions complete".
+  - Unlike the normal `DeferredFit` branch, the deferral does **not** book the recomputed usage in the cycle snapshot. The freed capacity can already belong to the preemptor that the victims were evicted for; a booking would make that preemptor pick more targets in the same cycle.
+  - The recovery timeout comes from `waitforpodsready.RecoveryTimeout(cfg.WaitForPodsReady)` ([waitforpodsready.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/util/waitforpodsready/waitforpodsready.go#L44-L52)). It is set only when `waitForPodsReady` is enabled and `recoveryTimeout` is positive. `cmd/kueue/app/server.go` passes it with `scheduler.WithFailedTASReplacementRecoveryTimeout`[^pkg-util-waitforpodsready-waitforpodsready.go]. Without it, the deferral does not run, so new victims cannot extend the wait without a limit ([review comment](https://github.com/kubernetes-sigs/kueue/pull/15263#issuecomment-6308210208)).
+  - While the Workload waits, it keeps its admission. Its Pods stay on the unhealthy node until the replacement happens. The check runs again in later cycles through the second-pass queue, and falls back to the eviction when the simulation stops giving a fit.
+  - The gate has no entries in `defaultFeatureGateDependencies` on purpose: its path is reachable only through `TASFailedNodeReplacementFailFast`. The release-0.20 port adds the gate as Alpha, off by default[^pr-20870].
 - Docs: `TASFailedNodeReplacementFailFast` is on by default since v0.14; with `TASReplaceNodeOnPodTermination` off a node was failed after 30 s `NotReady` regardless of Pod state[^pr-18746] — **superseded by pr-19818**: it is now failed immediately, see *Node-failure delay* below.
 
 ## Validation and equivalence with TAS toggled
@@ -1168,3 +1183,6 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an e
 [^pr-17680]: [PR #17680](https://github.com/kubernetes-sigs/kueue/pull/17680)
 [^pr-17681]: [PR #17681](https://github.com/kubernetes-sigs/kueue/pull/17681)
 [^pr-17809]: [PR #17809](https://github.com/kubernetes-sigs/kueue/pull/17809)
+[^pr-15263]: [PR #15263](https://github.com/kubernetes-sigs/kueue/pull/15263)
+[^pr-20870]: [PR #20870](https://github.com/kubernetes-sigs/kueue/pull/20870)
+[^pkg-util-waitforpodsready-waitforpodsready.go]: [`pkg/util/waitforpodsready/waitforpodsready.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/util/waitforpodsready/waitforpodsready.go)

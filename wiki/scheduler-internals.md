@@ -200,7 +200,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
   - id: pr-19154
     resource: https://github.com/kubernetes-sigs/kueue/pull/19154
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
+  - id: pr-15263
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15263
+  - id: issue-20868
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20868
+  - id: issue-18521
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18521
+  - id: issue-13974
+    resource: https://github.com/kubernetes-sigs/kueue/issues/13974
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
 # Scheduler Internals
@@ -317,7 +325,7 @@ The loop calls `processEntry` ([`pkg/scheduler/scheduler.go:506`](https://github
 1. **Concurrent Admission variant.** `skipForAdmittedVariant` ([line 613](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L613)) skips a Variant when a more favorable sibling is admitted, or when a less favorable sibling is admitted and migration is not allowed. See [concurrent-admission](concurrent-admission.md).
 2. **Recompute when needed.** `updateAssignmentIfNeeded` ([line 1102](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1102)) checks the assignment against the snapshot, which earlier entries changed. It computes the assignment again in three cases: the preemption targets overlap targets that an earlier entry took (`RecomputeAssignmentUponPreemptionTargetsOverlap`, Beta, on), the targets exceed the remaining PreemptionLimits (`ConfigurablePreemptionLimits`, Alpha), or TAS no longer fits (`TASRecomputeAssignmentWithinSchedulingCycle`, Beta, on). An overlap recompute that gives `Fit` becomes `DeferredFit`, because it assumed that the earlier preemptions are complete.
 3. **Refilled entry.** `deferRefilledEntry` ([line 638](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L638)) defers a refilled entry whose mode is not `Fit`.
-4. **Failed TAS node replacement.** With `TASFailedNodeReplacementFailFast` (Beta, on), a Workload with an unhealthy node whose mode is not `Fit` is evicted (`handleFailedTASReplacement`). `tryDeferFailedTASReplacement` ([line 754](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L754)) can defer it instead, if in-flight evictions will free a placement.
+4. **Failed TAS node replacement.** With `TASFailedNodeReplacementFailFast` (Beta, on), a Workload with an unhealthy node whose mode is not `Fit` is evicted (`handleFailedTASReplacement`). `tryDeferFailedTASReplacement` ([line 754](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L754)) can defer it instead, if in-flight evictions will free a placement. The deferral needs the gate `TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions` (Beta, on in 0.21) and a positive `waitForPodsReady.recoveryTimeout`. It simulates the removal of the Workloads that are `Evicted` but still hold usage, and does not book the recomputed usage in the snapshot. Details: [topology-aware-scheduling](topology-aware-scheduling.md#node-replacement-fixes-v021-main)[^pr-15263].
 5. **`NoFit`.** The entry gets requeue reason `NoFit` and the `NoFitReason` of the assignment.
 6. **`Preempt` that cannot preempt.** `blockPreempt` ([line 660](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L660)) stops the entry if it has no targets (reason `PreemptionNoCandidates`), or if its preemption gate is closed (reason `PreemptionGated`, with `ConcurrentAdmission` or `MultiKueueOrchestratedPreemption`). Without targets, `reserveCapacityForUnreclaimablePreempt` can still book quota in the snapshot, so that lower-priority Workloads in other ClusterQueues of the Cohort do not take it.
 7. **`DeferredFit`.** `deferUntilPreemptionsComplete` ([line 680](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L680)) books the usage in the snapshot and requeues with reason `PendingPreemption`.
@@ -450,6 +458,11 @@ Gate **`FlavorFungibilityPreserveScanProgress`** (Beta, default on, v0.20; the P
 - Limits called out in pr-13956: when the scan ends on the last flavor the state resets (there is nothing to preserve), and `noPreemptionCandidates` resets it *before* any fungibility policy is consulted, so no `flavorFungibility` setting helps in that case.
 
 **Tried set instead of an index (pr-16766, fixes a follow-up of #13658; backports pr-17070/0.20, pr-17072/0.19).** The state used to be a scalar `LastTriedFlavorIdx`/`LastTriedFlavorIndexes`. Advancing it to the last inspected flavor broke `TryNextFlavor` in two ways: when every flavor needed borrowing (`whenCanBorrow: TryNextFlavor`) the scan walked to the end and reset to `-1`; and when a later flavor `Fit` while an earlier one needed borrowing, selecting the later one advanced past the earlier flavor, which was then skipped forever if TAS failed on the later one. Now only flavors that cannot fit (`NoFit`/`noPreemptionCandidates`) or that were selected as `bestAssignment` are added to the set; a scan resets when all current flavors are tried (`HasAll`, so a flavor removed from the CQ between cycles does not count) or the best mode is `noPreemptionCandidates` or worse[^pr-16766][^pkg-scheduler-flavorassigner-flavorassigner.go]. Test: `TestScheduleForPreserveFlavorScanProgress` (parameterized by pr-16765).
+
+**Known problems with StrictFIFO heads.** A StrictFIFO ClusterQueue requeues its head immediately for each reason except `NamespaceMismatch` ([cluster_queue.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go#L851-L855)). Thus, the head is evaluated again in each cycle, also after an ordinary `NoFit`.
+- With `FlavorFungibilityPreserveScanProgress` on, `IsOutdated` returns `false` for state from the current or the preceding cycle before it compares `AllocatableResourceGeneration` ([flavor_scan_state.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/workload/flavor_scan_state.go#L81-L101)). `markSkipped` keeps the state. A StrictFIFO head that is evaluated in each cycle therefore always has state that is one cycle old. [Issue #20868](https://github.com/kubernetes-sigs/kueue/issues/20868) reports a head on v0.20.7 that skipped its first flavor for more than 3 hours, with free quota on that flavor; a controller restart cleared the in-memory state. The `QuotaReserved` message named only the second flavor. The reporter's workaround is to set `FlavorFungibilityPreserveScanProgress: false`. A contributor reproduced the skip of a tried flavor after an attempt that ends in `NoFit`, but not the indefinite part ([comment](https://github.com/kubernetes-sigs/kueue/issues/20868#issuecomment-7573452476)). [PR #20882](https://github.com/kubernetes-sigs/kueue/pull/20882) proposes a fix[^issue-20868].
+- [Issue #18521](https://github.com/kubernetes-sigs/kueue/issues/18521) reports that a StrictFIFO head with an unchanged `NoFit` goes back to the active heap and is evaluated again about every 10 ms (the global backoff cap). Each attempt can record the same `Pending` event. A BestEffortFIFO queue moves such a Workload to the inadmissible stage after one attempt. [PR #18522](https://github.com/kubernetes-sigs/kueue/pull/18522) proposes a fix[^issue-18521].
+- [Issue #13974](https://github.com/kubernetes-sigs/kueue/issues/13974) asked to replace the index-based scan state with an explicit model. It was closed as mostly done: the tried set (above) replaced the index[^issue-13974].
 
 ### PodSet groups are keyed by name, not position (pr-16658, fixes issue-16661)
 
@@ -714,3 +727,7 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^pkg-scheduler-flavorassigner-assignment.go]: [`pkg/scheduler/flavorassigner/assignment.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/flavorassigner/assignment.go)
 [^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go)
 [^pr-19154]: [PR #19154](https://github.com/kubernetes-sigs/kueue/pull/19154)
+[^pr-15263]: [PR #15263](https://github.com/kubernetes-sigs/kueue/pull/15263)
+[^issue-20868]: [Issue #20868](https://github.com/kubernetes-sigs/kueue/issues/20868)
+[^issue-18521]: [Issue #18521](https://github.com/kubernetes-sigs/kueue/issues/18521)
+[^issue-13974]: [Issue #13974](https://github.com/kubernetes-sigs/kueue/issues/13974)

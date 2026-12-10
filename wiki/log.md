@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-10
 
+### Ingest of data-collection cd7e6632787d18efd737d36bbb958e931bc07215
+
+Sources: pr-15263, pr-20870, pr-19267, issue-20868, issue-18521, issue-13974, issue-20454 (via pr-20462). Read, no change to facts: pr-19237, pr-20398, pr-20803, pr-20861 (open; proposals or KEP), pr-20857 (closed, not merged), pr-20858, pr-20862, pr-20864, pr-20865, pr-20867, pr-20869, pr-20871, pr-20872 (tests, docs or cleanup). Code checked at kueue@68f405c26057.
+
+- [topology-aware-scheduling](topology-aware-scheduling.md): new bullet on the deferral of the fail-fast eviction of a failed-node replacement (`TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions`, Beta). Gives the steps of `tryDeferFailedTASReplacement`, the `recoveryTimeout` requirement and why the usage is not booked.
+- [scheduler-internals](scheduler-internals.md): the failed TAS replacement step names the deferral conditions. New paragraph on known problems of StrictFIFO heads: preserved scan progress that never becomes outdated (issue #20868), immediate re-evaluation of an unchanged `NoFit` head (issue #18521), and the closed scan-state refactor (issue #13974).
+- [admission-fair-sharing](admission-fair-sharing.md): main-branch details of sampling for a stopped LocalQueue (reconcile order, missing ClusterQueue, metric suppression and report on resume, ledger-only update). New known problem: admissions that settle penalties move `LastUpdate` and delay the sample (issue #20454).
+
 ### Ingest of data-collection 4d63f8995eac6d44dec09d57c1689f6950c77a83
 
 Sources: issue-20866, issue-17583 (new reference), pr-18547, pr-18895, pr-20443 (reference events only), pr-19938, pr-20398, pr-20740, pr-20755, pr-20803 (open, no change to facts), pr-20764, pr-20865, pr-20867 (tests only), pr-20864 (closed docs PR), CVE-2026-129109 and CVE-2026-16789 (metadata only).
