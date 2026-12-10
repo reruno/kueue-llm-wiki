@@ -2,6 +2,15 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-10
+
+### Audit of testing against kueue@68f405c26: 62 claims checked, 4 fixed.
+
+- testing: `test-multikueue-e2e-extended` and its `-shard-0` also depend on `helm` directly.
+- testing: the DRA e2e targets also include `test-e2e-dra-tas`.
+- testing: the `test/e2e/` layout also has `dra/tas` and `networkpolicy`.
+- testing: two single-cluster job suites still use `ginkgo.Ordered`, so "no longer use" became "most do not use".
+
 ## 2026-12-09
 
 ### Review of the audit changes of 2026-12-09 against kueue@631bb41e4: 14 fixes on 5 pages.

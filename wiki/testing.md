@@ -5,7 +5,7 @@ description: "How to run, focus, and debug Kueue's three test tiers (unit, integ
 tags: [developer-workflow]
 sources:
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/test.mk
   - id: hack-testing
     resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing
   - id: site-content-en-community-contribution_guidelines-testing.md
@@ -135,7 +135,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20500
   - id: hack-tools-ruleguard-rules.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+  - id: test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go
+  - id: test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:09:13Z" }
+x-code-commit: "68f405c260572a8b28ed433bc545282287fe7688"
 ---
 
 # Testing
@@ -167,7 +172,7 @@ For e2e (any suite):
 
 - Docker (Kind needs it).
 - Kind — `make kind` fetches the pinned version.
-- `kubectl`, `kustomize`, `yq`, `ginkgo` (plus `ginkgo-top`, `kind` and the dependency CRDs) are vendored into `./bin/` by `make setup-e2e-env`, so you do not need global installs. **`helm` is built only when a target needs it** (pr-17882): the `*-helm` targets, `test-e2e-sequential-extended` and its `-shard-1` (Spark operator install), and the DRA targets (`test-e2e-dra-*`, `test-e2e-multikueue-dra`) depend on `helm` directly, and `setup-e2e-env` adds it only for an `E2E_USE_HELM=true` override. The 28 e2e presubmits that never run helm skip a 35–64 s `go install` (about 60 s less per job on average). A new target that runs helm must list `helm` as a prerequisite itself.
+- `kubectl`, `kustomize`, `yq`, `ginkgo` (plus `ginkgo-top`, `kind` and the dependency CRDs) are vendored into `./bin/` by `make setup-e2e-env`, so you do not need global installs. **`helm` is built only when a target needs it** (pr-17882): the `*-helm` targets, `test-e2e-sequential-extended` and its `-shard-1` (Spark operator install), `test-multikueue-e2e-extended` and its `-shard-0`, and the DRA targets (`test-e2e-dra-*`, `test-e2e-multikueue-dra`) depend on `helm` directly[^hack-make-test.mk], and `setup-e2e-env` adds it only for an `E2E_USE_HELM=true` override. The 28 e2e presubmits that never run helm skip a 35–64 s `go install` (about 60 s less per job on average). A new target that runs helm must list `helm` as a prerequisite itself.
 - For `E2E_USE_HELM=true` flow, Helm is used to install Kueue instead of kustomize-rendered manifests.
 
 ## Build loop
@@ -247,13 +252,13 @@ make test-e2e-certmanager            # cert-manager-backed webhooks
 make test-e2e-networkpolicy          # opt-in NetworkPolicies (pr-14142)
 make test-e2e-sequential-baseline    # customconfigs baseline
 make test-e2e-sequential-extended    # customconfigs extended
-make test-e2e-dra-baseline           # DynamicResourceAllocation path (also -counter, -capacity)
+make test-e2e-dra-baseline           # DynamicResourceAllocation path (also -counter, -capacity, -tas)
 make test-e2e-kueueviz               # KueueViz dashboard, see dashboard.md
 ```
 
 Add `-helm` to install via Helm instead of kustomize (e.g. `make test-e2e-baseline-helm`, `make test-tas-e2e-baseline-helm`, `make test-e2e-sequential-baseline-helm`), or set `E2E_USE_HELM=true`.
 
-Per-suite folder layout under `test/e2e/`: `singlecluster/{baseline,extended,tasapi/{baseline,extended,deepintegration},wasapi}`, `multikueue/{baseline,extended,sequential,dra}`, `dra/{whole-device,counter,capacity}`, `sequential/{baseline,extended}`, `certmanager`, `kueueviz`. See [testing-e2e](testing-e2e.md) for what each covers.
+Per-suite folder layout under `test/e2e/`: `singlecluster/{baseline,extended,tasapi/{baseline,extended,deepintegration},wasapi}`, `multikueue/{baseline,extended,sequential,dra}`, `dra/{whole-device,counter,capacity,tas}`, `sequential/{baseline,extended}`, `certmanager`, `networkpolicy`, `kueueviz`. See [testing-e2e](testing-e2e.md) for what each covers.
 
 Knobs most contributors touch:
 
@@ -368,7 +373,7 @@ Normal `go test`. Table tests in the codebase-standard form use `utiltestingapi.
 
 Ginkgo suites under `test/integration/`. Shared fixtures live under `test/util/behavioral/` ([PR #2415](https://github.com/kubernetes-sigs/kueue/pull/2415) started the shared-helper pattern; see the layout note below). Common patterns:
 
-- Single-cluster integration specs no longer use `ginkgo.Ordered`: each spec starts its manager with `fwk.StartManagerForSpec` (stop registered via `DeferCleanup`) and uses generated namespaces; see [testing-integration](testing-integration.md) (pr-18311, pr-18660, pr-18545, pr-18707). `ginkgo.Ordered, ginkgo.ContinueOnFailure` remains acceptable for kueuectl and MultiKueue suites that depend on earlier setup.
+- Most single-cluster integration specs do not use `ginkgo.Ordered`: each spec starts its manager with `fwk.StartManagerForSpec` (stop registered via `DeferCleanup`) and uses generated namespaces; see [testing-integration](testing-integration.md) (pr-18311, pr-18660, pr-18545, pr-18707). `ginkgo.Ordered, ginkgo.ContinueOnFailure` remains acceptable for kueuectl and MultiKueue suites that depend on earlier setup. Two single-cluster job suites on main still use it: Job partial preemption and SparkApplication partial scale-up[^test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go][^test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go].
 - One `ginkgo.It` per independent scenario. `ginkgo.DescribeTable` still appears in older suites, but the writing-tests guide keeps table-driven style for unit tests only, and CodeRabbit no longer suggests converting `It` blocks to `DescribeTable`[^pr-16481].
 - `ginkgo.DeferCleanup(...)` over manual teardown.
 - `gomega.Eventually(func(g gomega.Gomega) { ... }, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())` rather than `time.Sleep`. A lint rule enforces this form: the `ruleguard` rule `asyncAssertionFunc` (run by `gocritic` in `make ci-lint`) rejects an `Eventually` or `Consistently` callback without a `g gomega.Gomega` parameter[^pr-20500][^hack-tools-ruleguard-rules.go]. The same rule file also rejects slice-based table tests that name subtests with a field (`mapTableTests`) and `Quantity.Cmp(...) == 0` (`quantityEqual`).
@@ -534,4 +539,6 @@ Other verify-workflow changes in this window:
 [^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)
 [^pr-20500]: [PR #20500](https://github.com/kubernetes-sigs/kueue/pull/20500)
 [^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go)
-[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk#L121-L136)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/test.mk#L122-L134)
+[^test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go]: [`job_controller_partial_preemption_test.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go#L90)
+[^test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go]: [`sparkapplication_controller_partial_scaleup_test.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go#L42)
