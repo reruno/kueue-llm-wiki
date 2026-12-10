@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-10
 
+### Ingest of data-collection 4d63f8995eac6d44dec09d57c1689f6950c77a83
+
+Sources: issue-20866, issue-17583 (new reference), pr-18547, pr-18895, pr-20443 (reference events only), pr-19938, pr-20398, pr-20740, pr-20755, pr-20803 (open, no change to facts), pr-20764, pr-20865, pr-20867 (tests only), pr-20864 (closed docs PR), CVE-2026-129109 and CVE-2026-16789 (metadata only).
+
+- [dra](dra.md): new section on ResourceSlice events. A Workload that `markDRAInadmissible` removed from the queues is not requeued when ResourceSlices come back (issue #20866). ResourceSlice events of one driver requeue ClusterQueues of all drivers (issue #17583). Both checked in the code at kueue@68f405c26.
+
 ### Audit of kueue-overview against kueue@68f405c26: 41 claims checked, 1 fixed.
 
 - [kueue-overview](kueue-overview.md): the adopters list was stale. PR #18209 expanded `site/data/adopters.yaml` to 31 organizations and removed the `integrations` field. The page now lists the organizations at kueue@68f405c26 and the current Etsy entry.

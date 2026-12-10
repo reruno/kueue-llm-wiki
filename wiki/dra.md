@@ -188,7 +188,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go
   - id: pkg-controller-core-indexer-indexer.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/indexer/indexer.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:40:00Z" }
+  - id: issue-20866
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20866
+  - id: issue-17583
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17583
+  - id: pkg-controller-core-resourceslice_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/resourceslice_controller.go
+  - id: pkg-cache-scheduler-cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/cache.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
 ---
 
 # Dynamic Resource Allocation (DRA)
@@ -542,6 +550,18 @@ Five follow-ups to the per-node check[^pr-19695][^pr-19702][^pr-19703][^pr-19710
 
 Some jobs, for example a Job, create their Pods after admission. For a pending Workload of such a job, Kueue computes the DRA quota charge from the referenced `ResourceClaimTemplate`. Before, if a user deleted the template and created it again with the same name, Kueue did not compute the charge again. Thus, Kueue could admit the Workload with less quota than its Pods use. Or the Workload could wait for more quota than the new template needs. Now Kueue requeues the pending Workloads when their template is created again. The fix is backported to release-0.21 and release-0.20[^pr-20632][^pr-20635].
 
+## ResourceSlice events and Workloads that DRA processing holds back (known limitations)
+
+Two queues can hold a DRA Workload back. They react to a ResourceSlice event in different ways.
+
+- **The scheduler queue.** The scheduler marks a Workload inadmissible, for example after the TAS device check. The Workload stays in the inadmissible list of its ClusterQueue.
+- **The workload controller.** `handleDRA` fails, for example with too few matching devices for a CEL selector, or a counter or capacity shortage. Then `markDRAInadmissible` sets `QuotaReserved=False` and `Requeued=False` with the reason `DRAResourcesUnresolved`. With the `UnadmittedWorkloadsObservability` gate (Beta, on by default since v0.20) off, the reason is `Inadmissible`.[^pkg-features-kube_features.go] It also calls `r.queues.DeleteWorkload`, so the Workload is not in any queue.[^pkg-controller-core-workload_controller.go]
+
+`ResourceSliceReconciler` (`pkg/controller/core/resourceslice_controller.go`) watches only ResourceSlices whose `spec.driver` is a driver of a counter or capacity source in `deviceClassMappings`. On each event it calls `qcache.NotifyRetryInadmissible` for the ClusterQueues that `ClusterQueuesForResources` returns. It does nothing else.[^pkg-controller-core-resourceslice_controller.go]
+
+- **Known limitation: no requeue when devices come back.** `NotifyRetryInadmissible` moves only the Workloads in the inadmissible lists of the queue manager. A Workload that `markDRAInadmissible` removed is not in these lists. The workload controller watches DeviceClasses and ResourceClaimTemplates, but not ResourceSlices. Thus a new or restored ResourceSlice does not trigger a check of the Workload again. The Workload waits for the next retry with the default controller-runtime backoff, which grows to 1000s. Example: the kubelet restarts and removes the ResourceSlices of a node. The issue measured admission 1m4s after the slice returned, and 0.1s after a label update on the Workload. The CEL device check has the same gap. The reporter proposes to requeue pending `DRAResourcesUnresolved` Workloads on ResourceSlice events, as `deviceClassHandler` does for DeviceClasses.[^issue-20866]
+- **Known limitation: events requeue unrelated ClusterQueues.** The reconciler passes the union of the quota resources of **all** configured drivers to `ClusterQueuesForResources`. That function returns each ClusterQueue that covers **any** of these resources. Thus a ResourceSlice event of one driver also requeues ClusterQueues that only use resources of another driver. This adds scheduling work but does not change the quota accounting.[^issue-17583][^pkg-cache-scheduler-cache.go]
+
 ## Related pages
 
 - [resource-flavor](resource-flavor.md)
@@ -612,3 +632,7 @@ Some jobs, for example a Job, create their Pods after admission. For a pending W
 [^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go)
 [^pkg-controller-core-indexer-indexer.go]: [`pkg/controller/core/indexer/indexer.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/indexer/indexer.go)
 [^pkg-dra-extended_resources.go]: [`pkg/dra/extended_resources.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/dra/extended_resources.go)
+[^issue-20866]: [issue #20866](https://github.com/kubernetes-sigs/kueue/issues/20866)
+[^issue-17583]: [issue #17583](https://github.com/kubernetes-sigs/kueue/issues/17583)
+[^pkg-controller-core-resourceslice_controller.go]: [`pkg/controller/core/resourceslice_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/core/resourceslice_controller.go)
+[^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/cache.go)
