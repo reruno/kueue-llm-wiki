@@ -4,6 +4,10 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-10
 
+### Audit of review-practices against kueue@68f405c26: 32 claims checked, 1 fixed.
+
+- review-practices: the Kubernetes API linter (`.golangci-kal.yaml`) runs with `make lint-api`, not `make ci-lint`.
+
 ### Audit of testing against kueue@68f405c26: 62 claims checked, 4 fixed.
 
 - testing: `test-multikueue-e2e-extended` and its `-shard-0` also depend on `helm` directly.

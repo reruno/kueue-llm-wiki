@@ -14,6 +14,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/experimental/skills/OWNERS
   - id: .golangci-kal.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/.golangci-kal.yaml
+  - id: hack-make-verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/verify.mk
   - id: pr-4444
     resource: https://github.com/kubernetes-sigs/kueue/pull/4444
   - id: pr-7392
@@ -120,8 +122,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18712
   - id: pr-18799
     resource: https://github.com/kubernetes-sigs/kueue/pull/18799
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
-x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:11:00Z" }
+x-code-commit: "68f405c260572a8b28ed433bc545282287fe7688"
 ---
 
 # Review Practices in Kueue
@@ -237,7 +239,7 @@ The full rules for API versions are on [API Versions](api-versions.md) and [Code
 - Do not remove a field from a beta API in place. Deprecate it, and remove it when the API moves to the next version[^pr-10244].
 - For each deprecated field, tell what replaces it, what happens to existing objects on upgrade, and when the field can go.
 - Make all code paths that read a deprecated field use the same fallback. In one PR, the scheduler cache fell back to the old field, but the queue cache did not. The same ClusterQueue then acted differently in the two paths[^pr-10244].
-- Make the field markers and JSON tags pass the Kubernetes API linter (`make ci-lint`). The `requiredfields` rule decides about `omitempty` and pointers from whether the zero value of the field is valid[^.golangci-kal.yaml]. In PR #10244, a suggestion to remove `omitempty` from a required enum field failed this rule, and the linter asked for `omitempty`[^pr-10244]. Do not use a fixed rule such as "`+required` means no `omitempty`". Use the linter result.
+- Make the field markers and JSON tags pass the Kubernetes API linter (`make lint-api`). `make ci-lint` runs the general `golangci-lint` and does not use `.golangci-kal.yaml`[^hack-make-verify.mk]. The `requiredfields` rule decides about `omitempty` and pointers from whether the zero value of the field is valid[^.golangci-kal.yaml]. In PR #10244, a suggestion to remove `omitempty` from a required enum field failed this rule, and the linter asked for `omitempty`[^pr-10244]. Do not use a fixed rule such as "`+required` means no `omitempty`". Use the linter result.
 - Prefer API discovery to a check of the Kubernetes version. If the newer API version is available, use it. Otherwise use the older one. Otherwise fail[^pr-4444].
 - If a name must match another source, check that source. `kueuectl` passes resource names to `kubectl` unchanged, so only the `shortName` in the CRD works as an alias[^pr-17708].
 
@@ -347,6 +349,7 @@ Other skill fixes: the flake-debugger skill got a correct `gh issue` command[^pr
 [^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/AGENTS.md)
 [^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/experimental/skills/OWNERS)
 [^.golangci-kal.yaml]: [`.golangci-kal.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/.golangci-kal.yaml)
+[^hack-make-verify.mk]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/verify.mk#L218-L222), targets `ci-lint` and `lint-api` ([L473-L485](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/verify.mk#L473-L485))
 [^pr-4444]: [PR #4444](https://github.com/kubernetes-sigs/kueue/pull/4444)
 [^pr-7392]: [PR #7392](https://github.com/kubernetes-sigs/kueue/pull/7392)
 [^pr-8082]: [PR #8082](https://github.com/kubernetes-sigs/kueue/pull/8082)
