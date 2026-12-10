@@ -8,7 +8,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues
     title: Issues and pull requests of kubernetes-sigs/kueue
   - id: site-data-adopters.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/data/adopters.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/site/data/adopters.yaml
+  - id: pr-18209
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18209
   - id: pr-17456
     resource: https://github.com/kubernetes-sigs/kueue/pull/17456
   - id: pr-17718
@@ -45,7 +47,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2
   - id: pkg-podset-podset.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/podset/podset.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:11:57Z" }
+x-code-commit: "68f405c260572a8b28ed433bc545282287fe7688"
 ---
 
 # Kueue overview
@@ -138,7 +141,7 @@ Recurring themes in the issue tracker confirm this audience: RayJob adoption ([i
 
 ### Public adopters list
 
-The website's adopters page renders `site/data/adopters.yaml` as text cards (name, URL, type, description, integrations, contact; no logo needed). At kueue@3bbb8cce4 it lists: Canva, CyberAgent, DaoCloud, WattIQ, Horizon, FAR AI, Shopee, Mondoo, Google Cloud, Onna Technologies, IBM Research, Innovatrics, Red Hat, Octue, LY Corporation, Preferred Networks, Wayve, Krea AI, Parasail, Netflix, the NYCU Office of AI Affairs, CoreWeave and Etsy. Etsy, added by pr-17456, runs Kueue on GKE as the admission layer of its ML platform with the RayCluster and RayJob integrations[^site-data-adopters.yaml][^pr-17456]. To add an organisation, append an entry to that file in a PR with `/area website`.
+The website's adopters page renders `site/data/adopters.yaml` as text cards. Each entry has a name, a URL, a type (`End User` or `Provider`), a one-sentence description and an optional contact. PR #17456 added Etsy to the list. PR #18209 expanded the file to 31 organizations and removed the old `integrations` field. At kueue@68f405c26 the list has these organizations: Canva, CyberAgent, DaoCloud, WattIQ, Horizon, FAR AI, Shopee, Mondoo, Google Cloud, Onna Technologies, IBM Research, Innovatrics, Red Hat, Octue, LY Corporation, Preferred Networks, Wayve, Krea AI, Parasail, Netflix, the NYCU Office of AI Affairs, CoreWeave, Etsy, AI21 Labs, Ant Group, Apple, CERN, China Merchants Bank, Cohere, Meta and Runway. The Etsy entry says that its ML platform runs elastic RayClusters through ProvisioningRequest admission[^site-data-adopters.yaml][^pr-17456][^pr-18209]. To add an organisation, append an entry to that file in a PR with `/area website`.
 
 ## Supported Kubernetes versions
 
@@ -182,7 +185,8 @@ LocalQueues and Cohorts carry no finalizer and are in the list only because of w
 - [release-process](release-process.md) — releases, supported Kubernetes versions.
 - [kueuectl](kueuectl.md), [dashboard](dashboard.md) — the CLI and the KueueViz UI.
 
-[^site-data-adopters.yaml]: [`site/data/adopters.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/data/adopters.yaml)
+[^site-data-adopters.yaml]: [`site/data/adopters.yaml`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/site/data/adopters.yaml)
+[^pr-18209]: [PR #18209](https://github.com/kubernetes-sigs/kueue/pull/18209)
 [^pr-17456]: [PR #17456](https://github.com/kubernetes-sigs/kueue/pull/17456)
 [^pr-17807]: [PR #17807](https://github.com/kubernetes-sigs/kueue/pull/17807)
 [^README.md]: [`README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/README.md)

@@ -4,6 +4,10 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-10
 
+### Audit of kueue-overview against kueue@68f405c26: 41 claims checked, 1 fixed.
+
+- [kueue-overview](kueue-overview.md): the adopters list was stale. PR #18209 expanded `site/data/adopters.yaml` to 31 organizations and removed the `integrations` field. The page now lists the organizations at kueue@68f405c26 and the current Etsy entry.
+
 ### Audit of review-practices against kueue@68f405c26: 32 claims checked, 1 fixed.
 
 - review-practices: the Kubernetes API linter (`.golangci-kal.yaml`) runs with `make lint-api`, not `make ci-lint`.
