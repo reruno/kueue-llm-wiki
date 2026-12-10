@@ -7,11 +7,11 @@ state: open
 author: dominikgrewe
 author_association: NONE
 created: 2025-12-15T17:16:19Z
-updated: 2026-11-27T18:08:11Z
+updated: 2026-12-10T05:20:02Z
 closed: null
 labels: ["kind/feature", "priority/important-soon"]
 milestone: null
-assignees: []
+assignees: ["prash2512"]
 participants: ["andrewseif", "dominikgrewe", "kannon92", "mbobrovskyi", "mimowo", "mukund-murali", "prash2512", "rishabhsai"]
 mentioned: ["andrewseif", "mbobrovskyi", "mimowo", "prash2512", "rishabhsai"]
 issue_type: null
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 6
-comments: 21
+comments: 22
 ---
 
 # Issue #8249: Add priority class label to resource-usage and workload metrics
@@ -184,7 +184,7 @@ Also note that we now have the CustomLabels mechanism which allows users to exte
 Thanks @mimowo, agreed on built-in. The Pod side of the same use case is in #18596 
 
 A few things I'd like to agree on before starting:
-1. Custom labels only read labels and annotations, so they'd miss a priority from the Pod template's priorityClassName or a default class.
+1. Custom labels only read labels and annotations, so they'd miss a priority from the Pod template's priorityClassName
 2. Pending now keeps per-label counts as workloads come and go, so priority class would be one more part of that count, with nothing recomputed on each report.
 3. I'd do pending after #19176, since it reworks the same counts. Reserving can go first.
 4. Reserving is one total per ClusterQueue today. I'd change it to count per workload like admitted, which also adds the custom labels support you mentioned.
@@ -192,3 +192,9 @@ A few things I'd like to agree on before starting:
 Would you like a KEP for this, or should I open a PR and we settle the details in review?
 
 - 2026-11-27T18:19:33Z · @prash2512 referenced in PR [#18596](https://github.com/kubernetes-sigs/kueue/pull/18596)
+
+### 2026-12-10T01:41:55Z · @prash2512 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8249#issuecomment-7571972570)
+
+/assign
+
+- 2026-12-10T01:41:57Z · @kubernetes-prow assigned @prash2512

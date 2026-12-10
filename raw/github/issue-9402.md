@@ -7,19 +7,19 @@ state: open
 author: "kannon92"
 author_association: MEMBER
 created: 2026-02-20T16:02:47Z
-updated: 2026-10-06T06:25:17Z
+updated: 2026-12-10T06:58:59Z
 closed: null
 labels: ["kind/feature", "help wanted"]
 milestone: null
 assignees: ["andrewseif"]
-participants: ["amy", "andrewseif", "atosatto", "kannon92", "marivenkatakrishnan", "mimowo", "tenzen-y"]
-mentioned: ["amy", "anguszzzz", "gabesaba", "kannon92", "mimowo", "rajatphull", "tenzen-y", "varunsyal"]
+participants: ["amy", "andrewseif", "atosatto", "kannon92", "marivenkatakrishnan", "mimowo", "RONAK-AI647", "tenzen-y"]
+mentioned: ["amy", "andrewseif", "anguszzzz", "gabesaba", "kannon92", "mimowo", "rajatphull", "tenzen-y", "varunsyal"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 12
+comments: 13
 ---
 
 # Issue #9402: Provide a way to configure PrioritySortingWithinCohort without relying on feature gates
@@ -126,3 +126,7 @@ IIUC, we haven't found a prod use case to justify introducing a dedicated knob.
 @tenzen-y IRC @varunsyal @anguszzzz are users of this setting to disable priority sorting within cohorts when fair sharing is disabled.
 
 - 2026-10-07T11:05:11Z · @andrewseif referenced in PR [#16824](https://github.com/kubernetes-sigs/kueue/pull/16824)
+
+### 2026-12-10T06:58:59Z · @RONAK-AI647 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9402#issuecomment-7578035984)
+
+@andrewseif , would like to collaborate here , if you allow !!
