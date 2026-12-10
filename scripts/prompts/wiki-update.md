@@ -1,6 +1,6 @@
-Wiki update task for the data-collection commit {{COMMIT}} ({{DATE}}).
+Wiki update task for the data-collection commits {{COMMITS}}, part {{PART}} ({{DATE}}).
 
-The data-collection run added or changed these files in `raw/`:
+The data-collection runs added or changed these files in `raw/`. Each file is in the list one time and holds the current state of its item. The files of the other parts go to other agent runs.
 
 {{FILES}}
 
@@ -51,7 +51,7 @@ The wiki documents what the code on Kueue main does. The code is in `raw/kueue`.
    - If you find a fact on a page that the code contradicts, correct it. If the fix is not in your scope, write an errata report in `errata/` (see "Errata" in `AGENTS.md`).
    - Use GitHub URLs in `sources`, for example `https://github.com/kubernetes-sigs/kueue/pull/<n>`. For a fact from one comment, use the comment permalink from the raw file.
 4. Add new pages to `wiki/index.md`. Add new terms to `wiki/glossary.md`.
-5. Add ONE entry at the top of `wiki/log.md`, under the `## {{DATE}}` heading (make the heading if it is not there). Give the data-collection commit {{COMMIT}}, the source files that you used, and one line for each page that you created or changed.
+5. Add ONE entry at the top of `wiki/log.md`, under the `## {{DATE}}` heading (make the heading if it is not there). Use the title `### Ingest of data-collection {{COMMITS}} (part {{PART}})`. Give the source files that you used, and one line for each page that you created or changed.
 6. Run `python3 scripts/lint_wiki.py --no-facts` and correct all errors.
 
 Write only in `wiki/` and `errata/`. Never change `raw/`. Do not create pages for small changes. Write new text in ASD-STE100 Simplified Technical English, as `AGENTS.md` says.

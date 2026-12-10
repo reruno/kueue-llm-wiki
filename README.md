@@ -25,7 +25,7 @@ NVD CVEs ──────────┘
    - `scripts/collect_gh.py` uses the GitHub GraphQL API. It gets each issue and PR with its comments, reviews, review threads (with the resolved state), timeline events, changed files and CI state. It keeps the API data in a local cache and renders one Markdown file for each item. Each comment in that file has its permalink.
    - The Kueue repository is a submodule in `raw/kueue`.
    - `scripts/collect_cve.py` gets the CVEs of related projects from NVD.
-2. `gen_wiki.sh` gives the new raw files to an AI agent. The agent updates the pages in `wiki/`, and the script commits them as `[wiki-update]`. The script works with Claude Code, Codex, OpenCode, or any command that reads a prompt on stdin.
+2. `gen_wiki.sh` gives the raw files that changed after the last `[wiki-update]` commit to an AI agent, each file one time, in parts of at most 120 files. The agent updates the pages in `wiki/`, and the script commits them as `[wiki-update]`. The script works with Claude Code, Codex, OpenCode, or any command that reads a prompt on stdin.
 3. `scripts/lint_wiki.py` checks the format, and compares the pages with the current Kueue code. Its findings tell the audit which pages to check first.
 4. `audit_wiki.sh` gives the pages that need it most to an AI agent: all pages with open errata reports, plus 3 more pages. The agent checks each claim against the code, fixes the wrong ones, and commits the page as `[wiki-audit]`.
 

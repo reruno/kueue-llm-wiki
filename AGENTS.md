@@ -198,7 +198,7 @@ The maintainer runs two daily tasks. The evening task collects the data for the 
 
 1. `collect_data.sh` collects the new data.
 2. `audit_wiki.sh` takes all pages with open errata reports, plus 3 more pages from `lint_wiki.py --queue`. The queue puts pages with fact findings first, then pages with changes after their audit (code or text), then pages without an audit, then the oldest audits. The agent gets the fact findings and the reports of the page. It fixes the page and sets `status: fixed` or `status: rejected` in each report.
-3. `gen_wiki.sh` adds the new data of the evening and the morning to the wiki.
+3. On Mondays only, `gen_wiki.sh` adds the new data of the week to the wiki. On other days, the task does not run it.
 4. `lint_wiki.py --report errata/status/<date>.md` writes a local status report for the maintainer. Nobody commits it.
 5. The task pushes the wiki.
 
@@ -222,7 +222,7 @@ Write an errata report when you find a fact in the wiki that the code contradict
 
 ### Ingest new sources
 
-`gen_wiki.sh` starts this workflow for each new `[data-collection]` commit. Its prompt is `scripts/prompts/wiki-update.md`.
+`gen_wiki.sh` starts this workflow for all `[data-collection]` commits after the last `[wiki-update]` commit together. It gives each raw file that they added or changed one time, sorted by area, in parts of at most 120 files (`--chunk-size`). Each part is one agent run. Its prompt is `scripts/prompts/wiki-update.md`.
 
 1. Read each new or changed raw file.
 2. Find the facts that are new, or that make a page more correct.
