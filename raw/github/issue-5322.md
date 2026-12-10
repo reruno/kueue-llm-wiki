@@ -7,9 +7,9 @@ state: open
 author: "PBundyra"
 author_association: MEMBER
 created: 2025-05-23T12:00:16Z
-updated: 2026-11-10T10:08:51Z
+updated: 2026-12-10T11:09:56Z
 closed: null
-labels: ["lifecycle/stale", "kind/cleanup"]
+labels: ["kind/cleanup", "lifecycle/rotten"]
 milestone: null
 assignees: []
 participants: ["gabesaba", "PBundyra", "tenzen-y", "tomsen02"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 12
+comments: 13
 ---
 
 # Issue #5322: [TAS] Investigate if `domain.id` for type `leafDomain` can have the full path to the root instead of hostname only
@@ -94,3 +94,5 @@ AI disclosure: I used an AI coding assistant to help trace the code path and dev
 - 2026-08-12T10:04:55Z · @tomsen02 referenced in PR [#14292](https://github.com/kubernetes-sigs/kueue/pull/14292)
 - 2026-11-10T10:08:48Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5322#issuecomment-6764603283)
 - 2026-11-10T10:08:51Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-12-10T11:09:52Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5322#issuecomment-7584004542)
+- 2026-12-10T11:09:55Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
