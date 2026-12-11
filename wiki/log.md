@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-11
 
+### Audit of api-versions
+
+Audit of api-versions against kueue@d97b6344b: 52 claims checked, 1 fixed.
+
+- [api-versions](api-versions.md): the LocalQueue row of the v1beta1 → v1beta2 table said that v1beta1 had no `status.fairSharing`. v1beta1 had it, with the shared type `FairSharingStatus`. pr-7793 gave v1beta2 its own type `LocalQueueFairSharingStatus`. Added the code citation at d97b6344.
+
 ### Audit of job-framework-interface
 
 Audit of job-framework-interface against kueue@d97b6344b: 46 claims checked, 1 fixed.

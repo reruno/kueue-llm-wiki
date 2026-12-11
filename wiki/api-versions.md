@@ -64,6 +64,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/7490
   - id: pr-7540
     resource: https://github.com/kubernetes-sigs/kueue/pull/7540
+  - id: pr-7793
+    resource: https://github.com/kubernetes-sigs/kueue/pull/7793
+  - id: apis-kueue-v1beta2-localqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/apis/kueue/v1beta2/localqueue_types.go
   - id: pr-7527
     resource: https://github.com/kubernetes-sigs/kueue/pull/7527
   - id: pr-8020
@@ -84,7 +88,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/client-go/clientset/versioned/clientset.go
   - id: client-go-informers-externalversions-factory.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/client-go/informers/externalversions/factory.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-11T09:40:52Z" }
+x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
 
 # API versions: v1beta1 → v1beta2
@@ -111,7 +116,7 @@ The v0.15.0 changelog lists the API changes[^CHANGELOG-CHANGELOG-0.15.md]. The o
 | Workload | `spec.priorityClassName`, `spec.priorityClassSource` | `spec.priorityClassRef` (`group`, `kind`, `name`) | pr-7540[^pr-7540] |
 | Workload | `status.admission.podSetAssignments[].topologyAssignment` | a compact encoding with `slices`, for TAS on larger Workloads | pr-7544 |
 | LocalQueue | `status.flavors` | removed; use the visibility API | pr-7449 |
-| LocalQueue | none | `status.fairSharing` (`LocalQueueFairSharingStatus`) | pr-7793 |
+| LocalQueue | `status.fairSharing` (type `FairSharingStatus`, shared with ClusterQueue) | `status.fairSharing` (type `LocalQueueFairSharingStatus`)[^apis-kueue-v1beta2-localqueue_types.go] | pr-7793[^pr-7793] |
 | AdmissionCheck | `spec.retryDelayMinutes` | removed (it did nothing) | pr-7407 |
 | Configuration | `fairSharing.enable`, `waitForPodsReady.enable`, `podOptions`, `queueVisibility` | removed | pr-7583, pr-7628, pr-7406, pr-7319 |
 | Configuration | `waitForPodsReady.blockAdmission` default `true` | default `false` | pr-7687 |
@@ -260,6 +265,8 @@ CEL validation rules are attached per version, and a rule written for `v1beta1` 
 [^pr-7490]: [PR #7490](https://github.com/kubernetes-sigs/kueue/pull/7490)
 [^pr-7540]: [PR #7540](https://github.com/kubernetes-sigs/kueue/pull/7540)
 [^pr-7527]: [PR #7527](https://github.com/kubernetes-sigs/kueue/pull/7527)
+[^pr-7793]: [PR #7793](https://github.com/kubernetes-sigs/kueue/pull/7793)
+[^apis-kueue-v1beta2-localqueue_types.go]: [`apis/kueue/v1beta2/localqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/apis/kueue/v1beta2/localqueue_types.go#L121)
 [^pr-8020]: [PR #8020](https://github.com/kubernetes-sigs/kueue/pull/8020)
 [^apis-kueue-v1alpha1]: [`apis/kueue/v1alpha1`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1)
 [^config-components-crd-alpha-kustomization.yaml]: [`config/components/crd/alpha/kustomization.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/crd/alpha/kustomization.yaml)
