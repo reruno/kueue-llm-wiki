@@ -7,7 +7,7 @@ state: open
 author: dominikgrewe
 author_association: NONE
 created: 2025-12-15T17:16:19Z
-updated: 2026-12-10T05:20:02Z
+updated: 2026-12-10T16:54:15Z
 closed: null
 labels: ["kind/feature", "priority/important-soon"]
 milestone: null
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 6
-comments: 22
+comments: 25
 ---
 
 # Issue #8249: Add priority class label to resource-usage and workload metrics
@@ -198,3 +198,30 @@ Would you like a KEP for this, or should I open a PR and we settle the details i
 /assign
 
 - 2026-12-10T01:41:57Z · @kubernetes-prow assigned @prash2512
+
+### 2026-12-10T16:47:38Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8249#issuecomment-7593427668)
+
+@prash2512 thanks for the plan. My earlier concern about API changes was about the LocalQueue metrics, which were computed from the LocalQueue status. Since #9985 they come from the scheduler cache, so it no longer applies. The three ClusterQueue metrics are also computed in the caches, so no API change is needed for them.
+
+No separate KEP. Open a PR and put the short design in the description. I'd put the new `priority_class` label on these gauges behind a feature gate: no built-in label has split an existing gauge yet, so a threshold alert like `kueue_pending_workloads > N` without `sum by` can silently stop firing.
+
+@mimowo does this match your view?
+
+### 2026-12-10T16:52:10Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8249#issuecomment-7593560107)
+
+Yes, fully 👍
+
+### 2026-12-10T16:54:15Z · @prash2512 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8249#issuecomment-7593620629)
+
+Thanks @mbobrovskyi @mimowo for green-lighting this. 
+
+Next steps:
+
+1. A small issue and PR to count kueue_reserving_active_workloads per workload, so custom Workload labels apply to it the same way they do for admitted and pending. No new labels, no gate.
+2. A PR adding priority_class to the reserving and admitted gauges behind a feature gate, with the short design in the description. It builds on 1.
+3. Pending once #19176 merges, then LocalQueue gauges.
+
+I'll link each one here.
+
+- 2026-12-10T19:26:17Z · @prash2512 referenced in issue [#20958](https://github.com/kubernetes-sigs/kueue/issues/20958)
+- 2026-12-10T19:56:25Z · @prash2512 referenced in PR [#20959](https://github.com/kubernetes-sigs/kueue/pull/20959)

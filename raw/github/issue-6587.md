@@ -7,19 +7,19 @@ state: open
 author: "kannon92"
 author_association: MEMBER
 created: 2025-08-15T03:35:38Z
-updated: 2026-11-25T19:42:20Z
+updated: 2026-12-10T18:40:06Z
 closed: null
 labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: []
-participants: ["amy", "dubmarm", "ichekrygin", "itsomri", "kannon92", "tenzen-y"]
+participants: ["amy", "ashokrd-aws", "dubmarm", "ichekrygin", "itsomri", "kannon92", "tenzen-y"]
 mentioned: ["arangogutierrez", "catblade", "kannon92"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 1
-comments: 25
+comments: 28
 ---
 
 # Issue #6587: Wall time limits for ClusterQueues
@@ -408,3 +408,21 @@ cc @catblade @ArangoGutierrez
 
 - 2026-11-25T19:42:18Z · @kubernetes-prow reopened this
 - 2026-11-25T19:42:20Z · @kubernetes-prow (bot): @kannon92: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7172657882)
+
+### 2026-12-10T17:50:10Z · @ashokrd-aws commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7595172531)
+
+Hi @kannon92, I'd like to help with this. It's also the long-standing ask in #28 (budgets over a period, e.g., X cores per month).
+I've read this thread and the draft in #6933. Is the LocalQueue-scoped POC you mentioned earlier in the thread still in progress? I'm new to the Kueue codebase and expect to need a couple of weeks to get up to speed on the scheduler and Admission Fair Sharing code. I'd like to contribute while I learn—something small and well-scoped would suit me best at first, such as tests, docs, or one piece of the POC. Later, I could help with a KEP draft based on #6933.
+I'm happy to join a WG Batch meeting to discuss.
+(AI disclosure: I used an AI assistant to help explore the repository history and related issues while researching this topic.)
+
+### 2026-12-10T18:12:38Z · @kannon92 commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7595809259)
+
+Do you have a tangible (ie production) interest on this or are just looking to contribute?
+
+If its the latter I would suggest looking at other issues as this one is relatively controversial and very involved.
+
+### 2026-12-10T18:40:06Z · @ashokrd-aws commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7596553934)
+
+Thanks for the candid heads-up—I don't have an immediate production requirement backing this right now; I'm primarily looking to contribute and learn the Kueue codebase.
+I'll hold off on this one and look at less contentious issues instead. If there are any help-wanted issues or smaller tasks around the scheduler, queue management, or tests that need a contributor right now, I'd be glad to pick one up.

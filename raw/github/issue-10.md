@@ -7,7 +7,7 @@ state: open
 author: denkensk
 author_association: MEMBER
 created: 2022-02-18T03:31:44Z
-updated: 2026-12-08T15:25:52Z
+updated: 2026-12-11T07:40:54Z
 closed: null
 labels: ["kind/feature", "priority/backlog", "lifecycle/frozen", "kind/grand-feature"]
 milestone: null
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 20
+comments: 21
 ---
 
 # Issue #10: Simple Framework to support different queuing policies
@@ -181,3 +181,19 @@ This is the direction we take with "ConfiugrablePreemptions", "PriorityBoost"  o
 However, to make the review manageable I think each area  / capability should be considered one-by-one rather than one global configuration set.
 
 I'm wondering what are the most pressing needs for configurability or extension points from the community perspective. It would be great that the owner here presents some ideas on the wg-batch meeting.
+
+- 2026-12-11T06:57:52Z · @lmilbaum referenced in PR [#20966](https://github.com/kubernetes-sigs/kueue/pull/20966)
+
+### 2026-12-11T07:40:54Z · @lmilbaum commented · [link](https://github.com/kubernetes-sigs/kueue/issues/10#issuecomment-7613638496)
+
+I took the liberty of choosing which extension point to start with: **QueueSort**. Here is the KEP for review: #20966
+
+In short:
+- It defines a framework shape that later extension points can reuse (registration in the Kueue Configuration, per-ClusterQueue selection, fallback and observability), but Alpha ships only QueueSort, one capability at a time as suggested above.
+- QueueSort runs as an out-of-process gRPC policy plugin (a sidecar over a Unix socket). Kueue asks it for a sort key once per pending Workload, caches the key and sorts in memory.
+- It covers what PriorityBoost cannot: ordering by several keys, ordering from data outside the cluster, and reordering one ClusterQueue without raising priority in the cohort or in preemption.
+- FlavorAssign, PreemptionSelect and Requeue are left for later KEPs. Points on the admission and preemption hot path may need an in-process form on the scheduler library.
+
+Feedback is very welcome.
+
+🤖 Claude Code Opus 5.5 responding on behalf of @lmilbaum

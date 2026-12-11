@@ -7,19 +7,19 @@ state: open
 author: "SeungjinYang"
 author_association: NONE
 created: 2026-03-19T00:48:47Z
-updated: 2026-11-28T00:05:06Z
+updated: 2026-12-11T03:43:26Z
 closed: null
-labels: ["kind/feature", "lifecycle/rotten"]
+labels: ["kind/feature"]
 milestone: null
 assignees: []
-participants: ["amy", "Huang-Wei", "islewis", "mimowo", "SeungjinYang"]
+participants: ["amy", "apullo777", "Huang-Wei", "islewis", "mimowo", "SeungjinYang"]
 mentioned: ["amy", "huang-wei", "islewis", "jzhaojieh", "mimowo", "seungjinyang", "tenzen-y"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 3
-comments: 18
+comments: 19
 ---
 
 # Issue #9992: Allow TAS to ignore pods that have lower priority than workload trying to be scheduled
@@ -232,3 +232,14 @@ To close gap here, created this issue addressing why we needed to create this wo
 - 2026-10-28T23:14:41Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-28T00:05:03Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-7230633512)
 - 2026-11-28T00:05:05Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-11T03:37:44Z · @apullo777 referenced in issue [#20964](https://github.com/kubernetes-sigs/kueue/issues/20964)
+
+### 2026-12-11T03:43:07Z · @apullo777 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-7609014056)
+
+The `podset-unconstrained-topology` workaround suggested here worked on v0.20.2 and stopped working with the v0.21 defaults. I filed #20964 with a kind repro.
+
+The priority-threshold approach discussed above would cover our low-priority verification Pods without an annotation. Is that still the direction you'd like to pursue?
+
+/remove-lifecycle rotten
+
+- 2026-12-11T03:43:26Z · @kubernetes-prow labels: removed `lifecycle/rotten`
