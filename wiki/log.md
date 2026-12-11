@@ -2,6 +2,18 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-11
+
+### Audit of multikueue
+
+Audit of multikueue against kueue@d97b6344b: 52 claims checked, 5 fixed.
+
+- [multikueue](multikueue.md): `reconcileGroup` step 6 resets the copied job status only when every worker cluster is reachable (stale since pr-20298).
+- [multikueue](multikueue.md): `MultiKueueLocalStatusResetter` step 6c now names the "every worker reachable" condition (stale since pr-20298).
+- [multikueue](multikueue.md): pr-20298 shipped in v0.21.1 (#20909) and v0.20.10 (#20913). The lint findings for pr-20298 and issue-20267 are checked: the page already describes the merged code.
+- [multikueue](multikueue.md): pr-20451 shipped in v0.21.1 (#20877).
+- [multikueue](multikueue.md): the ClusterProfile `Active` fix shipped in v0.21.1 (pr-20294) and v0.20.10 (#20842).
+
 ## 2026-12-10
 
 ### Ingest of data-collection d06bf41975c4fb7dd8372d2f9e48de27149a5980

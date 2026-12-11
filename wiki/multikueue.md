@@ -263,8 +263,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.21.md-631b
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
-x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
+  - id: pkg-controller-admissionchecks-multikueue-workload.go-d97b
+    resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go
+  - id: CHANGELOG-CHANGELOG-0.20.md-d97b
+    resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.20.md
+  - id: CHANGELOG-CHANGELOG-0.21.md-d97b
+    resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.21.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-11T09:37:26Z" }
+x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
 
 # MultiKueue
@@ -318,7 +324,7 @@ All links are at commit `272f3f31d`.
 3. If a remote Workload is finished, finish the local Workload.
 4. If a remote Workload is evicted, handle the eviction (`reconcileRemoteEviction`).
 5. Update a remote Workload that is out of sync in a field that Kueue can change in place (priority, priority boost, tolerations, elastic scale-down). Delete the other out-of-sync remote Workloads.
-6. If a remote Workload is admitted, converge on it (`reconcileAdmittingRemote`). If the check is `Ready` but no admitted remote is visible, handle the lost worker (`reconcileAdmittingRemoteLost`). Else reset the status that the manager job copied from an earlier remote.
+6. If a remote Workload is admitted, converge on it (`reconcileAdmittingRemote`). If the check is `Ready` but no admitted remote is visible, handle the lost worker (`reconcileAdmittingRemoteLost`). Else reset the status that the manager job copied from an earlier remote. The reset runs only when every worker cluster is reachable. While a worker is unreachable, an evicted Workload is requeued after `workerLostTimeout`.[^pkg-controller-admissionchecks-multikueue-workload.go-d97b]
 7. Open the next preemption gate (`MultiKueueOrchestratedPreemption`).
 8. Skip the nomination while an eviction is in progress (`workload.ShouldSkipClusterNomination`).
 9. Copy the reasons why no worker reserved quota into the check message. Then nominate the workers and create the missing remote Workloads.[^pkg-controller-admissionchecks-multikueue-workload.go-272f]
@@ -563,7 +569,7 @@ The Pod adapter copies the worker Pod's status onto the gated manager Pod. When 
 [PR #17420](https://github.com/kubernetes-sigs/kueue/pull/17420) adds the optional adapter interface `jobframework.MultiKueueLocalStatusResetter` with `ResetLocalStatus(ctx, localClient, key) error`. The reconciler calls it through `wlReconciler.resetLocalStatus`, which does nothing for adapters that do not implement it[^pkg-controller-jobframework-multikueue.go][^pkg-controller-admissionchecks-multikueue-workload.go]. It is called in two places:
 
 1. **Step 2 of `reconcileGroup`**: the local Workload has no quota reservation and is not finished. The reset runs after the remote objects are removed, and its error is added to the returned errors.
-2. **Step 6c**: no remote Workload is admitted (the AdmissionCheck is not `Ready`). This covers a Workload that gets quota again before any reconcile sees it without quota, in which case step 2 never runs. A failed reset does not block nomination. Its error is joined with the result of `nominateAndSynchronizeWorkers`, or returned when cluster nomination is skipped, so the reconcile is retried.
+2. **Step 6c**: no remote Workload is admitted (the AdmissionCheck is not `Ready`), and every worker cluster is reachable. This covers a Workload that gets quota again before any reconcile sees it without quota, in which case step 2 never runs. A failed reset does not block nomination. Its error is joined with the result of `nominateAndSynchronizeWorkers`, or returned when cluster nomination is skipped, so the reconcile is retried.
 
 The interface contract: the reset may run on every reconcile, so it must not write when there is nothing to reset, and a missing local object is not an error. The single-Pod adapter implements it (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue)). Since PR #20298, the batch/Job adapter implements it too (see the next subsection).
 
@@ -571,21 +577,21 @@ The interface contract: the reset may run on every reconcile, so it must not wri
 
 No job controller updates a manager Job that MultiKueue manages. The manager Job keeps the `status.active` that MultiKueue copied from the worker. If the remote Job is removed before its final status is copied back, `status.active` stays above zero. The job reconciler then sees an active Job, so an evicted Workload never releases its quota. On Kubernetes 1.36+ the stuck Job also gives repeated `restore info: ... field is immutable` errors[^pr-20298][^issue-20267].
 
-The batch/Job `ResetLocalStatus` ([`job_multikueue_adapter.go:240`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/job/job_multikueue_adapter.go#L240)) does these steps[^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4]:
+The batch/Job `ResetLocalStatus` ([`job_multikueue_adapter.go:240`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/jobs/job/job_multikueue_adapter.go#L240)) does these steps[^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4]:
 
 1. It gets the local Job. A missing Job is not an error.
 2. It does nothing if `spec.managedBy` is not `kueue.x-k8s.io/multikueue`, if the Job has a deletion timestamp, or if the Job is finished.
 3. It does nothing if `status.active` is 0 and `status.ready` is 0 or nil.
 4. Else it patches the status: `active` becomes 0, and `ready` becomes 0 when it is set. It changes no other field. The API server rejects a `ready` count that is larger than `active`.
 
-Two guards in the Workload reconciler ([`workload.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/admissionchecks/multikueue/workload.go#L150-L179))[^pkg-controller-admissionchecks-multikueue-workload.go-68f4]:
+Two guards in the Workload reconciler ([`workload.go`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go#L150-L179))[^pkg-controller-admissionchecks-multikueue-workload.go-68f4]:
 
 - **Elastic Workloads are skipped.** `localStatusResetter` returns no resetter when `IsElasticWorkload()` is true. All slices of an elastic job share one job, and the remote job can still run while one slice has no admitted remote.
 - **Step 6c waits for all workers.** Eviction clears `status.clusterName`, so the reconciler does not know which worker ran the Job. `mayHaveUnreadRemotes` is true when any worker cluster could not be read. Then step 6c does not reset the status. For an evicted Workload it returns `RequeueAfter: workerLostTimeout` (default 15 minutes) and does not continue to nomination. A code TODO proposes a check of only the clusters that can hold remote objects.
 
 Step 2 (`deleteRemoteWorkloads`) does not have this guard. It resets the status of a Workload without quota reservation that is not finished, and it requeues after `workerLostTimeout` while a cluster is unavailable[^pkg-controller-admissionchecks-multikueue-workload.go-68f4].
 
-The PR fixes the flake of the e2e test `Should allow to mutate kueue.x-k8s.io/priority-class (other workers)`. There, the remote of the preempted Job was deleted as out of sync while worker1 deactivated it, so the second Job was never admitted[^pr-20298][^issue-20267]. [PR #15682](https://github.com/kubernetes-sigs/kueue/pull/15682) proposes to keep the remote while an evicted Workload is still stopping. PR #20298 handles a remote that is gone for any reason. Merged to main on 2026-12-10, milestone v0.22[^pr-20298].
+The PR fixes the flake of the e2e test `Should allow to mutate kueue.x-k8s.io/priority-class (other workers)`. There, the remote of the preempted Job was deleted as out of sync while worker1 deactivated it, so the second Job was never admitted[^pr-20298][^issue-20267]. [PR #15682](https://github.com/kubernetes-sigs/kueue/pull/15682) proposes to keep the remote while an evicted Workload is still stopping. PR #20298 handles a remote that is gone for any reason. Merged to main on 2026-12-10, milestone v0.22[^pr-20298]. It shipped in v0.21.1 (#20909) and v0.20.10 (#20913)[^CHANGELOG-CHANGELOG-0.21.md-d97b][^CHANGELOG-CHANGELOG-0.20.md-d97b].
 
 Releases: `main` (merged 2026-10-26) and release-0.20 ([PR #17738](https://github.com/kubernetes-sigs/kueue/pull/17738)). It shipped in v0.20.4 (#17738) and v0.21.0 (#17420). The 0.19 release notes do not list it[^pr-17420][^pr-17738][^CHANGELOG-CHANGELOG-0.20.md-631b][^CHANGELOG-CHANGELOG-0.21.md-631b].
 
@@ -603,7 +609,7 @@ The worker may preempt a Workload and re-admit it within a second. The manager d
 
 Effect: the manager Job stays `active: 1`, the Workload stays `Admitted` and holds quota, and the final sync after the worker Job completes also fails. If the worker Job has `ttlSecondsAfterFinished`, the TTL controller deletes the finished worker Job later. The manager may then create the Job on the worker again, so a finished Job can run a second time. The workaround was to delete the manager Job by hand[^issue-20446].
 
-[PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451) (merged 2026-12-09, milestone v0.22) changes `determineStatusUpdate`. Everything else still comes from the worker through `mergeJobStatus`. While the local Job is **unsuspended**, `status.startTime` follows these rules:
+[PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451) (merged 2026-12-09, milestone v0.22) changes `determineStatusUpdate`. It shipped in v0.21.1 (#20877)[^CHANGELOG-CHANGELOG-0.21.md-d97b]. Everything else still comes from the worker through `mergeJobStatus`. While the local Job is **unsuspended**, `status.startTime` follows these rules:
 
 1. Keep the manager `startTime` when it is set. The API cannot change it, and on the manager it is informational only.
 2. If the manager `startTime` is nil, take the worker value. Kueue does not set the manager `startTime`. The API allows nil to set. A finished Job without `startTime` is rejected (`RejectFinishedJobWithoutStartTime`).
@@ -647,7 +653,7 @@ Graduated to **Beta, on by default, in v0.20** (pr-16235, tracked by issue-13966
 - **No crash without the CRD ([PR #17228](https://github.com/kubernetes-sigs/kueue/pull/17228)).** With the `MultiKueueClusterProfile` gate (**Alpha, off**) on and the optional `clusterprofiles.multicluster.x-k8s.io` CRD not installed, the manager failed to start. `ConfigureClusterProfileCache` already skipped the cache entry, but the cluster controller registered the ClusterProfile watch based on the gate alone. The watch then synced against a cache entry that did not exist, and the manager exited. This also broke kubeconfig-based MultiKueue on such clusters. Kueue now detects the CRD (`config.ClusterProfileCRDPresent`, in `cmd/kueue/app/server.go` since #19568; first in `cmd/kueue/main.go`)[^cmd-kueue-app-server.go-631b] and passes it through `multikueue.WithClusterProfileCRDPresent`. The watch is registered only if the gate is on **and** the CRD exists. Backports: pr-17360 (release-0.20), pr-17362 (release-0.19), merged 2026-10-16, after v0.20.2 / v0.19.9. This is the first step of the Beta work tracked in issue-17133[^pr-17228][^pkg-controller-admissionchecks-multikueue-controllers.go].
 - **`v1alpha2` ClusterProfile (`main` only, [PR #17331](https://github.com/kubernetes-sigs/kueue/pull/17331)).** Kueue now builds on `sigs.k8s.io/cluster-inventory-api` v0.2.0 and reads `ClusterProfile` as `multicluster.x-k8s.io/v1alpha2`, not the deprecated `v1alpha1`. It no longer reads `status.credentialProviders`. It applies `tls-server-name`, `insecure-skip-tls-verify` and `disable-compression` from `status.accessProviders[].cluster`. **ACTION REQUIRED** if you use the gate: before upgrading Kueue, upgrade the ClusterProfile CRD to cluster-inventory-api v0.2.0 or later, and make sure your cluster manager sets `status.accessProviders`[^pr-17331].
 
-- **Deleted ClusterProfile is reflected in `Active` (pr-20246; release-0.21 pick pr-20294).** `clustersReconciler.updateStatus` now always calls `Status().Update`. Before, the `Active` condition of a `MultiKueueCluster` could keep its previous status after the referenced ClusterProfile was deleted, instead of reporting that the ClusterProfile is not found[^pr-20294].
+- **Deleted ClusterProfile is reflected in `Active` (pr-20246; release-0.21 pick pr-20294, in v0.21.1; release-0.20 pick #20842, in v0.20.10).** `clustersReconciler.updateStatus` now always calls `Status().Update`. Before, the `Active` condition of a `MultiKueueCluster` could keep its previous status after the referenced ClusterProfile was deleted, instead of reporting that the ClusterProfile is not found[^pr-20294][^CHANGELOG-CHANGELOG-0.21.md-d97b][^CHANGELOG-CHANGELOG-0.20.md-d97b].
 
 ## Reconnect resync cost and dispatch latency (v0.20.5 - v0.20.7)
 
@@ -842,3 +848,6 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^CHANGELOG-CHANGELOG-0.19.md-631b]: [`CHANGELOG/CHANGELOG-0.19.md` at `631bb41e4`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.19.md)
 [^CHANGELOG-CHANGELOG-0.20.md-631b]: [`CHANGELOG/CHANGELOG-0.20.md` at `631bb41e4`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.21.md-631b]: [`CHANGELOG/CHANGELOG-0.21.md` at `631bb41e4`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.21.md)
+[^pkg-controller-admissionchecks-multikueue-workload.go-d97b]: [`pkg/controller/admissionchecks/multikueue/workload.go` at `d97b6344b`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go#L789-L802)
+[^CHANGELOG-CHANGELOG-0.20.md-d97b]: [`CHANGELOG/CHANGELOG-0.20.md` at `d97b6344b`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.21.md-d97b]: [`CHANGELOG/CHANGELOG-0.21.md` at `d97b6344b`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.21.md)
