@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-11
 
+### Audit of job-framework-interface
+
+Audit of job-framework-interface against kueue@d97b6344b: 46 claims checked, 1 fixed.
+
+- [job-framework-interface](job-framework-interface.md): `MultiKueueLocalStatusResetter` row now names the "every worker cluster reachable" condition for a Workload with quota (stale since pr-20298). The lint finding for pr-20298 is checked: the batch/Job adapter clears `status.active` and `status.ready`, and elastic Workloads are skipped, as the page says. Added code citations at d97b6344.
+
 ### Audit of multikueue
 
 Audit of multikueue against kueue@d97b6344b: 52 claims checked, 5 fixed.

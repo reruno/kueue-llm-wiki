@@ -150,8 +150,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19034
   - id: pr-17747
     resource: https://github.com/kubernetes-sigs/kueue/pull/17747
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
-x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
+  - id: pkg-controller-jobs-job-job_multikueue_adapter.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/jobs/job/job_multikueue_adapter.go
+  - id: pkg-controller-admissionchecks-multikueue-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-11T09:39:39Z" }
+x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
 
 # Job Framework Interface
@@ -238,7 +242,7 @@ A MultiKueue adapter (`IntegrationCallbacks.MultiKueueAdapter`) implements `Mult
 | `MultiKueueTerminalJobStatusSyncer` (`multikueue.go:62`) | `SyncTerminalJobStatus`: copy the terminal job status back when a worker still points at a replaced elastic Workload slice. It must not create or change remote objects. Only the Ray adapter implements it ([PR #18555](https://github.com/kubernetes-sigs/kueue/pull/18555), v0.21)[^pr-18555] |
 | `MultiKueueWatcher` | `GetEmptyList`, `WorkloadKeysFor`: watch remote objects and map them to manager Workloads |
 | `MultiKueueLocalJobWatcher` | `NewEmptyLocalJob`: watch the manager job so spec edits sync promptly (see [multikueue: Manager-side gate `MultiKueueRemoteSpecSync`](multikueue.md#manager-side-gate-multikueueremotespecsync)) |
-| `MultiKueueLocalStatusResetter` | `ResetLocalStatus`: clear the status copied from a remote object off a local object that stays in place while its Workload is requeued. It may run on every reconcile, so it must not write when there is nothing to reset, and a missing object is not an error. The single-Pod adapter ([PR #17420](https://github.com/kubernetes-sigs/kueue/pull/17420)) and the batch/Job adapter ([PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298), clears `status.active` and `status.ready`) implement it. The reconciler does not call it for elastic Workloads[^pr-20298] (see [multikueue: Manager-side status reset after a requeue (`MultiKueueLocalStatusResetter`)](multikueue.md#manager-side-status-reset-after-a-requeue-multikueuelocalstatusresetter)) |
+| `MultiKueueLocalStatusResetter` | `ResetLocalStatus`: clear the status copied from a remote object off a local object that stays in place while its Workload is requeued. It may run on every reconcile, so it must not write when there is nothing to reset, and a missing object is not an error. While the Workload holds quota, the reconciler calls it only when every worker cluster is reachable. The single-Pod adapter ([PR #17420](https://github.com/kubernetes-sigs/kueue/pull/17420)) and the batch/Job adapter ([PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298), clears `status.active` and `status.ready`) implement it. The reconciler does not call it for elastic Workloads[^pr-20298][^pkg-controller-jobs-job-job_multikueue_adapter.go][^pkg-controller-admissionchecks-multikueue-workload.go] (see [multikueue: Manager-side status reset after a requeue (`MultiKueueLocalStatusResetter`)](multikueue.md#manager-side-status-reset-after-a-requeue-multikueuelocalstatusresetter)) |
 | `MultiKueueMultiWorkloadAdapter` | `GetExpectedWorkloadCount`, `GetWorkloadIndex`: the job creates one Workload per component and they share one remote object. The reconciler then keeps that remote object until the last component Workload leaves the cluster ([PR #16612](https://github.com/kubernetes-sigs/kueue/pull/16612); see [multikueue: Remote cleanup for jobs with several Workloads (LeaderWorkerSet)](multikueue.md#remote-cleanup-for-jobs-with-several-workloads-leaderworkerset)). Only LeaderWorkerSet implements it |
 
 [^pkg-controller-jobframework-multikueue.go]
@@ -601,3 +605,5 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 [^pr-19034]: [PR #19034](https://github.com/kubernetes-sigs/kueue/pull/19034)
 [^pr-17747]: [PR #17747](https://github.com/kubernetes-sigs/kueue/pull/17747)
 [^pr-20298]: [PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298)
+[^pkg-controller-jobs-job-job_multikueue_adapter.go]: [`pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262)
+[^pkg-controller-admissionchecks-multikueue-workload.go]: [`pkg/controller/admissionchecks/multikueue/workload.go#L163-L179`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go#L163-L179)
