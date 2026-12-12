@@ -168,3 +168,4 @@ I reproduced the issue and reviewed #12834. The overall approach looks reasonabl
 - 2026-08-18T17:06:39Z · @apullo777 referenced in issue [#14596](https://github.com/kubernetes-sigs/kueue/issues/14596)
 - 2026-08-24T20:23:15Z · @amy referenced in PR [#14605](https://github.com/kubernetes-sigs/kueue/pull/14605)
 - 2026-09-21T18:30:14Z · @kubernetes-prow closed this (completed)
+- 2026-12-12T03:18:58Z · @apullo777 referenced in issue [#21055](https://github.com/kubernetes-sigs/kueue/issues/21055)

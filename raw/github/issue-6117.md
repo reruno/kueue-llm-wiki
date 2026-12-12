@@ -7,9 +7,9 @@ state: open
 author: gbenhaim
 author_association: NONE
 created: 2025-07-21T13:04:39Z
-updated: 2026-04-18T09:13:56Z
+updated: 2026-12-11T16:22:08Z
 closed: null
-labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+labels: ["kind/feature", "priority/important-longterm", "area/multikueue"]
 milestone: null
 assignees: []
 participants: ["gbenhaim", "khrm", "mimowo", "ravisantoshgudimetla", "wongma7"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 17
+comments: 18
 ---
 
 # Issue #6117: Make MultiKueue Admission Check Controller Reusable by External Frameworks
@@ -183,3 +183,10 @@ I would suggest extending this KEP https://github.com/kubernetes-sigs/kueue/pull
 - 2026-03-19T08:44:27Z · @k8s-ci-robot labels: added `lifecycle/stale`
 - 2026-04-18T09:13:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6117#issuecomment-4273308889)
 - 2026-04-18T09:13:56Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+
+### 2026-12-11T16:22:05Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6117#issuecomment-7627031904)
+
+/remove-lifecycle rotten
+
+- 2026-12-11T16:22:08Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+- 2026-12-11T17:10:25Z · @mimowo referenced in issue [#20918](https://github.com/kubernetes-sigs/kueue/issues/20918)

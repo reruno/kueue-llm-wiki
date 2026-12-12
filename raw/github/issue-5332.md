@@ -7,19 +7,19 @@ state: open
 author: "kannon92"
 author_association: MEMBER
 created: 2025-05-23T16:35:26Z
-updated: 2026-12-10T14:11:44Z
+updated: 2026-12-11T14:13:57Z
 closed: null
 labels: ["kind/feature", "area/dashboard"]
 milestone: null
 assignees: ["unaimeds"]
-participants: ["kannon92", "mbobrovskyi", "unaimeds"]
+participants: ["danylott", "kannon92", "mbobrovskyi", "unaimeds"]
 mentioned: ["danylott", "kannon92", "mbobrovskyi", "mimowo", "mykysha"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 12
+comments: 13
 ---
 
 # Issue #5332: [Dashboard] Typescript usage in frontend
@@ -90,3 +90,13 @@ Thanks for taking this on.
 ### 2026-12-10T14:11:44Z · @mbobrovskyi commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5332#issuecomment-7588766380)
 
 Thanks for picking this up! +1 to doing the restructure first.
+
+### 2026-12-11T14:13:57Z · @danylott commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5332#issuecomment-7623210742)
+
++1 from me too, thanks for taking this on!
+
+A few small suggestions to keep the reviews easy:
+- Keep the directory restructure in its own PR with no logic changes, and keep the layout simple (there are only around 25 source files).
+- Add a `tsc --noEmit` check to the frontend CI script when you set up TypeScript, since `vite build` does not check types.
+- Migrate files from JS to TS in small PRs (for example `types/` + `utils/` + hooks first, then pages/components) using `allowJs` during the transition.
+- Keep WebSocket payload types explicit per endpoint so TypeScript actually catches field mismatches like #16276.
