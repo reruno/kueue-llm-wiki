@@ -4,6 +4,20 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of metrics against kueue@a3b839e52
+
+Audit of metrics against kueue@a3b839e52: 112 claims checked, 9 fixed.
+
+- [metrics](metrics.md): the Kueue controller manager sets the `Admitted` `LastTransitionTime` that `kueue_pod_scheduling_gate_removal_seconds` uses, not the API server.
+- [metrics](metrics.md): `ClusterQueue.PendingBreakdown()` returns the pending trackers. `ClusterQueue.Pending()` returns two ints and is used without Workload-sourced labels.
+- [metrics](metrics.md): `workload.TotalExecutionTime` is in `pkg/workload/finish.go`. The footnote now cites that file.
+- [metrics](metrics.md): the LocalQueue execution-time histogram goes through `Cache.RecordLocalQueueMetricsForWorkload`. `ShouldExposeLocalQueueMetricsForWorkload` does not exist.
+- [metrics](metrics.md): the LocalQueue label change plus `spec.stopPolicy` gap (issue #17356) is history. PR #19026 fixed it.
+- [metrics](metrics.md): issue #17432 (client-certificate authentication) was closed as not planned. It is not an open proposal.
+- [metrics](metrics.md): removed the state of PR #18565 ("still open"). The text now says that the PR proposes to restore `multikueue_cluster_status`.
+- [metrics](metrics.md): removed the "Open:" state of PR #20728.
+- [metrics](metrics.md): the admission-check wait-time fix on the TAS second pass shipped in v0.21.1 (#20760) and v0.20.10 (#20761). Removed the cherry-pick state.
+
 ### Audit of dashboard against kueue@a3b839e52
 
 Audit of dashboard against kueue@a3b839e52: 64 claims checked, 4 fixed.

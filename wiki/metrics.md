@@ -163,8 +163,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19533
   - id: issue-19532
     resource: https://github.com/kubernetes-sigs/kueue/issues/19532
-  - id: pkg-workload-workload.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go
+  - id: pkg-workload-finish.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workload/finish.go#L64
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
   - id: pkg-config-validation.go
@@ -217,7 +217,32 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17483
   - id: pkg-metrics-metrics.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1257
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pkg-metrics-metrics.go-a3b8-L1272
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1272
+  - id: pkg-util-pod-pod.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/pod/pod.go#L206
+  - id: pkg-controller-core-workload_controller.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L2107
+  - id: pkg-cache-scheduler-cache.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/cache.go#L1470
+  - id: pkg-cache-queue-cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L655
+  - id: pkg-cache-queue-metrics.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/metrics.go#L62
+  - id: pkg-controller-core-localqueue_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/localqueue_controller.go#L300
+  - id: issue-17356
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17356
+  - id: pr-19026
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19026
+  - id: issue-17432
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17432
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md
+  - id: CHANGELOG-CHANGELOG-0.20.md-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:40:09Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Metrics
@@ -404,7 +429,7 @@ Both measure from the Workload entering recovery (`PodsReady=False`, `Reason=Wai
 
 Two independent fixes to the same metric:
 
-- **Negative observations are clamped to zero** ([PR #14474](https://github.com/kubernetes-sigs/kueue/pull/14474) / [PR #14731](https://github.com/kubernetes-sigs/kueue/pull/14731), fixes [issue #14456](https://github.com/kubernetes-sigs/kueue/issues/14456)). `pkg/util/pod.RecordPodSchedulingGateRemovalSeconds` computes `cl.Now().Sub(cond.LastTransitionTime.Time)`. `LastTransitionTime` is stamped by the **apiserver** while `Now()` reads the **controller's** clock, so skew, a leader transition, or a wall-clock adjustment can make the duration negative. A negative observation makes the classic histogram's `_sum` *decrease*, Prometheus reads the drop as a counter reset, and `rate()` over that series returns garbage. This matches the guard `ReportWorkloadEvictionLatency` already had. The timestamp-source comment was corrected in [PR #14740](https://github.com/kubernetes-sigs/kueue/pull/14740) / [PR #14750](https://github.com/kubernetes-sigs/kueue/pull/14750) ([issue #14730](https://github.com/kubernetes-sigs/kueue/issues/14730)).
+- **Negative observations are clamped to zero** ([PR #14474](https://github.com/kubernetes-sigs/kueue/pull/14474) / [PR #14731](https://github.com/kubernetes-sigs/kueue/pull/14731), fixes [issue #14456](https://github.com/kubernetes-sigs/kueue/issues/14456)). `pkg/util/pod.RecordPodSchedulingGateRemovalSeconds` computes `cl.Now().Sub(cond.LastTransitionTime.Time)` from the `Admitted` condition. The Kueue controller manager sets this `LastTransitionTime`, not the API server. A leader handoff or a wall-clock adjustment can make the current time earlier than the recorded time, so the duration can be negative[^pkg-util-pod-pod.go][^pkg-metrics-metrics.go-a3b8-L1272]. A negative observation makes the classic histogram's `_sum` *decrease*, Prometheus reads the drop as a counter reset, and `rate()` over that series returns garbage. This matches the guard `ReportWorkloadEvictionLatency` already had. The timestamp-source comment was corrected in [PR #14740](https://github.com/kubernetes-sigs/kueue/pull/14740) / [PR #14750](https://github.com/kubernetes-sigs/kueue/pull/14750) ([issue #14730](https://github.com/kubernetes-sigs/kueue/issues/14730)).
 - **`replica_role` label added** ([PR #14488](https://github.com/kubernetes-sigs/kueue/pull/14488) / [PR #14530](https://github.com/kubernetes-sigs/kueue/pull/14530), fixes #14457). It was the only metric in the health group without it, so leader / follower / standalone observations were indistinguishable. The `RoleTracker` is threaded through the shared recording helper and all three emit paths (Pod controller via a new `WithRoleTracker` PodOption; the TAS topology ungater and the elastic-job ungater already carried a tracker); `roletracker.GetRole` yields `standalone` when the tracker is nil. The label is placed **before** the configured ClusterQueue custom labels, matching every other role-labeled metric. **Adding a label changes series identity** — existing queries on this metric must be updated.
 
 Related: the "Job controller with CustomMetricLabels" integration block widened the shared metric vectors and panicked later specs ([issue #14744](https://github.com/kubernetes-sigs/kueue/issues/14744), fixed by [PR #14745](https://github.com/kubernetes-sigs/kueue/pull/14745) / [PR #14751](https://github.com/kubernetes-sigs/kueue/pull/14751)).
@@ -412,7 +437,7 @@ Related: the "Job controller with CustomMetricLabels" integration block widened 
 ### New in v0.20
 
 - **`kueue_unadmitted_workloads`** (gauge; `cluster_queue`, `reason`, `underlying_cause`, `replica_role`) and **`kueue_local_queue_unadmitted_workloads`** (`name`, `namespace`, `cluster_queue`, `reason`, `underlying_cause`, ...): counts Workloads without quota reservation per tiered reason. Emitted only with `UnadmittedWorkloadsObservability` (Beta/on in v0.20). Unlike `kueue_pending_workloads` (`active`/`inadmissible`), it also counts Workloads that referenced a missing queue ([unadmitted-workloads-observability](unadmitted-workloads-observability.md)).
-- **`multikueue_workloads_evicted_total`** (counter; `cluster_queue`, `cluster`, `reason`, `replica_role`, pr-15288): remote Workload evictions on a worker cluster, next to `multikueue_workloads_dispatched_total` and `multikueue_workloads_admitted_total`. See [multikueue](multikueue.md). When a `MultiKueueCluster` is deleted, `ClearMultiKueueClusterMetrics` deletes the series of these three counters for that `cluster` label ([PR #17483](https://github.com/kubernetes-sigs/kueue/pull/17483))[^pr-17483][^pkg-metrics-metrics.go-a3b8]. **Correction (2026-12-09):** the `multikueue_cluster_status` gauge (added by pr-13798) is not in `pkg/metrics/metrics.go` at commit `272f3f3`. pr-18382 removed the quota automation that reported it; pr-18565, which restores it, is still open.
+- **`multikueue_workloads_evicted_total`** (counter; `cluster_queue`, `cluster`, `reason`, `replica_role`, pr-15288): remote Workload evictions on a worker cluster, next to `multikueue_workloads_dispatched_total` and `multikueue_workloads_admitted_total`. See [multikueue](multikueue.md). When a `MultiKueueCluster` is deleted, `ClearMultiKueueClusterMetrics` deletes the series of these three counters for that `cluster` label ([PR #17483](https://github.com/kubernetes-sigs/kueue/pull/17483))[^pr-17483][^pkg-metrics-metrics.go-a3b8]. **Correction (2026-12-09):** the `multikueue_cluster_status` gauge (added by pr-13798) is not in `pkg/metrics/metrics.go` at commit `272f3f3`. pr-18382 removed the quota automation that reported it. PR #18565 proposes to restore it.
 - **Preemption `reason` label value `ConfigurablePreemption`** on `kueue_preempted_workloads_total` and the eviction metrics when a `PreemptionConfig` rule selected the victim (Alpha, [configurable-preemptions](configurable-preemptions.md)); eviction metrics that carry an `underlying_cause` label use the PreemptionConfig name.
 - **`kueue_preemption_target_recomputations_total`** (label `result`) and **`kueue_admission_cycle_preemption_skips`** (gauge per ClusterQueue: Workloads that had candidates but were skipped because another ClusterQueue needed the same resources in the cycle) describe overlap handling in the scheduling cycle ([scheduler-internals: Recompute an assignment when preemption targets overlap](scheduler-internals.md#recompute-an-assignment-when-preemption-targets-overlap)).
 - **`kueue_pending_scheduling_hashes`** (gauge; `cluster_queue`, `status`): unique pending scheduling-equivalence hashes, reported only with `SchedulingEquivalenceHashing`.
@@ -430,9 +455,9 @@ Kueue metrics could silently report incorrect quota and usage for very large res
 
 `kueue_execution_time_seconds{cluster_queue, priority_class, replica_role, ...CQ custom labels}` and `kueue_local_queue_execution_time_seconds{name, namespace, priority_class, replica_role, ...}` are histograms observed once, when a Workload finishes[^pr-13420] (CHANGELOG-0.20.md v0.20.0).
 
-- **Value** = `status.accumulatedPastExecutionTimeSeconds` + (`Finished.LastTransitionTime` − `Admitted.LastTransitionTime`), computed by `workload.TotalExecutionTime` and recorded from `WorkloadReconciler.reportFinishedWorkload`[^pkg-workload-workload.go]. It therefore spans every admission, including readmissions after eviction — the same accumulator [workload-max-execution-time](workload-max-execution-time.md) uses.
+- **Value** = `status.accumulatedPastExecutionTimeSeconds` + (`Finished.LastTransitionTime` − `Admitted.LastTransitionTime`), computed by `workload.TotalExecutionTime` and recorded from `WorkloadReconciler.reportFinishedWorkload`[^pkg-workload-finish.go]. It therefore spans every admission, including readmissions after eviction — the same accumulator [workload-max-execution-time](workload-max-execution-time.md) uses.
 - **Not observed** when the Workload finishes without `Admitted=True` (returns `nil`, review asked for `nil` rather than a `-1` sentinel)[^pr-13420].
-- The LocalQueue variant obeys the LocalQueue-metrics selector (`ShouldExposeLocalQueueMetricsForWorkload`).
+- The LocalQueue variant obeys the LocalQueue-metrics selector. `reportFinishedWorkload` records it through `Cache.RecordLocalQueueMetricsForWorkload`[^pkg-controller-core-workload_controller.go-a3b8][^pkg-cache-scheduler-cache.go-a3b8].
 - **Buckets**: `generateExponentialBuckets(16)` = `1, 2.5, 5, … 40960` s (about 11.4 h); longer runs land only in `+Inf`, so quantiles above ~11 h are not meaningful[^pkg-metrics-metrics.go].
 
 ## `MetricForWorkloadCreationLatency` is GA (v0.21.0)
@@ -469,7 +494,7 @@ A Workload-sourced value is read from the Workload; the job framework copies the
 
 Implementation notes for contributors[^pr-13469][^pr-16670]:
 
-- `ClusterQueue.Pending(cl)` in `pkg/cache/queue` now returns two `metrics.LabelValsTracker`s (active, inadmissible) instead of two ints; without Workload labels it records one entry under `metrics.Empty()`. The inflight Workload counts as active.
+- `ClusterQueue.PendingBreakdown()` in `pkg/cache/queue` returns two `metrics.LabelValsTracker`s (active, inadmissible). `reportCQPendingWorkloads` uses it only when `CustomMetricLabels` is on and a Workload-sourced label is configured. Otherwise it uses `ClusterQueue.Pending()`, which returns two ints. The inflight Workload counts as active[^pkg-cache-queue-cluster_queue.go][^pkg-cache-queue-metrics.go].
 - When a ClusterQueue is **stopped**, `reportCQPendingWorkloads` merges the active tracker into the inadmissible one — all pending Workloads of an inactive CQ are reported as `status="inadmissible"`.
 - **Stale-series bug (fixed in v0.20.1, pr-16670 / #16871):** the old code deleted only label sets present in a tracker with a zero count. On stop the active tracker was replaced by an empty one, so the old `status="active"` series never got deleted; on resume the merge-only `inadmissible` series were never deleted. `sum(kueue_pending_workloads)` double-counted after a stop/resume. The fix takes the union of active and inadmissible label sets (trackers retain zero-count sets), then for each set and both statuses sets the series if positive or calls `DeleteLabelValues` otherwise — only the CQ's own series, no metric scan, no transient disappearance of valid series. `LabelValsTracker.PopZeroCounts` was removed; `Count` added. Not backported to 0.19 because Workload labels on pending metrics are 0.20+ only.
 - **Counters and histograms derive Workload label values; they do not store them** (pr-14577, pr-17856). `CustomLabels.Store` / `GetFor` keep per-Workload values for gauges, and the cache adds and removes those entries on Workload events. Admission counters and histograms instead build the values from the Workload object they are recording, with `MakeValsSet(SourceKindWorkload, wl.Labels, wl.Annotations)` and then `CombineLabelValues` with the ClusterQueue (`CQGet`) or LocalQueue (`LQGet`) values. This is done in `Scheduler.recordWorkloadAdmissionEvents` and in the `WorkloadReconciler` path that reports admission once checks pass, because nothing would clear a stored entry for a non-gauge[^pkg-scheduler-scheduler.go][^pkg-controller-core-workload_controller.go][^pkg-metrics-custom_labels.go].
@@ -515,7 +540,7 @@ The ClusterQueue and LocalQueue Update handlers resync gauges when custom labels
 
 Since pr-13635 the LocalQueue series of this gauge are incremented per Workload inside the ClusterQueue's report. On a custom-label resync this broke in two ways: a **ClusterQueue** label change re-added the Workloads, so the LocalQueue gauge **doubled**; a **LocalQueue** label change cleared the series and nothing re-reported them, so the gauge went to **-1** when the Workloads finished. The same happened when a LocalQueue started to match `localQueueSelector`. Now `resyncLocalQueueAdmittedActiveWorkloads` (`pkg/cache/scheduler/clusterqueue.go`) clears and rebuilds the LocalQueue series from the cached Workloads in one pass; both the ClusterQueue resync and `Cache.ResyncLocalQueueGaugeMetrics` call it, and the ClusterQueue resync reports only ClusterQueue series[^pr-17336] (release-0.20 [PR #17435](https://github.com/kubernetes-sigs/kueue/pull/17435), shipped in v0.20.3).
 
-Known gap, still open: when **one** LocalQueue update both changes a custom label value and sets `spec.stopPolicy`, the controller clears the gauges but skips the resync for a stopping queue (`!stoppingQueue` in `LocalQueueReconciler.Update`), so the gauge goes to -1 when the Workloads finish and `kueue_local_queue_reserving_active_workloads` is missing until the next Workload change (issue-17356).
+History: after pr-17336, a gap stayed. When **one** LocalQueue update both changed a custom label value and set `spec.stopPolicy`, the controller cleared the gauges but skipped the resync for a stopping queue (`!stoppingQueue` in `LocalQueueReconciler.Update`). The gauge then went to -1 when the Workloads finished, and `kueue_local_queue_reserving_active_workloads` was missing until the next Workload change (issue-17356). pr-19026 fixed it: `LocalQueueReconciler.Update` no longer has the `stoppingQueue` check[^issue-17356][^pr-19026][^pkg-controller-core-localqueue_controller.go]. See [LocalQueue pending metrics when the ClusterQueue is missing](#localqueue-pending-metrics-when-the-clusterqueue-is-missing-v0210-v0207v01914).
 
 ## Per-LocalQueue pending counts (pr-17414, pr-17448)
 
@@ -529,7 +554,7 @@ Measured with one Workload custom label in `make run-performance-scheduler`: `re
 
 ## Metrics access control for loopback scrapers (`MetricsAccessControl`, Alpha, v0.21.0)
 
-`metrics.accessControlMode` (v1beta2 Configuration): `Delegated` (default; TokenReview + SubjectAccessReview via controller-runtime's `filters.WithAuthenticationAndAuthorization`) or `None` (no filter). It requires the Alpha `MetricsAccessControl` gate (0.21, off); with the gate off, setting the field is a validation error. `None` is valid only with a literal loopback `bindAddress` and a port 1-65535 (for example `127.0.0.1:8443` or `[::1]:8443`); `bindAddress: "0"` disables metrics and skips that check. HTTPS stays on; the startup log warns that metrics may expose tenant information. The intended use is a sidecar scraper in the manager Pod that verifies the serving certificate. A ServiceMonitor cannot reach a loopback listener through the Service or Pod IP[^pkg-config-metrics.go][^pkg-config-validation.go][^pr-16035] (KEP in [PR #16535](https://github.com/kubernetes-sigs/kueue/pull/16535), fixes [issue #16029](https://github.com/kubernetes-sigs/kueue/issues/16029)). Security analysis: [security-authn-authz: Metrics listener: opting out of authentication (main, Alpha)](security-authn-authz.md#metrics-listener-opting-out-of-authentication). Client-certificate authentication is a separate open proposal (issue-17432).
+`metrics.accessControlMode` (v1beta2 Configuration): `Delegated` (default; TokenReview + SubjectAccessReview via controller-runtime's `filters.WithAuthenticationAndAuthorization`) or `None` (no filter). It requires the Alpha `MetricsAccessControl` gate (0.21, off); with the gate off, setting the field is a validation error. `None` is valid only with a literal loopback `bindAddress` and a port 1-65535 (for example `127.0.0.1:8443` or `[::1]:8443`); `bindAddress: "0"` disables metrics and skips that check. HTTPS stays on; the startup log warns that metrics may expose tenant information. The intended use is a sidecar scraper in the manager Pod that verifies the serving certificate. A ServiceMonitor cannot reach a loopback listener through the Service or Pod IP[^pkg-config-metrics.go][^pkg-config-validation.go][^pr-16035] (KEP in [PR #16535](https://github.com/kubernetes-sigs/kueue/pull/16535), fixes [issue #16029](https://github.com/kubernetes-sigs/kueue/issues/16029)). Security analysis: [security-authn-authz: Metrics listener: opting out of authentication (main, Alpha)](security-authn-authz.md#metrics-listener-opting-out-of-authentication). Client-certificate authentication was a separate proposal. Its issue was closed as not planned[^issue-17432].
 
 ```yaml
 featureGates:
@@ -609,11 +634,11 @@ These metrics are on main at commit `272f3f3`. No release has them yet (mileston
 | `multikueue_workload_nomination_rounds` | pr-18219 | Histogram with linear buckets 1 to 10, labeled by `dispatcher`[^pr-18219] |
 | `kueue_tas_node_replacements_total` | pr-19159 | TAS failed-node replacement outcomes[^pr-19159] |
 
-Open: pr-20728 proposes a `planner` label on `kueue_cluster_queue_info`. `kueue_cluster_queue_info` and `kueue_cohort_info` exist since pr-10004[^pr-10004].
+PR #20728 proposes a `planner` label on `kueue_cluster_queue_info`. `kueue_cluster_queue_info` and `kueue_cohort_info` exist since pr-10004[^pr-10004].
 
 ## Admission-check wait-time histograms on the TAS delayed second pass (pr-20576, fixes issue-20575)
 
-Usually the workload controller observes `kueue_admission_checks_wait_time_seconds` and `kueue_local_queue_admission_checks_wait_time_seconds` ("time from quota reservation until admission"). A TAS Workload behind a ProvisioningRequest reserves quota on the first pass, and the topology assignment is delayed. On the second pass, after the check is `Ready`, the **scheduler** sets `Admitted`. The workload controller skips Workloads that are already Admitted. `recordWorkloadAdmissionEvents` in `pkg/scheduler/scheduler.go` observed a hardcoded `0` in both histograms. Thus, the metrics recorded the longest waits as 0s. Now the scheduler observes the time since the quota reservation, the same value that the Admitted event uses. A unit test with a reservation that is 10 minutes old observes 601s. The fix is on main and on release-0.21 and release-0.20 (pr-20760, pr-20761), after v0.21.0. On a first-pass admission the reservation is new, so the value stays near 0. The count of observations does not change, only the values. Thus, integration tests that count observations see no change[^pr-20576][^issue-20575].
+Usually the workload controller observes `kueue_admission_checks_wait_time_seconds` and `kueue_local_queue_admission_checks_wait_time_seconds` ("time from quota reservation until admission"). A TAS Workload behind a ProvisioningRequest reserves quota on the first pass, and the topology assignment is delayed. On the second pass, after the check is `Ready`, the **scheduler** sets `Admitted`. The workload controller skips Workloads that are already Admitted. `recordWorkloadAdmissionEvents` in `pkg/scheduler/scheduler.go` observed a hardcoded `0` in both histograms. Thus, the metrics recorded the longest waits as 0s. Now the scheduler observes the time since the quota reservation, the same value that the Admitted event uses. A unit test with a reservation that is 10 minutes old observes 601s. The fix is on main. It shipped in v0.21.1 (pr-20760) and v0.20.10 (pr-20761)[^CHANGELOG-CHANGELOG-0.21.md][^CHANGELOG-CHANGELOG-0.20.md-a3b8]. On a first-pass admission the reservation is new, so the value stays near 0. The count of observations does not change, only the values. Thus, integration tests that count observations see no change[^pr-20576][^issue-20575].
 
 ## Related pages
 
@@ -629,7 +654,7 @@ Usually the workload controller observes `kueue_admission_checks_wait_time_secon
 - [experimental-tools](experimental-tools.md) — `metricsdoc`, which generates the metric tables of the site.
 
 [^pr-13420]: [PR #13420](https://github.com/kubernetes-sigs/kueue/pull/13420)
-[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/workload/workload.go)
+[^pkg-workload-finish.go]: [`pkg/workload/finish.go#L64`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workload/finish.go#L64)
 [^pkg-metrics-metrics.go]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/metrics/metrics.go)
 [^pr-16493]: [PR #16493](https://github.com/kubernetes-sigs/kueue/pull/16493)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
@@ -708,3 +733,15 @@ Usually the workload controller observes `kueue_admission_checks_wait_time_secon
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
 [^pr-17483]: [PR #17483](https://github.com/kubernetes-sigs/kueue/pull/17483)
 [^pkg-metrics-metrics.go-a3b8]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1257)
+[^pkg-metrics-metrics.go-a3b8-L1272]: [`pkg/metrics/metrics.go#L1272`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1272)
+[^pkg-util-pod-pod.go]: [`pkg/util/pod/pod.go#L206`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/pod/pod.go#L206)
+[^pkg-controller-core-workload_controller.go-a3b8]: [`pkg/controller/core/workload_controller.go#L2107`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L2107)
+[^pkg-cache-scheduler-cache.go-a3b8]: [`pkg/cache/scheduler/cache.go#L1470`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/cache.go#L1470)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go#L655`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L655)
+[^pkg-cache-queue-metrics.go]: [`pkg/cache/queue/metrics.go#L62`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/metrics.go#L62)
+[^pkg-controller-core-localqueue_controller.go]: [`pkg/controller/core/localqueue_controller.go#L300`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/localqueue_controller.go#L300)
+[^issue-17356]: [issue #17356](https://github.com/kubernetes-sigs/kueue/issues/17356)
+[^pr-19026]: [PR #19026](https://github.com/kubernetes-sigs/kueue/pull/19026)
+[^issue-17432]: [issue #17432](https://github.com/kubernetes-sigs/kueue/issues/17432)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md)
+[^CHANGELOG-CHANGELOG-0.20.md-a3b8]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md)
