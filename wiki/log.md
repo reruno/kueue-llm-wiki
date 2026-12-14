@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integrations against kueue@0d9e89905
+
+Audit of integrations.md against kueue@0d9e89905: 48 claims checked, 7 fixed.
+
+- Cross-integration gates: `ValidateRayAndSparkJobUpdates` is GA and locked on since v0.21, not Beta.
+- Serving integrations: the PR #16474 fix shipped in v0.20.3, v0.19.10 and v0.21.0. Removed the cherry-pick state.
+- Pod-level `WorkloadAnnotation`: PR #15412 is not `main` only. It shipped in v0.21.0.
+- Fixes 2026-10-21 to 2026-10-27: the Namespace-cache fix (pr-16982) shipped in v0.20.4 / v0.19.11 / v0.21.0.
+- Fixes 2026-10-21 to 2026-10-27: the MultiKueue LeaderWorkerSet fix (pr-16612) shipped in v0.20.4 / v0.19.11 / v0.21.0.
+- Fixes 2026-10-21 to 2026-10-27: the single-Pod MultiKueue status fix (pr-17420) shipped in v0.20.4 / v0.21.0.
+- Fixes 2026-10-21 to 2026-10-27: the MultiKueue reconnect resync (pr-16175 / pr-17845) shipped in v0.20.4 / v0.19.11 / v0.21.0, also on release-0.19. Replaced the "not in the notes" line.
+
 ### Audit of visibility-api against kueue@0d9e89905
 
 Audit of visibility-api.md against kueue@0d9e89905: 41 claims checked, 6 fixed.
