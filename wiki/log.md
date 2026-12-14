@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-appwrapper against kueue@0d9e89905
+
+Audit of integration-appwrapper.md against kueue@0d9e89905: 24 claims checked, 4 fixed.
+
+- Version pin: "Kueue v0.18.0 ships against AppWrapper v1.2.1" had no release proof. The text now says as history that PR #10898 (milestone v0.18) updated main to v1.2.1. The dependency list is marked as the PR description.
+- Lifecycle: the PodSetInfos list now includes scheduling gates. `RunWithPodSetsInfo` copies them too.
+- MultiKueue: `CanDefaultManagedBy` also needs an empty `spec.managedBy` or the AppWrapper controller name. The gate stage (Beta) is added.
+- PodSets: the TAS annotations apply only with the `TopologyAwareScheduling` gate (Beta). Code links now use commit `0d9e8990`; the line numbers did not change.
+
 ### Audit of review-practices against kueue@0d9e89905
 
 Audit of review-practices.md against kueue@0d9e89905: 28 claims checked, 2 fixed.
