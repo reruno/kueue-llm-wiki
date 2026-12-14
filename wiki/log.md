@@ -4,6 +4,20 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of labels-and-annotations against kueue@0d9e89905
+
+Audit of labels-and-annotations.md against kueue@0d9e89905: 125 claims checked, 9 fixed.
+
+- `capacity-buffer-admission-check` and `capacity-buffer-podset`: the constants moved to lines 65 and 67 of `capacitybuffer/controller.go`.
+- `capacity-buffer-gated`: the CapacityBuffer controller sets it as a `PodSetUpdate`. The job reconciler reads it and adds the gate. The page had these roles reversed.
+- `pod-suspending-parent`: the Deployment, StatefulSet, LWS and DisaggregatedSet webhooks set it. The LWS reconciler does not. The Pod webhook also reads it.
+- `podset-group-name`: only the user sets it. The LWS, MPIJob and DisaggregatedSet webhooks validate it; they do not set it.
+- `elastic-job` scheduling gate: the elastic job ungater removes it, not the job reconciler. The Job, RayCluster, RayService and SparkApplication webhooks add it.
+- `managed` label: the LWS and DisaggregatedSet reconcilers also set it on Pods.
+- `getPodSetsInfoFromStatus` is now at `reconciler.go:2573`.
+- Added the stages of eight feature gates that had no stage.
+- Moved all code links to kueue@0d9e8990 after a check of each line.
+
 ### Audit of security-supply-chain against kueue@0d9e89905
 
 Audit of security-supply-chain.md against kueue@0d9e89905: 27 claims checked, 4 fixed.
