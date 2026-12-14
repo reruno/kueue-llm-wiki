@@ -4,6 +4,24 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of scheduler-internals against kueue@a3b839e52
+
+Audit of scheduler-internals against kueue@a3b839e52: 112 claims checked, 13 fixed.
+
+- [scheduler-internals](scheduler-internals.md): the code walk-through links now use commit `a3b839e5`. Six line numbers changed (`Snapshot`, `Manager.heads`, `RequeueIfNotPresent`, `FlavorAssignmentMode`, `FlavorAssigner`, `Preemptor`).
+- [scheduler-internals](scheduler-internals.md): `ClusterQueue.Pop` records the inflight Workload. `takePopped` only removes the LocalQueue copy.
+- [scheduler-internals](scheduler-internals.md): after a snapshot error, a second-pass head goes back to the second-pass queue. Only the other heads get `SnapshotFailed`.
+- [scheduler-internals](scheduler-internals.md): only `SchedulerLibraryDeepIntegration` reads the planner annotation. With only `SchedulerLibraryIntegration`, each ClusterQueue uses `KubeSchedulerShallowIntegration`.
+- [scheduler-internals](scheduler-internals.md): the timed retry also needs a successful requeue. The function is the package function `qcache.NotifyRetryInadmissibleAfter`, and it also applies to the generic reason.
+- [scheduler-internals](scheduler-internals.md): the second-pass seed is the scheduler's second pass (TAS on, `newPodSetAssignment`), not two passes of `assignFlavors`.
+- [scheduler-internals](scheduler-internals.md): pr-17665 / pr-17685 shipped in v0.20.4 / v0.19.11.
+- [scheduler-internals](scheduler-internals.md): pr-17682 / pr-17688 shipped in v0.20.4 / v0.19.11.
+- [scheduler-internals](scheduler-internals.md): pr-17835 / pr-17839 shipped in v0.20.4 / v0.19.11.
+- [scheduler-internals](scheduler-internals.md): issue #14681 is closed by PR #14815 (one `newHead` for second-pass and ClusterQueue heads).
+- [scheduler-internals](scheduler-internals.md): issue #14604 is closed by PR #14958 (`Info.Update` reuses the hash).
+- [scheduler-internals](scheduler-internals.md): issue #16266 is closed by PR #17052.
+- [scheduler-internals](scheduler-internals.md): the inflight map now serves the `FairSharingRefill` mid-cycle pop (`Manager.PopFrom`). Removed the issue state.
+
 ### Audit of testing against kueue@a3b839e52
 
 Audit of testing against kueue@a3b839e52: 64 claims checked, 7 fixed.
