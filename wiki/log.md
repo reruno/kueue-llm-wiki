@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of webhooks against kueue@0d9e89905
+
+Audit of webhooks against kueue@0d9e89905: 38 claims checked, 4 fixed.
+
+- [webhooks](webhooks.md): the job mutating webhook suspends a job also with `manageJobsWithoutQueueName`, and only in namespaces that match `managedJobsNamespaceSelector`. The serving types do not suspend the object.
+- [webhooks](webhooks.md): not all job webhooks call the shared helpers in one order. TrainJob calls `ApplyDefaultForManagedBy` first, the Pod webhook has its own defaulting, and the serving types call only the queue-name and priority helpers.
+- [webhooks](webhooks.md): the `wait-for-pods-ready` annotation is checked again on update also when the object becomes managed by Kueue.
+- [webhooks](webhooks.md): added the stage of the `WorkloadValidateResourcesAreNonNegative` gate (Beta, on by default).
+
 ### Audit of integration-trainjob against kueue@0d9e89905
 
 Audit of integration-trainjob against kueue@0d9e89905: 34 claims checked, 5 fixed.

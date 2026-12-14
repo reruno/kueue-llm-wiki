@@ -69,7 +69,20 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21086
   - id: pkg-webhooks-workload_webhook.go-tolerations-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L335-L376
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pkg-controller-jobframework-defaults.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/defaults.go#L35-L58
+  - id: pkg-controller-jobframework-base_webhook.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/base_webhook.go#L79-L117
+  - id: pkg-controller-jobs-trainjob-trainjob_webhook.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/trainjob/trainjob_webhook.go#L82-L93
+  - id: pkg-controller-jobs-pod-pod_webhook.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L110-L209
+  - id: pkg-controller-jobs-deployment-deployment_webhook.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/deployment/deployment_webhook.go#L75-L158
+  - id: pkg-controller-jobframework-validation.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go#L481-L489
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:07:29Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Webhooks
@@ -80,7 +93,7 @@ Webhooks run on:
 
 - **Kueue CRDs**. `webhooks.Setup` (`pkg/webhooks/webhooks.go`) registers webhooks for Workload, ResourceFlavor, ClusterQueue, Cohort and LocalQueue. The LocalQueue registration has no defaulter and no validator. AdmissionCheck and Topology have no webhook at this commit; their CRDs use CEL rules (for example, `spec.controllerName` of an AdmissionCheck is immutable).[^pkg-webhooks-webhooks.go] The original request was [issue #171](https://github.com/kubernetes-sigs/kueue/issues/171) ("Add webhook for APIs defaulting and validation"). [Issue #1218](https://github.com/kubernetes-sigs/kueue/issues/1218) asked for an AdmissionCheck webhook and is closed.
 - **Integration types**: batch/v1 Job, JobSet, RayJob, the Kubeflow jobs and the other job types in [integrations](integrations.md). Each integration's mutating webhook:
-  - Sets `.spec.suspend: true` on create if a queue-name label is present.
+  - Suspends the job on create when Kueue manages it: the job has a queue-name label, or `manageJobsWithoutQueueName` is true. The namespace must also match `managedJobsNamespaceSelector`.[^pkg-controller-jobframework-defaults.go-0d9e] The serving types (Deployment, StatefulSet, LeaderWorkerSet, DisaggregatedSet) do not suspend the object. They mark the Pod template, and the Pod webhook gates each Pod.
   - Defaults the queue-name (from a `default` LocalQueue), WorkloadPriorityClass and `managedBy`. (The Workload itself, and [resource-flavor](resource-flavor.md) node labels/tolerations at un-suspend, come from the job reconciler; see [job-framework-interface](job-framework-interface.md).)
 - **Plain Pods**: the mutating webhook stamps the `kueue.x-k8s.io/admission` scheduling gate (and the `kueue.x-k8s.io/managed` label) (see [integration-plain-pod](integration-plain-pod.md)).
 
@@ -105,7 +118,11 @@ Each integration registers one mutating webhook `m<kind>.kb.io` and one validati
 - The mutating webhooks run on `create` only, except for the serving types: Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet run on `create` and `update`.
 - The Pod mutating webhook runs on `create` only.
 
-The defaulting and validation logic is shared. `BaseWebhook` and the per-integration webhooks call the same `jobframework` helpers in the same order: `ApplyDefaultLocalQueue`, `ApplyDefaultWorkloadPriorityClass`, `ApplyDefaultForSuspend`, `ApplyDefaultForManagedBy`, then `ValidateJobOnCreate` or `ValidateJobOnUpdate`. [job-framework-interface: Webhook scaffolding](job-framework-interface.md#webhook-scaffolding) lists each rule with code links. Integrations add their own rules after the shared ones, for example the TAS annotation checks in `pkg/controller/jobframework/tas/tas_validation.go` (`ValidateTASPodSetRequest`, `ValidateSliceSizeAnnotationUpperBound`, `ValidatePodSetGroupingTopology`, `ValidateElasticJobTopologyRequest`).[^pkg-controller-jobframework-tas-tas_validation.go]
+The defaulting and validation logic is shared. `BaseWebhook` and most per-integration webhooks call the same `jobframework` helpers in this order: `ApplyDefaultLocalQueue`, `ApplyDefaultWorkloadPriorityClass`, `ApplyDefaultForSuspend`, `ApplyDefaultForManagedBy`, then `ValidateJobOnCreate` or `ValidateJobOnUpdate`.[^pkg-controller-jobframework-base_webhook.go-0d9e] There are exceptions:
+
+- The TrainJob webhook calls `ApplyDefaultForManagedBy` before `ApplyDefaultForSuspend`.[^pkg-controller-jobs-trainjob-trainjob_webhook.go-0d9e]
+- The Pod webhook does not call `ApplyDefaultLocalQueue` or `ApplyDefaultForSuspend`. It sets the default queue-name and the scheduling gate in its own code.[^pkg-controller-jobs-pod-pod_webhook.go-0d9e]
+- The Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet webhooks call only `ApplyDefaultLocalQueue` and `ApplyDefaultWorkloadPriorityClass`. Their validation calls single helpers, for example `ValidateQueueName`, not `ValidateJobOnCreate`.[^pkg-controller-jobs-deployment-deployment_webhook.go-0d9e] [job-framework-interface: Webhook scaffolding](job-framework-interface.md#webhook-scaffolding) lists each rule with code links. Integrations add their own rules after the shared ones, for example the TAS annotation checks in `pkg/controller/jobframework/tas/tas_validation.go` (`ValidateTASPodSetRequest`, `ValidateSliceSizeAnnotationUpperBound`, `ValidatePodSetGroupingTopology`, `ValidateElasticJobTopologyRequest`).[^pkg-controller-jobframework-tas-tas_validation.go]
 
 ## Defaulting
 
@@ -163,12 +180,12 @@ The `mworkload.kb.io` mutating webhook keeps `verbs=create`; an earlier attempt 
 ## Validation additions in v0.20
 
 - **Partial admission bounds** (pr-15499, backports pr-16001/0.18, pr-16002/0.19): the Job webhook rejects `kueue.x-k8s.io/job-min-parallelism` values outside the `int32` range. Previously `"2147483648"` passed after narrowing on 64-bit platforms, the job controller propagated a negative `minCount` into the Workload PodSet, the Workload API rejected it and the job could never create a Workload.
-- **Per-workload PodsReady annotation** (Alpha gate `WorkloadLevelWaitForPodsReady`): `kueue.x-k8s.io/wait-for-pods-ready` must be valid JSON with positive `timeoutSeconds`/`recoveryTimeoutSeconds` not above `waitForPodsReady.maxTimeoutOnWorkload` (default 2h); re-validated on update only when the annotation changed ([wait-for-pods-ready](wait-for-pods-ready.md)).
+- **Per-workload PodsReady annotation** (Alpha gate `WorkloadLevelWaitForPodsReady`): `kueue.x-k8s.io/wait-for-pods-ready` must be valid JSON with positive `timeoutSeconds`/`recoveryTimeoutSeconds` not above `waitForPodsReady.maxTimeoutOnWorkload` (default 2h). On update, the webhook checks the annotation again only when the annotation changed or when the object becomes managed by Kueue[^pkg-controller-jobframework-validation.go-0d9e] ([wait-for-pods-ready](wait-for-pods-ready.md)).
 - **ConcurrentAdmission flavor limit**: at most 32 flavors in the single ResourceGroup ([concurrent-admission](concurrent-admission.md)).
 - **`PreemptionConfig`** is validated by CRD/CEL only (for example `minValue <= maxValue`), not by a webhook (pr-16124).
 - **Workload `resourceUsage` divisibility message** now prints the pod count instead of a pointer address (pr-15736).
 - **`ResourceTransformations`**: no overlap check with `excludeResourcePrefixes` ships; pr-15926 was reverted ([resource-transformer](resource-transformer.md)).
-- **Negative Pod overhead** (pr-17090, fixes issue-13991; v0.20.2 #17201, v0.19.9 #17202): under `WorkloadValidateResourcesAreNonNegative` the Workload webhook's `validatePodSetOverhead` rejects negative `podSets[].template.spec.overhead` quantities, which are part of the quota charge; on update only new or changed negative values are rejected, so existing objects stay updatable ([workload: Negative Pod overhead is rejected (pr-17090, fixes issue-13991)](workload.md#negative-pod-overhead-is-rejected-pr-17090-fixes-issue-13991)).
+- **Negative Pod overhead** (pr-17090, fixes issue-13991; v0.20.2 #17201, v0.19.9 #17202): under `WorkloadValidateResourcesAreNonNegative` (Beta, on by default) the Workload webhook's `validatePodSetOverhead` rejects negative `podSets[].template.spec.overhead` quantities, which are part of the quota charge; on update only new or changed negative values are rejected, so existing objects stay updatable ([workload: Negative Pod overhead is rejected (pr-17090, fixes issue-13991)](workload.md#negative-pod-overhead-is-rejected-pr-17090-fixes-issue-13991)).
 - **Lowering `status.reclaimablePods` while quota is reserved** is rejected by the Workload webhook; since pr-17147 the job reconciler no longer attempts it for an evicted Workload that still holds quota, which had blocked eviction (v0.20.2 / v0.19.9; [workload: `reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)](workload.md#reclaimablepods-must-not-block-eviction-pr-17147-fixes-issue-14811)).
 - **`DynamicQuotaOrchestrator`/`CapacityProvider`** use CEL (for example `resources` at most 64 entries; `orchestratedFlavors` 1-64, `controllerName` immutable) ([dynamic-quota-orchestration](dynamic-quota-orchestration.md)).
 
@@ -216,3 +233,9 @@ The `mworkload.kb.io` mutating webhook keeps `verbs=create`; an earlier attempt 
 [^pkg-webhooks-workload_webhook.go]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go)
 [^issue-21086]: [Issue #21086](https://github.com/kubernetes-sigs/kueue/issues/21086)
 [^pkg-webhooks-workload_webhook.go-tolerations-a3b8]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L335-L376)
+[^pkg-controller-jobframework-defaults.go-0d9e]: [`ApplyDefaultForSuspend` in `pkg/controller/jobframework/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/defaults.go#L35-L58)
+[^pkg-controller-jobframework-base_webhook.go-0d9e]: [`pkg/controller/jobframework/base_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/base_webhook.go#L79-L117)
+[^pkg-controller-jobs-trainjob-trainjob_webhook.go-0d9e]: [`pkg/controller/jobs/trainjob/trainjob_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/trainjob/trainjob_webhook.go#L82-L93)
+[^pkg-controller-jobs-pod-pod_webhook.go-0d9e]: [`PodWebhook.Default` in `pkg/controller/jobs/pod/pod_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L110-L209)
+[^pkg-controller-jobs-deployment-deployment_webhook.go-0d9e]: [`pkg/controller/jobs/deployment/deployment_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/deployment/deployment_webhook.go#L75-L158)
+[^pkg-controller-jobframework-validation.go-0d9e]: [`ValidateWaitForPodsReadyAnnotationOnUpdate` in `pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go#L481-L489)
