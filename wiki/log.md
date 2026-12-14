@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of controller-manager against kueue@0d9e89905
+
+Audit of controller-manager against kueue@0d9e89905: 62 claims checked, 4 fixed.
+
+- [controller-manager](controller-manager.md): stale: `config.LoadAndValidateFeatureGates` in `pkg/config/validation.go`. PR #20963 moved it to `features.LoadAndValidateFeatureGates` in `pkg/features/kube_features.go`. The behaviour is the same. The `config.Validate` line moved from 103 to 102.
+- [controller-manager](controller-manager.md): wrong: the queue manager does not get PodsReady tracking (`blockAdmission`). Only the scheduler cache gets it. Both get the resource formatter.
+- [controller-manager](controller-manager.md): incomplete: the DQO local capacity provider needs `DQOLocalCapacityProvider` (Alpha) in addition to `DynamicQuotaOrchestration` (Alpha).
+- [controller-manager](controller-manager.md): the `setupProbeEndpoints` link pointed at its comment line (618). It now points at line 619. All code links now use commit `0d9e8990`.
+
 ### Audit of resource-flavor against kueue@0d9e89905
 
 Audit of resource-flavor against kueue@0d9e89905: 34 claims checked, 3 fixed.
