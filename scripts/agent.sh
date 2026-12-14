@@ -8,6 +8,17 @@
 #   ALLOWED_TOOLS  claude only: the --allowedTools value
 #   WIKI_AGENT_CMD custom only: the command. It gets the prompt on stdin.
 
+# Take the lock of the repository, or stop. gen_wiki.sh and audit_wiki.sh
+# both commit wiki/, so two runs at the same time would mix their commits.
+# The lock stays until the script ends.
+lock_wiki() {
+    exec 9>"$(git rev-parse --git-dir)/wiki-agent.lock"
+    if ! flock -n 9; then
+        echo "Another gen_wiki.sh or audit_wiki.sh runs in this repository. Try again later." >&2
+        exit 1
+    fi
+}
+
 run_agent() {
     local prompt="$1"
     case "$AGENT" in

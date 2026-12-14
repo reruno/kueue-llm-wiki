@@ -89,6 +89,7 @@ else
     ALLOWED_TOOLS="${READ_TOOLS},Edit(wiki/**),Edit(errata/**),Bash(python3 scripts/lint_wiki.py*)"
 fi
 source scripts/agent.sh
+lock_wiki
 
 if [[ ${#PAGES[@]} -eq 0 ]]; then
     mapfile -t PAGES < <(python3 scripts/lint_wiki.py --queue "$COUNT")
