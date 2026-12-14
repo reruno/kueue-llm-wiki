@@ -299,8 +299,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20311
   - id: site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/manage/setup_multikueue.md#L29-L45
-  - id: examples-multikueue-worker-setup.yaml-a3b8
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/examples/multikueue/worker-setup.yaml
+  - id: site-static-examples-multikueue-worker-setup.yaml-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/static/examples/multikueue/worker-setup.yaml#L12-L13
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connstate-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L230-L240
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-refresh-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L376-L394
   - id: pr-14020
     resource: https://github.com/kubernetes-sigs/kueue/pull/14020
   - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watch-a3b8
@@ -313,8 +317,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/14997
   - id: pkg-controller-admissionchecks-multikueue-workload.go-syncfailure-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/workload.go#L869-L888
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
-x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:18:30Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # MultiKueue
@@ -412,7 +416,7 @@ When a worker cluster's apiserver becomes unreachable, the manager's `clustersRe
 
 **Backoff formula.** `retryAfter(n) = 2^(min(n, 7) - 1) * 5s`, where `n = failedConnAttempts`. Sequence: `5s, 10s, 20s, 40s, 80s, 160s, 320s`, capped at ~5m20s. `retryIncrement = 5s`, `retryMaxSteps = 7`.
 
-**State.** `failedConnAttempts` is held on the `remoteClient`. It's incremented on each watch failure inside `setConfig` (now `updateConfigAndRefreshWatchers`) and reset to `0` only when the watch is successfully (re)established or when the kubeconfig itself changes. The `connecting` atomic flag (now the `connState` enum, #12837) stays `true` across failures, so subsequent reconciles re-enter the connect path even if the config is unchanged.
+**State.** `failedConnAttempts` is held on the `remoteClient`. It's incremented on each watch failure inside `setConfig` (now `updateConfigAndRefreshWatchers`) and reset to `0` only when the watch is successfully (re)established or when the kubeconfig itself changes. The connection state is `connState`, a `connectionState` struct with a `connected` bool and a `disconnectedSince` time. It replaced the old `connecting` and `disconnected` flags (#12837, then [PR #12999](https://github.com/kubernetes-sigs/kueue/pull/12999) added the struct)[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connstate-a3b8]. The state stays disconnected across failures. Thus, subsequent reconciles re-enter the connect path also when the config does not change[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-refresh-a3b8].
 
 **Trigger sources for a reconcile.** A retry can be queued by any of:
 - The `RequeueAfter` returned from the previous failed reconcile (this is the throttled path).
@@ -544,7 +548,7 @@ GitOps note: rendering the MAP templates with `helm template` is not yet support
 
 ## Worker ClusterQueues should allow preemption (pr-20311)
 
-The manager reserves quota against its own ClusterQueue. It does not know how the free quota is split across the workers. Thus, the manager can reserve quota for a Workload that no single worker can admit, because the free quota is fragmented. The setup guide now tells users to set `spec.preemption` on the worker ClusterQueues that receive Workloads from the manager. Then such a Workload can preempt lower-priority Workloads on a worker. If a worker has no lower-priority Workloads, the Workload can still stay pending. If the worker ClusterQueues share a Cohort, also set `reclaimWithinCohort`[^site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8]. The example `examples/multikueue/worker-setup.yaml` sets `withinClusterQueue: LowerPriority`[^examples-multikueue-worker-setup.yaml-a3b8]. This is a documentation change only. It does not change the code[^pr-20311].
+The manager reserves quota against its own ClusterQueue. It does not know how the free quota is split across the workers. Thus, the manager can reserve quota for a Workload that no single worker can admit, because the free quota is fragmented. The setup guide now tells users to set `spec.preemption` on the worker ClusterQueues that receive Workloads from the manager. Then such a Workload can preempt lower-priority Workloads on a worker. If a worker has no lower-priority Workloads, the Workload can still stay pending. If the worker ClusterQueues share a Cohort, also set `reclaimWithinCohort`[^site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8]. The example `site/static/examples/multikueue/worker-setup.yaml` sets `withinClusterQueue: LowerPriority`[^site-static-examples-multikueue-worker-setup.yaml-a3b8]. This is a documentation change only. It does not change the code[^pr-20311].
 
 ## Preemption gates are local to each cluster
 
@@ -954,7 +958,9 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pkg-controller-admissionchecks-multikueue-workload.go-a3b8]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/workload.go#L980)
 [^pr-20311]: [PR #20311](https://github.com/kubernetes-sigs/kueue/pull/20311)
 [^site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8]: [`site/content/en/docs/tasks/manage/setup_multikueue.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/manage/setup_multikueue.md#L29-L45)
-[^examples-multikueue-worker-setup.yaml-a3b8]: [`examples/multikueue/worker-setup.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/examples/multikueue/worker-setup.yaml)
+[^site-static-examples-multikueue-worker-setup.yaml-a3b8]: [`site/static/examples/multikueue/worker-setup.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/static/examples/multikueue/worker-setup.yaml#L12-L13)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connstate-a3b8]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L230-L240)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-refresh-a3b8]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L376-L394)
 [^pr-14020]: [PR #14020](https://github.com/kubernetes-sigs/kueue/pull/14020)
 [^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watch-a3b8]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L366-L557)
 [^issue-20952]: [Issue #20952](https://github.com/kubernetes-sigs/kueue/issues/20952)

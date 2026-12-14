@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of multikueue against kueue@a3b839e52
+
+Audit of multikueue against kueue@a3b839e52: 64 claims checked, 2 fixed.
+
+- [multikueue](multikueue.md): the reconnect "State" paragraph called `connState` an enum that stays `connecting`. It is a `connectionState` struct with `connected` and `disconnectedSince`, and it stays disconnected across failures (errata 2026-12-12-multikueue-connstate-is-struct).
+- [multikueue](multikueue.md): the worker example is `site/static/examples/multikueue/worker-setup.yaml`, not `examples/multikueue/worker-setup.yaml`. The source and footnote now link the correct file.
+- [multikueue](multikueue.md): checked, no change: PR #17743 (pod group reset, gated Pods inactive in `PodActivity`) and PR #17483 (`ClearMultiKueueClusterMetrics` in `stopAndRemoveCluster`) match main.
+
 ### Audit of kueue-overview against kueue@a3b839e52
 
 Audit of kueue-overview against kueue@a3b839e52: 52 claims checked, 1 fixed.
