@@ -187,7 +187,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16339
   - id: pr-19177
     resource: https://github.com/kubernetes-sigs/kueue/pull/19177
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+  - id: pr-20919
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20919
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Feature gates
@@ -365,6 +367,7 @@ Stages below are read from `pkg/features/kube_features.go` and the generated lis
 - **`FlavorFungibilityPreserveScanProgress`** — Beta, on, 0.20, depends on `FlavorFungibility`.
 - **`FairSharingRefill`** — Alpha, off, 0.20 (KEP-14596 fair-sharing refill; the queue-side prep is the per-Workload inflight map, pr-15844).
 - **`RecomputeAssignmentUponPreemptionTargetsOverlap`** and **`PrioritizePreemptorWorkloads`**: see the scheduling section above; stages in the table below.
+- **`SchedulerLongRequeueInterval` on the release-0.20 branch (pr-20919).** The gate was removed in 0.20, but its replacement `ConfigurableInadmissibleWorkloadRequeuer` exists only from 0.21. PR #20919 adds the gate again on the release-0.20 branch only. It extends the inadmissible Workload requeue interval to a fixed 10s. The gate is not on main. Users of the gate must move to `ConfigurableInadmissibleWorkloadRequeuer` in 0.21[^pr-20919].
 - **Moved to the removed list with an end version of 0.20** (per `removed_feature_list.yaml`; treat as removed from the 0.20 registry, the file records `from`/`to` version ranges): `PropagateBatchJobLabelsToWorkload`, `MultiKueueWaitForWorkloadAdmitted`, `MultiKueueRedoAdmissionOnEvictionInWorker` (GA before removal), `SchedulerLongRequeueInterval`, `SchedulerTimestampPreemptionBuffer` (Alpha, dropped). Earlier removals include `LendingLimit`, `HierarchicalCohorts`, `ObjectRetentionPolicies`, `MultiKueueBatchJobWithManagedBy`, `QueueVisibility`.
 
 ### Stage corrections to older bullets on this page
@@ -791,3 +794,4 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^pr-16339]: [PR #16339](https://github.com/kubernetes-sigs/kueue/pull/16339)
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
 [^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)
+[^pr-20919]: [PR #20919](https://github.com/kubernetes-sigs/kueue/pull/20919)

@@ -121,6 +121,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19903
   - id: cmd-kueuectl-app-stop-stop_localqueue.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/stop/stop_localqueue.go#L64
+  - id: pr-20745
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20745
+  - id: pr-20747
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20747
+  - id: pr-20944
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20944
+  - id: pr-20945
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20945
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -299,11 +307,11 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 ## `list workload` and `create resourceflavor` fixes (pr-20624, pr-20629; 2026-12)
 
 - `WorkloadOptions.filterList` (`cmd/kueuectl/app/list/list_workload.go`) made `filteredItems` with the capacity `len(o.LocalQueueFilter)`. Now it uses `len(list.Items)`. If the `--for` object is not `*unstructured.Unstructured`, `WorkloadOptions.Complete` now returns `unexpected type %T`, as `list_pods.go` does. Before, it printed a nil value and exited with 0. The early return in `filterList` that [issue #20623](https://github.com/kubernetes-sigs/kueue/issues/20623) asked for is not implemented[^pr-20624][^issue-20623].
-- `parseToleration` (`cmd/kueuectl/app/create/create_resourceflavor.go`) now rejects a `--tolerations` spec with an empty key when the spec contains `=` or has no effect (`=`, `=:NoSchedule`, `:`). The error is `invalid toleration spec`. `:NoSchedule` stays valid[^pr-20629][^issue-20625].
+- `parseToleration` (`cmd/kueuectl/app/create/create_resourceflavor.go`) now rejects a `--tolerations` spec with an empty key when the spec contains `=` or has no effect (`=`, `=:NoSchedule`, `:`). The error is `invalid toleration spec`. `:NoSchedule` stays valid[^pr-20629][^issue-20625]. Backports: PR #20745 (release-0.21) and PR #20747 (release-0.20)[^pr-20745][^pr-20747].
 
 ## `list workload` shows the API group, and `--output` completes (pr-20755, pr-20753)
 
-- `JOB TYPE` of `kueuectl list workload` showed only the singular name, for example `job` for both `batch/v1` and `batch.volcano.sh/v1alpha1`. Discovery leaves `APIResource.Group` empty except for subresources, so the group was never added[^issue-20746]. Now `apiResourceType` takes the group from the `apiVersion` of the owner reference, and the column shows `job.batch`. The column limit `crdTypeMaxLength` grew from 20 to 40[^pr-20755][^cmd-kueuectl-app-list-list_workload_printer.go-a3b8].
+- `JOB TYPE` of `kueuectl list workload` showed only the singular name, for example `job` for both `batch/v1` and `batch.volcano.sh/v1alpha1`. Discovery leaves `APIResource.Group` empty except for subresources, so the group was never added[^issue-20746]. Now `apiResourceType` takes the group from the `apiVersion` of the owner reference, and the column shows `job.batch`. The column limit `crdTypeMaxLength` grew from 20 to 40[^pr-20755][^cmd-kueuectl-app-list-list_workload_printer.go-a3b8]. Backports: PR #20944 (release-0.21) and PR #20945 (release-0.20)[^pr-20944][^pr-20945].
 - `flags.AddPrintFlags` binds `PrintFlags` and registers completion for `--output` / `-o` with `printFlags.AllowedFormats()`. `list pods` also offers `wide`. The `create`, `list`, `resume` and `stop` subcommands use it. Before, `<TAB>` after `-o` completed local file names[^issue-20750][^pr-20753][^cmd-kueuectl-app-flags-flags.go-a3b8].
 
 ## `resume` and `stop` print the action (pr-19903)
@@ -366,3 +374,7 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^cmd-kueuectl-app-flags-flags.go-a3b8]: [`cmd/kueuectl/app/flags/flags.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/flags/flags.go#L41-L55)
 [^pr-19903]: [PR #19903](https://github.com/kubernetes-sigs/kueue/pull/19903)
 [^cmd-kueuectl-app-stop-stop_localqueue.go-a3b8]: [`cmd/kueuectl/app/stop/stop_localqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/stop/stop_localqueue.go#L64)
+[^pr-20745]: [PR #20745](https://github.com/kubernetes-sigs/kueue/pull/20745)
+[^pr-20747]: [PR #20747](https://github.com/kubernetes-sigs/kueue/pull/20747)
+[^pr-20944]: [PR #20944](https://github.com/kubernetes-sigs/kueue/pull/20944)
+[^pr-20945]: [PR #20945](https://github.com/kubernetes-sigs/kueue/pull/20945)

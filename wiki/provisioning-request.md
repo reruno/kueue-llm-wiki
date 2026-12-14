@@ -97,6 +97,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L1340-L1360
   - id: issue-20802
     resource: https://github.com/kubernetes-sigs/kueue/issues/20802
+  - id: pr-20980
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20980
+  - id: pr-21133
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21133
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
@@ -244,7 +248,7 @@ The CapacityBuffer admission check makes its PodTemplate with the same fixes as 
 
 ## CapacityBuffer names drop a trailing dot (pr-21054, fixes issue-21053)
 
-`CapacityBufferName` cuts a long `<workload>-<check>-<podset>` name to 247 bytes and adds `-<hash>`. The CapacityBuffer and its PodTemplate use this name. If the cut ended on a `.`, the name contained `.-`, which is not a valid DNS subdomain. The API server rejected both objects with HTTP 422, and the check stayed `Pending` until the config timeout[^issue-21053]. Now the function uses `utilstrings.TruncateNamePrefix`, which removes trailing `.` characters, as the ProvisioningRequest names do since PR #18803. It keeps a trailing `-`, because the name is valid and a trim would rename existing objects[^pr-21054][^pkg-controller-admissionchecks-capacitybuffer-controller.go-name-a3b8].
+`CapacityBufferName` cuts a long `<workload>-<check>-<podset>` name to 247 bytes and adds `-<hash>`. The CapacityBuffer and its PodTemplate use this name. If the cut ended on a `.`, the name contained `.-`, which is not a valid DNS subdomain. The API server rejected both objects with HTTP 422, and the check stayed `Pending` until the config timeout[^issue-21053]. Now the function uses `utilstrings.TruncateNamePrefix`, which removes trailing `.` characters, as the ProvisioningRequest names do since PR #18803. It keeps a trailing `-`, because the name is valid and a trim would rename existing objects[^pr-21054][^pkg-controller-admissionchecks-capacitybuffer-controller.go-name-a3b8]. Backport: PR #21133 (release-0.21)[^pr-21133].
 
 ## Known limitation: the check acts on admitted Workloads (issue-20802)
 
@@ -281,7 +285,7 @@ All links are at commit `272f3f31d`.
 
 ## Every merged PodSet gets the PodSetUpdate (pr-14408)
 
-With `podSetMergePolicy` set, `mergePodSets` puts the equivalent PodSets in one PodTemplate of the ProvisioningRequest, under the name of the first PodSet. Before pr-14408, `podSetUpdates` gave an update only to the PodSet that each PodTemplate is named after. The job framework finds updates by exact PodSet name, so the Pods of the other merged PodSets started without the ProvisioningRequest annotations and without the configured node selector. They could run on nodes outside the provisioned capacity.[^pr-14408]
+With `podSetMergePolicy` set, `mergePodSets` puts the equivalent PodSets in one PodTemplate of the ProvisioningRequest, under the name of the first PodSet. Before pr-14408, `podSetUpdates` gave an update only to the PodSet that each PodTemplate is named after. The job framework finds updates by exact PodSet name, so the Pods of the other merged PodSets started without the ProvisioningRequest annotations and without the configured node selector. They could run on nodes outside the provisioned capacity.[^pr-14408] Backport: PR #20980 (release-0.21)[^pr-20980].
 
 Now `podSetUpdates` merges the PodSets again when the request is provisioned, because the request does not record the groups. Rules:[^pkg-controller-admissionchecks-provisioning-controller.go-podsetupdates]
 
@@ -344,3 +348,5 @@ The merge policy also keeps PodSets that need different capacity apart (limits-o
 [^pkg-controller-admissionchecks-capacitybuffer-controller.go-name-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L736-L750)
 [^pkg-controller-core-workload_controller.go-synccheck-a3b8]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L1340-L1360)
 [^issue-20802]: [Issue #20802](https://github.com/kubernetes-sigs/kueue/issues/20802)
+[^pr-20980]: [PR #20980](https://github.com/kubernetes-sigs/kueue/pull/20980)
+[^pr-21133]: [PR #21133](https://github.com/kubernetes-sigs/kueue/pull/21133)

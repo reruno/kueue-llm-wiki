@@ -100,6 +100,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/preemption/limits/tracker.go#L183-L194
   - id: issue-21079
     resource: https://github.com/kubernetes-sigs/kueue/issues/21079
+  - id: pr-21031
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21031
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -284,7 +286,7 @@ If several limits are exhausted at the same time, the Workload condition message
 
 When `spec.limit` of a `PreemptionLimit` is lowered, the tracker keeps the preemptions that it already recorded in the window. Thus, the window can hold more preemptions than the new limit. Before the fix, `nextTimeSlot` returned the expiry of the earliest recorded preemption. At that time the limit was often still exhausted, so the requeue came too early, and the `... blocked by PreemptionLimit ... until <T>` message gave a wrong time. Example from the issue: `limit: 3`, `windowSeconds: 60`, preemptions at now-40s, now-30s and now-10s, then `limit: 1`. The old retry time was now+20s. The correct time is now+50s[^issue-20137].
 
-Now the tracker gives the snapshot the timestamp from `earliestEventAllowingPreemption`. If the window holds more events than `spec.limit`, this is the `limit`-th newest event, because all but the latest `limit - 1` events must expire. Otherwise, or if the limit is 0 or less, it is the earliest event. Preemptions that `Record` adds in the cycle stay within the allowance, so they keep the earliest-event rule[^pr-20138][^pkg-scheduler-preemption-limits-tracker.go-a3b8].
+Now the tracker gives the snapshot the timestamp from `earliestEventAllowingPreemption`. If the window holds more events than `spec.limit`, this is the `limit`-th newest event, because all but the latest `limit - 1` events must expire. Otherwise, or if the limit is 0 or less, it is the earliest event. Preemptions that `Record` adds in the cycle stay within the allowance, so they keep the earliest-event rule[^pr-20138][^pkg-scheduler-preemption-limits-tracker.go-a3b8]. Backport: PR #21031 (release-0.21)[^pr-21031].
 
 ## Known limitation: `PartialPreemption` consumes limits twice (issue-21079)
 
@@ -332,3 +334,4 @@ With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionL
 [^pr-20138]: [PR #20138](https://github.com/kubernetes-sigs/kueue/pull/20138)
 [^pkg-scheduler-preemption-limits-tracker.go-a3b8]: [`pkg/scheduler/preemption/limits/tracker.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/preemption/limits/tracker.go#L183-L194)
 [^issue-21079]: [Issue #21079](https://github.com/kubernetes-sigs/kueue/issues/21079)
+[^pr-21031]: [PR #21031](https://github.com/kubernetes-sigs/kueue/pull/21031)

@@ -4,6 +4,22 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 6/6)
+
+Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-20824, pr-20919, and the release-branch backports pr-20745, pr-20747, pr-20944, pr-20945, pr-20976, pr-20980, pr-20982, pr-21026, pr-21027, pr-21029, pr-21031, pr-21033, pr-21035, pr-21036, pr-21038, pr-21039, pr-21040, pr-21048, pr-21051, pr-21062, pr-21129, pr-21131, pr-21133. Already in the wiki: pr-20753, pr-20755, pr-20939, pr-21054, pr-20796, pr-20909, pr-20913. Read, no change: refactors and their picks (pr-20912, pr-20977), the KEP metadata change pr-20942 (WorkloadPriority KEP stage set to stable), the old cleanup pr-9985, the docs pr-5024 and the closed draft pr-6933. The open and closed-unmerged PRs of this part (for example pr-20701, pr-20704, pr-20737, pr-20762, pr-20763, pr-20765, pr-20768, pr-20770, pr-20803, pr-20829, pr-20953, pr-20962, pr-20966, pr-20969, pr-20975, pr-21023, pr-21044, pr-21067, pr-21068, pr-21080, pr-21084, pr-21085, pr-21087, pr-21102, pr-21122) were not used as behaviour. The other files are test, CI, OWNERS, website, dependency and release items.
+
+- [workload](workload.md): new section on unchanged legacy PodSet template labels and annotations that pass on update under `WorkloadValidationForPodSetMetadata` (pr-20824; picks pr-21036, pr-21033).
+- [feature-gates](feature-gates.md): `SchedulerLongRequeueInterval` is added again on the release-0.20 branch only (pr-20919).
+- [preemption](preemption.md): backports of the inactive-ClusterQueue reclaim (pr-21026, pr-21048) and of the AFS candidate order (pr-20982, pr-21051).
+- [topology-aware-scheduling](topology-aware-scheduling.md): backports of the residual TAS usage cache (pr-21027, pr-21029) and of the elastic slice trim (pr-20976).
+- [configurable-preemptions](configurable-preemptions.md): backport of the retry time after a lowered limit (pr-21031).
+- [preemption-cost](preemption-cost.md): backports of the priority booster patch fix (pr-21035, pr-21062).
+- [provisioning-request](provisioning-request.md): backports of the merged-PodSet updates (pr-20980) and of the CapacityBuffer name fix (pr-21133).
+- [pod-group](pod-group.md): backports of the MultiKueue Pod group status reset (pr-21038, pr-21039).
+- [dashboard](dashboard.md): backport of the KueueViz preemption columns fix (pr-21040).
+- [experimental-tools](experimental-tools.md): backports of the kueue-populator nil `namespaceSelector` fix (pr-21129, pr-21131).
+- [kueuectl](kueuectl.md): backports of the toleration parser fix (pr-20745, pr-20747) and of the `JOB TYPE` API group (pr-20944, pr-20945).
+
 ### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 5/6)
 
 Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-17781, pr-19416, pr-14997, pr-15235, pr-19687, pr-19689, pr-20411, pr-19903, pr-20692, pr-20346 (pick of pr-19838). Named as proposals only: pr-20666, pr-18828. The other merged PRs of this part are already in the wiki (pr-16521, pr-18021, pr-18592, pr-18627, pr-18803, pr-18874, pr-19009, pr-19068, pr-19182, pr-19267, pr-19694, pr-19762, pr-19828, pr-19936, pr-20013, pr-20138, pr-20406, pr-20582, pr-20204, pr-20333, pr-20510, pr-15517, pr-14605), or they are docs, tests, CI, lint and release items without a behaviour change (pr-14189, pr-15205, pr-16077, pr-18402, pr-18403, pr-20024, pr-20026, pr-20270, pr-20320, pr-20345, pr-20453, pr-20574). The open and closed-unmerged PRs of this part were not used as behaviour.

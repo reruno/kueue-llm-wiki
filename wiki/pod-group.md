@@ -74,6 +74,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_controller.go#L530
   - id: pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111
+  - id: pr-21038
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21038
+  - id: pr-21039
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21039
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -247,7 +251,7 @@ These paths remove the `kueue.x-k8s.io/managed` finalizer from group Pods:
 ## Special cases
 
 - **TAS.** `constructPodSet` adds a topology request with the Pod index label `kueue.x-k8s.io/pod-group-pod-index` ([pod_controller.go:967](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L967)). With `TASRejectInvalidPodIndexLabel` (Beta, on), the webhook rejects, on create, a Pod whose index label does not hold a valid index below the total count.
-- **MultiKueue.** `syncPodGroup` creates each remote Pod of the group. `DeleteRemoteObject` deletes all remote Pods of the group. Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), `ResetLocalStatus` lists all local Pods of the group (`listLocalPods`) and resets each one with `resetPodStatus`. It joins the errors of the Pods. The rules for one Pod are the same as for a single Pod (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Before the fix, the gated manager Pods kept the copied phase `Running` after an eviction on the worker. `PodActivity` counted them as active, so the evicted Workload kept its quota and was not requeued[^issue-17485].
+- **MultiKueue.** `syncPodGroup` creates each remote Pod of the group. `DeleteRemoteObject` deletes all remote Pods of the group. Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), `ResetLocalStatus` lists all local Pods of the group (`listLocalPods`) and resets each one with `resetPodStatus`. It joins the errors of the Pods. The rules for one Pod are the same as for a single Pod (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Before the fix, the gated manager Pods kept the copied phase `Running` after an eviction on the worker. `PodActivity` counted them as active, so the evicted Workload kept its quota and was not requeued[^issue-17485]. Backports: PR #21038 (release-0.21) and PR #21039 (release-0.20)[^pr-21038][^pr-21039].
 - **Elastic jobs.** The Pod integration does not use WorkloadSlices.
 - **Queue change.** A serving group keeps its queue (`CustomQueueNameChange` and `PrepareQueueNameChange` do nothing).
 
@@ -447,3 +451,5 @@ A Pod group that ends because a Pod has `kueue.x-k8s.io/retriable-in-group: "fal
 [^issue-17485]: [Issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)
 [^pkg-controller-jobs-pod-pod_controller.go-a3b8]: [`pkg/controller/jobs/pod/pod_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_controller.go#L530)
 [^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]: [`pkg/controller/jobs/pod/pod_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111)
+[^pr-21038]: [PR #21038](https://github.com/kubernetes-sigs/kueue/pull/21038)
+[^pr-21039]: [PR #21039](https://github.com/kubernetes-sigs/kueue/pull/21039)

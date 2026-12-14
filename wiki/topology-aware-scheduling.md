@@ -531,6 +531,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/20964
   - id: issue-20964-gola
     resource: https://github.com/kubernetes-sigs/kueue/issues/20964#issuecomment-7650822824
+  - id: pr-21027
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21027
+  - id: pr-21029
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21029
+  - id: pr-20976
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20976
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -1135,7 +1141,7 @@ Before [PR #20740](https://github.com/kubernetes-sigs/kueue/pull/20740), each `C
 - A Workload update removes its reservation and adds it again. `removeTASReservation` puts the reservation in `pendingRemovals`. `addTASReservation` takes it back from there. If the owners, aliases and hostnames stay the same, Kueue checks no Pod. A removal that is not added back is applied at the next snapshot (`applyPendingTASRemovals`)[^pkg-cache-scheduler-tas_non_tas_pod_cache.go-a3b8].
 - The snapshot copies only the residual Pods and their usage for each node (`applyResidualTASUsage`).
 
-The TAS reservations moved from `tasCache` to `nonTasUsageCache`. Thus, one lock guards the bound Pods and the reservations that cover them. A randomized unit test (`TestResidualTASPodsMatchFullScan`) compares the cached state with a full scan. The PR reports `BenchmarkSchedulerTASWithBoundPods` (2000 Workloads × 16 bound Pods) at 5.17 ms for each cycle before and 0.33 ms after[^pr-20740].
+The TAS reservations moved from `tasCache` to `nonTasUsageCache`. Thus, one lock guards the bound Pods and the reservations that cover them. A randomized unit test (`TestResidualTASPodsMatchFullScan`) compares the cached state with a full scan. The PR reports `BenchmarkSchedulerTASWithBoundPods` (2000 Workloads × 16 bound Pods) at 5.17 ms for each cycle before and 0.33 ms after[^pr-20740]. Backports: PR #21027 (release-0.21) and PR #21029 (release-0.20)[^pr-21027][^pr-21029].
 
 A new input of `covers` must also start a refresh. If it does not, the cached residual state becomes stale. This is the design constraint that issue #20705 gives[^issue-20705].
 
@@ -1174,7 +1180,7 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` (Alpha, off), the topology ungater tr
 5. It counts the Pods in each domain. An unbound Pod, a Node without a topology label, or a Pod outside the assignment stops the release. A missing Node makes the PodSet stay whole, and the reconcile retries.
 6. `releaseUnusedSlices` walks the slots in assignment order in chunks of the slice size. It keeps each slice that holds a used slot, and releases the other slices. A partly used slice stays reserved. Domains with count 0 are removed.
 
-If one sliced PodSet cannot be trimmed, the other PodSets still shrink. Kueue patches `status.admission` only when an assignment changes[^pkg-controller-tas-topology_ungater.go-shrink-a3b8].
+If one sliced PodSet cannot be trimmed, the other PodSets still shrink. Kueue patches `status.admission` only when an assignment changes[^pkg-controller-tas-topology_ungater.go-shrink-a3b8]. Backport: PR #20976 (release-0.21)[^pr-20976].
 
 ## Known limitation: a PodSet group with more than two PodSets panics the scheduler (issue-21120)
 
@@ -1366,3 +1372,6 @@ A `podSetGroupName` group is a leader and workers, so it must have two PodSets. 
 [^pkg-util-tas-tas.go-istas-a3b8]: [`pkg/util/tas/tas.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/tas/tas.go#L98-L106)
 [^issue-20964]: [Issue #20964](https://github.com/kubernetes-sigs/kueue/issues/20964)
 [^issue-20964-gola]: [Issue #20964, maintainer comment](https://github.com/kubernetes-sigs/kueue/issues/20964#issuecomment-7650822824)
+[^pr-21027]: [PR #21027](https://github.com/kubernetes-sigs/kueue/pull/21027)
+[^pr-21029]: [PR #21029](https://github.com/kubernetes-sigs/kueue/pull/21029)
+[^pr-20976]: [PR #20976](https://github.com/kubernetes-sigs/kueue/pull/20976)

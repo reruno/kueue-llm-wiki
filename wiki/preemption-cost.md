@@ -30,6 +30,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20411
   - id: cmd-experimental-kueue-priority-booster-pkg-controller-controller.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/experimental/kueue-priority-booster/pkg/controller/controller.go#L130-L165
+  - id: pr-21035
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21035
+  - id: pr-21062
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21062
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -118,7 +122,7 @@ kueue-controller-manager needs no new permission. An external controller needs `
 
 The booster removes a boost that another client set on a Workload that it manages. For a Workload outside its `workloadSelector`, or above `maxWorkloadPriority`, it removes a negative boost and keeps a zero or positive boost.
 
-The booster writes `spec.priorityBoost` with `clientutil.Patch`. The patch includes the `resourceVersion` that the booster read. If another client changes the Workload during the reconcile, the patch fails with a conflict, and the next reconcile reads the new object. Before PR #20411, a reconcile could overwrite a manual change. For example, an operator moved a Workload out of the `workloadSelector` and set the boost to `500` in one update, and the booster then cleared it. The booster does not use `WithRetryOnConflict`, because a retry would apply the old decision again. It records `PriorityBoostSet` and `PriorityBoostCleared` only after a successful write[^pr-20411][^cmd-experimental-kueue-priority-booster-pkg-controller-controller.go-a3b8].
+The booster writes `spec.priorityBoost` with `clientutil.Patch`. The patch includes the `resourceVersion` that the booster read. If another client changes the Workload during the reconcile, the patch fails with a conflict, and the next reconcile reads the new object. Before PR #20411, a reconcile could overwrite a manual change. For example, an operator moved a Workload out of the `workloadSelector` and set the boost to `500` in one update, and the booster then cleared it. The booster does not use `WithRetryOnConflict`, because a retry would apply the old decision again. It records `PriorityBoostSet` and `PriorityBoostCleared` only after a successful write[^pr-20411][^cmd-experimental-kueue-priority-booster-pkg-controller-controller.go-a3b8]. Backports: PR #21035 (release-0.21) and PR #21062 (release-0.20)[^pr-21035][^pr-21062].
 
 ## Risk: preemption flapping
 
@@ -151,3 +155,5 @@ Two Workloads can preempt each other repeatedly: A preempts B, B gets a higher b
 [^issue-20573]: [issue #20573](https://github.com/kubernetes-sigs/kueue/issues/20573)
 [^pr-20411]: [PR #20411](https://github.com/kubernetes-sigs/kueue/pull/20411)
 [^cmd-experimental-kueue-priority-booster-pkg-controller-controller.go-a3b8]: [`cmd/experimental/kueue-priority-booster/pkg/controller/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/experimental/kueue-priority-booster/pkg/controller/controller.go#L130-L165)
+[^pr-21035]: [PR #21035](https://github.com/kubernetes-sigs/kueue/pull/21035)
+[^pr-21062]: [PR #21062](https://github.com/kubernetes-sigs/kueue/pull/21062)

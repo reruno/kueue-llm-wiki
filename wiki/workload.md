@@ -93,6 +93,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19689
   - id: pkg-webhooks-workload_webhook.go-legacy-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L185-L289
+  - id: pr-20824
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20824
+  - id: pr-21036
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21036
+  - id: pr-21033
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21033
+  - id: pkg-features-kube_features.go-podsetmeta-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1544-L1546
+  - id: pkg-webhooks-workload_webhook.go-podsetmeta-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L114-L179
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -217,6 +227,19 @@ PR #12838 added the non-negative check for container limits, and made a `pods` k
 
 Now `validateResourceList` skips each entry that the old object has with an equal quantity, also a reserved `pods` key. This applies to requests and limits of containers, init containers and pod-level resources. `containerByName` matches the old container by name, not by index: a reorder does not reject an unchanged entry, and a new container at the same index does not get the exemption. A new or changed invalid value is still rejected. The `pods` key check always runs; the negative check runs only with `WorkloadValidateResourcesAreNonNegative`[^pkg-webhooks-workload_webhook.go-legacy-a3b8]. Backports: PR #19687 (release-0.20) and PR #19689 (release-0.19)[^pr-19687][^pr-19689].
 
+## Unchanged legacy PodSet template metadata passes on update (pr-20824)
+
+`WorkloadValidationForPodSetMetadata` (Beta, on by default since 0.20) validates the labels and annotations of each PodSet template[^pkg-features-kube_features.go-podsetmeta-a3b8]. Before PR #20824, the update path validated them in full. A Workload that already stored invalid metadata could not be updated. Such a Workload exists when it was stored before the check, or while the gate was off. Thus, the Evicted condition, the deactivation and the finalizer removal failed, and a deleted Workload stayed in `Terminating`[^pr-20824].
+
+Now `ValidateWorkload` finds the old PodSet by name (`podset.FindPodSetByName`) and gives it to `validatePodSet`. `validatePodSet` validates the labels map only when it is not equal to the old labels map (`maps.Equal`). It does the same for the annotations map[^pkg-webhooks-workload_webhook.go-podsetmeta-a3b8]. These are the rules:
+
+- The comparison covers the full map, not each entry. If a legacy map changes at all, the full map must be valid. Thus, a new valid label next to an unchanged invalid label is rejected. The reason is that `ValidateAnnotations` also limits the total size of the map.
+- A PodSet that an update adds or renames has no old PodSet, so Kueue validates it in full. A reorder of PodSets keeps the exemption, because the match is by name.
+- On create there is no old object, so Kueue validates all metadata.
+- The webhook also serves `workloads/status`, and a status update keeps the old spec. Thus, a pending legacy Workload can now get `QuotaReserved` and `Admitted`. Its invalid metadata can fail later, for example when MultiKueue creates the Workload on a worker cluster, because that create has no old object[^pr-20824].
+
+This follows the same pattern as the legacy request check above (pr-15235). Backports: PR #21036 (release-0.21) and PR #21033 (release-0.20)[^pr-21036][^pr-21033].
+
 ## Negative Pod overhead is rejected (pr-17090, fixes issue-13991)
 
 `spec.podSets[].template.spec.overhead` is added to the per-Pod requests charged against quota, but `WorkloadValidateResourcesAreNonNegative` (Beta, on; introduced in v0.20.0 and v0.19.1 per the changelogs) only checked container requests, so a negative overhead could offset them and admit a Workload with too little quota charged. The Workload webhook now runs `validatePodSetOverhead` under the same gate: on create, any negative overhead quantity is rejected; on update, only **new or changed** negative quantities are rejected, so an existing object can still be updated (for example to remove Kueue's finalizer). With the gate off, negative overhead is accepted as before. Release note: "Workload: Reject negative Pod overhead when WorkloadValidateResourcesAreNonNegative is enabled." Shipped in **v0.20.2 (#17201)** and **v0.19.9 (#17202)**[^pr-17090][^pkg-webhooks-workload_webhook.go][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
@@ -315,3 +338,8 @@ A Workload with **zero** `OwnerReferences` has no job reconciler to clear its re
 [^pr-19687]: [PR #19687](https://github.com/kubernetes-sigs/kueue/pull/19687)
 [^pr-19689]: [PR #19689](https://github.com/kubernetes-sigs/kueue/pull/19689)
 [^pkg-webhooks-workload_webhook.go-legacy-a3b8]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L185-L289)
+[^pr-20824]: [PR #20824](https://github.com/kubernetes-sigs/kueue/pull/20824)
+[^pr-21036]: [PR #21036](https://github.com/kubernetes-sigs/kueue/pull/21036)
+[^pr-21033]: [PR #21033](https://github.com/kubernetes-sigs/kueue/pull/21033)
+[^pkg-features-kube_features.go-podsetmeta-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1544-L1546)
+[^pkg-webhooks-workload_webhook.go-podsetmeta-a3b8]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L114-L179)

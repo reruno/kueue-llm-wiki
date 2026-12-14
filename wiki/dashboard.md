@@ -193,6 +193,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/16276
   - id: cmd-kueueviz-frontend-src-utils-workloadStatus.js
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38
+  - id: pr-21040
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21040
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -381,7 +383,7 @@ The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handl
 
 After the move to the typed client (pr-7663) the handlers returned bare objects. The workload detail handler `fetchWorkloadDetails` dropped `clusterQueueName` and `preemption`, so the page showed no ClusterQueue and linked to `/cluster-queue/undefined` ([issue #16275](https://github.com/kubernetes-sigs/kueue/issues/16275)). Fixed by #16279, shipped in v0.20.1 and v0.19.8[^pr-16608][^pr-16905][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
-**Update (2026-12-14):** the "Preempted" column of the Workloads page always showed "No", and "Preemption Reason" always showed "N/A", because the frontend read `workload.preemption`, which a Workload does not have. PR #20921 fixes issue #16276: the columns now read the `Preempted` condition in `status.conditions`. `getPreemptionReason` returns the reason of the first `Preempted` condition with status `True`[^pr-20921][^issue-16276][^cmd-kueueviz-frontend-src-utils-workloadStatus.js]. **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724).
+**Update (2026-12-14):** the "Preempted" column of the Workloads page always showed "No", and "Preemption Reason" always showed "N/A", because the frontend read `workload.preemption`, which a Workload does not have. PR #20921 fixes issue #16276: the columns now read the `Preempted` condition in `status.conditions`. `getPreemptionReason` returns the reason of the first `Preempted` condition with status `True`[^pr-20921][^issue-16276][^cmd-kueueviz-frontend-src-utils-workloadStatus.js]. **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724). Backport: PR #21040 (release-0.21)[^pr-21040].
 
 ## UI fixes in this window (2026-10)
 
@@ -493,3 +495,4 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^pr-20921]: [PR #20921](https://github.com/kubernetes-sigs/kueue/pull/20921)
 [^issue-16276]: [Issue #16276](https://github.com/kubernetes-sigs/kueue/issues/16276)
 [^cmd-kueueviz-frontend-src-utils-workloadStatus.js]: [`cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38)
+[^pr-21040]: [PR #21040](https://github.com/kubernetes-sigs/kueue/pull/21040)

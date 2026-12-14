@@ -72,6 +72,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20939
   - id: cmd-experimental-kueue-populator-pkg-controller-controller.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/experimental/kueue-populator/pkg/controller/controller.go#L106-L180
+  - id: pr-21129
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21129
+  - id: pr-21131
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21131
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -100,7 +104,7 @@ The README says that releases contain no binaries or images for these tools. The
 
 The populator and the booster have make targets for tests and verification in `hack/make/kueue-populator.mk` and `hack/make/kueue-priority-booster.mk`.
 
-**kueue-populator and a nil `namespaceSelector` (pr-20939, fixes issue-20938).** Kueue treats a nil `namespaceSelector` on a ClusterQueue as a selector that matches no namespace, and an empty selector as one that matches all namespaces. The populator used to map nil to `labels.Everything()`. Thus, it made LocalQueues for a ClusterQueue that rejects each Workload of the namespace. In the default `Static` name mode, that ClusterQueue could also take the `default` LocalQueue name before the correct ClusterQueue, and Jobs then stayed pending[^issue-20938]. Now `mapClusterQueueToNamespaces` maps a ClusterQueue with a nil selector to no namespace, and both `Reconcile` and the mapper use `metav1.LabelSelectorAsSelector`, which returns a selector that matches nothing for nil, as Kueue does[^pr-20939][^cmd-experimental-kueue-populator-pkg-controller-controller.go-a3b8].
+**kueue-populator and a nil `namespaceSelector` (pr-20939, fixes issue-20938).** Kueue treats a nil `namespaceSelector` on a ClusterQueue as a selector that matches no namespace, and an empty selector as one that matches all namespaces. The populator used to map nil to `labels.Everything()`. Thus, it made LocalQueues for a ClusterQueue that rejects each Workload of the namespace. In the default `Static` name mode, that ClusterQueue could also take the `default` LocalQueue name before the correct ClusterQueue, and Jobs then stayed pending[^issue-20938]. Now `mapClusterQueueToNamespaces` maps a ClusterQueue with a nil selector to no namespace, and both `Reconcile` and the mapper use `metav1.LabelSelectorAsSelector`, which returns a selector that matches nothing for nil, as Kueue does[^pr-20939][^cmd-experimental-kueue-populator-pkg-controller-controller.go-a3b8]. Backports: PR #21129 (release-0.21) and PR #21131 (release-0.20)[^pr-21129][^pr-21131].
 
 ## Developer tools (`hack/` and `cmd/kueuectl-docs`)
 
@@ -221,3 +225,5 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 [^issue-20938]: [Issue #20938](https://github.com/kubernetes-sigs/kueue/issues/20938)
 [^pr-20939]: [PR #20939](https://github.com/kubernetes-sigs/kueue/pull/20939)
 [^cmd-experimental-kueue-populator-pkg-controller-controller.go-a3b8]: [`cmd/experimental/kueue-populator/pkg/controller/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/experimental/kueue-populator/pkg/controller/controller.go#L106-L180)
+[^pr-21129]: [PR #21129](https://github.com/kubernetes-sigs/kueue/pull/21129)
+[^pr-21131]: [PR #21131](https://github.com/kubernetes-sigs/kueue/pull/21131)
