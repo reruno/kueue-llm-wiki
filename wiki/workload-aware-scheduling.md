@@ -126,6 +126,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/was/was_planner.go#L216-L222
   - id: pkg-scheduler-flavorassigner-assignment.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/assignment.go#L127-L148
+  - id: pr-20692
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20692
+  - id: pkg-cache-scheduler-snapshot.go-simulators-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L478-L550
+  - id: pkg-cache-scheduler-snapshot.go-simulatorfor-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L667-L679
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -288,6 +294,15 @@ Before [PR #15436](https://github.com/kubernetes-sigs/kueue/pull/15436), that qu
 
 `Snapshot.SimulatePodRemoval` calls `PreemptWorkload` for the preemption targets when the native planner recalculates TAS after preemption ([`pkg/cache/scheduler/snapshot.go:635`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go#L635)).[^pkg-cache-scheduler-snapshot.go]
 
+### One simulator for each integration (pr-20692)
+
+Since PR #20692, the snapshot holds two simulators: `ShallowSimulator` for `KubeSchedulerShallowIntegration` and `DeepSimulator` for `KubeSchedulerDeepIntegration`.[^pr-20692]
+Before, one `SchedulingSimulator` served both planners. PR #19154 made it possible to use both planners in one cluster, on different ClusterQueues.
+`Cache.setupTAS` calls `needsSimulator` for each planner. It makes a simulator only when an active, TAS-using ClusterQueue selects that planner. Thus a cluster with only one planner builds one simulator.[^pkg-cache-scheduler-snapshot.go-simulators-a3b8]
+With `KueueDRADeviceFeasibility`, the DRA checker wraps each simulator that exists.
+`Snapshot.SimulatorFor(cq)` returns the simulator for the planner of the ClusterQueue, or `nil` for the native planner. The WAS planner always uses `DeepSimulator`.[^pkg-cache-scheduler-snapshot.go-simulatorfor-a3b8]
+The reason for the split is the handling of "committed victims" in the deep integration: the WAS API needs these victims removed from its `ClusterSnapshot` before `ScheduleWorkload`, but the shallow integration must see them as native Kueue does. That victim handling is a proposal of PR #20666 and PR #18828; it is not on main.[^pr-20692]
+
 ## Shallow integration
 
 With `SchedulerLibraryIntegration` on and the deep gate off, every ClusterQueue uses `KubeSchedulerShallowIntegration`.
@@ -426,3 +441,6 @@ See [testing-e2e](testing-e2e.md).
 [^pkg-cache-scheduler-was-virtual_podgroups.go-a3b8]: [`pkg/cache/scheduler/was/virtual_podgroups.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_podgroups.go#L84-L105)
 [^pkg-scheduler-assignment-was-was_planner.go-a3b8]: [`pkg/scheduler/assignment/was/was_planner.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/was/was_planner.go#L216-L222)
 [^pkg-scheduler-flavorassigner-assignment.go-a3b8]: [`pkg/scheduler/flavorassigner/assignment.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/assignment.go#L127-L148)
+[^pr-20692]: [PR #20692](https://github.com/kubernetes-sigs/kueue/pull/20692)
+[^pkg-cache-scheduler-snapshot.go-simulators-a3b8]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L478-L550)
+[^pkg-cache-scheduler-snapshot.go-simulatorfor-a3b8]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L667-L679)

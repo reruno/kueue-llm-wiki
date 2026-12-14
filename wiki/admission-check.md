@@ -49,7 +49,27 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
   - id: pkg-controller-core-workload_controller.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
+  - id: pr-17781
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17781
+  - id: pr-19416
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19416
+  - id: cmd-kueue-app-server.go-capacitybuffer-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueue/app/server.go#L598-L616
+  - id: pkg-controller-admissionchecks-capacitybuffer-ungater.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/ungater.go#L37-L78
+  - id: pkg-controller-admissionchecks-capacitybuffer-admissioncheck_reconciler.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/admissioncheck_reconciler.go#L40-L79
+  - id: apis-kueue-v1alpha1-capacitybufferconfig_types.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1alpha1/capacitybufferconfig_types.go
+  - id: pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L133-L259
+  - id: pkg-controller-admissionchecks-capacitybuffer-controller.go-pending-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L261-L315
+  - id: pkg-controller-admissionchecks-capacitybuffer-controller.go-release-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L391-L454
+  - id: pkg-controller-jobframework-reconciler.go-capacitybuffer-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2600-L2611
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # AdmissionCheck
@@ -153,6 +173,59 @@ When a check sets `Retry` with a delayed retry, the Workload controller records 
 
 Job start and the TAS node controller apply only the **first** `podSetUpdates` entry for a PodSet, while TAS placement applies **all** of them, so an admission check that wrote two entries for the same PodSet could make TAS place Pods on a node whose taint the started Pods do not tolerate (issue-17899). The Workload webhook rejects more than one entry per PodSet within one check, behind the `WorkloadValidateUniquePodSetUpdates` gate (Beta, default on). On update, a list identical to the old object is still allowed so existing Workloads with repeats can be updated and finalized. Controllers writing several entries must merge them into one or the gate must be disabled[^pr-18021][^issue-17899].
 
+## The CapacityBuffer check controller (pr-17781)
+
+The CapacityBuffer check is Alpha. The `CapacityBufferACC` gate controls it (off by default, since 0.21). It waits for an autoscaler that implements the `CapacityBuffer` API (`autoscaling.x-k8s.io`), for example Karpenter, to report capacity before admission. Karpenter does not implement ProvisioningRequest. PR #17781 added Milestone 1 of KEP-5133[^pr-17781].
+
+### Set-up
+
+When the gate is on, `setupCapacityBuffers` calls `ServerSupportsCapacityBuffer`. If the API server serves the CapacityBuffer API and the alpha `CapacityBufferConfig` API, the manager starts two reconcilers: `capacitybuffer_workload` and `capacitybuffer_admissioncheck`. If not, the manager starts only `capacitybuffer_ungater`. This reconciler removes the `kueue.x-k8s.io/capacity-buffer` scheduling gate from each Pod, so that Pods gated before do not stay gated[^cmd-kueue-app-server.go-capacitybuffer-a3b8][^pkg-controller-admissionchecks-capacitybuffer-ungater.go-a3b8]. Note: the PR #17781 text says that the remover runs after the feature gate is disabled. In the code, nothing about CapacityBuffer runs when the gate is off.
+
+The `capacitybuffer_admissioncheck` reconciler sets the `Active` condition of each AdmissionCheck with `controllerName: kueue.x-k8s.io/capacity-buffer`. If `spec.parameters` does not resolve to a `CapacityBufferConfig`, the condition is `False` with reason `BadParametersRef`. A config change requeues the checks that point to it[^pkg-controller-admissionchecks-capacitybuffer-admissioncheck_reconciler.go-a3b8].
+
+### `CapacityBufferConfig` (`kueue.x-k8s.io/v1alpha1`, cluster-scoped)
+
+| Field | Meaning |
+| :--- | :--- |
+| `managedResources` | Kueue makes a CapacityBuffer only for PodSets that request one of these resources. Empty means all resources. If no PodSet requests one, the check is `Ready` with "the workload has no podsets requesting managed resources". |
+| `timeoutSeconds` | The time from the quota reservation until the check goes to `Retry` (eviction and requeue). Unset means no limit. With TAS, it also limits the wait for the topology assignment after the check is `Ready`. That wait starts at the `Ready` transition. |
+| `retryStrategy` | `backoffBaseSeconds` (default 60) and `backoffMaxSeconds` (default 1800) for the requeue after a timeout. |
+
+[^apis-kueue-v1alpha1-capacitybufferconfig_types.go-a3b8]
+
+### Reconcile of a Workload
+
+`capacitybuffer_workload` reconciles Workloads. It also watches the CapacityBuffers that it owns, the AdmissionChecks, the configs, and the Pods with the `kueue.x-k8s.io/capacity-buffer-gated` annotation. It does these steps in this order[^pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-a3b8]:
+
+1. If the Workload is finished, evicted, or has no quota reservation, delete all its CapacityBuffers and stop. The autoscaler keeps capacity for a buffer until the buffer is deleted.
+2. Delete the buffers of checks that the Workload no longer has.
+3. For each CapacityBuffer check of the Workload:
+   - If the check is `Ready` and the Workload is admitted, release the buffers (see below). The controller does not read the config in this case.
+   - If the config is missing, set the check to `Pending` with "the check is not active".
+   - If the check is `Ready` and TAS assignments are pending, apply the topology timeout.
+   - If the check is `Pending`, run `syncPendingCheck`.
+4. Write the new check states. Then, if the Workload is admitted, ungate the Pods of each PodSet that has no buffer.
+
+`syncPendingCheck`[^pkg-controller-admissionchecks-capacitybuffer-controller.go-pending-a3b8]:
+
+1. If the Workload is already admitted, the check is `Ready` with "the workload was admitted before the check was added". Kueue adds a new check to admitted Workloads too, and a timeout would evict them.
+2. Select the PodSets with an assigned count above zero that request a managed resource.
+3. If the timeout passed and some selected PodSet has no buffer that fits, set the check to `Retry`.
+4. Create the missing buffers: one PodTemplate and one CapacityBuffer for each PodSet. The name is `CapacityBufferName(<workload>, <check>, <podset>)`. The buffer has `provisioningStrategy: buffer.x-k8s.io/active-capacity`, `replicas` equal to the assigned count, a controller owner reference to the Workload, and the labels `kueue.x-k8s.io/capacity-buffer-admission-check` and `kueue.x-k8s.io/capacity-buffer-podset`. An existing object with the same name that the Workload does not own is a `foreignObjectError`: the check stays `Pending` and Kueue records a `FailedCreate` event.
+5. When each buffer has condition `Provisioning=True` with reason `FitsExistingCapacity`, set the check to `Ready`. The check also gets `podSetUpdates` that add the annotation `kueue.x-k8s.io/capacity-buffer-gated: "true"` to each selected PodSet.
+
+### Scheduling gate and release of the buffers
+
+A `PodSetUpdate` cannot set scheduling gates. Thus the check sets the annotation, and `addCapacityBufferGate` in `jobframework` changes it into the `kueue.x-k8s.io/capacity-buffer` scheduling gate when the job starts. It does this only when `CapacityBufferACC` is on[^pkg-controller-jobframework-reconciler.go-capacitybuffer-a3b8]. The gate stays in the Pod template while the Workload is admitted, so a replacement Pod is ungated too.
+
+`releaseCapacityBuffers` deletes the buffer of a PodSet when the count of non-terminated Pods of the PodSet is at least the assigned count. It also deletes a buffer whose PodSet or assignment is gone. Then `ungatePods` removes the gate from the Pods of each PodSet that has no buffer. Thus the capacity stays protected while the Pods are created. A JobSet with the `InOrder` startup policy keeps the buffer of its later replicated jobs until their Pods exist. Plain Pods exist before admission and cannot get a gate, so ungated Pods count too[^pkg-controller-admissionchecks-capacitybuffer-controller.go-release-a3b8]. The autoscaler refills a buffer whose capacity Pods use, so Kueue deletes the buffer and does not keep it for the Pods.
+
+### A deleted config does not reset an admitted Workload (pr-19416)
+
+Before PR #19416, a deleted `CapacityBufferConfig` set each check that used it to `Pending`, also a `Ready` check of an admitted Workload. Kueue does not evict an admitted Workload for a `Pending` check. But the controller released buffers and ungated Pods only while the check was `Ready`. Thus a Workload that was still starting, for example an `InOrder` JobSet, kept its buffer, and its later Pods stayed gated until the config was created again. Now, for an admitted Workload with a `Ready` check, the controller releases the buffers before it looks up the config. A check of a Workload that is not admitted still goes back to `Pending`[^pr-19416][^pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-a3b8].
+
+The PodTemplate comparison, the shared PodTemplate fixes and the buffer names are in [provisioning-request](provisioning-request.md).
+
 ## Related pages
 
 - [admission](admission.md) — the two-phase state machine checks live in.
@@ -181,3 +254,13 @@ Job start and the TAS node controller apply only the **first** `podSetUpdates` e
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
 [^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go)
 [^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
+[^pr-17781]: [PR #17781](https://github.com/kubernetes-sigs/kueue/pull/17781)
+[^pr-19416]: [PR #19416](https://github.com/kubernetes-sigs/kueue/pull/19416)
+[^cmd-kueue-app-server.go-capacitybuffer-a3b8]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueue/app/server.go#L598-L616)
+[^pkg-controller-admissionchecks-capacitybuffer-ungater.go-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/ungater.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/ungater.go#L37-L78)
+[^pkg-controller-admissionchecks-capacitybuffer-admissioncheck_reconciler.go-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/admissioncheck_reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/admissioncheck_reconciler.go#L40-L79)
+[^apis-kueue-v1alpha1-capacitybufferconfig_types.go-a3b8]: [`apis/kueue/v1alpha1/capacitybufferconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1alpha1/capacitybufferconfig_types.go)
+[^pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L133-L259)
+[^pkg-controller-admissionchecks-capacitybuffer-controller.go-pending-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L261-L315)
+[^pkg-controller-admissionchecks-capacitybuffer-controller.go-release-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L391-L454)
+[^pkg-controller-jobframework-reconciler.go-capacitybuffer-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2600-L2611)

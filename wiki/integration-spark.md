@@ -78,6 +78,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19250
   - id: issue-20989
     resource: https://github.com/kubernetes-sigs/kueue/issues/20989
+  - id: pr-19838
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19838
+  - id: pr-20346
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20346
+  - id: pkg-controller-jobs-sparkapplication-sparkapplication_podset.go-init-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go#L279-L319
+  - id: pkg-controller-jobs-sparkapplication-sparkapplication_controller.go-equiv-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L150-L172
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -205,6 +213,16 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 
 `ValidateCreate` checks the executor annotation `kueue.x-k8s.io/podset-partial-preemption-min-retained-count` only for a SparkApplication that Kueue manages. On update, `ValidateUpdate` checks it only when the annotation changes, or when the executor maximum drops while the application stays suspended. Thus, with `manageJobsWithoutQueueName` off, a suspended application can get the annotation first and the `kueue.x-k8s.io/queue-name` label later, and the webhook never checks the value. `podSetPreemptionMinRetainedCount` then drops a malformed or negative value without an error. batch/Job and the Ray webhooks do not have this gap[^issue-20989].
 
+## Template init containers count for quota (pr-19838; v0.21 pick pr-20346)
+
+For Spark 3.0.0 and later, `spark-submit` loads the inline pod template of the driver and the executor. Then the Spark Operator webhook adds the role-level `initContainers`. Before PR #19838, Kueue counted only the role-level init containers, so the quota reservation was too small when the template had init containers[^pr-19838][^pr-20346].
+
+Now `addInitContainers` builds the init containers of each PodSet in the Spark order: `template.spec.initContainers`, then the role-level `initContainers`. `appendInitContainers` skips a container with the same name and image as one that is already in the list. For a `sparkVersion` below `3.0.0`, Kueue counts only the role-level init containers[^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go-init-a3b8].
+
+An admitted Workload that Kueue built before this change stores only the role-level init containers. `CustomEquivalenceOptions` then returns `WithIgnoreInitContainers`, so the job reconciler does not see the PodSets as changed and does not evict the running application. It does this only when the Workload has a quota reservation, the application is not stopped, the Workload has two PodSets, and the stored init containers equal the role-level list[^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go-equiv-a3b8].
+
+The release note is ACTION REQUIRED: new or re-admitted applications can request more quota and stay pending. If a template init container was the same as a role-level one at admission, a running application can keep its old reservation after the template request changes, until it restarts[^pr-20346].
+
 ## Old section names
 
 ### Elastic SparkApplication (main, not in a release as of v0.20)
@@ -253,3 +271,7 @@ This section is now [Elastic SparkApplication (v0.21.0)](#elastic-sparkapplicati
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
 [^pr-19250]: [PR #19250](https://github.com/kubernetes-sigs/kueue/pull/19250)
 [^issue-20989]: [Issue #20989](https://github.com/kubernetes-sigs/kueue/issues/20989)
+[^pr-19838]: [PR #19838](https://github.com/kubernetes-sigs/kueue/pull/19838)
+[^pr-20346]: [PR #20346](https://github.com/kubernetes-sigs/kueue/pull/20346)
+[^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go-init-a3b8]: [`pkg/controller/jobs/sparkapplication/sparkapplication_podset.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go#L279-L319)
+[^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go-equiv-a3b8]: [`pkg/controller/jobs/sparkapplication/sparkapplication_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L150-L172)

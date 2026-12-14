@@ -117,6 +117,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20753
   - id: cmd-kueuectl-app-flags-flags.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/flags/flags.go#L41-L55
+  - id: pr-19903
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19903
+  - id: cmd-kueuectl-app-stop-stop_localqueue.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/stop/stop_localqueue.go#L64
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -302,6 +306,10 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 - `JOB TYPE` of `kueuectl list workload` showed only the singular name, for example `job` for both `batch/v1` and `batch.volcano.sh/v1alpha1`. Discovery leaves `APIResource.Group` empty except for subresources, so the group was never added[^issue-20746]. Now `apiResourceType` takes the group from the `apiVersion` of the owner reference, and the column shows `job.batch`. The column limit `crdTypeMaxLength` grew from 20 to 40[^pr-20755][^cmd-kueuectl-app-list-list_workload_printer.go-a3b8].
 - `flags.AddPrintFlags` binds `PrintFlags` and registers completion for `--output` / `-o` with `printFlags.AllowedFormats()`. `list pods` also offers `wide`. The `create`, `list`, `resume` and `stop` subcommands use it. Before, `<TAB>` after `-o` completed local file names[^issue-20750][^pr-20753][^cmd-kueuectl-app-flags-flags.go-a3b8].
 
+## `resume` and `stop` print the action (pr-19903)
+
+`kueuectl resume` and `kueuectl stop` for a LocalQueue or a ClusterQueue now print the operation, as the `workload` subcommands do. For example: `localqueue.kueue.x-k8s.io/lq1 resumed` or `clusterqueue.kueue.x-k8s.io/cq1 stopped`. The `-h` text of both commands has LocalQueue and ClusterQueue examples[^pr-19903][^cmd-kueuectl-app-stop-stop_localqueue.go-a3b8].
+
 ## Related pages
 
 - [kueue-overview](kueue-overview.md) — what Kueue is and where the CLI fits.
@@ -356,3 +364,5 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^issue-20750]: [Issue #20750](https://github.com/kubernetes-sigs/kueue/issues/20750)
 [^pr-20753]: [PR #20753](https://github.com/kubernetes-sigs/kueue/pull/20753)
 [^cmd-kueuectl-app-flags-flags.go-a3b8]: [`cmd/kueuectl/app/flags/flags.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/flags/flags.go#L41-L55)
+[^pr-19903]: [PR #19903](https://github.com/kubernetes-sigs/kueue/pull/19903)
+[^cmd-kueuectl-app-stop-stop_localqueue.go-a3b8]: [`cmd/kueuectl/app/stop/stop_localqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/stop/stop_localqueue.go#L64)

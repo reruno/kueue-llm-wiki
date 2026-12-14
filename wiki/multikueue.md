@@ -309,6 +309,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/20952
   - id: pkg-controller-jobs-job-job_multikueue_adapter.go-reset-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L240
+  - id: pr-14997
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14997
+  - id: pkg-controller-admissionchecks-multikueue-workload.go-syncfailure-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/workload.go#L869-L888
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
@@ -621,6 +625,8 @@ How it works ([PR #14036](https://github.com/kubernetes-sigs/kueue/pull/14036); 
 When a workload slice scales, the scheduler reserves quota for the replacement and then finishes the old slice. If that finish fails, for example on an update conflict, the old slice keeps holding quota. The ordinary job reconcile recovers from this, but the **prebuilt-workload** path used by MultiKueue workers did not. [PR #16473](https://github.com/kubernetes-sigs/kueue/pull/16473) adds `FinishReplacedWorkloadSlices` to prebuilt job reconciliation. A slice is finished there when some replacement points at it via `replacement-for` and that replacement holds quota and is neither evicted nor finished. Ordinary slice normalization is unchanged. Shipped in **v0.20.1** ([PR #16772](https://github.com/kubernetes-sigs/kueue/pull/16772))[^pr-16473][^CHANGELOG-CHANGELOG-0.20.md]. See [elastic-jobs: MultiKueue and elastic slices](elastic-jobs.md#multikueue-and-elastic-slices).
 
 ## Remote `OwnerNotFound` finishes are treated as sync failures
+
+On main, `reconcileGroup` sets `isSyncFailure` for a remote `Finished` condition with reason `OwnerNotFound`, or with reason `OutOfSync` when the Workload is not elastic. Elastic Workloads use `OutOfSync` for the slice replacement, so that reason does not reset them. The worker side can see `OwnerNotFound` because of a race between its Pod reconciler and its Workload reconciler, which can decide that the Workload has no owner. For a sync failure, the controller always returns and never mirrors the `Finished` condition. It patches the check to `Retry` only while the check is `Ready`, with the message "Remote workload on worker cluster ... is out of sync with its user job, resetting for re-dispatch", and records a `Warning` event. The `Ready` condition prevents a second reconcile that sees `Retry` from finishing the Workload[^pr-14997][^pkg-controller-admissionchecks-multikueue-workload.go-syncfailure-a3b8].
 
 A remote Workload that finished with reason `OwnerNotFound` was mirrored back verbatim. That permanently finished the manager Workload and left the manager Pod's scheduling gates stuck. Such a finish is now treated like `OutOfSync`: the admission check is reset and the Workload is re-dispatched (#14997). Shipped in v0.20.0, v0.19.3 and v0.18.7 ([PR #15092](https://github.com/kubernetes-sigs/kueue/pull/15092))[^pr-15092][^CHANGELOG-CHANGELOG-0.20.md].
 
@@ -953,3 +959,5 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watch-a3b8]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L366-L557)
 [^issue-20952]: [Issue #20952](https://github.com/kubernetes-sigs/kueue/issues/20952)
 [^pkg-controller-jobs-job-job_multikueue_adapter.go-reset-a3b8]: [`pkg/controller/jobs/job/job_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L240)
+[^pr-14997]: [PR #14997](https://github.com/kubernetes-sigs/kueue/pull/14997)
+[^pkg-controller-admissionchecks-multikueue-workload.go-syncfailure-a3b8]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/workload.go#L869-L888)

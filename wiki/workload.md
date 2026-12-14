@@ -85,7 +85,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/18722
   - id: pr-19661
     resource: https://github.com/kubernetes-sigs/kueue/pull/19661
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
+  - id: pr-15235
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15235
+  - id: pr-19687
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19687
+  - id: pr-19689
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19689
+  - id: pkg-webhooks-workload_webhook.go-legacy-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L185-L289
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Workload
@@ -203,6 +211,12 @@ Fix: the reconciler skips the reclaimable-pods update when the Workload is evict
 
 Invariant for job-framework code: any status write that the webhook can reject while quota is reserved must not run ahead of eviction handling, or eviction can deadlock on it.
 
+## Unchanged legacy requests and limits pass on update (pr-15235, fixes issue-14373)
+
+PR #12838 added the non-negative check for container limits, and made a `pods` key in limits or in pod-level resources invalid. A Workload that already stored such a value could not be updated after the upgrade. Thus eviction, deactivation and finalizer removal failed with, for example, `requests[example.com/gpu]: Invalid value: "-3": must be greater than or equal to 0`, and the Workload stayed in `Terminating`[^pr-15235].
+
+Now `validateResourceList` skips each entry that the old object has with an equal quantity, also a reserved `pods` key. This applies to requests and limits of containers, init containers and pod-level resources. `containerByName` matches the old container by name, not by index: a reorder does not reject an unchanged entry, and a new container at the same index does not get the exemption. A new or changed invalid value is still rejected. The `pods` key check always runs; the negative check runs only with `WorkloadValidateResourcesAreNonNegative`[^pkg-webhooks-workload_webhook.go-legacy-a3b8]. Backports: PR #19687 (release-0.20) and PR #19689 (release-0.19)[^pr-19687][^pr-19689].
+
 ## Negative Pod overhead is rejected (pr-17090, fixes issue-13991)
 
 `spec.podSets[].template.spec.overhead` is added to the per-Pod requests charged against quota, but `WorkloadValidateResourcesAreNonNegative` (Beta, on; introduced in v0.20.0 and v0.19.1 per the changelogs) only checked container requests, so a negative overhead could offset them and admit a Workload with too little quota charged. The Workload webhook now runs `validatePodSetOverhead` under the same gate: on create, any negative overhead quantity is rejected; on update, only **new or changed** negative quantities are rejected, so an existing object can still be updated (for example to remove Kueue's finalizer). With the gate off, negative overhead is accepted as before. Release note: "Workload: Reject negative Pod overhead when WorkloadValidateResourcesAreNonNegative is enabled." Shipped in **v0.20.2 (#17201)** and **v0.19.9 (#17202)**[^pr-17090][^pkg-webhooks-workload_webhook.go][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
@@ -297,3 +311,7 @@ A Workload with **zero** `OwnerReferences` has no job reconciler to clear its re
 [^pkg-controller-constants-constants.go]: [`pkg/controller/constants/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go#L33)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1192)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
+[^pr-15235]: [PR #15235](https://github.com/kubernetes-sigs/kueue/pull/15235)
+[^pr-19687]: [PR #19687](https://github.com/kubernetes-sigs/kueue/pull/19687)
+[^pr-19689]: [PR #19689](https://github.com/kubernetes-sigs/kueue/pull/19689)
+[^pkg-webhooks-workload_webhook.go-legacy-a3b8]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L185-L289)
