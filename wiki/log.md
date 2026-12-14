@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of queueing-strategy against kueue@0d9e89905
+
+Audit of queueing-strategy.md against kueue@0d9e89905: 32 claims checked, 4 fixed.
+
+- Stale: the line links moved. `baseCompareFunc` is at L870, `queueOrderingFunc` at L906, `RequeueIfNotPresent` at L851, `requeueIfNotPresent` at L552, `GetQueueOrderTimestamp` at L1312. All code links now use commit 0d9e89905.
+- Wrong: no function `QueueInadmissibleWorkloads` exists. The page now names `NotifyRetryInadmissible`, which runs `queueInadmissibleWorkloads`.
+- Incomplete: the timed retry also applies to the generic requeue reason (`mayNeedDelayedInadmissibleNotify`). The page now names `NotifyRetryInadmissibleAfter`.
+- Missing gate: the PreemptionConfig retry and the timed retry need the `ConfigurablePreemptions` gate (Alpha, off by default).
+
 ### Audit of admission against kueue@0d9e89905
 
 Audit of admission.md against kueue@0d9e89905: 41 claims checked, 4 fixed.
