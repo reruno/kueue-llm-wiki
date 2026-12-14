@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of topology-aware-scheduling against kueue@a3b839e52
+
+Audit of topology-aware-scheduling against kueue@a3b839e52: 152 claims checked, 11 fixed.
+
+- [topology-aware-scheduling](topology-aware-scheduling.md): with `SchedulerLibraryIntegration` off, the node cache deletes unschedulable or NotReady nodes. The page said that the cache always keeps them (errata 2026-12-12-topology-aware-scheduling-node-cache-gate-off-deletes).
+- [topology-aware-scheduling](topology-aware-scheduling.md): `setupTAS` returns early when no active TAS ClusterQueue uses a scheduler-library planner (`needsSimulator`) and `KueueDRADeviceFeasibility` is off. The page named the `SchedulerLibraryIntegration` gate.
+- [topology-aware-scheduling](topology-aware-scheduling.md): `sortedDomainsWithLeader` does not exist. `sortedDomains` calls `sortedDomainsWithAncestorTieBreak` for all obligations.
+- [topology-aware-scheduling](topology-aware-scheduling.md): the 30 s NotReady heuristic with `TASReplaceNodeOnPodTermination` is KEP design only. The node controller checks the Pods on the node and has no timer.
+- [topology-aware-scheduling](topology-aware-scheduling.md): the pr-20699 text now says that PR #20740 later moved the reservation index from `tasCache` to `nonTasUsageCache`.
+- [topology-aware-scheduling](topology-aware-scheduling.md): six "pending the next patch releases" or merge-state notes now give the releases from the CHANGELOGs: v0.20.4 / v0.19.11 (pr-17460, Kubeflow/MPIJob/TrainJob offset default, pr-17640, pr-17579 and pr-17398), v0.20.8 / v0.19.15 (pr-18982), v0.20.10 (PR #20190).
+- [topology-aware-scheduling](topology-aware-scheduling.md): set `x-code-commit` to a3b839e52.
+
 ### Audit of multikueue against kueue@a3b839e52
 
 Audit of multikueue against kueue@a3b839e52: 64 claims checked, 2 fixed.
