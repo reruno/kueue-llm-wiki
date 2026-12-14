@@ -28,7 +28,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
   - id: pr-15851
     resource: https://github.com/kubernetes-sigs/kueue/pull/15851
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
+  - id: pkg-controller-jobs-pod-pod_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go
+  - id: CHANGELOG-CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md
+  - id: CHANGELOG-CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:48:42Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # LocalQueue Defaulting
@@ -47,7 +54,7 @@ Without LocalQueue defaulting, users must explicitly label every job with `kueue
 
 ## The code path
 
-Each job webhook calls `IntegrationManager.ApplyDefaultLocalQueue`[^pkg-controller-jobframework-defaults.go] ([`defaults.go:60`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L60)). The shared `BaseWebhook` does it for the simple integrations[^pkg-controller-jobframework-base_webhook.go]. The function adds the label only when all of these are true:
+Each job webhook except the Pod webhook calls `IntegrationManager.ApplyDefaultLocalQueue`[^pkg-controller-jobframework-defaults.go] ([`defaults.go:60`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L60)). The shared `BaseWebhook` does it for the simple integrations[^pkg-controller-jobframework-base_webhook.go]. The Pod webhook has its own code. It first checks `managedJobsNamespaceSelector` and the Kueue-managed owner. Then it adds `queue-name: default` if the Pod has no queue name and a `default` LocalQueue exists.[^pkg-controller-jobs-pod-pod_webhook.go] `ApplyDefaultLocalQueue` adds the label only when all of these are true:
 
 1. A LocalQueue named `default` is in the queue manager for the namespace: `Manager.DefaultLocalQueueExist`[^pkg-cache-queue-manager.go] ([`manager.go:533`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L533)).
 2. The job has no queue name.
@@ -58,7 +65,7 @@ The queue manager does not hold a LocalQueue whose `stopPolicy` is not `None` (s
 
 ### Updates to running workloads (pr-17865)
 
-For Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet, the webhook applies the default on an update only when `CanApplyDefaultLocalQueue` allows it ([`defaults.go:88`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L88)): the object has no ready replicas, or the old object had `queue-name: default`. Before pr-17865, the webhook added the label to a running object, and the validation then rejected the update, because a running object cannot get a queue name. So after a user created a `default` LocalQueue, every update to a running Deployment, StatefulSet or LeaderWorkerSet without the label failed. If a running object had `queue-name: default` and an update drops it, the webhook adds it again. The fix shipped in v0.21.0[^pr-17865][^CHANGELOG-CHANGELOG-0.21.md].
+For Deployment, StatefulSet, LeaderWorkerSet and DisaggregatedSet, the webhook applies the default on an update only when `CanApplyDefaultLocalQueue` allows it ([`defaults.go:88`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L88)): the object has no ready replicas, or the old object had `queue-name: default`. Before pr-17865, the webhook added the label to a running object, and the validation then rejected the update, because a running object cannot get a queue name. So after a user created a `default` LocalQueue, every update to a running Deployment, StatefulSet or LeaderWorkerSet without the label failed. If a running object had `queue-name: default` and an update drops it, the webhook adds it again. The fix shipped in v0.21.0[^pr-17865][^CHANGELOG-CHANGELOG-0.21.md]. It also shipped in v0.19.12 and v0.20.5.[^CHANGELOG-CHANGELOG-0.19.md][^CHANGELOG-CHANGELOG-0.20.md]
 
 ### The label cannot be removed
 
@@ -105,3 +112,6 @@ Users can submit jobs without any Kueue-specific labels and they will be automat
 [^pr-17865]: [PR #17865](https://github.com/kubernetes-sigs/kueue/pull/17865)
 [^pr-17989]: [PR #17989](https://github.com/kubernetes-sigs/kueue/pull/17989)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
+[^pkg-controller-jobs-pod-pod_webhook.go]: [`pkg/controller/jobs/pod/pod_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L118-L164)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`, v0.19.12 (#17865)](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L234)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`, v0.20.5 (#18159)](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md#L352)

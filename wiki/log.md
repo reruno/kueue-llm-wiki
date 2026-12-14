@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of local-queue-defaulting against kueue@0d9e89905
+
+Audit of local-queue-defaulting against kueue@0d9e89905: 22 claims checked, 2 fixed.
+
+- [local-queue-defaulting](local-queue-defaulting.md): wrong: "Each job webhook calls `ApplyDefaultLocalQueue`". The Pod webhook has its own defaulting code in `pod_webhook.go`. The page now says so.
+- [local-queue-defaulting](local-queue-defaulting.md): incomplete release: the PR #17865 fix also shipped in v0.19.12 and v0.20.5 (PR #18159), not only in v0.21.0.
+
 ### Audit of job-framework-interface against kueue@0d9e89905
 
 Audit of job-framework-interface.md against kueue@0d9e89905: 58 claims checked, 4 fixed.
