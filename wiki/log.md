@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-trainjob against kueue@0d9e89905
+
+Audit of integration-trainjob against kueue@0d9e89905: 34 claims checked, 5 fixed.
+
+- [integration-trainjob](integration-trainjob.md): the runtime patch helper is in `pkg/controller/jobs/trainjob/runtimepatch` since PR #20838, not in `pkg/util/trainjob`.
+- [integration-trainjob](integration-trainjob.md): the integration reads the runtime to build the JobSet. The webhook does not label the TrainJob; it applies defaults and adds the Kueue `RuntimePatch`.
+- [integration-trainjob](integration-trainjob.md): removed the cherry-pick state of PR #17871 and PR #17872; they shipped in v0.20.4 and v0.19.11. Added the `TopologyAwareScheduling` gate condition.
+- [integration-trainjob](integration-trainjob.md): PR #20586 and PR #20588 are cherry-picks of PR #20515, not the reverse.
+- [integration-trainjob](integration-trainjob.md): the upstream project is Kubeflow Trainer (`github.com/kubeflow/trainer/v2`), not the Kubernetes Training Operator.
+- [integration-trainjob](integration-trainjob.md): code links moved to commit `0d9e8990` (same line numbers).
+
 ### Audit of integration-kubeflow against kueue@0d9e89905
 
 Audit of integration-kubeflow against kueue@0d9e89905: 38 claims checked, 3 fixed.
