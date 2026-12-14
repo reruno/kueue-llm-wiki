@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of cache-architecture against kueue@a3b839e52
+
+Audit of cache-architecture against kueue@a3b839e52: 70 claims checked, 7 fixed.
+
+- [cache-architecture](cache-architecture.md): the Workload `Reconcile` also fills the queue manager, after a backoff ends and for DRA-preprocessed Workloads. The page said that it does not.
+- [cache-architecture](cache-architecture.md): the Cohort event handler logs "Skipped the queue manager update" at V(3), not V(2).
+- [cache-architecture](cache-architecture.md): the Cohort `Update` handler also updates the cache when the effective quota state changes under `DynamicQuotaOrchestration`.
+- [cache-architecture](cache-architecture.md): heap order: with Admission Fair Sharing, the LocalQueue usage check comes before the sticky preemptor check.
+- [cache-architecture](cache-architecture.md): heap order: the queue-order timestamp also uses the eviction time after an AdmissionCheck eviction, and the preemption time when `PrioritySortingWithinCohort` is off.
+- [cache-architecture](cache-architecture.md): requeue: a Workload of the inadmissible column goes back to the active heap when an inadmissible requeue ran after the last pop, or when its flavor scan has pending flavors.
+- [cache-architecture](cache-architecture.md): elastic slices: the slice tracker runs only with `ElasticJobsViaWorkloadSlices`, and TAS slices are not in a chain.
+
 ### Audit of architecture against kueue@a3b839e52
 
 Audit of architecture against kueue@a3b839e52: 46 claims checked, 4 fixed.
