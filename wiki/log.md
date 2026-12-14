@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of elastic-jobs against kueue@a3b839e52 (second pass)
+
+Audit of elastic-jobs against kueue@a3b839e52: 62 claims checked, 3 fixed.
+
+- [elastic-jobs](elastic-jobs.md): the call of `replaceWorkloadSlice` in `admit` now shows the arguments at the fixed commit. It runs after `patchWorkloadAdmission` succeeds.
+- [elastic-jobs](elastic-jobs.md): the `mustGrow` check applies only when the replaced slice is admitted. The text said "while the replaced slice still holds quota", which was the PR #15776 behaviour.
+- [elastic-jobs](elastic-jobs.md): `getPreviousTopologyAssignment` has no zero-count or gate check. It returns the stored assignment of the replaced PodSet.
+
 ### Audit of concurrent-admission against kueue@a3b839e52
 
 Audit of concurrent-admission against kueue@a3b839e52: 96 claims checked, 6 fixed.
