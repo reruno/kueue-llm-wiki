@@ -4,6 +4,20 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of wait-for-pods-ready against kueue@0d9e89905
+
+Audit of wait-for-pods-ready.md against kueue@0d9e89905: 58 claims checked, 9 fixed.
+
+- `DisableWaitForPodsReady`: the stage is Alpha in 0.19 and 0.20, and Deprecated since 0.21. It is not Alpha on main.
+- `blockAdmission`: the `WaitingForPodsReady` reason needs `UnadmittedWorkloadsObservability` (Beta, on). Without the gate, the reason is `Waiting`.
+- Annotation migration: the generic job reconciler (`syncMatchingWorkload`) and the LeaderWorkerSet, StatefulSet and DisaggregatedSet reconcilers migrate Workloads. Not only Job, LeaderWorkerSet and StatefulSet.
+- Webhook validation: at least one of the two fields must be set. `timeoutSeconds` is optional. Update validation also runs when the object gets a queue-name label.
+- `reconcilePodsReadyCondition`: the "No update for PodsReady condition" log is V(5), not V(3).
+- `Job.PodsReady`: with `PartialPreemption` the target is also capped at the retained count. SparkApplication also reads the `WithWorkload` option, not only Job.
+- Elastic PodsReady fixes: released in v0.20.4 and v0.19.11. They are no longer "pending the next patch releases".
+- `PodIntegrationCountSucceededPodsAsReady`: does not apply to serving Pod groups. The release-0.19 and 0.18 picks have the gate as Alpha, off.
+- Queue-name re-validation: removed the cherry-pick states. The text now gives the releases (v0.21.1, v0.20.10).
+
 ### Audit of kueuectl against kueue@0d9e89905
 
 Audit of kueuectl.md against kueue@0d9e89905: 62 claims checked, 6 fixed.
