@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of performance-and-scale against kueue@0d9e89905
+
+Audit of performance-and-scale.md against kueue@0d9e89905: 42 claims checked, 2 fixed.
+
+- Heading "Known hot spots (open or not merged in this batch)": removed the PR state text.
+- Classical preemption candidate pool: replaced the issue state "still open. Not fixed." with "a known limitation on main", cited with issue #14608.
+
 ### Audit of debugging-guide against kueue@0d9e89905
 
 Audit of debugging-guide.md against kueue@0d9e89905: 78 claims checked, 14 fixed.

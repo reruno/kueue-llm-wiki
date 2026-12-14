@@ -75,7 +75,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go#L528
   - id: CHANGELOG-CHANGELOG-0.21.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:35:03Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Performance and scale
@@ -136,10 +137,10 @@ Controllers that fan out API updates within one reconcile can run up to **32** c
 
 Flavor assignment cost grows with the number of flavors in a ResourceGroup, and with ConcurrentAdmission each flavor also becomes a Variant Workload. The API comments on ClusterQueue `flavors` now warn about the performance impact of many flavors (pr-16282), and the ConcurrentAdmission cap was raised from 16 to 32 with a docs caution about very many ClusterQueues (pr-15949; [concurrent-admission](concurrent-admission.md)).
 
-## Known hot spots (open or not merged in this batch)
+## Known hot spots
 
 - Fair-sharing preemption recomputed cohort lendable capacity once per candidate (~11% of CPU on preemption-heavy clusters, issue-15957.md). **Fixed**: #15955 precomputes lendable Cohort capacity, making preemption up to 20% faster. Shipped in v0.20.0, v0.19.7 and v0.18.11[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md][^CHANGELOG-CHANGELOG-0.18.md]; see [fair-sharing: Performance note: lendable capacity is precomputed per Cohort](fair-sharing.md#performance-note-lendable-capacity-is-precomputed-per-cohort).
-- Classical preemption collects and sorts the candidate pool even when preemption provably cannot help (issue-14608.md, still open). Not fixed. Related: the sorting cost (issue-16338) was fixed by pr-16340, which caches candidate ordering per ClusterQueue for the scheduling cycle and merges candidates lazily (gate `ClassicalPreemptionCandidateOrderCache`, Beta/on at 0.21 on main, Alpha/off in the 0.20/0.19 backports pr-17296/pr-17295, shipped in v0.20.3 / v0.19.10). Reported 18-36 to 104-117 scheduling ops/s in a 10,000-Workload reclaim benchmark ([preemption: Classical preemption reuses a per-cycle candidate ordering (`ClassicalPreemptionCandidateOrderCache`)](preemption.md#classical-preemption-reuses-a-per-cycle-candidate-ordering-classicalpreemptioncandidateordercache)).
+- Classical preemption collects and sorts the candidate pool even when preemption provably cannot help This is a known limitation on main ([issue #14608](https://github.com/kubernetes-sigs/kueue/issues/14608)). Related: the sorting cost (issue-16338) was fixed by pr-16340, which caches candidate ordering per ClusterQueue for the scheduling cycle and merges candidates lazily (gate `ClassicalPreemptionCandidateOrderCache`, Beta/on at 0.21 on main, Alpha/off in the 0.20/0.19 backports pr-17296/pr-17295, shipped in v0.20.3 / v0.19.10). Reported 18-36 to 104-117 scheduling ops/s in a 10,000-Workload reclaim benchmark ([preemption: Classical preemption reuses a per-cycle candidate ordering (`ClassicalPreemptionCandidateOrderCache`)](preemption.md#classical-preemption-reuses-a-per-cycle-candidate-ordering-classicalpreemptioncandidateordercache)).
 - Exact big-integer quota amounts add cost only beyond `int64`; the `int64` fast path allocates nothing, but `ResourceNodeClone` grew ~20% (pr-15026, [cache-architecture: Quota amounts are exact past int64 (pr-15026)](cache-architecture.md#quota-amounts-are-exact-past-int64-pr-15026)).
 
 ## Event-path CPU fixes in the October 2026 wave
