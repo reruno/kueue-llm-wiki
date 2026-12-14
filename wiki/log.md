@@ -4,6 +4,19 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of cluster-queue against kueue@0d9e89905
+
+Audit of cluster-queue.md against kueue@0d9e89905: 62 claims checked, 7 fixed.
+
+- Finalizer: the mutating webhook adds `kueue.x-k8s.io/resource-in-use` only on create (`verbs=create`), not on update. The CQ reconciler adds it as a fallback.
+- Status `conditions`: the ClusterQueue reconciler sets `EffectiveQuotaActive`, not the DQO.
+- Status `effectiveQuotas`: the scheduler does not use it when `EffectiveQuotaActive` is `False`.
+- Effective-quota expiration: the condition is set whenever `status.effectiveQuotas` is set, not only with `effectiveQuotasTTLSeconds`.
+- `preemption-config-name` annotation: the change to a real field in Beta is a plan, not code.
+- `quotaReleaseStrategy`: removed the PR state ("not merged in this batch"). Main has no such field.
+- `HoldAndDrain` fix: replaced the backport merge state with the releases (v0.21.0, v0.20.3, v0.19.10). Updated the `QuotaCheckStrategy` gate link to line 1426.
+- Set `x-code-commit` to 0d9e89905562e440c7d9bd2e6c784a57ea82238d.
+
 ### Audit of security-authn-authz against kueue@0d9e89905
 
 Audit of security-authn-authz.md against kueue@0d9e89905: 44 claims checked, 0 fixed.

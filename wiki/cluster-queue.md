@@ -85,7 +85,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/apis/config
   - id: pr-15237
     resource: https://github.com/kubernetes-sigs/kueue/pull/15237
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
+  - id: pkg-controller-core-clusterqueue_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/clusterqueue_controller.go
+  - id: pkg-util-dqo-effective.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go
+  - id: pkg-util-resourcegroups-effective.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:57:35Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # ClusterQueue
@@ -130,12 +137,12 @@ The v1beta2 API has no `spec.admissionChecks` list. pr-7490 removed it in favour
 
 | Field | Meaning |
 | :--- | :--- |
-| `conditions` | At most 16. The main type is `Active`. See [Active condition reasons](#active-condition-reasons). DQO also sets `EffectiveQuotaActive`. |
+| `conditions` | At most 16. The main type is `Active`. See [Active condition reasons](#active-condition-reasons). When `status.effectiveQuotas` is set and the `DynamicQuotaOrchestration` gate is on, the ClusterQueue reconciler also sets `EffectiveQuotaActive`.[^pkg-util-dqo-effective.go] |
 | `flavorsReservation` | The quota that Workloads with a quota reservation hold, for each flavor and resource (`total`, `borrowed`). |
 | `flavorsUsage` | The quota that admitted Workloads use, for each flavor and resource. |
 | `pendingWorkloads`, `reservingWorkloads`, `admittedWorkloads` | The counts of pending Workloads, Workloads with a quota reservation, and admitted Workloads that did not finish. |
 | `fairSharing.weightedShare` | The share as an `int64`. Kueue writes it only when fair sharing is on. |
-| `effectiveQuotas` | Alpha. DQO writes it, and the scheduler uses it instead of `spec.resourceGroups`. See [dynamic-quota-orchestration](dynamic-quota-orchestration.md). |
+| `effectiveQuotas` | Alpha. DQO writes it. The scheduler uses it instead of `spec.resourceGroups`, except when `EffectiveQuotaActive` is `False`.[^pkg-util-resourcegroups-effective.go] See [dynamic-quota-orchestration](dynamic-quota-orchestration.md). |
 
 `kubectl get cq` shows `Cohort` and `Pending Workloads`. With `-o wide`, it also shows `Strategy`, `Admitted Workloads`, `Active` and `Reason` ([print columns](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go#L699)).
 
@@ -202,7 +209,7 @@ A CQ becomes inactive if a referenced [resource-flavor](resource-flavor.md) is m
 
 ## Fields and annotations added around the ClusterQueue in v0.20
 
-- **`kueue.x-k8s.io/preemption-config-name` annotation** (Alpha, gate `ConfigurablePreemptions`) references a cluster-scoped `PreemptionConfig`; it becomes a real field in Beta ([configurable-preemptions](configurable-preemptions.md)).
+- **`kueue.x-k8s.io/preemption-config-name` annotation** (Alpha, gate `ConfigurablePreemptions`) references a cluster-scoped `PreemptionConfig`. A change to a real field in Beta is a plan, not confirmed in the code ([configurable-preemptions](configurable-preemptions.md)).
 - **`status.effectiveQuotas`** (`orchestratorRef` + `resourceGroups`, max 16 groups): written by a `DynamicQuotaOrchestrator` under gate `DynamicQuotaOrchestration` (Alpha); when set, the scheduler uses it instead of `spec.resourceGroups` (via `resourcegroups.EffectiveResourceGroups`, pr-15040), and an empty list is a complete override. Webhooks still validate only `spec` ([dynamic-quota-orchestration](dynamic-quota-orchestration.md)). A CapacityProvider must set `observedGeneration` on its `CapacitySynchronized` condition; otherwise the orchestrators stay `ProviderNotReady` (pr-17523, see [dynamic-quota-orchestration](dynamic-quota-orchestration.md)).
 - **`spec.concurrentAdmissionPolicy`** requires a single ResourceGroup with at most **32** flavors (was 16) ([concurrent-admission](concurrent-admission.md)).
 - The API comments on `resourceGroups[].flavors` now warn that many flavors have performance implications (pr-16282).
@@ -217,17 +224,17 @@ A CQ becomes inactive if a referenced [resource-flavor](resource-flavor.md) is m
 - The Workload reconciler resolved the ClusterQueue through the queue manager, which drops held and deleted LocalQueues, so the lookup returned `""` and `reconcileOnClusterQueueActiveState` never evicted. `Manager.ClusterQueueNameForWorkloadWithoutLock` now returns `status.admission.clusterQueue` for any Workload with a quota reservation.
 - For a **deleted** LocalQueue, the ClusterQueue event handler never enqueued the Workload, because `queueReconcileForWorkloadsOfClusterQueue` found Workloads only through existing LocalQueues. It now also lists Workloads by the `status.admission.clusterQueue` index (`indexer.WorkloadClusterQueueKey`) and enqueues them; a List error is only logged, since it reads the informer cache.
 
-Release note: "Fixed a bug where setting a ClusterQueue's `stopPolicy` to `HoldAndDrain` did not evict admitted Workloads whose LocalQueue was held or deleted." Main merged 2026-10-20; backports pr-17480 (0.20) and pr-17479 (0.19) merged the same day, after v0.20.2 / v0.19.9, and shipped in **v0.20.3 / v0.19.10**.
+Release note: "Fixed a bug where setting a ClusterQueue's `stopPolicy` to `HoldAndDrain` did not evict admitted Workloads whose LocalQueue was held or deleted." The fix shipped in v0.21.0 (pr-16728), **v0.20.3** (pr-17480) and **v0.19.10** (pr-17479).[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]
 
 ## Finalizer (`kueue.x-k8s.io/resource-in-use`)
 
-The mutating webhook adds the finalizer when the CQ is created or updated. The finalizer is only removed once the CQ has no Workloads holding quota in it (the cache's `ClusterQueueEmpty`). The finalizer drop is driven by the CQ reconciler, which re-checks emptiness every time it is enqueued.
+The mutating webhook adds the finalizer only when the CQ is created (`verbs=create`). The CQ reconciler adds it as a fallback when it is missing on a CQ that is not being deleted.[^pkg-controller-core-clusterqueue_controller.go] The finalizer is only removed once the CQ has no Workloads holding quota in it (the cache's `ClusterQueueEmpty`). The finalizer drop is driven by the CQ reconciler, which re-checks emptiness every time it is enqueued.
 
 The scheduler can also create a transient race: when admission fails, the scheduler removes the assumed Workload from its in-memory cache. If it forgets to nudge the CQ reconciler after that cleanup, the CQ may stay stuck with the finalizer indefinitely after the user deletes all Workloads and LQs in a narrow window (deleting Workloads while they are evicting, then deleting the LQ shortly after). [PR #10821](https://github.com/kubernetes-sigs/kueue/pull/10821) (cherry-picked to release-0.16, release-0.17 in v0.16.7 / v0.17.2) closes the race by making the scheduler enqueue the CQ on assumed-cache cleanup so the finalizer is dropped on the next reconcile. Tracked in [issue #10759](https://github.com/kubernetes-sigs/kueue/issues/10759).
 
 ## Configuration: `quotaCheckStrategy` (Beta since v0.19)
 
-The configuration field `resources.quotaCheckStrategy` selects how strictly Kueue checks Workload requests against the resources of the ClusterQueue. The `QuotaCheckStrategy` gate controls it. The gate was Alpha in v0.18 and is Beta, on by default, since v0.19[^pkg-features-kube_features.go] ([`kube_features.go:1424`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1424)). The values are[^apis-config-v1beta2-configuration_types.go] ([`configuration_types.go:655`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L655)):
+The configuration field `resources.quotaCheckStrategy` selects how strictly Kueue checks Workload requests against the resources of the ClusterQueue. The `QuotaCheckStrategy` gate controls it. The gate was Alpha in v0.18 and is Beta, on by default, since v0.19[^pkg-features-kube_features.go] ([`kube_features.go:1426`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1426)). The values are[^apis-config-v1beta2-configuration_types.go] ([`configuration_types.go:655`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L655)):
 
 - `BlockUndeclared`: Kueue checks all requested resources, except those that match `excludeResourcePrefixes`. A Workload that requests a resource that the ClusterQueue does not cover is not admitted. This is the earlier behaviour.
 - `IgnoreUndeclared`: Kueue checks only the resources in the `coveredResources` of the ClusterQueue. You cannot use it together with `excludeResourcePrefixes`.
@@ -257,7 +264,7 @@ The gate that makes the validating webhook reject ClusterQueue updates referenci
 
 ## Configuration: `scheduling.quotaReleaseStrategy` (removed before v0.20)
 
-**Correction (2026-10-21)**: this section described `scheduling.quotaReleaseStrategy` (`OnTermination` default, `OnTerminalBestEffort`), the Configuration field added in `v1beta1`/`v1beta2` by [PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224) for KEP-6143. **pr-15371 reverted it** (merged 2026-09-09, ahead of the v0.20 code freeze): the field, its type, defaults, validation, tests and reference docs are gone, and no `quotaReleaseStrategy` exists in `apis/config` at this snapshot. The design moved to a **per-integration** setting (`.integrations.frameworkConfigs[].quotaReleaseStrategy`, KEP-10076 / #15146), which is **not merged** in this batch, so there is currently no released configuration knob for "hold quota until Pods are terminal"[^pr-15371][^apis-config].
+**Correction (2026-10-21)**: this section described `scheduling.quotaReleaseStrategy` (`OnTermination` default, `OnTerminalBestEffort`), the Configuration field added in `v1beta1`/`v1beta2` by [PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224) for KEP-6143. **pr-15371 reverted it** (merged 2026-09-09, ahead of the v0.20 code freeze): the field, its type, defaults, validation, tests and reference docs are gone, and no `quotaReleaseStrategy` exists in `apis/config` at this snapshot. The design moved to a **per-integration** setting (`.integrations.frameworkConfigs[].quotaReleaseStrategy`, KEP-10076 / #15146). The code on main has no `quotaReleaseStrategy` in any form, so no configuration field holds quota until Pods are terminal[^pr-15371][^apis-config].
 
 ## Terminating ClusterQueues keep their metrics current (v0.21.0)
 
@@ -269,7 +276,7 @@ While a CQ is being deleted and admitted Workloads hold the `kueue.x-k8s.io/reso
 
 ## Effective-quota expiration (DQO, Alpha)
 
-`status.effectiveQuotas.expirationTime` and the `EffectiveQuotaActive` condition (`Issued`/`Renewed`/`Expired`) exist on ClusterQueue and Cohort when a DQO sets `effectiveQuotasTTLSeconds`; consumers fall back to `spec.resourceGroups` when the condition is `False`[^pr-18314] (see [cohort](cohort.md)).
+`status.effectiveQuotas.expirationTime` exists on ClusterQueue and Cohort when a DQO sets `effectiveQuotasTTLSeconds`. The `EffectiveQuotaActive` condition (`Issued`/`Renewed`/`Expired`) is set whenever `status.effectiveQuotas` is set and the gate is on. Without `expirationTime`, the condition stays `True`. It becomes `False` with reason `Expired` after `expirationTime`. Consumers fall back to `spec.resourceGroups` when the condition is `False`[^pr-18314][^pkg-util-dqo-effective.go] (see [cohort](cohort.md)).
 
 ## Status writes are skipped when unchanged (pr-15237; v0.20.0, backports pr-15592, pr-15593)
 
@@ -304,3 +311,8 @@ The ClusterQueue, Cohort and LocalQueue reconcilers guarded `Status().Update` by
 [^pr-7318]: [PR #7318](https://github.com/kubernetes-sigs/kueue/pull/7318)
 [^pr-18382]: [PR #18382](https://github.com/kubernetes-sigs/kueue/pull/18382)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
+[^pkg-controller-core-clusterqueue_controller.go]: [`pkg/controller/core/clusterqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/clusterqueue_controller.go#L180-L188), and the mutating webhook marker with `verbs=create` in [`pkg/webhooks/clusterqueue_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/webhooks/clusterqueue_webhook.go#L66)
+[^pkg-util-dqo-effective.go]: [`pkg/util/dqo/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go#L51-L78)
+[^pkg-util-resourcegroups-effective.go]: [`pkg/util/resourcegroups/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go#L27-L35)
