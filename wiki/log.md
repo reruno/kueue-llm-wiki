@@ -4,6 +4,20 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of workload-aware-scheduling against kueue@a3b839e52
+
+Audit of workload-aware-scheduling against kueue@a3b839e52: 62 claims checked, 9 fixed.
+
+- [workload-aware-scheduling](workload-aware-scheduling.md): the shallow planner uses `Snapshot.ShallowSimulator` and the deep planner uses `Snapshot.DeepSimulator`. `Snapshot.SchedulerSimulator` does not exist.
+- [workload-aware-scheduling](workload-aware-scheduling.md): `Cache.setupTAS` makes a simulator only for a planner that an active, TAS-using ClusterQueue selects. The gate alone does not make it. The DRA checker wraps each simulator that exists.
+- [workload-aware-scheduling](workload-aware-scheduling.md): `SchedulerLibraryIntegration` builds the simulator factory, not the simulator of each cycle.
+- [workload-aware-scheduling](workload-aware-scheduling.md): no test builds with `exclude_scheduler_library`. The WAS test files have `!exclude_scheduler_library`, so a build with the tag skips them.
+- [workload-aware-scheduling](workload-aware-scheduling.md): with the shallow gate, the TAS snapshot still skips unschedulable and not-Ready nodes, unless the lowest topology level is the hostname.
+- [workload-aware-scheduling](workload-aware-scheduling.md): committed victims: the simulator option `WithCommittedPreemptionVictims` is on main since PR #17677. Only tests use it. The planner does not use it.
+- [workload-aware-scheduling](workload-aware-scheduling.md): the deep planner does not lower a Workload to `Preempt` and does not search for preemption when the Workload has unhealthy nodes.
+- [workload-aware-scheduling](workload-aware-scheduling.md): removed the PR and issue states ("open"). Marked the release-0.21 guard of PR #20967 as release-only.
+- [workload-aware-scheduling](workload-aware-scheduling.md): moved the code links to kueue@a3b839e52 and corrected the moved line numbers (feature gates, `setupTAS`, `SimulatePodRemoval`, `wasPlanner.Plan`, Pod usage reconciler).
+
 ### Audit of security against kueue@a3b839e52
 
 Audit of security against kueue@a3b839e52: 32 claims checked, 7 fixed.

@@ -5,61 +5,61 @@ description: How Kueue uses the kube-scheduler code in sigs.k8s.io/scheduler-lib
 tags: [advanced-scheduling]
 sources:
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go
   - id: apis-kueue-v1beta2-constants.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/constants.go
   - id: cmd-kueue-app-server.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueue/app/server.go
   - id: pkg-cache-scheduler-simulator-interface.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/interface.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/interface.go
   - id: pkg-cache-scheduler-simulator-types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/types.go
   - id: pkg-cache-scheduler-was-simulator_factory.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/simulator_factory.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/simulator_factory.go
   - id: pkg-cache-scheduler-was-scheduler_simulator.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go
   - id: pkg-cache-scheduler-was-scheduler_simulator_stub.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator_stub.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator_stub.go
   - id: pkg-cache-scheduler-was-virtual_pods.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_pods.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_pods.go
   - id: pkg-cache-scheduler-was-virtual_podgroups.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_podgroups.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_podgroups.go
   - id: pkg-cache-scheduler-was-preemptions.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/preemptions.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/preemptions.go
   - id: pkg-cache-scheduler-podtracker-pod_tracker.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/podtracker/pod_tracker.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/podtracker/pod_tracker.go
   - id: pkg-cache-scheduler-cache.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/cache.go
   - id: pkg-cache-scheduler-snapshot.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go
   - id: pkg-cache-scheduler-clusterqueue.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/clusterqueue.go
   - id: pkg-cache-scheduler-native_node_evaluator.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/native_node_evaluator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/native_node_evaluator.go
   - id: pkg-controller-tas-pod_usage_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/pod_usage_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/pod_usage_controller.go
   - id: pkg-controller-core-helpers.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/helpers.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/helpers.go
   - id: pkg-webhooks-clusterqueue_webhook.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/clusterqueue_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/clusterqueue_webhook.go
   - id: pkg-scheduler-assignment-planner.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/planner.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/planner.go
   - id: pkg-scheduler-assignment-plannerfactory-planner_factory.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/plannerfactory/planner_factory.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/plannerfactory/planner_factory.go
   - id: pkg-scheduler-assignment-native-native.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/native/native.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/native/native.go
   - id: pkg-scheduler-assignment-was-was_planner.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/was/was_planner.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/was/was_planner.go
   - id: pkg-scheduler-scheduler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go
   - id: apis-kueue-v1beta2-workload_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/workload_types.go
   - id: go.mod
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/go.mod
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk
   - id: test-e2e-singlecluster-wasapi-job_test.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/e2e/singlecluster/wasapi/job_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/singlecluster/wasapi/job_test.go
   - id: issue-8871
     resource: https://github.com/kubernetes-sigs/kueue/issues/8871
   - id: issue-13151
@@ -132,7 +132,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L478-L550
   - id: pkg-cache-scheduler-snapshot.go-simulatorfor-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L667-L679
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pr-17677
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17677
+  - id: pkg-cache-scheduler-was-committed-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go#L212-L224
+  - id: pkg-cache-scheduler-tas_nodes_cache.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_nodes_cache.go#L57-L77
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:46:56Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Workload-Aware Scheduling (WAS) and the scheduling simulator
@@ -153,37 +160,37 @@ It is used only for TAS: `SchedulerLibraryIntegration` depends on `TopologyAware
 
 | Gate | Stage | Since | Depends on | Effect |
 | :--- | :--- | :--- | :--- | :--- |
-| `SchedulerLibraryIntegration` | Alpha, off | 0.19 | `TopologyAwareScheduling` | Builds the simulator. The scheduler-library checks node feasibility for TAS. Kueue logic still calculates the assignment. |
+| `SchedulerLibraryIntegration` | Alpha, off | 0.19 | `TopologyAwareScheduling` | Builds the simulator factory. The scheduler-library checks node feasibility for TAS. Kueue logic still calculates the assignment. |
 | `SchedulerLibraryDeepIntegration` | Alpha, off | 0.21 | `SchedulerLibraryIntegration` | Lets a ClusterQueue select the deep planner, which gives Pod placement and preemption to the scheduler-library `ScheduleWorkload()`. |
 
-The gate declarations are in [`pkg/features/kube_features.go:638`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L638) and [`pkg/features/kube_features.go:894`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L894).
-The dependencies are at [`pkg/features/kube_features.go:1177`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1177), and the stages at [`pkg/features/kube_features.go:1507`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1507) and [`pkg/features/kube_features.go:1632`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1632).[^pkg-features-kube_features.go]
+The gate declarations are in [`pkg/features/kube_features.go:644`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L644) and [`pkg/features/kube_features.go:898`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L898).
+The dependencies are at [`pkg/features/kube_features.go:1177`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1177), and the stages at [`pkg/features/kube_features.go:1507`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1507) and [`pkg/features/kube_features.go:1632`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1632).[^pkg-features-kube_features.go]
 The TAS dependency came in [PR #16362](https://github.com/kubernetes-sigs/kueue/pull/16362).[^pr-16362]
 
 ## Assignment planners
 
 The Kueue scheduler calculates an assignment with an `assignment.Planner`.
 `Planner.Plan` takes the initial flavor assignment and returns a `Plan` with the final assignment, the preemption targets and an optional `Error`.[^pkg-scheduler-assignment-planner.go]
-`Plan.CanFit()` is true for `Fit`, or for `Preempt` with at least one target ([`pkg/scheduler/assignment/planner.go:52`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/planner.go#L52)).
-`Scheduler.getAssignments` calls `plannerfactory.NewPlanner` and then `Plan` ([`pkg/scheduler/scheduler.go:1929`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1929)).[^pkg-scheduler-scheduler.go]
+`Plan.CanFit()` is true for `Fit`, or for `Preempt` with at least one target ([`pkg/scheduler/assignment/planner.go:52`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/planner.go#L52)).
+`Scheduler.getAssignments` calls `plannerfactory.NewPlanner` and then `Plan` ([`pkg/scheduler/scheduler.go:1929`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1929)).[^pkg-scheduler-scheduler.go]
 For partial admission, the scheduler calls the same planner again with smaller counts.
 
-There are three planner names, of type `AssignmentPlannerName` ([`apis/kueue/v1beta2/constants.go:52`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go#L52)):[^apis-kueue-v1beta2-constants.go]
+There are three planner names, of type `AssignmentPlannerName` ([`apis/kueue/v1beta2/constants.go:52`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/constants.go#L52)):[^apis-kueue-v1beta2-constants.go]
 
 | Name | Planner | Node feasibility | Placement and preemption |
 | :--- | :--- | :--- | :--- |
 | `KueueNative` | `native.NewPlanner` | `Snapshot.NativeNodeEvaluator` (Kueue code) | Kueue TAS algorithm and Kueue preemption |
-| `KubeSchedulerShallowIntegration` | `native.NewPlanner` | `Snapshot.SchedulerSimulator` (scheduler-library) | Kueue TAS algorithm and Kueue preemption |
-| `KubeSchedulerDeepIntegration` | `was.NewPlanner` | scheduler-library | scheduler-library `ScheduleWorkload()`, with Kueue preemption candidates |
+| `KubeSchedulerShallowIntegration` | `native.NewPlanner` | `Snapshot.ShallowSimulator` (scheduler-library) | Kueue TAS algorithm and Kueue preemption |
+| `KubeSchedulerDeepIntegration` | `was.NewPlanner` | `Snapshot.DeepSimulator` (scheduler-library) | scheduler-library `ScheduleWorkload()`, with Kueue preemption candidates |
 
-`plannerfactory.NewPlanner` makes this choice ([`pkg/scheduler/assignment/plannerfactory/planner_factory.go:34`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/plannerfactory/planner_factory.go#L34)).[^pkg-scheduler-assignment-plannerfactory-planner_factory.go]
+`plannerfactory.NewPlanner` makes this choice ([`pkg/scheduler/assignment/plannerfactory/planner_factory.go:34`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/plannerfactory/planner_factory.go#L34)).[^pkg-scheduler-assignment-plannerfactory-planner_factory.go]
 If a Workload uses DRA devices and its ClusterQueue selects `KubeSchedulerDeepIntegration`, `NewPlanner` returns an error and Kueue does not admit the Workload.
 
 ### How a ClusterQueue gets its planner
 
-The ClusterQueue annotation `kueue.x-k8s.io/scheduling-assignment-planner` (`PreferredAssignmentPlannerAnnotation`) selects the planner ([`apis/kueue/v1beta2/constants.go:29`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go#L29)).[^apis-kueue-v1beta2-constants.go]
+The ClusterQueue annotation `kueue.x-k8s.io/scheduling-assignment-planner` (`PreferredAssignmentPlannerAnnotation`) selects the planner ([`apis/kueue/v1beta2/constants.go:29`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/constants.go#L29)).[^apis-kueue-v1beta2-constants.go]
 The annotation has an effect only when `SchedulerLibraryDeepIntegration` is on.
-The cache resolves the planner in `determinePlanner` ([`pkg/cache/scheduler/clusterqueue.go:266`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go#L266)):[^pkg-cache-scheduler-clusterqueue.go]
+The cache resolves the planner in `determinePlanner` ([`pkg/cache/scheduler/clusterqueue.go:266`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/clusterqueue.go#L266)):[^pkg-cache-scheduler-clusterqueue.go]
 
 ```mermaid
 flowchart TD
@@ -195,8 +202,8 @@ flowchart TD
     E -- no --> D
 ```
 
-- The ClusterQueue webhook accepts only the three planner names. It allows an unchanged value on update, so an old object stays valid ([`pkg/webhooks/clusterqueue_webhook.go:405`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/clusterqueue_webhook.go#L405)).[^pkg-webhooks-clusterqueue_webhook.go]
-- A change of the annotation counts as a spec change only when the deep gate is on ([`pkg/controller/core/helpers.go:36`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/helpers.go#L36)).[^pkg-controller-core-helpers.go]
+- The ClusterQueue webhook accepts only the three planner names. It allows an unchanged value on update, so an old object stays valid ([`pkg/webhooks/clusterqueue_webhook.go:405`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/clusterqueue_webhook.go#L405)).[^pkg-webhooks-clusterqueue_webhook.go]
+- A change of the annotation counts as a spec change only when the deep gate is on ([`pkg/controller/core/helpers.go:36`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/helpers.go#L36)).[^pkg-controller-core-helpers.go]
 - ClusterQueues with different planners can share one cluster and one scheduling cycle.[^pr-19877]
 
 Before [PR #19877](https://github.com/kubernetes-sigs/kueue/pull/19877), the gates alone selected the mode for the whole cluster ([PR #16347](https://github.com/kubernetes-sigs/kueue/pull/16347)).[^pr-16347]
@@ -207,15 +214,15 @@ PR #19877 replaced it with the current annotation and three planners, so a Clust
 
 ### Interfaces
 
-The interfaces are in [`pkg/cache/scheduler/simulator/interface.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/interface.go).[^pkg-cache-scheduler-simulator-interface.go]
+The interfaces are in [`pkg/cache/scheduler/simulator/interface.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/interface.go).[^pkg-cache-scheduler-simulator-interface.go]
 
 | Interface | Line | Methods |
 | :--- | :--- | :--- |
-| `Factory` | [61](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/interface.go#L61) | `NewSimulator(ctx, nodes, pods *podtracker.Tracker, options...)` |
-| `SchedulerSimulator` | [67](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/interface.go#L67) | `FindFeasibleNodes`, `Simulate`, `PreemptWorkload`, `PreemptPods`, `ScheduleWorkload`, `AddPodGroup`, `RemovePodGroup`, `AddCompositePodGroup`, `RemoveCompositePodGroup` |
-| `NodeFeasibilityEvaluator` | [102](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/interface.go#L102) | `FindFeasibleNodes(ctx, candidates, requirements, stats)` |
+| `Factory` | [61](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/interface.go#L61) | `NewSimulator(ctx, nodes, pods *podtracker.Tracker, options...)` |
+| `SchedulerSimulator` | [67](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/interface.go#L67) | `FindFeasibleNodes`, `Simulate`, `PreemptWorkload`, `PreemptPods`, `ScheduleWorkload`, `AddPodGroup`, `RemovePodGroup`, `AddCompositePodGroup`, `RemoveCompositePodGroup` |
+| `NodeFeasibilityEvaluator` | [102](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/interface.go#L102) | `FindFeasibleNodes(ctx, candidates, requirements, stats)` |
 
-Two types implement `NodeFeasibilityEvaluator`: `wasSimulator` and `nativeNodeEvaluator` ([`pkg/cache/scheduler/native_node_evaluator.go:33`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/native_node_evaluator.go#L33)).[^pkg-cache-scheduler-native_node_evaluator.go]
+Two types implement `NodeFeasibilityEvaluator`: `wasSimulator` and `nativeNodeEvaluator` ([`pkg/cache/scheduler/native_node_evaluator.go:33`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/native_node_evaluator.go#L33)).[^pkg-cache-scheduler-native_node_evaluator.go]
 The native evaluator skips nodes that are not schedulable and ready. Then it checks taints, the node selector and node affinity in Kueue code.
 The TAS code calls `FindFeasibleNodes` on the evaluator that the planner gives it.
 See [topology-aware-scheduling](topology-aware-scheduling.md) for the TAS algorithm.
@@ -225,17 +232,18 @@ The 0.19 plan gave the reason: if the integration fails, the project can delete 
 
 ### Start-up and the build tag
 
-When `SchedulerLibraryIntegration` is on, the manager calls `was.NewWASSimulatorFactory` and gives the factory to the scheduler cache ([`cmd/kueue/app/server.go:270`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L270)).[^cmd-kueue-app-server.go]
+When `SchedulerLibraryIntegration` is on, the manager calls `was.NewWASSimulatorFactory` and gives the factory to the scheduler cache ([`cmd/kueue/app/server.go:270`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueue/app/server.go#L270)).[^cmd-kueue-app-server.go]
 If the factory fails, the manager does not start.
 
 The files that import the scheduler-library have the build constraint `//go:build !exclude_scheduler_library`.[^pkg-cache-scheduler-was-simulator_factory.go]
 With the tag `exclude_scheduler_library`, the stub `NewWASSimulatorFactory` returns an error that tells the operator to disable the gate.[^pkg-cache-scheduler-was-scheduler_simulator_stub.go]
 The stub is not a fallback simulator: with the tag, the gate cannot be on.
-No Makefile target at this commit sets the tag. Tests use it to check that the code builds without the library.
+No Makefile target at this commit sets the tag.
+The WAS unit and integration test files have the constraint `!exclude_scheduler_library`, so a build with the tag skips them.[^pkg-cache-scheduler-was-simulator_factory.go]
 
 ### Scheduler profiles
 
-`newWASSchedulerConfig` builds two kube-scheduler profiles on the same simulator ([`pkg/cache/scheduler/was/simulator_factory.go:102`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/simulator_factory.go#L102)):[^pkg-cache-scheduler-was-simulator_factory.go]
+`newWASSchedulerConfig` builds two kube-scheduler profiles on the same simulator ([`pkg/cache/scheduler/was/simulator_factory.go:102`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/simulator_factory.go#L102)):[^pkg-cache-scheduler-was-simulator_factory.go]
 
 | Profile | Used by | Plugins |
 | :--- | :--- | :--- |
@@ -254,10 +262,10 @@ The plugins read the cluster only from the snapshot.[^pkg-cache-scheduler-was-si
 ### Cluster state: the Pod tracker and virtual Pods
 
 The scheduler cache keeps the Pods in a `podtracker.Tracker`.
-The tracker indexes Pods by namespace and name, and by the `kueue.x-k8s.io/workload` annotation ([`pkg/cache/scheduler/podtracker/pod_tracker.go:39`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/podtracker/pod_tracker.go#L39)).[^pkg-cache-scheduler-podtracker-pod_tracker.go]
-The TAS `PodUsageReconciler` calls `Cache.TrackPod` for a Pod that has a node and is not terminated, and `Cache.UntrackPod` for other Pods ([`pkg/controller/tas/pod_usage_controller.go:142`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/pod_usage_controller.go#L142)).[^pkg-controller-tas-pod_usage_controller.go]
+The tracker indexes Pods by namespace and name, and by the `kueue.x-k8s.io/workload` annotation ([`pkg/cache/scheduler/podtracker/pod_tracker.go:39`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/podtracker/pod_tracker.go#L39)).[^pkg-cache-scheduler-podtracker-pod_tracker.go]
+The TAS `PodUsageReconciler` calls `Cache.TrackPod` for a Pod that has a node and is not terminated, and `Cache.UntrackPod` for other Pods ([`pkg/controller/tas/pod_usage_controller.go:143`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/pod_usage_controller.go#L143)).[^pkg-controller-tas-pod_usage_controller.go]
 If `UntrackPod` frees a node, the reconciler records the node, and a batch drainer later requeues inadmissible Workloads.
-`Cache.TrackPod` logs at V(3) when a Pod has no Workload annotation, because the simulation cannot map that Pod to a Workload for preemption ([`pkg/cache/scheduler/cache.go:279`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go#L279)).[^pkg-cache-scheduler-cache.go]
+`Cache.TrackPod` logs at V(3) when a Pod has no Workload annotation, because the simulation cannot map that Pod to a Workload for preemption ([`pkg/cache/scheduler/cache.go:279`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/cache.go#L279)).[^pkg-cache-scheduler-cache.go]
 The tracker moved out of the `was` package in [PR #17809](https://github.com/kubernetes-sigs/kueue/pull/17809).[^pr-17809]
 
 The Workload annotation makes the mapping from a Workload to its Pods possible.
@@ -265,17 +273,17 @@ The Workload annotation makes the mapping from a Workload to its Pods possible.
 Since [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412), Kueue adds it to the Pod template of every job.[^pr-15412]
 See [job-framework-interface](job-framework-interface.md).
 
-At each scheduling cycle, `Cache.setupTAS` makes the snapshot evaluators ([`pkg/cache/scheduler/snapshot.go:465`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go#L465)):[^pkg-cache-scheduler-snapshot.go]
+At each scheduling cycle, `Cache.setupTAS` makes the snapshot evaluators ([`pkg/cache/scheduler/snapshot.go:479`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L479)):[^pkg-cache-scheduler-snapshot.go]
 
 1. It always sets `NativeNodeEvaluator`.
-2. If `SchedulerLibraryIntegration` is on, it calls `Factory.NewSimulator` with all nodes, the Pod tracker and the assumed Workloads.
-3. If `KueueDRADeviceFeasibility` is on, it wraps both evaluators with the DRA checker. See [dra](dra.md).
+2. For each planner that an active, TAS-using ClusterQueue selects, it calls `Factory.NewSimulator` with all nodes, the Pod tracker and the assumed Workloads. See "One simulator for each integration" below.
+3. If `KueueDRADeviceFeasibility` is on, it wraps the native evaluator and each simulator that exists with the DRA checker. See [dra](dra.md).
 
-`wasSimulatorFactory.NewSimulator` clones the tracker ([`pkg/cache/scheduler/was/simulator_factory.go:140`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/simulator_factory.go#L140)).[^pkg-cache-scheduler-was-simulator_factory.go]
+`wasSimulatorFactory.NewSimulator` clones the tracker ([`pkg/cache/scheduler/was/simulator_factory.go:140`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/simulator_factory.go#L140)).[^pkg-cache-scheduler-was-simulator_factory.go]
 For each assumed Workload, it makes virtual Pods from the TAS `TopologyAssignment`.
 If there are virtual Pods, they replace the real Pods of that Workload in the clone.
 Thus the simulator sees the capacity of a Workload that holds quota but has no running Pods yet.
-`VirtualPodsForWorkload` makes Pods only for PodSets whose lowest topology level is the hostname ([`pkg/cache/scheduler/was/virtual_pods.go:117`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_pods.go#L117)).[^pkg-cache-scheduler-was-virtual_pods.go]
+`VirtualPodsForWorkload` makes Pods only for PodSets whose lowest topology level is the hostname ([`pkg/cache/scheduler/was/virtual_pods.go:117`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_pods.go#L117)).[^pkg-cache-scheduler-was-virtual_pods.go]
 Virtual Pods came in [PR #15720](https://github.com/kubernetes-sigs/kueue/pull/15720).[^pr-15720]
 The factory keeps them per Workload UID and `resourceVersion`, so it does not make them again in each cycle ([PR #18514](https://github.com/kubernetes-sigs/kueue/pull/18514)).[^pr-18514]
 
@@ -286,13 +294,13 @@ Before [PR #15436](https://github.com/kubernetes-sigs/kueue/pull/15436), that qu
 
 ### Simulator methods
 
-- `FindFeasibleNodes` makes a dummy Pod from `PodRequirements.PodTemplate` and calls the library `CanSchedulePod` on the candidate nodes. It writes the count of rejected nodes to `NodeExclusionStats.SchedulerLibraryNoFit` ([`pkg/cache/scheduler/was/scheduler_simulator.go:97`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator.go#L97)).
-- `Simulate(fn)` runs `fn` in a library transaction and always reverts it ([line 186](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator.go#L186)).
-- `PreemptWorkload` removes the tracked Pods of one Workload and returns a revert function ([line 154](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator.go#L154)). Pods without the Workload annotation stay, so the simulation can be stricter than the real cluster.
+- `FindFeasibleNodes` makes a dummy Pod from `PodRequirements.PodTemplate` and calls the library `CanSchedulePod` on the candidate nodes. It writes the count of rejected nodes to `NodeExclusionStats.SchedulerLibraryNoFit` ([`pkg/cache/scheduler/was/scheduler_simulator.go:97`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go#L97)).
+- `Simulate(fn)` runs `fn` in a library transaction and always reverts it ([line 186](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go#L186)).
+- `PreemptWorkload` removes the tracked Pods of one Workload and returns a revert function ([line 154](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go#L154)). Pods without the Workload annotation stay, so the simulation can be stricter than the real cluster.
 - `PreemptPods` removes single Pods by key and UID, for the TAS residual-Pod checks.
-- `ScheduleWorkload` calls the library `ScheduleWorkload` with `DryRun: true` and returns a placement for each Pod ([line 193](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator.go#L193)). A Pod that the library does not report gets the reason `skipped`.[^pkg-cache-scheduler-was-scheduler_simulator.go]
+- `ScheduleWorkload` calls the library `ScheduleWorkload` with `DryRun: true` and returns a placement for each Pod ([line 193](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go#L193)). A Pod that the library does not report gets the reason `skipped`.[^pkg-cache-scheduler-was-scheduler_simulator.go]
 
-`Snapshot.SimulatePodRemoval` calls `PreemptWorkload` for the preemption targets when the native planner recalculates TAS after preemption ([`pkg/cache/scheduler/snapshot.go:635`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go#L635)).[^pkg-cache-scheduler-snapshot.go]
+`Snapshot.SimulatePodRemoval` calls `PreemptWorkload` for the preemption targets when the native planner recalculates TAS after preemption ([`pkg/cache/scheduler/snapshot.go:683`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L683)).[^pkg-cache-scheduler-snapshot.go]
 
 ### One simulator for each integration (pr-20692)
 
@@ -301,25 +309,29 @@ Before, one `SchedulingSimulator` served both planners. PR #19154 made it possib
 `Cache.setupTAS` calls `needsSimulator` for each planner. It makes a simulator only when an active, TAS-using ClusterQueue selects that planner. Thus a cluster with only one planner builds one simulator.[^pkg-cache-scheduler-snapshot.go-simulators-a3b8]
 With `KueueDRADeviceFeasibility`, the DRA checker wraps each simulator that exists.
 `Snapshot.SimulatorFor(cq)` returns the simulator for the planner of the ClusterQueue, or `nil` for the native planner. The WAS planner always uses `DeepSimulator`.[^pkg-cache-scheduler-snapshot.go-simulatorfor-a3b8]
-The reason for the split is the handling of "committed victims" in the deep integration: the WAS API needs these victims removed from its `ClusterSnapshot` before `ScheduleWorkload`, but the shallow integration must see them as native Kueue does. That victim handling is a proposal of PR #20666 and PR #18828; it is not on main.[^pr-20692]
+The reason for the split is the handling of "committed victims" in the deep integration: the WAS API needs these victims removed from its `ClusterSnapshot` before `ScheduleWorkload`, but the shallow integration must see them as native Kueue does. [PR #17677](https://github.com/kubernetes-sigs/kueue/pull/17677) added the simulator option `WithCommittedPreemptionVictims`.[^pr-17677]
+With this option, `ScheduleWorkload` gives the victims to the library as `CommittedVictims` and removes them from the potential victims.[^pkg-cache-scheduler-was-committed-a3b8]
+At this commit, only tests use the option. The WAS planner does not give committed victims to the simulator.[^pkg-scheduler-assignment-was-was_planner.go]
+PR #20666 and PR #18828 propose to use the option in the planner.[^pr-20692]
 
 ## Shallow integration
 
 With `SchedulerLibraryIntegration` on and the deep gate off, every ClusterQueue uses `KubeSchedulerShallowIntegration`.
 The native planner runs as usual, but the scheduler-library answers the question "can this Pod run on this node?".[^pkg-scheduler-assignment-native-native.go]
-Kueue also stops its own node readiness and `spec.unschedulable` filters in the TAS node cache, and the `NodeUnschedulable` plugin does that check ([PR #14203](https://github.com/kubernetes-sigs/kueue/pull/14203)).[^pr-14203]
+With `SchedulerLibraryIntegration` on, the TAS node cache keeps nodes that are not Ready or have `spec.unschedulable`.
+The TAS snapshot still skips these nodes, unless the lowest topology level is the hostname. For a hostname level, the node evaluator of the planner does the check: the simulator plugins, such as `NodeUnschedulable`, or the native evaluator ([PR #14203](https://github.com/kubernetes-sigs/kueue/pull/14203)).[^pr-14203][^pkg-cache-scheduler-tas_nodes_cache.go-a3b8]
 The first draft of this integration was [PR #12256](https://github.com/kubernetes-sigs/kueue/pull/12256). It was closed and replaced by smaller PRs.[^pr-12256]
 
 ## Deep integration
 
-With the deep gate on and the planner `KubeSchedulerDeepIntegration`, `wasPlanner.Plan` gives the placement to the scheduler-library ([`pkg/scheduler/assignment/was/was_planner.go:60`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/was/was_planner.go#L60)):[^pkg-scheduler-assignment-was-was_planner.go]
+With the deep gate on and the planner `KubeSchedulerDeepIntegration`, `wasPlanner.Plan` gives the placement to the scheduler-library ([`pkg/scheduler/assignment/was/was_planner.go:59`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/was/was_planner.go#L59)):[^pkg-scheduler-assignment-was-was_planner.go]
 
 1. If the initial assignment is `NoFit`, it returns the assignment without a change.
-2. It builds the virtual PodGroup tree with `was.BuildVirtualPodGroups` ([`pkg/cache/scheduler/was/virtual_podgroups.go:146`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_podgroups.go#L146)). Leaves are `scheduling.k8s.io/v1beta1` PodGroups with a gang `minCount`. Inner nodes are `scheduling.k8s.io/v1alpha3` CompositePodGroups. The tree follows the TAS required and slice topology of the PodSets.[^pkg-cache-scheduler-was-virtual_podgroups.go]
+2. It builds the virtual PodGroup tree with `was.BuildVirtualPodGroups` ([`pkg/cache/scheduler/was/virtual_podgroups.go:146`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_podgroups.go#L146)). Leaves are `scheduling.k8s.io/v1beta1` PodGroups with a gang `minCount`. Inner nodes are `scheduling.k8s.io/v1alpha3` CompositePodGroups. The tree follows the TAS required and slice topology of the PodSets.[^pkg-cache-scheduler-was-virtual_podgroups.go]
 3. It builds candidate virtual Pods for the assignment. Each Pod points to its leaf PodGroup.
 4. It adds the groups to the simulator, and removes them when `Plan` returns.
-5. If the mode is `Fit`, it calls `ScheduleWorkload`. If some Pods do not fit and the result has no errors, it lowers those PodSets to `Preempt`.
-6. If the mode is `Preempt`, it walks the Kueue preemption strategies. For each strategy, it calls `ScheduleWorkload` with the strategy candidates as potential victims and the strategy as the preemption filter. The first strategy that places all Pods with targets wins.
+5. If the mode is `Fit`, it calls `ScheduleWorkload`. If some Pods do not fit and the result has no errors, it lowers those PodSets to `Preempt`. It does not do this when the Workload has unhealthy nodes.
+6. If the mode is `Preempt` and the Workload has no unhealthy nodes, it walks the Kueue preemption strategies. For each strategy, it calls `ScheduleWorkload` with the strategy candidates as potential victims and the strategy as the preemption filter. The first strategy that places all Pods with targets wins.
 7. If no strategy works, it simulates on the empty cluster. If the Workload fits there, Kueue reserves the TAS capacity while the Workload waits for quota.
 8. If a Pod still fails, the PodSet and the assignment become `NoFit` with the `QuotaReserved` reason `SchedulingSimulationFailed`.[^apis-kueue-v1beta2-workload_types.go]
 9. Otherwise, the per-node Pod counts become the `TopologyAssignment` of each PodSet.
@@ -328,17 +340,17 @@ The virtual PodGroups exist only in the simulator. Kueue does not create PodGrou
 The hierarchy came in [PR #17605](https://github.com/kubernetes-sigs/kueue/pull/17605). See [gang-scheduling](gang-scheduling.md) for the difference from Kueue gang semantics.[^pr-17605]
 The first planner draft ([PR #16483](https://github.com/kubernetes-sigs/kueue/pull/16483)) rejected all preemption.[^pr-16483]
 PRs [#17679](https://github.com/kubernetes-sigs/kueue/pull/17679), [#17680](https://github.com/kubernetes-sigs/kueue/pull/17680) and [#17681](https://github.com/kubernetes-sigs/kueue/pull/17681) added preemption for missing topology capacity and for missing quota.[^pr-17679][^pr-17680][^pr-17681]
-The simulator maps library victims back to Workload keys through the Pod tracker ([`pkg/cache/scheduler/was/preemptions.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/preemptions.go)).[^pkg-cache-scheduler-was-preemptions.go]
+The simulator maps library victims back to Workload keys through the Pod tracker ([`pkg/cache/scheduler/was/preemptions.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/preemptions.go)).[^pkg-cache-scheduler-was-preemptions.go]
 
 Limits of the deep planner at this commit:
 
-- A preferred topology request returns `ErrUnsupportableWorkload` with the reason `PreferredTopologyNotSupported`. A tree deeper than 4 returns `HierarchyDepthExceeded`.[^pkg-cache-scheduler-was-virtual_podgroups.go] The job then stays suspended without a Warning event ([issue #17427](https://github.com/kubernetes-sigs/kueue/issues/17427), open).[^issue-17427]
+- A preferred topology request returns `ErrUnsupportableWorkload` with the reason `PreferredTopologyNotSupported`. A tree deeper than 4 returns `HierarchyDepthExceeded`.[^pkg-cache-scheduler-was-virtual_podgroups.go] The job then stays suspended without a Warning event ([issue #17427](https://github.com/kubernetes-sigs/kueue/issues/17427)).[^issue-17427]
 - Workloads with DRA devices are rejected (see above).
-- Open bugs: a scheduler panic when the library places a Pod on a node outside the TAS topology ([issue #20265](https://github.com/kubernetes-sigs/kueue/issues/20265)), wrong Pod mapping for Concurrent Admission Variants ([issue #18192](https://github.com/kubernetes-sigs/kueue/issues/18192)), and no preemption of quota-reserving Workloads without Pods ([issue #18962](https://github.com/kubernetes-sigs/kueue/issues/18962)).[^issue-20265][^issue-18192][^issue-18962]
+- Known bugs on main: a scheduler panic when the library places a Pod on a node outside the TAS topology ([issue #20265](https://github.com/kubernetes-sigs/kueue/issues/20265)), wrong Pod mapping for Concurrent Admission Variants ([issue #18192](https://github.com/kubernetes-sigs/kueue/issues/18192)), and no preemption of quota-reserving Workloads without Pods ([issue #18962](https://github.com/kubernetes-sigs/kueue/issues/18962)).[^issue-20265][^issue-18192][^issue-18962]
 
 ### The node-outside-topology panic (issue-20265)
 
-`TASFlavorSnapshot.BuildTopologyAssignmentsForPodSet` maps each node of the library placement to a leaf with `s.nodeToDomain`. On main it does not check that the node is in the map. A node that the TAS snapshot excluded thus gives a missing leaf, and the `kueue-controller-manager` process exits[^pkg-cache-scheduler-tas_flavor_snapshot.go-build-a3b8][^issue-20265]. The release-0.21 branch has a guard ([PR #20967](https://github.com/kubernetes-sigs/kueue/pull/20967), a cherry-pick of the guard part of PR #20798). On that branch, such a placement fails the assignment. The planner records `NoFit` with `SchedulingSimulationFailed` for each failed PodSet and sets no preemption targets. The failure message lists at most three sorted node names, then a count[^pr-20967]. PR #20798 proposes the same guard for main.
+`TASFlavorSnapshot.BuildTopologyAssignmentsForPodSet` maps each node of the library placement to a leaf with `s.nodeToDomain`. On main it does not check that the node is in the map. A node that the TAS snapshot excluded thus gives a missing leaf, and the `kueue-controller-manager` process exits[^pkg-cache-scheduler-tas_flavor_snapshot.go-build-a3b8][^issue-20265]. Release-only: the release-0.21 branch has a guard ([PR #20967](https://github.com/kubernetes-sigs/kueue/pull/20967), a cherry-pick of the guard part of PR #20798). On that branch, such a placement fails the assignment. The planner records `NoFit` with `SchedulingSimulationFailed` for each failed PodSet and sets no preemption targets. The failure message lists at most three sorted node names, then a count[^pr-20967]. PR #20798 proposes the same guard for main.
 
 ### Known limitation: a long `podSetGroupName` panics the deep planner (issue-21121)
 
@@ -349,7 +361,7 @@ Limits of the deep planner at this commit:
 `recordSimulationFailures` builds one `Status` with the `SchedulingSimulationFailed` reason for each failed PodSet. It then calls `Assignment.ResolvePodSetFailures` one time with the map[^pkg-scheduler-assignment-was-was_planner.go-a3b8]. That method goes through the PodSets one time, demotes each failed PodSet and the representative mode to `NoFit`, and stops when no failure is left. It updates the flavor attempts of the assigned flavors only when `UnadmittedWorkloadsObservability` is on[^pkg-scheduler-flavorassigner-assignment.go-a3b8]. [PR #17481](https://github.com/kubernetes-sigs/kueue/pull/17481) made this change (fixes issue #17347). It replaced repeated `PodSetAssignmentByName` lookups and does not change behaviour[^pr-17481].
 
 The deep integration has no merged KEP at this commit.
-The design is in the open PR [#17402](https://github.com/kubernetes-sigs/kueue/pull/17402) (KEP-13151), for issue [#13151](https://github.com/kubernetes-sigs/kueue/issues/13151).[^pr-17402][^issue-13151]
+The design is in PR [#17402](https://github.com/kubernetes-sigs/kueue/pull/17402) (KEP-13151), for issue [#13151](https://github.com/kubernetes-sigs/kueue/issues/13151).[^pr-17402][^issue-13151]
 Treat it as a design proposal, not as shipped behaviour.
 
 ## WAS in kube-scheduler and Kueue jobs
@@ -380,34 +392,34 @@ See [testing-e2e](testing-e2e.md).
 - [feature-gates](feature-gates.md)
 - [glossary](glossary.md)
 
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
-[^apis-kueue-v1beta2-constants.go]: [`apis/kueue/v1beta2/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/constants.go)
-[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go)
-[^pkg-cache-scheduler-simulator-interface.go]: [`pkg/cache/scheduler/simulator/interface.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/interface.go)
-[^pkg-cache-scheduler-simulator-types.go]: [`pkg/cache/scheduler/simulator/types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/simulator/types.go)
-[^pkg-cache-scheduler-was-simulator_factory.go]: [`pkg/cache/scheduler/was/simulator_factory.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/simulator_factory.go)
-[^pkg-cache-scheduler-was-scheduler_simulator.go]: [`pkg/cache/scheduler/was/scheduler_simulator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator.go)
-[^pkg-cache-scheduler-was-scheduler_simulator_stub.go]: [`pkg/cache/scheduler/was/scheduler_simulator_stub.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/scheduler_simulator_stub.go)
-[^pkg-cache-scheduler-was-virtual_pods.go]: [`pkg/cache/scheduler/was/virtual_pods.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_pods.go)
-[^pkg-cache-scheduler-was-virtual_podgroups.go]: [`pkg/cache/scheduler/was/virtual_podgroups.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/virtual_podgroups.go)
-[^pkg-cache-scheduler-was-preemptions.go]: [`pkg/cache/scheduler/was/preemptions.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/was/preemptions.go)
-[^pkg-cache-scheduler-podtracker-pod_tracker.go]: [`pkg/cache/scheduler/podtracker/pod_tracker.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/podtracker/pod_tracker.go)
-[^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go)
-[^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go)
-[^pkg-cache-scheduler-clusterqueue.go]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/clusterqueue.go)
-[^pkg-cache-scheduler-native_node_evaluator.go]: [`pkg/cache/scheduler/native_node_evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/native_node_evaluator.go)
-[^pkg-controller-tas-pod_usage_controller.go]: [`pkg/controller/tas/pod_usage_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/tas/pod_usage_controller.go)
-[^pkg-controller-core-helpers.go]: [`pkg/controller/core/helpers.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/helpers.go)
-[^pkg-webhooks-clusterqueue_webhook.go]: [`pkg/webhooks/clusterqueue_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/clusterqueue_webhook.go)
-[^pkg-scheduler-assignment-planner.go]: [`pkg/scheduler/assignment/planner.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/planner.go)
-[^pkg-scheduler-assignment-plannerfactory-planner_factory.go]: [`pkg/scheduler/assignment/plannerfactory/planner_factory.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/plannerfactory/planner_factory.go)
-[^pkg-scheduler-assignment-native-native.go]: [`pkg/scheduler/assignment/native/native.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/native/native.go)
-[^pkg-scheduler-assignment-was-was_planner.go]: [`pkg/scheduler/assignment/was/was_planner.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/assignment/was/was_planner.go)
-[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
-[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go)
-[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod)
-[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk)
-[^test-e2e-singlecluster-wasapi-job_test.go]: [`test/e2e/singlecluster/wasapi/job_test.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/e2e/singlecluster/wasapi/job_test.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go)
+[^apis-kueue-v1beta2-constants.go]: [`apis/kueue/v1beta2/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/constants.go)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueue/app/server.go)
+[^pkg-cache-scheduler-simulator-interface.go]: [`pkg/cache/scheduler/simulator/interface.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/interface.go)
+[^pkg-cache-scheduler-simulator-types.go]: [`pkg/cache/scheduler/simulator/types.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/simulator/types.go)
+[^pkg-cache-scheduler-was-simulator_factory.go]: [`pkg/cache/scheduler/was/simulator_factory.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/simulator_factory.go)
+[^pkg-cache-scheduler-was-scheduler_simulator.go]: [`pkg/cache/scheduler/was/scheduler_simulator.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go)
+[^pkg-cache-scheduler-was-scheduler_simulator_stub.go]: [`pkg/cache/scheduler/was/scheduler_simulator_stub.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator_stub.go)
+[^pkg-cache-scheduler-was-virtual_pods.go]: [`pkg/cache/scheduler/was/virtual_pods.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_pods.go)
+[^pkg-cache-scheduler-was-virtual_podgroups.go]: [`pkg/cache/scheduler/was/virtual_podgroups.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_podgroups.go)
+[^pkg-cache-scheduler-was-preemptions.go]: [`pkg/cache/scheduler/was/preemptions.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/preemptions.go)
+[^pkg-cache-scheduler-podtracker-pod_tracker.go]: [`pkg/cache/scheduler/podtracker/pod_tracker.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/podtracker/pod_tracker.go)
+[^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/cache.go)
+[^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go)
+[^pkg-cache-scheduler-clusterqueue.go]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/clusterqueue.go)
+[^pkg-cache-scheduler-native_node_evaluator.go]: [`pkg/cache/scheduler/native_node_evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/native_node_evaluator.go)
+[^pkg-controller-tas-pod_usage_controller.go]: [`pkg/controller/tas/pod_usage_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/pod_usage_controller.go)
+[^pkg-controller-core-helpers.go]: [`pkg/controller/core/helpers.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/helpers.go)
+[^pkg-webhooks-clusterqueue_webhook.go]: [`pkg/webhooks/clusterqueue_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/clusterqueue_webhook.go)
+[^pkg-scheduler-assignment-planner.go]: [`pkg/scheduler/assignment/planner.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/planner.go)
+[^pkg-scheduler-assignment-plannerfactory-planner_factory.go]: [`pkg/scheduler/assignment/plannerfactory/planner_factory.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/plannerfactory/planner_factory.go)
+[^pkg-scheduler-assignment-native-native.go]: [`pkg/scheduler/assignment/native/native.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/native/native.go)
+[^pkg-scheduler-assignment-was-was_planner.go]: [`pkg/scheduler/assignment/was/was_planner.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/was/was_planner.go)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go)
+[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/workload_types.go)
+[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/go.mod)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk)
+[^test-e2e-singlecluster-wasapi-job_test.go]: [`test/e2e/singlecluster/wasapi/job_test.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/singlecluster/wasapi/job_test.go)
 [^issue-8871]: [Issue #8871](https://github.com/kubernetes-sigs/kueue/issues/8871), see [the 0.19 plan](https://github.com/kubernetes-sigs/kueue/issues/8871#issuecomment-4977824777)
 [^issue-13151]: [Issue #13151](https://github.com/kubernetes-sigs/kueue/issues/13151)
 [^issue-17427]: [Issue #17427](https://github.com/kubernetes-sigs/kueue/issues/17427)
@@ -424,7 +436,7 @@ See [testing-e2e](testing-e2e.md).
 [^pr-16347]: [PR #16347](https://github.com/kubernetes-sigs/kueue/pull/16347)
 [^pr-16362]: [PR #16362](https://github.com/kubernetes-sigs/kueue/pull/16362)
 [^pr-16483]: [PR #16483](https://github.com/kubernetes-sigs/kueue/pull/16483)
-[^pr-17402]: [PR #17402](https://github.com/kubernetes-sigs/kueue/pull/17402) (open)
+[^pr-17402]: [PR #17402](https://github.com/kubernetes-sigs/kueue/pull/17402)
 [^pr-17605]: [PR #17605](https://github.com/kubernetes-sigs/kueue/pull/17605)
 [^pr-17679]: [PR #17679](https://github.com/kubernetes-sigs/kueue/pull/17679)
 [^pr-17680]: [PR #17680](https://github.com/kubernetes-sigs/kueue/pull/17680)
@@ -444,3 +456,6 @@ See [testing-e2e](testing-e2e.md).
 [^pr-20692]: [PR #20692](https://github.com/kubernetes-sigs/kueue/pull/20692)
 [^pkg-cache-scheduler-snapshot.go-simulators-a3b8]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L478-L550)
 [^pkg-cache-scheduler-snapshot.go-simulatorfor-a3b8]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L667-L679)
+[^pr-17677]: [PR #17677](https://github.com/kubernetes-sigs/kueue/pull/17677)
+[^pkg-cache-scheduler-was-committed-a3b8]: [`pkg/cache/scheduler/was/scheduler_simulator.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go#L212-L224)
+[^pkg-cache-scheduler-tas_nodes_cache.go-a3b8]: [`pkg/cache/scheduler/tas_nodes_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_nodes_cache.go#L57-L77)
