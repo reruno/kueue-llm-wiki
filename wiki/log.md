@@ -4,6 +4,19 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of build-system against kueue@a3b839e52
+
+Audit of build-system against kueue@a3b839e52: 74 claims checked, 8 fixed.
+
+- [build-system](build-system.md): `RELEASE_VERSION` is `v0.21.1` on main, not `v0.21.0`.
+- [build-system](build-system.md): the golangci-lint pin is v2.16.0, not v2.15.0. The source is now `hack/tools/go.mod`.
+- [build-system](build-system.md): the ginkgo pin is v2.36.0, not v2.35.0.
+- [build-system](build-system.md): the hugo pin is v0.172.0, not v0.171.1.
+- [build-system](build-system.md): the helm pin is v4.3.3, not v4.3.2.
+- [build-system](build-system.md): `install.py` checks the SHA256 against the upstream checksum file. `data.json` names that file. It does not hold the SHA256 values.
+- [build-system](build-system.md): `helm-chart-push` pushes to `HELM_CHART_REPO`. Its default is the staging registry with `/charts`, and `IMAGE_REGISTRY` does not change it.
+- [build-system](build-system.md): the `Makefile` and `verify.mk` line ranges had moved. All code links now point to `a3b839e52`.
+
 ### Audit of provisioning-request against kueue@a3b839e52
 
 Audit of provisioning-request against kueue@a3b839e52: 62 claims checked, 3 fixed.

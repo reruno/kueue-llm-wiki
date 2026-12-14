@@ -5,45 +5,50 @@ description: "The Kueue make targets for build, code generation, lint, verify, t
 tags: [developer-workflow]
 sources:
   - id: Makefile
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile
   - id: hack-make-deps.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/deps.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/deps.mk
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk
   - id: hack-make-verify.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/verify.mk
   - id: hack-tools-installer-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools-installer/README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools-installer/README.md
   - id: hack-processing-plan.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/processing-plan.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/processing-plan.yaml
   - id: pr-14127
     resource: https://github.com/kubernetes-sigs/kueue/pull/14127
   - id: pr-18137
     resource: https://github.com/kubernetes-sigs/kueue/pull/18137
   - id: pr-18066
     resource: https://github.com/kubernetes-sigs/kueue/pull/18066
-  - id: pr-17694
-    resource: https://github.com/kubernetes-sigs/kueue/pull/17694
+  - id: hack-tools-go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod#L24-L49
+  - id: hack-tools-installer-data.json
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools-installer/data.json
+  - id: hack-helm-chart-package.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/helm-chart-package.sh#L25-L27
   - id: Makefile-include
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L147-L156
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L150-L159
   - id: Makefile-help
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L130-L145
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L133-L148
   - id: Makefile-vars
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L24-L125
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L24-L128
   - id: Makefile-dev
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L128-L382
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L130-L384
   - id: Makefile-gen
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L161-L227
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L161-L242
   - id: Makefile-img
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L244-L323
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L244-L339
   - id: Makefile-rel
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L385-L483
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L386-L486
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:14:00Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Build system
 
-Kueue builds, generates, tests and releases through GNU Make. This page lists the targets that a developer uses and the files that they write. All line references are at commit `272f3f31d`.
+Kueue builds, generates, tests and releases through GNU Make. This page lists the targets that a developer uses and the files that they write. All line references are at commit `a3b839e52`.
 
 ## The Makefile and its fragments
 
@@ -71,7 +76,7 @@ The top-level `Makefile` defines the build, generation, image, deployment and re
 | `GIT_TAG` | `git describe --tags --dirty --always` | Image tag and version string. |
 | `BIN_DIR`, `ARTIFACTS`, `RELEASE_ARTIFACTS` | `bin/`, `artifacts/`, `release-artifacts/` | Tools go to `bin/`. Test reports and coverage go to `$(ARTIFACTS)`. |
 | `LD_FLAGS` | `-X sigs.k8s.io/kueue/pkg/version.{GitVersion,GitCommit,BuildDate}` | Each Go binary reports the build version. |
-| `RELEASE_VERSION`, `RELEASE_BRANCH` | `v0.21.0`, `main` on `main` | Edit both before `make prepare-release-branch`. `APP_VERSION` is `RELEASE_VERSION` without the `v`. |
+| `RELEASE_VERSION`, `RELEASE_BRANCH` | `v0.21.1`, `main` on `main` | Edit both before `make prepare-release-branch`. `APP_VERSION` is `RELEASE_VERSION` without the `v`. |
 
 Sources: the variables are at the top of the `Makefile`[^Makefile-vars].
 
@@ -90,7 +95,7 @@ Sources: the variables are at the top of the `Makefile`[^Makefile-vars].
 | `make prometheus` | Applies `config/prometheus` (the `ServiceMonitor`). |
 | `make site-server` | Runs the Hugo documentation site locally from `site/`. |
 
-Sources: `Makefile` lines 128–380[^Makefile-dev].
+Sources: `Makefile` lines 130–384[^Makefile-dev].
 
 ## Generated code and manifests
 
@@ -111,7 +116,7 @@ Most generated files are checked in. `make verify` fails when one of them is out
 | `make generate` | — | All of the above except `manifests` and `update-helm`: `generate-mocks generate-apiref generate-code generate-kueuectl-docs generate-helm-docs generate-metrics-tables generate-featuregates`. |
 | `make toc-update` | `mdtoc` | The tables of contents in KEP READMEs. |
 
-Sources: `Makefile` lines 161–227 and 609–636[^Makefile-gen].
+Sources: `Makefile` lines 161–242 and 615–639[^Makefile-gen].
 
 After an API change, run `make generate manifests update-helm`, in this order or together. A CRD change that skips `update-helm` leaves the Helm chart behind the kustomize manifests.
 
@@ -125,22 +130,22 @@ Tools are installed into `bin/` on demand. Each tool target is a prerequisite of
 
 `hack/make/deps.mk` reads most tool versions from `hack/tools/go.mod` with `hack/tools-installer/module_version.py`. It reads the operator versions for e2e (JobSet, Kubeflow, KubeRay, AppWrapper, LWS, Spark operator, cert-manager, ...) from the main `go.mod`[^hack-make-deps.mk]. A Dependabot bump of `go.mod` therefore also changes the operator version that e2e installs.
 
-| Tool | Pin at `272f3f31d` | How it is installed |
+| Tool | Pin at `a3b839e52`[^hack-tools-go.mod] | How it is installed |
 |---|---|---|
-| golangci-lint | v2.15.0[^pr-17694] | Upstream release binary with a SHA256 check (`install.py`). |
+| golangci-lint | v2.16.0 | Upstream release binary with a SHA256 check (`install.py`). |
 | gotestsum | v1.13.0 | Release binary. |
 | kind | v0.33.0 | Release binary. |
 | yq | v4.54.3 | Release binary. |
 | mdtoc, helm-docs | v1.4.0, v1.15.1 | Release binary. |
-| helm | v4.3.2 | Release archive from `get.helm.sh` with its `.sha256sum`[^pr-18066]. |
+| helm | v4.3.3 | Release archive from `get.helm.sh` with its `.sha256sum`[^pr-18066]. |
 | controller-gen | controller-tools v0.23.0 | Built from source (`source.sh`). |
 | setup-envtest | v0.25.3 | Built from source. |
-| ginkgo | v2.35.0 | Built from source. |
+| ginkgo | v2.36.0 | Built from source. |
 | mockgen | go.uber.org/mock v0.6.0 | Built from source. |
-| hugo | v0.171.1 | `go install -tags extended` (needs CGO). |
+| hugo | v0.172.0 | `go install -tags extended` (needs CGO). |
 | kubectl | `v$(E2E_K8S_FULL_VERSION)` (1.36.4 by default) | Downloaded for the e2e Kubernetes version. |
 
-`install.py` downloads the pinned release and checks the SHA256 from `hack/tools-installer/data.json`. If the download fails with HTTP 408, 429, 5xx or a network error, or the platform has no release, it builds the same version from source. A checksum mismatch always fails[^hack-tools-installer-README.md][^pr-18137]. `make verify-ci-tools` tests this logic without network.
+`install.py` downloads the pinned release and checks its SHA256 against the upstream checksum file. `hack/tools-installer/data.json` gives the release assets and the checksum file of each tool[^hack-tools-installer-data.json]. If the download fails with HTTP 408, 429, 5xx or a network error, or the platform has no release, it builds the same version from source. A checksum mismatch always fails[^hack-tools-installer-README.md][^pr-18137]. `make verify-ci-tools` tests this logic without network.
 
 `golangci-lint-kal` (the Kubernetes API linter for `make lint-api`) is a custom golangci-lint build from `hack/testing/kal-linter/.custom-gcl.yaml`. It is built with `GOTOOLCHAIN=$(go env GOVERSION)` and rebuilt only when the Go version, the golangci-lint version or the config changes.
 
@@ -196,7 +201,7 @@ All images build with `docker buildx` (`DOCKER_BUILDX_CMD`). `IMAGE_BUILD_RETRY`
 | `make image-presubmit` | All presubmit images in one buildx builder, with bounded Go parallelism. |
 | `make image-pushing-postsubmit` | What Cloud Build runs after a merge or a tag: `image-push`, `helm-chart-push`, `kueueviz-image-push`, `kueue-populator-image-push`, `kueue-priority-booster-image-push`. |
 
-`IMAGE_REGISTRY` defaults to the staging registry `us-central1-docker.pkg.dev/k8s-staging-images/kueue`. Override it to push to your own registry, for example `IMAGE_REGISTRY=ghcr.io/me make image-local-push`. Sources: `Makefile` lines 24–57 and 244–323[^Makefile-img].
+`IMAGE_REGISTRY` defaults to the staging registry `us-central1-docker.pkg.dev/k8s-staging-images/kueue`. Override it to push to your own registry, for example `IMAGE_REGISTRY=ghcr.io/me make image-local-push`. Sources: `Makefile` lines 24–57 and 244–339[^Makefile-img].
 
 ## Helm chart targets
 
@@ -205,7 +210,7 @@ All images build with `docker buildx` (`DOCKER_BUILDX_CMD`). `IMAGE_BUILD_RETRY`
 | `make update-helm` | Regenerates the chart templates from the kustomize output (see above). |
 | `make generate-helm-docs` | Regenerates `charts/kueue/README.md`. |
 | `make helm-chart-package` | `hack/helm-chart-package.sh`: packages the `kueue`, `kueue-populator` and `kueue-priority-booster` charts with the image registry and tag of this build. |
-| `make helm-chart-push` | `helm-chart-package` with `HELM_CHART_PUSH=true`: pushes the charts as OCI artifacts to `<registry>/charts`. |
+| `make helm-chart-push` | `helm-chart-package` with `HELM_CHART_PUSH=true`: pushes the charts as OCI artifacts to `HELM_CHART_REPO`. The default is the staging registry with `/charts`. `IMAGE_REGISTRY` does not change it[^hack-helm-chart-package.sh]. |
 
 See [deployment](deployment.md#helm-chart) for the chart values.
 
@@ -218,7 +223,7 @@ See [deployment](deployment.md#helm-chart) for the chart values.
 | `make release-artifacts` | `artifacts` with `ARTIFACTS=release-artifacts`. `/create-draft-release` uploads this folder. |
 | `make update-security-insights` | Writes the release date, commit and SBOM URL into `SECURITY-INSIGHTS.yaml`. |
 
-`make verify` runs `prepare-release-branch`, so the version strings in the tree must match the `Makefile` variables. Sources: `Makefile` lines 385–483[^Makefile-rel]. [release-process](release-process.md#from-tag-to-published-release) describes how the release workflow uses these targets.
+`make verify` runs `prepare-release-branch`, so the version strings in the tree must match the `Makefile` variables. Sources: `Makefile` lines 386–486[^Makefile-rel]. [release-process](release-process.md#from-tag-to-published-release) describes how the release workflow uses these targets.
 
 ## Related pages
 
@@ -228,19 +233,21 @@ See [deployment](deployment.md#helm-chart) for the chart values.
 - [code-quality](code-quality.md) — the review bar and the linters.
 - [feature-gates](feature-gates.md) — the source of `make generate-featuregates`.
 
-[^Makefile-include]: [`Makefile` L147-L156](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L147-L156)
-[^Makefile-help]: [`Makefile` L130-L145](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L130-L145)
-[^Makefile-vars]: [`Makefile` L24-L125](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L24-L125)
-[^Makefile-dev]: [`Makefile` L128-L382](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L128-L382)
-[^Makefile-gen]: [`Makefile` L161-L227](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L161-L227) and [L609-L636](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L609-L636)
-[^Makefile-img]: [`Makefile` L244-L323](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L244-L323)
-[^Makefile-rel]: [`Makefile` L385-L483](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L385-L483)
-[^hack-processing-plan.yaml]: [`hack/processing-plan.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/processing-plan.yaml)
-[^hack-make-deps.mk]: [`hack/make/deps.mk` L23-L55](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/deps.mk#L23-L55)
-[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk)
-[^hack-make-verify.mk]: [`hack/make/verify.mk` L57-L131](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/verify.mk#L57-L131)
-[^hack-tools-installer-README.md]: [`hack/tools-installer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools-installer/README.md)
+[^Makefile-include]: [`Makefile` L150-L159](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L150-L159)
+[^Makefile-help]: [`Makefile` L133-L148](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L133-L148)
+[^Makefile-vars]: [`Makefile` L24-L128](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L24-L128)
+[^Makefile-dev]: [`Makefile` L130-L384](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L130-L384)
+[^Makefile-gen]: [`Makefile` L161-L242](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L161-L242) and [L615-L639](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L615-L639)
+[^Makefile-img]: [`Makefile` L244-L339](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L244-L339)
+[^Makefile-rel]: [`Makefile` L386-L486](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L386-L486)
+[^hack-tools-go.mod]: [`hack/tools/go.mod` L24-L49](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod#L24-L49)
+[^hack-tools-installer-data.json]: [`hack/tools-installer/data.json`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools-installer/data.json)
+[^hack-helm-chart-package.sh]: [`hack/helm-chart-package.sh` L25-L27](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/helm-chart-package.sh#L25-L27)
+[^hack-processing-plan.yaml]: [`hack/processing-plan.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/processing-plan.yaml)
+[^hack-make-deps.mk]: [`hack/make/deps.mk` L23-L55](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/deps.mk#L23-L55)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk)
+[^hack-make-verify.mk]: [`hack/make/verify.mk` L55-L162](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/verify.mk#L55-L162)
+[^hack-tools-installer-README.md]: [`hack/tools-installer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools-installer/README.md)
 [^pr-14127]: [PR #14127](https://github.com/kubernetes-sigs/kueue/pull/14127)
 [^pr-18137]: [PR #18137](https://github.com/kubernetes-sigs/kueue/pull/18137)
 [^pr-18066]: [PR #18066](https://github.com/kubernetes-sigs/kueue/pull/18066)
-[^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)
