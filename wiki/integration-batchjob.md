@@ -45,7 +45,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
+  - id: issue-6161
+    resource: https://github.com/kubernetes-sigs/kueue/issues/6161
+  - id: pkg-controller-jobframework-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go
+  - id: pkg-controller-jobs-job-job_multikueue_adapter.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/job/job_multikueue_adapter.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:40:15Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Integration: batch/v1 Job
@@ -80,7 +87,7 @@ All links are at commit `272f3f31`.
 
 ## Elastic parallelism
 
-With the `ElasticJobsViaWorkloadSlices` feature gate (see [elastic-jobs](elastic-jobs.md)), `parallelism` can be changed on an admitted Job. The integration observes the change and adjusts the Workload via WorkloadSlices. Flaky tests around this path are tracked ([issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161) — elastic Job scale-down/up flakes).
+With the `ElasticJobsViaWorkloadSlices` feature gate (see [elastic-jobs](elastic-jobs.md)), `parallelism` can be changed on an admitted Job. The integration observes the change and adjusts the Workload via WorkloadSlices. [Issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161) reported a flaky integration test for the scale-down and scale-up of an elastic Job. The issue is closed.[^issue-6161]
 
 ## MultiKueue
 
@@ -94,7 +101,7 @@ The batch/v1 Job adapter is the canonical MultiKueue adapter: the manager create
 
 ## MultiKueue does not copy `spec.ttlSecondsAfterFinished`
 
-When a `batch/v1` Job is dispatched through [multikueue](multikueue.md), the remote worker Job is created **without** `spec.ttlSecondsAfterFinished`, so the worker's TTL controller cannot delete the completed remote Job before its terminal status has been synced back to the manager. The manager Job keeps its own TTL and remains authoritative for cleanup. Behind `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` — Alpha/off on all branches (introduced Beta/on by pr-14734 but downgraded by #15126 before v0.20.0); enable it explicitly. See [multikueue: Worker Job TTL](multikueue.md#worker-job-ttl) ([PR #14734](https://github.com/kubernetes-sigs/kueue/pull/14734), [PR #14827](https://github.com/kubernetes-sigs/kueue/pull/14827), [PR #14828](https://github.com/kubernetes-sigs/kueue/pull/14828)).
+When a `batch/v1` Job is dispatched through [multikueue](multikueue.md) and the gate below is on, the remote worker Job is created **without** `spec.ttlSecondsAfterFinished`.[^pkg-controller-jobs-job-job_multikueue_adapter.go-0d9e] With the gate off, the worker Job keeps the TTL of the manager Job. Without the TTL, the worker's TTL controller cannot delete the completed remote Job before its terminal status has been synced back to the manager. The manager Job keeps its own TTL and remains authoritative for cleanup. Behind `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` — Alpha/off on all branches (introduced Beta/on by pr-14734 but downgraded by #15126 before v0.20.0); enable it explicitly. See [multikueue: Worker Job TTL](multikueue.md#worker-job-ttl) ([PR #14734](https://github.com/kubernetes-sigs/kueue/pull/14734), [PR #14827](https://github.com/kubernetes-sigs/kueue/pull/14827), [PR #14828](https://github.com/kubernetes-sigs/kueue/pull/14828)).
 
 ## Reclaimable pods when `parallelism > completions`
 
@@ -110,7 +117,7 @@ Two quick reconciles of one Job can race: the second reads an informer cache tha
 
 ## `max-exec-time-seconds` label is bounded by int32 (pr-18218)
 
-`kueue.x-k8s.io/max-exec-time-seconds` is validated at creation for every job integration (shared `validateCreateForMaxExecTime`). The reader `MaximumExecutionTimeSecondsForObject` parses the label as 32 bits and `Workload.spec.maximumExecutionTimeSeconds` is an `int32`, but the webhook used `strconv.Atoi` only, so a value above 2147483647 was admitted and then silently dropped, giving a Workload with no limit. Creation now fails with `should be less than or equal to 2147483647`. Objects created earlier are unaffected, and the update path still checks only immutability[^pr-18218][^issue-18217]. See [workload-max-execution-time](workload-max-execution-time.md).
+`kueue.x-k8s.io/max-exec-time-seconds` is validated at creation for every job integration (shared `validateCreateForMaxExecTime`). The reader `MaximumExecutionTimeSecondsForObject` parses the label as 32 bits and `Workload.spec.maximumExecutionTimeSeconds` is an `int32`, but the webhook used `strconv.Atoi` only, so a value above 2147483647 was admitted and then silently dropped, giving a Workload with no limit. Creation now fails with `should be less than or equal to 2147483647`[^pr-18218][^issue-18217]. On update, the webhook rejects a change of the label unless the old and the new Job are suspended. A changed value on a suspended Job gets the same checks as at creation. The webhook does not check an unchanged value again, so objects with an older invalid value stay updatable.[^pkg-controller-jobframework-validation.go] See [workload-max-execution-time](workload-max-execution-time.md).
 
 ## Gotcha: TAS rollback does not stop Jobs admitted without TAS (pr-18503)
 
@@ -137,3 +144,6 @@ The Job-to-Workload equivalence check added in #14585 compares the topology requ
 [^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4]: [`pkg/controller/jobs/job/job_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262)
 [^pkg-controller-jobs-job-job_controller.go]: [`pkg/controller/jobs/job/job_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^issue-6161]: [issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161)
+[^pkg-controller-jobframework-validation.go]: [`validateUpdateForMaxExecTime`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go#L362-L374)
+[^pkg-controller-jobs-job-job_multikueue_adapter.go-0d9e]: [`SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/job/job_multikueue_adapter.go#L95-L101)

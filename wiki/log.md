@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-batchjob against kueue@0d9e89905
+
+Audit of integration-batchjob.md against kueue@0d9e89905: 34 claims checked, 3 fixed.
+
+- Elastic parallelism: issue #6161 is closed. The page no longer says that it tracks the flaky tests.
+- `max-exec-time-seconds`: the update path does not check only immutability. `validateUpdateForMaxExecTime` validates a changed value on a suspended Job with the creation checks.
+- MultiKueue TTL: the worker Job drops `spec.ttlSecondsAfterFinished` only when `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` is on. Added a code citation.
+
 ### Audit of multikueue-orchestrated-preemption against kueue@0d9e89905
 
 Audit of multikueue-orchestrated-preemption.md against kueue@0d9e89905: 28 claims checked, 6 fixed.
