@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of kueue-overview against kueue@a3b839e52
+
+Audit of kueue-overview against kueue@a3b839e52: 52 claims checked, 1 fixed.
+
+- [kueue-overview](kueue-overview.md): the "not a cluster autoscaler" line cited PR #7673. That PR is about the `Requeued` condition and is not about ProvisioningRequest. The line now cites the ProvisioningRequest controller code.
+
 ### Audit of build-system against kueue@a3b839e52
 
 Audit of build-system against kueue@a3b839e52: 74 claims checked, 8 fixed.

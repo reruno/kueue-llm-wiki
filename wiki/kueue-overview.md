@@ -47,8 +47,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2
   - id: pkg-podset-podset.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/podset/podset.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:11:57Z" }
-x-code-commit: "68f405c260572a8b28ed433bc545282287fe7688"
+  - id: pkg-controller-admissionchecks-provisioning-controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/provisioning/controller.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:16:13Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Kueue overview
@@ -173,7 +175,7 @@ LocalQueues and Cohorts carry no finalizer and are in the list only because of w
 
 - It is **not** a replacement for `kube-scheduler`. It does not make placement decisions (which node a Pod lands on); it only decides *when* a Pod gets to exist.
 - It is **not** a job runtime. The actual job execution is handled by `Job`, `JobSet`, `RayJob`, etc. — the upstream controllers Kueue integrates with.
-- It is **not** a cluster autoscaler, though it can integrate with one through the [admission-check](admission-check.md) + ProvisioningRequest mechanism ([PR #7673](https://github.com/kubernetes-sigs/kueue/pull/7673)).
+- It is **not** a cluster autoscaler, though it can integrate with one through the [admission-check](admission-check.md) + ProvisioningRequest mechanism. The built-in controller handles AdmissionChecks with `controllerName: kueue.x-k8s.io/provisioning-request`[^pkg-controller-admissionchecks-provisioning-controller.go].
 
 ## Related pages
 
@@ -204,3 +206,4 @@ LocalQueues and Cohorts carry no finalizer and are in the list only because of w
 [^pkg-cache-scheduler-snapshot.go]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/snapshot.go)
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
 [^pkg-podset-podset.go]: [`pkg/podset/podset.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/podset/podset.go#L80)
+[^pkg-controller-admissionchecks-provisioning-controller.go]: [`pkg/controller/admissionchecks/provisioning/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/provisioning/controller.go#L1066)
