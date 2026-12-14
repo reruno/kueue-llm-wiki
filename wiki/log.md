@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-spark against kueue@0d9e89905
+
+Audit of integration-spark.md against kueue@0d9e89905: 62 claims checked, 5 fixed.
+
+- Wrong: `RestorePodSetsInfo` logs a wrong PodSetInfo count at V(1), not V(2).
+- Stale: the quoted webhook message for dynamic allocation changed. It now names both elastic gates and the `kueue.x-k8s.io/elastic-job` annotation.
+- Stale: `ValidateRayAndSparkJobUpdates` is GA since v0.21 and locked to `true`, not Beta.
+- Stale: the executor Pod watch in `NewReconciler` has no gate on main. The PR #18449 text is now marked as history.
+- Stale: the executor `minCount` is the `numExecutors` count since PR #19250, not `minExecutors`. The PR #18064 text is now marked as history.
+
 ### Audit of integration-statefulset against kueue@0d9e89905
 
 Audit of integration-statefulset.md against kueue@0d9e89905: 52 claims checked, 11 fixed.
