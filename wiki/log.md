@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of code-quality against kueue@a3b839e52
+
+Audit of code-quality against kueue@a3b839e52: 38 claims checked, 1 fixed.
+
+- [code-quality](code-quality.md): the golangci-lint pin in `hack/tools/go.mod` is v2.16.0 on main (PR #21111), not v2.15.0. The v2.14.0 and v2.15.0 text stays as history.
+
 ### Audit of testing-e2e against kueue@a3b839e52
 
 Audit of testing-e2e against kueue@a3b839e52: 74 claims checked, 12 fixed.

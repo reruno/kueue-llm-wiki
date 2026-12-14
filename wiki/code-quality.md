@@ -57,7 +57,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.golangci.yaml
   - id: hack-tools-ruleguard-rules.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+  - id: pr-21111
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21111
+  - id: hack-tools-go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:54:38Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Code Quality in Kueue
@@ -369,7 +374,7 @@ Subsets:
 
 On failure, `make verify` now ends with `ERROR: failed make targets:` listing each failed target (`hack/make-failure-summary.sh`, pr-17304), and noisy passing checks (`e2e-common_test.sh`, skillsaw) print nothing (pr-17283, pr-17352). Read the summary at the end of the log first. Details: [testing: Presubmit verification (not tests, but co-gated)](testing.md#presubmit-verification-not-tests-but-co-gated).
 
-**Toolchain pins.** golangci-lint and its custom KAL build were pinned to v2.14.0 in `hack/tools/go.mod`, the first version that reads Go 1.27.2 export data; the bump fixed six new findings (pr-17148). Dependabot later moved the pin to v2.15.0[^pr-17694]. The KAL linter is built with `GOTOOLCHAIN=$(go env GOVERSION)` so it matches the Go version Kueue selects (pr-17377). Both were backported to release-0.20/0.19.
+**Toolchain pins.** golangci-lint and its custom KAL build were pinned to v2.14.0 in `hack/tools/go.mod`, the first version that reads Go 1.27.2 export data; the bump fixed six new findings (pr-17148). Dependabot later moved the pin to v2.15.0[^pr-17694], and then to v2.16.0[^pr-21111]. On main, `hack/tools/go.mod` pins v2.16.0[^hack-tools-go.mod]. The KAL linter is built with `GOTOOLCHAIN=$(go env GOVERSION)` so it matches the Go version Kueue selects (pr-17377). Both were backported to release-0.20/0.19.
 
 ### `.golangci.yaml`
 
@@ -435,5 +440,7 @@ A condensed pre-flight version of everything above:
 [^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)
 [^pr-20500]: [PR #20500](https://github.com/kubernetes-sigs/kueue/pull/20500)
 [^pr-18581]: [PR #18581](https://github.com/kubernetes-sigs/kueue/pull/18581)
+[^pr-21111]: [PR #21111](https://github.com/kubernetes-sigs/kueue/pull/21111)
+[^hack-tools-go.mod]: [`hack/tools/go.mod`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod#L26)
 [^.golangci.yaml]: [`.golangci.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.golangci.yaml#L113-L118)
 [^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go)
