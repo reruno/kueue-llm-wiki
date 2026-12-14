@@ -14,6 +14,16 @@
 # 2026-12-09 showed that Sonnet found only about 30% of the errors that Opus
 # found on the same pages.
 #
+# If the agent fails on a page, the script discards the changes of that page
+# and goes on with the next page. At the end, it prints a summary: the pages
+# that it committed, the pages without changes, the errata reports that the
+# agent closed or left open, and the failed pages. The exit status is 1 if a
+# page failed.
+#
+# To audit the whole wiki in batches, run the script several times with
+# --pages <n>. An audited page goes to the end of the queue, so each run
+# takes the next pages.
+#
 # With --check-only, the agent changes nothing. It writes a report for each
 # page into a directory. Use it to measure the error rate of the wiki.
 #
@@ -84,14 +94,24 @@ if [[ ${#PAGES[@]} -eq 0 ]]; then
     mapfile -t PAGES < <(python3 scripts/lint_wiki.py --queue "$COUNT")
 fi
 
+# A failed page discards all changes in wiki/, so start only from a clean wiki/.
+if [[ -z "$CHECK_DIR" && "$DRY_RUN" != "true" && -n "$(git status --porcelain -- wiki/)" ]]; then
+    echo "wiki/ has changes that are not committed. Commit or remove them first." >&2
+    exit 1
+fi
+
 CODE_COMMIT="$(git -C raw/kueue rev-parse HEAD)"
 TEMPLATE="$(cat scripts/prompts/wiki-audit.md)"
 TODAY="$(date -u +%Y-%m-%d)"
 
+# For the summary at the end.
+COMMITTED=() UNCHANGED=() FAILED=() SKIPPED=() CLOSED=() LEFT_OPEN=()
+START=$SECONDS
+
 for PAGE in "${PAGES[@]}"; do
     echo ""
     echo "==> Audit of ${PAGE} at kueue@${CODE_COMMIT:0:12}"
-    [[ -f "$PAGE" ]] || { echo "    ${PAGE} does not exist. Skipping." >&2; continue; }
+    [[ -f "$PAGE" ]] || { echo "    ${PAGE} does not exist. Skipping." >&2; SKIPPED+=("$PAGE"); continue; }
 
     FINDINGS="$(python3 scripts/lint_wiki.py "$PAGE" | sed -n 's/^stale: [^:]*:\([0-9]*\): /- line \1: /p')"
     ERRATA=""
@@ -131,14 +151,28 @@ for PAGE in "${PAGES[@]}"; do
     fi
 
     echo "    Running agent: ${AGENT}${MODEL:+ (model ${MODEL})}"
-    run_agent "$PROMPT"
+    PAGE_START=$SECONDS
+    # One failed page must not stop the batch. Discard its partial edits: no
+    # agent finished checking them.
+    if ! run_agent "$PROMPT"; then
+        echo "    Error: the agent failed on ${PAGE}. Discarding its changes in wiki/." >&2
+        git restore --staged --worktree -- wiki/
+        git clean -fdq -- wiki/
+        FAILED+=("$PAGE")
+        continue
+    fi
+    echo "    The agent took $(( (SECONDS - PAGE_START) / 60 )) min."
 
-    [[ -n "$CHECK_DIR" ]] && continue
+    [[ -n "$CHECK_DIR" ]] && { COMMITTED+=("$PAGE"); continue; }
 
     # A report that stays open puts the page at the top of the queue again tomorrow.
     for REPORT_FILE in "${REPORTS[@]}"; do
-        grep -qE '^status:[[:space:]]*(fixed|rejected)' "$REPORT_FILE" ||
+        if STATUS="$(grep -oE '^status:[[:space:]]*(fixed|rejected)' "$REPORT_FILE")"; then
+            CLOSED+=("${REPORT_FILE} (${STATUS##*[[:space:]]})")
+        else
+            LEFT_OPEN+=("$REPORT_FILE")
             echo "    Warning: the agent did not close ${REPORT_FILE}. The next audit takes ${PAGE} again." >&2
+        fi
     done
     if ! python3 scripts/lint_wiki.py --no-facts; then
         echo "    Warning: lint_wiki.py found errors after the audit." >&2
@@ -146,11 +180,34 @@ for PAGE in "${PAGES[@]}"; do
     git add wiki/
     if git diff --cached --quiet; then
         echo "    The agent made no changes."
+        UNCHANGED+=("$PAGE")
         continue
     fi
     git commit -q -m "[wiki-audit] ${PAGE} at kueue@${CODE_COMMIT:0:12}"
     echo "    Committed [wiki-audit] ${PAGE}"
+    COMMITTED+=("$PAGE")
 done
 
+[[ "$DRY_RUN" == "true" ]] && exit 0
+
+# Print each list of the summary with its count.
+summary() {
+    local title="$1"; shift
+    echo "${title}: $#"
+    local item
+    for item in "$@"; do echo "  - ${item}"; done
+}
+
 echo ""
-echo "==> Audit complete."
+echo "==> Audit complete in $(( (SECONDS - START) / 60 )) min at kueue@${CODE_COMMIT:0:12}."
+if [[ -n "$CHECK_DIR" ]]; then
+    summary "Reports written" "${COMMITTED[@]}"
+else
+    summary "Pages fixed and committed" "${COMMITTED[@]}"
+    summary "Pages correct (no changes)" "${UNCHANGED[@]}"
+    summary "Errata closed" "${CLOSED[@]}"
+    summary "Errata left open" "${LEFT_OPEN[@]}"
+fi
+summary "Pages failed" "${FAILED[@]}"
+summary "Pages skipped" "${SKIPPED[@]}"
+[[ ${#FAILED[@]} -eq 0 ]]
