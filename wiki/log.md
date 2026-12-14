@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of importer against kueue@0d9e89905
+
+Audit of importer against kueue@0d9e89905: 41 claims checked, 3 fixed.
+
+- [importer](importer.md): wrong: the page said that the importer calls the scheduler helper `checkFlavorForPodSets`. The importer does the same checks in its own function `flavorFitsPodSpec`, which calls `flavorassigner.FlavorSelector`.
+- [importer](importer.md): stale: the caller of `Rules.QueueFor` is `cache.ImportCache.LocalQueueForPod`, not `LocalQueue`.
+- [importer](importer.md): wrong: the import flow adds the labels to a Pod only when `podNeedsLabels` finds a missing or different label.
+
 ### Audit of testing-performance against kueue@0d9e89905
 
 Audit of testing-performance against kueue@0d9e89905: 42 claims checked, 5 fixed.

@@ -47,7 +47,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L207
   - id: cmd-importer-run-in-cluster-importer.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/run-in-cluster/importer.yaml
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+  - id: cmd-importer-pod-import.go-L77
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/import.go#L77
+  - id: cmd-importer-cache-cache.go-L163
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/cache/cache.go#L163
+  - id: cmd-importer-pod-check.go-L218
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/check.go#L218
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:59:15Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Importer
@@ -97,7 +104,7 @@ The importer writes `status.admission` and the `Admitted` condition itself. The 
 2. `cache.Load` reads the LocalQueues, ClusterQueues, ResourceFlavors and PriorityClasses once. It records a flavor error for each ClusterQueue that references a missing ResourceFlavor. The check of a Pod in that ClusterQueue then fails[^cmd-importer-cache-cache.go-L59].
 3. `pod.Check` lists the Pods of each namespace with pagination, and runs `checkPodWorkload` on each Pod in parallel. The check maps the Pod to a LocalQueue, builds the Workload, checks that the ClusterQueue covers each requested resource, and picks the first ResourceFlavor that fits[^cmd-importer-pod-check.go-L55].
 4. If `--dry-run` is `true` (the default), the command stops after the check.
-5. `pod.Import` runs the same `checkPodWorkload` again for each Pod. Then it adds the labels (`addLabels`), creates the Workload (`createWorkload`) and calls `admitWorkload`[^cmd-importer-pod-import.go-L50].
+5. `pod.Import` runs the same `checkPodWorkload` again for each Pod. Then it adds the labels (`addLabels`) if the Pod does not have them all, creates the Workload (`createWorkload`) and calls `admitWorkload`[^cmd-importer-pod-import.go-L50][^cmd-importer-pod-import.go-L77].
 6. `admitWorkload` writes `status.admission` with one PodSetAssignment (count 1). It sets `QuotaReserved` and `Admitted` to `True` with reason `Imported` and the message `Imported into ClusterQueue <cq>`. It tries at most 5 times on conflicts[^cmd-importer-pod-import.go-L207].
 
 Import and Check share `checkPodWorkload`, so the two commands cannot disagree on which Pods can be imported.
@@ -129,7 +136,7 @@ The importer selects Pods by `--namespace` and by queue-mapping rules. Rules mat
 - Rules are evaluated in order, so exclusion uses the existing `skip: true`. Filtered-out Pods count in the `skipped` counter of the check and import summaries.
 - Requests are totalled with `resources.NewRequestsFromPodSpec` (init and sidecar containers, pod-level resources and overhead included).
 - Only available through `--queuemapping-file`, not the simple `--queuelabel`/`--queuemapping` pair. To match any-of several resources use one rule per resource.
-- `Rules.QueueFor` now takes the `*corev1.Pod` so requests are computed once per Pod (`cache.ImportCache.LocalQueue` is the only production caller).
+- `Rules.QueueFor` now takes the `*corev1.Pod` so requests are computed once per Pod. On main, `cache.ImportCache.LocalQueueForPod` is the only production caller[^cmd-importer-cache-cache.go-L163].
 
 ## Other fixes
 
@@ -140,7 +147,7 @@ All of these shipped in v0.20.0[^CHANGELOG-CHANGELOG-0.20.md]:
 - the `match.resources` rule above (#15573);
 - ResourceFlavors are resolved **per requested resource**, not one flavor for the whole Pod, so Pods whose resources map to different flavors get the right assignment (#12924);
 - a failed Pod list (missing RBAC, wrong namespace) is an error with a non-zero exit, not a silent success (#15484);
-- the Pod importer no longer assigns the first ResourceFlavor of a resource group blindly: it keeps every flavor of each resource group in ClusterQueue order and assigns the **first that fits the Pod's PodSet** — the flavor's `nodeLabels` match the Pod's `nodeSelector` and required node affinity, and the Pod (with the flavor's tolerations) tolerates the flavor's `nodeTaints`. It calls the same helper the scheduler uses outside TAS (`checkFlavorForPodSets`). Before, with `rf-gpu` (`accelerator: gpu`) listed before `rf-cpu` (`accelerator: cpu`), a Pod with `nodeSelector: {accelerator: cpu}` was imported with `cpu` on `rf-gpu` and its Workload marked admitted (pr-18977, fixes issue-14611; backports pr-19000, pr-19002, v0.20.7/v0.19.14);
+- the Pod importer no longer assigns the first ResourceFlavor of a resource group blindly: it keeps every flavor of each resource group in ClusterQueue order and assigns the **first that fits the Pod's PodSet** — the flavor's `nodeLabels` match the Pod's `nodeSelector` and required node affinity, and the Pod (with the flavor's tolerations) tolerates the flavor's `nodeTaints`. It does the same node affinity and taint checks as the scheduler outside TAS (`checkFlavorForPodSets`), but it does not call that helper. Its own function `flavorFitsPodSpec` calls `flavorassigner.FlavorSelector` and `FindMatchingUntoleratedTaint`[^cmd-importer-pod-check.go-L218]. Before, with `rf-gpu` (`accelerator: gpu`) listed before `rf-cpu` (`accelerator: cpu`), a Pod with `nodeSelector: {accelerator: cpu}` was imported with `cpu` on `rf-gpu` and its Workload marked admitted (pr-18977, fixes issue-14611; backports pr-19000, pr-19002, v0.20.7/v0.19.14);
 - `importer import --concurrent-workers=0` is rejected and asks for at least 1 worker. Before, it reported success without checking or importing any Pod (#15490).
 
 ## In-cluster RBAC and update conflicts (pr-19711, pr-19699, pr-19700)
@@ -183,3 +190,6 @@ A Pod can be deleted and created again with the same name between the listing an
 [^cmd-importer-pod-import.go-L50]: [`cmd/importer/pod/import.go#L50`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L50)
 [^cmd-importer-pod-import.go-L207]: [`cmd/importer/pod/import.go#L207`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L207)
 [^cmd-importer-run-in-cluster-importer.yaml]: [`cmd/importer/run-in-cluster/importer.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/run-in-cluster/importer.yaml)
+[^cmd-importer-pod-import.go-L77]: [`cmd/importer/pod/import.go#L77`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/import.go#L77)
+[^cmd-importer-cache-cache.go-L163]: [`cmd/importer/cache/cache.go#L163`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/cache/cache.go#L163)
+[^cmd-importer-pod-check.go-L218]: [`cmd/importer/pod/check.go#L218`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/check.go#L218)
