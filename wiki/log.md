@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of concurrent-admission against kueue@a3b839e52
+
+Audit of concurrent-admission against kueue@a3b839e52: 62 claims checked, 5 fixed.
+
+- [concurrent-admission](concurrent-admission.md): with `lastAcceptableFlavorName` set, an unresolvable Variant flavor blocks the migration. It does not allow it (errata `2026-12-12-concurrent-admission-unresolvable-flavor-blocks-migration`).
+- [concurrent-admission](concurrent-admission.md): `SchedulingEquivalenceHashing` is Beta since v0.17 with the default off. PR #11097 only turned the default on in v0.18 (errata `2026-12-12-concurrent-admission-equivalence-hashing-beta-0-17`).
+- [concurrent-admission](concurrent-admission.md): `cleanupParentAndVariants` deletes the Variants and does not deactivate them. It moves the admission of an admitted Variant to a Parent that is not admitted (errata `2026-12-12-concurrent-admission-policy-removed-deletes-variants`).
+- [concurrent-admission](concurrent-admission.md): the log message of the removed-flavor eviction (pr-17144) is V(3) "Evicted parent because its admitted flavor is no longer in the ClusterQueue".
+- [concurrent-admission](concurrent-admission.md): the Variant lifecycle events are Kubernetes Events. They do not show in metrics.
+
 ### Audit of elastic-jobs against kueue@a3b839e52
 
 Audit of elastic-jobs against kueue@a3b839e52: 58 claims checked, 11 fixed.
