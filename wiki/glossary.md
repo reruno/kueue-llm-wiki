@@ -70,7 +70,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/15412
   - id: pkg-cache-scheduler-tas_residual_pods.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_residual_pods.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: apis-config-v1beta2-configuration_types.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L451
+  - id: pkg-controller-tas-topology_controller.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/topology_controller.go#L126
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T12:05:33Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Glossary
@@ -1004,7 +1009,8 @@ Kueue records the selected cluster in `status.clusterName` of the Workload on th
 ### MultiKueue dispatcher
 
 The MultiKueue dispatcher selects the worker clusters that get a copy of a Workload.
-The built-in modes are `AllAtOnce` and `Incremental`; an external controller can also nominate clusters in `status.nominatedClusterNames`.
+The built-in modes are `kueue.x-k8s.io/multikueue-dispatcher-all-at-once` (AllAtOnce) and `kueue.x-k8s.io/multikueue-dispatcher-incremental` (Incremental).[^apis-config-v1beta2-configuration_types.go-a3b8]
+An external controller can also nominate clusters in `status.nominatedClusterNames`.
 See: [multikueue](multikueue.md).
 
 ### MultiKueueAdapter
@@ -1250,7 +1256,7 @@ See: [webhooks](webhooks.md).
 
 ### Finalizers
 
-Kueue uses the `kueue.x-k8s.io/resource-in-use` finalizer on Workloads, ClusterQueues, ResourceFlavors and AdmissionChecks.
+Kueue uses the `kueue.x-k8s.io/resource-in-use` finalizer on Workloads, ClusterQueues, ResourceFlavors, AdmissionChecks and Topologies.[^pkg-controller-tas-topology_controller.go-a3b8]
 Kueue uses the `kueue.x-k8s.io/managed` finalizer on the Pods that it manages.
 Kueue must remove each finalizer that it adds.
 
@@ -1561,3 +1567,5 @@ See: [testing](testing.md).
 [^pr-15412]: [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412)
 [^README.md]: [Kueue README](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/README.md)
 [^pkg-cache-scheduler-tas_residual_pods.go-a3b8]: [`pkg/cache/scheduler/tas_residual_pods.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_residual_pods.go)
+[^apis-config-v1beta2-configuration_types.go-a3b8]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L451)
+[^pkg-controller-tas-topology_controller.go-a3b8]: [`pkg/controller/tas/topology_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/topology_controller.go#L126)
