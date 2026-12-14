@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security against kueue@a3b839e52
+
+Audit of security against kueue@a3b839e52: 32 claims checked, 7 fixed.
+
+- [security](security.md): the controller ClusterRole gives full `update`, `patch` and `delete` on integrated job kinds and Pods, not only `.spec.suspend`.
+- [security](security.md): Kueue does not limit the webhook port to the API server. The opt-in NetworkPolicy limits ports, not peers.
+- [security](security.md): the manager HTTP endpoints also include the health probes and the optional pprof listener.
+- [security](security.md): added the stage of `ValidateRayAndSparkJobUpdates` (GA, locked since 0.21).
+- [security](security.md): MultiKueue allows an exec plugin for a `clusterProfileRef` source.
+- [security](security.md): MultiKueue already validates the `server` host syntax (IP or DNS-1123 name). It does not block internal addresses.
+- [security](security.md): replaced "needs verification" with the code fact: the MultiKueue kubeconfig Secret comes only from the Kueue configuration namespace.
+
 ### Audit of metrics against kueue@a3b839e52
 
 Audit of metrics against kueue@a3b839e52: 112 claims checked, 9 fixed.

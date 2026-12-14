@@ -307,14 +307,25 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-147639
   - id: CVE-2026-149665
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-149665
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: config-components-rbac-role.yaml-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/config/components/rbac/role.yaml
+  - id: config-components-networkpolicy-manager-ingress.yaml-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/config/components/networkpolicy/manager-ingress.yaml
+  - id: pkg-config-config.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/config/config.go#L79-L84
+  - id: pkg-features-kube_features.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1580-L1583
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1150-L1297
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:44:20Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Security in Kueue
 
 ## Why this section exists
 
-Kueue is a privileged in-cluster controller. It runs with a ServiceAccount that has read access to most workload kinds and write access to its own CRDs plus `.spec.suspend` of integrated jobs. Its [webhooks](webhooks.md) sit in the admission path. A bug in Kueue can:
+Kueue is a privileged in-cluster controller. Its ClusterRole gives full write access (`update`, `patch`, `delete`) to the integrated job kinds and to Pods, not only to `.spec.suspend`. RBAC cannot limit a write to one field. The ClusterRole also gives write access to Workloads and to the status of the other Kueue objects[^config-components-rbac-role.yaml-a3b8]. Its [webhooks](webhooks.md) sit in the admission path. A bug in Kueue can:
 
 - Crash-loop the cluster's batch-scheduling surface ([DoS](security-denial-of-service.md))
 - Leak the contents of jobs across tenants ([info disclosure](security-information-disclosure.md))
@@ -331,7 +342,7 @@ Three classes of attacker matter:
 2. **Compromised neighbouring controller** — another in-cluster controller (Argo Workflows, Flux, RayOperator, etc.) is malicious or buggy and writes adversarial input into resources Kueue watches. The CVE-2022-39272-class issues (Flux crash on bad `.spec.interval`) live here.
 3. **Cluster admin with stolen credentials** — out of scope for Kueue-level mitigation; relevant only via [supply chain](security-supply-chain.md) (image pinning, signing).
 
-External attackers without cluster credentials are *not* a direct Kueue threat: Kueue does not expose a public network endpoint. The webhook port is reachable only from the API server.
+External attackers without cluster credentials are *not* a direct Kueue threat: Kueue does not expose a public network endpoint. Kueue does not limit the webhook port to the API server. Without a NetworkPolicy, each Pod in the cluster can reach it. The opt-in manager NetworkPolicy allows ports 9443 (webhooks), 8082 (visibility API), 8443 (metrics) and 8081 (probes) from any peer. It limits the ports, not the peers[^config-components-networkpolicy-manager-ingress.yaml-a3b8].
 
 ## CVE corpus shape
 
@@ -394,7 +405,7 @@ The 2026-09-29 batch is dominated by **Kubernetes operators and gateways that ac
 4. **Decompression, tar-header and unbounded-`io.ReadAll` size bugs on tenant-supplied URLs** (CVE-2026-53716/53717, CVE-2026-50125, CVE-2026-54247, CVE-2026-53493). See [security-denial-of-service](security-denial-of-service.md).
 5. **Tenant-controlled URL or file path read with the controller's own credentials** (CVE-2026-47701, CVE-2026-84721, CVE-2026-92568, CVE-2026-86590, CVE-2026-93537). See [security-injection-and-input-validation](security-injection-and-input-validation.md) and [security-information-disclosure](security-information-disclosure.md).
 
-Kueue's exposure is still the same: it dials only MultiKueue worker endpoints, reads no tenant URLs or files, and the manager has no HTTP endpoint besides metrics, webhooks and the visibility API. The separately deployed [KueueViz](dashboard.md) backend is the other user-facing HTTP surface. The most relevant analogues are [multikueue](multikueue.md) kubeconfigs, `prebuilt-workload-name`/`pod-group-name` lookups, and the webhook validators.
+Kueue's exposure is still the same: it dials only MultiKueue worker endpoints, reads no tenant URLs or files, and the manager has no HTTP endpoint besides metrics, webhooks, the visibility API, the health probes and the optional pprof listener[^pkg-config-config.go-a3b8][^config-components-networkpolicy-manager-ingress.yaml-a3b8]. The separately deployed [KueueViz](dashboard.md) backend is the other user-facing HTTP surface. The most relevant analogues are [multikueue](multikueue.md) kubeconfigs, `prebuilt-workload-name`/`pod-group-name` lookups, and the webhook validators.
 
 ## 2026-10 wave: what the 26 new CVEs add
 
@@ -402,8 +413,8 @@ Kueue's exposure is still the same: it dials only MultiKueue worker endpoints, r
 
 The batch is again dominated by operators and portals that act on tenant input with their own credentials. Seven rules come out of it, each recorded on the page named:
 
-1. **Validation enforced on CREATE but skipped on UPDATE** (Apache YuniKorn CVE-2026-92393): a tenant changed the queue-routing ID and user annotation on UPDATE to land in a queue they were not allowed to use. Kueue had the same shape in Ray and Spark jobs, closed by #13293 behind `ValidateRayAndSparkJobUpdates`. See [security-authn-authz](security-authn-authz.md).
-2. **A kubeconfig copied from a tenant Secret into a privileged context runs its exec plugin** (HyperShift CVE-2026-101919). Kueue's [multikueue](multikueue.md) already rejects exec plugins, auth providers, token and CA *file* paths, basic auth and `insecure-skip-tls-verify` in `validateKubeconfig`/`validateRestConfig`. See [security-authn-authz](security-authn-authz.md).
+1. **Validation enforced on CREATE but skipped on UPDATE** (Apache YuniKorn CVE-2026-92393): a tenant changed the queue-routing ID and user annotation on UPDATE to land in a queue they were not allowed to use. Kueue had the same shape in Ray and Spark jobs, closed by #13293 behind `ValidateRayAndSparkJobUpdates`. On main, this gate is GA and locked to on (since 0.21)[^pkg-features-kube_features.go-a3b8]. See [security-authn-authz](security-authn-authz.md).
+2. **A kubeconfig copied from a tenant Secret into a privileged context runs its exec plugin** (HyperShift CVE-2026-101919). Kueue's [multikueue](multikueue.md) already rejects exec plugins, auth providers, token and CA *file* paths, basic auth and `insecure-skip-tls-verify` in `validateKubeconfig`/`validateRestConfig`. Exception: a MultiKueueCluster that uses a `clusterProfileRef` can use an exec plugin, because ClusterProfile access plugins need it[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8]. See [security-authn-authz](security-authn-authz.md).
 3. **Falling back to the controller's own identity when the configured auth mode is unsupported** (Backstage CVE-2026-106487). See [security-authn-authz](security-authn-authz.md).
 4. **A security flag cleared by a later initialisation step** (External Secrets Operator CVE-2026-26287). See [security-code-patterns](security-code-patterns.md).
 5. **Credential-bearing clients that follow redirects or accept any URL scheme** (GitLab CVE-2026-7767, Eclipse Che CVE-2026-86671). See [security-injection-and-input-validation](security-injection-and-input-validation.md).
@@ -464,14 +475,14 @@ Rules worth carrying into Kueue review (full checklist in [security-best-practic
 1. A namespace, cluster or ID taken from the request is re-authorised; the empty form fails closed.
 2. Authorization caches key on UID and are evicted on close.
 3. Validate the string that is executed, not a cleaned copy.
-4. Any client or kubeconfig struct from a CR is executable configuration; [multikueue](multikueue.md) already validates `exec` and file paths, and the same review should cover `server`.
+4. Any client or kubeconfig struct from a CR is executable configuration; [multikueue](multikueue.md) already validates `exec` and file paths. It also requires a `server` host that is an IP address or a DNS-1123 name, but it does not block internal or link-local addresses[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
 5. Never copy Secret values into ConfigMaps, CRs or status.
 
 ## 2026-11-24 second batch: what 20 more CVEs add
 
 > **Direct impact on Kueue: none.** None is a Kueue advisory or a Kueue dependency. Corpus 855 → 875. By severity: 9 High, 7 Medium, 4 Unknown (no Critical or Low); by collector category: 5 Code Execution, 5 Other, 4 Information Disclosure, 3 Denial of Service, 2 Supply Chain, 1 Injection. Categories are collector labels and often wrong (the NVIDIA OpenShell secret-in-environment CVE is tagged DoS; the Connaisseur and Kubeshark entries are tagged Supply Chain).
 
-- **Cross-namespace credential use (the pattern closest to Kueue):** aws-privateca-issuer before 1.12.0, CVE-2026-130622 and CVE-2026-130623 (CWE-441/639/863): a user who can create a *namespace-scoped* issuer got certificates signed with another namespace's stored AWS credentials, or with the controller's own identity. GitLab agent workspaces CVE-2026-97187 (read Secrets of other namespaces) and CVE-2026-18491 (granular PAT scope escaped through Kubernetes API proxy). TeamCity CVE-2026-132239 (project viewers used stored Kubernetes credentials). Review rule: a namespaced object must never resolve a credential, Secret or identity outside its own namespace unless the cluster-scoped owner opted in; compare with how [multikueue](multikueue.md) resolves kubeconfig Secrets (needs verification against the current code before citing a namespace rule).
+- **Cross-namespace credential use (the pattern closest to Kueue):** aws-privateca-issuer before 1.12.0, CVE-2026-130622 and CVE-2026-130623 (CWE-441/639/863): a user who can create a *namespace-scoped* issuer got certificates signed with another namespace's stored AWS credentials, or with the controller's own identity. GitLab agent workspaces CVE-2026-97187 (read Secrets of other namespaces) and CVE-2026-18491 (granular PAT scope escaped through Kubernetes API proxy). TeamCity CVE-2026-132239 (project viewers used stored Kubernetes credentials). Review rule: a namespaced object must never resolve a credential, Secret or identity outside its own namespace unless the cluster-scoped owner opted in; compare with [multikueue](multikueue.md): a MultiKueueCluster is cluster-scoped, and Kueue reads its kubeconfig Secret only from the Kueue configuration namespace[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
 - **Unauthenticated management surfaces:** k8s-mcp-server CVE-2026-130007 (SSE listener on `0.0.0.0:8080`, session ID is only a correlation value), Apache Texera CVE-2026-112788 / CVE-2026-96298 (endpoints and websocket authorised only by a gateway that some deployments lack). See [security-authn-authz](security-authn-authz.md).
 - **Tenant-scoped lookup without the tenant filter:** WatchAlert CVE-2026-133173 (`dataSourceGet` omits `tenant_id`, CWE-639). Same family as the Kubeflow Pipelines cache-key entries in the previous wave.
 - **Caller-controlled path or URI:** LLMKube CVE-2026-68903 (`Model.spec.source` accepts absolute paths and `file://`), Heym CVE-2026-134360 (Playwright `file://` navigation reads the ServiceAccount token), Kubeshark CVE-2026-129235 (`download_file` destination unconfined). A CR field that names a file or URL is a read primitive in the operator's identity; allow-list schemes and roots. See [security-injection-and-input-validation](security-injection-and-input-validation.md).
@@ -552,3 +563,8 @@ No new Kueue-specific rule beyond the 2026-11-24 list above; the Namespace/crede
 [^CVE-2026-150026]: [CVE-2026-150026](https://nvd.nist.gov/vuln/detail/CVE-2026-150026)
 [^CVE-2026-147639]: [CVE-2026-147639](https://nvd.nist.gov/vuln/detail/CVE-2026-147639)
 [^CVE-2026-149665]: [CVE-2026-149665](https://nvd.nist.gov/vuln/detail/CVE-2026-149665)
+[^config-components-rbac-role.yaml-a3b8]: [`config/components/rbac/role.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/config/components/rbac/role.yaml)
+[^config-components-networkpolicy-manager-ingress.yaml-a3b8]: [`config/components/networkpolicy/manager-ingress.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/config/components/networkpolicy/manager-ingress.yaml)
+[^pkg-config-config.go-a3b8]: [`pkg/config/config.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/config/config.go#L79-L84)
+[^pkg-features-kube_features.go-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1580-L1583)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1150-L1297)
