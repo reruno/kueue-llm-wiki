@@ -7,9 +7,9 @@ state: open
 author: "Singularity23x0"
 author_association: MEMBER
 created: 2026-02-06T13:48:29Z
-updated: 2026-11-14T02:39:53Z
+updated: 2026-12-14T02:42:56Z
 closed: null
-labels: ["kind/bug", "lifecycle/stale"]
+labels: ["kind/bug", "lifecycle/rotten"]
 milestone: null
 assignees: ["Dasmat13"]
 participants: ["Dasmat13", "mimowo", "Singularity23x0", "tenzen-y"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 7
+comments: 8
 ---
 
 # Issue #9030: Error silencing in AdjustResources (pkg/workload/resources.go)
@@ -84,3 +84,5 @@ The adjustment may be difficult to implement until we have a reliable plan for h
 - 2026-11-06T19:53:19Z · @Dasmat13 referenced in PR [#18458](https://github.com/kubernetes-sigs/kueue/pull/18458)
 - 2026-11-14T02:39:50Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/9030#issuecomment-6870354903)
 - 2026-11-14T02:39:53Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-12-14T02:42:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9030#issuecomment-7685815847)
+- 2026-12-14T02:42:56Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
