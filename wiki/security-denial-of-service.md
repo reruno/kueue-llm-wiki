@@ -59,7 +59,18 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-61795
   - id: CVE-2026-85781
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-85781
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: apis-kueue-v1beta2-workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go
+  - id: apis-kueue-v1beta2-resourceflavor_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/resourceflavor_types.go
+  - id: apis-config-v1beta2-configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go
+  - id: CHANGELOG-CHANGELOG-0.15.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.15.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:11:32Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Security — Denial of Service
@@ -89,7 +100,7 @@ The five core patterns appear in every DoS CVE file in `raw/cve/`:
 
 The dominant pattern (32 + 16 CVEs respectively). In Kueue, the highest-risk locations are:
 
-- **Snapshot construction** in [the scheduler cache](cache-architecture.md) — a tenant who registers many ResourceFlavors or PodSets inflates per-cycle work.
+- **Snapshot construction** in [the scheduler cache](cache-architecture.md) — many ResourceFlavors or PodSets inflate per-cycle work. A ResourceFlavor is cluster-scoped, so only a user with cluster-level write access can create one[^apis-kueue-v1beta2-resourceflavor_types.go]. The CRD limits `spec.podSets` to 18 items for each Workload, but it sets no maximum on `count`[^apis-kueue-v1beta2-workload_types.go].
 - **Workqueue depth.** No bound on pending Workloads. A tenant who creates 1M Workloads in a namespace they own forces the workqueue past memory limits. The cluster-admin mitigation is `ResourceQuota{count/workloads.kueue.x-k8s.io: N}`; Kueue itself does not enforce this.
 - **Webhook payload size.** Default `webhook` admission body is 3 MiB; large CRs can still inflate handler memory. Stream-parse or reject early.
 
@@ -99,9 +110,8 @@ The dominant pattern (32 + 16 CVEs respectively). In Kueue, the highest-risk loc
 
 **In Kueue**, the equivalents are:
 
-- Dereferencing `workload.Status.Admission` before the workload is admitted.
-- Dereferencing `cq.Spec.Cohort` when cohort is unset.
-- Dereferencing `rf.Spec.NodeLabels` when the ResourceFlavor uses default labels only.
+- Dereferencing `workload.Status.Admission` before the workload is admitted. The field is a pointer (`*Admission`) and is nil until quota reservation[^apis-kueue-v1beta2-workload_types.go].
+- Pointer fields of the ClusterQueue and ResourceFlavor specs that are optional. Not every optional field is a pointer: `cq.Spec.CohortName` is a string type (`CohortReference`), so an unset value is `""`, not nil. `rf.Spec.NodeLabels` is a map, and a read from a nil map in Go does not panic[^apis-kueue-v1beta2-clusterqueue_types.go][^apis-kueue-v1beta2-resourceflavor_types.go].
 
 Every such deref must be either schema-guaranteed (CRD `+required`) or guarded.
 
@@ -127,7 +137,7 @@ For Kueue-internal mitigations, see the [best-practices checklist](security-best
 
 `CVE-2026-65834` (Capsule, CWE-20/248): `CapsuleConfiguration.Spec.NodeMetadata.ForbiddenLabels.Regex` was not validated by the configuration admission webhook, so a malformed pattern was stored and later reached `regexp.MustCompile` inside the **node admission webhook**, crashing it on every Node create, update or patch. One bad config string took out a cluster-wide admission path.
 
-Kueue equivalents to check: any pattern or selector that arrives from the Configuration file or from a CR and is compiled or parsed inside a webhook handler — `managedJobsNamespaceSelector`, `integrations.podOptions.namespaceSelector`, label selectors on ResourceFlavor node matching. Validate at the point the value is **accepted**, not at the point it is used, and never `MustCompile` a value that crossed a trust boundary. Also relevant to [webhooks](webhooks.md): a panic in a webhook handler is a cluster-wide DoS, not a single-request failure.
+Kueue equivalents to check: any pattern or selector that arrives from the Configuration file or from a CR and is compiled or parsed inside a webhook handler — `managedJobsNamespaceSelector`[^apis-config-v1beta2-configuration_types.go], label selectors on ResourceFlavor node matching. The older `integrations.podOptions.namespaceSelector` is not in the v1beta2 Configuration: v0.15 removed it[^CHANGELOG-CHANGELOG-0.15.md]. Validate at the point the value is **accepted**, not at the point it is used, and never `MustCompile` a value that crossed a trust boundary. Also relevant to [webhooks](webhooks.md): a panic in a webhook handler is a cluster-wide DoS, not a single-request failure.
 
 ## 2026-09 additions: size and lifetime bounds on tenant-supplied artifacts
 
@@ -207,3 +217,8 @@ Few entries in this wave are real DoS bugs, and none affects Kueue directly.
 [^CVE-2026-116472]: [CVE-2026-116472](https://nvd.nist.gov/vuln/detail/CVE-2026-116472)
 [^CVE-2026-109797]: [CVE-2026-109797](https://nvd.nist.gov/vuln/detail/CVE-2026-109797)
 [^CVE-2026-120091]: [CVE-2026-120091](https://nvd.nist.gov/vuln/detail/CVE-2026-120091)
+[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go#L36`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L36) (`podSets` `MaxItems=18`), [L653-L657](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L653-L657) (`count`, no maximum), [L740](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L740) (`Admission *Admission`)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go#L82`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go#L82) (`type CohortReference string`), [L116](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go#L116) (`CohortName`)
+[^apis-kueue-v1beta2-resourceflavor_types.go]: [`apis/kueue/v1beta2/resourceflavor_types.go#L28`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/resourceflavor_types.go#L28) (`scope=Cluster`), [L64](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/resourceflavor_types.go#L64) (`NodeLabels map[string]string`)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go#L70`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go#L70)
+[^CHANGELOG-CHANGELOG-0.15.md]: [`CHANGELOG/CHANGELOG-0.15.md#L331`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.15.md#L331)

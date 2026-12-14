@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security-denial-of-service against kueue@0d9e89905
+
+Audit of security-denial-of-service against kueue@0d9e89905: 12 claims checked, 3 fixed.
+
+- [security-denial-of-service](security-denial-of-service.md): a tenant cannot create ResourceFlavors, because they are cluster-scoped. The CRD limits `spec.podSets` to 18 items.
+- [security-denial-of-service](security-denial-of-service.md): `cq.Spec.Cohort` does not exist. `CohortName` is a string type, and `rf.Spec.NodeLabels` is a map, so neither is a nil-dereference risk.
+- [security-denial-of-service](security-denial-of-service.md): `integrations.podOptions.namespaceSelector` is not in the v1beta2 Configuration. v0.15 removed it.
+
 ### Audit of security-code-patterns against kueue@0d9e89905
 
 Audit of security-code-patterns against kueue@0d9e89905: 22 claims checked, 3 fixed.
