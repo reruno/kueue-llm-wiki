@@ -4,6 +4,22 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-statefulset against kueue@0d9e89905
+
+Audit of integration-statefulset.md against kueue@0d9e89905: 52 claims checked, 11 fixed.
+
+- Stale: the code map links now point to commit `0d9e8990`. `ImplicitlyEnabledFrameworkNames` is at `statefulset_controller.go:51`, not `:44`.
+- Wrong: the "Elastic" row said that a replica change updates the Workload. The webhook rejects replica changes except a scale to zero and a scale up from zero.
+- Wrong: `ImplicitlyEnabledFrameworkNames: ["pod"]` is set in the integration code. It is not a configuration requirement.
+- Wrong: the MultiKueue adapter does not copy status from the worker cluster. When the remote StatefulSet exists, `SyncJob` does nothing.
+- Wrong: `managedJobsNamespaceSelector` applies only to StatefulSets without a queue name. A StatefulSet with a queue name is managed in all namespaces.
+- Stale: the `reconcileWorkload` signature is now `(ctx, sts, wl)`. The reconciler adopts a legacy Workload that has no owner reference, so the "not exploitable" claim is not confirmed in the code.
+- Stale: the legacy-name TODO is `TODO(#17936)`, and `DisableStatefulSetWorkloadNameFallback` controls the fallback.
+- Wrong: the TAS builder is `jobframeworktas.NewPodSetTopologyRequest`, not `jobframework.NewPodSetTopologyRequest`.
+- Wrong: the Pod-owner index key is `.metadata.ownerReferences[apps.StatefulSet]`, not `metadata.ownerReferences.name`.
+- Stale: PR #15412 shipped in v0.21.0. It is not "main only".
+- Stale: `statefulset_pod_reconciler.go` no longer exists. `setDefault` in the main reconciler does the Pod defaulting. The queue-change check looks up the legacy name only while the fallback gate is off.
+
 ### Audit of manage-jobs-selectively against kueue@0d9e89905
 
 Audit of manage-jobs-selectively.md against kueue@0d9e89905: 34 claims checked, 3 fixed.
