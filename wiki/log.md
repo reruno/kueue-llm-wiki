@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of experimental-tools against kueue@0d9e89905
+
+Audit of experimental-tools against kueue@0d9e89905: 48 claims checked, 3 fixed.
+
+- [experimental-tools](experimental-tools.md): the priority booster config field is `timeSharing.interval`, not `timeSharingWindow`. The negative boost is `-timeSharing.negativeBoost`.
+- [experimental-tools](experimental-tools.md): added a note that `kueue-populator` and `kueue-priority-booster` have no own `go.mod`. They build from the root module, which differs from the README rule.
+- [experimental-tools](experimental-tools.md): moved all code links to kueue@0d9e89905 and corrected the line numbers in `Makefile`, `test.mk`, `verify.mk`, `kube_features.go` and the populator controller.
+
 ### Audit of cache-architecture against kueue@a3b839e52
 
 Audit of cache-architecture against kueue@a3b839e52: 70 claims checked, 7 fixed.
