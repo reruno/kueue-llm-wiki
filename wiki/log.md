@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of admission-check against kueue@0d9e89905
+
+Audit of admission-check.md against kueue@0d9e89905: 48 claims checked, 2 fixed.
+
+- Check-applied updates: MultiKueue does not use `podSetUpdates`. The job reconciler adds the worker Pod label. ProvisioningRequest adds annotations and node selectors from `ProvisioningClassDetails`, not node affinity.
+- Lifecycle, Admit step: `SyncAdmittedCondition` also waits until no TAS topology assignment is pending.
+
 ### Audit of integration-leaderworkerset against kueue@0d9e89905
 
 Audit of integration-leaderworkerset.md against kueue@0d9e89905: 46 claims checked, 13 fixed.

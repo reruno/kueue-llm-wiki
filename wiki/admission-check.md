@@ -69,7 +69,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L391-L454
   - id: pkg-controller-jobframework-reconciler.go-capacitybuffer-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2600-L2611
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pkg-workload-admissionchecks.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/admissionchecks.go#L36-L57
+  - id: pkg-controller-admissionchecks-provisioning-controller.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/provisioning/controller.go#L1006-L1023
+  - id: pkg-controller-jobframework-reconciler.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L2596-L2611
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:11:59Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # AdmissionCheck
@@ -101,7 +108,7 @@ External controllers can implement their own checks with their own `controllerNa
 
 1. **Add the states.** `reconcileSyncAdmissionChecks` in the Workload controller ([`pkg/controller/core/workload_controller.go:1340`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1340)) adds a `Pending` state for each check that applies. `workload.AdmissionChecksForWorkload` decides which checks apply. Before the quota reservation, only the checks that apply to all flavors of the ClusterQueue apply. After the reservation, a check applies when its `onFlavors` intersect the assigned flavors[^pkg-workload-workload.go].
 2. **Set the state.** The controller of the check sets the state.
-3. **Admit.** When the Workload holds a quota reservation, is not evicted, and all its checks are `Ready`, the Workload controller sets `Admitted=True` with `workload.SyncAdmittedCondition`. If all checks are already `Ready` when the scheduler reserves quota, the scheduler sets `Admitted` in the same write.
+3. **Admit.** When the Workload holds a quota reservation, is not evicted, and all its checks are `Ready`, the Workload controller sets `Admitted=True` with `workload.SyncAdmittedCondition`. With TAS, `SyncAdmittedCondition` also waits until no topology assignment is pending[^pkg-workload-admissionchecks.go-0d9e]. If all checks are already `Ready` when the scheduler reserves quota, the scheduler sets `Admitted` in the same write.
 4. **Evict or deactivate.** `reconcileCheckBasedEviction` ([line 1292](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1292)) handles `Retry` and `Rejected`. See below.
 
 Each state in `status.admissionChecks[]` has these fields ([`apis/kueue/v1beta2/workload_types.go:897`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L897)):
@@ -130,7 +137,7 @@ The Workload controller does not process the checks of a Concurrent Admission Pa
 
 ## Check-applied updates
 
-A check can populate `status.admissionChecks[].podSetUpdates` with extra labels, annotations, tolerations, or node selectors that must be merged into the job's PodTemplate at unsuspend time. This is how ProvisioningRequest injects node-affinity to the specific provisioned capacity block, and how MultiKueue labels worker-cluster workloads.
+A check can populate `status.admissionChecks[].podSetUpdates` with extra labels, annotations, tolerations, or node selectors that must be merged into the job's PodTemplate at unsuspend time. The ProvisioningRequest check uses it to add the `consume-provisioning-request` and `provisioning-class-name` annotations. It also adds node selectors from `ProvisioningRequestConfig.spec.podSetUpdates`, with values from the `ProvisioningClassDetails` of the request[^pkg-controller-admissionchecks-provisioning-controller.go-0d9e]. MultiKueue does not use `podSetUpdates`. The job reconciler adds the MultiKueue worker Pod label when the Workload has the `MultiKueueOriginLabel`[^pkg-controller-jobframework-reconciler.go-0d9e].
 
 **Correction (2026-10-21)**: the updates live in the Workload **status**, at `status.admissionChecks[].podSetUpdates[]` (each entry is keyed by PodSet `name`), not in `spec`. Code reads them from `wl.Status.AdmissionChecks[*].PodSetUpdates`[^pkg-controller-elasticjobs-elastic_job_ungater.go] ([topology-aware-scheduling](topology-aware-scheduling.md) NodeHotSwap section). Other consumers besides the unsuspend-time template merge:
 
@@ -264,3 +271,6 @@ The PodTemplate comparison, the shared PodTemplate fixes and the buffer names ar
 [^pkg-controller-admissionchecks-capacitybuffer-controller.go-pending-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L261-L315)
 [^pkg-controller-admissionchecks-capacitybuffer-controller.go-release-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L391-L454)
 [^pkg-controller-jobframework-reconciler.go-capacitybuffer-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2600-L2611)
+[^pkg-workload-admissionchecks.go-0d9e]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/admissionchecks.go#L36-L57)
+[^pkg-controller-admissionchecks-provisioning-controller.go-0d9e]: [`pkg/controller/admissionchecks/provisioning/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/provisioning/controller.go#L1006-L1023)
+[^pkg-controller-jobframework-reconciler.go-0d9e]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L2596-L2611)
