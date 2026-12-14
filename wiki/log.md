@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-kubeflow against kueue@0d9e89905
+
+Audit of integration-kubeflow against kueue@0d9e89905: 38 claims checked, 3 fixed.
+
+- [integration-kubeflow](integration-kubeflow.md): The replica map field is not `spec.replicaSpecs`. Each kind has its own field, for example `pytorchReplicaSpecs` and `mpiReplicaSpecs`.
+- [integration-kubeflow](integration-kubeflow.md): Removed the "pending the next patch" state of #17730 and #17731. The fix shipped in v0.21.0, v0.20.4 and v0.19.11.
+- [integration-kubeflow](integration-kubeflow.md): Removed the "pending the next patch" state of #17666 and #17672. The fix shipped in v0.21.0, v0.20.4 and v0.19.11.
+
 ### Audit of resource-transformer against kueue@0d9e89905
 
 Audit of resource-transformer against kueue@0d9e89905: 34 claims checked, 4 fixed.

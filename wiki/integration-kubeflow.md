@@ -43,7 +43,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go
   - id: pkg-controller-jobs-mpijob-mpijob_controller.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
+  - id: pkg-controller-jobs-kubeflow-jobs-pytorchjob-pytorchjob_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/kubeflow/jobs/pytorchjob/pytorchjob_controller.go
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:04:05Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Integration: Kubeflow training jobs
@@ -74,7 +79,9 @@ All links are at commit `272f3f31`.
 
 ## The common pattern
 
-Kubeflow training jobs share a shape: `spec.replicaSpecs[ReplicaType]` defines per-role replica counts and templates (e.g. `Master`, `Worker`, `PS`, `Chief`, `Launcher`). Kueue produces one PodSet per replica type.
+Kubeflow training jobs share a shape: a map from replica type to replica spec defines per-role replica counts and templates (e.g. `Master`, `Worker`, `PS`, `Chief`, `Launcher`). Kueue produces one PodSet per replica type.
+
+Each kind has its own name for this map field. The fields are `pytorchReplicaSpecs`, `tfReplicaSpecs`, `xgbReplicaSpecs`, `paddleReplicaSpecs`, `jaxReplicaSpecs` and, for MPIJob, `mpiReplicaSpecs`.[^pkg-controller-jobs-kubeflow-jobs-pytorchjob-pytorchjob_controller.go][^pkg-controller-jobs-mpijob-mpijob_controller.go]
 
 All support `.spec.runPolicy.suspend` (mirroring `batch/v1.Job`), which Kueue toggles exactly the same way as the batch Job integration.
 
@@ -116,8 +123,8 @@ Topology-aware PyTorchJobs ([issue #1476](https://github.com/kubernetes-sigs/kue
 
 Rank-ordered ungating for grouped Kubeflow v1 jobs and MPIJobs (`kueue.x-k8s.io/podset-group-name`) was fixed by [PR #17689](https://github.com/kubernetes-sigs/kueue/pull/17689) and [PR #17640](https://github.com/kubernetes-sigs/kueue/pull/17640). See [topology-aware-scheduling](topology-aware-scheduling.md) for the full rules. In short:
 
-- **Kubeflow v1 grouped PodSets** (e.g. PyTorchJob Master + Worker) now get `kueue.x-k8s.io/pod-index-offset: "0"` in `RunWithPodSetsInfo`, applied after `podset.Merge`. The same default applies to **MPIJob without `runLauncherAsWorker`**[^pr-17689]. Backports pr-17730 (0.20) and pr-17731 (0.19) are merged and pending the next patch.
-- **MPIJob with `runLauncherAsWorker: true`** gets no default. When it is grouped, the MPIJob webhook accepts an unset or `"1"` Worker `pod-index-offset` and rejects any other value. This fixes a regression from #17289, which shipped in v0.20.3 / v0.19.10: grouped MPIJobs whose Worker offset is `"1"` stayed suspended[^pr-17640]. Backports pr-17666 (0.20) and pr-17672 (0.19) are pending the next patch.
+- **Kubeflow v1 grouped PodSets** (e.g. PyTorchJob Master + Worker) now get `kueue.x-k8s.io/pod-index-offset: "0"` in `RunWithPodSetsInfo`, applied after `podset.Merge`. The same default applies to **MPIJob without `runLauncherAsWorker`**[^pr-17689]. The fix shipped in v0.21.0, v0.20.4 (#17730) and v0.19.11 (#17731).[^CHANGELOG-CHANGELOG-0.21.md]
+- **MPIJob with `runLauncherAsWorker: true`** gets no default. When it is grouped, the MPIJob webhook accepts an unset or `"1"` Worker `pod-index-offset` and rejects any other value. This fixes a regression from #17289, which shipped in v0.20.3 / v0.19.10: grouped MPIJobs whose Worker offset is `"1"` stayed suspended[^pr-17640]. The fix shipped in v0.21.0, v0.20.4 (#17666) and v0.19.11 (#17672).[^CHANGELOG-CHANGELOG-0.21.md]
 
 ## MPIJob: nil replica specs
 
@@ -144,3 +151,5 @@ These webhooks did not re-run create-time validation on update, so a suspended j
 [^pr-16973]: [PR #16973](https://github.com/kubernetes-sigs/kueue/pull/16973)
 [^pkg-controller-jobs-kubeflow-kubeflowjob-kubeflowjob_controller.go]: [`pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go)
 [^pkg-controller-jobs-mpijob-mpijob_controller.go]: [`pkg/controller/jobs/mpijob/mpijob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/mpijob/mpijob_controller.go)
+[^pkg-controller-jobs-kubeflow-jobs-pytorchjob-pytorchjob_controller.go]: [`pkg/controller/jobs/kubeflow/jobs/pytorchjob/pytorchjob_controller.go#L112`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/kubeflow/jobs/pytorchjob/pytorchjob_controller.go#L112)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md), and the v0.20.4 and v0.19.11 sections of `CHANGELOG-0.20.md` and `CHANGELOG-0.19.md`
