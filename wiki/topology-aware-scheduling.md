@@ -491,6 +491,40 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1370
   - id: pkg-controller-jobframework-tas-tas_validation.go-grouping
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/tas/tas_validation.go#L260
+  - id: pr-15575
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15575
+  - id: issue-14304
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14304
+  - id: pr-16339
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16339
+  - id: pr-20740
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20740
+  - id: issue-20299
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20299
+  - id: pr-19237
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19237
+  - id: pkg-util-tas-node.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/tas/node.go#L23-L38
+  - id: pkg-controller-tas-node_controller.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/node_controller.go#L150-L170
+  - id: pkg-controller-tas-node_controller.go-podhandler-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/node_controller.go#L808-L828
+  - id: pkg-controller-tas-indexer-indexer.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/indexer/indexer.go#L81-L87
+  - id: pkg-cache-scheduler-tas_residual_pods.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_residual_pods.go
+  - id: pkg-cache-scheduler-tas_non_tas_pod_cache.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_non_tas_pod_cache.go#L338-L392
+  - id: pkg-cache-scheduler-snapshot.go-residual-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L735-L770
+  - id: pkg-scheduler-scheduler.go-deferredfit-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L677-L712
+  - id: pkg-cache-queue-cluster_queue.go-preemptor-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L552-L568
+  - id: pkg-controller-tas-topology_ungater.go-shrink-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/topology_ungater.go#L343-L524
+  - id: pkg-features-kube_features.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1452-L1454
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -1072,11 +1106,63 @@ The gain is in the snapshot step. A new writer of `wlUsage` must keep the index 
 
 After pr-20699, the snapshot still compared each bound TAS Pod with the active reservations (`tasPodsForWorkload`, then `covers`). Thus, the cycle time grew with the number of bound Pods. [Issue #20705](https://github.com/kubernetes-sigs/kueue/issues/20705) measured about 96% of the cycle in `unreservedTASUsageAndPods`. Now `nonTasUsageCache` no longer keeps its own `podtracker.Tracker` (`tasPods`), which needed a full `DeepCopy` of each `*corev1.Pod`. It keeps `*tasPodUsageValue` pointers directly in `tasPodsByWorkload`, plus an index for Workload slices. Kueue indexes Pods without a Workload annotation under the empty reference, and never looks up a reservation under that key. `SimulateResidualTASPodRelease` goes through the residual Pods with the index. The `covers` and assignment checks of `tasReservation` and `tasReservations` take pointers. The benchmark for each cycle with the gate on gives 42.14 ms, 1.06 MB and 14,248 allocs before, and 23.74 ms, 555 kB and 4,204 allocs after[^pr-20716].
 
-The scan over all bound Pods stays. Issue #20705 is still open. It proposes to keep the covered or residual state of each Pod up to date on Pod, reservation and quota-release events. It notes that Pod events take only the `nonTasUsageCache` lock, but reservations are under the `tasCache` lock. Thus, one lock (or a fixed lock order) must guard both[^issue-20705].
+pr-20716 alone did not remove the scan over all bound Pods. [PR #20740](https://github.com/kubernetes-sigs/kueue/pull/20740) removes it and closes issue #20705. See the next section[^issue-20705].
 
 ## Elastic replacement Pods no longer stay gated when two ungaters disagree (pr-18981 picks pr-20591 / pr-20592)
 
 With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an elastic Workload could stay gated forever. This occurred when `ElasticJobUngater` and `TopologyUngater` selected different Pods to ungate. The fix is on release-0.21 and release-0.20[^pr-20591][^pr-20592]. For how the elastic ungater selects Pods, see the `pod-index-offset` paragraph in [Rank-based ungating](#rank-based-ungating-topology-ungater).
+
+## Residual Pod accounting on main (`TASResidualPodAccounting`, Beta/on in 0.21)
+
+The gate `TASResidualPodAccounting` is Beta and on by default since 0.21. It requires `TopologyAwareScheduling`[^pkg-features-kube_features.go-a3b8]. [PR #16339](https://github.com/kubernetes-sigs/kueue/pull/16339) added it (fixes issue #16337)[^pr-16339].
+
+- **What counts.** A bound, non-terminal TAS Pod can still use node resources after its Workload releases the reservation. Before the fix, the non-TAS usage cache did not count such Pods. Thus, the next snapshot saw the used capacity as free. Now the cache counts the usage of each bound TAS Pod that no active reservation covers. An active reservation covers its own Pods, also through replacement-slice and Concurrent Admission aliases. Thus, Kueue does not count a Pod two times[^pr-16339].
+- **No extra preemption.** `Snapshot.SimulateResidualTASPodRelease` removes, in the simulation only, the residual Pods that will leave: Pods with a `deletionTimestamp`, Pods of a Workload that releases its quota, and Pods that the Workload itself owns. The scheduler library and the DRA checker also release these Pods in the simulation. A fit in this simulation never admits the Workload while the Pods stay bound. It gives only `DeferredFit`[^pkg-cache-scheduler-snapshot.go-residual-a3b8].
+- **The wait.** For `DeferredFit` with `WaitingForResidualTASPods`, the scheduler sets the message "Workload will fit after bound Pods from released TAS reservations terminate or are deleted". The quota-reserved reason is `WaitingForPreemptedWorkloads` and the requeue reason is `PendingPreemption`. Unlike the other `DeferredFit` cases, the residual wait keeps the `FlavorScanState`, so that later attempts can try other flavors[^pkg-scheduler-scheduler.go-deferredfit-a3b8].
+
+### The residual usage is updated on events (pr-20740, fixes issue-20705)
+
+Before [PR #20740](https://github.com/kubernetes-sigs/kueue/pull/20740), each `Cache.Snapshot` called `unreservedTASUsageAndPods`, and that function compared each bound TAS Pod with the active reservations. Now `nonTasUsageCache` keeps the residual Pods (`residualTASPods`) and their usage for each node (`residualTASNodeUsage`). It updates them on events[^pr-20740][^pkg-cache-scheduler-tas_residual_pods.go-a3b8]:
+
+- A Pod event checks only that Pod (`markResidualTASPod`, `unmarkResidualTASPod`). The usage of a residual Pod includes one Pod slot (`resources.OnePodRequest`).
+- A reservation change checks only the Pods of that Workload and of its aliases (`refreshResidualTASPods`). It uses the `tasPodsByWorkload` and `tasPodsBySliceWorkload` indexes.
+- A Workload update removes its reservation and adds it again. `removeTASReservation` puts the reservation in `pendingRemovals`. `addTASReservation` takes it back from there. If the owners, aliases and hostnames stay the same, Kueue checks no Pod. A removal that is not added back is applied at the next snapshot (`applyPendingTASRemovals`)[^pkg-cache-scheduler-tas_non_tas_pod_cache.go-a3b8].
+- The snapshot copies only the residual Pods and their usage for each node (`applyResidualTASUsage`).
+
+The TAS reservations moved from `tasCache` to `nonTasUsageCache`. Thus, one lock guards the bound Pods and the reservations that cover them. A randomized unit test (`TestResidualTASPodsMatchFullScan`) compares the cached state with a full scan. The PR reports `BenchmarkSchedulerTASWithBoundPods` (2000 Workloads × 16 bound Pods) at 5.17 ms for each cycle before and 0.33 ms after[^pr-20740].
+
+A new input of `covers` must also start a refresh. If it does not, the cached residual state becomes stale. This is the design constraint that issue #20705 gives[^issue-20705].
+
+### Known limitation: a residual-Pod wait blocks a BestEffortFIFO ClusterQueue (issue-20299)
+
+The residual wait uses the requeue reason `PendingPreemption`. `requeueIfNotPresent` then records the Workload as the preemptor of the ClusterQueue. In a `BestEffortFIFO` ClusterQueue, the preemptor stays at the head[^pkg-scheduler-scheduler.go-deferredfit-a3b8][^pkg-cache-queue-cluster_queue.go-preemptor-a3b8]. Thus, no other Workload of the ClusterQueue is tried until the residual Pods leave. This is true also for Workloads that fit on other nodes[^issue-20299].
+
+The wait has no time limit. A Pod with a `deletionTimestamp` counts as "about to leave" also after its deletion deadline (the `deleting` field of the cached Pod comes only from `DeletionTimestamp != nil`)[^pkg-cache-scheduler-tas_non_tas_pod_cache.go-a3b8]. A Pod stuck in `Terminating` can thus stop admission in the ClusterQueue until somebody removes the Pod or cordons its node. No preemption is necessary to get there: a deleted Workload whose Pods drain, or a deactivated Workload whose Pods are still initializing, is sufficient. The reporter saw a waiting Workload evaluated 5,338 times in 61 s on kind, while a 1-Pod Workload that fit on a free node was not evaluated[^issue-20299]. [PR #20300](https://github.com/kubernetes-sigs/kueue/pull/20300) proposes a fix.
+
+## Node failures are keyed by the `kubernetes.io/hostname` label (pr-15575, fixes issue-14304)
+
+A hostname-level `TopologyAssignment` stores the value of the `kubernetes.io/hostname` label. Kubernetes lets this value differ from `Node.metadata.name`. Before [PR #15575](https://github.com/kubernetes-sigs/kueue/pull/15575), the node failure controller used the Node name. A Ready Node was then not found, and Kueue wrote it into `status.unhealthyNodes`. A NotReady Node did not match the `AdmittedWorkloadNodesKey` index, so Kueue did not evict its Workloads[^issue-14304][^pr-15575].
+
+Now all node-failure paths use the hostname value:
+
+- `utiltas.NodeHostname(node)` returns the `kubernetes.io/hostname` label. If the label is missing or empty, it returns the Node name. Thus, clusters where the two values are equal work as before[^pkg-util-tas-node.go-a3b8].
+- Node events enqueue `NodeHostname(node)`. `nodeReconciler.Reconcile` reads the Node through the `NodeHostnameKey` field index (`metadata.hostname`)[^pkg-controller-tas-indexer-indexer.go-a3b8][^pkg-controller-tas-node_controller.go-a3b8].
+- The label is not unique. If the index returns more than one Node, the reconcile logs the Node names at error level and returns without a change. A later Node event starts the reconcile again[^pkg-controller-tas-node_controller.go-a3b8].
+- `nodeFailurePodHandler` enqueues the hostname from the Pod `nodeSelector` for pending Pods and also for terminated or deleting Pods. Only when a bound Pod has no hostname selector does it use `pod.Spec.NodeName`[^pkg-controller-tas-node_controller.go-podhandler-a3b8].
+- `status.unhealthyNodes[].name` keeps the hostname value. The replacement, the topology ungater and the flavor assigner compare it with `TopologyAssignment` values. Thus, no API change was necessary[^pr-15575].
+
+## Elastic shrink releases whole unused slices (pr-19237, fixes issue-18371)
+
+With `ElasticJobsViaWorkloadSlicesWithTAS` (Alpha, off), the topology ungater trims the topology assignment after a scale-down (`reconcileElasticShrink`). Before [PR #19237](https://github.com/kubernetes-sigs/kueue/pull/19237), a PodSet with a slice topology request kept its full assignment. Now `trimPodSetTopologyAssignment` does these steps[^pr-19237][^pkg-controller-tas-topology_ungater.go-shrink-a3b8]:
+
+1. It skips the Workload while `status.unhealthyNodes` is not empty, because node recovery needs the full assignment.
+2. It rounds the remaining count up to a multiple of the outermost slice size (`OutermostSliceSize`). If this count is not less than the assigned total, nothing changes.
+3. It lists the non-terminated Pods of the PodSet. If their number is not equal to the remaining count, it waits. Terminating Pods count until they leave.
+4. For a sliced PodSet, each Pod must have a rank below the kept count. Without `PodIndexLabel`, or with a missing, duplicate or too high rank, nothing is released. The reason is logged at V(3).
+5. It counts the Pods in each domain. An unbound Pod, a Node without a topology label, or a Pod outside the assignment stops the release. A missing Node makes the PodSet stay whole, and the reconcile retries.
+6. `releaseUnusedSlices` walks the slots in assignment order in chunks of the slice size. It keeps each slice that holds a used slot, and releases the other slices. A partly used slice stays reserved. Domains with count 0 are removed.
+
+If one sliced PodSet cannot be trimmed, the other PodSets still shrink. Kueue patches `status.admission` only when an assignment changes[^pkg-controller-tas-topology_ungater.go-shrink-a3b8].
 
 ## Known limitation: a PodSet group with more than two PodSets panics the scheduler (issue-21120)
 
@@ -1248,3 +1334,20 @@ A `podSetGroupName` group is a leader and workers, so it must have two PodSets. 
 [^issue-21120]: [Issue #21120](https://github.com/kubernetes-sigs/kueue/issues/21120)
 [^pkg-cache-scheduler-tas_flavor_snapshot.go-findleader]: [`pkg/cache/scheduler/tas_flavor_snapshot.go#L1370`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1370)
 [^pkg-controller-jobframework-tas-tas_validation.go-grouping]: [`pkg/controller/jobframework/tas/tas_validation.go#L260`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/tas/tas_validation.go#L260)
+[^pr-15575]: [PR #15575](https://github.com/kubernetes-sigs/kueue/pull/15575)
+[^issue-14304]: [Issue #14304](https://github.com/kubernetes-sigs/kueue/issues/14304)
+[^pr-16339]: [PR #16339](https://github.com/kubernetes-sigs/kueue/pull/16339)
+[^pr-20740]: [PR #20740](https://github.com/kubernetes-sigs/kueue/pull/20740)
+[^issue-20299]: [Issue #20299](https://github.com/kubernetes-sigs/kueue/issues/20299)
+[^pr-19237]: [PR #19237](https://github.com/kubernetes-sigs/kueue/pull/19237)
+[^pkg-util-tas-node.go-a3b8]: [`pkg/util/tas/node.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/tas/node.go#L23-L38)
+[^pkg-controller-tas-node_controller.go-a3b8]: [`pkg/controller/tas/node_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/node_controller.go#L150-L170)
+[^pkg-controller-tas-node_controller.go-podhandler-a3b8]: [`pkg/controller/tas/node_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/node_controller.go#L808-L828)
+[^pkg-controller-tas-indexer-indexer.go-a3b8]: [`pkg/controller/tas/indexer/indexer.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/indexer/indexer.go#L81-L87)
+[^pkg-cache-scheduler-tas_residual_pods.go-a3b8]: [`pkg/cache/scheduler/tas_residual_pods.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_residual_pods.go)
+[^pkg-cache-scheduler-tas_non_tas_pod_cache.go-a3b8]: [`pkg/cache/scheduler/tas_non_tas_pod_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_non_tas_pod_cache.go#L338-L392)
+[^pkg-cache-scheduler-snapshot.go-residual-a3b8]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L735-L770)
+[^pkg-scheduler-scheduler.go-deferredfit-a3b8]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L677-L712)
+[^pkg-cache-queue-cluster_queue.go-preemptor-a3b8]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L552-L568)
+[^pkg-controller-tas-topology_ungater.go-shrink-a3b8]: [`pkg/controller/tas/topology_ungater.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/topology_ungater.go#L343-L524)
+[^pkg-features-kube_features.go-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1452-L1454)

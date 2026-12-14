@@ -112,7 +112,21 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19154
   - id: pr-19877
     resource: https://github.com/kubernetes-sigs/kueue/pull/19877
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:08Z" }
+  - id: pr-20967
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20967
+  - id: issue-21121
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21121
+  - id: pr-17481
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17481
+  - id: pkg-cache-scheduler-tas_flavor_snapshot.go-build-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1309-L1343
+  - id: pkg-cache-scheduler-was-virtual_podgroups.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_podgroups.go#L84-L105
+  - id: pkg-scheduler-assignment-was-was_planner.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/was/was_planner.go#L216-L222
+  - id: pkg-scheduler-flavorassigner-assignment.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/assignment.go#L127-L148
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Workload-Aware Scheduling (WAS) and the scheduling simulator
@@ -307,6 +321,18 @@ Limits of the deep planner at this commit:
 - Workloads with DRA devices are rejected (see above).
 - Open bugs: a scheduler panic when the library places a Pod on a node outside the TAS topology ([issue #20265](https://github.com/kubernetes-sigs/kueue/issues/20265)), wrong Pod mapping for Concurrent Admission Variants ([issue #18192](https://github.com/kubernetes-sigs/kueue/issues/18192)), and no preemption of quota-reserving Workloads without Pods ([issue #18962](https://github.com/kubernetes-sigs/kueue/issues/18962)).[^issue-20265][^issue-18192][^issue-18962]
 
+### The node-outside-topology panic (issue-20265)
+
+`TASFlavorSnapshot.BuildTopologyAssignmentsForPodSet` maps each node of the library placement to a leaf with `s.nodeToDomain`. On main it does not check that the node is in the map. A node that the TAS snapshot excluded thus gives a missing leaf, and the `kueue-controller-manager` process exits[^pkg-cache-scheduler-tas_flavor_snapshot.go-build-a3b8][^issue-20265]. The release-0.21 branch has a guard ([PR #20967](https://github.com/kubernetes-sigs/kueue/pull/20967), a cherry-pick of the guard part of PR #20798). On that branch, such a placement fails the assignment. The planner records `NoFit` with `SchedulingSimulationFailed` for each failed PodSet and sets no preemption targets. The failure message lists at most three sorted node names, then a count[^pr-20967]. PR #20798 proposes the same guard for main.
+
+### Known limitation: a long `podSetGroupName` panics the deep planner (issue-21121)
+
+`virtualGroupName` builds the name of a virtual PodGroup as `virtual-<prefix>-<workload name><suffix>`. The suffix holds the full group ID (`g.podsetgroup.<groupName>`) and a 5-character hash. The function computes `maxWlLen = 253 - len(basePrefix) - len(suffix)` and slices `wlName[:maxWlLen]` without a check for a negative value[^pkg-cache-scheduler-was-virtual_podgroups.go-a3b8]. Thus, a `podSetGroupName` of 222 characters or more (221 with an enclosing CompositePodGroup) gives `slice bounds out of range`, and the process exits. The Workload CRD allows 256 characters, and the job TAS webhook checks only that the value is not an unsigned integer. The panic needs `SchedulerLibraryIntegration`, `SchedulerLibraryDeepIntegration` (both Alpha, off), the `KubeSchedulerDeepIntegration` planner and a TAS flavor[^issue-21121].
+
+### Failure reporting is linear (pr-17481)
+
+`recordSimulationFailures` builds one `Status` with the `SchedulingSimulationFailed` reason for each failed PodSet. It then calls `Assignment.ResolvePodSetFailures` one time with the map[^pkg-scheduler-assignment-was-was_planner.go-a3b8]. That method goes through the PodSets one time, demotes each failed PodSet and the representative mode to `NoFit`, and stops when no failure is left. It updates the flavor attempts of the assigned flavors only when `UnadmittedWorkloadsObservability` is on[^pkg-scheduler-flavorassigner-assignment.go-a3b8]. [PR #17481](https://github.com/kubernetes-sigs/kueue/pull/17481) made this change (fixes issue #17347). It replaced repeated `PodSetAssignmentByName` lookups and does not change behaviour[^pr-17481].
+
 The deep integration has no merged KEP at this commit.
 The design is in the open PR [#17402](https://github.com/kubernetes-sigs/kueue/pull/17402) (KEP-13151), for issue [#13151](https://github.com/kubernetes-sigs/kueue/issues/13151).[^pr-17402][^issue-13151]
 Treat it as a design proposal, not as shipped behaviour.
@@ -393,3 +419,10 @@ See [testing-e2e](testing-e2e.md).
 [^pr-19152]: [PR #19152](https://github.com/kubernetes-sigs/kueue/pull/19152)
 [^pr-19154]: [PR #19154](https://github.com/kubernetes-sigs/kueue/pull/19154)
 [^pr-19877]: [PR #19877](https://github.com/kubernetes-sigs/kueue/pull/19877)
+[^pr-20967]: [PR #20967](https://github.com/kubernetes-sigs/kueue/pull/20967)
+[^issue-21121]: [Issue #21121](https://github.com/kubernetes-sigs/kueue/issues/21121)
+[^pr-17481]: [PR #17481](https://github.com/kubernetes-sigs/kueue/pull/17481)
+[^pkg-cache-scheduler-tas_flavor_snapshot.go-build-a3b8]: [`pkg/cache/scheduler/tas_flavor_snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1309-L1343)
+[^pkg-cache-scheduler-was-virtual_podgroups.go-a3b8]: [`pkg/cache/scheduler/was/virtual_podgroups.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/virtual_podgroups.go#L84-L105)
+[^pkg-scheduler-assignment-was-was_planner.go-a3b8]: [`pkg/scheduler/assignment/was/was_planner.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/assignment/was/was_planner.go#L216-L222)
+[^pkg-scheduler-flavorassigner-assignment.go-a3b8]: [`pkg/scheduler/flavorassigner/assignment.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/assignment.go#L127-L148)

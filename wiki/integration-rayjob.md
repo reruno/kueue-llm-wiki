@@ -139,6 +139,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_controller.go#L130
   - id: pkg-features-kube_features.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1474
+  - id: pr-19099
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19099
+  - id: site-content-en-docs-tasks-run-rayclusters.md-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/run/rayclusters.md#L89-L123
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -287,6 +291,15 @@ The RayCluster webhook now reuses the same shared `raycluster.ValidateCreate` us
 - RayJob is the top-level Kueue-managed object for in-tree autoscaling, so enabling autoscaling must not change `spec.suspend`; the test helper `EnableInTreeAutoscaling` no longer forces `Suspend=false`[^pr-15840] (backports [PR #15841](https://github.com/kubernetes-sigs/kueue/pull/15841), [PR #15842](https://github.com/kubernetes-sigs/kueue/pull/15842)).
 - MultiKueue reverse sync for an autoscaling RayJob is triggered from the child RayCluster on the worker cluster, see [elastic-jobs: MultiKueue and elastic slices](elastic-jobs.md#multikueue-and-elastic-slices)[^pr-16315].
 - `RayService.PodSets` uses the `client.Client` passed in (no package-level reconciler state)[^pr-16042].
+
+## Recommended Ray autoscaler settings for elastic Ray workloads (pr-19099)
+
+Two Ray autoscaler defaults work badly with elastic Ray workloads (`kueue.x-k8s.io/elastic-job: "true"` and `enableInTreeAutoscaling: true`) under Kueue quota. The RayCluster task page recommends Ray 2.60.0 or later and these `autoscalerOptions.env` values[^site-content-en-docs-tasks-run-rayclusters.md-a3b8]:
+
+- `AUTOSCALER_MAX_CONCURRENT_LAUNCHES` (Ray default `10`): set it to at least the largest number of worker Pods that one scale-up adds. With the default, the autoscaler splits a large scale-up into steps. Each step makes a Workload slice. Kueue can admit the first slices while the later slices wait for quota. Then the Ray application runs with only part of the capacity.
+- `RAY_AUTOSCALER_PENDING_NODE_IDLE_TIMEOUT_S` (Ray default: off; the docs use `60`): removes gated pending workers that no resource demand needs. It needs Ray 2.60.0 and autoscaler v2. Without it, such workers stay until the one-hour allocate timeout, and their Workload slice continues to wait for quota. For a RayJob, the autoscaler can remove pending workers before the job is submitted, because there is no demand yet.
+
+The RayJob and RayService pages link to this section. These are recommendations in the docs. Kueue does not set these values[^pr-19099].
 
 ## RayService suspend uses the top-level `spec.suspend` (KubeRay ≥ 1.7)
 
@@ -441,3 +454,5 @@ The `RayServiceValidateUpgradeStrategy` gate (Beta, on since v0.20) controls the
 [^pkg-controller-jobs-rayjob-rayjob_controller.go-a3b8]: [`pkg/controller/jobs/rayjob/rayjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayjob/rayjob_controller.go#L231)
 [^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8]: [`pkg/controller/jobs/rayservice/rayservice_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_controller.go#L130)
 [^pkg-features-kube_features.go-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1474)
+[^pr-19099]: [PR #19099](https://github.com/kubernetes-sigs/kueue/pull/19099)
+[^site-content-en-docs-tasks-run-rayclusters.md-a3b8]: [`site/content/en/docs/tasks/run/rayclusters.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/run/rayclusters.md#L89-L123)

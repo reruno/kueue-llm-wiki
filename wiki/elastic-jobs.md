@@ -219,6 +219,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workloadslicing/workloadslicing.go#L449
   - id: pr-13489
     resource: https://github.com/kubernetes-sigs/kueue/pull/13489
+  - id: pr-19237
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19237
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -468,6 +470,8 @@ The reason is that the next slice's request is sized as an increment over the la
 
 With `ElasticJobsViaWorkloadSlicesWithTAS`, Pods above the new count of a scaled-down elastic Workload have no domain in the truncated assignment. The topology ungater used to drop rank-based ordering for the whole PodSet then, and could ungate those Pods into lower ranks' domains. It now lends free domain capacity in ascending rank order[^pr-16771] (backports [PR #17339](https://github.com/kubernetes-sigs/kueue/pull/17339)/0.20, [PR #17341](https://github.com/kubernetes-sigs/kueue/pull/17341)/0.19; shipped in v0.20.3 / v0.19.10 per the CHANGELOGs). Details: [topology-aware-scheduling: Rank-based ungating (topology ungater)](topology-aware-scheduling.md#rank-based-ungating-topology-ungater).
 
+After a scale-down, the topology ungater also trims the topology assignment. Since [PR #19237](https://github.com/kubernetes-sigs/kueue/pull/19237), a PodSet with a slice topology request releases each whole slice that no remaining Pod uses. This needs ranked Pods. A partly used slice stays reserved[^pr-19237]. Details: [topology-aware-scheduling: Elastic shrink releases whole unused slices](topology-aware-scheduling.md#elastic-shrink-releases-whole-unused-slices-pr-19237-fixes-issue-18371).
+
 ## PodsReady while a scale-up slice is pending
 
 With `waitForPodsReady`, a scale-up could get the **admitted** slice evicted with `PodsReadyTimeout` while the replacement slice waited for quota. The eviction suspended the job, e.g. deleting the head of a RayCluster a user was working on. Three fixes work together. All were merged on main and backported to release-0.20 and release-0.19 after v0.20.3 / v0.19.10 were prepared, so they are pending the next patch releases[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. Details: [wait-for-pods-ready: Elastic jobs: PodsReady stays on the admitted slice](wait-for-pods-ready.md#elastic-jobs-podsready-stays-on-the-admitted-slice).
@@ -647,3 +651,4 @@ Scenario: slice `B` replaces admitted slice `A1`. `B` reserves quota and waits f
 [^pkg-scheduler-scheduler.go-reducer]: [`pkg/scheduler/scheduler.go#L1975`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1975)
 [^pkg-workloadslicing-workloadslicing.go-a3b8]: [`pkg/workloadslicing/workloadslicing.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workloadslicing/workloadslicing.go#L449)
 [^pr-13489]: [PR #13489](https://github.com/kubernetes-sigs/kueue/pull/13489)
+[^pr-19237]: [PR #19237](https://github.com/kubernetes-sigs/kueue/pull/19237)

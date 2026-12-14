@@ -295,6 +295,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2642
   - id: pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111
+  - id: pr-20311
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20311
+  - id: site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/manage/setup_multikueue.md#L29-L45
+  - id: examples-multikueue-worker-setup.yaml-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/examples/multikueue/worker-setup.yaml
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
@@ -513,6 +519,10 @@ External dispatchers nominate worker clusters with their **own** Server-Side App
 - the earlier attempt to extend the `mworkload.kb.io` mutating webhook to UPDATE was reverted; it keeps `verbs=create`.
 
 GitOps note: rendering the MAP templates with `helm template` is not yet supported everywhere ([issue #14592](https://github.com/kubernetes-sigs/kueue/issues/14592), open).
+
+## Worker ClusterQueues should allow preemption (pr-20311)
+
+The manager reserves quota against its own ClusterQueue. It does not know how the free quota is split across the workers. Thus, the manager can reserve quota for a Workload that no single worker can admit, because the free quota is fragmented. The setup guide now tells users to set `spec.preemption` on the worker ClusterQueues that receive Workloads from the manager. Then such a Workload can preempt lower-priority Workloads on a worker. If a worker has no lower-priority Workloads, the Workload can still stay pending. If the worker ClusterQueues share a Cohort, also set `reclaimWithinCohort`[^site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8]. The example `examples/multikueue/worker-setup.yaml` sets `withinClusterQueue: LowerPriority`[^examples-multikueue-worker-setup.yaml-a3b8]. This is a documentation change only. It does not change the code[^pr-20311].
 
 ## Preemption gates are local to each cluster
 
@@ -914,3 +924,6 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pkg-controller-jobframework-reconciler.go-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2642)
 [^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]: [`pkg/controller/jobs/pod/pod_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111)
 [^pkg-controller-admissionchecks-multikueue-workload.go-a3b8]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/workload.go#L980)
+[^pr-20311]: [PR #20311](https://github.com/kubernetes-sigs/kueue/pull/20311)
+[^site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8]: [`site/content/en/docs/tasks/manage/setup_multikueue.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/manage/setup_multikueue.md#L29-L45)
+[^examples-multikueue-worker-setup.yaml-a3b8]: [`examples/multikueue/worker-setup.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/examples/multikueue/worker-setup.yaml)

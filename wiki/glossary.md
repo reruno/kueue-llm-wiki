@@ -68,7 +68,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/experimental/README.md
   - id: pr-15412
     resource: https://github.com/kubernetes-sigs/kueue/pull/15412
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+  - id: pkg-cache-scheduler-tas_residual_pods.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_residual_pods.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Glossary
@@ -474,6 +476,12 @@ The requeue backoff delays the next requeue of a Workload after repeated evictio
 Kueue records the count and the next time in `status.requeueState`.[^site-content-en-docs-concepts-workload.md]
 Code: `kueue.RequeueState` in `apis/kueue/v1beta2/workload_types.go`.
 See: [wait-for-pods-ready](wait-for-pods-ready.md).
+
+### Residual TAS Pod
+
+A residual TAS Pod is a bound, non-terminal TAS Pod that no active reservation covers, for example after its Workload is evicted or deleted.
+With `TASResidualPodAccounting` (Beta, on since 0.21), TAS counts its usage against its node until it leaves, and a Workload can wait for it in `DeferredFit` instead of preempting.[^pkg-cache-scheduler-tas_residual_pods.go-a3b8]
+See: [topology-aware-scheduling](topology-aware-scheduling.md#residual-pod-accounting-on-main-tasresidualpodaccounting-betaon-in-021).
 
 ### Second pass
 
@@ -1552,3 +1560,4 @@ See: [testing](testing.md).
 [^cmd-experimental-README.md]: [cmd/experimental/README.md](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/experimental/README.md)
 [^pr-15412]: [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412)
 [^README.md]: [Kueue README](https://github.com/kubernetes-sigs/kueue/blob/b75cd1fefb77b2082b2cf86368ebcee22fb2c26f/README.md)
+[^pkg-cache-scheduler-tas_residual_pods.go-a3b8]: [`pkg/cache/scheduler/tas_residual_pods.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_residual_pods.go)

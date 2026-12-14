@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 3/6)
+
+Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-15575, issue-14304, pr-16339, pr-20740, issue-20705, issue-20299, pr-19237, pr-20967, issue-20265, issue-21121, pr-17481, pr-20311, pr-19099. Named as proposed fixes only: pr-20300, pr-20798. The other files of this part are open PRs, KEP drafts, test and CI cleanup, docs issues that wait for other changes (issue-20991, issue-20992, issue-20993, issue-20994), cherry-picks already in the wiki (pr-20580, pr-20589), refactors without a behaviour change (pr-20675, pr-20878, pr-20644, pr-15840), or items already in the wiki (pr-15871, pr-19686, issue-20886, issue-20887).
+
+- [topology-aware-scheduling](topology-aware-scheduling.md): new section on `TASResidualPodAccounting` on main: what counts, the residual-release simulation and the `DeferredFit` wait (pr-16339); new subsection on the event-driven residual usage in `nonTasUsageCache` (pr-20740, fixes issue-20705), which replaces the stale "the scan stays, issue #20705 is open" text; known limitation that a residual wait blocks a BestEffortFIFO ClusterQueue without a time limit (issue-20299); new section on node-failure handling keyed by the `kubernetes.io/hostname` label (pr-15575, issue-14304); new section on the release of whole unused slices after an elastic shrink (pr-19237).
+- [workload-aware-scheduling](workload-aware-scheduling.md): the node-outside-topology panic on main and its guard on release-0.21 (issue-20265, pr-20967); known limitation of the `virtualGroupName` panic for a long `podSetGroupName` (issue-21121); linear failure reporting with `ResolvePodSetFailures` (pr-17481).
+- [multikueue](multikueue.md): new section on the advice to enable preemption in worker ClusterQueues (pr-20311).
+- [integration-rayjob](integration-rayjob.md): new section on the recommended Ray autoscaler settings for elastic Ray workloads (pr-19099).
+- [elastic-jobs](elastic-jobs.md): short note and link on the slice release after a TAS scale-down (pr-19237).
+- [glossary](glossary.md): new term "Residual TAS Pod".
+
 ### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 2/6)
 
 Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-12999, pr-13726, pr-17483, pr-19236, pr-19329, pr-17743, issue-17485, pr-13489, pr-12454, pr-12778, pr-13415, issue-20955, pr-20915, pr-20916, pr-20917, pr-20925, issue-20093, issue-20099. The other files of this part are open PRs, KEP drafts, owner nominations, cherry-picks, release bookkeeping, or facts that the wiki already has.
