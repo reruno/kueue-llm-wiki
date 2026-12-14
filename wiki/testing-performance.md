@@ -11,7 +11,15 @@ sources:
   - id: hack-testing-performance-test.sh
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/performance-test.sh
   - id: hack-testing-compare-performance.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/compare-performance.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/testing/compare-performance.sh#L21-L79
+  - id: runner-main.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/runner/main.go#L64-L85
+  - id: minimalkueue-main.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/minimalkueue/main.go#L209-L216
+  - id: generator.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/runner/generator/generator.go#L59-L87
+  - id: test-performance-scheduler-configs-tas-rangespec.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/configs/tas/rangespec.yaml
   - id: pr-16652
     resource: https://github.com/kubernetes-sigs/kueue/pull/16652
   - id: pr-16923
@@ -36,7 +44,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20259
   - id: pr-19634
     resource: https://github.com/kubernetes-sigs/kueue/pull/19634
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:57:16Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Performance tests
@@ -85,7 +94,7 @@ Controls (`hack/make/test.mk`):
 - `SCALABILITY_GENERATOR_CONFIG` (default `test/performance/scheduler/configs/baseline/generator.yaml`).
 - `SCALABILITY_CPU_PROFILE` — set (truthy) to enable CPU profiling (`--withCPUProfile=true`).
 - `SCALABILITY_MEM_PROFILE` — same for memory.
-- `SCALABILITY_SCRAPE_URL` — point scraping at a specific metrics URL.
+- `SCALABILITY_SCRAPE_URL` — point scraping at a specific metrics URL. The runner ignores it when it starts minimalkueue, and scrapes the metrics port of minimalkueue instead[^runner-main.go].
 - `SCALABILITY_SCRAPE_INTERVAL` (default `5s`).
 - `NO_SCALABILITY_KUEUE_LOGS` — unset by default; when set, suppresses `--withLogs --logToFile` flags.
 - `NO_SCALABILITY_SCRAPE` — same, suppresses metrics scraping.
@@ -123,9 +132,9 @@ Controls: `SCALABILITY_TAS_DRA_GENERATOR_CONFIG`, `SCALABILITY_TAS_DRA_RANGE_FIL
 
 ### Admission Fair Sharing
 
-`run-afs-performance-scheduler` and `test-afs-performance-scheduler[-once]` use `configs/afs` with `--enableAdmissionFairSharing=true` and a 20-min timeout. The generator has 2 Cohorts of 10 ClusterQueues, each with 10 LocalQueues and `admissionMode: UsageBasedAdmissionFairSharing`. Two generator fields make this possible: `localQueuesCount` (Workloads go to the LocalQueues round-robin) and `admissionMode`. The flag sets an AFS configuration with a 10 s sampling interval and a 1 m half-life in both minimalkueue and the runner. Every LocalQueue gets the same Workload mix, so the run measures the scheduling cost of AFS, not fairness between tenants. The thresholds in `configs/afs/rangespec.yaml` were placeholders when the config was added, so the run checks only that it finishes[^pr-19119][^hack-make-test.mk]. See [admission-fair-sharing](admission-fair-sharing.md).
+`run-afs-performance-scheduler` and `test-afs-performance-scheduler[-once]` use `configs/afs` with `--enableAdmissionFairSharing=true` and a 20-min timeout. The generator has 2 Cohorts of 10 ClusterQueues, each with 10 LocalQueues and `admissionMode: UsageBasedAdmissionFairSharing`. Two generator fields make this possible: `localQueuesCount` (Workloads go to the LocalQueues round-robin) and `admissionMode`. The runner gives the flag to minimalkueue. Minimalkueue then sets an AFS configuration with a 10 s sampling interval and a 1 m half-life[^runner-main.go][^minimalkueue-main.go]. Every LocalQueue gets the same Workload mix, so the run measures the scheduling cost of AFS, not fairness between tenants. The thresholds in `configs/afs/rangespec.yaml` were placeholders when the config was added, so the run checks only that it finishes[^pr-19119][^hack-make-test.mk]. See [admission-fair-sharing](admission-fair-sharing.md).
 
-The `rangespec.yaml` thresholds were set from **10 CI runs**: wall time and per-class average time-to-admission use mean + 20%, rounded up to 1000 ms (for example `maxWallMs: 436_000`; `small-required-rack` 288 s); ClusterQueue minimum usage uses mean − 7% (`cq: 49.7`%)[^pr-16652] (fixes [#16352](https://github.com/kubernetes-sigs/kueue/issues/16352)). The same method (mean ± a margin from repeated CI runs, with mean/stddev/CV recorded as comments) is the pattern to follow when adjusting any rangespec.
+The thresholds in `configs/tas/rangespec.yaml` come from **10 CI runs**: wall time and per-class average time-to-admission use mean + 20%, rounded up to 1000 ms; ClusterQueue minimum usage uses mean − 7%. PR #16652 first set these values (`maxWallMs: 436_000`, `small-required-rack` 288 s, `cq: 49.7`%)[^pr-16652] (fixes [#16352](https://github.com/kubernetes-sigs/kueue/issues/16352)). On main, the values are `maxWallMs: 482_000`, `small-required-rack` 297 s and `cq: 57.0`%. The file says that the `cq` value is lower because of flakes[^test-performance-scheduler-configs-tas-rangespec.yaml]. The same method (mean ± a margin from repeated CI runs, with mean/stddev/CV recorded as comments) is the pattern to follow when adjusting any rangespec.
 
 ### Large-scale config
 
@@ -140,7 +149,7 @@ The MultiKueue performance periodic (`periodic-kueue-test-multikueue-perf-main`,
 
 ### More knobs in the scheduler performance generator
 
-pr-16463 (main; backports pr-17218, pr-17231) lets scheduler perf configs describe nested Cohorts, ClusterQueue lending limits, delayed (staged) Workload submission, runner QPS/burst and Workload concurrency, and scheduled CPU profiles; `SCALABILITY_EXTRA_ARGS` given on the command line no longer drops the profiling and logging arguments. It was added for the preemption candidate-ordering experiment behind `ClassicalPreemptionCandidateOrderCache`[^pr-16463].
+pr-16463 (main; backports pr-17218, pr-17231) lets scheduler perf configs describe nested Cohorts (`children`), ClusterQueue lending limits (`lendingLimit`) and delayed (staged) Workload submission (`initialDelayMs`). It also adds runner flags for QPS/burst, Workload concurrency and scheduled CPU profiles[^generator.go][^runner-main.go]; `SCALABILITY_EXTRA_ARGS` given on the command line no longer drops the profiling and logging arguments. It was added for the preemption candidate-ordering experiment behind `ClassicalPreemptionCandidateOrderCache`[^pr-16463].
 
 ## CI
 
@@ -148,7 +157,7 @@ The unit tests of the performance tooling itself (for example the MultiKueue per
 
 ## Comparing runs
 
-`hack/testing/compare-performance.sh` compares two runs' output directories to surface regressions. Pair it with CPU/memory profiles written to `$ARTIFACTS/run-*-scheduler/` when profiling is enabled.
+`hack/testing/compare-performance.sh <rev1> <rev2> [num-iterations [summary-dir]]` compares two Git revisions. It needs a clean Git tree. For each iteration (default 5), it checks out each revision, runs `make run-performance-scheduler`, and appends the values to the summary directory. The stats go to `perf_stats.yaml`. Because of a typo in the script, the summary goes to a file with the name `perf_stats.yaml}`[^hack-testing-compare-performance.sh]. Pair it with CPU/memory profiles written to `$ARTIFACTS/run-*-scheduler/` when profiling is enabled.
 
 ## What to watch
 
@@ -189,3 +198,8 @@ For all other work, the normal integration and e2e tiers are sufficient.
 [^pr-19119]: [PR #19119](https://github.com/kubernetes-sigs/kueue/pull/19119)
 [^pr-20259]: [PR #20259](https://github.com/kubernetes-sigs/kueue/pull/20259)
 [^pr-19634]: [PR #19634](https://github.com/kubernetes-sigs/kueue/pull/19634)
+[^hack-testing-compare-performance.sh]: [`hack/testing/compare-performance.sh`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/testing/compare-performance.sh#L21-L79)
+[^runner-main.go]: [`test/performance/scheduler/runner/main.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/runner/main.go#L64-L85)
+[^minimalkueue-main.go]: [`test/performance/scheduler/minimalkueue/main.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/minimalkueue/main.go#L209-L216)
+[^generator.go]: [`test/performance/scheduler/runner/generator/generator.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/runner/generator/generator.go#L59-L87)
+[^test-performance-scheduler-configs-tas-rangespec.yaml]: [`test/performance/scheduler/configs/tas/rangespec.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/performance/scheduler/configs/tas/rangespec.yaml#L13-L34)

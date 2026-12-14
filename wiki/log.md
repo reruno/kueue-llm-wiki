@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of testing-performance against kueue@0d9e89905
+
+Audit of testing-performance against kueue@0d9e89905: 42 claims checked, 5 fixed.
+
+- [testing-performance](testing-performance.md): wrong: the page said that `compare-performance.sh` compares the output directories of two runs. The script checks out two Git revisions and runs `make run-performance-scheduler` for each revision.
+- [testing-performance](testing-performance.md): wrong: the page said that the AFS flag sets the AFS configuration in minimalkueue and in the runner. The runner only gives the flag to minimalkueue, and minimalkueue sets the configuration.
+- [testing-performance](testing-performance.md): stale: the TAS rangespec values (`maxWallMs: 436_000`, 288 s, `cq: 49.7`%) are from PR #16652. Main now has 482_000, 297 s and 57.0%. The page now keeps the old values as history.
+- [testing-performance](testing-performance.md): wrong: QPS/burst, Workload concurrency and scheduled CPU profiles from PR #16463 are runner flags, not generator config fields.
+- [testing-performance](testing-performance.md): added that the runner ignores `SCALABILITY_SCRAPE_URL` when it starts minimalkueue.
+
 ### Audit of kep-index against kueue@0d9e89905
 
 Audit of kep-index against kueue@0d9e89905: 89 claims checked, 4 fixed.
