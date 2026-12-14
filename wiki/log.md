@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of cohort against kueue@a3b839e52
+
+Audit of cohort against kueue@a3b839e52: 46 claims checked, 5 fixed.
+
+- [cohort](cohort.md): on a cycle, Reconcile skips the Cohort metrics and also the Cohort status update, not only the metrics resync (`pkg/controller/core/cohort_controller.go`).
+- [cohort](cohort.md): the Cohorts-on-every-replica fix is in v0.21.0, v0.20.3 and v0.19.10. The text "merged after v0.20.2 / v0.19.9" is removed.
+- [cohort](cohort.md): the Cohort nominal-claim fix (pr-13307) is in v0.21.0, v0.20.4 and v0.19.11. The text "pending the next patch" is removed.
+- [cohort](cohort.md): the requeue when a member leaves a Cohort shipped in v0.21.0, v0.20.9 and v0.19.16.
+- [cohort](cohort.md): the requeue after a child Cohort deletion shipped in v0.21.1 and v0.20.10.
+
 ### Audit of glossary against kueue@a3b839e52
 
 Audit of glossary against kueue@a3b839e52: 190 claims checked, 2 fixed.

@@ -43,10 +43,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17798
   - id: pr-17851
     resource: https://github.com/kubernetes-sigs/kueue/pull/17851
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md
   - id: CHANGELOG-CHANGELOG-0.20.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
   - id: pkg-controller-core-cohort_controller.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/cohort_controller.go
   - id: pkg-cache-scheduler-cache.go
@@ -79,7 +81,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
   - id: pr-7318
     resource: https://github.com/kubernetes-sigs/kueue/pull/7318
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T12:08:27Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Cohort
@@ -132,13 +135,13 @@ A Cohort update can make the parent chain cyclic (e.g. swapping two Cohorts' par
 
 - **The cache applies the new parent anyway** and `AddOrUpdateCohort` returns `ErrCohortHasCycle`; it re-evaluates ClusterQueues when a cohort becomes or stops being cyclic.
 - **ClusterQueues under the cycle become inactive** with `Active=False`, reason **`CohortCycleDetected`**, message `Cohort "<name>" has a cycle in hierarchy`; the Cohort reconciler notifies affected CQs through `ClusterQueueReconciler.NotifyCohortUpdate` / `Cache.ClusterQueuesUsingCohort`. While the cycle exists, CQ usage changes are applied to the CQ's own node only, because the recursive `addUsage`/`removeUsage` would loop forever through `parentHRN()`; ancestor usage is rebuilt when the cycle is resolved. The cache does not compute fair-sharing stats for a CQ whose parent chain is cyclic. This is #13774 ("Fixed a possible controller hang after an invalid Cohort hierarchy cycle update"), v0.20.0, backported in pr-16375 (0.18, v0.18.11) and pr-16376 (0.19, v0.19.7). Integration coverage: "Hierarchical Cohorts - t4 cohort cycle detection" (#15933; backports pr-16409, pr-16410).
-- **The queue manager is updated too (pr-16438).** After #13774 the Cohort reconciler returned early on `ErrCohortHasCycle` *before* `qManager.AddOrUpdateCohort` and no longer retried, so when another Cohort later resolved the cycle the queue manager's tree no longer matched the cache and freeing quota could skip requeueing ClusterQueues now in the same tree (only an incidental CQ status update repaired it). Now the reconciler records the new parent in the queue manager (which tolerates cycles) and notifies watchers before returning; only consumers that need a valid tree (metrics resync) are skipped. Backports pr-17079 (0.20), pr-17080 (0.19), merged after v0.20.1/v0.19.8 and **shipped in v0.20.2 and v0.19.9** ("Scheduling: Fixed a bug that could prevent ClusterQueues in the same tree from requeueing workloads when quota became available after a Cohort cycle was resolved.")[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
+- **The queue manager is updated too (pr-16438).** After #13774 the Cohort reconciler returned early on `ErrCohortHasCycle` *before* `qManager.AddOrUpdateCohort` and no longer retried, so when another Cohort later resolved the cycle the queue manager's tree no longer matched the cache and freeing quota could skip requeueing ClusterQueues now in the same tree (only an incidental CQ status update repaired it). Now the reconciler records the new parent in the queue manager (which tolerates cycles) and notifies watchers before returning; while the cycle exists, Reconcile skips the consumers that need a valid tree: the Cohort metrics and the Cohort status update ([`cohort_controller.go:380`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/cohort_controller.go#L380)). Backports pr-17079 (0.20), pr-17080 (0.19), merged after v0.20.1/v0.19.8 and **shipped in v0.20.2 and v0.19.9** ("Scheduling: Fixed a bug that could prevent ClusterQueues in the same tree from requeueing workloads when quota became available after a Cohort cycle was resolved.")[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
 **Correction (2026-10-21)**: [cache-architecture](cache-architecture.md) described a cycle as "rejected". It is not rejected by the cache; it is recorded and surfaced as `CohortCycleDetected` on the affected ClusterQueues.
 
 ## Cohorts are cached on every replica (pr-17346)
 
-Since pr-17346 the Cohort controller's `Create`/`Update`/`Delete` event handlers update the scheduler cache and queue manager on **every replica**, like the ClusterQueue and ResourceFlavor handlers; `Reconcile` (leader only) repeats the same idempotent update and owns status, ClusterQueue notifications and metrics. Before, a follower that took over leadership had no explicit Cohorts (and so none of their quota) for up to one lease duration, so borrowing ClusterQueues could not admit and subtrees were detached. An update event only touches the cache when `spec` or the effective Cohort resource groups changed. A cyclic parent is still recorded in both the cache and the queue manager. Release note: "Cohorts are now kept in the scheduler cache on every replica, so a replica that takes over leadership can admit from Cohort quota right away." Backports pr-17404 (0.20) and pr-17407 (0.19), merged after v0.20.2 / v0.19.9. The Cohort source is also one of those the scheduler waits on at startup (pr-16630). See [cache-architecture: Initial-sync barrier and Cohorts on every replica](cache-architecture.md#initial-sync-barrier-and-cohorts-on-every-replica)[^pr-17346][^pkg-controller-core-cohort_controller.go].
+Since pr-17346 the Cohort controller's `Create`/`Update`/`Delete` event handlers update the scheduler cache and queue manager on **every replica**, like the ClusterQueue and ResourceFlavor handlers; `Reconcile` (leader only) repeats the same idempotent update and owns status, ClusterQueue notifications and metrics. Before, a follower that took over leadership had no explicit Cohorts (and so none of their quota) for up to one lease duration, so borrowing ClusterQueues could not admit and subtrees were detached. An update event only touches the cache when `spec` or the effective Cohort resource groups changed. A cyclic parent is still recorded in both the cache and the queue manager. Release note: "Cohorts are now kept in the scheduler cache on every replica, so a replica that takes over leadership can admit from Cohort quota right away." The fix is in v0.21.0. The backports pr-17404 (0.20) and pr-17407 (0.19) shipped in v0.20.3 and v0.19.10[^CHANGELOG-CHANGELOG-0.21.md][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. The Cohort source is also one of those the scheduler waits on at startup (pr-16630). See [cache-architecture: Initial-sync barrier and Cohorts on every replica](cache-architecture.md#initial-sync-barrier-and-cohorts-on-every-replica)[^pr-17346][^pkg-controller-core-cohort_controller.go].
 
 ## Effective quota on a Cohort (DQO, Alpha)
 
@@ -154,7 +157,7 @@ In fair-sharing preemption a candidate ClusterQueue counts as a borrower of a co
 
 ## A Cohort's own nominal quota gives its descendants a preemption claim (pr-13307)
 
-With fair sharing and `FairSharingPreemptWithinNominal` (Beta, on), the "within nominal, bypass DRS" preemption claim is evaluated at the preemptor's `AlmostLCA` with each target. If that node is a Cohort, it is within nominal when its usage does not exceed its `SubtreeQuota` (own `nominalQuota` plus lendable child quota) for every flavor-resource the incoming Workload requests. Descendants of a Cohort therefore get preferential access to that Cohort's quota against outside borrowers, even when the Cohort borrows on an unrelated flavor. Conversely, a ClusterQueue within its own nominal quota has no claim against a target reached through a **borrowing** parent Cohort. Main 2026-10-27; backports pr-17798 (0.20) and pr-17851 (0.19) pending the next patch[^pr-13307][^pr-17798][^pr-17851]. See [fair-sharing: Nominal claim is evaluated at the AlmostLCA with each target (pr-13307, fixes #9466)](fair-sharing.md#nominal-claim-is-evaluated-at-the-almostlca-with-each-target-pr-13307-fixes-9466).
+With fair sharing and `FairSharingPreemptWithinNominal` (Beta, on), the "within nominal, bypass DRS" preemption claim is evaluated at the preemptor's `AlmostLCA` with each target. If that node is a Cohort, it is within nominal when its usage does not exceed its `SubtreeQuota` (own `nominalQuota` plus lendable child quota) for every flavor-resource the incoming Workload requests. Descendants of a Cohort therefore get preferential access to that Cohort's quota against outside borrowers, even when the Cohort borrows on an unrelated flavor. Conversely, a ClusterQueue within its own nominal quota has no claim against a target reached through a **borrowing** parent Cohort. The fix is in v0.21.0. The backports pr-17798 (0.20) and pr-17851 (0.19) shipped in v0.20.4 and v0.19.11[^CHANGELOG-CHANGELOG-0.21.md][^pr-13307][^pr-17798][^pr-17851]. See [fair-sharing: Nominal claim is evaluated at the AlmostLCA with each target (pr-13307, fixes #9466)](fair-sharing.md#nominal-claim-is-evaluated-at-the-almostlca-with-each-target-pr-13307-fixes-9466).
 
 ## Notification and requeue behaviour (v0.21.0)
 
@@ -169,11 +172,11 @@ Opt-in expiration: `spec.capacityDistribution.effectiveQuotasTTLSeconds` on the 
 
 ## Requeue when a member leaves a Cohort (pr-18834, backports pr-19824 / pr-19826)
 
-When a ClusterQueue, or a child Cohort, that had **borrowed** quota from a Cohort left it or moved to another Cohort, pending Workloads in the old Cohort were not retried, so they stayed pending after the quota was freed. The Cohort the member leaves is now requeued. Backported to release-0.20 and release-0.19[^pr-19824][^pr-19826].
+When a ClusterQueue, or a child Cohort, that had **borrowed** quota from a Cohort left it or moved to another Cohort, pending Workloads in the old Cohort were not retried, so they stayed pending after the quota was freed. The Cohort the member leaves is now requeued. The fix is in v0.21.0. The backports shipped in v0.20.9 and v0.19.16[^pr-19824][^pr-19826][^CHANGELOG-CHANGELOG-0.21.md].
 
 ## Requeue after a child Cohort is deleted (pr-20501 picks pr-20686 / pr-20687)
 
-When a user deletes a child Cohort, Kueue frees the quota that the child borrowed from its parent Cohort. Before, Workloads pending in the former parent could wait for an unrelated scheduling event. Now Kueue requeues the parent when the child is deleted, as in the member-leaves case above. The fix is backported to release-0.21 and release-0.20[^pr-20686][^pr-20687].
+When a user deletes a child Cohort, Kueue frees the quota that the child borrowed from its parent Cohort. Before, Workloads pending in the former parent could wait for an unrelated scheduling event. Now Kueue requeues the parent when the child is deleted, as in the member-leaves case above. The backports shipped in v0.21.1 and v0.20.10[^pr-20686][^pr-20687][^CHANGELOG-CHANGELOG-0.21.md].
 
 ## Related pages
 
@@ -188,8 +191,9 @@ When a user deletes a child Cohort, Kueue frees the quota that the child borrowe
 [^pr-16438]: [PR #16438](https://github.com/kubernetes-sigs/kueue/pull/16438)
 [^pkg-controller-core-cohort_controller.go]: [`pkg/controller/core/cohort_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/core/cohort_controller.go)
 [^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/cache.go)
-[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
-[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md)
 [^pr-17346]: [PR #17346](https://github.com/kubernetes-sigs/kueue/pull/17346)
 [^pr-15107]: [PR #15107](https://github.com/kubernetes-sigs/kueue/pull/15107)
 [^pr-13307]: [PR #13307](https://github.com/kubernetes-sigs/kueue/pull/13307)
