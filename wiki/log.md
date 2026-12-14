@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of kueuectl against kueue@0d9e89905
+
+Audit of kueuectl.md against kueue@0d9e89905: 62 claims checked, 6 fixed.
+
+- Pass-through: the error text is `pass-through commands are not available`, not `pass-through command are not available`.
+- `create clusterqueue`: the `\/?[\w\.-]+=` regex is history (PR #16981). On main, `flavorQuotaSpecRegexp` checks only the separators.
+- `list pods --for`: the mixed label/annotation fix (PR #17909) is on main. The page now gives the mechanism and removes the "diff was not read" and "no pick to release-0.20" text.
+- `list pods --for pod/NAME`: the `PodLabelSelector()` selector is history. On main, the command clears it for Pods.
+- Annotation-group scan warning: label-based groups now also print the warning. Only standalone Pods stay silent.
+- `delete workload --all`: it pages through all Workloads since PR #16186 (v0.21.0). The "open: first page only" text was stale.
+
 ### Audit of fair-sharing against kueue@0d9e89905
 
 Audit of fair-sharing.md against kueue@0d9e89905: 74 claims checked, 6 fixed.

@@ -129,7 +129,20 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20944
   - id: pr-20945
     resource: https://github.com/kubernetes-sigs/kueue/pull/20945
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pr-17909
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17909
+  - id: pr-16186
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16186
+  - id: cmd-kueuectl-app-passthrough-passthrough.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/passthrough/passthrough.go#L111
+  - id: cmd-kueuectl-app-create-create_clusterqueue.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/create/create_clusterqueue.go#L90
+  - id: cmd-kueuectl-app-list-list_pods.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/list/list_pods.go#L201-L220
+  - id: cmd-kueuectl-app-delete-delete_workload.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/delete/delete_workload.go#L252-L283
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:47:54Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # kueuectl
@@ -169,7 +182,7 @@ The generated CLI reference comes from `cmd/kueuectl-docs` (`make generate-kueue
 
 ## Pass-through commands
 
-`cmd/kueuectl/app/passthrough/passthrough.go` registers one cobra subcommand per (verb, type) pair. The verbs are `get`, `delete`, `edit`, `describe` and `patch`. The `RunE` does not call the API itself. It looks up `kubectl` on `$PATH`, replaces `os.Args[0]` with that path and `syscall.Exec`s it, so `kueuectl get cq foo -o yaml` runs as `kubectl get cq foo -o yaml` with every flag unchanged. Unknown flags are whitelisted for that reason (`FParseErrWhitelist{UnknownFlags: true}`). Without `kubectl` on `$PATH`, the command fails with `pass-through command are not available: ..., PATH=...`. The one exception is `delete workload`, which is Kueue's own command (`delete.NewWorkloadCmd`, which also deletes the owner; see below).
+`cmd/kueuectl/app/passthrough/passthrough.go` registers one cobra subcommand per (verb, type) pair. The verbs are `get`, `delete`, `edit`, `describe` and `patch`. The `RunE` does not call the API itself. It looks up `kubectl` on `$PATH`, replaces `os.Args[0]` with that path and `syscall.Exec`s it, so `kueuectl get cq foo -o yaml` runs as `kubectl get cq foo -o yaml` with every flag unchanged. Unknown flags are whitelisted for that reason (`FParseErrWhitelist{UnknownFlags: true}`). Without `kubectl` on `$PATH`, the command fails with `pass-through commands are not available: ..., PATH=...`[^cmd-kueuectl-app-passthrough-passthrough.go-0d9e]. The one exception is `delete workload`, which is Kueue's own command (`delete.NewWorkloadCmd`, which also deletes the owner; see below).
 
 | Type | Aliases |
 |---|---|
@@ -202,7 +215,7 @@ The generated CLI reference comes from `cmd/kueuectl-docs` (`make generate-kueue
 `--nominal-quota`, `--borrowing-limit` and `--lending-limit` take `flavor:res=qty;res=qty,flavor2:...`, parsed by `parseUserSpecifiedResourceQuotas` in `cmd/kueuectl/app/create/create_clusterqueue.go`. Fixes in this window:
 
 - **Flavor resources are sorted into `coveredResources` order.** Flavors covering the same resource set are merged into one resource group, but each flavor kept the user's typing order. The webhook matches `flavors[i].resources[j]` to `coveredResources[j]` **by position**, so `--nominal-quota "alpha:cpu=1;memory=1,beta:memory=2;cpu=2"` was rejected with `must match the name in coveredResources` (and `--dry-run=client` printed an invalid object). Borrowing and lending limits move with their resource. Shipped in v0.20.1 / v0.19.8[^pr-16531][^CHANGELOG-CHANGELOG-0.20.md] (backports [PR #16544](https://github.com/kubernetes-sigs/kueue/pull/16544), [PR #16545](https://github.com/kubernetes-sigs/kueue/pull/16545)).
-- **Hyphenated resource names.** The resource-name segment regex was `\/?\w+`, and `\w` excludes `-`, so `example.com/v100-gpu`, `intel.com/sriov-net` or `habana.ai/gaudi-2` failed with `invalid resources specification`. It is now `\/?[\w\.-]+=`[^pr-16981] (backports [PR #16987](https://github.com/kubernetes-sigs/kueue/pull/16987), [PR #16988](https://github.com/kubernetes-sigs/kueue/pull/16988); [issue #16980](https://github.com/kubernetes-sigs/kueue/issues/16980) tracked the same bug).
+- **Hyphenated resource names.** The resource-name segment regex was `\/?\w+`, and `\w` excludes `-`, so `example.com/v100-gpu`, `intel.com/sriov-net` or `habana.ai/gaudi-2` failed with `invalid resources specification`. PR #16981 changed the segment to `\/?[\w\.-]+=`[^pr-16981]. On main, `flavorQuotaSpecRegexp` only checks the separators (`[^\s:;=]+` for each part), and the API server rules validate the names (see below)[^cmd-kueuectl-app-create-create_clusterqueue.go-0d9e] (backports [PR #16987](https://github.com/kubernetes-sigs/kueue/pull/16987), [PR #16988](https://github.com/kubernetes-sigs/kueue/pull/16988); [issue #16980](https://github.com/kubernetes-sigs/kueue/issues/16980) tracked the same bug).
 - **Shipped in v0.20.0**[^CHANGELOG-CHANGELOG-0.20.md]: decimal quantities such as `cpu=1.5` / `memory=1.5Gi` accepted (#15299); a trailing `;` accepted (#15491); a resource repeated in the same flag rejected with an error naming the resource and flag (#15514); `--borrowing-limit`/`--lending-limit` are optional per resource, and a limit for a resource with no nominal quota is reported instead of silently dropped; resource-group overlap detection made consistent (#14929).
 
 Test convention reinforced by pr-16633.md: `cmp.Diff(want, got)` under a `(-want,+got)` label; `TestParseResourceQuotas` had the arguments reversed, so failures printed expected and actual swapped.
@@ -227,18 +240,18 @@ Open inconsistency: `kueuectl create clusterqueue` validates resource-group over
 
 ## `list pods --for` fixes
 
-- **Mixed label/annotation Pod groups (pr-17909, picked to release-0.21 as pr-20041, merged 2026-11-30; release-0.20 pick pr-20184 merged 2026-12-01).** `kueuectl list pods --for pod/NAME` could omit group members when some members of one Pod group carried the group name in the `kueue.x-k8s.io/pod-group-name` label and others in the annotation. Fixed (release note: "CLI: Fixed a bug where `kueuectl list pods --for pod/NAME` could omit Pod group members when some members used the group-name label and others used the annotation"). The diff was not read, so the mechanism is not recorded; no pick to release-0.20 appears in this batch[^pr-20041].
+- **Mixed label/annotation Pod groups (pr-17909; release-0.21 pick pr-20041, release-0.20 pick pr-20184).** `kueuectl list pods --for pod/NAME` could omit group members when some members of one Pod group carried the group name in the `kueue.x-k8s.io/pod-group-name` label and others in the annotation[^pr-17909][^pr-20041]. Now `completePodSelectors` reads the group name with `PodGroupNameFromMeta` (annotation or label). For each Pod with a group name, it clears the Pod label selector. `getPodsInfos` then lists the Pods of the namespace and `filterPodsByGroup` keeps the members client-side[^cmd-kueuectl-app-list-list_pods.go-0d9e]. The v0.21.1 and v0.20.10 changelogs list the fix.
 
 - **Structured output is one `PodList`.** `-o json` / `-o yaml` used to print each matching Pod as a separate document, which is not valid JSON for `jq`; non-empty results are now wrapped in one `v1/PodList`, consistent with `list workload -o json`. Other output formats still print per Pod. Shipped in v0.20.0, backported to release-0.18/0.19[^pr-15376] (backports [PR #15518](https://github.com/kubernetes-sigs/kueue/pull/15518), [PR #15520](https://github.com/kubernetes-sigs/kueue/pull/15520)). Related v0.20.0 fixes: `list` with `-o yaml|json` spanning more than one page (`KUEUECTL_LIST_REQUEST_LIMIT`, default 100) merges all pages into one document (#15348), and `list pods` no longer treats any output format containing `wide` (for example a JSONPath expression) as `-o wide` (#15156)[^CHANGELOG-CHANGELOG-0.20.md].
 
-`--for pod/NAME` derives its selector from the Pod integration's `PodLabelSelector()`, which formats `kueue.x-k8s.io/pod-group-name=<value>` without checking the label exists.
+History: before pr-17909, `--for pod/NAME` derived its selector from the Pod integration's `PodLabelSelector()`, which formats `kueue.x-k8s.io/pod-group-name=<value>` without checking the label exists. On main, `--for pod/NAME` does not use this selector[^cmd-kueuectl-app-list-list_pods.go-0d9e].
 
 - **Standalone Pod.** The selector became `pod-group-name=` (empty value) and matched nothing (`No resources found`). The CLI now detects a Pod without the group label and selects it by namespace and name through a field selector, merged with any user `--field-selector` and `--selector`; `PodLabelSelector()` is unchanged[^pr-15435].
 - **Annotation-based groups.** When the group name is stored in the `kueue.x-k8s.io/pod-group-name` **annotation** rather than the label (annotation form, see [integration-leaderworkerset](integration-leaderworkerset.md)), label selectors cannot match. kueuectl now reads the annotation, lists the namespace's Pods without a group selector and filters client-side[^pr-15739] (fixes [issue #15709](https://github.com/kubernetes-sigs/kueue/issues/15709)).
 
 ### Annotation-group scan warning (v0.21, pr-18174)
 
-Kubernetes filters on label selectors server-side but not on annotations, so `kueuectl list pods --for pod/NAME` for a Pod group named by the `kueue.x-k8s.io/pod-group-name` **annotation** lists Pods in scope and filters client-side. The command now prints a warning to stderr first, stating the scan scope and the supplied label/field selectors and suggesting `--selector` when none was given. The scan stays in the anchor Pod's namespace, including with `--all-namespaces`. Label-based groups and standalone Pods stay silent, and the selected Pods are unchanged. (An earlier variant, pr-18173, described an all-namespaces scan and was not merged; pr-17909, the mixed label/annotation fix, was still unmerged at that snapshot; it has since merged, see below.)[^pr-18174]
+Kubernetes filters on label selectors server-side but not on annotations, so `kueuectl list pods --for pod/NAME` for a Pod group named by the `kueue.x-k8s.io/pod-group-name` **annotation** lists Pods in scope and filters client-side. The command now prints a warning to stderr first, stating the scan scope and the supplied label/field selectors and suggesting `--selector` when none was given. The scan stays in the anchor Pod's namespace, including with `--all-namespaces`. (An earlier variant, pr-18173, described an all-namespaces scan and was not merged.)[^pr-18174] After pr-17909, `warnPodGroupScan` prints the warning for each Pod with a group name, in the label or in the annotation, because both kinds of group are now scanned client-side. Only standalone Pods stay silent[^cmd-kueuectl-app-list-list_pods.go-0d9e].
 
 ## `list` request limit
 
@@ -281,7 +294,7 @@ Other `list workload` fixes shipped in v0.20.0[^CHANGELOG-CHANGELOG-0.20.md]: `-
 
 The lookup was also **by name**, and NotFound meant "not installed". The Helm chart names the Deployment after the release, so after `helm install foo ...` only the client version was printed. `cmd/kueuectl/app/version/version.go` now does a single List with the selector `app.kubernetes.io/name=kueue,control-plane=controller-manager` (both kustomize and Helm have set these labels since v0.7; `kueuectl version` first shipped in v0.8). 0 matches = not installed (client version only), 1 = print its image, more than one = error listing the names. A KueueViz Deployment does not match. A Helm `nameOverride` changes `app.kubernetes.io/name` and stays unsupported; `control-plane` alone was rejected because it also matches other kubebuilder operators such as JobSet[^pr-16609] (backports [PR #16953](https://github.com/kubernetes-sigs/kueue/pull/16953), [PR #16966](https://github.com/kubernetes-sigs/kueue/pull/16966)).
 
-Open: `kueuectl delete workload --all` handles only the first list page and ignores the continue token ([issue #16185](https://github.com/kubernetes-sigs/kueue/issues/16185)).
+`kueuectl delete workload --all` lists the Workloads page by page. It follows the continue token, with the page size from `KUEUECTL_LIST_REQUEST_LIMIT`. Before PR #16186 (v0.21.0), it handled only the first page ([issue #16185](https://github.com/kubernetes-sigs/kueue/issues/16185))[^pr-16186][^cmd-kueuectl-app-delete-delete_workload.go-0d9e].
 
 ## Which release carries the 2026-10 CLI fixes
 
@@ -378,3 +391,9 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^pr-20747]: [PR #20747](https://github.com/kubernetes-sigs/kueue/pull/20747)
 [^pr-20944]: [PR #20944](https://github.com/kubernetes-sigs/kueue/pull/20944)
 [^pr-20945]: [PR #20945](https://github.com/kubernetes-sigs/kueue/pull/20945)
+[^pr-17909]: [PR #17909](https://github.com/kubernetes-sigs/kueue/pull/17909)
+[^pr-16186]: [PR #16186](https://github.com/kubernetes-sigs/kueue/pull/16186)
+[^cmd-kueuectl-app-passthrough-passthrough.go-0d9e]: [`cmd/kueuectl/app/passthrough/passthrough.go#L111`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/passthrough/passthrough.go#L111)
+[^cmd-kueuectl-app-create-create_clusterqueue.go-0d9e]: [`cmd/kueuectl/app/create/create_clusterqueue.go#L90`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/create/create_clusterqueue.go#L90)
+[^cmd-kueuectl-app-list-list_pods.go-0d9e]: [`cmd/kueuectl/app/list/list_pods.go#L201-L220`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/list/list_pods.go#L201-L220)
+[^cmd-kueuectl-app-delete-delete_workload.go-0d9e]: [`cmd/kueuectl/app/delete/delete_workload.go#L252-L283`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/delete/delete_workload.go#L252-L283)
