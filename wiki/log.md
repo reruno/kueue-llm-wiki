@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security-best-practices against kueue@0d9e89905
+
+Audit of security-best-practices against kueue@0d9e89905: 16 claims checked, 2 fixed.
+
+- [security-best-practices](security-best-practices.md): Wrong logging API. Kueue uses the `logr` logger from `ctrl.LoggerFrom(ctx)` with `klog.KObj`, not `klog.InfoS` / `klog.ErrorS`.
+- [security-best-practices](security-best-practices.md): Wrong field. `cq.Spec.Cohort` does not exist. The field is `cq.Spec.CohortName`, a string. Used `cq.Spec.FairSharing` as the optional pointer example.
+
 ### Audit of security-injection-and-input-validation against kueue@0d9e89905
 
 Audit of [security-injection-and-input-validation](security-injection-and-input-validation.md) against kueue@0d9e89905: 14 claims checked, 2 fixed.

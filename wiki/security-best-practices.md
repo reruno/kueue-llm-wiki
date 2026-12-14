@@ -69,7 +69,12 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-120306
   - id: CVE-2026-120307
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-120307
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
+  - id: pkg-controller-core-workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L157
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go#L116
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:14:25Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Security — Best Practices Checklist for Kueue
@@ -93,7 +98,7 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 
 ### Errors and logs
 
-- [ ] `klog.InfoS` / `klog.ErrorS` with `klog.KObj(obj)` for identifiers, never `%+v` of a Kubernetes object.
+- [ ] Use the `logr` logger from the context (`ctrl.LoggerFrom(ctx)`, then `log.Info` / `log.Error`) with `klog.KObj(obj)` for identifiers. Never use `%+v` of a Kubernetes object. Kueue code does not use `klog.InfoS` or `klog.ErrorS`.[^pkg-controller-core-workload_controller.go]
 - [ ] Log level discipline per [code-quality: 7. Logging policy and verbosity](code-quality.md#7-logging-policy-and-verbosity): V(2) default summaries; V(3) per-object reconcile and scheduler-cycle progress; V(4) decision details; V(5) traces; V(6+) state dumps.
 - [ ] No webhook response includes a full request body. Error messages are user-actionable but field-scoped.
 - [ ] No event includes a secret-bearing field.
@@ -107,7 +112,7 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 
 ### Nil-safety and crash resistance
 
-- [ ] Every deref of an optional pointer field (`workload.Status.Admission`, `cq.Spec.Cohort`, optional sub-structs) is guarded.
+- [ ] Every deref of an optional pointer field (`workload.Status.Admission`, `cq.Spec.FairSharing`, optional sub-structs) is guarded. `cq.Spec.CohortName` is a string, not a pointer: check it for the empty value.[^apis-kueue-v1beta2-clusterqueue_types.go]
 - [ ] Reconcile errors that come from invalid CR content terminate the reconcile *without* re-enqueue. Status records the error; the controller does not crash-loop on bad input.
 - [ ] Goroutines launched outside the controller-runtime workqueue have a deferred recover or a documented panic-policy.
 
@@ -227,3 +232,6 @@ Add these to the pre-flight list above.
 - [security-injection-and-input-validation](security-injection-and-input-validation.md)
 - [security-supply-chain](security-supply-chain.md)
 - [code-quality](code-quality.md)
+
+[^pkg-controller-core-workload_controller.go]: [pkg/controller/core/workload_controller.go#L157](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L157)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [apis/kueue/v1beta2/clusterqueue_types.go#L116](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go#L116) (`CohortName CohortReference`) and [#L175](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go#L175) (`FairSharing *FairSharing`)
