@@ -103,7 +103,18 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1544-L1546
   - id: pkg-webhooks-workload_webhook.go-podsetmeta-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L114-L179
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pkg-controller-jobframework-utils.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/utils.go#L262-L272
+  - id: pkg-controller-jobframework-reconciler.go-syncwfpr
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L1731-L1747
+  - id: pkg-controller-core-workload_controller.go-wfpr
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L2215-L2223
+  - id: pr-18931
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18931
+  - id: pkg-util-limitrange-limitrange.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/limitrange/limitrange.go#L142-L158
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:27:57Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Workload
@@ -140,7 +151,7 @@ The Go type is `Workload` in `apis/kueue/v1beta2/workload_types.go`[^apis-kueue-
 
 PodSet fields ([`PodSet`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L631)):
 
-- `minCount` enables partial admission for this PodSet. Only one PodSet can set it. The API comment calls it alpha, but the `PartialAdmission` gate is Beta and on since v0.5[^pkg-features-kube_features.go]. The Workload webhook removes `minCount` when no feature that uses it applies ([`workload_webhook.go:64`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go#L64)).
+- `minCount` enables partial admission for this PodSet. Only one PodSet can set it. Exception: an elastic Workload with the gate `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` (Alpha, v0.20) can set it on more PodSets ([`workload_webhook.go:137`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/webhooks/workload_webhook.go#L137-L142)). The API comment calls it alpha, but the `PartialAdmission` gate is Beta and on since v0.5[^pkg-features-kube_features.go]. The Workload webhook removes `minCount` when no feature that uses it applies ([`workload_webhook.go:72`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/webhooks/workload_webhook.go#L72)).
 - `partialPreemption.minRetainedCount` is alpha (gate `PartialPreemption`, v0.21). It sets the smallest size to which partial preemption can shrink the PodSet.
 - `topologyRequest` holds the TAS request (`required`, `preferred`, `unconstrained`, slice and group fields). See [topology-aware-scheduling](topology-aware-scheduling.md).
 
@@ -171,7 +182,7 @@ The rules are on the `Workload` type ([`workload_types.go:1360`](https://github.
 - While quota is reserved, `queueName` cannot change.
 - While the Workload is admitted, `maximumExecutionTimeSeconds` cannot change.
 
-The webhook makes `podSets` immutable only while the Workload has a quota reservation (`ValidateWorkloadUpdate`, [`workload_webhook.go:454`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go#L454)). Two exceptions apply: an elastic Workload can lower `count` (gate `ElasticJobsViaWorkloadSlices`), and a Pod template can add tolerations (gate `AllowAddingPodTemplateTolerations`, Beta in v0.21) ([`workload_webhook.go:641`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go#L641)). Without a quota reservation, the webhook lets `podSets` change, although the API comment says that they cannot change.
+The webhook makes `podSets` immutable only while the Workload has a quota reservation (`ValidateWorkloadUpdate`, [`workload_webhook.go:463`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/webhooks/workload_webhook.go#L463)). Two exceptions apply: an elastic Workload can lower `count` (gate `ElasticJobsViaWorkloadSlices`), and a Pod template can add tolerations (gate `AllowAddingPodTemplateTolerations`, Beta in v0.21) ([`workload_webhook.go:650`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/webhooks/workload_webhook.go#L650-L662)). Without a quota reservation, the webhook lets `podSets` change, although the API comment says that they cannot change.
 
 ## Who creates a Workload
 
@@ -199,7 +210,7 @@ For TAS-enabled flavors, each assignment also includes a `topologyAssignment` li
 
 **DRA resolution failures emit an event (pr-16857, v0.21.0).** When a Workload's DRA resources cannot be resolved, there is a Warning event with reason `DRAResourcesUnresolved`, or `Inadmissible` with `UnadmittedWorkloadsObservability` off, and the error as message, next to the `QuotaReserved=False` / `Requeued=False` conditions ([unadmitted-workloads-observability](unadmitted-workloads-observability.md), [dra](dra.md)).
 
-**PodSet counts are keyed by name.** `workload.PodSetsCounts` (`map[PodSetReference]int32`, `pkg/workload/podsetscounts.go`) holds one requested, granted or reclaimable count per PodSet. Keying by name lets callers combine lists that are in different orders, such as `spec.podSets` and `status.admission.podSetAssignments`. Since pr-17573 / pr-17727 / pr-17810 (refactors, release note NONE, part of #16265, backported to 0.20 and 0.19), `ReclaimableCounts`, `podSetsCountsAfterReclaim`, the partial-admission reducer boundary into `AssignFlavors`, and `workloadslicing.PreviousAdmittedPodSetCounts` all use it. Edge cases pinned by tests: a PodSet missing from the map is left unscaled by the reducer, which is not the same as an explicit `0`. An admission assignment without `count` on a PodSet with reclaimable Pods falls back to the PodSet's spec count before reclaim[^pr-17573][^pr-17727][^pr-17810].
+**PodSet counts are keyed by name.** `workload.PodSetsCounts` (`map[PodSetReference]int32`, `pkg/workload/podsetscounts.go`) holds one requested, granted or reclaimable count per PodSet. Keying by name lets callers combine lists that are in different orders, such as `spec.podSets` and `status.admission.podSetAssignments`. Since pr-17573 / pr-17727 / pr-17810 (refactors, release note NONE, part of #16265, backported to 0.20 and 0.19), `ReclaimableCounts`, `PodSetsCountsAfterReclaim` (unexported at that time; now exported, [`workload.go:785`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L785)), the partial-admission reducer boundary into `AssignFlavors`, and `workloadslicing.PreviousAdmittedPodSetCounts` all use it. Edge cases pinned by tests: a PodSet missing from the map is left unscaled by the reducer, which is not the same as an explicit `0`. An admission assignment without `count` on a PodSet with reclaimable Pods falls back to the PodSet's spec count before reclaim[^pr-17573][^pr-17727][^pr-17810].
 
 The "invalid PodSet info" error now reports the expected and actual PodSet counts in the right order (pr-13671).
 
@@ -246,7 +257,7 @@ This follows the same pattern as the legacy request check above (pr-15235). Back
 
 ## Annotations that change Workload behaviour (v0.20)
 
-- `kueue.x-k8s.io/wait-for-pods-ready` (JSON `timeoutSeconds`/`recoveryTimeoutSeconds`) is copied from the job onto the Workload under gate `WorkloadLevelWaitForPodsReady` and overrides the cluster-wide timeouts ([wait-for-pods-ready](wait-for-pods-ready.md)).
+- `kueue.x-k8s.io/wait-for-pods-ready` (JSON `timeoutSeconds`/`recoveryTimeoutSeconds`) on the job sets the per-Workload timeouts under gate `WorkloadLevelWaitForPodsReady` (Alpha) ([wait-for-pods-ready](wait-for-pods-ready.md)). Kueue does not copy the annotation onto the Workload. It parses the annotation into `spec.waitForPodsReady`[^pkg-controller-jobframework-utils.go]. The job reconciler removes a legacy copy of the annotation from the Workload. For a Workload without `spec.waitForPodsReady`, the Workload controller still reads the legacy annotation[^pkg-controller-jobframework-reconciler.go-syncwfpr][^pkg-controller-core-workload_controller.go-wfpr].
 - `kueue.x-k8s.io/workload-allowed-resource-flavors` marks a ConcurrentAdmission Variant's flavor ([concurrent-admission](concurrent-admission.md)).
 - `status.conditions[QuotaReserved]` reasons are tiered when `UnadmittedWorkloadsObservability` is on ([unadmitted-workloads-observability](unadmitted-workloads-observability.md)); `PodsScheduled` exists with `WaitForPodsReadyUnscheduledTimeout`.
 - The `Info` used by the scheduler carries an *effective* PodSpec view (LimitRange, RuntimeClass, pod-level requests) that is never written back to the object ([workload-resource-adjustment](workload-resource-adjustment.md)).
@@ -294,7 +305,7 @@ When a job's queue-name and WorkloadPriorityClass labels change together, the jo
 
 ## LimitRange `type: Pod` max is checked against pod limits too (pr-18723)
 
-`ValidatePodSpec` compared a Pod-type LimitRange `max` only with summed pod requests, so a Workload whose summed Pod limits exceeded `max` was admitted, took quota, and then every Pod creation was forbidden by LimitRanger. The check now uses the larger of pod requests and pod limits (limits from `resourcehelpers.PodLimits`, overhead excluded because LimitRanger does not add it to limits; sidecar init containers counted like LimitRanger). The Workload is marked inadmissible with the LimitRange message (`requests must not be above the limitRange max`, reused from the container branch) and reserves no quota. `maxLimitRequestRatio` was not checked by this change (see issue-18800)[^pr-18723][^issue-18722].
+`ValidatePodSpec` compared a Pod-type LimitRange `max` only with summed pod requests, so a Workload whose summed Pod limits exceeded `max` was admitted, took quota, and then every Pod creation was forbidden by LimitRanger. The check now uses the larger of pod requests and pod limits (limits from `resourcehelpers.PodLimits`, overhead excluded because LimitRanger does not add it to limits; sidecar init containers counted like LimitRanger). The Workload is marked inadmissible with the LimitRange message (`requests must not be above the limitRange max`, reused from the container branch) and reserves no quota. `maxLimitRequestRatio` was not checked by this change (see issue-18800)[^pr-18723][^issue-18722]. PR #18931 (v0.21.0; backports PR #19256 to 0.20 and PR #19257 to 0.19) added that check. Now a Pod-type LimitRange `maxLimitRequestRatio` that the Pod limits exceed also makes the Workload inadmissible[^pr-18931][^pkg-util-limitrange-limitrange.go].
 
 ## Evicted Workloads without an owner release their quota (pr-19661, part of #19072)
 
@@ -343,3 +354,8 @@ A Workload with **zero** `OwnerReferences` has no job reconciler to clear its re
 [^pr-21033]: [PR #21033](https://github.com/kubernetes-sigs/kueue/pull/21033)
 [^pkg-features-kube_features.go-podsetmeta-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1544-L1546)
 [^pkg-webhooks-workload_webhook.go-podsetmeta-a3b8]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L114-L179)
+[^pkg-controller-jobframework-utils.go]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/utils.go#L262-L272)
+[^pkg-controller-jobframework-reconciler.go-syncwfpr]: [`SyncWaitForPodsReady` in `pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L1731-L1747)
+[^pkg-controller-core-workload_controller.go-wfpr]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L2215-L2223)
+[^pr-18931]: [PR #18931](https://github.com/kubernetes-sigs/kueue/pull/18931)
+[^pkg-util-limitrange-limitrange.go]: [`ValidatePodSpec` in `pkg/util/limitrange/limitrange.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/limitrange/limitrange.go#L142-L158)

@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of workload against kueue@0d9e89905
+
+Audit of workload.md against kueue@0d9e89905: 74 claims checked, 5 fixed.
+
+- `kueue.x-k8s.io/wait-for-pods-ready`: Kueue does not copy the annotation onto the Workload. It parses it into `spec.waitForPodsReady`, and the job reconciler removes a legacy copy.
+- LimitRange section: `maxLimitRequestRatio` is now checked (PR #18931, v0.21.0). The old text read as if main did not check it.
+- `minCount`: added the exception that elastic Workloads with `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` (Alpha) can set it on more than one PodSet.
+- PodSet counts: `podSetsCountsAfterReclaim` is now the exported `PodSetsCountsAfterReclaim`.
+- Webhook code links: `Default`, `ValidateWorkloadUpdate` and `validateImmutablePodSet` now point to the correct lines at kueue@0d9e89905.
+
 ### Audit of dra against kueue@0d9e89905
 
 Audit of dra.md against kueue@0d9e89905: 78 claims checked, 13 fixed.
