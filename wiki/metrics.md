@@ -213,7 +213,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/10004
   - id: pr-19177
     resource: https://github.com/kubernetes-sigs/kueue/pull/19177
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+  - id: pr-17483
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17483
+  - id: pkg-metrics-metrics.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1257
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Metrics
@@ -408,7 +412,7 @@ Related: the "Job controller with CustomMetricLabels" integration block widened 
 ### New in v0.20
 
 - **`kueue_unadmitted_workloads`** (gauge; `cluster_queue`, `reason`, `underlying_cause`, `replica_role`) and **`kueue_local_queue_unadmitted_workloads`** (`name`, `namespace`, `cluster_queue`, `reason`, `underlying_cause`, ...): counts Workloads without quota reservation per tiered reason. Emitted only with `UnadmittedWorkloadsObservability` (Beta/on in v0.20). Unlike `kueue_pending_workloads` (`active`/`inadmissible`), it also counts Workloads that referenced a missing queue ([unadmitted-workloads-observability](unadmitted-workloads-observability.md)).
-- **`multikueue_workloads_evicted_total`** (counter; `cluster_queue`, `cluster`, `reason`, `replica_role`, pr-15288): remote Workload evictions on a worker cluster, next to `multikueue_workloads_dispatched_total` and `multikueue_workloads_admitted_total`. See [multikueue](multikueue.md). **Correction (2026-12-09):** the `multikueue_cluster_status` gauge (added by pr-13798) is not in `pkg/metrics/metrics.go` at commit `272f3f3`. pr-18382 removed the quota automation that reported it; pr-18565, which restores it, is still open.
+- **`multikueue_workloads_evicted_total`** (counter; `cluster_queue`, `cluster`, `reason`, `replica_role`, pr-15288): remote Workload evictions on a worker cluster, next to `multikueue_workloads_dispatched_total` and `multikueue_workloads_admitted_total`. See [multikueue](multikueue.md). When a `MultiKueueCluster` is deleted, `ClearMultiKueueClusterMetrics` deletes the series of these three counters for that `cluster` label ([PR #17483](https://github.com/kubernetes-sigs/kueue/pull/17483))[^pr-17483][^pkg-metrics-metrics.go-a3b8]. **Correction (2026-12-09):** the `multikueue_cluster_status` gauge (added by pr-13798) is not in `pkg/metrics/metrics.go` at commit `272f3f3`. pr-18382 removed the quota automation that reported it; pr-18565, which restores it, is still open.
 - **Preemption `reason` label value `ConfigurablePreemption`** on `kueue_preempted_workloads_total` and the eviction metrics when a `PreemptionConfig` rule selected the victim (Alpha, [configurable-preemptions](configurable-preemptions.md)); eviction metrics that carry an `underlying_cause` label use the PreemptionConfig name.
 - **`kueue_preemption_target_recomputations_total`** (label `result`) and **`kueue_admission_cycle_preemption_skips`** (gauge per ClusterQueue: Workloads that had candidates but were skipped because another ClusterQueue needed the same resources in the cycle) describe overlap handling in the scheduling cycle ([scheduler-internals: Recompute an assignment when preemption targets overlap](scheduler-internals.md#recompute-an-assignment-when-preemption-targets-overlap)).
 - **`kueue_pending_scheduling_hashes`** (gauge; `cluster_queue`, `status`): unique pending scheduling-equivalence hashes, reported only with `SchedulingEquivalenceHashing`.
@@ -702,3 +706,5 @@ Usually the workload controller observes `kueue_admission_checks_wait_time_secon
 [^pr-19159]: [PR #19159](https://github.com/kubernetes-sigs/kueue/pull/19159)
 [^pr-10004]: [PR #10004](https://github.com/kubernetes-sigs/kueue/pull/10004)
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
+[^pr-17483]: [PR #17483](https://github.com/kubernetes-sigs/kueue/pull/17483)
+[^pkg-metrics-metrics.go-a3b8]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1257)

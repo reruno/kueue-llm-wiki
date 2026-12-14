@@ -231,7 +231,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.21.md
   - id: pkg-config-validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/98dcc5c9a9f45f074e66caced7a4c50865900819/pkg/config/validation.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
+  - id: CHANGELOG-CHANGELOG-0.21.md-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md
+  - id: CHANGELOG-CHANGELOG-0.20.md-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
+  - id: pr-20916
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20916
+  - id: pr-20915
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20915
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
@@ -444,6 +452,8 @@ Dates are when the release-prep PR merged into the release branch.
 | **v0.19.16** | 2026-11-30 | issue-19873.md | Bug fixes only: `kueuectl` `--for` empty type/name error (#19967); ConcurrentAdmission pending Workload moved to a LocalQueue with `concurrentAdmissionPolicy` (#19789); FairSharing equal-share Cohort tie-break (#19658); MultiKueue worker kubeconfig unloadable at restart (#19539, retry after `workerLostTimeout`) and no nomination while evicting (#19738); `kueue_admitted_active_workloads` off-by-one/negative after label rebuild (#19861, #19854); preemption target deleted mid-eviction (#19268); Cohort requeue when a borrowing member leaves (#19826). The v0.19.15 changelog is also in `CHANGELOG/CHANGELOG-0.19.md` (not summarized here). |
 | **v0.20.9** | prepare PR merged 2026-11-30 (pr-19979, part of #19796) | pr-19979.md | Bug fixes only, no action required (changelog in `CHANGELOG/CHANGELOG-0.20.md`): `kueuectl` delete order and `--for` errors; ConcurrentAdmission LocalQueue move and `RetainFirstAdmission` flavor migration; DRA mixed device-plugin/DRA extended resources; FairSharing Cohort tie-break; MultiKueue unloadable worker kubeconfig and nomination while evicting; `kueue_admitted_active_workloads` and custom-label gauge fixes; deleted preemption target; Cohort requeue when a borrower leaves. pr-19978 (DQO handoff backport) merged to release-0.20 four hours after the prep PR, and the v0.20.9 changelog does not list it. main updated via pr-19984. |
 | **v0.21.0** | prepare PR merged 2026-11-30 (pr-19981, part of #18656) | pr-19981.md | First v0.21 release (tentative date was 25 Nov, so about 5 days late). The v0.21.0 changelog does not list pr-20015 (Cohort gauges) or pr-20023 / pr-20024 (message truncation), which merged to `release-0.21` after the prep PR. main updated via pr-20003 (`CHANGELOG/CHANGELOG-0.21.md`). |
+| **v0.21.1** | prepare PR merged 2026-12-10 (pr-20916; tracking issue-20099, closed); main updated by pr-20917 | pr-20916.md | **ACTION REQUIRED:** Helm `--reuse-values` now follows the chart `appVersion` for image tags (#20323; first upgrade from an older chart needs `--reset-then-reuse-values` or explicit tags); kueue-priority-booster fails to start with a negative `timeSharing.negativeBoost` (#20653); SparkApplication counts inline template init containers (#20346); the `wait-for-pods-ready` annotation is checked against `maxTimeoutOnWorkload` when `queue-name` is added (#20284). **Features:** faster classical preemption with the candidate-order cache (#20793); `JobsWatchWorkloadPriorityClasses` (Beta, on) (#20561). Many bug fixes, among them MultiKueue (#20204, #20294, #20877, #20909, #20119) and ProvisioningRequest merge-policy fixes (#20068, #20484, #20490)[^CHANGELOG-CHANGELOG-0.21.md-a3b8][^pr-20916]. |
+| **v0.20.10** | prepare PR merged 2026-12-10 (pr-20915; tracking issue-20093); main updated by pr-20925 | pr-20915.md | Patch release of release-0.20. The changelog has 58 entries[^CHANGELOG-CHANGELOG-0.20.md-a3b8][^pr-20915]. |
 
 [^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md] (CHANGELOG-0.18.md at kueue@8922c563e; v0.20.2 / v0.19.9 rows at kueue@3bbb8cce4; v0.20.3 / v0.19.10 rows at kueue@966f00d21). **Changelog oddity:** some v0.19.10 entries cite the main PR rather than the release-0.19 backport, for example #16630 (cold-start cache wait) and #17346 (Cohorts in the cache on every replica). Look up the backport when you need the release-0.19 commit. `main` and `website` were re-synced by pr-17261 / pr-17262 (and website pr-17263 / pr-17267). For v0.20.3 / v0.19.10, pr-17616 / pr-17615 updated `main`: the CHANGELOG, version parameters in the English and Chinese docs, and, for the latest minor, the Helm chart and installation examples.
 
@@ -560,3 +570,7 @@ A manual cherry-pick is also required whenever the bot's automated pick fails on
 [^.github-workflows-release-utils.yml]: [`.github/workflows/release-utils.yml`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/.github/workflows/release-utils.yml#L18-L35)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.21.md)
 [^pkg-config-validation.go]: [`pkg/config/validation.go` on release-0.19](https://github.com/kubernetes-sigs/kueue/blob/98dcc5c9a9f45f074e66caced7a4c50865900819/pkg/config/validation.go#L741)
+[^CHANGELOG-CHANGELOG-0.21.md-a3b8]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md)
+[^CHANGELOG-CHANGELOG-0.20.md-a3b8]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md)
+[^pr-20916]: [PR #20916](https://github.com/kubernetes-sigs/kueue/pull/20916)
+[^pr-20915]: [PR #20915](https://github.com/kubernetes-sigs/kueue/pull/20915)

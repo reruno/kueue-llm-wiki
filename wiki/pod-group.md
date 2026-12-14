@@ -66,7 +66,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20076
   - id: pr-20077
     resource: https://github.com/kubernetes-sigs/kueue/pull/20077
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:19:08Z" }
+  - id: pr-17743
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17743
+  - id: issue-17485
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17485
+  - id: pkg-controller-jobs-pod-pod_controller.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_controller.go#L530
+  - id: pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Pod groups
@@ -231,7 +239,7 @@ These paths remove the `kueue.x-k8s.io/managed` finalizer from group Pods:
 | Method | Group behaviour |
 | :--- | :--- |
 | `IsSuspended` | True if any Pod is gated or terminated. |
-| `IsActive` | True if any Pod is active by `PodActivity` (a `Running` Pod before its deletion deadline). |
+| `IsActive` | True if any Pod is active by `PodActivity`: a `Running` Pod that is not gated, before its deletion deadline. Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743), a gated Pod is never active[^pr-17743][^pkg-controller-jobs-pod-pod_controller.go-a3b8]. |
 | `Finished` | A serving group never finishes. A batch group finishes when all Pods succeeded, or when no Pod is active and the group is unretriable. With `DeclareWorkloadFailureOnUnretriablePodGroups` (Beta, on), it succeeds only when all Pods succeeded. The message is `Pods succeeded: N/M.` |
 | `PodsReady` | The number of not-ready Pods is at most the allowed number (0 by default). With `PodIntegrationCountSucceededPodsAsReady` (Beta, on), a `Succeeded` Pod of a batch group counts as ready. |
 | `ReclaimablePods` | Batch groups only: the `Succeeded` Pods of each role. |
@@ -239,7 +247,7 @@ These paths remove the `kueue.x-k8s.io/managed` finalizer from group Pods:
 ## Special cases
 
 - **TAS.** `constructPodSet` adds a topology request with the Pod index label `kueue.x-k8s.io/pod-group-pod-index` ([pod_controller.go:967](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L967)). With `TASRejectInvalidPodIndexLabel` (Beta, on), the webhook rejects, on create, a Pod whose index label does not hold a valid index below the total count.
-- **MultiKueue.** `syncPodGroup` creates each remote Pod of the group. `DeleteRemoteObject` deletes all remote Pods of the group. `ResetLocalStatus` does not change group Pods[^pkg-controller-jobs-pod-pod_multikueue_adapter.go].
+- **MultiKueue.** `syncPodGroup` creates each remote Pod of the group. `DeleteRemoteObject` deletes all remote Pods of the group. Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), `ResetLocalStatus` lists all local Pods of the group (`listLocalPods`) and resets each one with `resetPodStatus`. It joins the errors of the Pods. The rules for one Pod are the same as for a single Pod (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Before the fix, the gated manager Pods kept the copied phase `Running` after an eviction on the worker. `PodActivity` counted them as active, so the evicted Workload kept its quota and was not requeued[^issue-17485].
 - **Elastic jobs.** The Pod integration does not use WorkloadSlices.
 - **Queue change.** A serving group keeps its queue (`CustomQueueNameChange` and `PrepareQueueNameChange` do nothing).
 
@@ -435,3 +443,7 @@ A Pod group that ends because a Pod has `kueue.x-k8s.io/retriable-in-group: "fal
 [^pr-20076]: [PR #20076](https://github.com/kubernetes-sigs/kueue/pull/20076)
 [^pr-20077]: [PR #20077](https://github.com/kubernetes-sigs/kueue/pull/20077)
 [^pr-15154]: [PR #15154](https://github.com/kubernetes-sigs/kueue/pull/15154)
+[^pr-17743]: [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743)
+[^issue-17485]: [Issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)
+[^pkg-controller-jobs-pod-pod_controller.go-a3b8]: [`pkg/controller/jobs/pod/pod_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_controller.go#L530)
+[^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]: [`pkg/controller/jobs/pod/pod_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111)

@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 2/6)
+
+Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-12999, pr-13726, pr-17483, pr-19236, pr-19329, pr-17743, issue-17485, pr-13489, pr-12454, pr-12778, pr-13415, issue-20955, pr-20915, pr-20916, pr-20917, pr-20925, issue-20093, issue-20099. The other files of this part are open PRs, KEP drafts, owner nominations, cherry-picks, release bookkeeping, or facts that the wiki already has.
+
+- [multikueue](multikueue.md): new subsection on the worker-lost grace from the first connection loss and the three cases of `reconcileAdmittingRemoteLost` (pr-12999); known limitation when the admitting `MultiKueueCluster` is deleted but stays in the config (issue-20955); reconnect progress in the `Active` message (pr-13726); metric cleanup on `MultiKueueCluster` deletion (pr-17483); `MaxItems=50` for clusters and nominations (pr-19236); code detail of the replaced prebuilt slice check (pr-19329); pod groups in `ResetLocalStatus` (pr-17743).
+- [pod-group](pod-group.md): `PodActivity` treats gated Pods as inactive, and `ResetLocalStatus` now resets all Pods of a group. This corrects the old text "`ResetLocalStatus` does not change group Pods" (pr-17743, issue-17485).
+- [integration-plain-pod](integration-plain-pod.md): removed the pod-group exclusion from `ResetLocalStatus`; note that terminated Pods are still skipped, unlike the PR description (pr-17743).
+- [elastic-jobs](elastic-jobs.md): `normalizeActiveSlices` finishes a replaced slice as `WorkloadSliceReplaced`, not `OutOfSync`, and the race that this fixed (pr-13489).
+- [integration-rayjob](integration-rayjob.md): new sections on the `SidecarMode` submitter in the head PodSet (pr-12454) and on `DeferRayServiceFinalizationForRedisCleanup` (Deprecated, off since 0.20) (pr-12778); history of `JobWithOnHold`, with a note that the PR description differs from the merged code (pr-13415).
+- [metrics](metrics.md): MultiKueue counter series are cleared when a `MultiKueueCluster` is deleted (pr-17483).
+- [release-process](release-process.md): rows for v0.21.1 and v0.20.10 (pr-20916, pr-20915).
+
 ### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 1/6)
 
 Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-19114, pr-13729, pr-12405, pr-16094, pr-14408, pr-19219, pr-19250, pr-19388, pr-20921, issue-19524, issue-16276, issue-21042, issue-20997, issue-20989, issue-20995, issue-21120, issue-19931. The other files of this part are dependency bumps, CI and test changes, open PRs, KEP and proposal items, or items that the wiki already covers (pr-13989, pr-16169, pr-19702, pr-13307, pr-16067, pr-16259, pr-16315, pr-16780, pr-16870, pr-16884, pr-16897, pr-17464, pr-17591, pr-17643, pr-17690, pr-17719, pr-17774, pr-18064, issue-18606, issue-20866). pr-13605 removed only a dead write of `raycluster-podset-replica-sizes`; MultiKueue still uses the annotation, so no page changed.

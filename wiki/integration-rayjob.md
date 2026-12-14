@@ -127,6 +127,18 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_webhook.go#L181
   - id: pkg-controller-jobs-raycluster-common.go-restore
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L400
+  - id: pr-12454
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12454
+  - id: pr-12778
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12778
+  - id: pr-13415
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13415
+  - id: pkg-controller-jobs-rayjob-rayjob_controller.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayjob/rayjob_controller.go#L231
+  - id: pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_controller.go#L130
+  - id: pkg-features-kube_features.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1474
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -191,6 +203,16 @@ RayCluster's native `spec.suspend` flag controls whether the Ray head and worker
 ## Ray version pin (v0.18.0)
 
 Kueue's e2e fixtures and the RayJob submitter image were bumped from **Ray 2.41.0 → 2.53.0** in [PR #10707](https://github.com/kubernetes-sigs/kueue/pull/10707) (cherry-picks [PR #10958](https://github.com/kubernetes-sigs/kueue/pull/10958) and [PR #10959](https://github.com/kubernetes-sigs/kueue/pull/10959)). The 2.41.0 line had a SIGABRT in the opencensus dependency (`ray-project/kuberay#4760`) that destabilized the Ray submitter Pod. 2.53.0 also requires that Kueue's TAS RayJob e2e bumps the head CPU and CQ quota — see the test bump in PR #10970. Operators upgrading to v0.18 should plan for this Ray version's resource baseline.
+
+## RayJob `SidecarMode` submitter in the head PodSet (PR #12454)
+
+In `SidecarMode`, KubeRay adds the submitter as a container of the head Pod, not as a separate Job. Before [PR #12454](https://github.com/kubernetes-sigs/kueue/pull/12454), Kueue added nothing for this container, so the head PodSet was smaller than the real head Pod[^pr-12454]. Now `addSidecarSubmitterToHeadPodSet` appends a container `ray-job-submitter` with `defaultSubmitterResources()` to the `head` PodSet. These values copy the KubeRay defaults: requests of 500m CPU and 200Mi memory, limits of 1 CPU and 1Gi memory. KubeRay ignores `submitterPodTemplate` in `SidecarMode`, so Kueue does not read it. `K8sJobMode` uses the same defaults for its separate `submitter` PodSet[^pkg-controller-jobs-rayjob-rayjob_controller.go-a3b8]. After an upgrade, a ClusterQueue without headroom for these resources can stop admitting such RayJobs (ACTION REQUIRED in the release note)[^pr-12454].
+
+## RayService deletion with a Redis cleanup Job (`DeferRayServiceFinalizationForRedisCleanup`)
+
+With KubeRay v1.6.2 or later, a deleted RayService stays with a `deletionTimestamp` under the KubeRay finalizer. With GCS fault tolerance, KubeRay then runs the Redis cleanup Job, a Kueue-managed child of the RayService. Before [PR #12778](https://github.com/kubernetes-sigs/kueue/pull/12778), the generic reconciler finalized the RayService Workload at once (`OwnerNotFound`). `shouldSuspendChildJob` then found no unfinished ancestor Workload and suspended the cleanup Job forever[^pr-12778].
+
+`RayService` implements `JobWithSkip`. `Skip` returns true when the gate `DeferRayServiceFinalizationForRedisCleanup` is on, the RayService has a `deletionTimestamp`, and GCS fault tolerance is on. While it is true, the reconciler does nothing, so the Workload stays admitted and the cleanup Job runs in its quota[^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8]. The gate is Beta and on in 0.19, and **Deprecated and off since 0.20** (a code comment says "remove in 0.22"). With the default off, this workaround does not run. The code names [issue #12820](https://github.com/kubernetes-sigs/kueue/issues/12820) (a generic owner-deletion check in `FinishOrphanedWorkloads`) as the planned replacement[^pkg-features-kube_features.go-a3b8][^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8].
 
 ## Redis cleanup Job accounting (GCS fault tolerance, v0.19)
 
@@ -311,7 +333,7 @@ With the gate on, `PodsReady()` returns whether the RayCluster's `HeadPodReady` 
 
 ## RayJob `ValidationFailed` puts the Workload on hold
 
-`RayJob` implements `JobWithOnHold`: `IsOnHold()` is true when `status.jobDeploymentStatus == ValidationFailed`. The generic reconciler then releases the Workload's quota with `QuotaReserved=False`, reason `OnHold`, and does not requeue it[^pkg-controller-jobs-rayjob-rayjob_controller.go]. See [job-framework-interface: `JobWithOnHold`](job-framework-interface.md#jobwithonhold).
+`RayJob` implements `JobWithOnHold`: `IsOnHold()` is true when `status.jobDeploymentStatus == ValidationFailed`. [PR #13415](https://github.com/kubernetes-sigs/kueue/pull/13415) (v0.20, fixes [issue #13413](https://github.com/kubernetes-sigs/kueue/issues/13413)) added `JobWithOnHold` and this method. Note: the PR title and description say that a `ValidationFailed` RayJob without `status.rayClusterName` finishes its Workload. The merged commit does not do that: it puts the Workload on hold for each `ValidationFailed` RayJob[^pr-13415][^pkg-controller-jobs-rayjob-rayjob_controller.go-a3b8]. The generic reconciler then releases the Workload's quota with `QuotaReserved=False`, reason `OnHold`, and does not requeue it[^pkg-controller-jobs-rayjob-rayjob_controller.go]. See [job-framework-interface: `JobWithOnHold`](job-framework-interface.md#jobwithonhold).
 
 ## Multi-host worker groups: topology subgroups
 
@@ -413,3 +435,9 @@ The `RayServiceValidateUpgradeStrategy` gate (Beta, on since v0.20) controls the
 [^pkg-controller-jobs-raycluster-common.go-autoscaler]: [`pkg/controller/jobs/raycluster/common.go#L129`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L129)
 [^pkg-controller-jobs-rayservice-rayservice_webhook.go-upgrade]: [`pkg/controller/jobs/rayservice/rayservice_webhook.go#L181`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_webhook.go#L181)
 [^pkg-controller-jobs-raycluster-common.go-restore]: [`pkg/controller/jobs/raycluster/common.go#L400`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L400)
+[^pr-12454]: [PR #12454](https://github.com/kubernetes-sigs/kueue/pull/12454)
+[^pr-12778]: [PR #12778](https://github.com/kubernetes-sigs/kueue/pull/12778)
+[^pr-13415]: [PR #13415](https://github.com/kubernetes-sigs/kueue/pull/13415)
+[^pkg-controller-jobs-rayjob-rayjob_controller.go-a3b8]: [`pkg/controller/jobs/rayjob/rayjob_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayjob/rayjob_controller.go#L231)
+[^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8]: [`pkg/controller/jobs/rayservice/rayservice_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_controller.go#L130)
+[^pkg-features-kube_features.go-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1474)

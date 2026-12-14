@@ -269,7 +269,33 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.21.md-d97b
     resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-11T09:37:26Z" }
+  - id: pr-12999
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12999
+  - id: pr-13726
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13726
+  - id: issue-20955
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20955
+  - id: pr-17483
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17483
+  - id: pr-19236
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19236
+  - id: pr-19329
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19329
+  - id: pr-17743
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17743
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L265
+  - id: pkg-controller-admissionchecks-multikueue-workload.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/workload.go#L980
+  - id: pkg-metrics-metrics.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1257
+  - id: apis-kueue-v1beta2-multikueue_types.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/multikueue_types.go#L156
+  - id: pkg-controller-jobframework-reconciler.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2642
+  - id: pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
 
@@ -406,6 +432,28 @@ The `multikueuecluster` reconciler runs a **single worker**, and `Reconcile → 
 ### Reconnect backoff guardrail
 
 [PR #11275](https://github.com/kubernetes-sigs/kueue/pull/11275) / [PR #11276](https://github.com/kubernetes-sigs/kueue/pull/11276) (cherry-picks of #10990) add a reconnect-backoff guardrail to the `MultiKueueCluster` reconciler. The reconcile still runs inside the backoff window (before `retryAfter` elapses). But `updateConfigAndRefreshWatchers` skips the connection attempt and returns the remaining wait. `setRemoteClientConfig` logs "Reconnect deferred, backoff not elapsed" at V(3) and requeues after that wait. This stops repeated connection attempts for a cluster that already waits to reconnect[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-631b].
+
+### Worker-lost grace starts at the first connection loss (PR #12999)
+
+Before [PR #12999](https://github.com/kubernetes-sigs/kueue/pull/12999), the manager measured the worker-lost grace from `LastTransitionTime` of the MultiKueue AdmissionCheck. That time changes only when the check state changes. A Workload that was `Ready` for more than `workerLostTimeout` (default 15 minutes) was therefore retried at once when a watch to its worker ended for a short time. The PR author saw RayClusters on a worker deleted and recreated with the message `Reserving remote lost` after a routine watch end[^pr-12999].
+
+On main, each remote client holds a `connectionState` with `connected` and `disconnectedSince`, under one lock. `markDisconnected` records the time only if no time is recorded yet. Repeated failed reconnects therefore keep the time of the first loss. A successful connection clears it[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
+
+`reconcileAdmittingRemoteLost` runs when the check is `Ready` and no remote Workload is admitted. The result depends on the state of the admitting worker (`status.clusterName`)[^pkg-controller-admissionchecks-multikueue-workload.go-a3b8].
+
+| Admitting worker | Result |
+| :--- | :--- |
+| Unreachable (in `unavailableClusters`) | Keep the Workload admitted. Requeue after `workerLostTimeout` minus the time since `admittingWorkerLostSince`. After that, set the check to `Retry` with the message `Admitting remote lost`. |
+| `status.clusterName` is empty | Log at V(1) and set `Retry`. Normal admission cannot cause this state. |
+| Reachable, but no admitted remote Workload (for example, `reconcileGroup` deleted it as out of sync) | Set `Retry` at once with the message `Admitting remote no longer exists`. |
+
+`admittingWorkerLostSince` returns the current time when the manager has no remote client for the cluster, or when the client has no loss time[^pkg-controller-admissionchecks-multikueue-workload.go-a3b8].
+
+Known limitation on main: if the `MultiKueueCluster` of the admitting worker is deleted while the worker stays in the `MultiKueueConfig`, the remote client is removed. `admittingWorkerLostSince` then returns the current time on each reconcile, so the grace never ends. The Workload stays `Ready`, keeps its quota and is not dispatched again. If the worker is also removed from the config, the Workload is retried at once ([issue #20955](https://github.com/kubernetes-sigs/kueue/issues/20955)). PR #20956 proposes a fix[^issue-20955].
+
+### Reconnect progress in the `Active` condition (PR #13726)
+
+While a `MultiKueueCluster` is not active, `clustersReconciler.updateStatus` adds the reconnect state to the message of the `Active` condition: `; connection attempts: <n>, next connection attempt: <RFC3339 UTC time>`. It adds this text only when `failedConnAttempts` is more than 0. The message of a connected cluster does not change. [Issue #13091](https://github.com/kubernetes-sigs/kueue/issues/13091) asked for a separate `Connected` condition. The PR uses the `Active` condition instead, because a `Connected` condition would always have the same status[^pr-13726][^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
 
 ### `clustersReconciler` as an event-filter predicate
 
@@ -571,7 +619,7 @@ The Pod adapter copies the worker Pod's status onto the gated manager Pod. When 
 1. **Step 2 of `reconcileGroup`**: the local Workload has no quota reservation and is not finished. The reset runs after the remote objects are removed, and its error is added to the returned errors.
 2. **Step 6c**: no remote Workload is admitted (the AdmissionCheck is not `Ready`), and every worker cluster is reachable. This covers a Workload that gets quota again before any reconcile sees it without quota, in which case step 2 never runs. A failed reset does not block nomination. Its error is joined with the result of `nominateAndSynchronizeWorkers`, or returned when cluster nomination is skipped, so the reconcile is retried.
 
-The interface contract: the reset may run on every reconcile, so it must not write when there is nothing to reset, and a missing local object is not an error. The single-Pod adapter implements it (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue)). Since PR #20298, the batch/Job adapter implements it too (see the next subsection).
+The interface contract: the reset may run on every reconcile, so it must not write when there is nothing to reset, and a missing local object is not an error. The Pod adapter implements it (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue)). Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), it also resets each Pod of a pod group, and `PodActivity` treats a gated Pod as inactive. Before, an evicted pod group on the manager kept its quota, because its gated Pods had the copied phase `Running` and counted as active (see [pod-group](pod-group.md))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Since PR #20298, the batch/Job adapter implements it too (see the next subsection).
 
 ### batch/Job: the copied `active` count is reset (pr-20298, fixes issue-20267)
 
@@ -707,6 +755,8 @@ With `MultiKueueRayInTreeAutoscaling`, a worker-side scale-up creates replacemen
 - **Ephemeral containers on remote Pods ([PR #17895](https://github.com/kubernetes-sigs/kueue/pull/17895), fixes #17861).** The pod adapter deep-copied the manager Pod including `spec.ephemeralContainers` (e.g. from `kubectl debug`); the API server forbids them on create, so the remote create was retried forever. The remote copy now clears them.
 - **JAXJob prebuilt-Workload allowlist (pr-16863; backports pr-19321, pr-19322).** A JAXJob dispatched by MultiKueue was rejected on the worker with `Is not supported for "kubeflow.org/v1, Kind=JAXJob"` because JAXJob was missing from the list of kinds that accept a prebuilt Workload.
 - **Metric series cleanup ([PR #17423](https://github.com/kubernetes-sigs/kueue/pull/17423)).** `multikueue_workloads_dispatched_total`, `_admitted_total` and `_evicted_total` are cleared when a ClusterQueue is deleted (v0.20.7 / v0.19.14).
+- **Metric series cleanup on `MultiKueueCluster` deletion ([PR #17483](https://github.com/kubernetes-sigs/kueue/pull/17483)).** `stopAndRemoveCluster` calls `metrics.ClearMultiKueueClusterMetrics`. This function deletes all series of the three counters above with the label `cluster` equal to the deleted cluster. Before the PR, these counters kept reporting a deleted worker[^pr-17483][^pkg-metrics-metrics.go-a3b8][^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
+- **Up to 50 clusters ([PR #19236](https://github.com/kubernetes-sigs/kueue/pull/19236), v0.21).** `MultiKueueConfig.spec.clusters` and `Workload.status.nominatedClusterNames` both have `MaxItems=50` (before: 20). The two limits must be equal, because the AllAtOnce dispatcher nominates every cluster of the config[^pr-19236][^apis-kueue-v1beta2-multikueue_types.go-a3b8].
 
 ## Behaviours worth knowing (from open issues)
 
@@ -720,7 +770,7 @@ The `MultiKueueCluster` reconciler used to load the worker's kubeconfig **before
 
 ## Elastic job stopped when two scale-ups were admitted in quick succession (v0.20 / v0.19 backports)
 
-On a worker, the replacement slice is a prebuilt Workload the manager creates; the worker job owns it only after adopting it. If an admitted replacement finished the previous slice (`WorkloadSliceReplaced`) before the worker job adopted it, the job-level reconciler saw no matching Workload and stopped the job (for a RayJob, its RayCluster was lost). `handleJobWithNoWorkload` now keeps running a job whose prebuilt slice was replaced by an admitted slice of the same chain (main #19329; backports pr-19551 to release-0.20, pr-19555 to release-0.19). The same race for **child** jobs (`shouldSuspendChildJob` in `jobframework/reconciler.go` looks the ancestor's Workloads up by owner reference) is a known limitation on `main` when `SkipChildJobSuspension` is off: if the ancestor has no unfinished Workload, `shouldSuspendChildJob` suspends the child ([`reconciler.go:1064`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/jobframework/reconciler.go#L1064)). That is why `MultiKueueRayInTreeAutoscaling` depends on `SkipChildJobSuspension`. [Issue #19572](https://github.com/kubernetes-sigs/kueue/issues/19572) tracks it (issue-19571 is a duplicate). PR #20212 proposes a fix. Replaced slices that the worker job never adopted have no owner reference, so only MultiKueue deletes them (manager deletes the remote copy; the MultiKueue GC removes remote Workloads whose manager Workload is gone)[^pr-19551][^pr-19555][^pr-19569][^issue-19571].
+On a worker, the replacement slice is a prebuilt Workload the manager creates; the worker job owns it only after adopting it. If an admitted replacement finished the previous slice (`WorkloadSliceReplaced`) before the worker job adopted it, the job-level reconciler saw no matching Workload and stopped the job (for a RayJob, its RayCluster was lost). `handleJobWithNoWorkload` now keeps running a job whose prebuilt slice was replaced by an admitted slice of the same chain (main #19329; backports pr-19551 to release-0.20, pr-19555 to release-0.19). `admittedReplacementOfPrebuiltSlice` gets the prebuilt Workload. If the slice is finished as replaced, it returns the latest admitted slice of the same chain (`FindLatestAdmittedWorkloadForSlice`). If there is one, the reconciler logs at V(3) and returns `ErrPrebuiltWorkloadNotFound`, so the reconcile is retried until the manager repoints the job. If there is none (for example, the new slice was evicted or deleted before the repoint), the job is stopped as before. The check applies only when `workloadslicing.Enabled` is true for the job (`ElasticJobsViaWorkloadSlices`, Beta, on)[^pr-19329][^pkg-controller-jobframework-reconciler.go-a3b8]. The same race for **child** jobs (`shouldSuspendChildJob` in `jobframework/reconciler.go` looks the ancestor's Workloads up by owner reference) is a known limitation on `main` when `SkipChildJobSuspension` is off: if the ancestor has no unfinished Workload, `shouldSuspendChildJob` suspends the child ([`reconciler.go:1064`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/jobframework/reconciler.go#L1064)). That is why `MultiKueueRayInTreeAutoscaling` depends on `SkipChildJobSuspension`. [Issue #19572](https://github.com/kubernetes-sigs/kueue/issues/19572) tracks it (issue-19571 is a duplicate). PR #20212 proposes a fix. Replaced slices that the worker job never adopted have no owner reference, so only MultiKueue deletes them (manager deletes the remote copy; the MultiKueue GC removes remote Workloads whose manager Workload is gone)[^pr-19551][^pr-19555][^pr-19569][^issue-19571].
 
 ## No cluster nomination while the Workload is being evicted (pr-19738, fixes issue-19737)
 
@@ -851,3 +901,16 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pkg-controller-admissionchecks-multikueue-workload.go-d97b]: [`pkg/controller/admissionchecks/multikueue/workload.go` at `d97b6344b`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go#L789-L802)
 [^CHANGELOG-CHANGELOG-0.20.md-d97b]: [`CHANGELOG/CHANGELOG-0.20.md` at `d97b6344b`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.21.md-d97b]: [`CHANGELOG/CHANGELOG-0.21.md` at `d97b6344b`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/CHANGELOG/CHANGELOG-0.21.md)
+[^pr-12999]: [PR #12999](https://github.com/kubernetes-sigs/kueue/pull/12999)
+[^pr-13726]: [PR #13726](https://github.com/kubernetes-sigs/kueue/pull/13726)
+[^issue-20955]: [Issue #20955](https://github.com/kubernetes-sigs/kueue/issues/20955)
+[^pr-17483]: [PR #17483](https://github.com/kubernetes-sigs/kueue/pull/17483)
+[^pr-19236]: [PR #19236](https://github.com/kubernetes-sigs/kueue/pull/19236)
+[^pr-19329]: [PR #19329](https://github.com/kubernetes-sigs/kueue/pull/19329)
+[^pr-17743]: [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L265)
+[^pkg-metrics-metrics.go-a3b8]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/metrics/metrics.go#L1257)
+[^apis-kueue-v1beta2-multikueue_types.go-a3b8]: [`apis/kueue/v1beta2/multikueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/multikueue_types.go#L156)
+[^pkg-controller-jobframework-reconciler.go-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L2642)
+[^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]: [`pkg/controller/jobs/pod/pod_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111)
+[^pkg-controller-admissionchecks-multikueue-workload.go-a3b8]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/workload.go#L980)

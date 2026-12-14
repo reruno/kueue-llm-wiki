@@ -215,6 +215,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L852
   - id: pkg-scheduler-scheduler.go-reducer
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1975
+  - id: pkg-workloadslicing-workloadslicing.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workloadslicing/workloadslicing.go#L449
+  - id: pr-13489
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13489
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -259,7 +263,7 @@ The table shows the gates at the fixed commit.[^pkg-features-kube_features.go] `
 | `kueue.x-k8s.io/workload-slice-replacement-for` | Workload annotation | On a scale-up slice: the `namespace/name` key of the slice that it replaces. |
 | `kueue.x-k8s.io/elastic-job` | Pod scheduling gate | Holds the Pods until the active slice is admitted. |
 | `WorkloadSliceReplaced` | `Finished` condition reason on the old slice | The scheduler finished the slice after it admitted the replacement. |
-| `OutOfSync` | `Finished` condition reason | `normalizeActiveSlices` finished an extra slice. |
+| `OutOfSync` | `Finished` condition reason | `normalizeActiveSlices` finished an extra slice that no other slice replaces. If a slice of the list replaces it, the reason is `WorkloadSliceReplaced` (see below). |
 
 The constants are in `pkg/constants`, `apis/kueue/v1beta2` and `pkg/workloadslicing`.[^pkg-workloadslicing-workloadslicing.go][^pkg-controller-jobframework-reconciler.go]
 
@@ -269,7 +273,7 @@ The job reconciler calls `Manager.EnsureWorkloadSlices` for an elastic job. It l
 
 - No slice: the reconciler creates the first Workload. `prepareWorkloadSlice` sets `workload-slice-name` to the Workload's own name.
 - An evicted slice still holds quota and no admitted replacement took over: that slice is returned, so the normal eviction path suspends the job first.
-- More than one slice: `normalizeActiveSlices` keeps one and finishes the others.
+- More than one slice: `normalizeActiveSlices` keeps one and finishes the others. A finished slice gets `WorkloadSliceReplaced` if it has an entry in the `replacements` map (another slice has `workload-slice-replacement-for` set to it), else `OutOfSync`[^pkg-workloadslicing-workloadslicing.go-a3b8]. Before [PR #13489](https://github.com/kubernetes-sigs/kueue/pull/13489), the reason was always `OutOfSync`. This was a race with the scheduler: the scheduler reserves quota for the new slice, then `replaceOldWorkloadSlice` finishes the old slice. If `normalizeActiveSlices` ran between these two writes, it finished the old slice as `OutOfSync`. The MultiKueue workload reconciler keeps the remote objects only of a slice with `WorkloadSliceReplaced`, so it deleted the running remote Job during the handover[^pr-13489].
 - The PodSet names changed: the slices are not compatible, and the reconciler uses the normal (non-slice) path.
 - The slice has no quota reservation, or the change is a scale-down: `resizeExistingSlice` writes the new counts into the slice. A scale-down releases the freed quota at once.
 - A scale-up of a slice with quota: the reconciler creates a new slice for the full new size. A partial-preemption request that is still pending defers the scale-up.
@@ -641,3 +645,5 @@ Scenario: slice `B` replaces admitted slice `A1`. `B` reserves quota and waits f
 [^issue-20997]: [Issue #20997](https://github.com/kubernetes-sigs/kueue/issues/20997)
 [^pkg-controller-jobframework-reconciler.go-probe]: [`pkg/controller/jobframework/reconciler.go#L852`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L852)
 [^pkg-scheduler-scheduler.go-reducer]: [`pkg/scheduler/scheduler.go#L1975`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1975)
+[^pkg-workloadslicing-workloadslicing.go-a3b8]: [`pkg/workloadslicing/workloadslicing.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workloadslicing/workloadslicing.go#L449)
+[^pr-13489]: [PR #13489](https://github.com/kubernetes-sigs/kueue/pull/13489)
