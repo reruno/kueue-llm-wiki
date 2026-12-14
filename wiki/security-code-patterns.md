@@ -87,7 +87,16 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-120307
   - id: CVE-2026-126643
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-126643
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-controller-jobs-pod-pod_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_controller.go#L1658-L1667
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1578-L1580
+  - id: cmd-kueuectl-app-passthrough-passthrough.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/passthrough/passthrough.go#L114
+  - id: pkg-config-metrics.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/metrics.go#L36-L44
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:09:36Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Security Code Patterns (review checklist)
@@ -234,7 +243,9 @@ A cluster of ecosystem CVEs in this corpus, and a matching set of Kueue fixes, s
 | Unvalidated regex from an admin-writable config compiled with `MustCompile`, panicking the webhook | `CVE-2026-65834` (Capsule — `ForbiddenLabels.Regex` crashes the node admission webhook on every Node create/update) | Kueue's own `managedJobsNamespaceSelector` / label-selector parsing; see [security-denial-of-service](security-denial-of-service.md) |
 | A guard applied on one code path but not its sibling (incomplete fix) | `CVE-2026-65835` (Capsule — `NamespacedItems` had the cluster-scoped rejection guard; `RawItems`/`Generators` did not) | #13014 guarded `FindMatchingWorkloads` but not the earlier `finalize` path — exactly the gap [PR #13960](https://github.com/kubernetes-sigs/kueue/pull/13960) closed |
 
-**Review rule that falls out of the table:** when a reconciler looks an object up, ask *who can write the key*. If the answer includes an unprivileged tenant, require a second condition that only Kueue stamps — an ownership marker such as `kueue.x-k8s.io/is-group-workload`, an owner-reference *shape* (controller vs non-controller), a UID, or a namespace qualification — and check that **every** path that reaches the lookup applies it, not just the obvious one.
+**Review rule that falls out of the table:** when a reconciler looks an object up, ask *who can write the key*. If the answer includes an unprivileged tenant, require a second condition that only Kueue stamps — an owner-reference *shape* (controller vs non-controller), a UID, or a namespace qualification — and check that **every** path that reaches the lookup applies it, not just the obvious one.
+
+The `kueue.x-k8s.io/is-group-workload` annotation is not such a marker. The user who creates a Workload can set it. On main, `ListChildWorkloads` of the Pod integration rejects a Workload with a controller owner reference instead. The `PodIntegrationValidateGroupOwner` feature gate (Beta, on by default since v0.18) controls this check.[^pkg-controller-jobs-pod-pod_controller.go][^pkg-features-kube_features.go]
 
 ## Guard-coverage and derived-identity patterns (2026-09-29 additions)
 
@@ -282,12 +293,12 @@ The 20 CVEs added by the 2026-10-21 data-collection are non-Kueue and none affec
 | A cache key built by joining strings with a delimiter that can occur in the strings | Kueue KueueViz SAR cache (pr-17249, issue-17248): `["a,b"]` and `["a","b"]` shared a decision | keys for identities or authz decisions use a structured or length-prefixed encoding (then hash); never `strings.Join` of tenant-controlled values. Sort copies, not the caller's slice |
 | A response embeds data of a second kind that was never authorized | Kueue KueueViz `/ws/cohorts` ClusterQueue names (pr-17246); `/ws/namespaces` live updates without `watch` (pr-17088) | each kind contributing to a response has its own check; authorizer errors deny; streams need `watch`, snapshots need `list` |
 | The authorized object differs from the modified object | `CVE-2026-113727` (OpenChoreo: labels in the body authorized, object loaded by URL path) | webhooks and handlers decide ownership from the **stored** object; `ValidateUpdate` compares old to new |
-| An argv value from input is parsed as an option | `CVE-2026-113708` (Argo CD `git fetch` without `--`, `--upload-pack`) | `exec.Command` callers (only `kueuectl` passthrough today) and `hack/` scripts put `--` before positional input or reject a leading `-` |
+| An argv value from input is parsed as an option | `CVE-2026-113708` (Argo CD `git fetch` without `--`, `--upload-pack`) | Process-exec callers and `hack/` scripts put `--` before positional input or reject a leading `-`. Kueue production code has no `exec.Command` call; the `kueuectl` passthrough runs `kubectl` with `syscall.Exec`[^cmd-kueuectl-app-passthrough-passthrough.go] |
 | The controller's own token is sent to a tenant-chosen URL | `CVE-2026-77524` (KEDA Vault auth with the operator's SA token) | no CR field selects an endpoint that receives Kueue's in-cluster credentials |
 | A tenant-writable status/marker annotation chooses a deletion target | `CVE-2026-53999` (Radius `radapp.io/status`) | Kueue-owned annotations read from tenant objects are cross-checked with an owner reference or UID before a destructive action |
 | Credentials in subprocess or client error text are logged verbatim | `CVE-2026-110248` (SageMaker git clone error) | errors that may contain URLs with userinfo or tokens are wrapped or redacted before logging |
 | Untrusted input read through the component's trusted-cache path | `CVE-2026-47218` (runwasi precompiled Wasm from an image layer) | annotations Kueue normally writes are validated on read, since tenants can set them too |
-| An authentication opt-out is not confined to a safe listener | Kueue `metrics.accessControlMode: None` (pr-16035) is the positive model: Alpha gate, literal loopback IP and port required, HTTPS kept, startup warning | any new "auth off" switch is gated, validated against the bind address, and logged |
+| An authentication opt-out is not confined to a safe listener | Kueue `metrics.accessControlMode: None` (pr-16035) is the positive model: Alpha gate, literal loopback IP and port required, HTTPS kept, startup warning (logged at verbosity `V(1)`)[^pkg-config-metrics.go] | any new "auth off" switch is gated, validated against the bind address, and logged |
 
 ## Normalization, renewal and output-channel patterns (2026-10-28 additions)
 
@@ -332,3 +343,7 @@ The 8 CVEs added on 2026-10-28 are non-Kueue ([security: 2026-10-28 wave: what t
 [^CVE-2026-97373]: [CVE-2026-97373](https://nvd.nist.gov/vuln/detail/CVE-2026-97373)
 [^CVE-2026-120307]: [CVE-2026-120307](https://nvd.nist.gov/vuln/detail/CVE-2026-120307)
 [^CVE-2026-126643]: [CVE-2026-126643](https://nvd.nist.gov/vuln/detail/CVE-2026-126643)
+[^pkg-controller-jobs-pod-pod_controller.go]: [pkg/controller/jobs/pod/pod_controller.go#L1658-L1667](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_controller.go#L1658-L1667)
+[^pkg-features-kube_features.go]: [pkg/features/kube_features.go#L1578-L1580](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1578-L1580)
+[^cmd-kueuectl-app-passthrough-passthrough.go]: [cmd/kueuectl/app/passthrough/passthrough.go#L114](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/passthrough/passthrough.go#L114)
+[^pkg-config-metrics.go]: [pkg/config/metrics.go#L36-L44](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/metrics.go#L36-L44)

@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security-code-patterns against kueue@0d9e89905
+
+Audit of security-code-patterns against kueue@0d9e89905: 22 claims checked, 3 fixed.
+
+- [security-code-patterns](security-code-patterns.md): `kueue.x-k8s.io/is-group-workload` is not a marker that only Kueue stamps. The Pod integration checks the controller owner reference (`PodIntegrationValidateGroupOwner`, Beta).
+- [security-code-patterns](security-code-patterns.md): the `kueuectl` passthrough uses `syscall.Exec`, not `exec.Command`. Production code has no `exec.Command` call.
+- [security-code-patterns](security-code-patterns.md): the `accessControlMode: None` startup warning is logged at verbosity `V(1)`.
+
 ### Audit of webhooks against kueue@0d9e89905
 
 Audit of webhooks against kueue@0d9e89905: 38 claims checked, 4 fixed.
