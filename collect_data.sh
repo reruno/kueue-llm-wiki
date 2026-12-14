@@ -133,4 +133,5 @@ fi
 
 COMMIT_MSG="[data-collection] ${SUMMARY}${SUBMODULE_NOTE}"
 echo "==> Committing: ${COMMIT_MSG}"
-git commit -q -m "$COMMIT_MSG"
+# Commit only raw/: gen_wiki.sh or audit_wiki.sh can stage wiki/ at the same time.
+git commit -q -m "$COMMIT_MSG" -- raw/

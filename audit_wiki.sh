@@ -187,7 +187,8 @@ for PAGE in "${PAGES[@]}"; do
         UNCHANGED+=("$PAGE")
         continue
     fi
-    git commit -q -m "[wiki-audit] ${PAGE} at kueue@${CODE_COMMIT:0:12}"
+    # Commit only wiki/: another script (collect_data.sh) can stage raw/ at the same time.
+    git commit -q -m "[wiki-audit] ${PAGE} at kueue@${CODE_COMMIT:0:12}" -- wiki/
     echo "    Committed [wiki-audit] ${PAGE}"
     COMMITTED+=("$PAGE")
 done

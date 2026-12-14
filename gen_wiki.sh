@@ -150,13 +150,13 @@ for (( PART = 1; PART <= PARTS; PART++ )); do
             continue
         fi
         git commit -q -m "[wiki-update-part] commits=${RANGE} part ${PART}/${PARTS}" -m "Pages updated:
-${PAGES}"
+${PAGES}" -- wiki/
         echo "    Committed [wiki-update-part] part ${PART}/${PARTS}"
     else
         # The last part always commits, also when it is empty: it marks the
         # data commits as done.
         git commit -q --allow-empty -m "[wiki-update] commits=${RANGE} part ${PART}/${PARTS}" -m "Pages updated:
-${PAGES:-  (none)}"
+${PAGES:-  (none)}" -- wiki/
         echo "    Committed [wiki-update] commits=${RANGE}"
     fi
 done
