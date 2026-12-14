@@ -189,7 +189,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19177
   - id: pr-20919
     resource: https://github.com/kubernetes-sigs/kueue/pull/20919
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: apis-config-v1beta2-configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L95-L96
+  - id: apis-kueue-v1beta2-clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/clusterqueue_types.go#L636-L665
+  - id: apis-kueue-v1beta2-workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/workload_types.go#L918-L933
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T12:59:41Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Feature gates
@@ -235,14 +242,14 @@ Representative subset (not exhaustive):
 
 - **`QueueVisibility`** — the original [visibility-api](visibility-api.md) gate; later deprecated ([issue #2256](https://github.com/kubernetes-sigs/kueue/issues/2256) — Deprecate the QueueVisibility feature gate and corresponding API).
 - **`LocalQueueDefaulting`** (KEP-2936) — allows a namespace to designate a default LocalQueue for jobs without the `queue-name` label. Graduated to GA in v0.17 ([issue #9633](https://github.com/kubernetes-sigs/kueue/issues/9633) — confirms v0.17 GA). The gate is now in the removed list, so the behaviour is unconditional. See [local-queue-defaulting](local-queue-defaulting.md).
-- **`FairSharing`** — see [fair-sharing](fair-sharing.md) and KEP-1714 ([PR #1773](https://github.com/kubernetes-sigs/kueue/pull/1773)).
-- **`AdmissionFairSharing`** (KEP-4136) — **Beta**. Admission-time ordering by historical usage; orthogonal to `FairSharing` (which is preemption-based). See [admission-fair-sharing](admission-fair-sharing.md).
+- **Fair Sharing** (KEP-1714) — no feature gate. The `fairSharing` field of the Configuration API enables it.[^apis-config-v1beta2-configuration_types.go] Its behaviour changes are behind the `FairSharing*` gates below. See [fair-sharing](fair-sharing.md) ([PR #1773](https://github.com/kubernetes-sigs/kueue/pull/1773)).
+- **`AdmissionFairSharing`** (KEP-4136) — **Beta**. Admission-time ordering by historical usage; orthogonal to Fair Sharing (which is preemption-based). See [admission-fair-sharing](admission-fair-sharing.md).
 - **`TopologyAwareScheduling`** — see [topology-aware-scheduling](topology-aware-scheduling.md), Alpha-to-Beta tracked in [issue #3450](https://github.com/kubernetes-sigs/kueue/issues/3450).
 - **`MultiKueue`** — see [multikueue](multikueue.md); the MultiKueue admission check and its controller sit behind the gate.
 - **`MultiKueueOrchestratedPreemption`** (KEP-8303) — **Beta, on by default since v0.20** (Alpha v0.17-v0.19, [PR #16235](https://github.com/kubernetes-sigs/kueue/pull/16235)). Serializes preemption across MultiKueue worker clusters via preemption gates. See [multikueue-orchestrated-preemption](multikueue-orchestrated-preemption.md).
 - **`ElasticJobsViaWorkloadSlices`** (KEP-77) — **Beta, on by default since v0.18** (Alpha 0.13-0.17); [PR #11300](https://github.com/kubernetes-sigs/kueue/pull/11300) adds the webhook validations that guard the workload-slice elastic-job path (invalid configurations are now rejected at admission time), and [PR #11327](https://github.com/kubernetes-sigs/kueue/pull/11327) hardens the slice-normalization invariant exercised under beta stress testing. See [elastic-jobs](elastic-jobs.md).
 - **`ConcurrentAdmission`** (KEP-8691) — **Alpha**. Lets one Workload pursue multiple ResourceFlavors concurrently via Variant Workloads. See [concurrent-admission](concurrent-admission.md).
-- **AdmissionCheck retries** (KEP-3258) — no feature gate; disabled through the Configuration API (`AdmissionCheckRetry` is an API type, not a gate). See [admission-check](admission-check.md).
+- **AdmissionCheck retries** (KEP-3258) — no feature gate and no Configuration switch. Kueue delays a retry only when an AdmissionCheck controller sets `requeueAfterSeconds` in the AdmissionCheck state. Kueue increments `retryCount` at each `Retry`.[^apis-kueue-v1beta2-workload_types.go] `AdmissionCheckRetry` is not an API type. See [admission-check](admission-check.md).
 - **`AdmissionGatedBy`** (KEP-6915) — **Beta, on by default since v0.19** (Alpha 0.17–0.18). Honors the `kueue.x-k8s.io/admission-gated-by` annotation so external controllers can delay admission. See [admission-gated-by-annotation](admission-gated-by-annotation.md).
 - **`PriorityBoost`** (KEP-7990) — **Alpha**. Reads `spec.priorityBoost` of the Workload. Before v0.21 it read the `kueue.x-k8s.io/priority-boost` annotation, which Kueue no longer reads (pr-19177)[^pr-19177]. Computes effective priority for scheduling and preemption candidate selection. See [preemption-cost](preemption-cost.md).
 - **`FailureRecoveryPolicy`** (KEP-6757) — **Alpha**. Force-deletes zombie pods stuck `Terminating` after node failure when the pod opted in via `safe-to-forcefully-delete`. See [failure-recovery](failure-recovery.md).
@@ -253,7 +260,7 @@ Representative subset (not exhaustive):
 - **DRA gate rename (v0.18)** — the old gate names `DynamicResourceAllocation` and `DRAExtendedResources` were **deprecated and `LockToDefault: true`** in v0.18. They are removed: the removed list gives 0.18 as their last version, and `MigrateDeprecatedDRAFeatureGates` no longer exists in the code[^site-data-featuregates-removed_feature_list.yaml]. The text that follows is the v0.18 behaviour. `cmd/kueue/main.go` calls `MigrateDeprecatedDRAFeatureGates` *before* config validation: it logs a deprecation warning and maps old→new. If an operator sets both an old and its new gate to conflicting values, the **new (canonical)** gate wins (decided via an `ExplicitlySet` check). ([PR #11255](https://github.com/kubernetes-sigs/kueue/pull/11255))
 - **`SparkApplicationIntegration`** — **Alpha**. Enables the Kueue integration for Kubeflow Spark Operator v2 SparkApplication. See [integration-spark](integration-spark.md).
 - **`FairSharingPrioritizeNonBorrowing`** — see [fair-sharing](fair-sharing.md) ([issue #10126](https://github.com/kubernetes-sigs/kueue/issues/10126)).
-- **`BorrowWithinCohort` policies** — `LowerPriorityBorrowersOnly` proposed to protect nominal quota ([issue #10171](https://github.com/kubernetes-sigs/kueue/issues/10171)); its PR #10211 is not merged, so only `Never`/`LowerPriority` exist.
+- **`borrowWithinCohort` policies** — no feature gate. It is the ClusterQueue field `spec.preemption.borrowWithinCohort.policy`, for Classical Preemption only. The code has only the policies `Never` and `LowerPriority`.[^apis-kueue-v1beta2-clusterqueue_types.go] [Issue #10171](https://github.com/kubernetes-sigs/kueue/issues/10171) asks for a `LowerPriorityBorrowersOnly` policy to protect nominal quota, and PR #10211 proposed it. See [preemption](preemption.md).
 - **`FinishOrphanedWorkloads`** — **Beta, default-on** once the structural fix landed. When enabled, the workload controller marks Workloads whose owning Job/JobSet/etc. cannot be found as `Finished=True` with `OwnerNotFound`. Was promoted to Beta as part of the [PR #10274](https://github.com/kubernetes-sigs/kueue/pull/10274) fix for stuck Deployment-evicted workloads, but a race between the JobReconciler's structured informer and the workload-controller's `PartialObjectMetadata` informer caused brand-new Workloads to be finished within milliseconds of creation. [PR #11010](https://github.com/kubernetes-sigs/kueue/pull/11010) temporarily downgraded the gate to Alpha (off by default) in v0.18.0 / v0.16.8 / v0.17.3 to stop the bleeding, and [PR #11014](https://github.com/kubernetes-sigs/kueue/pull/11014) independently strengthened `Manager.RequeueWorkload` to refuse to requeue Workloads that are already `Finished`. The structural fix is [PR #11296](https://github.com/kubernetes-sigs/kueue/pull/11296): `ReconcileGenericJob` (`pkg/controller/jobframework/reconciler.go`) now *finishes* an orphaned Workload only under the proper conditions (rather than right after owner creation), and the gate's spec was flipped back from `{0.18, Default:false, Alpha}` to `{0.18, Default:true, Beta}`. Tracked in [issue #10901](https://github.com/kubernetes-sigs/kueue/issues/10901). See [scheduler-internals](scheduler-internals.md) for the requeue-guard context and [workload-garbage-collection](workload-garbage-collection.md).
 - **`QuotaCheckStrategy`** — Alpha off in v0.18, **Beta on since v0.19**. Gates the `resources.quotaCheckStrategy` field of the Kueue Configuration (not a ClusterQueue field; see [configuration-api](configuration-api.md)). `IgnoreUndeclared` admits Workloads that request resources the [cluster-queue](cluster-queue.md) does not list, and those resources do not count against quota. `IgnoreUndeclared` together with `excludeResourcePrefixes` is a validation error[^pkg-config-validation.go]. PR #9808.
 - **`RejectUpdatesToCQWithInvalidOnFlavors`** — Alpha off in v0.18 (action-required), **Beta on since v0.20**. When enabled, ClusterQueue updates that reference invalid flavors in `AdmissionCheckStrategy.OnFlavors` are rejected at the validation webhook. Operators must fix any pre-existing invalid references before flipping the gate on.
@@ -451,7 +458,7 @@ Merged PRs only. Versions are the registration version on main unless noted. Def
 | `TASProfileMixed` | Beta/on since 0.15 | pr-18193 (2026-11-03). |
 | `TASHandleOverlappingFlavors` | Beta/on since 0.18 | pr-18193. A locked GA gate cannot depend on a Beta gate, and `TopologyAwareScheduling` is still Beta, so both TAS gates were **removed from `defaultFeatureGateDependencies`**; their code paths stay inactive when TAS is off. |
 
-Not graduated: `PrioritySortingWithinCohort` (Beta/on since 0.6). The GA PR (pr-18179) is still open and on hold behind #16824 (a user still depends on the gate), so treat it as Beta[^pr-18179].
+Not graduated: `PrioritySortingWithinCohort` is Beta/on since 0.6 at the fixed commit.[^pkg-features-kube_features.go] PR #18179 proposes GA. Its review links the GA to #16824, because a user still depends on the gate.[^pr-18179]
 
 **Removed:** `ManagedJobsNamespaceSelectorAlwaysRespected` (pr-17989, 2026-10-29). It was GA/locked since v0.19 (pr-13021 removed all `features.Enabled` checks), so two releases later nothing read it. Any `--feature-gates` still naming it will now fail as an unknown gate. `MultiKueueManagerQuotaAutomation` and its CQ condition and the `multikueue_cluster_status` metric were removed in pr-18382 (2026-11-06); the replacement is DQO with a MultiKueue capacity provider (`DynamicQuotaOrchestration` + `DQOMultiKueueCapacityProvider`, a `MultiKueueCapacityProviderConfig`, a CapacityProvider and a DynamicQuotaOrchestrator). `MultiKueueConfig.spec.quotaManagement` is deprecated and ignored (action required).
 
@@ -670,7 +677,9 @@ The script that made this table read `defaultVersionedFeatureGates` in `pkg/feat
 
 #### Removed gates
 
-`site/data/featuregates/removed_feature_list.yaml` keeps the history of removed gates. Its `to` field is the last Kueue version that has the gate. Setting a removed gate makes the manager fail at startup.[^site-data-featuregates-removed_feature_list.yaml]
+`site/data/featuregates/removed_feature_list.yaml` keeps the history of removed gates. Its `to` field is usually the last Kueue version that has the gate. Setting a removed gate makes the manager fail at startup.[^site-data-featuregates-removed_feature_list.yaml]
+
+The `to` field is not always the last version. Five gates have `to: "0.20"`, but the `v0.20.0` tag does not register them: `PropagateBatchJobLabelsToWorkload`, `MultiKueueWaitForWorkloadAdmitted`, `MultiKueueRedoAdmissionOnEvictionInWorker`, `SchedulerLongRequeueInterval` and `SchedulerTimestampPreemptionBuffer`. The `v0.19.0` tag registers them, so 0.19 is their last version. Run `git -C raw/kueue grep SchedulerLongRequeueInterval v0.20.0 -- pkg/features` to see it. The table below gives the real last version.
 
 | Gate | Last stage before removal | Last version with the gate |
 |---|---|---|
@@ -686,8 +695,10 @@ The script that made this table read `defaultVersionedFeatureGates` in `pkg/feat
 | `DynamicResourceAllocation`, `DRAExtendedResources` | Deprecated (renamed to `KueueDRAIntegration*`) | 0.18 |
 | `HierarchicalCohorts`, `ObjectRetentionPolicies`, `SkipFinalizersForPodsSuspendedByParent` | GA | 0.19 |
 | `MultiKueueAllowInsecureKubeconfigs` | Deprecated | 0.19 |
-| `ManagedJobsNamespaceSelectorAlwaysRespected`, `MultiKueueRedoAdmissionOnEvictionInWorker`, `MultiKueueWaitForWorkloadAdmitted`, `PropagateBatchJobLabelsToWorkload` | GA | 0.20 (removed in 0.21; pr-17989 removed `ManagedJobsNamespaceSelectorAlwaysRespected`) |
-| `MultiKueueManagerQuotaAutomation`, `SchedulerLongRequeueInterval`, `SchedulerTimestampPreemptionBuffer` | Alpha | 0.20 (removed in 0.21; pr-18382 removed `MultiKueueManagerQuotaAutomation`) |
+| `MultiKueueRedoAdmissionOnEvictionInWorker`, `MultiKueueWaitForWorkloadAdmitted`, `PropagateBatchJobLabelsToWorkload` | GA | 0.19 (removed in 0.20; the list gives `to: "0.20"`) |
+| `SchedulerLongRequeueInterval`, `SchedulerTimestampPreemptionBuffer` | Alpha | 0.19 (removed in 0.20; the list gives `to: "0.20"`) |
+| `ManagedJobsNamespaceSelectorAlwaysRespected` | GA | 0.20 (removed in 0.21 by pr-17989) |
+| `MultiKueueManagerQuotaAutomation` | Alpha | 0.20 (removed in 0.21 by pr-18382) |
 | `TASReplaceNodeDueToNotReadyOverFixedTime` | Deprecated | 0.20 |
 
 ### Gate dependencies at the fixed commit
@@ -795,3 +806,6 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
 [^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)
 [^pr-20919]: [PR #20919](https://github.com/kubernetes-sigs/kueue/pull/20919)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go` L95-L96](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L95-L96)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go` L636-L665](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/clusterqueue_types.go#L636-L665)
+[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go` L918-L933](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/workload_types.go#L918-L933)

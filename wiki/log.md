@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of feature-gates against kueue@a3b839e52
+
+Audit of feature-gates against kueue@a3b839e52: 214 claims checked, 6 fixed.
+
+- [feature-gates](feature-gates.md): Fair Sharing has no feature gate. The `fairSharing` Configuration field enables it (errata `2026-12-12-feature-gates-fairsharing-not-a-gate`).
+- [feature-gates](feature-gates.md): `borrowWithinCohort` is a ClusterQueue field, not a gate. The PR state of PR #10211 is removed (errata `2026-12-12-feature-gates-borrowwithincohort-not-a-gate`).
+- [feature-gates](feature-gates.md): AdmissionCheck retries have no Configuration switch, and `AdmissionCheckRetry` is not an API type. A controller sets `requeueAfterSeconds`.
+- [feature-gates](feature-gates.md): removed the open and on-hold state of PR #18179 (`PrioritySortingWithinCohort` GA).
+- [feature-gates](feature-gates.md): the `to` field of `removed_feature_list.yaml` is not always the last version. Five gates with `to: "0.20"` are not in `v0.20.0`.
+- [feature-gates](feature-gates.md): the removed-gates table gives 0.19 as the last version of those five gates.
+
 ### Audit of preemption against kueue@a3b839e52
 
 Audit of preemption against kueue@a3b839e52: 71 claims checked, 8 fixed.
