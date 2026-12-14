@@ -56,7 +56,27 @@ sources:
   - id: pr-16035
     resource: https://github.com/kubernetes-sigs/kueue/pull/16035
   - id: pkg-config-metrics.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/config/metrics.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/metrics.go#L36-L44
+  - id: pkg-config-validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/validation.go#L1098-L1105
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1380-L1382
+  - id: cmd-kueue-app-server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go#L756-L761
+  - id: config-components-manager-manager.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/manager/manager.yaml#L26
+  - id: pkg-cache-queue-cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L166
+  - id: apis-kueue-v1beta2-admissioncheck_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/admissioncheck_types.go#L60
+  - id: pkg-metrics-metrics.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/metrics/metrics.go
+  - id: charts-kueue-templates-webhook-service.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/webhook/service.yaml#L27
+  - id: charts-kueue-templates-kueueviz-backend-service.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/kueueviz/backend-service.yaml#L19-L26
+  - id: pkg-controller-tas-topology_ungater.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/tas/topology_ungater.go#L335
   - id: CVE-2026-102649
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-102649
   - id: pr-14142
@@ -95,7 +115,8 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2025-71426
   - id: CVE-2025-71424
     resource: https://nvd.nist.gov/vuln/detail/CVE-2025-71424
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:16:32Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Security — Information Disclosure
@@ -104,7 +125,7 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T17:53:50Z" }
 
 Kueue's multi-tenant story is built on namespace + LocalQueue isolation, but the controller itself sees *every* workload across the cluster. Anywhere Kueue serializes or persists data, two leakage modes are possible:
 
-1. **Logs** (`klog`) — Kueue runs at log level 2 by default, with verbose modes up to v=6 in dev. Logging full objects is the single most common information-disclosure bug in the corpus.
+1. **Logs** — Kueue logs through `logr` (controller-runtime) with a zap backend, and uses `klog.KObj`/`klog.KRef` for object references[^cmd-kueue-app-server.go]. The default manifests and the Helm chart set `--zap-log-level=2`[^config-components-manager-manager.yaml]. Some code logs at higher verbosity, for example `log.V(5)` in the queue cache[^pkg-cache-queue-cluster_queue.go]. Logging full objects is the single most common information-disclosure bug in the corpus.
 2. **Metrics labels** — Prometheus label values are world-readable to anyone with metrics scrape access. Putting a Workload name, image, or annotation value into a label is a covert channel.
 
 ## Patterns to flag in review
@@ -123,7 +144,7 @@ From the shared `Security Code Patterns` block in every Info-Disclosure CVE file
 The most common pattern in the corpus. Concrete Kueue triggers:
 
 - `klog.Errorf("failed to reconcile: %+v", workload)` — `%+v` on a Workload prints `.spec.podSets[*].template`, which may contain env vars with secrets injected from `secretKeyRef` (in some clusters these get resolved before reaching Kueue; in others not).
-- `klog.V(2).Infof("admission check: %s", check)` where `check` is the AdmissionCheck object — third-party admission-check implementations may stash credentials in `parameters`.
+- `klog.V(2).Infof("admission check: %s", check)` where `check` is the AdmissionCheck object. `spec.parameters` is only a reference (`apiGroup`, `kind`, `name`)[^apis-kueue-v1beta2-admissioncheck_types.go]. The referenced parameters object of a third-party check can hold credentials, so do not log that object.
 - Logging webhook request bodies on validation failure — this is the most direct leak path because the body is *exactly* the user's submission.
 
 **Rule**: log identifiers (`namespace/name`, UID, owner ref), never bodies. Use structured logging with explicit field selection. Already part of [the project's log-level discipline](code-quality.md) for noise reasons — same rule serves security.
@@ -133,7 +154,7 @@ The most common pattern in the corpus. Concrete Kueue triggers:
 Catch-all for fields that should not cross tenant boundaries. In Kueue:
 
 - The [visibility-api](visibility-api.md) reveals pending-Workload position in queue. If exposed to tenants in other namespaces, this discloses other tenants' workload names. Verify per-namespace RBAC.
-- [metrics](metrics.md) label cardinality: never use `workload_name` or `pod_name` as a label. Always use `cluster_queue` (cluster-scoped, intentionally public among queue users) or `namespace` (visible only to namespace members).
+- [metrics](metrics.md) label cardinality: never use `workload_name` or `pod_name` as a label. The existing Kueue metrics use `cluster_queue`, the LocalQueue `name` with `namespace`, and configured custom labels. No metric in `pkg/metrics/metrics.go` has a Workload or Pod name label[^pkg-metrics-metrics.go].
 - The [KueueViz UI](dashboard.md) aggregates state across queues — its RBAC must mirror the visibility-api's. Two aggregate-field leaks were fixed in October 2026 (see "KueueViz: names leaked through aggregate fields" below).
 
 ### CWE-522 — Insufficiently protected credentials (5 CVEs)
@@ -155,7 +176,7 @@ Less directly applicable (Kueue writes few files), but relevant for:
 
 > Never log full Kubernetes objects that may contain secret data. Use structured logging with explicit field selection. Scope RBAC roles to the minimum namespaces and resource types. Store secrets in an external vault rather than Kubernetes Secrets when possible.
 
-The first sentence is the load-bearing rule for Kueue — `klog.InfoS("admitted", "workload", klog.KObj(wl))` rather than `klog.Infof("admitted %+v", wl)`. See [code-quality](code-quality.md#7-logging-policy-and-verbosity) for the related rule on log levels.
+The first sentence is the load-bearing rule for Kueue — `log.V(3).Info("Ungated pod", "pod", klog.KObj(pod))` (the style of the Kueue code[^pkg-controller-tas-topology_ungater.go]) rather than a format string such as `"%+v"` with the full object. See [code-quality](code-quality.md#7-logging-policy-and-verbosity) for the related rule on log levels.
 
 ## Specific checks during PR review
 
@@ -181,7 +202,7 @@ The first sentence is the load-bearing rule for Kueue — `klog.InfoS("admitted"
 | CVE-2026-54246 | Skipper routesrv < 0.27.13 | CWE-306, 5.7 | unauthenticated cluster-wide route data[^CVE-2026-54246] |
 | CVE-2026-86464 | Eclipse aeriOS (development version) | CWE-200/306/798/1188/1392 | Helm chart exposed Keycloak and PostgreSQL via NodePort with fixed default credentials[^CVE-2026-86464] |
 
-**Rules for Kueue:** the visibility API and [dashboard](dashboard.md) must impose the caller's permissions, not the server's; list and watch endpoints must apply the *same* namespace filter for every selector form; Helm values must not ship default credentials or NodePort services (the Kueue chart exposes only metrics and webhook ClusterIP Services, verify on review); any resource that bundles secrets with non-secret config should be split so `get` on the config does not reveal the secret.
+**Rules for Kueue:** the visibility API and [dashboard](dashboard.md) must impose the caller's permissions, not the server's; list and watch endpoints must apply the *same* namespace filter for every selector form; Helm values must not ship default credentials or NodePort services (the Kueue chart has Services for metrics, the webhook and the visibility API, plus two ClusterIP Services for KueueViz when `enableKueueViz` is set; the metrics and webhook Service types come from Helm values, so verify them on review)[^charts-kueue-templates-webhook-service.yaml][^charts-kueue-templates-kueueviz-backend-service.yaml]; any resource that bundles secrets with non-secret config should be split so `get` on the config does not reveal the secret.
 
 ### Secrets in logs and confidential-computing failures (Contrast)
 
@@ -222,9 +243,9 @@ The rule above was violated in Kueue's own dashboard and fixed in this window (r
 
 Generalised: a response is only as private as its **least-checked field**. When a handler embeds data of a second kind (names, counts, child lists), it needs a check for that kind too[^pr-17246][^pr-17088]. See [security-authn-authz: KueueViz fixes in this window: in-repo examples](security-authn-authz.md#kueueviz-fixes-in-this-window-in-repo-examples).
 
-## Metrics without authentication (main, Alpha)
+## Metrics without authentication (Alpha)
 
-`metrics.accessControlMode: None` (gate `MetricsAccessControl`, Alpha, off, main only; pr-16035) serves `/metrics` without TokenReview/SubjectAccessReview on a loopback-only address. Kueue metrics carry tenant information: ClusterQueue and LocalQueue names, namespaces, and configured custom label values from queues and Workloads (`CustomMetricLabels`). With `None`, anything in the manager Pod's network namespace can read them, and the manager logs a startup warning saying so[^pkg-config-metrics.go][^pr-16035]. Rule for reviewers: a new metric label sourced from a tenant object is data that sidecar scrapers will see.
+`metrics.accessControlMode: None` (gate `MetricsAccessControl`, Alpha, off by default, since v0.21; pr-16035)[^pkg-features-kube_features.go] serves `/metrics` without TokenReview/SubjectAccessReview on a loopback-only address. Kueue metrics carry tenant information: ClusterQueue and LocalQueue names, namespaces, and configured custom label values from queues and Workloads (`CustomMetricLabels`). With `None`, anything in the manager Pod's network namespace can read them, and the manager logs a startup message at verbosity 1 that starts with `WARNING:` and says so[^pkg-config-metrics.go][^pr-16035]. Validation rejects `None` unless the bind address is a literal loopback IP with a port[^pkg-config-validation.go]. Rule for reviewers: a new metric label sourced from a tenant object is data that sidecar scrapers will see.
 
 ## 2026-10-21 additions
 
@@ -286,7 +307,17 @@ None is a Kueue CVE ([security: 2026-10-21 wave: what the 20 new CVEs add](secur
 [^CVE-2026-18517]: [CVE-2026-18517](https://nvd.nist.gov/vuln/detail/CVE-2026-18517)
 [^pr-17246]: [PR #17246](https://github.com/kubernetes-sigs/kueue/pull/17246)
 [^pr-17088]: [PR #17088](https://github.com/kubernetes-sigs/kueue/pull/17088)
-[^pkg-config-metrics.go]: [`pkg/config/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/config/metrics.go)
+[^pkg-config-metrics.go]: [`pkg/config/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/metrics.go#L36-L44)
+[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/validation.go#L1098-L1105)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1380-L1382)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go#L756-L761)
+[^config-components-manager-manager.yaml]: [`config/components/manager/manager.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/manager/manager.yaml#L26)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L166)
+[^apis-kueue-v1beta2-admissioncheck_types.go]: [`apis/kueue/v1beta2/admissioncheck_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/admissioncheck_types.go#L60)
+[^pkg-metrics-metrics.go]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/metrics/metrics.go)
+[^charts-kueue-templates-webhook-service.yaml]: [`charts/kueue/templates/webhook/service.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/webhook/service.yaml#L27)
+[^charts-kueue-templates-kueueviz-backend-service.yaml]: [`charts/kueue/templates/kueueviz/backend-service.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/kueueviz/backend-service.yaml#L19-L26)
+[^pkg-controller-tas-topology_ungater.go]: [`pkg/controller/tas/topology_ungater.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/tas/topology_ungater.go#L335)
 [^pr-16035]: [PR #16035](https://github.com/kubernetes-sigs/kueue/pull/16035)
 [^CVE-2026-110248]: [CVE-2026-110248](https://nvd.nist.gov/vuln/detail/CVE-2026-110248)
 [^CVE-2026-77564]: [CVE-2026-77564](https://nvd.nist.gov/vuln/detail/CVE-2026-77564)

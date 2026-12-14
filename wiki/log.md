@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security-information-disclosure against kueue@0d9e89905
+
+Audit of security-information-disclosure.md against kueue@0d9e89905: 22 claims checked, 6 fixed.
+
+- Logging: Kueue logs through `logr` with a zap backend, not `klog`. Level 2 is confirmed. Replaced the unconfirmed "up to v=6" with a cited `V(5)` example.
+- AdmissionCheck: `spec.parameters` is only a reference. The referenced object can hold credentials, not the AdmissionCheck.
+- Metrics labels: existing metrics also use the LocalQueue `name` with `namespace`, not only `cluster_queue` or `namespace`.
+- Helm chart: it has visibility and KueueViz Services too, not only metrics and webhook Services.
+- `MetricsAccessControl`: it is in v0.21 (was "main only"). The warning logs at verbosity 1. Added the loopback validation and the gate citation at a fixed commit.
+- Logging example: replaced the `klog.InfoS` example with the `log.Info(..., klog.KObj(...))` style of the Kueue code.
+
 ### Audit of security-best-practices against kueue@0d9e89905
 
 Audit of security-best-practices against kueue@0d9e89905: 16 claims checked, 2 fixed.
