@@ -301,6 +301,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/manage/setup_multikueue.md#L29-L45
   - id: examples-multikueue-worker-setup.yaml-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/examples/multikueue/worker-setup.yaml
+  - id: pr-14020
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14020
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watch-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L366-L557
+  - id: issue-20952
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20952
+  - id: pkg-controller-jobs-job-job_multikueue_adapter.go-reset-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L240
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
@@ -434,6 +442,16 @@ The `multikueuecluster` reconciler runs a **single worker**, and `Reconcile → 
 **Per-cluster locking (the real concurrency fix).** The 10-minute timeout still parked the single reconciler worker for up to 10 minutes per hung cluster, and bumping `controller.groupKindConcurrency["MultiKueueCluster.kueue.x-k8s.io"]` above 1 did *not* help — every worker serialized on the same controller-wide `clustersReconciler.lock` held across the synchronous watch-establishment ([issue #11297](https://github.com/kubernetes-sigs/kueue/issues/11297)). [PR #11305](https://github.com/kubernetes-sigs/kueue/pull/11305) (cherry-picked as [PR #11332](https://github.com/kubernetes-sigs/kueue/pull/11332)/0.16, [PR #11333](https://github.com/kubernetes-sigs/kueue/pull/11333)/0.17 — v0.16.9 / v0.17.4) narrows `c.lock` to just the `remoteClients` map find-or-insert (new `findOrCreateRemoteClient`) and introduces a per-cluster `setConfigLock` (renamed `updateConfigLock` in #12612) on each `remoteClient` to guard the slow connect path. Different clusters now reconcile genuinely in parallel, so one slow/unresponsive remote no longer blocks healthy ones.
 
 **Exponential establish timeout (detect a hung remote in 1 minute).** [PR #11304](https://github.com/kubernetes-sigs/kueue/pull/11304) (cherry-picked as [PR #11328](https://github.com/kubernetes-sigs/kueue/pull/11328)/0.16, [PR #11329](https://github.com/kubernetes-sigs/kueue/pull/11329)/0.17 — v0.16.9 / v0.17.4, fixes [issue #11303](https://github.com/kubernetes-sigs/kueue/issues/11303)) replaces the static 10-minute establish timeout with an exponential schedule: it starts at **1 minute** and doubles per consecutive `failedConnAttempts`, capped at 10 minutes (`1m, 2m, 4m, 8m, 10m, 10m…`). Implemented via `pkg/util/wait.NewBackoff(initialEstablishTimeout, maxEstablishTimeout, 2, 0)` with `establishBackoff.WaitTime(int(rc.failedConnAttempts)+1)`; `establishWatch` now takes an explicit `timeout` argument. `failedConnAttempts` resets to zero on a successful establishment or on a config change. A truly hung remote is therefore caught in ~1 minute on the first failure instead of parking a worker for the full 10.
+
+### A timed-out watch does not block the reconciler (pr-14020)
+
+Before [PR #14020](https://github.com/kubernetes-sigs/kueue/pull/14020), `establishWatch` canceled the in-flight `Watch` on timeout, but then waited on the result channel until `client.Watch()` returned. Thus, a `Watch` call that did not stop at the cancel still blocked the caller, and the timeout did not bound the call[^pr-14020].
+
+Now `establishWatch` returns `errWatchEstablishTimeout` at once, and a cleanup function reads the late result and stops the watcher[^pr-14020][^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watch-a3b8]:
+
+- The cleanup runs in a goroutine only when the watch honors the cancel (`shouldWatchHonorsCancellation`). This is true when the `rest.Config` has no `ExecProvider`. With an exec credential plugin, the cleanup runs synchronously, as before.
+- The `remoteClient` has a `watchEstablishing` flag (`atomic.Bool`). `establishWatch` sets it with `CompareAndSwap`, and the cleanup clears it. A second call while a cleanup still runs returns `errWatchEstablishInProgress`.
+- For that error, `updateConfigAndRefreshWatchers` calls `deferConnAttempt(retryIncrement)` (5 seconds). It does not increase `failedConnAttempts`, so the establish timeout does not grow because of the overlap.
 
 ### Reconnect backoff guardrail
 
@@ -630,6 +648,10 @@ The Pod adapter copies the worker Pod's status onto the gated manager Pod. When 
 2. **Step 6c**: no remote Workload is admitted (the AdmissionCheck is not `Ready`), and every worker cluster is reachable. This covers a Workload that gets quota again before any reconcile sees it without quota, in which case step 2 never runs. A failed reset does not block nomination. Its error is joined with the result of `nominateAndSynchronizeWorkers`, or returned when cluster nomination is skipped, so the reconcile is retried.
 
 The interface contract: the reset may run on every reconcile, so it must not write when there is nothing to reset, and a missing local object is not an error. The Pod adapter implements it (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue)). Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), it also resets each Pod of a pod group, and `PodActivity` treats a gated Pod as inactive. Before, an evicted pod group on the manager kept its quota, because its gated Pods had the copied phase `Running` and counted as active (see [pod-group](pod-group.md))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Since PR #20298, the batch/Job adapter implements it too (see the next subsection).
+
+### Known limitation: only batch/Job and Pod reset the local status (issue-20952)
+
+On main, only the batch/Job and the Pod MultiKueue adapters implement `ResetLocalStatus`[^pkg-controller-jobs-job-job_multikueue_adapter.go-reset-a3b8]. For JobSet, TrainJob, SparkApplication, MPIJob, the Kubeflow training jobs and AppWrapper, `resetLocalStatus` does nothing. If such a Workload is evicted while the manager object still has the active status copied from the worker, and the remote objects disappear before the worker reports the end, the stale active status stays. Thus, the eviction does not finish, and `QuotaReserved` is not released on the manager[^issue-20952]. [PR #20953](https://github.com/kubernetes-sigs/kueue/pull/20953) proposes the adapters.
 
 ### batch/Job: the copied `active` count is reset (pr-20298, fixes issue-20267)
 
@@ -927,3 +949,7 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pr-20311]: [PR #20311](https://github.com/kubernetes-sigs/kueue/pull/20311)
 [^site-content-en-docs-tasks-manage-setup_multikueue.md-a3b8]: [`site/content/en/docs/tasks/manage/setup_multikueue.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/manage/setup_multikueue.md#L29-L45)
 [^examples-multikueue-worker-setup.yaml-a3b8]: [`examples/multikueue/worker-setup.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/examples/multikueue/worker-setup.yaml)
+[^pr-14020]: [PR #14020](https://github.com/kubernetes-sigs/kueue/pull/14020)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watch-a3b8]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L366-L557)
+[^issue-20952]: [Issue #20952](https://github.com/kubernetes-sigs/kueue/issues/20952)
+[^pkg-controller-jobs-job-job_multikueue_adapter.go-reset-a3b8]: [`pkg/controller/jobs/job/job_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L240)

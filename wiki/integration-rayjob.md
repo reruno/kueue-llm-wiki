@@ -143,6 +143,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19099
   - id: site-content-en-docs-tasks-run-rayclusters.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/run/rayclusters.md#L89-L123
+  - id: issue-21092
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21092
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -388,6 +390,10 @@ The `RayServiceValidateUpgradeStrategy` gate (Beta, on since v0.20) controls the
 
 `podset.RestorePodSpec` replaces the template annotations, labels, node selector, tolerations and scheduling gates with the stored copy. Thus, if a user reorders `workerGroupSpecs` after admission and Kueue then stops the object, each worker group gets the metadata of the group that was at its position before. The webhook accepts the reorder, and Kueue keeps the same Workload. The reporter reproduced it with an elastic RayCluster and the `partial` scale-up strategy. The expected fix matches each group to its stored `PodSetInfo` by `Name`.[^issue-20995]
 
+## Known limitation: the elastic scheduling gate on RayJob and RayService (issue-21092)
+
+With `ElasticJobsViaWorkloadSlices`, only the RayCluster webhook both adds `kueue.ElasticJobSchedulingGate` to the templates and rejects an elastic spec without it. The RayService webhook adds the gate but does not validate it. The RayJob webhook does neither[^issue-21092]. See [elastic-jobs](elastic-jobs.md#known-limitation-the-rayjob-webhook-does-not-gate-elastic-templates-issue-21092).
+
 ## Related pages
 
 - [integrations](integrations.md) — integration mechanics.
@@ -456,3 +462,4 @@ The `RayServiceValidateUpgradeStrategy` gate (Beta, on since v0.20) controls the
 [^pkg-features-kube_features.go-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1474)
 [^pr-19099]: [PR #19099](https://github.com/kubernetes-sigs/kueue/pull/19099)
 [^site-content-en-docs-tasks-run-rayclusters.md-a3b8]: [`site/content/en/docs/tasks/run/rayclusters.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/site/content/en/docs/tasks/run/rayclusters.md#L89-L123)
+[^issue-21092]: [Issue #21092](https://github.com/kubernetes-sigs/kueue/issues/21092)

@@ -154,7 +154,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/jobs/job/job_multikueue_adapter.go
   - id: pkg-controller-admissionchecks-multikueue-workload.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-11T09:39:39Z" }
+  - id: pkg-controller-jobframework-reconciler.go-start-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L819-L834
+  - id: pkg-podset-podset.go-permanent-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/podset/podset.go#L290-L292
+  - id: issue-17907
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17907
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
 ---
 
@@ -528,6 +534,10 @@ Generated names that cut a prefix to a length limit and append `-<hash>` could e
 
 For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAssignment` adds `kueue.x-k8s.io/podset-unconstrained-topology: "true"` to the PodSetInfo, and `expectedRunningPodSets` mirrors it as `TopologyRequest.Unconstrained` (since #14585). Integrations that merge PodSetInfos into the Pod template see it in `PodSets`; AppWrapper stores them in `spec.components[].podSetInfos`, so `EquivalentToWorkload` reported a mismatch and the AppWrapper was suspended right after start, again and again (a prebuilt Workload was finished `OutOfSync`). `AppWrapper.PodSets` now sets `Unconstrained` when the matching PodSetInfo has the annotation, under the same condition as `FromAssignment`; both use `IsUnconstrainedByDefault` from `pkg/util/tas`. Lesson for new integrations: if you do not merge PodSetInfos into the template, `PodSets` must reproduce what `expectedRunningPodSets` derives[^pr-18600].
 
+## Known limitation: a start that the API server rejects for other reasons is retried (issue-17907)
+
+`reconcileSuspendedJob` finishes the Workload with reason `FailedToStart` only when `podset.IsPermanent` is true. That is only for `ErrInvalidPodsetInfo` and `ErrInvalidPodSetUpdate`. Each other `startJob` error goes back to the controller requeue[^pkg-controller-jobframework-reconciler.go-start-a3b8][^pkg-podset-podset.go-permanent-a3b8]. An example: the API server accepts a suspended Job whose `spec.template.metadata.annotations` use the full 262,144 bytes. `getPodSetsInfoFromStatus` then adds `kueue.x-k8s.io/workload: <name>`, and the API server rejects the unsuspend patch with "Too long". The controller logs the error on each retry, but nothing records it on the Job or the Workload. The Workload stays admitted and holds quota until `waitForPodsReady` evicts it, and then it is admitted again and fails in the same way. With `backoffLimitCount` null, this does not stop[^issue-17907]. [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914) proposes a fix.
+
 ## Related pages
 
 - [integrations](integrations.md)
@@ -607,3 +617,6 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 [^pr-20298]: [PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298)
 [^pkg-controller-jobs-job-job_multikueue_adapter.go]: [`pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262)
 [^pkg-controller-admissionchecks-multikueue-workload.go]: [`pkg/controller/admissionchecks/multikueue/workload.go#L163-L179`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go#L163-L179)
+[^pkg-controller-jobframework-reconciler.go-start-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L819-L834)
+[^pkg-podset-podset.go-permanent-a3b8]: [`pkg/podset/podset.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/podset/podset.go#L290-L292)
+[^issue-17907]: [Issue #17907](https://github.com/kubernetes-sigs/kueue/issues/17907)

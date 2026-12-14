@@ -115,6 +115,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13729
   - id: pkg-scheduler-refill.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L65
+  - id: pkg-scheduler-scheduler.go-refill-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L630-L650
+  - id: pkg-cache-queue-cluster_queue.go-requeue-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L552-L570
+  - id: issue-19933
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19933
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -380,6 +386,8 @@ Behaviour in the code:[^pkg-scheduler-refill.go]
 
 The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in its benchmark.[^pr-13729] The steps inside the cycle are in [scheduler-internals](scheduler-internals.md). Under Concurrent Admission, refill stops after it admits a Variant (see [concurrent-admission](concurrent-admission.md)).
 
+**Known limitation: a deferred refill drops the preemptor record (issue-19933).** `deferRefilledEntry` requeues a refilled entry that is not `Fit` with the reason `FailedAfterNomination`[^pkg-scheduler-scheduler.go-refill-a3b8]. `requeueIfNotPresent` clears the preemptor record of the ClusterQueue for each reason except `PendingPreemption` and `PendingMigration`[^pkg-cache-queue-cluster_queue.go-requeue-a3b8]. Thus, in a StrictFIFO ClusterQueue, this sequence occurs: a preemptor waits for its victims, a higher-priority Workload becomes the head and is admitted, and refill then pops the preemptor and defers it. In the next cycle it is no longer the preemptor, so it loses the `PrioritizePreemptorWorkloads` priority, and another ClusterQueue can take the capacity that its evictions freed. With refill off, the preemptor keeps the record[^issue-19933]. [PR #19934](https://github.com/kubernetes-sigs/kueue/pull/19934) proposes a dedicated requeue reason.
+
 ## Related pages
 
 - [configurable-preemptions](configurable-preemptions.md) — **[Alpha]** Kueue appends the configurable candidates after both fair sharing strategies fail.
@@ -434,3 +442,6 @@ The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in 
 [^pkg-scheduler-preemption-fairsharing-ordering.go]: [`pkg/scheduler/preemption/fairsharing/ordering.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go)
 [^pr-13729]: [PR #13729](https://github.com/kubernetes-sigs/kueue/pull/13729)
 [^pkg-scheduler-refill.go]: [`pkg/scheduler/refill.go#L65`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L65)
+[^pkg-scheduler-scheduler.go-refill-a3b8]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L630-L650)
+[^pkg-cache-queue-cluster_queue.go-requeue-a3b8]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L552-L570)
+[^issue-19933]: [Issue #19933](https://github.com/kubernetes-sigs/kueue/issues/19933)

@@ -525,6 +525,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/topology_ungater.go#L343-L524
   - id: pkg-features-kube_features.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1452-L1454
+  - id: pkg-util-tas-tas.go-istas-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/tas/tas.go#L98-L106
+  - id: issue-20964
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20964
+  - id: issue-20964-gola
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20964#issuecomment-7650822824
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -1139,6 +1145,12 @@ The residual wait uses the requeue reason `PendingPreemption`. `requeueIfNotPres
 
 The wait has no time limit. A Pod with a `deletionTimestamp` counts as "about to leave" also after its deletion deadline (the `deleting` field of the cached Pod comes only from `DeletionTimestamp != nil`)[^pkg-cache-scheduler-tas_non_tas_pod_cache.go-a3b8]. A Pod stuck in `Terminating` can thus stop admission in the ClusterQueue until somebody removes the Pod or cordons its node. No preemption is necessary to get there: a deleted Workload whose Pods drain, or a deactivated Workload whose Pods are still initializing, is sufficient. The reporter saw a waiting Workload evaluated 5,338 times in 61 s on kind, while a 1-Pod Workload that fit on a free node was not evaluated[^issue-20299]. [PR #20300](https://github.com/kubernetes-sigs/kueue/pull/20300) proposes a fix.
 
+### Known limitation: annotated Pods outside Kueue block admission (issue-20964)
+
+`utiltas.IsTAS` treats each Pod with a TAS annotation as a TAS Pod, also `kueue.x-k8s.io/podset-unconstrained-topology`. It does not check that the Pod belongs to a Workload[^pkg-util-tas-tas.go-istas-a3b8]. With `TASResidualPodAccounting` on, the cache counts a bound TAS Pod without a Workload annotation as residual usage, because no reservation covers it. A Pod outside Kueue never gets a Workload annotation, so it stays charged until it ends[^issue-20964].
+
+Some users put this annotation on low-priority Pods outside Kueue, as a work-around from [issue #9992](https://github.com/kubernetes-sigs/kueue/issues/9992). On v0.20, TAS did not count these Pods, admitted the high-priority Workload, and kube-scheduler preempted the Pods. On v0.21 with the default gates, the Workload gets `TopologyPlacementFailed` until the Pod ends. A maintainer reproduced this on v0.21.0 and v0.21.1. Without the annotation, the Pod also blocks admission, because Kueue counts it as non-TAS usage. To turn off `TASResidualPodAccounting` restores the old behavior, but it also turns off the fix for issue #16337. The maintainer advises to use the gate only to diagnose. No supported configuration lets TAS admit in anticipation of kube-scheduler preemption of Pods outside Kueue[^issue-20964-gola].
+
 ## Node failures are keyed by the `kubernetes.io/hostname` label (pr-15575, fixes issue-14304)
 
 A hostname-level `TopologyAssignment` stores the value of the `kubernetes.io/hostname` label. Kubernetes lets this value differ from `Node.metadata.name`. Before [PR #15575](https://github.com/kubernetes-sigs/kueue/pull/15575), the node failure controller used the Node name. A Ready Node was then not found, and Kueue wrote it into `status.unhealthyNodes`. A NotReady Node did not match the `AdmittedWorkloadNodesKey` index, so Kueue did not evict its Workloads[^issue-14304][^pr-15575].
@@ -1351,3 +1363,6 @@ A `podSetGroupName` group is a leader and workers, so it must have two PodSets. 
 [^pkg-cache-queue-cluster_queue.go-preemptor-a3b8]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L552-L568)
 [^pkg-controller-tas-topology_ungater.go-shrink-a3b8]: [`pkg/controller/tas/topology_ungater.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/topology_ungater.go#L343-L524)
 [^pkg-features-kube_features.go-a3b8]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1452-L1454)
+[^pkg-util-tas-tas.go-istas-a3b8]: [`pkg/util/tas/tas.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/tas/tas.go#L98-L106)
+[^issue-20964]: [Issue #20964](https://github.com/kubernetes-sigs/kueue/issues/20964)
+[^issue-20964-gola]: [Issue #20964, maintainer comment](https://github.com/kubernetes-sigs/kueue/issues/20964#issuecomment-7650822824)

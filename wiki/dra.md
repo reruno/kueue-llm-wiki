@@ -204,6 +204,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21042
   - id: pkg-cache-scheduler-tas_non_tas_pod_cache.go-owns
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_non_tas_pod_cache.go#L497
+  - id: issue-21091
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21091
+  - id: pkg-controller-core-workload_controller.go-handledra-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L156-L200
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -526,6 +530,8 @@ The workload controller counts matching devices in ResourceSlices for CEL select
 
 - the target ClusterQueue has a **MultiKueue** admission check: the manager has no worker ResourceSlices; availability is evaluated on the worker. Also applies when the check is added after the Workload was already inadmissible[^pr-17916] (fixes [issue #17769](https://github.com/kubernetes-sigs/kueue/issues/17769));
 
+**Known limitation (issue-21091).** The MultiKueue skip covers only `GetResourceRequestsForResourceClaimTemplates`: `handleDRA` passes `skipDeviceCheck` to that function only. `GetCounterResourcesForWorkload` (partitionable devices) and `DetermineCapacityResourcesForWorkload` (consumable capacity) have no such parameter, and they always look up DeviceClasses and ResourceSlices. Thus, on a MultiKueue manager without these objects, a Workload that uses `KueueDRAIntegrationPartitionableDevices` or `KueueDRAIntegrationConsumableCapacity` becomes inadmissible[^issue-21091][^pkg-controller-core-workload_controller.go-handledra-a3b8]. [PR #21098](https://github.com/kubernetes-sigs/kueue/pull/21098) proposes a fix.
+
 ## Pool eligibility is one shared helper
 
 CEL availability, counter and capacity paths share one pool-eligibility helper. A pool counts only when complete and valid at its highest observed generation (grouped by driver and pool name). As in the allocator (`k8s.io/dynamic-resource-allocation/structured`) a pool is invalid when two devices share a name, two counter sets share a name, or a device consumes a counter set/counter missing from the pool's `sharedCounters`. Invalid pools are skipped (logged at V(4)); listing order is preserved so overlapping CEL requests still reserve greedily in the same order; too few eligible devices keeps the existing internal-error path (inadmissible, retry with backoff)[^pr-18133] (fixes [issue #17705](https://github.com/kubernetes-sigs/kueue/issues/17705)).
@@ -658,3 +664,5 @@ Two queues can hold a DRA Workload back. They react to a ResourceSlice event in 
 [^pkg-dra-claims.go-68f4]: [`pkg/dra/claims.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/dra/claims.go#L160-L164)
 [^issue-21042]: [Issue #21042](https://github.com/kubernetes-sigs/kueue/issues/21042)
 [^pkg-cache-scheduler-tas_non_tas_pod_cache.go-owns]: [`pkg/cache/scheduler/tas_non_tas_pod_cache.go#L497`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_non_tas_pod_cache.go#L497)
+[^issue-21091]: [Issue #21091](https://github.com/kubernetes-sigs/kueue/issues/21091)
+[^pkg-controller-core-workload_controller.go-handledra-a3b8]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L156-L200)

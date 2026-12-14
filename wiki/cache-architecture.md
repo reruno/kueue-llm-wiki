@@ -136,7 +136,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/debugger/debugger.go
   - id: pr-20355
     resource: https://github.com/kubernetes-sigs/kueue/pull/20355
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
+  - id: pr-19068
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19068
+  - id: pkg-cache-scheduler-snapshot.go-inactive-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L381-L600
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Cache Architecture
@@ -199,6 +203,8 @@ A ClusterQueue that cannot be scheduled this cycle is *skipped* via a `skipInact
 - `inactiveCQReasonNotActive` — CQ is not Active.
 - `inactiveCQReasonHasCycle` — CQ's cohort hierarchy contains a cycle.
 - `inactiveCQReasonTASUsageNotSynced` — **new**; returned when `features.Enabled(features.TopologyAwareScheduling) && len(cq.tasFlavors) > 0 && !cq.isTASSynced`.
+
+The order of the checks matters. `skipInactiveCQReason` checks the cycle and the TAS sync first, and `NotActive` last. A ClusterQueue that is only `NotActive` (for example `stopPolicy: Hold`, a deleted ClusterQueue that its finalizer holds, or a missing ResourceFlavor) goes into `InactiveClusterQueueSets`, so the scheduler does not admit from it. But since [PR #19068](https://github.com/kubernetes-sigs/kueue/pull/19068), `recordInactiveClusterQueues` returns these ClusterQueues, and `snapshotActiveClusterQueues` keeps them in the snapshot tree. Thus, preemption can reclaim the quota that their admitted Workloads borrow. A ClusterQueue with a cycle or unsynced TAS usage stays out of the tree[^pr-19068][^pkg-cache-scheduler-snapshot.go-inactive-a3b8]. See [preemption](preemption.md#an-inactive-clusterqueue-keeps-its-borrowed-quota-reclaimable-pr-19068-fixes-issue-19064).
 
 Edge case: under [multikueue](multikueue.md) the `Topology` object is created on the *management* cluster, so on a worker `isTASSynced` could otherwise stay false and silently exclude the CQ.
 
@@ -416,3 +422,5 @@ An assumed Workload's reservation exists only in the scheduler cache. If it is d
 [^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
 [^pkg-debugger-debugger.go]: [`pkg/debugger/debugger.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/debugger/debugger.go)
 [^pr-20355]: [PR #20355](https://github.com/kubernetes-sigs/kueue/pull/20355)
+[^pr-19068]: [PR #19068](https://github.com/kubernetes-sigs/kueue/pull/19068)
+[^pkg-cache-scheduler-snapshot.go-inactive-a3b8]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L381-L600)

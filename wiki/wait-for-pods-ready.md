@@ -110,7 +110,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
   - id: pkg-cache-scheduler-cache.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+  - id: pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/waitforpodsready/waitforpodsready.go#L65-L120
+  - id: pkg-controller-jobframework-utils.go-newworkload-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/utils.go#L258-L272
+  - id: issue-19937
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19937
+  - id: pkg-controller-jobframework-validation.go-wfpr-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L488-L496
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # WaitForPodsReady: timeouts, per-workload overrides, unscheduled timeout, max not-ready
@@ -158,6 +166,12 @@ Rules[^pkg-util-waitforpodsready-waitforpodsready.go][^pkg-controller-jobframewo
 - The Configuration never lacks a `waitForPodsReady` block: v1beta2 defaulting always creates it (`cmp.Or(cfg.WaitForPodsReady, &WaitForPodsReady{})`) and defaults `timeout` to 30m. So `determineTimeouts` cannot hit a nil config when the annotation omits `recoveryTimeoutSeconds`. [issue #16366](https://github.com/kubernetes-sigs/kueue/issues/16366) (a feared nil-config panic) was closed for this reason[^issue-16366][^apis-config-v1beta2-defaults.go].
 - **Adding a queue-name to an existing object re-validates the annotation (pr-19178; release-0.21 pick pr-20284, merged 2026-12-02).** Validation runs on update only when the annotation changed, so an object that was unmanaged (no `kueue.x-k8s.io/queue-name`) could carry an over-limit `kueue.x-k8s.io/wait-for-pods-ready` annotation and become managed when the label was added, bypassing `maxTimeoutOnWorkload`. The check now also runs when the queue-name label is added, even with an unchanged annotation. Affects unmanaged RayJob, RayCluster, RayService and SparkApplication that are later given a queue. Release note is **ACTION REQUIRED**: before adding the label to an object whose annotation exceeds the maximum, lower `timeoutSeconds` / `recoveryTimeoutSeconds` or raise `maxTimeoutOnWorkload`. An unchanged annotation on an object that already has the label is still accepted. Only relevant with `WorkloadLevelWaitForPodsReady` enabled[^pr-20284]. The release-0.20 pick, pr-20327, merged on 2026-12-03. The first pick (pr-20283) was closed unmerged[^pr-20327].
 - **Huge values no longer wrap (pr-16971, merged 2026-11-02, v0.21; fixes issue-16970).** A very large `timeoutSeconds` or `recoveryTimeoutSeconds` used to overflow into a small duration and pass validation. Now the value saturates, and validation rejects it because it exceeds `maxTimeoutOnWorkload`[^pr-16971].
+
+### Known limitation: a well-formed but invalid annotation blocks the Workload (issue-19937)
+
+`ParseAnnotation` rejects only JSON that does not parse. It turns any well-formed JSON into a config, also `{}`, an unknown key, or a timeout of 0 or less. `NewWorkload` and `SyncWaitForPodsReady` copy that config into `spec.waitForPodsReady`[^pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8][^pkg-controller-jobframework-utils.go-newworkload-a3b8]. The Workload CRD then rejects it (`minProperties=1`, `minimum=1`), for example "spec.waitForPodsReady in body should have at least 1 properties". Thus, each reconcile fails, and Kueue does not process the finish or the eviction of the job[^issue-19937].
+
+The job webhook rejects such values, but `ValidateWaitForPodsReadyAnnotation` returns nil while the gate is off[^pkg-controller-jobframework-validation.go-wfpr-a3b8]. Thus, a job that was made while the gate was off keeps an invalid annotation after the gate is turned on. Malformed JSON does not have this problem: `NewWorkload` logs the parse error and uses the cluster-level configuration. [PR #19938](https://github.com/kubernetes-sigs/kueue/pull/19938) proposes the same fallback for invalid values.
 
 ## Separate timeout for unscheduled Pods: `WaitForPodsReadyUnscheduledTimeout` (KEP-13502)
 
@@ -260,3 +274,7 @@ SparkApplication counts ready executor Pods of the current submission (not `stat
 [^pkg-controller-jobframework-utils.go]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go)
 [^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go)
 [^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/cache.go)
+[^pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8]: [`pkg/util/waitforpodsready/waitforpodsready.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/waitforpodsready/waitforpodsready.go#L65-L120)
+[^pkg-controller-jobframework-utils.go-newworkload-a3b8]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/utils.go#L258-L272)
+[^issue-19937]: [Issue #19937](https://github.com/kubernetes-sigs/kueue/issues/19937)
+[^pkg-controller-jobframework-validation.go-wfpr-a3b8]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L488-L496)

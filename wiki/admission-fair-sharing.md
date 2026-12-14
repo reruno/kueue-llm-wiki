@@ -78,7 +78,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go
   - id: pkg-cache-scheduler-clusterqueue.go-68f4
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/clusterqueue.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
+  - id: issue-19016
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19016
+  - id: pr-19182
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19182
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Admission Fair Sharing
@@ -213,6 +217,8 @@ Fix: candidates are sorted by ClusterQueue first, then with `CandidatesOrdering`
 
 Gotcha: **classical** preemption (`classical/candidate_generator.go`) sorts mixed-ClusterQueue slices with the same comparator, but there the global order matters, so it was deliberately left unchanged; see issue-18837[^pr-18838][^pr-19665][^issue-18837].
 
+**Classical preemption (pr-19182, fixes issue-19016).** The fix above left classical preemption out, because there the order across ClusterQueues matters. With the `ClassicalPreemptionCandidateOrderCache` gate off, the uncached iterator still sorted mixed-ClusterQueue groups with one flat sort, and the victim changed between identical reclaims[^issue-19016]. Now, with AFS, `newCandidateIterator` sorts each ClusterQueue separately and merges the heads in ClusterQueue-name order (`sortPerClusterQueue`). Thus, the LocalQueue usage order stays inside each ClusterQueue, and the result is deterministic. See [preemption](preemption.md) for the detail[^pr-19182].
+
 ## Weight lookup
 
 The pending heap and the visibility snapshot both read LocalQueue weights from the same cached per-ClusterQueue map (`lqWeights`, default `1.0`); see [fair-sharing: LocalQueue weight lookup: one cached path for heap and snapshot (AFS ordering)](fair-sharing.md#localqueue-weight-lookup-one-cached-path-for-heap-and-snapshot-afs-ordering) (pr-16241). Earlier, pr-13433 made the snapshot fall back to base ordering for the whole snapshot on any lookup error (to keep the comparator transitive); pr-16241 made that path obsolete.
@@ -303,3 +309,5 @@ Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInte
 [^issue-20897]: [Issue #20897](https://github.com/kubernetes-sigs/kueue/issues/20897)
 [^pkg-cache-queue-cluster_queue.go-68f4]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go#L332-L348)
 [^pkg-cache-scheduler-clusterqueue.go-68f4]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/clusterqueue.go#L258)
+[^issue-19016]: [Issue #19016](https://github.com/kubernetes-sigs/kueue/issues/19016)
+[^pr-19182]: [PR #19182](https://github.com/kubernetes-sigs/kueue/pull/19182)

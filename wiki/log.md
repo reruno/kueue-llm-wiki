@@ -4,6 +4,30 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 4/6)
+
+Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: issue-19016, pr-19182, issue-19064, pr-19068, issue-20137, pr-20138, issue-21079, pr-14020, issue-20952, issue-21091, issue-20964, issue-21086, issue-19933, issue-18653, issue-19351, issue-20372, issue-19944, issue-21092, issue-21053, pr-21054, issue-20802, issue-20746, pr-20755, issue-20750, pr-20753, issue-20938, pr-20939, issue-19937, issue-21083, issue-17907, CVE-2026-124275, CVE-2026-126533, CVE-2026-147155, CVE-2026-137447, CVE-2026-133570, CVE-2026-127317, CVE-2026-77624, CVE-2026-71860, CVE-2026-133354, CVE-2026-4740, CVE-2026-150026, CVE-2026-147639, CVE-2026-149665. Named as proposed fixes only: pr-21080, pr-20953, pr-21098, pr-21102, pr-19934, pr-18654, pr-20426, pr-19945, pr-21097, pr-20803, pr-19938, pr-21084, pr-20914. The other files of this part are feature requests, umbrellas, KEP drafts and open PRs (issue-10, issue-6587, issue-14190, issue-20754, issue-20961, issue-21055, issue-20440, issue-20918, pr-10596, pr-12234, pr-12313, pr-13483, pr-13917, pr-14125, and others), test, CI and cleanup items (issue-14114, issue-18881, issue-20581, issue-20771, issue-20807, issue-20896, issue-20949, issue-20973, issue-20979, issue-21082, pr-10174), items that the wiki already has (issue-13968, issue-14543, issue-9345, issue-16276, issue-16337, issue-18371, issue-16929, issue-18873, issue-19007, pr-13797, issue-18192, issue-19721, issue-20868, issue-20897, issue-19763, issue-12100), and open bugs that this run did not confirm in the code or that the code on main already handles (issue-16526, issue-18588, issue-20341, issue-19105, issue-15277, issue-15334, issue-9030). The CVE files CVE-2026-18491, CVE-2026-97187 and CVE-2026-92574 changed only in metadata and are already in the wiki.
+
+- [preemption](preemption.md): the uncached classical iterator orders AFS candidates per ClusterQueue (pr-19182, fixes issue-19016); new section on reclaim from an inactive ClusterQueue (pr-19068, fixes issue-19064).
+- [admission-fair-sharing](admission-fair-sharing.md): the "classical preemption left unchanged" gotcha is now fixed by pr-19182.
+- [cache-architecture](cache-architecture.md): order of `skipInactiveCQReason`, and `NotActive` ClusterQueues stay in the snapshot tree (pr-19068).
+- [configurable-preemptions](configurable-preemptions.md): retry time after a lowered `spec.limit` (pr-20138, fixes issue-20137); known limitation of double limit consumption under `PartialPreemption` (issue-21079).
+- [multikueue](multikueue.md): non-blocking `establishWatch` timeout and `errWatchEstablishInProgress` (pr-14020); known limitation that only batch/Job and Pod implement `ResetLocalStatus` (issue-20952).
+- [dra](dra.md): known limitation of the device checks for counters and capacity on a MultiKueue manager (issue-21091).
+- [topology-aware-scheduling](topology-aware-scheduling.md): known limitation that annotated Pods outside Kueue block TAS admission with `TASResidualPodAccounting` (issue-20964).
+- [webhooks](webhooks.md): known limitation that `podSetUpdates` toleration values are not checked (issue-21086).
+- [fair-sharing](fair-sharing.md): known limitation that a deferred refill drops the preemptor record (issue-19933).
+- [scheduler-internals](scheduler-internals.md): known limitation that `AddFromLocalQueue` skips the requeue backoff (issue-18653).
+- [elastic-jobs](elastic-jobs.md): known limitations for `minCount` on initial slices (issue-19351, issue-20372), the ProvisioningRequest baseline after an evicted slice (issue-19944), and the RayJob elastic gate (issue-21092).
+- [integration-rayjob](integration-rayjob.md): short note on the elastic scheduling gate (issue-21092).
+- [provisioning-request](provisioning-request.md): CapacityBuffer names drop a trailing dot (pr-21054, fixes issue-21053); known limitation that the check acts on admitted Workloads (issue-20802).
+- [kueuectl](kueuectl.md): `JOB TYPE` with the API group (pr-20755) and `--output` completion (pr-20753).
+- [experimental-tools](experimental-tools.md): kueue-populator matches no namespace for a nil `namespaceSelector` (pr-20939, fixes issue-20938).
+- [wait-for-pods-ready](wait-for-pods-ready.md): known limitation for a well-formed but invalid per-Workload annotation (issue-19937).
+- [concurrent-admission](concurrent-admission.md): known limitation that a re-created ClusterQueue does not reconcile old parents (issue-21083).
+- [job-framework-interface](job-framework-interface.md): known limitation that only two start errors are permanent (issue-17907).
+- [security](security.md): new 2026-12-14 wave section with the two client-go CVEs (client-go v0.37.4 on main, pr-21108) and eleven ecosystem CVEs.
+
 ### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 3/6)
 
 Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-15575, issue-14304, pr-16339, pr-20740, issue-20705, issue-20299, pr-19237, pr-20967, issue-20265, issue-21121, pr-17481, pr-20311, pr-19099. Named as proposed fixes only: pr-20300, pr-20798. The other files of this part are open PRs, KEP drafts, test and CI cleanup, docs issues that wait for other changes (issue-20991, issue-20992, issue-20993, issue-20994), cherry-picks already in the wiki (pr-20580, pr-20589), refactors without a behaviour change (pr-20675, pr-20878, pr-20644, pr-15840), or items already in the wiki (pr-15871, pr-19686, issue-20886, issue-20887).

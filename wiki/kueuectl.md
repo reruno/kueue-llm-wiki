@@ -105,7 +105,19 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/passthrough/passthrough.go#L52
   - id: CHANGELOG-CHANGELOG-0.21.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+  - id: issue-20746
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20746
+  - id: pr-20755
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20755
+  - id: cmd-kueuectl-app-list-list_workload_printer.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/list/list_workload_printer.go#L204-L215
+  - id: issue-20750
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20750
+  - id: pr-20753
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20753
+  - id: cmd-kueuectl-app-flags-flags.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/flags/flags.go#L41-L55
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # kueuectl
@@ -285,6 +297,11 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 - `WorkloadOptions.filterList` (`cmd/kueuectl/app/list/list_workload.go`) made `filteredItems` with the capacity `len(o.LocalQueueFilter)`. Now it uses `len(list.Items)`. If the `--for` object is not `*unstructured.Unstructured`, `WorkloadOptions.Complete` now returns `unexpected type %T`, as `list_pods.go` does. Before, it printed a nil value and exited with 0. The early return in `filterList` that [issue #20623](https://github.com/kubernetes-sigs/kueue/issues/20623) asked for is not implemented[^pr-20624][^issue-20623].
 - `parseToleration` (`cmd/kueuectl/app/create/create_resourceflavor.go`) now rejects a `--tolerations` spec with an empty key when the spec contains `=` or has no effect (`=`, `=:NoSchedule`, `:`). The error is `invalid toleration spec`. `:NoSchedule` stays valid[^pr-20629][^issue-20625].
 
+## `list workload` shows the API group, and `--output` completes (pr-20755, pr-20753)
+
+- `JOB TYPE` of `kueuectl list workload` showed only the singular name, for example `job` for both `batch/v1` and `batch.volcano.sh/v1alpha1`. Discovery leaves `APIResource.Group` empty except for subresources, so the group was never added[^issue-20746]. Now `apiResourceType` takes the group from the `apiVersion` of the owner reference, and the column shows `job.batch`. The column limit `crdTypeMaxLength` grew from 20 to 40[^pr-20755][^cmd-kueuectl-app-list-list_workload_printer.go-a3b8].
+- `flags.AddPrintFlags` binds `PrintFlags` and registers completion for `--output` / `-o` with `printFlags.AllowedFormats()`. `list pods` also offers `wide`. The `create`, `list`, `resume` and `stop` subcommands use it. Before, `<TAB>` after `-o` completed local file names[^issue-20750][^pr-20753][^cmd-kueuectl-app-flags-flags.go-a3b8].
+
 ## Related pages
 
 - [kueue-overview](kueue-overview.md) — what Kueue is and where the CLI fits.
@@ -333,3 +350,9 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^cmd-kueuectl-app-list-list_workload.go-L487]: [`cmd/kueuectl/app/list/list_workload.go#L487`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/list/list_workload.go#L487)
 [^cmd-kueuectl-app-passthrough-passthrough.go-L52]: [`cmd/kueuectl/app/passthrough/passthrough.go#L52`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/passthrough/passthrough.go#L52)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
+[^issue-20746]: [Issue #20746](https://github.com/kubernetes-sigs/kueue/issues/20746)
+[^pr-20755]: [PR #20755](https://github.com/kubernetes-sigs/kueue/pull/20755)
+[^cmd-kueuectl-app-list-list_workload_printer.go-a3b8]: [`cmd/kueuectl/app/list/list_workload_printer.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/list/list_workload_printer.go#L204-L215)
+[^issue-20750]: [Issue #20750](https://github.com/kubernetes-sigs/kueue/issues/20750)
+[^pr-20753]: [PR #20753](https://github.com/kubernetes-sigs/kueue/pull/20753)
+[^cmd-kueuectl-app-flags-flags.go-a3b8]: [`cmd/kueuectl/app/flags/flags.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueuectl/app/flags/flags.go#L41-L55)

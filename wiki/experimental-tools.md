@@ -66,7 +66,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/15760
   - id: pr-16258
     resource: https://github.com/kubernetes-sigs/kueue/pull/16258
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+  - id: issue-20938
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20938
+  - id: pr-20939
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20939
+  - id: cmd-experimental-kueue-populator-pkg-controller-controller.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/experimental/kueue-populator/pkg/controller/controller.go#L106-L180
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Experimental and developer tools
@@ -93,6 +99,8 @@ The README says that releases contain no binaries or images for these tools. The
 | webhook-conversion-repro | `cmd/experimental/webhook-conversion-repro` | Test tool; not in the README list | A populator and the `repro.sh` script. They flood the cluster with large `v1beta1` Workloads to reproduce the API server relist and compaction storm of the conversion webhook when `ConcurrentWatchObjectDecode` is off[^cmd-experimental-webhook-conversion-repro-README.md] |
 
 The populator and the booster have make targets for tests and verification in `hack/make/kueue-populator.mk` and `hack/make/kueue-priority-booster.mk`.
+
+**kueue-populator and a nil `namespaceSelector` (pr-20939, fixes issue-20938).** Kueue treats a nil `namespaceSelector` on a ClusterQueue as a selector that matches no namespace, and an empty selector as one that matches all namespaces. The populator used to map nil to `labels.Everything()`. Thus, it made LocalQueues for a ClusterQueue that rejects each Workload of the namespace. In the default `Static` name mode, that ClusterQueue could also take the `default` LocalQueue name before the correct ClusterQueue, and Jobs then stayed pending[^issue-20938]. Now `mapClusterQueueToNamespaces` maps a ClusterQueue with a nil selector to no namespace, and both `Reconcile` and the mapper use `metav1.LabelSelectorAsSelector`, which returns a selector that matches nothing for nil, as Kueue does[^pr-20939][^cmd-experimental-kueue-populator-pkg-controller-controller.go-a3b8].
 
 ## Developer tools (`hack/` and `cmd/kueuectl-docs`)
 
@@ -210,3 +218,6 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 [^pr-12511]: [PR #12511](https://github.com/kubernetes-sigs/kueue/pull/12511)
 [^pr-15760]: [PR #15760](https://github.com/kubernetes-sigs/kueue/pull/15760)
 [^pr-16258]: [PR #16258](https://github.com/kubernetes-sigs/kueue/pull/16258)
+[^issue-20938]: [Issue #20938](https://github.com/kubernetes-sigs/kueue/issues/20938)
+[^pr-20939]: [PR #20939](https://github.com/kubernetes-sigs/kueue/pull/20939)
+[^cmd-experimental-kueue-populator-pkg-controller-controller.go-a3b8]: [`cmd/experimental/kueue-populator/pkg/controller/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/experimental/kueue-populator/pkg/controller/controller.go#L106-L180)

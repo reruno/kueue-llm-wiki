@@ -87,6 +87,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/14408
   - id: pkg-controller-admissionchecks-provisioning-controller.go-podsetupdates
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/provisioning/controller.go#L955
+  - id: issue-21053
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21053
+  - id: pr-21054
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21054
+  - id: pkg-controller-admissionchecks-capacitybuffer-controller.go-name-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L736-L750
+  - id: pkg-controller-core-workload_controller.go-synccheck-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L1340-L1360
+  - id: issue-20802
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20802
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
@@ -232,6 +242,14 @@ The CapacityBuffer admission check makes its PodTemplate with the same fixes as 
 - A PodSet had a container without an image.
 - A PodSet had a `volumeDevice` that a PersistentVolumeClaim or an Ephemeral volume did not back.
 
+## CapacityBuffer names drop a trailing dot (pr-21054, fixes issue-21053)
+
+`CapacityBufferName` cuts a long `<workload>-<check>-<podset>` name to 247 bytes and adds `-<hash>`. The CapacityBuffer and its PodTemplate use this name. If the cut ended on a `.`, the name contained `.-`, which is not a valid DNS subdomain. The API server rejected both objects with HTTP 422, and the check stayed `Pending` until the config timeout[^issue-21053]. Now the function uses `utilstrings.TruncateNamePrefix`, which removes trailing `.` characters, as the ProvisioningRequest names do since PR #18803. It keeps a trailing `-`, because the name is valid and a trim would rename existing objects[^pr-21054][^pkg-controller-admissionchecks-capacitybuffer-controller.go-name-a3b8].
+
+## Known limitation: the check acts on admitted Workloads (issue-20802)
+
+When a ProvisioningRequest AdmissionCheck is added to a ClusterQueue, `reconcileSyncAdmissionChecks` adds the check as `Pending` to each Workload of the ClusterQueue, also to admitted Workloads[^pkg-controller-core-workload_controller.go-synccheck-a3b8]. The provisioning controller then creates a ProvisioningRequest for each admitted Workload. Also, when the ProvisioningRequestConfig of a `Ready` check is missing (deleted, or renamed and not created yet), `syncCheckState` sets the check back to `Pending` with "the check is not active", and the controller can delete the ProvisioningRequests of admitted Workloads. The docs say that an added check does not evict an admitted Workload, and that ProvisioningRequest conditions are ignored after admission. The CapacityBuffer check already skips admitted Workloads[^issue-20802]. [PR #20803](https://github.com/kubernetes-sigs/kueue/pull/20803) proposes the same behavior for this check.
+
 ## Parameter sync with what a new request would get (pr-14416; picks pr-20743 / release-0.21, pr-20742 / release-0.20)
 
 Kueue compares the `spec.parameters` of an existing ProvisioningRequest with the parameters that a new request would get. If they are different, Kueue replaces the request. The fix corrects two bugs[^pr-20742][^pr-20743]:
@@ -321,3 +339,8 @@ The merge policy also keeps PodSets that need different capacity apart (limits-o
 [^pr-10666]: [PR #10666](https://github.com/kubernetes-sigs/kueue/pull/10666)
 [^pr-14408]: [PR #14408](https://github.com/kubernetes-sigs/kueue/pull/14408)
 [^pkg-controller-admissionchecks-provisioning-controller.go-podsetupdates]: [`pkg/controller/admissionchecks/provisioning/controller.go#L955`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/provisioning/controller.go#L955)
+[^issue-21053]: [Issue #21053](https://github.com/kubernetes-sigs/kueue/issues/21053)
+[^pr-21054]: [PR #21054](https://github.com/kubernetes-sigs/kueue/pull/21054)
+[^pkg-controller-admissionchecks-capacitybuffer-controller.go-name-a3b8]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/capacitybuffer/controller.go#L736-L750)
+[^pkg-controller-core-workload_controller.go-synccheck-a3b8]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/workload_controller.go#L1340-L1360)
+[^issue-20802]: [Issue #20802](https://github.com/kubernetes-sigs/kueue/issues/20802)

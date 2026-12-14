@@ -80,6 +80,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19114
   - id: pkg-cache-queue-variant_pending_resources.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/variant_pending_resources.go#L34
+  - id: pkg-controller-concurrentadmission-controller.go-watch-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L120-L158
+  - id: issue-21083
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21083
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -327,6 +331,10 @@ Now `variantPendingResources` (`pkg/cache/queue/variant_pending_resources.go`) k
 
 An admitted Parent whose Variants wait for a migration to a better flavor counts one time, as in the pending Workload counts. Issue #18747 discusses whether such a Parent is pending at all.[^pr-19114]
 
+## Known limitation: a re-created ClusterQueue does not reconcile old parents (issue-21083)
+
+`spec.concurrentAdmissionPolicy` of a ClusterQueue is immutable. Thus, to turn off Concurrent Admission or to change the flavors across a re-create, you delete the ClusterQueue and make it again. The `variantReconciler` watches ClusterQueues with an `UpdateFunc` handler only, and the `clusterQueueFlavorsChanged` predicate returns `false` for create events[^pkg-controller-concurrentadmission-controller.go-watch-a3b8]. Thus, the create event of the new ClusterQueue does not enqueue the existing parent Workloads. When the new ClusterQueue has no `concurrentAdmissionPolicy`, `cleanupParentAndVariants` does not run. The `concurrent-admission-parent` label and the Variant Workloads stay until another event reconciles the parent[^issue-21083]. [PR #21084](https://github.com/kubernetes-sigs/kueue/pull/21084) proposes a fix.
+
 ## Related pages
 
 - [admission](admission.md)
@@ -362,3 +370,5 @@ An admitted Parent whose Variants wait for a migration to a better flavor counts
 [^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)
 [^pr-19114]: [PR #19114](https://github.com/kubernetes-sigs/kueue/pull/19114)
 [^pkg-cache-queue-variant_pending_resources.go]: [`pkg/cache/queue/variant_pending_resources.go#L34`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/variant_pending_resources.go#L34)
+[^pkg-controller-concurrentadmission-controller.go-watch-a3b8]: [`pkg/controller/concurrentadmission/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L120-L158)
+[^issue-21083]: [Issue #21083](https://github.com/kubernetes-sigs/kueue/issues/21083)

@@ -117,7 +117,19 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19177
   - id: pkg-workload-evict.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+  - id: issue-19016
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19016
+  - id: pr-19182
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19182
+  - id: pkg-scheduler-preemption-classical-candidate_generator.go-afs-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/preemption/classical/candidate_generator.go#L117-L227
+  - id: issue-19064
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19064
+  - id: pr-19068
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19068
+  - id: pkg-cache-scheduler-snapshot.go-inactive-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L381-L600
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Preemption
@@ -239,6 +251,8 @@ The planners in `pkg/scheduler/assignment/native/native.go` and `pkg/scheduler/a
 A `ReclaimWithoutBorrowing` candidate is valid only in an attempt that does not let the preemptor borrow. [`isAboveBorrowingThreshold`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/hierarchical_preemption.go#L115) has the threshold rule.
 
 **Order of the candidates.** [`newCandidateIterator`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go#L112) sorts each group with `CandidatesOrdering`. It then puts them in six segments: evicted hierarchy, evicted priority, evicted same-queue, then the same three groups for Workloads that are not evicted. With the `ClassicalPreemptionCandidateOrderCache` gate (Beta, on, since 0.21), the cache iterator gives the same order (see below)[^pkg-scheduler-preemption-classical-candidate_generator.go].
+
+**Order with Admission Fair Sharing (pr-19182, fixes issue-19016).** With AFS, `CandidatesOrdering` compares LocalQueue usage only for two Workloads of the same ClusterQueue. Across ClusterQueues it compares priority. Thus, it is not a transitive order, and one flat sort of a mixed group gave victims that changed with the input order. The issue measured victims `a` 52 times and `c` 8 times in 60 runs with the cache gate off[^issue-19016]. Now, with AFS, the uncached iterator sorts each group per ClusterQueue (`sortPerClusterQueue`). It sorts the candidates of each ClusterQueue with `CandidatesOrdering`, then merges the heads of the ClusterQueues in ClusterQueue-name order. Thus, the LocalQueue usage order stays inside each ClusterQueue, and the result does not depend on map iteration order. All comparisons use one `now` timestamp. For the borrowing pass, the iterator also builds a second order (`borrowCandidates`) without the `ReclaimWithoutBorrowing` candidates, so that an ineligible head does not hide the next candidate of its ClusterQueue during the merge. It builds this order only when such a candidate is present. Without AFS, the iterator uses a plain sort[^pr-19182][^pkg-scheduler-preemption-classical-candidate_generator.go-afs-a3b8]. The cache iterator (`ClassicalPreemptionCandidateOrderCache`) already gave a stable order in the issue (`c` 60 of 60 runs)[^issue-19016]. The fair-sharing counterpart of this fix is in [admission-fair-sharing](admission-fair-sharing.md).
 
 **Validity check during the walk.** [`candidateIsValid`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go#L170) runs for each candidate after the earlier removals. It drops a candidate of another ClusterQueue if that ClusterQueue, or a Cohort between it and the lowest common ancestor, is now within nominal quota. Same-queue candidates are always valid.
 
@@ -376,6 +390,14 @@ An AdmissionCheck flipping to `Rejected` while an eviction is in flight used to 
 
 With the candidate-order cache enabled (`pkg/scheduler/preemption/classical/cache_candidate_generator.go`), Kueue makes the classical candidate list from a merge of the cached candidate lists of each ClusterQueue. The merge now uses a heap. Before, it scanned the head of each ClusterQueue again and again. The heap makes the target search faster when a Cohort has many ClusterQueues. The change is for performance only. The candidate order does not change[^pr-20793][^pr-20796]. The release note is the only description in the raw files. The raw files do not have the diff.
 
+## An inactive ClusterQueue keeps its borrowed quota reclaimable (pr-19068, fixes issue-19064)
+
+A ClusterQueue with `stopPolicy: Hold`, or a deleted ClusterQueue that its finalizer still holds, is not active. Before the fix, `Cache.Snapshot` left such a ClusterQueue out of the snapshot tree, but the Cohort usage still counted its admitted Workloads. Preemption looks for victims only in the ClusterQueues of the tree. Thus, a lender with `reclaimWithinCohort: Any` stayed pending with `insufficient unused quota`, and the borrowing Workloads kept running[^issue-19064].
+
+Now `recordInactiveClusterQueues` still puts each inactive ClusterQueue in `InactiveClusterQueueSets`, so it admits nothing. But it returns the ClusterQueues whose reason is `inactiveCQReasonNotActive`, and `snapshotActiveClusterQueues` keeps them in the tree. Thus, the lender can preempt their Workloads to reclaim its nominal quota. `skipInactiveCQReason` checks `NotActive` last, because a ClusterQueue in a Cohort cycle is also not active, and a cycle or unsynced TAS usage must still remove the ClusterQueue from the tree[^pr-19068][^pkg-cache-scheduler-snapshot.go-inactive-a3b8]. The PR also covers a ClusterQueue that is not active because its ResourceFlavor was deleted[^pr-19068].
+
+The `stopPolicy` doc text "Admitted workloads will run to completion" means that a stop does not evict the Workloads. It does not protect the quota that they borrow from preemption[^issue-19064].
+
 ## Related pages
 
 - [admission](admission.md) — preemption happens during the scheduling cycle.
@@ -425,3 +447,9 @@ With the candidate-order cache enabled (`pkg/scheduler/preemption/classical/cach
 [^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go)
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
 [^pkg-workload-evict.go]: [`pkg/workload/evict.go:233`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go#L233)
+[^issue-19016]: [Issue #19016](https://github.com/kubernetes-sigs/kueue/issues/19016)
+[^pr-19182]: [PR #19182](https://github.com/kubernetes-sigs/kueue/pull/19182)
+[^pkg-scheduler-preemption-classical-candidate_generator.go-afs-a3b8]: [`pkg/scheduler/preemption/classical/candidate_generator.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/preemption/classical/candidate_generator.go#L117-L227)
+[^issue-19064]: [Issue #19064](https://github.com/kubernetes-sigs/kueue/issues/19064)
+[^pr-19068]: [PR #19068](https://github.com/kubernetes-sigs/kueue/pull/19068)
+[^pkg-cache-scheduler-snapshot.go-inactive-a3b8]: [`pkg/cache/scheduler/snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/snapshot.go#L381-L600)

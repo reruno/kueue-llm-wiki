@@ -221,6 +221,20 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13489
   - id: pr-19237
     resource: https://github.com/kubernetes-sigs/kueue/pull/19237
+  - id: pkg-workload-podsetscounts.go-mincount-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workload/podsetscounts.go#L107-L139
+  - id: issue-19351
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19351
+  - id: issue-20372
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20372
+  - id: pkg-workloadslicing-workloadslicing.go-prev-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workloadslicing/workloadslicing.go#L206-L228
+  - id: issue-19944
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19944
+  - id: issue-21092
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21092
+  - id: pkg-controller-jobs-raycluster-raycluster_webhook.go-gate-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/raycluster_webhook.go#L100-L200
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
@@ -556,6 +570,24 @@ Now `reconcileSuspendedJob` first calls `admittedSliceReplacedByProbe`. When wor
 
 Scenario: slice `B` replaces admitted slice `A1`. `B` reserves quota and waits for AdmissionChecks (`QuotaReserved=True`, `Admitted=False`). The scheduler finishes `A1`, but the Pods of `A1` keep running. The job scales up again, and slice `C` replaces `B`. When the scheduler schedules `C`, `B` is not admitted, so the floor is the stored `minCount` of `C`. With two or more PodSets, the reducer can move quota away from a PodSet that has running Pods. The issue example runs 9 Pods on 6 CPUs of quota. The expected fix uses the granted counts of a reserved replacement slice as the floor too.[^issue-20997]
 
+## Known limitation: scale-down of an initial slice below `minCount` fails validation (issue-19351, issue-20372)
+
+With `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`, `ApplyPodSetCounts` lowers `minCount` on a scale-down only when `CanReduceMinCountOnScaleDown` is true. That is true for an admitted Workload or for a scale-up slice (it has the `WorkloadSliceReplacementForAnnotation`). The initial Workload keeps its `minCount` until it is admitted[^pkg-workload-podsetscounts.go-mincount-a3b8]. Thus, these cases give `count < minCount`, the Workload update fails validation ("minCount should be less or equal to count"), and the job stays suspended while the reconcile retries:
+
+- An initial Workload that is not admitted yet, and the job scales down below `minCount`[^issue-19351].
+- An initial slice that was evicted after it held quota, or that reserved quota but waits for admission checks. For the second case, the Workload webhook also allows a `minCount` reduction only when `CanReduceMinCountOnScaleDown` is true[^issue-20372].
+
+In the other direction, a scale-up of a blocked initial Workload keeps the old `minCount`. Thus, the initial admission can be partial, although the design wants it all-or-nothing. The issue lists batch/Job, RayCluster, RayJob and RayService[^issue-19351]. [PR #20426](https://github.com/kubernetes-sigs/kueue/pull/20426) proposes a fix for the evicted and quota-reserved cases.
+
+## Known limitation: a ProvisioningRequest asks for too few Pods after an evicted scale-up slice (issue-19944)
+
+With `ElasticJobsViaWorkloadSlicesForProvisioningRequests`, the ProvisioningRequest of a scale-up slice asks only for the increment over the previous slice. `PreviousAdmittedPodSetCounts` gives that baseline from `PreviousAdmittedSlice`, which finds the latest admitted slice, finished slices included[^pkg-workloadslicing-workloadslicing.go-prev-a3b8]. When slice B replaces slice A, A finishes as replaced but keeps its `Admitted` condition. If B is then evicted, the eviction stops the job and deletes all Pods. When B reserves quota again, the baseline is still A. Example from the issue: A has 3 Pods, B has 5 Pods, and the new ProvisioningRequest of B asks for 2 Pods instead of 5[^issue-19944]. [PR #19945](https://github.com/kubernetes-sigs/kueue/pull/19945) proposes to give no baseline for a slice that was evicted.
+
+## Known limitation: the RayJob webhook does not gate elastic templates (issue-21092)
+
+With `ElasticJobsViaWorkloadSlices`, the RayCluster webhook adds `kueue.ElasticJobSchedulingGate` to the head and worker templates in `Default`, and `ValidateCreate` / `ValidateUpdate` reject an elastic spec without it. The RayService webhook adds the gate in `Default`, but it does not validate it. The RayJob webhook does neither under `spec.rayClusterSpec`[^issue-21092][^pkg-controller-jobs-raycluster-raycluster_webhook.go-gate-a3b8]. [PR #21097](https://github.com/kubernetes-sigs/kueue/pull/21097) proposes shared helpers for the three webhooks. See [integration-rayjob](integration-rayjob.md).
+
+## Related pages
 ## Related pages
 
 - [workload](workload.md) — gets sliced when elastic.
@@ -652,3 +684,10 @@ Scenario: slice `B` replaces admitted slice `A1`. `B` reserves quota and waits f
 [^pkg-workloadslicing-workloadslicing.go-a3b8]: [`pkg/workloadslicing/workloadslicing.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workloadslicing/workloadslicing.go#L449)
 [^pr-13489]: [PR #13489](https://github.com/kubernetes-sigs/kueue/pull/13489)
 [^pr-19237]: [PR #19237](https://github.com/kubernetes-sigs/kueue/pull/19237)
+[^pkg-workload-podsetscounts.go-mincount-a3b8]: [`pkg/workload/podsetscounts.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workload/podsetscounts.go#L107-L139)
+[^issue-19351]: [Issue #19351](https://github.com/kubernetes-sigs/kueue/issues/19351)
+[^issue-20372]: [Issue #20372](https://github.com/kubernetes-sigs/kueue/issues/20372)
+[^pkg-workloadslicing-workloadslicing.go-prev-a3b8]: [`pkg/workloadslicing/workloadslicing.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/workloadslicing/workloadslicing.go#L206-L228)
+[^issue-19944]: [Issue #19944](https://github.com/kubernetes-sigs/kueue/issues/19944)
+[^issue-21092]: [Issue #21092](https://github.com/kubernetes-sigs/kueue/issues/21092)
+[^pkg-controller-jobs-raycluster-raycluster_webhook.go-gate-a3b8]: [`pkg/controller/jobs/raycluster/raycluster_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/raycluster_webhook.go#L100-L200)

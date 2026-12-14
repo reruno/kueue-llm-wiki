@@ -273,7 +273,41 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-85594
   - id: CVE-2026-55225
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-55225
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+  - id: go.mod-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/go.mod#L37
+  - id: pr-21108
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21108
+  - id: pkg-controller-jobframework-reconciler.go-ancestor-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L1193-L1220
+  - id: cmd-kueueviz-backend-handlers-websocket_handler.go-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/backend/handlers/websocket_handler.go#L115-L145
+  - id: CVE-2026-124275
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-124275
+  - id: CVE-2026-126533
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-126533
+  - id: CVE-2026-147155
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-147155
+  - id: CVE-2026-137447
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-137447
+  - id: CVE-2026-133570
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-133570
+  - id: CVE-2026-127317
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-127317
+  - id: CVE-2026-77624
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-77624
+  - id: CVE-2026-71860
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-71860
+  - id: CVE-2026-133354
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-133354
+  - id: CVE-2026-4740
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-4740
+  - id: CVE-2026-150026
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-150026
+  - id: CVE-2026-147639
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-147639
+  - id: CVE-2026-149665
+    resource: https://nvd.nist.gov/vuln/detail/CVE-2026-149665
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Security in Kueue
@@ -463,6 +497,18 @@ No new Kueue-specific rule beyond the 2026-11-24 list above; the Namespace/crede
 
 > **Direct impact on Kueue: none.** CVE-2026-102735 (mcp-server-kubernetes before 4.0.8, High 7.5, CWE-346, CVSS:3.1/AV:N/AC:H/PR:N/UI:R; collector category "Unauthorized Write Access"): the SSE transport did not validate the `Host` header, so DNS rebinding from a malicious web page could reach a locally bound MCP server. The fix adds an allowed-hosts list (localhost aliases with and without port, bracketed IPv6). Reviewer rule for Kueue: an HTTP/WebSocket endpoint reachable on a local or in-cluster address (for example KueueViz or a metrics endpoint) should not rely on its bind address; validate `Host`/`Origin`[^CVE-2026-102735]. Corpus 881 → 882; corpus-wide High 330 → 331.
 
+## 2026-12-14 wave: two client-go CVEs and eleven ecosystem CVEs
+
+> **Direct impact on Kueue: none on main.** Two entries affect `k8s.io/client-go`, which Kueue imports. The affected client-go versions are 0.37.0 through 0.37.3, 0.36.0 through 0.36.7, and 0.35.11 and earlier. On main, `go.mod`, `cmd/kueueviz/backend/go.mod`, `hack/tools/go.mod` and `test/helm/go.mod` use client-go v0.37.4, after the bump in PR #21108 (2026-12-13). The test tool `cmd/experimental/webhook-conversion-repro` still uses v0.36.1, but it does not import the JSONPath package or the client-go metadata client[^go.mod-a3b8][^pr-21108][^CVE-2026-124275][^CVE-2026-126533].
+
+- **JSONPath data race (CVE-2026-124275, High 8.0, CWE-362).** Concurrent Table reads of a custom resource whose CRD has an `additionalPrinterColumns[].jsonPath` with the `range` keyword race in the client-go JSONPath evaluator. The race can crash kube-apiserver, and on some builds it can give code execution. Other components that share one parsed JSONPath across goroutines can also be affected. In Kueue, `kueuectl` uses the JSONPath printer of `cli-runtime` for `-o jsonpath`, one process for each command. Review rule: do not share a parsed `jsonpath.JSONPath` between goroutines[^CVE-2026-124275].
+- **Owner-reference name redirects the metadata client (CVE-2026-126533, High 8.8, CWE-918).** The kube-controller-manager garbage collector looked up the owner of a user-made object through the client-go metadata client. A crafted owner name redirected the request to a `pods/proxy`, `services/proxy` or `nodes/proxy` subresource, and the collector's token leaked. Setting an owner reference needs no permission beyond the create of the object. Kueue has the same input shape: the ancestor search of the job framework reads each known owner with `client.Get`, and it uses `metav1.PartialObjectMetadata` for an owner kind that Kueue does not manage. The key is the `ownerReferences[].name` of the job[^pkg-controller-jobframework-reconciler.go-ancestor-a3b8]. Kueue then checks that the owner UID matches. The controller-runtime client usually reads such objects from an informer cache; this page does not confirm whether a request path is built from the name. Review rule: treat each owner-reference name and each namespace from a user object as untrusted input to an API call[^CVE-2026-126533].
+- **Secret content copied to objects with wider read access:** Keycloak Operator CVE-2026-147155 copies proxy credentials from a Secret into the environment of the StatefulSet. NGINX Gateway Fabric CVE-2026-137447 copies credentials of one namespace into the data-plane Pods of each Gateway. This is the same rule as CVE-2026-136451 above[^CVE-2026-147155][^CVE-2026-137447].
+- **Configuration injection from a tenant object:** NGINX Gateway Fabric CVE-2026-133570 (High 8.8): an internal route name from a mirror backend reference goes into the shared NGINX configuration without path validation, also when the HTTPRoute is rejected. Portworx Spec Generator CVE-2026-127317: a crafted URL adds Kubernetes resources to a generated manifest. See [security-injection-and-input-validation](security-injection-and-input-validation.md)[^CVE-2026-133570][^CVE-2026-127317].
+- **Privileged service identity does the write:** Kargo CVE-2026-77624 writes Roles and RoleBindings with the server credentials after a coarse kind check, so RBAC escalation prevention checks the server, not the requester. Kubeflow Model Registry CVE-2026-71860 authorizes one namespace parameter but acts on another, with the ServiceAccount of the BFF. OLMv0 CVE-2026-133354 (Critical 9.9) aggregates operator CR permissions into built-in roles. Open Cluster Management CVE-2026-4740 approves a forged client certificate renewal. See [security-authn-authz](security-authn-authz.md)[^CVE-2026-77624][^CVE-2026-71860][^CVE-2026-133354][^CVE-2026-4740].
+- **Unbounded WebSocket read:** Teleport CVE-2026-150026 calls `ReadMessage()` on a gorilla/websocket connection without a read limit. The KueueViz backend sets `conn.SetReadLimit(8192)` before its read pump, so it does not have this problem[^CVE-2026-150026][^cmd-kueueviz-backend-handlers-websocket_handler.go-a3b8].
+- **Other:** Traefik CVE-2026-147639 logs provider credentials at DEBUG level. Monoscope CVE-2026-149665 skips the project membership check on telemetry routes[^CVE-2026-147639][^CVE-2026-149665].
+
 ## Related pages
 
 - [code-quality](code-quality.md)
@@ -489,3 +535,20 @@ No new Kueue-specific rule beyond the 2026-11-24 list above; the Namespace/crede
 [^CVE-2026-137573]: [CVE-2026-137573](https://nvd.nist.gov/vuln/detail/CVE-2026-137573)
 [^CVE-2026-64845]: [CVE-2026-64845](https://nvd.nist.gov/vuln/detail/CVE-2026-64845)
 [^CVE-2026-102735]: [CVE-2026-102735](https://nvd.nist.gov/vuln/detail/CVE-2026-102735)
+[^go.mod-a3b8]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/go.mod#L37)
+[^pr-21108]: [PR #21108](https://github.com/kubernetes-sigs/kueue/pull/21108)
+[^pkg-controller-jobframework-reconciler.go-ancestor-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L1193-L1220)
+[^cmd-kueueviz-backend-handlers-websocket_handler.go-a3b8]: [`cmd/kueueviz/backend/handlers/websocket_handler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/backend/handlers/websocket_handler.go#L115-L145)
+[^CVE-2026-124275]: [CVE-2026-124275](https://nvd.nist.gov/vuln/detail/CVE-2026-124275)
+[^CVE-2026-126533]: [CVE-2026-126533](https://nvd.nist.gov/vuln/detail/CVE-2026-126533)
+[^CVE-2026-147155]: [CVE-2026-147155](https://nvd.nist.gov/vuln/detail/CVE-2026-147155)
+[^CVE-2026-137447]: [CVE-2026-137447](https://nvd.nist.gov/vuln/detail/CVE-2026-137447)
+[^CVE-2026-133570]: [CVE-2026-133570](https://nvd.nist.gov/vuln/detail/CVE-2026-133570)
+[^CVE-2026-127317]: [CVE-2026-127317](https://nvd.nist.gov/vuln/detail/CVE-2026-127317)
+[^CVE-2026-77624]: [CVE-2026-77624](https://nvd.nist.gov/vuln/detail/CVE-2026-77624)
+[^CVE-2026-71860]: [CVE-2026-71860](https://nvd.nist.gov/vuln/detail/CVE-2026-71860)
+[^CVE-2026-133354]: [CVE-2026-133354](https://nvd.nist.gov/vuln/detail/CVE-2026-133354)
+[^CVE-2026-4740]: [CVE-2026-4740](https://nvd.nist.gov/vuln/detail/CVE-2026-4740)
+[^CVE-2026-150026]: [CVE-2026-150026](https://nvd.nist.gov/vuln/detail/CVE-2026-150026)
+[^CVE-2026-147639]: [CVE-2026-147639](https://nvd.nist.gov/vuln/detail/CVE-2026-147639)
+[^CVE-2026-149665]: [CVE-2026-149665](https://nvd.nist.gov/vuln/detail/CVE-2026-149665)

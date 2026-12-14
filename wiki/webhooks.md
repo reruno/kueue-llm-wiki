@@ -65,7 +65,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas_validation.go
   - id: pkg-controller-jobframework-setup.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/setup.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:37:38Z" }
+  - id: issue-21086
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21086
+  - id: pkg-webhooks-workload_webhook.go-tolerations-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L335-L376
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Webhooks
@@ -186,6 +190,7 @@ The `mworkload.kb.io` mutating webhook keeps `verbs=create`; an earlier attempt 
 ## Additional validation (late v0.21 main)
 
 - **`podSetUpdates` uniqueness (pr-18021).** The Workload webhook rejects two entries for the same PodSet in one admission check (gate `WorkloadValidateUniquePodSetUpdates`, Beta, on); an unchanged list is still accepted on update. See [admission-check: Repeated `podSetUpdates` for one PodSet are rejected (pr-18021)](admission-check.md#repeated-podsetupdates-for-one-podset-are-rejected-pr-18021).
+- **`podSetUpdates` toleration values are not checked (known limitation, issue-21086).** `validatePodSetUpdates` calls `validateTolerations`, which checks only the toleration key. Since [PR #18874](https://github.com/kubernetes-sigs/kueue/pull/18874), the ResourceFlavor webhook also calls `validateTolerationValues`, but the Workload webhook does not. Thus, an `Equal` toleration in `status.admissionChecks[*].podSetUpdates` with a value that is not a label value passes. Kueue merges it into the Pod template at start, kube-apiserver rejects the Job update, and the Job cannot start while its Workload holds quota[^issue-21086][^pkg-webhooks-workload_webhook.go-tolerations-a3b8]. [PR #21102](https://github.com/kubernetes-sigs/kueue/pull/21102) proposes a fix.
 - **`max-exec-time-seconds` (pr-18218).** Job-integration creation validation rejects label values above 2147483647 (int32); see [workload-max-execution-time](workload-max-execution-time.md).
 - **LeaderWorkerSet `groupIdentity: Hash` (pr-18250, pr-18591).** Rejected on create/under-management updates, warning on update of already-managed ones; gate `LeaderWorkerSetRejectGroupIdentityHash` (Beta, on). See [integration-leaderworkerset](integration-leaderworkerset.md).
 - **Deployment priority class (pr-18287).** The Deployment validating webhook now allows **adding** `kueue.x-k8s.io/priority-class` to a Deployment that already has ready replicas (it used to fail with "WorkloadPriorityClass cannot be added to a non-suspended workload"). Reason: a Deployment has no Deployment-level Workload; each Pod has its own Workload from its template labels, so adding the label just triggers a rolling update where new Pods are admitted with the priority and running Pods keep theirs. Only **removal** is rejected (helper `ValidateWorkloadPriorityClassNameNotRemoved`), except when a `default` WorkloadPriorityClass exists and `WorkloadPriorityClassDefaulting` is on, where the label is reset to `default`. The default class is still not applied when a running Deployment without the label is updated. Validation for Jobs, StatefulSets and LeaderWorkerSets is unchanged. Rolling-update caveat: while new Pods wait for admission the Deployment controller may terminate old Pods up to `maxUnavailable` (25% default); `maxUnavailable: 0` keeps them and the new Pods then need extra quota[^pr-18287].
@@ -209,3 +214,5 @@ The `mworkload.kb.io` mutating webhook keeps `verbs=create`; an earlier attempt 
 [^pkg-controller-jobframework-tas-tas_validation.go]: [`pkg/controller/jobframework/tas/tas_validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/tas/tas_validation.go)
 [^pkg-controller-jobframework-setup.go]: [`pkg/controller/jobframework/setup.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/setup.go)
 [^pkg-webhooks-workload_webhook.go]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/webhooks/workload_webhook.go)
+[^issue-21086]: [Issue #21086](https://github.com/kubernetes-sigs/kueue/issues/21086)
+[^pkg-webhooks-workload_webhook.go-tolerations-a3b8]: [`pkg/webhooks/workload_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/webhooks/workload_webhook.go#L335-L376)
