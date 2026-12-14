@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of kep-index against kueue@0d9e89905
+
+Audit of kep-index against kueue@0d9e89905: 89 claims checked, 4 fixed.
+
+- [kep-index](kep-index.md): stale: KEP-973 had the stage `alpha` and the latest milestone `v0.5`. `kep.yaml` now has `stable` and `v0.7` (PR #20942).
+- [kep-index](kep-index.md): stale: the stage counts said alpha 31 and stable 16. The correct counts are alpha 30 and stable 17.
+- [kep-index](kep-index.md): wrong: the stage milestones of KEP-168 did not include `deprecated v0.9` from the `milestone` map.
+- [kep-index](kep-index.md): wrong: the stage milestones of KEP-3122 did not include `deprecated v0.15` from the `milestone` map.
+- [kep-index](kep-index.md): all links now use commit `0d9e89905`. The other 74 rows, the status counts and the caution examples are correct.
+
 ### Audit of workload-garbage-collection against kueue@0d9e89905
 
 Audit of workload-garbage-collection against kueue@0d9e89905: 32 claims checked, 3 fixed.
