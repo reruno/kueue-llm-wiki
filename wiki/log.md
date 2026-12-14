@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of resource-flavor against kueue@0d9e89905
+
+Audit of resource-flavor against kueue@0d9e89905: 34 claims checked, 3 fixed.
+
+- [resource-flavor](resource-flavor.md): stale: "The fix adds a `tolerationsEqual` helper". On main, `tolerations.Equal` in `pkg/util/tolerations` does the dedup and ignores `tolerationSeconds`. The page now says so and keeps PR #11147 as history.
+- [resource-flavor](resource-flavor.md): incomplete: the webhook checks toleration values only for `Equal` (or empty) operators, and on update only when `tolerations` change.
+- [resource-flavor](resource-flavor.md): removed the cherry-pick state from the heading of the toleration value section. The section now cites PR #18874 and the code on main.
+
 ### Audit of local-queue-defaulting against kueue@0d9e89905
 
 Audit of local-queue-defaulting against kueue@0d9e89905: 22 claims checked, 2 fixed.
