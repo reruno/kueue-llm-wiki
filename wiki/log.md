@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of job-framework-interface against kueue@0d9e89905
+
+Audit of job-framework-interface.md against kueue@0d9e89905: 58 claims checked, 4 fixed.
+
+- Stale: the issue-17907 limitation. PR #20914 merged. An `Invalid` start error of a job that is not a `ComposableJob` now finishes the Workload with `FailedToStart`. The section is now current behaviour plus history.
+- Stale: step 20 of `ReconcileGenericJob` named only permanent start errors. It now names the `Invalid` case too.
+- Stale: "The refusal emits no event". PR #17552 added the Warning events `PrebuiltWorkloadFinished` and `PrebuiltWorkloadHasAnotherController`.
+- Stale: a refused finished prebuilt Workload always stopped the job. The job is not stopped when an admitted slice replaced the finished slice.
+
 ### Audit of integration-spark against kueue@0d9e89905
 
 Audit of integration-spark.md against kueue@0d9e89905: 62 claims checked, 5 fixed.

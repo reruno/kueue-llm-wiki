@@ -160,8 +160,18 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/podset/podset.go#L290-L292
   - id: issue-17907
     resource: https://github.com/kubernetes-sigs/kueue/issues/17907
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
-x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
+  - id: pr-20914
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20914
+  - id: pr-17552
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17552
+  - id: pkg-controller-jobframework-reconciler.go-start-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L819-L836
+  - id: pkg-controller-jobframework-reconciler.go-prebuilt-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L1354-L1372
+  - id: pkg-controller-jobframework-events.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/events.go#L38-L39
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:46:46Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Job Framework Interface
@@ -281,7 +291,7 @@ Since [pr-18520](#reconcilegenericjob-is-split-into-step-helpers-pr-18520), the 
 17. **Reclaimable Pods** (`reconciler.go:501`, `:754`). A `JobWithReclaimablePods` updates `status.reclaimablePods`. The step skips an evicted Workload that still holds quota ([pr-17147](https://github.com/kubernetes-sigs/kueue/pull/17147)).
 18. **PodsReady** (`reconciler.go:505`, `:780`). If WaitForPodsReady is on (globally or for the Workload), the reconciler updates the `PodsReady` condition from `job.PodsReady`.
 19. **Evicted** (`reconciler.go:509`, `reconcileEvicted` at `:794`). If `Evicted=True`, the reconciler stops the job with reason `WorkloadEvicted`. When the job has no active Pods, `clearAdmissionAfterEviction` (`:973`) clears the quota reservation. Then `handleWorkloadAfterDeactivatedPolicy` (`:1084`) deletes the job if `objectRetentionPolicies.workloads.afterDeactivatedByKueue` expired for a Workload that Kueue deactivated.
-20. **Suspended job** (`reconciler.go:513`, `reconcileSuspendedJob` at `:813`). If the Workload is admitted, `startJob` (`:2135`) builds the `PodSetInfo` list from `status.admission` (`getPodSetsInfoFromStatus`, `:2554`) and calls `RunWithPodSetsInfo` or `ComposableJob.Run`. A permanent start error finishes the Workload with reason `FailedToStart`. If the Workload is not admitted, the reconciler records AdmissionCheck changes and syncs a queue-name change (`handleQueueNameChange`, `:1001`).
+20. **Suspended job** (`reconciler.go:513`, `reconcileSuspendedJob` at `:813`). If the Workload is admitted, `startJob` (`:2135`) builds the `PodSetInfo` list from `status.admission` (`getPodSetsInfoFromStatus`, `:2554`) and calls `RunWithPodSetsInfo` or `ComposableJob.Run`. A permanent start error finishes the Workload with reason `FailedToStart`. For a job that is not a `ComposableJob`, an `Invalid` error from the API server also finishes the Workload ([issue-17907](#a-start-that-the-api-server-rejects-as-invalid-finishes-the-workload-issue-17907)).[^pkg-controller-jobframework-reconciler.go-start-0d9e] If the Workload is not admitted, the reconciler records AdmissionCheck changes and syncs a queue-name change (`handleQueueNameChange`, `:1001`).
 21. **Running but not admitted** (`reconciler.go:517`, `:870`). A running job whose Workload is not admitted is stopped with reason `NotAdmitted`. Elastic jobs are excepted, because scheduling gates hold their new Pods.
 22. **Partial preemption** (`reconciler.go:522`, `partial_preemption.go:52`). With gate `PartialPreemption`, the reconciler evicts the Pods above the retained count of each PodSet.
 23. **Nothing to do** (`reconciler.go:528`). The Workload is admitted and the job runs. For elastic jobs, the `ElasticJobUngater` controller removes the scheduling gates.
@@ -479,11 +489,11 @@ A job that names a prebuilt Workload (`kueue.x-k8s.io/prebuilt-workload-name`) i
 
 [PR #16994](https://github.com/kubernetes-sigs/kueue/pull/16994) adds a second guard right after the controller check[^pkg-controller-jobframework-reconciler.go]:
 
-- `workload.IsFinished(wl) && !workloadOwnedBy(wl, job)` → log `"Skipping finished prebuilt Workload"` at V(3) and return no Workload. PR #16994 logged `"WARNING: The prebuilt workload is already finished"` at V(2). [PR #17747](https://github.com/kubernetes-sigs/kueue/pull/17747) changed the message and the level.[^pr-17747] The job is then stopped with the usual missing-workload message and `ErrPrebuiltWorkloadNotFound`, the same path as a missing prebuilt Workload. The leftover Workload is not modified.
+- `workload.IsFinished(wl) && !workloadOwnedBy(wl, job)` → log `"Skipping finished prebuilt Workload"` at V(3) and return no Workload. PR #16994 logged `"WARNING: The prebuilt workload is already finished"` at V(2). [PR #17747](https://github.com/kubernetes-sigs/kueue/pull/17747) changed the message and the level.[^pr-17747] The reconciler also records a Warning event `PrebuiltWorkloadFinished` on the job. It does not record the event when an admitted Workload slice replaced the finished slice.[^pkg-controller-jobframework-reconciler.go-prebuilt-0d9e] The job is then stopped with the usual missing-workload message and `ErrPrebuiltWorkloadNotFound`, the same path as a missing prebuilt Workload. If an admitted slice replaced the finished slice, the reconciler does not stop the job. It waits until the job points at the replacement.[^pkg-controller-jobframework-reconciler.go-prebuilt-0d9e] The leftover Workload is not modified.
 - A finished Workload that the job **does** own is still returned, so normal completion is unchanged: the job is finalized and the Workload finalizer is removed.
 - The check is in the shared branch, so it covers every integration that supports prebuilt Workloads, including composable jobs, before `EnsureWorkloadOwnedByAllMembers` / `EnsurePrebuiltWorkloadOwnership` adds owner references.
 
-Releases: v0.21.0, v0.20.3 (pr-17529) and v0.19.10 (pr-17530)[^pr-17529][^pr-17530][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. The refusal emits no event, only the V(3) log. Issue #17542 asks for a Warning event.
+Releases: v0.21.0, v0.20.3 (pr-17529) and v0.19.10 (pr-17530)[^pr-17529][^pr-17530][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. [PR #17552](https://github.com/kubernetes-sigs/kueue/pull/17552) (issue #17542) added the Warning events for a refused prebuilt Workload. Before it, the refusal had only the V(3) log. A prebuilt Workload that another object controls gets the event `PrebuiltWorkloadHasAnotherController`. Both events use the action `PrebuiltWorkloadRefused`.[^pr-17552][^pkg-controller-jobframework-events.go]
 
 ## `kueue.x-k8s.io/workload` is always set on the PodTemplate
 
@@ -534,9 +544,16 @@ Generated names that cut a prefix to a length limit and append `-<hash>` could e
 
 For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAssignment` adds `kueue.x-k8s.io/podset-unconstrained-topology: "true"` to the PodSetInfo, and `expectedRunningPodSets` mirrors it as `TopologyRequest.Unconstrained` (since #14585). Integrations that merge PodSetInfos into the Pod template see it in `PodSets`; AppWrapper stores them in `spec.components[].podSetInfos`, so `EquivalentToWorkload` reported a mismatch and the AppWrapper was suspended right after start, again and again (a prebuilt Workload was finished `OutOfSync`). `AppWrapper.PodSets` now sets `Unconstrained` when the matching PodSetInfo has the annotation, under the same condition as `FromAssignment`; both use `IsUnconstrainedByDefault` from `pkg/util/tas`. Lesson for new integrations: if you do not merge PodSetInfos into the template, `PodSets` must reproduce what `expectedRunningPodSets` derives[^pr-18600].
 
-## Known limitation: a start that the API server rejects for other reasons is retried (issue-17907)
+## A start that the API server rejects as invalid finishes the Workload (issue-17907)
 
-`reconcileSuspendedJob` finishes the Workload with reason `FailedToStart` only when `podset.IsPermanent` is true. That is only for `ErrInvalidPodsetInfo` and `ErrInvalidPodSetUpdate`. Each other `startJob` error goes back to the controller requeue[^pkg-controller-jobframework-reconciler.go-start-a3b8][^pkg-podset-podset.go-permanent-a3b8]. An example: the API server accepts a suspended Job whose `spec.template.metadata.annotations` use the full 262,144 bytes. `getPodSetsInfoFromStatus` then adds `kueue.x-k8s.io/workload: <name>`, and the API server rejects the unsuspend patch with "Too long". The controller logs the error on each retry, but nothing records it on the Job or the Workload. The Workload stays admitted and holds quota until `waitForPodsReady` evicts it, and then it is admitted again and fails in the same way. With `backoffLimitCount` null, this does not stop[^issue-17907]. [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914) proposes a fix.
+`reconcileSuspendedJob` finishes the Workload with reason `FailedToStart` in two cases:
+
+- `podset.IsPermanent` is true. That is for `ErrInvalidPodsetInfo` and `ErrInvalidPodSetUpdate`.
+- The job is not a `ComposableJob`, and `apierrors.IsInvalid` is true for the `startJob` error.
+
+Each other `startJob` error goes back to the controller requeue. A `ComposableJob` (for example a pod group) keeps the retry for an `Invalid` error, because some members can already run. Finishing the Workload would release their quota[^pkg-controller-jobframework-reconciler.go-start-0d9e][^pkg-podset-podset.go-permanent-a3b8][^pr-20914].
+
+History: before [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914), only `podset.IsPermanent` finished the Workload[^pkg-controller-jobframework-reconciler.go-start-a3b8]. Issue #17907 gave an example. The API server accepts a suspended Job whose `spec.template.metadata.annotations` use the full 262,144 bytes. `getPodSetsInfoFromStatus` then adds `kueue.x-k8s.io/workload: <name>`, and the API server rejects the unsuspend patch with "Too long". The Workload stayed admitted and held quota until `waitForPodsReady` evicted it. Then it was admitted again and failed in the same way[^issue-17907].
 
 ## Related pages
 
@@ -620,3 +637,8 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 [^pkg-controller-jobframework-reconciler.go-start-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L819-L834)
 [^pkg-podset-podset.go-permanent-a3b8]: [`pkg/podset/podset.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/podset/podset.go#L290-L292)
 [^issue-17907]: [Issue #17907](https://github.com/kubernetes-sigs/kueue/issues/17907)
+[^pr-20914]: [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914)
+[^pr-17552]: [PR #17552](https://github.com/kubernetes-sigs/kueue/pull/17552)
+[^pkg-controller-jobframework-reconciler.go-start-0d9e]: [`pkg/controller/jobframework/reconciler.go#L819-L836`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L819-L836)
+[^pkg-controller-jobframework-reconciler.go-prebuilt-0d9e]: [`pkg/controller/jobframework/reconciler.go#L1354-L1372`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L1354-L1372)
+[^pkg-controller-jobframework-events.go]: [`pkg/controller/jobframework/events.go#L38-L39`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/events.go#L38-L39)
