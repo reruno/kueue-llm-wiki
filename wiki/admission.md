@@ -49,7 +49,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
   - id: pkg-workload-admissionchecks.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
+  - id: keps-10076-quota-release-strategy-README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/keps/10076-quota-release-strategy/README.md
+  - id: pkg-scheduler-scheduler.go-admit
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L1344
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:33:15Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Admission
@@ -106,7 +113,7 @@ The full walk with code links is on [scheduler-internals: The scheduling cycle](
 
 The scheduling loop is one goroutine in the Kueue manager. The admission status write runs in a new goroutine, and `IssuePreemptions` evicts at most 8 targets in parallel. TAS increases the cost of each cycle ([issue #10037](https://github.com/kubernetes-sigs/kueue/issues/10037)).
 
-Two consistency guarantees added in October 2026 (main; shipped in v0.20.3 and v0.19.10):
+Two consistency guarantees added in October 2026. Both are in v0.21.0 and v0.20.3. Only pr-16630 is also in v0.19.10[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]:
 
 - The first cycle runs only after the event handlers that fill the cache processed their initial lists. So a new leader no longer admits against a partial view of ClusterQueues, Cohorts and admitted Workloads (pr-16630). See [scheduler-internals: Phase 0: wait for the initial cache sync (pr-16630)](scheduler-internals.md#phase-0-wait-for-the-initial-cache-sync-pr-16630).
 - If the API server committed an admission write but the client saw an error, the Workload no longer leaves the cache (pr-17041). See [scheduler-internals: Admission write errors keep a committed admission in the cache (pr-17041)](scheduler-internals.md#admission-write-errors-keep-a-committed-admission-in-the-cache-pr-17041).
@@ -134,7 +141,7 @@ Between `QuotaReserved` and `Admitted` a Workload may wait for AdmissionChecks; 
 
 ## When quota is released
 
-**Correction (2026-10-21)**: this section said quota release is governed by the Configuration field `scheduling.quotaReleaseStrategy` ([PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224), KEP-6143). That field was **reverted by pr-15371** before v0.20 and does not exist at this snapshot; a per-integration replacement (`.integrations.frameworkConfigs[].quotaReleaseStrategy`) is designed but not merged. Quota is therefore released per each integration's existing behaviour (for batch/v1 Jobs, when Pods get a `deletionTimestamp`). On eviction, the job reconciler releases the reservation only after the job has no active Pods; a webhook-rejected `reclaimablePods` decrease used to stop it before that step and leave quota reserved forever (fixed by pr-17147, v0.20.2 / v0.19.9; [workload: `reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)](workload.md#reclaimablepods-must-not-block-eviction-pr-17147-fixes-issue-14811)). See [cluster-queue: Configuration: `scheduling.quotaReleaseStrategy` (removed before v0.20)](cluster-queue.md#configuration-schedulingquotareleasestrategy-removed-before-v020)[^pr-15371].
+**Correction (2026-10-21)**: this section said quota release is governed by the Configuration field `scheduling.quotaReleaseStrategy` ([PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224), KEP-6143). That field was **reverted by pr-15371** before v0.20 and does not exist at this snapshot. KEP-10076 designs a per-integration replacement (`.integrations.frameworkConfigs[].quotaReleaseStrategy`). This is KEP design, not implemented: the code has no such field or feature gate[^keps-10076-quota-release-strategy-README.md]. Quota is therefore released per each integration's existing behaviour (for batch/v1 Jobs, when Pods get a `deletionTimestamp`). On eviction, the job reconciler releases the reservation only after the job has no active Pods; a webhook-rejected `reclaimablePods` decrease used to stop it before that step and leave quota reserved forever (fixed by pr-17147, v0.20.2 / v0.19.9; [workload: `reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)](workload.md#reclaimablepods-must-not-block-eviction-pr-17147-fixes-issue-14811)). See [cluster-queue: Configuration: `scheduling.quotaReleaseStrategy` (removed before v0.20)](cluster-queue.md#configuration-schedulingquotareleasestrategy-removed-before-v020)[^pr-15371].
 
 ## Admission is not the same as "checks passed"
 
@@ -143,10 +150,12 @@ Two conditions that used to be able to disagree, both now fixed:
 - An AdmissionCheck flipping to `Rejected` **while an eviction was in flight** was dropped, leaving `Admitted=True` beside a `Rejected` check ([PR #14309](https://github.com/kubernetes-sigs/kueue/pull/14309)). See [admission-check: A `Rejected` check during an in-flight eviction](admission-check.md#a-rejected-check-during-an-in-flight-eviction).
 - A Workload deactivated with a derived `DeactivatedDueTo<Cause>` reason stayed stuck after reactivation because its `Requeued` condition was never transitioned ([PR #14874](https://github.com/kubernetes-sigs/kueue/pull/14874)). See [workload: Reactivation matches deactivation reasons by prefix](workload.md#reactivation-matches-deactivation-reasons-by-prefix).
 
-## Fixes on main (v0.21 dev)
+## Fixes in v0.21.0
+
+These fixes are in the v0.21.0 release[^CHANGELOG-CHANGELOG-0.21.md].
 
 - **Evict before admission-check retry backoff.** On a delayed AdmissionCheck retry the Workload controller recorded `requeueAt` and returned early *before* eviction, so quota and topology reservations were held for the whole delay. The backoff is now applied only after the reservation is released: the eviction path suspends the Job and releases reservations once it is inactive, other Workloads can use the capacity, and the original cannot reserve again until the backoff expires (restores KEP-3258 ordering)[^pr-18116].
-- **Deleted Workload mid-cycle**: NotFound on the scheduler's status write is a V(3) event[^pr-18750].
+- **Deleted Workload mid-cycle**: NotFound on the scheduler's status write gives only a V(3) log line ("Workload not admitted because it was deleted"). It gives no error log and no Warning event[^pr-18750][^pkg-scheduler-scheduler.go-admit].
 - **Admission-time resource checks**: Pod-type LimitRange `max` vs limits[^pr-18723] and missing DeviceClass[^pr-18809] keep a Workload inadmissible instead of admitting it and failing at Pod creation.
 - **Workload already created**: when the informer has not seen a just-created Workload, the Job reconciler gets `AlreadyExists` and now returns without error or requeue (the Workload create event requeues the Job)[^pr-18010].
 
@@ -167,3 +176,8 @@ Two conditions that used to be able to disagree, both now fixed:
 [^pr-18010]: [PR #18010](https://github.com/kubernetes-sigs/kueue/pull/18010)
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
 [^pkg-workload-admissionchecks.go]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go)
+[^CHANGELOG-CHANGELOG-0.20.md]: [CHANGELOG-0.20.md, v0.20.3 (#17455, #17474)](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md#L476-L480)
+[^CHANGELOG-CHANGELOG-0.19.md]: [CHANGELOG-0.19.md, v0.19.10 (#16630)](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L347)
+[^CHANGELOG-CHANGELOG-0.21.md]: [CHANGELOG-0.21.md, v0.21.0](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md)
+[^keps-10076-quota-release-strategy-README.md]: [KEP-10076](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/keps/10076-quota-release-strategy/README.md#L45)
+[^pkg-scheduler-scheduler.go-admit]: [`Scheduler.admit` in `pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L1344)

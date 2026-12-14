@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of admission against kueue@0d9e89905
+
+Audit of admission.md against kueue@0d9e89905: 41 claims checked, 4 fixed.
+
+- Wrong: pr-17041 is not in v0.19.10. Only pr-16630 is. Both are in v0.20.3 (#17455, #17474) and v0.21.0.
+- KEP-only: removed the PR state "designed but not merged" for `.integrations.frameworkConfigs[].quotaReleaseStrategy`. It is now marked as a KEP-10076 design that the code does not implement.
+- Stale: the heading "Fixes on main (v0.21 dev)" is now "Fixes in v0.21.0". All five fixes are in the v0.21.0 release notes.
+- Wrong: a NotFound on the admission write gives a V(3) log line, not a V(3) event.
+
 ### Audit of admission-gated-by-annotation against kueue@0d9e89905
 
 Audit of admission-gated-by-annotation.md against kueue@0d9e89905: 32 claims checked, 1 fixed.
