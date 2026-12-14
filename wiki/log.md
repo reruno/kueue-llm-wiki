@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of visibility-api against kueue@0d9e89905
+
+Audit of visibility-api.md against kueue@0d9e89905: 41 claims checked, 6 fixed.
+
+- Evolution: `QueueVisibility` was a different feature (`.status.pendingWorkloadsStatus` in the ClusterQueue), not the start of the Visibility API. The Visibility API is `VisibilityOnDemand`.
+- Evolution: issue #2256 replaced the ClusterQueue status field, not an "aggregated approach". Added the v0.9, v0.14 and v0.15 steps from the CHANGELOG.
+- Evolution: issue #10575 was a flaky test. PR #10672 added the namespace filter to the LocalQueue endpoint.
+- Staleness: issue #1555 was a Workload controller bug (fixed by PR #1679), not a periodic snapshot design.
+- Removed the cherry-pick state of PR #14411.
+- PR #11309 now reads as history (v0.18). Moved three queue-manager code links to the audit commit, because the line numbers changed.
+
 ### Audit of unadmitted-workloads-observability against kueue@0d9e89905
 
 Audit of unadmitted-workloads-observability.md against kueue@0d9e89905: 32 claims checked, 3 fixed.

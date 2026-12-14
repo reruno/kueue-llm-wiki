@@ -49,12 +49,24 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/utils.go#L28
   - id: pkg-constants-constants.go-L43
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/constants/constants.go#L43
-  - id: pkg-cache-queue-manager.go-L1197
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L1197
-  - id: pkg-cache-queue-cluster_queue.go-L754
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L754
-  - id: pkg-cache-queue-pending_workloads.go-L455
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/pending_workloads.go#L455
+  - id: pkg-cache-queue-manager.go-L1198
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/manager.go#L1198
+  - id: pkg-cache-queue-cluster_queue.go-L755
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L755
+  - id: pkg-cache-queue-pending_workloads.go-L480
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/pending_workloads.go#L480
+  - id: pr-1679
+    resource: https://github.com/kubernetes-sigs/kueue/pull/1679
+  - id: pr-10672
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10672
+  - id: CHANGELOG-CHANGELOG-0.9.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.9.md#L148
+  - id: CHANGELOG-CHANGELOG-0.14.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.14.md#L304
+  - id: CHANGELOG-CHANGELOG-0.15.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.15.md#L335
+  - id: CHANGELOG-CHANGELOG-0.18.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.18.md#L682
   - id: pkg-visibility-storage-pending_workloads_cq.go-L64
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/pending_workloads_cq.go#L64
   - id: pkg-visibility-storage-pending_workloads_lq.go-L65
@@ -63,7 +75,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/utils.go#L35
   - id: config-components-visibility-service.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/visibility/service.yaml
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:10:19Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Visibility API
@@ -105,7 +118,7 @@ Both roles aggregate to the `view`, `edit` and `admin` ClusterRoles, and carry t
 ## How a request is served
 
 1. `boundedLimitOffset` clamps `limit` to `[0, 100000]` (`MaxPendingWorkloadsLimit`) and `offset` to 0 or more. The default `limit` is 1000 (`DefaultPendingWorkloadsLimit`)[^pkg-visibility-storage-utils.go-L28][^pkg-constants-constants.go-L43].
-2. `qcache.Manager.PendingWorkloadsInfo(cq)` returns `ClusterQueue.Snapshot()`. The snapshot copies the active heap, the inadmissible Workloads and the in-flight Workloads under a read lock. Then it sorts the copy without the lock, with the same comparison as the queue (and Admission Fair Sharing when it is on)[^pkg-cache-queue-manager.go-L1197][^pkg-cache-queue-cluster_queue.go-L754][^pkg-cache-queue-pending_workloads.go-L455].
+2. `qcache.Manager.PendingWorkloadsInfo(cq)` returns `ClusterQueue.Snapshot()`. The snapshot copies the active heap, the inadmissible Workloads and the in-flight Workloads under a read lock. Then it sorts the copy without the lock, with the same comparison as the queue (and Admission Fair Sharing when it is on)[^pkg-cache-queue-manager.go-L1198][^pkg-cache-queue-cluster_queue.go-L755][^pkg-cache-queue-pending_workloads.go-L480].
 3. **ClusterQueue endpoint.** If the ClusterQueue is not in the queue manager, the response is NotFound. The handler walks the sorted list to `offset + limit`, counts a position for each LocalQueue (namespace and name), and returns the items from `offset`[^pkg-visibility-storage-pending_workloads_cq.go-L64].
 4. **LocalQueue endpoint.** The handler finds the ClusterQueue of the LocalQueue (NotFound if the LocalQueue is unknown). It keeps only the Workloads with the same namespace and `spec.queueName`, skips `offset` of them and returns up to `limit`. `positionInClusterQueue` is the index in the whole ClusterQueue list[^pkg-visibility-storage-pending_workloads_lq.go-L65].
 5. `newPendingWorkload` builds each item. It copies name, namespace, creation time and owner references, and it resolves the priority with `priority.Priority`[^pkg-visibility-storage-utils.go-L35].
@@ -118,30 +131,30 @@ Both roles aggregate to the `view`, `edit` and `admin` ClusterRoles, and carry t
 
 ## Evolution
 
-- The feature started as alpha under the `QueueVisibility` feature gate ([issue #1102](https://github.com/kubernetes-sigs/kueue/issues/1102) — Add `QueueVisibility` to featureGate).
+- The older `QueueVisibility` feature gate was a different feature. It wrote pending Workloads into the ClusterQueue status (`.status.pendingWorkloadsStatus`) ([issue #1102](https://github.com/kubernetes-sigs/kueue/issues/1102) — Add `QueueVisibility` to featureGate). The Visibility API on this page is the `VisibilityOnDemand` feature (Alpha in 0.6)[^pkg-features-kube_features.go].
 - Position-in-queue report was added ([issue #1657](https://github.com/kubernetes-sigs/kueue/issues/1657)).
 - Integration tests landed ([issue #1377](https://github.com/kubernetes-sigs/kueue/issues/1377)) and HA of the extension apiserver was considered ([issue #1510](https://github.com/kubernetes-sigs/kueue/issues/1510)).
 - Cohort-level visibility was proposed ([issue #2272](https://github.com/kubernetes-sigs/kueue/issues/2272)) but closed as not planned.
-- "Deprecate the `QueueVisibility` feature gate and corresponding API" ([issue #2256](https://github.com/kubernetes-sigs/kueue/issues/2256)) marks the transition from the older aggregated approach to the new server implementation.
-- Cross-namespace / cross-LocalQueue visibility fetches were extended ([issue #10575](https://github.com/kubernetes-sigs/kueue/issues/10575)).
+- "Deprecate the `QueueVisibility` feature gate and corresponding API" ([issue #2256](https://github.com/kubernetes-sigs/kueue/issues/2256)) replaced the ClusterQueue status field with the Visibility API. v0.9 deprecated `QueueVisibility`. v0.14 stopped serving it. v0.15 removed it from the configuration API[^CHANGELOG-CHANGELOG-0.9.md][^CHANGELOG-CHANGELOG-0.14.md][^CHANGELOG-CHANGELOG-0.15.md].
+- A flaky e2e test ([issue #10575](https://github.com/kubernetes-sigs/kueue/issues/10575)) showed that the LocalQueue endpoint did not filter by namespace. PR #10672 added the namespace filter in `pendingWorkloadsInLqREST`[^pr-10672][^pkg-visibility-storage-pending_workloads_lq.go-L65].
 
 ## Caveats
 
 - **Snapshot locking.** Holding the queue lock for long while it serves a large ClusterQueue was a performance concern ([issue #1098](https://github.com/kubernetes-sigs/kueue/issues/1098) — Release the lock as soon as possible when computing the snapshot for CQ visibility). Now `ClusterQueue.Snapshot()` holds the read lock only to copy the entries, and sorts the copy without the lock.
 - **Port collision.** Visibility and pprof endpoints both landed on 8082 originally ([issue #2226](https://github.com/kubernetes-sigs/kueue/issues/2226)). The visibility server keeps 8082.
-- **Staleness.** A deleted Workload could still appear as pending until the next snapshot refresh ([issue #1555](https://github.com/kubernetes-sigs/kueue/issues/1555)). This was in the old, periodic snapshot design. Now each request takes a new snapshot of the queue manager.
+- **Staleness.** A deleted Workload could still appear as pending ([issue #1555](https://github.com/kubernetes-sigs/kueue/issues/1555)). The cause was a bug in the Workload controller: it did not remove a deleted Workload without a quota reservation from the queue manager. PR #1679 fixed it[^pr-1679]. Each request takes a new snapshot of the queue manager[^pkg-cache-queue-manager.go-L1198].
 - **Discovery failures.** "Failed to get resource list for visibility.kueue.x-k8s.io/v1alpha1" ([issue #1519](https://github.com/kubernetes-sigs/kueue/issues/1519)) is the canonical "apiserver can't reach the extension" symptom, usually a Service/Endpoints misconfiguration.
 
 ## Configuration: bind port and address (`--visibility-server-port` removed)
 
 The visibility server's bind port and address are configured through the Kueue Configuration API under `visibilityServer` (`bindPort`, default `8082` from `configapi.DefaultVisibilityBindPort`; `bindAddress`), read in `pkg/visibility/server.go`.
 
-- **`--visibility-server-port` flag removed (action-required).** [PR #11309](https://github.com/kubernetes-sigs/kueue/pull/11309) deletes the deprecated controller-manager flag. Installations that still pass `--visibility-server-port` must drop it and set `visibilityServer.bindPort` in the Configuration instead before upgrading.
+- **`--visibility-server-port` flag removed (action-required).** [PR #11309](https://github.com/kubernetes-sigs/kueue/pull/11309) removed the deprecated controller-manager flag in v0.18[^CHANGELOG-CHANGELOG-0.18.md]. Installations that still pass `--visibility-server-port` must drop it and set `visibilityServer.bindPort` in the Configuration instead before upgrading.
 - **`bindAddress` regression fixed.** During the port-defaulting refactor in #11323 the `o.SecureServing.BindAddress = net.ParseIP(*cfg.VisibilityServer.BindAddress)` assignment was accidentally dropped, so a configured `visibilityServer.bindAddress` (e.g. `127.0.0.1`) was silently ignored and the server kept binding to the default `0.0.0.0`. [PR #11341](https://github.com/kubernetes-sigs/kueue/pull/11341) restores it. Gotcha: the bug only manifested when `visibilityServer.bindPort` was *also* set — with `bindPort` left default, the address was applied correctly.
 
 ## Fixes in v0.20
 
-- **Nil priority panicked the endpoint (pr-14411, v0.20.0; cherry-picks requested for 0.19/0.18).** `newPendingWorkload` (`pkg/visibility/storage/utils.go`) dereferenced `*wlInfo.Obj.Spec.Priority`. `Workload.Spec.Priority` is a `*int32` that is legitimately nil for a Workload created with no global default priority class and no pod priority class — in practice a user-supplied prebuilt Workload ("BYOW"), since Kueue-created Workloads get a priority. The apiserver panic filter turned it into a `500`/`ServiceUnavailable`, so **one such pending Workload broke the CQ and LQ endpoints for every caller** until it was admitted or deleted. Now uses `priority.Priority(wl)`, which resolves nil to `constants.DefaultPriority`, like the rest of the codebase. Rule: never dereference `Spec.Priority` directly[^pr-14411].
+- **Nil priority panicked the endpoint (pr-14411, v0.20.0).** `newPendingWorkload` (`pkg/visibility/storage/utils.go`) dereferenced `*wlInfo.Obj.Spec.Priority`. `Workload.Spec.Priority` is a `*int32` that is legitimately nil for a Workload created with no global default priority class and no pod priority class — in practice a user-supplied prebuilt Workload ("BYOW"), since Kueue-created Workloads get a priority. The apiserver panic filter turned it into a `500`/`ServiceUnavailable`, so **one such pending Workload broke the CQ and LQ endpoints for every caller** until it was admitted or deleted. Now uses `priority.Priority(wl)`, which resolves nil to `constants.DefaultPriority`, like the rest of the codebase. Rule: never dereference `Spec.Priority` directly[^pr-14411].
 - **`positionInLocalQueue` inflated across namespaces (#14431, v0.20.0).** On the ClusterQueue endpoint, two LocalQueues in different namespaces with the same name (for example the auto-created `default` LocalQueue) were counted as one queue, inflating positions. LocalQueue identity must be namespace+name[^CHANGELOG-CHANGELOG-0.20.md].
 
 The cert-manager visibility e2e test no longer deletes the first Job's Workload by hand: since #11596 deleting a Job with orphan propagation releases quota on its own (pr-16342, test-only).
@@ -178,9 +191,15 @@ The cert-manager visibility e2e test no longer deletes the first Job's Workload 
 [^config-components-rbac-pending_workloads_cq_viewer_role.yaml]: [`config/components/rbac/pending_workloads_cq_viewer_role.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/rbac/pending_workloads_cq_viewer_role.yaml)
 [^pkg-visibility-storage-utils.go-L28]: [`pkg/visibility/storage/utils.go#L28`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/utils.go#L28)
 [^pkg-constants-constants.go-L43]: [`pkg/constants/constants.go#L43`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/constants/constants.go#L43)
-[^pkg-cache-queue-manager.go-L1197]: [`pkg/cache/queue/manager.go#L1197`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L1197)
-[^pkg-cache-queue-cluster_queue.go-L754]: [`pkg/cache/queue/cluster_queue.go#L754`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L754)
-[^pkg-cache-queue-pending_workloads.go-L455]: [`pkg/cache/queue/pending_workloads.go#L455`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/pending_workloads.go#L455)
+[^pkg-cache-queue-manager.go-L1198]: [`pkg/cache/queue/manager.go#L1198`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/manager.go#L1198)
+[^pkg-cache-queue-cluster_queue.go-L755]: [`pkg/cache/queue/cluster_queue.go#L755`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L755)
+[^pkg-cache-queue-pending_workloads.go-L480]: [`pkg/cache/queue/pending_workloads.go#L480`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/pending_workloads.go#L480)
+[^pr-1679]: [PR #1679](https://github.com/kubernetes-sigs/kueue/pull/1679)
+[^pr-10672]: [PR #10672](https://github.com/kubernetes-sigs/kueue/pull/10672)
+[^CHANGELOG-CHANGELOG-0.9.md]: [`CHANGELOG/CHANGELOG-0.9.md#L148`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.9.md#L148)
+[^CHANGELOG-CHANGELOG-0.14.md]: [`CHANGELOG/CHANGELOG-0.14.md#L304`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.14.md#L304)
+[^CHANGELOG-CHANGELOG-0.15.md]: [`CHANGELOG/CHANGELOG-0.15.md#L335`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.15.md#L335)
+[^CHANGELOG-CHANGELOG-0.18.md]: [`CHANGELOG/CHANGELOG-0.18.md#L682`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.18.md#L682)
 [^pkg-visibility-storage-pending_workloads_cq.go-L64]: [`pkg/visibility/storage/pending_workloads_cq.go#L64`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/pending_workloads_cq.go#L64)
 [^pkg-visibility-storage-pending_workloads_lq.go-L65]: [`pkg/visibility/storage/pending_workloads_lq.go#L65`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/pending_workloads_lq.go#L65)
 [^pkg-visibility-storage-utils.go-L35]: [`pkg/visibility/storage/utils.go#L35`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/utils.go#L35)
