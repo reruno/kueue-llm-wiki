@@ -59,7 +59,24 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/priority/priority.go
   - id: pr-19177
     resource: https://github.com/kubernetes-sigs/kueue/pull/19177
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
+  - id: pr-20215
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20215
+  - id: issue-13779
+    resource: https://github.com/kubernetes-sigs/kueue/issues/13779
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md#L136
+  - id: pkg-controller-core-workloadpriorityclass_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workloadpriorityclass_controller.go#L98-L133
+  - id: pkg-util-parallelize-parallelize.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/parallelize/parallelize.go#L27-L37
+  - id: pkg-controller-jobframework-defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/defaults.go#L127-L133
+  - id: pkg-controller-jobframework-workload_priority_class_handler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/workload_priority_class_handler.go#L61-L95
+  - id: pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L346
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:05:39Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Workload priority
@@ -115,7 +132,7 @@ One case in the original report was already covered: #13780's `!HasNoPriority(wl
 
 `WorkloadPriorityClassReconciler.Reconcile` listed every Workload referencing the changed class and wrote them in a plain `for` loop — one `client.Update` at a time, never reading `ctx`, and accumulating one error per failure via `errors.Join`. Since `WorkloadPriorityClassDefaulting` became beta-default in v0.20, a **single** class (the default one) can cover every Workload in the cluster that does not set its own, so the set one reconcile walks is no longer bounded by opt-in.
 
-[PR #14737](https://github.com/kubernetes-sigs/kueue/pull/14737) (fixes [issue #13982](https://github.com/kubernetes-sigs/kueue/issues/13982)) switches the sweep to `pkg/util/parallelize.Until` — the same helper the LeaderWorkerSet reconciler, the Pod controller, the elastic-job ungater and the TAS topology ungater already use. It bounds concurrency to **at most 8 workers**, checks `ctx.Done()` before each item so a cancelled reconcile stops promptly, and returns a **single** error rather than one per item. Backported to **release-0.19** ([PR #14945](https://github.com/kubernetes-sigs/kueue/pull/14945)) and **release-0.18** ([PR #14944](https://github.com/kubernetes-sigs/kueue/pull/14944)), both merged 2026-08-31.
+[PR #14737](https://github.com/kubernetes-sigs/kueue/pull/14737) (fixes [issue #13982](https://github.com/kubernetes-sigs/kueue/issues/13982)) switches the sweep to `pkg/util/parallelize.Until` — the same helper the LeaderWorkerSet reconciler, the Pod controller, the elastic-job ungater and the TAS topology ungater already use. It bounds concurrency and stops a cancelled reconcile promptly. On main, the limit is 32 workers when the `HighMaxParallelismWithinReconcile` gate (Beta, on by default since v0.20) is on, and 8 workers when it is off. On main, the sweep keeps one error for each failed `Update`, ignores NotFound, and returns them together with `errors.Join`[^pkg-controller-core-workloadpriorityclass_controller.go][^pkg-util-parallelize-parallelize.go]. Backported to **release-0.19** ([PR #14945](https://github.com/kubernetes-sigs/kueue/pull/14945)) and **release-0.18** ([PR #14944](https://github.com/kubernetes-sigs/kueue/pull/14944)), both merged 2026-08-31.
 
 The shape before the fix also explains the failure signature: the `List` is unpaginated (one reconcile holds the whole membership in memory), and because `ctx` was never read, cancelling the manager mid-sweep let the loop run to the end — every remaining `Update` failed locally and was appended, so the returned `errors.Join` carried one entry per un-swept Workload[^issue-13982].
 
@@ -127,7 +144,7 @@ The shape before the fix also explains the failure signature: the `List` is unpa
 
 The same sweep is a [multikueue](multikueue.md) hazard. The manager cluster resolves `priorityClassRef` locally and copies both the ref and the resolved `spec.priority` to the worker, tagging the remote Workload with `kueue.x-k8s.io/multikueue-origin` — so the **manager owns that priority**. If the worker cluster defines a `WorkloadPriorityClass` with the *same name but a different value* (e.g. `high = 100` on the manager, `high = 999` on the worker) and that class is created, recreated or modified, the worker's sweep rewrites the remote Workload's priority to its own value, because it does not distinguish locally owned Workloads from remote ones. **Correction (2026-10-21)**: this was described as an open bug with a fix in review. [PR #14963](https://github.com/kubernetes-sigs/kueue/pull/14963) merged and shipped in **v0.20.0**: the WorkloadPriorityClass controller now skips MultiKueue remote Workloads during priority synchronization[^CHANGELOG-CHANGELOG-0.20.md].
 
-Known related bug, still open: restarting the controller can overwrite `.spec.priority` with the WorkloadPriorityClass's priority ([issue #14698](https://github.com/kubernetes-sigs/kueue/issues/14698)).
+Known related report: restarting the controller can overwrite `.spec.priority` with the WorkloadPriorityClass's priority ([issue #14698](https://github.com/kubernetes-sigs/kueue/issues/14698)). [PR #14699](https://github.com/kubernetes-sigs/kueue/pull/14699) proposes a fix. On main, the controller also rewrites a direct edit of `spec.priority` to the class value when `WorkloadPriorityClassWatchesWorkloads` is on (see below).
 
 ## `WorkloadPriorityClassDefaulting` is Beta (v0.20)
 
@@ -143,19 +160,19 @@ Warning  WorkloadPriorityClassNotFound  WorkloadPriorityClass "low" not found
 
 - `ExtractPriority` records the event (reason `WorkloadPriorityClassNotFound`) at the point where the label-driven lookup returns NotFound. The error is still returned, so the reconcile still fails and no Workload is created. One call site covers Workload creation, Workload update and a changed priority label. A Forbidden on the same lookup does **not** emit this event. A missing `scheduling.k8s.io` PriorityClass emits a different Warning event, `PriorityClassNotFound`[^pr-13775][^pkg-controller-jobframework-reconciler.go].
 - Paths that never resolve the label emit nothing: a prebuilt Workload; a StatefulSet whose Workload already exists (#13827, where a label change is ignored); a Workload whose priority came from a Pod `PriorityClass` (deliberate, #13781); and a Workload that reserved quota without a `priorityClassRef`.
-- LeaderWorkerSet resolves the class per component, so it emits one event per component (folded into one event with a count) until #13820 lands.
-- **Recovery is the reconcile retry.** The controller watches the job and its Workload, not `WorkloadPriorityClass`. Creating the missing class later does not enqueue the job; it is picked up at the next backoff step (#13779 tracks adding a watch).
+- LeaderWorkerSet resolves the class one time for each component Workload that it creates, so it emits one event for each component (folded into one event with a count). The update path resolves the class one time for all components[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go][^pkg-controller-jobframework-reconciler.go].
+- **Recovery.** With `JobsWatchWorkloadPriorityClasses` (Beta, on by default), the job controllers watch WorkloadPriorityClass objects. When the missing class is created, Kueue reconciles the jobs that name it again. With the gate off, the job waits for the next backoff step. Before PR #20215 (fixes [issue #13779](https://github.com/kubernetes-sigs/kueue/issues/13779)), the backoff step was the only recovery[^pkg-controller-jobframework-workload_priority_class_handler.go][^issue-13779].
 - The lookup reads through the informer cache. A job created immediately after its class can briefly see NotFound and emit a spurious warning before the retry succeeds. Maintainers accepted this rather than adding a live API read[^pr-13775].
 
 ## Defaulting respects the namespace selector
 
-With `WorkloadPriorityClassDefaulting` (on by default since v0.20), the defaulting webhook adds `kueue.x-k8s.io/priority-class: default` when a WorkloadPriorityClass named `default` exists. It used to do so even in namespaces excluded by `managedJobsNamespaceSelector`, although `ManagedJobsNamespaceSelectorAlwaysRespected` has been GA since 0.19 and the LocalQueue path was already fixed (pr-13375). Unlike the LocalQueue case this did not hang workloads (the label suspends nothing), but Kueue mutated objects in namespaces it was told to ignore, and the label would take effect if the namespace was later opted in[^pr-15851] (backports [PR #15998](https://github.com/kubernetes-sigs/kueue/pull/15998), [PR #15999](https://github.com/kubernetes-sigs/kueue/pull/15999)).
+With `WorkloadPriorityClassDefaulting` (on by default since v0.20), the defaulting webhook adds `kueue.x-k8s.io/priority-class: default` when a WorkloadPriorityClass named `default` exists. It used to do so even in namespaces excluded by `managedJobsNamespaceSelector`, although `ManagedJobsNamespaceSelectorAlwaysRespected` was GA since 0.19 (v0.21 removed the gate[^CHANGELOG-CHANGELOG-0.21.md]) and the LocalQueue path was already fixed (pr-13375). Unlike the LocalQueue case this did not hang workloads (the label suspends nothing), but Kueue mutated objects in namespaces it was told to ignore, and the label would take effect if the namespace was later opted in[^pr-15851] (backports [PR #15998](https://github.com/kubernetes-sigs/kueue/pull/15998), [PR #15999](https://github.com/kubernetes-sigs/kueue/pull/15999)).
 
 `ApplyDefaultWorkloadPriorityClass` now checks the object's namespace against the selector before setting the label:
 
 - The namespace check runs after the existing eligibility checks, so objects that would return early cost no extra Namespace `Get`; with no selector configured no Namespace read happens.
 - Every Job webhook passes the configured selector; the Pod webhook passes `nil` because it enforced the selector earlier.
-- A Namespace read error is returned from the admission webhook (as `ApplyDefaultLocalQueue` does). `DefaultWorkloadPriorityClassExist` still logs at V(2) and continues if the default class is missing; the read of the default class happens before the Namespace read, so tests use a separate sentinel error per lookup[^pr-15997] (release-0.18 backport [PR #16422](https://github.com/kubernetes-sigs/kueue/pull/16422), test-only).
+- A Namespace read error is returned from the admission webhook (as `ApplyDefaultLocalQueue` does). If the default class is missing, `DefaultWorkloadPriorityClassExist` returns `false` without an error, and the webhook sets no label[^pkg-controller-jobframework-defaults.go]; the read of the default class happens before the Namespace read, so tests use a separate sentinel error per lookup[^pr-15997] (release-0.18 backport [PR #16422](https://github.com/kubernetes-sigs/kueue/pull/16422), test-only).
 
 ## Default WorkloadPriorityClass is skipped on updates to running serving workloads
 
@@ -198,9 +215,9 @@ A change of the boost re-evaluates pending Workloads, also for Workloads without
 
 The Deployment webhook no longer rejects adding `kueue.x-k8s.io/priority-class` to a Deployment with ready replicas (it used to say "WorkloadPriorityClass cannot be added to a non-suspended workload"); only removing the label is rejected. Every Pod has its own Workload from the template labels, so the label change causes a normal rolling update: new Pods are admitted with the priority, running Pods keep theirs. Shared validation for Jobs, StatefulSets and LeaderWorkerSets is unchanged[^pr-18287].
 
-## Jobs are reconciled when their WorkloadPriorityClass is created (`JobsWatchWorkloadPriorityClasses`, Beta, on; pr-20215 picks pr-20561 / pr-20564)
+## Jobs are reconciled when their WorkloadPriorityClass is created (`JobsWatchWorkloadPriorityClasses`, Beta, on)
 
-A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`) before that class exists. Then the construction of the Workload fails, and Kueue retries it with backoff. Thus, the job waited up to about 17 minutes after the class appeared. The `JobsWatchWorkloadPriorityClasses` gate is Beta and enabled by default. On main, the gate is listed under version 0.22. With the gate, the job controllers watch WorkloadPriorityClass objects. When a class is **created**, they reconcile again the jobs that name it. The change covers the integrations that use the job framework, including LeaderWorkerSet and StatefulSet. The picks add integration tests for them. The change to the DisaggregatedSet reconciler is on main only. DisaggregatedSet is not in release-0.20, so pr-20564 dropped that part and its test[^pr-20561][^pr-20564].
+A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`) before that class exists. Then the construction of the Workload fails, and Kueue retries it with backoff. Thus, the job waited up to about 17 minutes after the class appeared. The `JobsWatchWorkloadPriorityClasses` gate is Beta and enabled by default. On main, the gate is listed under version 0.22. With the gate, the job controllers watch WorkloadPriorityClass objects. When a class is **created**, they reconcile again the jobs that name it. The handler ignores update and delete events of the class. The change covers the integrations that use the job framework, including LeaderWorkerSet and StatefulSet. On main, PR #20215 added the watch[^pr-20215][^pkg-controller-jobframework-workload_priority_class_handler.go]. PR #20561 (release-0.21) and PR #20564 (release-0.20) are its backports[^pr-20561][^pr-20564].
 
 ## Related pages
 
@@ -235,3 +252,11 @@ A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`)
 [^pr-20564]: [PR #20564](https://github.com/kubernetes-sigs/kueue/pull/20564)
 [^pkg-util-priority-priority.go]: [`pkg/util/priority/priority.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/priority/priority.go)
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
+[^pr-20215]: [PR #20215](https://github.com/kubernetes-sigs/kueue/pull/20215)
+[^issue-13779]: [issue #13779](https://github.com/kubernetes-sigs/kueue/issues/13779)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md#L136)
+[^pkg-controller-core-workloadpriorityclass_controller.go]: [`pkg/controller/core/workloadpriorityclass_controller.go#L98-L133`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workloadpriorityclass_controller.go#L98-L133)
+[^pkg-util-parallelize-parallelize.go]: [`pkg/util/parallelize/parallelize.go#L27-L37`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/parallelize/parallelize.go#L27-L37)
+[^pkg-controller-jobframework-defaults.go]: [`pkg/controller/jobframework/defaults.go#L127-L133`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/defaults.go#L127-L133)
+[^pkg-controller-jobframework-workload_priority_class_handler.go]: [`pkg/controller/jobframework/workload_priority_class_handler.go#L61-L95`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/workload_priority_class_handler.go#L61-L95)
+[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L346`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L346)

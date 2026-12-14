@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of workload-priority against kueue@0d9e89905
+
+Audit of workload-priority.md against kueue@0d9e89905: 42 claims checked, 7 fixed.
+
+- WorkloadPriorityClass sweep: the worker limit is 32 with `HighMaxParallelismWithinReconcile` (Beta, on), not 8. The sweep returns one joined error for each failed `Update`, not a single error.
+- Default class missing: `DefaultWorkloadPriorityClassExist` returns `false` and the webhook sets no label. The V(2) log line is not in the code.
+- Missing-class recovery: jobs are reconciled again when the class is created (`JobsWatchWorkloadPriorityClasses`, Beta, on; PR #20215 fixed issue #13779).
+- LeaderWorkerSet events: removed "until #13820 lands". The create path resolves the class for each component, and the update path one time for all.
+- `ManagedJobsNamespaceSelectorAlwaysRespected`: noted that v0.21 removed the gate.
+- Issue #14698: removed the "still open" state. PR #14699 proposes a fix.
+- `JobsWatchWorkloadPriorityClasses` section: removed the cherry-pick state from the heading and the text. Named PR #20215 as the main change and #20561/#20564 as backports.
+
 ### Audit of gang-scheduling against kueue@0d9e89905
 
 Audit of gang-scheduling.md against kueue@0d9e89905: 34 claims checked, 8 fixed.
