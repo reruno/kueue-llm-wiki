@@ -4,6 +4,19 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of preemption against kueue@a3b839e52
+
+Audit of preemption against kueue@a3b839e52: 71 claims checked, 8 fixed.
+
+- [preemption](preemption.md): the `PartialPreemption` shrink floor is `partialPreemption.minRetainedCount`, not `minCount` (errata `2026-12-11-preemption-partial-shrink-floor`).
+- [preemption](preemption.md): issue #10131 is history. PR #19658 breaks a highest-DRS tie between ClusterQueues and Cohorts by the candidates ordering (errata `2026-12-12-preemption-fair-sharing-cohort-tie-fixed`).
+- [preemption](preemption.md): `PrioritySortingWithinCohort` orders the classical scheduling heads by priority. It does not control a preemption path. Issue #2821 is history.
+- [preemption](preemption.md): the flow diagram showed `NoCandidates` as mode `NoFit`. The code maps it to `noPreemptionCandidates` with assignment mode `Preempt`.
+- [preemption](preemption.md): the WAS planner does not call `GetTargetsWithStrategy`. It gives each strategy to its Pod simulator.
+- [preemption](preemption.md): the AFS merge of the uncached iterator takes the head that comes first in `CandidatesOrdering`. The ClusterQueue name only breaks ties.
+- [preemption](preemption.md): the second fair-sharing strategy can select a ClusterQueue again in the `PartialPreemption` shrink pass.
+- [preemption](preemption.md): removed PR and cherry-pick states. PR #10211 was closed without a merge. Backports pr-17798, pr-17851, pr-17835 and pr-17839 shipped in v0.20.4 / v0.19.11.
+
 ### Audit of concurrent-admission against kueue@a3b839e52
 
 Audit of concurrent-admission against kueue@a3b839e52: 62 claims checked, 5 fixed.
