@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of manage-jobs-selectively against kueue@0d9e89905
+
+Audit of manage-jobs-selectively.md against kueue@0d9e89905: 34 claims checked, 3 fixed.
+
+- Wrong: the inadmissible-Workload requeue worker matches the Namespace against the ClusterQueue `spec.namespaceSelector`, not against `managedJobsNamespaceSelector`. The section now says so.
+- Stale: the 1s batch period of the requeue worker is only the default. The `ConfigurableInadmissibleWorkloadRequeuer` gate (Beta, on since v0.21) makes it configurable.
+- Missing gate: the priority class default in the webhook needs the `WorkloadPriorityClassDefaulting` gate (Beta, on since v0.20). The table row now names it.
+
 ### Audit of workload-resource-adjustment against kueue@0d9e89905
 
 Audit of workload-resource-adjustment.md against kueue@0d9e89905: 46 claims checked, 5 fixed.

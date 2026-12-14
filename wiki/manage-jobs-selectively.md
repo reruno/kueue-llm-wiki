@@ -42,7 +42,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19270
   - id: pr-19306
     resource: https://github.com/kubernetes-sigs/kueue/pull/19306
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:40:00Z" }
+  - id: pkg-cache-queue-inadmissible_workloads.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go
+  - id: pkg-cache-queue-cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:40:25Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Managing Jobs Selectively
@@ -88,7 +93,7 @@ A nil selector matches all namespaces (`namespaceMatchesSelector`).[^pkg-control
 | Job reconciler | `shouldIgnoreJobWithoutQueueName`, same file | With `manageJobsWithoutQueueName: true`, checks the selector again for a job without a `queue-name`. |
 | Suspend default (webhooks) | [`ApplyDefaultForSuspend`, `pkg/controller/jobframework/defaults.go:38`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L38) | Does not suspend a job in a namespace that does not match, so the job runs without Kueue (pr-19270, v0.21). Before, the webhook suspended it and nothing unsuspended it. |
 | `managedBy` default (webhooks) | [`ApplyDefaultForManagedBy`, `pkg/controller/jobframework/defaults.go:156`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/defaults.go#L156) | Does not set `spec.managedBy: kueue.x-k8s.io/multikueue` for a job in a namespace that does not match (pr-19306, v0.21). |
-| LocalQueue and priority defaults | `ApplyDefaultLocalQueue`, `ApplyDefaultWorkloadPriorityClass`, same file | Do not add the default `queue-name` or priority class in a namespace that does not match (pr-13375). |
+| LocalQueue and priority defaults | `ApplyDefaultLocalQueue`, `ApplyDefaultWorkloadPriorityClass`, same file | Do not add the default `queue-name` or priority class in a namespace that does not match (pr-13375). The priority class default applies only when the [`WorkloadPriorityClassDefaulting`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1440) gate is on (Alpha in v0.18, Beta and on by default since v0.20). |
 | Suspend decision | [`WorkloadShouldBeSuspended`, `pkg/controller/jobframework/utils.go:128`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L128) | Returns `true` for any job with a `queue-name` (and no managed ancestor). It checks the selector only for jobs without a `queue-name`. The StatefulSet, Deployment, LeaderWorkerSet and DisaggregatedSet webhooks and reconcilers call it directly, so for them a queued object outside the selector is still handled (pr-19270 keeps this on purpose). |
 
 [^pr-19270][^pr-19306]
@@ -151,7 +156,7 @@ The gate was GA and `LockToDefault` since v0.19 (#13021), and that PR already re
 
 ## Inadmissible-Workload requeue retries Namespace lookup failures (pr-18592)
 
-The worker that re-queues inadmissible Workloads reads each Workload's Namespace to evaluate the selector. A lookup failure (including `NotFound`, which with informer-backed reads can be a transient cache miss) used to be skipped silently, consuming the notification and leaving an otherwise eligible Workload pending until another event. Now failures are retried while the worker context is live, with a per-request exponential delay from 5s capped at 2 minutes (state forgotten after a successful pass); the 1s notification batching is unchanged. Workload backoff is checked before the Namespace fetch, and eligible Workloads in other ClusterQueues or Cohort children still progress when one lookup fails[^pr-18592].
+This section is about the ClusterQueue `spec.namespaceSelector`, not about `managedJobsNamespaceSelector`. The worker that re-queues inadmissible Workloads reads the Namespace of each Workload. It moves a Workload back to the active heap only if the Namespace labels match the `spec.namespaceSelector` of its ClusterQueue.[^pkg-cache-queue-inadmissible_workloads.go][^pkg-cache-queue-cluster_queue.go] A lookup failure (including `NotFound`, which with informer-backed reads can be a transient cache miss) used to be skipped silently, consuming the notification and leaving an otherwise eligible Workload pending until another event. Now failures are retried while the worker context is live, with a per-request exponential delay from 5s capped at 2 minutes (state forgotten after a successful pass); the notification batch period is unchanged (default 1s; configurable when the `ConfigurableInadmissibleWorkloadRequeuer` gate is on, Beta and on by default since v0.21). Workload backoff is checked before the Namespace fetch, and eligible Workloads in other ClusterQueues or Cohort children still progress when one lookup fails[^pr-18592].
 
 ## Related pages
 
@@ -180,3 +185,5 @@ The worker that re-queues inadmissible Workloads reads each Workload's Namespace
 [^pkg-controller-jobframework-utils.go]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L157)
 [^pr-19270]: [PR #19270](https://github.com/kubernetes-sigs/kueue/pull/19270)
 [^pr-19306]: [PR #19306](https://github.com/kubernetes-sigs/kueue/pull/19306)
+[^pkg-cache-queue-inadmissible_workloads.go]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go#L183-L223)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L338-L342)
