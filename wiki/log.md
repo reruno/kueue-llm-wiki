@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of preemption-cost against kueue@0d9e89905
+
+Audit of preemption-cost.md against kueue@0d9e89905: 42 claims checked, 5 fixed.
+
+- Re-evaluation: `podPriorityBoostChanged` detects a boost change only for Workloads with a Pod PriorityClass. For other Workloads, `workload.PriorityChanged` compares the effective priorities.
+- Re-evaluation: the delay applies only to the requeue of inadmissible Workloads after a change on an admitted Workload. It is the requeuer batch period (default one second, `ConfigurableInadmissibleWorkloadRequeuer`). A pending Workload is updated in its queue at once.
+- Derived Workloads: the copy of the boost to an elastic replacement slice is KEP design. The code builds the new slice from the Job and does not copy the boost.
+- PR #19177: "main, milestone v0.21" changed to "released in v0.21.0" (CHANGELOG-0.21).
+- `negativeBoost` validation: replaced the branch names with the releases v0.20.10 and v0.21.1.
+
 ### Audit of pod-group against kueue@0d9e89905
 
 Audit of pod-group.md against kueue@0d9e89905: 84 claims checked, 4 fixed.

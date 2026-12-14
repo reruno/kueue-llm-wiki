@@ -34,7 +34,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21035
   - id: pr-21062
     resource: https://github.com/kubernetes-sigs/kueue/pull/21062
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pkg-workload-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L1783-L1800
+  - id: pkg-cache-queue-inadmissible_workloads.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go#L302-L333
+  - id: pkg-controller-jobframework-reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L2420-L2447
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:22:21Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Preemption Cost (Priority Boost)
@@ -64,7 +71,7 @@ spec:
 
 `Workload.spec.priorityBoost` is an optional `*int32` ([`workload_types.go:66`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L66))[^apis-kueue-v1beta2-workload_types.go]. An external controller or an admin sets it on the Workload, not on the Job. A Job has no field, label or annotation that sets the boost.
 
-**Change in v0.21 (pr-19177, ACTION REQUIRED).** From v0.17 to v0.20, the boost was the `kueue.x-k8s.io/priority-boost` annotation on the Workload. Since pr-19177 (main, milestone v0.21), Kueue reads only the field and ignores the annotation. A boost that is set only in the annotation stops after the upgrade. Update each controller or script that sets the annotation, and upgrade kueue-priority-booster together with Kueue. With MultiKueue, set the boost on the Workload in the manager cluster[^pr-19177].
+**Change in v0.21 (pr-19177, ACTION REQUIRED).** From v0.17 to v0.20, the boost was the `kueue.x-k8s.io/priority-boost` annotation on the Workload. Since pr-19177 (released in v0.21.0), Kueue reads only the field and ignores the annotation. A boost that is set only in the annotation stops after the upgrade. Update each controller or script that sets the annotation, and upgrade kueue-priority-booster together with Kueue. With MultiKueue, set the boost on the Workload in the manager cluster[^pr-19177].
 
 ## Effective priority
 
@@ -96,13 +103,17 @@ The API server rejects a value that is not a 32-bit integer. There is no other m
 
 ## Re-evaluation after a boost change
 
-A boost change on a pending Workload makes Kueue evaluate that Workload again. A boost change on an admitted Workload makes Kueue evaluate again the inadmissible Workloads of its ClusterQueue, or of the whole Cohort tree. Kueue delays each evaluation by one second and merges the notifications of that second[^keps-7990-priority-boost-README.md]. The workload controller detects the change with `podPriorityBoostChanged` ([`workload_controller.go:1927`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1927))[^pkg-controller-core-workload_controller.go].
+A boost change on a pending Workload makes Kueue evaluate that Workload again. The workload controller updates the Workload in its queue at once (`handlePendingWorkload`)[^pkg-controller-core-workload_controller.go].
+
+A boost change on an admitted Workload makes Kueue evaluate again the inadmissible Workloads of its ClusterQueue, or of the whole Cohort tree. Kueue delays each of these evaluations by the batch period of the inadmissible Workload requeuer and merges the notifications of that period. The default batch period is one second. With the `ConfigurableInadmissibleWorkloadRequeuer` gate (Beta, on, since 0.21), `inadmissibleWorkloadRequeuer.batchPeriod` changes it[^keps-7990-priority-boost-README.md][^pkg-cache-queue-inadmissible_workloads.go].
+
+The workload controller detects the change in `shouldRequeueInadmissibleWorkloads`. For a Workload with a Pod PriorityClass, it uses `podPriorityBoostChanged` ([`workload_controller.go:1927`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1927))[^pkg-controller-core-workload_controller.go]. For other Workloads, it uses `workload.PriorityChanged`, which compares the effective priorities ([`workload.go:1783`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L1783))[^pkg-workload-workload.go].
 
 ## Derived Workloads
 
 | Derived Workload | Boost at creation | Later change on the original |
 |---|---|---|
-| Replacement slice of an elastic job | Copied from the replaced slice. | Does not apply. |
+| Replacement slice of an elastic job | KEP design, not confirmed in the code: the KEP says that Kueue copies it from the replaced slice. The code builds the new slice from the Job and does not copy `spec.priorityBoost`.[^pkg-controller-jobframework-reconciler.go] | Does not apply. |
 | Variant under Concurrent Admission | Copied from the Parent Workload. | Not copied. |
 | Remote copy under MultiKueue | Copied from the manager Workload. | The manager updates the remote copy in place. |
 
@@ -130,7 +141,7 @@ Two Workloads can preempt each other repeatedly: A preempts B, B gets a higher b
 
 ## `kueue-priority-booster`: `timeSharing.negativeBoost` must be >= 0 (pr-20582; picks pr-20651 / pr-20653; issue-20573)
 
-`timeSharing.negativeBoost` is the size of the priority decrease that the booster applies to admitted Workloads after each time-sharing interval. Before, the booster accepted a negative value and then **raised** `spec.priorityBoost`. Now the configuration loader rejects a negative value. `Parse` returns the exported `ErrInvalidNegativeBoost`, and the message includes the value. The booster then does not start. Zero and positive values do not change. The release note is ACTION REQUIRED: before you upgrade on release-0.20, release-0.21 or main, replace a configured `-100000` with `100000`. The `PriorityBoost` gate stays Alpha[^pr-20582][^pr-20651][^pr-20653][^issue-20573].
+`timeSharing.negativeBoost` is the size of the priority decrease that the booster applies to admitted Workloads after each time-sharing interval. Before, the booster accepted a negative value and then **raised** `spec.priorityBoost`. Now the configuration loader rejects a negative value. `Parse` returns the exported `ErrInvalidNegativeBoost`, and the message includes the value. The booster then does not start. Zero and positive values do not change. The change is in v0.20.10 and v0.21.1. The release note is ACTION REQUIRED: before you upgrade to one of these releases or a later one, replace a configured `-100000` with `100000`. The `PriorityBoost` gate stays Alpha[^pr-20582][^pr-20651][^pr-20653][^issue-20573].
 
 ## Related pages
 
@@ -157,3 +168,6 @@ Two Workloads can preempt each other repeatedly: A preempts B, B gets a higher b
 [^cmd-experimental-kueue-priority-booster-pkg-controller-controller.go-a3b8]: [`cmd/experimental/kueue-priority-booster/pkg/controller/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/experimental/kueue-priority-booster/pkg/controller/controller.go#L130-L165)
 [^pr-21035]: [PR #21035](https://github.com/kubernetes-sigs/kueue/pull/21035)
 [^pr-21062]: [PR #21062](https://github.com/kubernetes-sigs/kueue/pull/21062)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go#L1783-L1800`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L1783-L1800)
+[^pkg-cache-queue-inadmissible_workloads.go]: [`pkg/cache/queue/inadmissible_workloads.go#L302-L333`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go#L302-L333)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go#L2420-L2447`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L2420-L2447)
