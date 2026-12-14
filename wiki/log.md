@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-rayjob against kueue@0d9e89905
+
+Audit of integration-rayjob.md against kueue@0d9e89905: 48 claims checked, 5 fixed.
+
+- `ValidateRayAndSparkJobUpdates`: changed "Beta and enabled by default" to GA and locked to `true` since 0.21. The Beta stage is now history.
+- Partial scale-up: `MinCount` is `effectiveWorkerCount` of each group, and `minReplicas` is not necessary. The old `minReplicas` text is now history of PR #14909.
+- `RestorePodSetsInfo`: the skip log is at V(1), not V(2).
+- Elastic topology check: the shared helper is `raycluster.ValidateElasticJobTopologyRequest`, which calls `jobframeworktas.ValidateElasticJobTopologyRequest`. There is no `jobframework.ValidateElasticJobTopologyRequest`.
+- MultiKueue section: RayService also registers a MultiKueue adapter from the shared `ray.NewMKAdapter`, not only RayJob and RayCluster.
+
 ### Audit of experimental-tools against kueue@0d9e89905
 
 Audit of experimental-tools against kueue@0d9e89905: 48 claims checked, 3 fixed.
