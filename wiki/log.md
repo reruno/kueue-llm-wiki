@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of review-practices against kueue@0d9e89905
+
+Audit of review-practices.md against kueue@0d9e89905: 28 claims checked, 2 fixed.
+
+- `cmd/experimental/skills/OWNERS`: the text implied extra reviewers only. The file gives approval to `agent-approvers` and review to `agent-reviewers`.
+- `hack/make/verify.mk` footnote: the line anchors were stale. They now point to `_ci_lint_recipe`, `_lint_api_recipe` and the `ci-lint` and `lint-api` targets at the audited commit.
+
 ### Audit of integration-rayjob against kueue@0d9e89905
 
 Audit of integration-rayjob.md against kueue@0d9e89905: 48 claims checked, 5 fixed.

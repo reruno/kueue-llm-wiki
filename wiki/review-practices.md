@@ -5,17 +5,17 @@ description: The review process of the Kueue project and the review rules that c
 tags: [reviewers-and-code-quality]
 sources:
   - id: OWNERS
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/OWNERS
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS
   - id: OWNERS_ALIASES
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/OWNERS_ALIASES
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS_ALIASES
   - id: AGENTS.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/AGENTS.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/AGENTS.md
   - id: cmd-experimental-skills-OWNERS
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/experimental/skills/OWNERS
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/OWNERS
   - id: .golangci-kal.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/.golangci-kal.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/.golangci-kal.yaml
   - id: hack-make-verify.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk
   - id: pr-4444
     resource: https://github.com/kubernetes-sigs/kueue/pull/4444
   - id: pr-7392
@@ -122,8 +122,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18712
   - id: pr-18799
     resource: https://github.com/kubernetes-sigs/kueue/pull/18799
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:11:00Z" }
-x-code-commit: "68f405c260572a8b28ed433bc545282287fe7688"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:06:28Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Review Practices in Kueue
@@ -160,7 +160,7 @@ The project prefers narrow aliases to larger global lists. Examples are the appr
 
 `jobframework-implementation-approvers` owns `pkg/controller/jobframework`, but not `interface.go` and `multikueue.go`. The top-level approvers keep these two files, because external repositories build integrations on those interfaces. The interfaces need almost the same stability as an API[^pr-18284].
 
-Some directories have their own `OWNERS` file with extra reviewers only. Approval for them still comes from the root aliases. Examples are `cmd/kueueviz/` and `test/e2e/kueueviz/`[^pr-17791]. `cmd/experimental/skills/` has its own `OWNERS` file too[^cmd-experimental-skills-OWNERS].
+Some directories have their own `OWNERS` file with extra reviewers only. Approval for them still comes from the root aliases. Examples are `cmd/kueueviz/` and `test/e2e/kueueviz/`[^pr-17791]. `cmd/experimental/skills/` has its own `OWNERS` file too. That file is different: it gives approval to `agent-approvers`, and review to `agent-reviewers`[^cmd-experimental-skills-OWNERS].
 
 ### Become a reviewer
 
@@ -344,12 +344,12 @@ Other skill fixes: the flake-debugger skill got a correct `gh issue` command[^pr
 - [Release Process](release-process.md)
 - [Security Best Practices](security-best-practices.md)
 
-[^OWNERS]: [`OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/OWNERS)
-[^OWNERS_ALIASES]: [`OWNERS_ALIASES`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/OWNERS_ALIASES)
-[^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/AGENTS.md)
-[^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/experimental/skills/OWNERS)
-[^.golangci-kal.yaml]: [`.golangci-kal.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/.golangci-kal.yaml)
-[^hack-make-verify.mk]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/verify.mk#L218-L222), targets `ci-lint` and `lint-api` ([L473-L485](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/verify.mk#L473-L485))
+[^OWNERS]: [`OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS)
+[^OWNERS_ALIASES]: [`OWNERS_ALIASES`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS_ALIASES)
+[^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/AGENTS.md)
+[^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/OWNERS)
+[^.golangci-kal.yaml]: [`.golangci-kal.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/.golangci-kal.yaml)
+[^hack-make-verify.mk]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk#L198-L223), recipes `_ci_lint_recipe` (uses `.golangci.yaml`) and `_lint_api_recipe` (uses `.golangci-kal.yaml`); targets `ci-lint` and `lint-api` ([L484-L495](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk#L484-L495))
 [^pr-4444]: [PR #4444](https://github.com/kubernetes-sigs/kueue/pull/4444)
 [^pr-7392]: [PR #7392](https://github.com/kubernetes-sigs/kueue/pull/7392)
 [^pr-8082]: [PR #8082](https://github.com/kubernetes-sigs/kueue/pull/8082)
