@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-plain-pod against kueue@0d9e89905
+
+Audit of integration-plain-pod.md against kueue@0d9e89905: 52 claims checked, 7 fixed.
+
+- Implicit enabling: the DisaggregatedSet integration (gate `DisaggregatedSetIntegration`, Alpha) also enables the Pod integration and sets `kueue.x-k8s.io/pod-suspending-parent`. Added to the code map and to webhook step 1.
+- Known-owner Pods: the webhook skips a Pod only when an ancestor is a job that Kueue manages (`FindAncestorJobManagedByKueue`), not any object of an enabled integration.
+- "When to disable": issue #2481 is a request, not a control. A Pod owned by a disabled integration is managed as a plain Pod.
+- MultiKueue status reset: removed the cherry-pick state. PR #17420 shipped in v0.21.0, backport PR #17738 in v0.20.4.
+- `PodIntegrationCountSucceededPodsAsReady`: marked that the v0.19 and v0.18 backports are Alpha, off by default.
+- `DeploymentJobUIDLabel`: marked that the v0.19 and v0.18 backports are Alpha, off by default. Fixed "previously registered a noop reconciler": the Deployment integration still uses `NewNoopReconcilerFactory`.
+- `FailureRecoveryPolicy`: added the stage (Alpha, off by default).
+
 ### Audit of admission-fair-sharing against kueue@0d9e89905
 
 Audit of admission-fair-sharing.md against kueue@0d9e89905: 46 claims checked, 3 fixed.
