@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of admission-gated-by-annotation against kueue@0d9e89905
+
+Audit of admission-gated-by-annotation.md against kueue@0d9e89905: 32 claims checked, 1 fixed.
+
+- Stale: the reason `PendingEvaluation` after the gate clears needs the `UnadmittedWorkloadsObservability` gate (Beta, on since v0.20). Without it, the reason is `Pending`.
+- Moved all code links to commit `0d9e89905`. Updated the line anchors of `PropagateAdmissionGatedByAnnotation` and `UpdateAdmissionGatedBy`.
+
 ### Audit of deployment against kueue@0d9e89905
 
 Audit of deployment.md against kueue@0d9e89905: 58 claims checked, 0 fixed.
