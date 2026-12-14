@@ -33,7 +33,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go
   - id: go.mod
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
+  - id: pr-19138
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19138
+  - id: pkg-controller-jobs-jobset-jobset_controller.go-0d9e899
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/jobset/jobset_controller.go#L158-L166
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:21:57Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Integration: JobSet
@@ -82,7 +87,7 @@ JobSets are a natural consumer of [topology-aware-scheduling](topology-aware-sch
 
 ## Restore guard on pod set count mismatch
 
-`RestorePodSetsInfo` returns false and skips the restore when the JobSet's pod set count differs from its admitted Workload; it now logs the mismatch at V(2) with expected and actual counts[^pr-13114] (see [job-framework-interface: `RestorePodSetsInfo` takes a context](job-framework-interface.md#restorepodsetsinfo-takes-a-context)). Open: stale `reclaimablePods` after a JobSet restart can under-count usage and over-admit ([issue #14609](https://github.com/kubernetes-sigs/kueue/issues/14609)).
+`RestorePodSetsInfo` returns false and skips the restore when the JobSet's pod set count differs from its admitted Workload. It logs the mismatch at V(1) with the `expectedCount` and `gotCount` keys[^pkg-controller-jobs-jobset-jobset_controller.go-0d9e899][^pr-19138]. History: [PR #13114](https://github.com/kubernetes-sigs/kueue/pull/13114) added this log at V(2), and [PR #19138](https://github.com/kubernetes-sigs/kueue/pull/19138) changed it to V(1)[^pr-13114] (see [job-framework-interface: `RestorePodSetsInfo` takes a context](job-framework-interface.md#restorepodsetsinfo-takes-a-context)). Known limitation: stale `reclaimablePods` after a JobSet restart can under-count usage and over-admit ([issue #14609](https://github.com/kubernetes-sigs/kueue/issues/14609)).
 
 ## Eviction after a JobSet restart
 
@@ -117,4 +122,6 @@ A JobSet's child `batch/v1` Jobs are *non-top-level* jobs for the generic reconc
 [^pr-16370]: [PR #16370](https://github.com/kubernetes-sigs/kueue/pull/16370)
 [^pr-17132]: [PR #17132](https://github.com/kubernetes-sigs/kueue/pull/17132)
 [^pkg-controller-jobs-jobset-jobset_controller.go]: [`pkg/controller/jobs/jobset/jobset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/jobset/jobset_controller.go)
+[^pr-19138]: [PR #19138](https://github.com/kubernetes-sigs/kueue/pull/19138)
+[^pkg-controller-jobs-jobset-jobset_controller.go-0d9e899]: [`jobset_controller.go#L158-L166`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/jobset/jobset_controller.go#L158-L166)
 [^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod)

@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-jobset against kueue@0d9e89905
+
+Audit of integration-jobset.md against kueue@0d9e89905: 31 claims checked, 1 fixed.
+
+- Restore guard: the pod set count mismatch log is at V(1), not V(2). PR #19138 changed the level. The PR #13114 level stays as history.
+
 ### Audit of testing-integration against kueue@0d9e89905
 
 Audit of testing-integration.md against kueue@0d9e89905: 58 claims checked, 3 fixed.
