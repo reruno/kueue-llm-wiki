@@ -42,9 +42,9 @@ sources:
   - id: pr-15412
     resource: https://github.com/kubernetes-sigs/kueue/pull/15412
   - id: pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go
   - id: pkg-controller-jobs-leaderworkerset-leaderworkerset_webhook.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go
   - id: pkg-controller-jobframework-validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go
   - id: CHANGELOG-CHANGELOG-0.20.md
@@ -56,9 +56,9 @@ sources:
   - id: pr-17647
     resource: https://github.com/kubernetes-sigs/kueue/pull/17647
   - id: pkg-controller-jobs-leaderworkerset-leaderworkerset_multikueue_adapter.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go
   - id: pkg-controller-admissionchecks-multikueue-workload.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/admissionchecks/multikueue/workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/workload.go
   - id: pr-17903
     resource: https://github.com/kubernetes-sigs/kueue/pull/17903
   - id: pr-18250
@@ -70,7 +70,7 @@ sources:
   - id: pr-18434
     resource: https://github.com/kubernetes-sigs/kueue/pull/18434
   - id: pkg-controller-jobframework-reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go
   - id: pr-14578
     resource: https://github.com/kubernetes-sigs/kueue/pull/14578
   - id: CHANGELOG-CHANGELOG-0.19.md
@@ -82,10 +82,21 @@ sources:
   - id: pr-20510
     resource: https://github.com/kubernetes-sigs/kueue/pull/20510
   - id: pkg-controller-jobs-leaderworkerset-leaderworkerset_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go
   - id: go.mod
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/go.mod
+  - id: pkg-workload-create.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/create.go
+  - id: pkg-cache-scheduler-cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/scheduler/cache.go
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go
+  - id: pr-13904
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13904
+  - id: issue-15570
+    resource: https://github.com/kubernetes-sigs/kueue/issues/15570
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:09:00Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Integration: LeaderWorkerSet (LWS)
@@ -94,21 +105,21 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
 
 The table lists the code that implements this integration.[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go][^pkg-controller-jobs-leaderworkerset-leaderworkerset_webhook.go][^pkg-controller-jobs-leaderworkerset-leaderworkerset_controller.go]
 
-All links are at commit `272f3f31`.
+All links are at commit `0d9e8990`.
 
 | Item | Code |
 | :--- | :--- |
 | Package | `pkg/controller/jobs/leaderworkerset` (framework `leaderworkerset.x-k8s.io/leaderworkerset`) |
-| Feature gate | None for the integration. It enables the `pod` integration implicitly ([`leaderworkerset_controller.go:55`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go#L55)). |
-| Job type | No `GenericJob`. A custom reconciler ([`Reconcile`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L151)) manages the Workloads, and the Pod integration manages the Pods as pod groups. See [pod-group](pod-group.md). |
-| Workloads | One prebuilt group Workload for each LWS replica (group index), named from `<lws-name>-<group-index>` and the LWS UID ([`GetWorkloadName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go#L323), [`constructWorkload`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L361)). |
-| PodSets | With a leader template: PodSet `leader` (count 1) and PodSet `worker` (count `size - 1`). Without a leader template: one PodSet `main` (count `size`). `size` defaults to 1 ([`podSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L422)). With TAS, the worker Pod index label is `leaderworkerset.sigs.k8s.io/worker-index`. |
-| Suspend | No suspend field. The webhook adds `kueue.x-k8s.io/pod-suspending-parent` and `kueue.x-k8s.io/pod-group-serving: "true"` to the Pod templates ([`podTemplateSpecDefault`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go#L143)). The Pod webhook then gates each Pod. |
-| Pod defaulting | [`setDefault`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L638) adds the managed label, the group name, the prebuilt Workload name, the total count (`size`), and the role hash (`leader`, `worker` or `main`) when the Pod gets its group index label. |
+| Feature gate | None for the integration. It enables the `pod` integration implicitly ([`leaderworkerset_controller.go:62`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go#L62)). |
+| Job type | No `GenericJob`. A custom reconciler ([`Reconcile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L151)) manages the Workloads, and the Pod integration manages the Pods as pod groups. See [pod-group](pod-group.md). |
+| Workloads | One prebuilt group Workload for each LWS replica (group index), named from `<lws-name>-<group-index>` and the LWS UID ([`GetWorkloadName`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go#L323), [`constructWorkload`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L361)). |
+| PodSets | With a leader template: PodSet `leader` (count 1) and PodSet `worker` (count `size - 1`). Without a leader template: one PodSet `main` (count `size`). `size` defaults to 1 ([`podSets`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L422)). With TAS, the worker Pod index label is `leaderworkerset.sigs.k8s.io/worker-index`. |
+| Suspend | No suspend field. The webhook adds `kueue.x-k8s.io/pod-suspending-parent` and `kueue.x-k8s.io/pod-group-serving: "true"` to the Pod templates ([`podTemplateSpecDefault`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go#L143)). The Pod webhook then gates each Pod. |
+| Pod defaulting | [`setDefault`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L638) adds the managed label, the group name, the prebuilt Workload name, the total count (`size`), and the role hash (`leader`, `worker` or `main`) when the Pod gets its group index label. It sets the queue name only on a gated Pod. |
 | Resume and stop | The Pod integration ungates and deletes the Pods of each group. |
-| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go#L53). See [MultiKueue](#multikueue). |
+| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go#L53). See [MultiKueue](#multikueue). |
 | Elastic | Not supported. Scaling adds or removes group Workloads. |
-| Dependency | `sigs.k8s.io/lws` v1.1.0 in `go.mod`. |
+| Dependency | `sigs.k8s.io/lws` v1.1.0 in `go.mod` ([`go.mod:51`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/go.mod#L51)). |
 
 ## Shape
 
@@ -146,6 +157,8 @@ LWS with WorkloadPriorityClass had specific flakes around PodTemplate updates ([
 
 An earlier change (#10275, with cherry-picks [PR #10944](https://github.com/kubernetes-sigs/kueue/pull/10944)/[PR #10930](https://github.com/kubernetes-sigs/kueue/pull/10930)) had relaxed the LWS PodSpec validation by adding `ignoreTolerations` / `ignoreNodeSelector` flags to `ComparePodSetsOptions` (`pkg/util/equality/podset.go`), so `nodeSelector`/toleration mutations on a running LWS were tolerated. This was found to be a **regression** and was **reverted** by [PR #11214](https://github.com/kubernetes-sigs/kueue/pull/11214) (net `-161` lines; cherry-picked to 0.16/0.17). Kueue again enforces **strict PodSpec equality**: the running PodSpec's tolerations and nodeSelector must match what Kueue expects, and a mutation is rejected rather than silently ignored. (The small struct cleanup of the ignore-flag fields may be re-applied later, but the behavioural relaxation is gone.) Do not rely on mutating `nodeSelector` on an admitted LWS.
 
+**Update for main (tolerations):** the text above is history for tolerations. With the `AllowAddingPodTemplateTolerations` gate (Beta, on by default since v0.21), the webhook accepts new tolerations on a managed LWS. It rejects a removed or changed toleration. It also rejects new tolerations when `rolloutStrategy.rollingUpdateConfiguration.partition` is greater than 0. The reconciler copies the new tolerations to the group Workloads ([`validateOnlyAddedTolerations`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go#L480), [`syncTolerations`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L535))[^pkg-features-kube_features.go].
+
 ### Manual `queue-name` edits no longer reverted (race fix)
 
 A race in the jobframework reconciler could revert a **manual `queue-name` label change** on an LWS (or StatefulSet) at the Workload-object level. [PR #11191](https://github.com/kubernetes-sigs/kueue/pull/11191) fixes it by introducing the `JobWithCustomQueueNameChange` integration interface (see [job-framework-interface](job-framework-interface.md)); the Pod controller (which backs LWS and StatefulSet) implements it and owns queue-name-change handling for these serving workloads instead of the generic path.
@@ -179,7 +192,7 @@ The failure mode is silent and self-reinforcing (#13968, fixed by [PR #14138](ht
 
 Throughout all of this the Workload reports `Admitted=True` with a valid TAS assignment, so quota looks perfectly healthy — the only symptom is permanently `SchedulingGated` Pods.
 
-`setDefault` now reads the queue name from the LeaderWorkerSet and sets it when **adopting** a Pod, and reconciles it on already-adopted gated Pods — mirroring what the StatefulSet pod reconciler already did. Guarded by `queueName != ""`, so the webhook stays authoritative and `manageJobsWithoutQueueName` behaviour is unchanged.
+`setDefault` now reads the queue name from the LeaderWorkerSet. It sets the queue name on a gated Pod when it **adopts** the Pod, and reconciles it on already-adopted gated Pods ([`setDefault`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L638)) — mirroring what the StatefulSet pod reconciler already did. Guarded by `queueName != ""`, so the webhook stays authoritative and `manageJobsWithoutQueueName` behaviour is unchanged.
 
 ## Operator-precedence bug in the revision guard
 
@@ -200,19 +213,19 @@ Go binds `&&` tighter, so this is `A || (B && C)`; `(B && C)` requires `UpdateRe
 
 ## `WorkloadAnnotation` on LWS Pods
 
-`wasSimulator.TrackPod` needs `kueue.x-k8s.io/workload` on every Pod to map it to its Workload. LWS Pods get it from the shared write site, `getPodSetsInfoFromStatus`, when the Pod integration ungates them. Since [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412) (`main` only, merged 2026-10-19) that write is unconditional; before, it required `TopologyAwareScheduling`, `SchedulerLibraryIntegration` or `WaitForPodsReadyUnscheduledTimeout`[^pkg-controller-jobframework-reconciler.go][^pr-15412]. See [job-framework-interface: `kueue.x-k8s.io/workload` is always set on the PodTemplate](job-framework-interface.md#kueuex-k8sioworkload-is-always-set-on-the-podtemplate).
+The scheduler cache (`Cache.TrackPod`) uses `kueue.x-k8s.io/workload` on each Pod for the WAS simulation. If a Pod does not have the annotation, it logs that the simulation quality can be lower[^pkg-cache-scheduler-cache.go]. LWS Pods get it from the shared write site, `getPodSetsInfoFromStatus`, when the Pod integration ungates them. Since [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412) (`main` only, merged 2026-10-19) that write is unconditional; before, it required `TopologyAwareScheduling`, `SchedulerLibraryIntegration` or `WaitForPodsReadyUnscheduledTimeout`[^pkg-controller-jobframework-reconciler.go][^pr-15412]. See [job-framework-interface: `kueue.x-k8s.io/workload` is always set on the PodTemplate](job-framework-interface.md#kueuex-k8sioworkload-is-always-set-on-the-podtemplate).
 
 **Correction (2026-10-21)**: this section said [PR #15142](https://github.com/kubernetes-sigs/kueue/pull/15142) writes the annotation in LWS `setDefault` in two places. That is what the PR description proposed, but the merged commit (98e61efd7, +341/-0) only adds integration and e2e tests that assert the annotation. `leaderworkerset_reconciler.go` does not reference `WorkloadAnnotation` at the snapshot[^pr-15142][^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go].
 
 ## Empty PodGroups and quota
 
-An evicted LWS Workload with no Pods (e.g. scaled to zero) used to keep its quota reserved; fixed together with StatefulSet, see [pod-group: Empty PodGroups of StatefulSet / LeaderWorkerSet](pod-group.md#empty-podgroups-of-statefulset--leaderworkerset)[^pr-14578]. Open issues that reveal current limits: the LWS webhook can be blind to an object created before it is ready ([issue #15835](https://github.com/kubernetes-sigs/kueue/issues/15835)); pod-template shape immutability for non-quota fields ([issue #15570](https://github.com/kubernetes-sigs/kueue/issues/15570)); TAS support for LWS affinity/anti-affinity ([issue #15057](https://github.com/kubernetes-sigs/kueue/issues/15057)).
+An evicted LWS Workload with no Pods (e.g. scaled to zero) used to keep its quota reserved; fixed together with StatefulSet, see [pod-group: Empty PodGroups of StatefulSet / LeaderWorkerSet](pod-group.md#empty-podgroups-of-statefulset--leaderworkerset)[^pr-14578]. Open issues that reveal current limits: the LWS webhook can be blind to an object created before it is ready ([issue #15835](https://github.com/kubernetes-sigs/kueue/issues/15835)); TAS support for LWS affinity/anti-affinity ([issue #15057](https://github.com/kubernetes-sigs/kueue/issues/15057)). The issue about pod-template shape immutability for non-quota fields is closed ([issue #15570](https://github.com/kubernetes-sigs/kueue/issues/15570)). See [Container changes are allowed when effective requests stay the same](#container-changes-are-allowed-when-effective-requests-stay-the-same-pr-17903)[^issue-15570].
 
 ## Rolling update with a percentage `maxSurge`
 
 `isRollingUpdateWithSurge` used to read `rolloutStrategy.rollingUpdateConfiguration.maxSurge` with `IntOrString.IntValue()`, which discards the `strconv.Atoi` error, so **every percentage read as 0**, `100%` included. `filterWorkloads` is meant to keep Workloads "for all groups including surge replicas" by raising `replicas` to `status.replicas` while a surge rollout is in progress. With the surge read as 0, that never happened, and the Workloads of surge groups that were still running went into `toDelete`. Example: spec 2 replicas, status 3. `maxSurge: 1` gives `toDelete=[]`, but `maxSurge: 50%` gave `toDelete=[group-2]`[^pr-14405].
 
-The reconciler now uses `intstr.GetScaledValueFromIntOrPercent(maxSurge, replicas, true)`, which rounds up as the LWS API documents, and **returns** a parse error instead of folding it to 0. A string that is not a percentage, such as `"3"`, is an error; the LWS webhook rejects such values with the same helper[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go]. Shipped in **v0.20.0, v0.19.7 ([PR #16402](https://github.com/kubernetes-sigs/kueue/pull/16402)) and v0.18.11 ([PR #16423](https://github.com/kubernetes-sigs/kueue/pull/16423))**[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md][^CHANGELOG-CHANGELOG-0.18.md].
+The reconciler now uses `intstr.GetScaledValueFromIntOrPercent(maxSurge, replicas, true)`, which rounds up as the LWS API documents, and **returns** a parse error instead of folding it to 0. A string that is not a percentage, such as `"3"`, is an error[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go]. The Kueue LWS webhook does not validate `maxSurge`. The PR review says that the webhook of the LWS project rejects such values with the same helper. The Kueue code does not confirm this[^pr-14405]. Shipped in **v0.20.0, v0.19.7 ([PR #16402](https://github.com/kubernetes-sigs/kueue/pull/16402)) and v0.18.11 ([PR #16423](https://github.com/kubernetes-sigs/kueue/pull/16423))**[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md][^CHANGELOG-CHANGELOG-0.18.md].
 
 ## Rollouts: current-revision Pods stay gated until admission
 
@@ -226,17 +239,17 @@ The migration code that removed the legacy `kueue.x-k8s.io/managed` finalizer fr
 
 The LWS mutating webhook also runs on update. With `WorkloadPriorityClassDefaulting` it used to add `kueue.x-k8s.io/priority-class: default` to an LWS created before the `default` class existed, and the validating webhook then rejected every update to a Ready LWS, even one Kueue does not manage. `Default` now reads the old object and applies the default class only if `CanSetWorkloadPriorityClassName(old.status.readyReplicas == 0, old)` is true ([PR #16474](https://github.com/kubernetes-sigs/kueue/pull/16474)). See [workload-priority: Default WorkloadPriorityClass is skipped on updates to running serving workloads](workload-priority.md#default-workloadpriorityclass-is-skipped-on-updates-to-running-serving-workloads)[^pkg-controller-jobs-leaderworkerset-leaderworkerset_webhook.go].
 
-## LWS v1.0.0 (main)
+## LWS v1.0.0
 
-`main` vendors `sigs.k8s.io/lws` **v1.0.0**, the first stable LWS release (was v0.11.1). The e2e operator install and the integration-test CRDs follow the `go.mod` version. Kueue code did not change: the new API is additive and opt-in. It adds `spec.podTerminationPolicy` (`Sequential` default, or `Parallel`), `leaderWorkerTemplate.maxGroupRestarts` and `restartBackoff`, a `Degraded` condition, and annotations plus a Pod finalizer used only when `maxGroupRestarts` is set. The CRD now defaults `spec.rolloutStrategy` to `{type: RollingUpdate}`. Kueue does not read any of the new fields[^pr-17504]. At commit `272f3f31`, `go.mod` has **v1.1.0**[^go.mod].
+History: [PR #17504](https://github.com/kubernetes-sigs/kueue/pull/17504) updated `sigs.k8s.io/lws` to **v1.0.0**, the first stable LWS release (was v0.11.1). The e2e operator install and the integration-test CRDs follow the `go.mod` version. Kueue code did not change: the new API is additive and opt-in. It adds `spec.podTerminationPolicy` (`Sequential` default, or `Parallel`), `leaderWorkerTemplate.maxGroupRestarts` and `restartBackoff`, a `Degraded` condition, and annotations plus a Pod finalizer used only when `maxGroupRestarts` is set. The CRD now defaults `spec.rolloutStrategy` to `{type: RollingUpdate}`. Kueue does not read any of the new fields[^pr-17504]. On main (commit `0d9e8990`), `go.mod` has **v1.1.0**[^go.mod].
 
 ## Missing WorkloadPriorityClass
 
-LWS resolves `kueue.x-k8s.io/priority-class` **once per component** (`PrepareWorkloadPriority` per group Workload). A label naming a missing class therefore emits one `WorkloadPriorityClassNotFound` Warning per component. The events are identical on the same object, so they fold into one event with a count. #13820 tracks resolving the class once per reconcile[^pr-13775]. See [workload-priority: Missing WorkloadPriorityClass: Warning event](workload-priority.md#missing-workloadpriorityclass-warning-event).
+When LWS creates group Workloads, it resolves `kueue.x-k8s.io/priority-class` **once per new group Workload** (`PrepareWorkloadPriority` in `createWorkload`). A label naming a missing class therefore emits one `WorkloadPriorityClassNotFound` Warning for each new group Workload. The events are identical on the same object, so they fold into one event with a count[^pr-13775]. On the update path, one `UpdateWorkloadPriority` call resolves the class once for all existing group Workloads. [PR #13904](https://github.com/kubernetes-sigs/kueue/pull/13904) made this change for issue #13820[^pr-13904][^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go]. See [workload-priority: Missing WorkloadPriorityClass: Warning event](workload-priority.md#missing-workloadpriorityclass-warning-event).
 
 ## MultiKueue
 
-The LWS adapter (`leaderworkerset_multikueue_adapter.go`) implements `MultiKueueAdapter`, `MultiKueueWatcher` and `MultiKueueMultiWorkloadAdapter`. Every group Workload dispatches to the **same** remote LWS. `SyncJob` creates it with `IgnoreAlreadyExists`, because several group Workloads may try to create it at the same time. It carries the `MultiKueueOriginLabel` and the `MultiKueueOriginUIDAnnotation`, and `WorkloadKeysFor` uses that UID to map a remote LWS back to its `replicas` group Workload names. Status is not synced back: LWS has no `managedBy`, so the local LWS controller would overwrite it[^pkg-controller-jobs-leaderworkerset-leaderworkerset_multikueue_adapter.go].
+The LWS adapter (`leaderworkerset_multikueue_adapter.go`) implements `MultiKueueAdapter`, `MultiKueueWatcher`, `MultiKueueMultiWorkloadAdapter` and `MultiKueueLocalJobWatcher`. `NewEmptyLocalJob` returns an LWS only when the `AllowMutatingContainersWhenEffectiveRequestsDontChange` gate is on. Every group Workload dispatches to the **same** remote LWS. `SyncJob` creates it with `IgnoreAlreadyExists`, because several group Workloads may try to create it at the same time. It carries the `MultiKueueOriginLabel` and the `MultiKueueOriginUIDAnnotation`, and `WorkloadKeysFor` uses that UID to map a remote LWS back to its `replicas` group Workload names. Status is not synced back: LWS has no `managedBy`, so the local LWS controller would overwrite it[^pkg-controller-jobs-leaderworkerset-leaderworkerset_multikueue_adapter.go].
 
 **The shared remote LWS outlives individual groups ([PR #16612](https://github.com/kubernetes-sigs/kueue/pull/16612)).** Removing the remote objects of one group used to delete the shared remote LWS. Finishing, preempting or scaling down one group therefore stopped every other group on that worker until the LWS was recreated. Now the MultiKueue Workload reconciler deletes only that group's remote Workload while another group Workload of the same LWS is still on the cluster. That means a Workload that is not deleting, not finished, holds quota, and has the cluster as `status.clusterName` or in `status.nominatedClusterNames`. The remote LWS is deleted with the last group. The check reads manager Workloads only. Details: [multikueue: Remote cleanup for jobs with several Workloads (LeaderWorkerSet)](multikueue.md#remote-cleanup-for-jobs-with-several-workloads-leaderworkerset)[^pr-16612][^pkg-controller-admissionchecks-multikueue-workload.go].
 
@@ -244,19 +257,19 @@ The LWS adapter (`leaderworkerset_multikueue_adapter.go`) implements `MultiKueue
 
 ## Container changes are allowed when effective requests stay the same (pr-17903)
 
-The webhook used to compare containers and init containers as positional lists of resource requests and ports, so adding or removing a container (even one without requests) or moving requests between containers was rejected and users had to recreate the LeaderWorkerSet. Now the update is accepted when the **effective** Pod requests are unchanged and no host port is added, so admitted Workloads stay valid. Effective requests are computed as for Workload quota: limits fill missing requests, then LimitRange defaults apply. With `hostNetwork: true`, a port without `hostPort` counts as host port `containerPort`. Everything the earlier validation accepted is still accepted. With MultiKueue `MultiKueueRemoteSpecSync`, the containers, init containers and the rolling update partition are copied to the remote LeaderWorkerSet; the partition is patched together with containers so the worker never sees new containers with the old, lower partition[^pr-17903]. This partly reverses the "strict equality restored" note under *v0.18.0 behaviour changes* above (part of #15570).
+The webhook used to compare containers and init containers as positional lists of resource requests and ports, so adding or removing a container (even one without requests) or moving requests between containers was rejected and users had to recreate the LeaderWorkerSet. Now the update is accepted when the **effective** Pod requests are unchanged and no host port is added, so admitted Workloads stay valid. Effective requests are computed as for Workload quota: limits fill missing requests, then LimitRange defaults apply. With `hostNetwork: true`, a port without `hostPort` counts as host port `containerPort`. Everything the earlier validation accepted is still accepted. The `AllowMutatingContainersWhenEffectiveRequestsDontChange` gate (Beta, on by default since v0.21) controls this behaviour. With MultiKueue and the `MultiKueueRemoteSpecSync` gate (Beta, on by default since v0.20) also on, the containers, init containers and the rolling update partition are copied to the remote LeaderWorkerSet; the partition is patched together with containers so the worker never sees new containers with the old, lower partition[^pr-17903][^pkg-features-kube_features.go][^pkg-controller-jobs-leaderworkerset-leaderworkerset_multikueue_adapter.go]. This partly reverses the "strict equality restored" note under *v0.18.0 behaviour changes* above (part of #15570).
 
 ## `spec.groupIdentity: Hash` is rejected on managed LWS (pr-18250, pr-18591)
 
 With LWS v1.0.0 `groupIdentity: Hash`, LWS manages leader Pods through a Deployment and names groups by hash. Kueue's reconciler creates Workloads per ordinal group index and ungates any Pod without a StatefulSet, so leader Pods ran **without admission** while worker Pods stayed gated forever waiting for a Workload that is never created. The LWS webhook now rejects `Hash` when a LeaderWorkerSet is created under Kueue management or an update brings it under management (for example by adding `queue-name`, through a default LocalQueue, or via `manageJobsWithoutQueueName`). Details[^pr-18250][^pr-18591]:
 
 - A LeaderWorkerSet already managed with `Hash` stays updatable, because `groupIdentity` is immutable and rejecting would block scaling and finalizer removal; its updates return a **warning** (its ordinal Workloads can reserve quota no Pod uses). Remedy: delete and recreate with `Ordinal`.
-- On update the default LocalQueue is not applied to a Hash LWS without a queue name, so an unmanaged one stays unmanaged; a dropped `default` priority label is restored.
+- On update the default LocalQueue is not applied to a Hash LWS without a queue name, so an unmanaged one stays unmanaged. A Hash LWS that already has a queue name gets the default LocalQueue as usual, so a dropped `default` queue-name label is restored ([`canApplyDefaultLocalQueue`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go#L93)).
 - Gate `LeaderWorkerSetRejectGroupIdentityHash` (Beta, on, v0.21). With it off the webhook neither rejects nor warns and applies the default LocalQueue as before. Modelled on the DisaggregatedSet integration (#17675).
 
 ## `AlreadyExists` when creating a Workload is treated as created (pr-18783)
 
-If a reconcile runs before the Workload cache sees a Workload an earlier reconcile created, the reconciler attempted to create it again, logged `Failed to create Workload` and returned the error, requeuing with backoff. `AlreadyExists` is now treated as created (as in the StatefulSet reconciler)[^pr-18783]. Open: a Workload with the generated name that the LWS does not own is never reconciled (issue-18805).
+If a reconcile runs before the Workload cache sees a Workload an earlier reconcile created, the reconciler attempted to create it again, logged `Failed to create Workload` and returned the error, requeuing with backoff. `AlreadyExists` is now treated as created (as in the StatefulSet reconciler)[^pr-18783]. On main, the shared `workload.Create` helper handles `AlreadyExists`: it logs the case and returns no error[^pkg-workload-create.go]. Known limitation: a Workload with the generated name that the LWS does not own is never reconciled ([issue #18805](https://github.com/kubernetes-sigs/kueue/issues/18805)).
 
 ## Default size constant (pr-18434)
 
@@ -264,9 +277,12 @@ The reconciler used a literal `1` for an unset `spec.leaderWorkerTemplate.size` 
 
 ## Workload creation errors surface as events (pr-19974)
 
-Workload creation validation errors are reported as `FailedCreateWorkload` Warning events on the owning LeaderWorkerSet. Picks: pr-20333 (0.21), pr-20510 (0.20)[^pr-20333][^pr-20510].
+Workload creation errors are reported as `FailedCreateWorkload` Warning events on the owning LeaderWorkerSet. On main, `workload.Create` records the event for each error except `AlreadyExists`[^pkg-workload-create.go]. Picks: pr-20333 (0.21), pr-20510 (0.20)[^pr-20333][^pr-20510].
 
-**Still open (not shipped)**: a failed Workload create/update for one group keeps the Pods of all groups gated (issue-20401, pr-20450); the deactivation-retention path deletes member Pods instead of the owner (issue-20423, pr-20449).
+Known limitations on main:
+
+- A failed Workload create or update for one group keeps the Pods of all groups gated ([issue #20401](https://github.com/kubernetes-sigs/kueue/issues/20401)). PR #20450 proposes a fix.
+- The deactivation-retention path deletes member Pods instead of the owner ([issue #20423](https://github.com/kubernetes-sigs/kueue/issues/20423)). PR #20449 proposes a fix.
 
 ## Related pages
 
@@ -281,13 +297,13 @@ Workload creation validation errors are reported as `FailedCreateWorkload` Warni
 - [workload-priority](workload-priority.md)
 
 [^pr-17255]: [PR #17255](https://github.com/kubernetes-sigs/kueue/pull/17255)
-[^pkg-controller-jobs-leaderworkerset-leaderworkerset_webhook.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go)
+[^pkg-controller-jobs-leaderworkerset-leaderworkerset_webhook.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go)
 [^pr-17310]: [PR #17310](https://github.com/kubernetes-sigs/kueue/pull/17310)
 [^pr-16401]: [PR #16401](https://github.com/kubernetes-sigs/kueue/pull/16401)
-[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/reconciler.go)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go)
 [^pr-15412]: [PR #15412](https://github.com/kubernetes-sigs/kueue/pull/15412)
 [^pr-15142]: [PR #15142](https://github.com/kubernetes-sigs/kueue/pull/15142)
-[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go)
+[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go)
 [^pr-14578]: [PR #14578](https://github.com/kubernetes-sigs/kueue/pull/14578)
 [^pr-14405]: [PR #14405](https://github.com/kubernetes-sigs/kueue/pull/14405)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
@@ -295,9 +311,9 @@ Workload creation validation errors are reported as `FailedCreateWorkload` Warni
 [^CHANGELOG-CHANGELOG-0.18.md]: [`CHANGELOG/CHANGELOG-0.18.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.18.md)
 [^pr-17504]: [PR #17504](https://github.com/kubernetes-sigs/kueue/pull/17504)
 [^pr-13775]: [PR #13775](https://github.com/kubernetes-sigs/kueue/pull/13775)
-[^pkg-controller-jobs-leaderworkerset-leaderworkerset_multikueue_adapter.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go)
+[^pkg-controller-jobs-leaderworkerset-leaderworkerset_multikueue_adapter.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go)
 [^pr-16612]: [PR #16612](https://github.com/kubernetes-sigs/kueue/pull/16612)
-[^pkg-controller-admissionchecks-multikueue-workload.go]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/admissionchecks/multikueue/workload.go)
+[^pkg-controller-admissionchecks-multikueue-workload.go]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/workload.go)
 [^pr-17644]: [PR #17644](https://github.com/kubernetes-sigs/kueue/pull/17644)
 [^pr-17647]: [PR #17647](https://github.com/kubernetes-sigs/kueue/pull/17647)
 [^pr-17903]: [PR #17903](https://github.com/kubernetes-sigs/kueue/pull/17903)
@@ -307,5 +323,10 @@ Workload creation validation errors are reported as `FailedCreateWorkload` Warni
 [^pr-18434]: [PR #18434](https://github.com/kubernetes-sigs/kueue/pull/18434)
 [^pr-20333]: [PR #20333](https://github.com/kubernetes-sigs/kueue/pull/20333)
 [^pr-20510]: [PR #20510](https://github.com/kubernetes-sigs/kueue/pull/20510)
-[^pkg-controller-jobs-leaderworkerset-leaderworkerset_controller.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go)
-[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/go.mod)
+[^pkg-controller-jobs-leaderworkerset-leaderworkerset_controller.go]: [`pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_controller.go)
+[^pkg-workload-create.go]: [`pkg/workload/create.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/create.go#L48)
+[^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/scheduler/cache.go#L279)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1666)
+[^pr-13904]: [PR #13904](https://github.com/kubernetes-sigs/kueue/pull/13904)
+[^issue-15570]: [Issue #15570](https://github.com/kubernetes-sigs/kueue/issues/15570)
+[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/go.mod)

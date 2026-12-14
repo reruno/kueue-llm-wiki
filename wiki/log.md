@@ -4,6 +4,24 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-leaderworkerset against kueue@0d9e89905
+
+Audit of integration-leaderworkerset.md against kueue@0d9e89905: 46 claims checked, 13 fixed.
+
+- Code map: the implicit `pod` integration link pointed to line 55. The correct line is 62. Code links now use commit `0d9e8990`.
+- Code map and queue-name backfill: `setDefault` sets the queue name only on gated Pods.
+- Strict PodSpec equality: the tolerations part is history. With `AllowAddingPodTemplateTolerations` (Beta, on since v0.21), the webhook accepts new tolerations.
+- `WorkloadAnnotation`: `wasSimulator.TrackPod` does not exist. The text now names `Cache.TrackPod` in `pkg/cache/scheduler/cache.go`.
+- Empty PodGroups: issue #15570 is closed. It is no longer in the list of open limits.
+- maxSurge: the Kueue LWS webhook does not validate `maxSurge`. The claim about the LWS project webhook is marked as not confirmed in the Kueue code.
+- LWS v1.0.0: "main vendors v1.0.0" is now history. Main has v1.1.0.
+- Missing WorkloadPriorityClass: the update path resolves the class once for all group Workloads since PR #13904. Only the create path resolves it per new group Workload.
+- MultiKueue: the adapter also implements `MultiKueueLocalJobWatcher`.
+- Container changes: added the `AllowMutatingContainersWhenEffectiveRequestsDontChange` (Beta, v0.21) and `MultiKueueRemoteSpecSync` (Beta, v0.20) gates.
+- groupIdentity Hash: the restored `default` label is the queue-name label, not a priority label.
+- `AlreadyExists`: the shared `workload.Create` helper handles it on main. "Open" changed to a known limitation with its issue.
+- Workload creation errors: removed the PR states ("Still open (not shipped)"). The limitations now cite their issues, and the PRs only "propose a fix".
+
 ### Audit of integration-appwrapper against kueue@0d9e89905
 
 Audit of integration-appwrapper.md against kueue@0d9e89905: 24 claims checked, 4 fixed.
