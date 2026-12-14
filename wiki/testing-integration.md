@@ -75,7 +75,18 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18069
   - id: test-integration-multikueue-suite_test.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/multikueue/suite_test.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+  - id: test-integration-singlecluster-kueuectl-resume_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/kueuectl/resume_test.go
+  - id: test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go
+  - id: test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  - id: test-integration-singlecluster-kueuectl-passthrough_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/kueuectl/passthrough_test.go
+  - id: test-util-behavioral-objects.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/util/behavioral/objects.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:19:54Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Integration tests
@@ -194,30 +205,37 @@ The conventions in the current codebase (see e.g. `test/integration/singlecluste
 ### Suite skeleton
 
 ```go
-var _ = ginkgo.Describe("Kueuectl Resume", ginkgo.Ordered, ginkgo.ContinueOnFailure, func() {
+var _ = ginkgo.Describe("Kueuectl Resume", func() {
+    var ns *corev1.Namespace
+
+    ginkgo.BeforeEach(func() {
+        ns = behavioral.CreateNamespaceFromPrefixWithLog(ctx, k8sClient, "ns-")
+    })
+    ginkgo.AfterEach(func() {
+        gomega.Expect(behavioral.DeleteNamespace(ctx, k8sClient, ns)).To(gomega.Succeed())
+    })
+
     ginkgo.When("Resuming a LocalQueue", func() {
-        ginkgo.DescribeTable("Should resume a LocalQueue",
-            func(name string, wantInitialStopPolicy kueue.StopPolicy) {
-                lq := utiltestingapi.MakeLocalQueue(name, ns.Name).StopPolicy(wantInitialStopPolicy).Obj()
-
-                ginkgo.By("Create a LocalQueue", func() {
-                    gomega.Expect(k8sClient.Create(ctx, lq)).To(gomega.Succeed())
-                })
-
+        ginkgo.It("Should resume a LocalQueue", func() {
+            ginkgo.By("Resume a LocalQueue stopped with Hold", func() {
+                lq := utiltestingapi.MakeLocalQueue("lq-2", ns.Name).StopPolicy(kueue.Hold).Obj()
+                behavioral.MustCreate(ctx, k8sClient, lq)
                 gomega.Eventually(func(g gomega.Gomega) {
-                    g.Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(lq), createdLocalQueue)).To(gomega.Succeed())
-                    g.Expect(ptr.Deref(createdLocalQueue.Spec.StopPolicy, kueue.None)).Should(gomega.Equal(wantInitialStopPolicy))
+                    g.Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(lq), lq)).To(gomega.Succeed())
+                    g.Expect(ptr.Deref(lq.Spec.StopPolicy, kueue.None)).Should(gomega.Equal(kueue.Hold))
                 }, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
-            },
-            ginkgo.Entry("stop-policy=Hold", "lq-hold", kueue.Hold),
-        )
+                // run kueuectl, then expect StopPolicy None
+            })
+        })
     })
 })
 ```
 
+The current `resume_test.go` does not use `ginkgo.Ordered` or `ginkgo.DescribeTable`. It uses one `ginkgo.It` with `ginkgo.By` steps and a generated namespace for each spec.[^test-integration-singlecluster-kueuectl-resume_test.go]
+
 ### Conventions worth internalizing
 
-- **Avoid `ginkgo.Ordered` in single-cluster suites; start the manager per spec with `fwk.StartManagerForSpec`.** `ginkgo.Ordered` containers cannot be spread across Ginkgo processes, so tracking issue #9880 removed it from every single-cluster integration container (pr-18311, pr-18384, pr-18567, pr-18660, merged 2026-11-06 to 2026-11-16). Setup that was in `BeforeAll`/`AfterAll` moved to `BeforeEach`/`AfterEach`. `StartManagerForSpec` (pr-18545, converted across suites by pr-18707, fixes #18513) registers `StopManager` with `DeferCleanup` **before** starting the manager, so the manager is stopped even when setup fails and the stop runs after `AfterEach` (objects with finalizers can still be deleted while the manager runs). Reason: a spec that starts a manager and does not stop it lets the next `StartManager` overwrite the stored cancel function, so the old manager keeps reconciling objects of later specs. `StartManager` stays for suite-level (`BeforeSuite`) callers and for restarting the manager inside a spec (the helper's stop still stops the restarted manager). Cleanup that needs a stopped manager (`metrics.InitMetricVectors(nil)`, `fwk.Teardown()`) goes into a `DeferCleanup` registered **before** `StartManagerForSpec` (Ginkgo runs cleanups in reverse). Consequences: cluster-scoped fixtures (ResourceFlavors, PriorityClass, DeviceClass) are created and deleted in every spec, and a shared fixed-name namespace such as `unmanaged-ns` is replaced by a generated namespace per spec, because envtest never finishes deleting a namespace and the second spec on the same process fails with `AlreadyExists`. MultiKueue `Ordered` containers remain: there the manager starts in `BeforeAll` and `StartManagerForSpec` stops it after `AfterAll`. `ginkgo.Ordered` + `ginkgo.ContinueOnFailure` still fits suites whose later specs truly depend on earlier ones (kueuectl).
+- **Avoid `ginkgo.Ordered` in single-cluster suites; start the manager per spec with `fwk.StartManagerForSpec`.** `ginkgo.Ordered` containers cannot be spread across Ginkgo processes, so tracking issue #9880 removed it from every single-cluster integration container (pr-18311, pr-18384, pr-18567, pr-18660, merged 2026-11-06 to 2026-11-16). Setup that was in `BeforeAll`/`AfterAll` moved to `BeforeEach`/`AfterEach`. `StartManagerForSpec` (pr-18545, converted across suites by pr-18707, fixes #18513) registers `StopManager` with `DeferCleanup` **before** starting the manager, so the manager is stopped even when setup fails and the stop runs after `AfterEach` (objects with finalizers can still be deleted while the manager runs). Reason: a spec that starts a manager and does not stop it lets the next `StartManager` overwrite the stored cancel function, so the old manager keeps reconciling objects of later specs. `StartManager` stays for suite-level (`BeforeSuite`) callers and for restarting the manager inside a spec (the helper's stop still stops the restarted manager). Cleanup that needs a stopped manager (`metrics.InitMetricVectors(nil)`, `fwk.Teardown()`) goes into a `DeferCleanup` registered **before** `StartManagerForSpec` (Ginkgo runs cleanups in reverse). Consequences: cluster-scoped fixtures (ResourceFlavors, PriorityClass, DeviceClass) are created and deleted in every spec, and a shared fixed-name namespace such as `unmanaged-ns` is replaced by a generated namespace per spec, because envtest never finishes deleting a namespace and the second spec on the same process fails with `AlreadyExists`. MultiKueue `Ordered` containers remain: there the manager starts in `BeforeAll` and `StartManagerForSpec` stops it after `AfterAll`. `ginkgo.Ordered` + `ginkgo.ContinueOnFailure` still fits containers whose later specs truly depend on earlier ones. On main, two single-cluster containers use it: "Job partial preemption" and "SparkApplication with partial replica scale-up for elastic jobs". Both start the manager with `fwk.StartManager` in `BeforeAll`.[^test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go][^test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go] The kueuectl suites do not use `Ordered`.
 - **One `ginkgo.It` per independent scenario.** `ginkgo.DescribeTable` + `ginkgo.Entry` (as in the skeleton above) is still found in older suites, but the community writing-tests guide keeps table-driven style for **unit** tests (map-based tables), and CodeRabbit was told to stop suggesting `DescribeTable`[^pr-16723][^pr-16481]. See [testing: Community test-writing guidelines](testing.md#community-test-writing-guidelines).
 - **`ginkgo.DeferCleanup(...)`** for per-spec teardown. Prefer over manual `AfterEach`.
 - **Builders from `pkg/util/testing/v1beta2`** (imported as `utiltestingapi`): `utiltestingapi.MakeClusterQueue(...)`, `utiltestingapi.MakeLocalQueue(...)`, `utiltestingapi.MakeWorkload(...)`, chained with fluent setters and closed with `.Obj()`.
@@ -301,7 +319,7 @@ With `INTEGRATION_NPROCS=5` (the default since [PR #18069](https://github.com/ku
 
 ### Cluster-scoped fixtures with fixed names
 
-When a table reuses fixed names for cluster-scoped objects across entries (as the kueuectl pass-through table does), register `ginkgo.DeferCleanup` **right after creating** each object. Delete with `client.IgnoreNotFound` and wait for NotFound. Otherwise one failed assertion leaves the object behind and every later entry fails with `AlreadyExists` (pr-17818; see [kueuectl: Pass-through commands](kueuectl.md#pass-through-commands)).
+When specs reuse fixed names for cluster-scoped objects, register `ginkgo.DeferCleanup` **right after creating** each object. Delete with `client.IgnoreNotFound` and wait for NotFound. Otherwise one failed assertion leaves the object behind and every later spec fails with `AlreadyExists` (pr-17818; see [kueuectl: Pass-through commands](kueuectl.md#pass-through-commands)). On main, the kueuectl pass-through suite has one `ginkgo.It` for each kind (for example `pass-through-cq`). Each spec calls `behavioral.ExpectObjectToBeDeleted(ctx, k8sClient, obj, true)` in its `DeferCleanup`. This helper deletes with `client.IgnoreNotFound` and waits for NotFound.[^test-integration-singlecluster-kueuectl-passthrough_test.go][^test-util-behavioral-objects.go]
 
 ### Stale copies inside retry loops
 
@@ -344,3 +362,8 @@ sudo apt install stress
 [^test-integration-multikueue-suite_test.go]: [`test/integration/multikueue/suite_test.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/multikueue/suite_test.go#L122-L124)
 [^test-integration-framework-framework.go]: [`test/integration/framework/framework.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/framework/framework.go#L87-L103)
 [^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk#L37-L57)
+[^test-integration-singlecluster-kueuectl-resume_test.go]: [`test/integration/singlecluster/kueuectl/resume_test.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/kueuectl/resume_test.go#L33-L104)
+[^test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go]: [`test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go#L90-L101)
+[^test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go]: [`test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go#L42-L54)
+[^test-integration-singlecluster-kueuectl-passthrough_test.go]: [`test/integration/singlecluster/kueuectl/passthrough_test.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/integration/singlecluster/kueuectl/passthrough_test.go#L115-L133)
+[^test-util-behavioral-objects.go]: [`test/util/behavioral/objects.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/test/util/behavioral/objects.go#L73-L85)

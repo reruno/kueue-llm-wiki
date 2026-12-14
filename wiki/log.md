@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of testing-integration against kueue@0d9e89905
+
+Audit of testing-integration.md against kueue@0d9e89905: 58 claims checked, 3 fixed.
+
+- Suite skeleton: `resume_test.go` no longer uses `ginkgo.Ordered`, `ginkgo.ContinueOnFailure` or `ginkgo.DescribeTable`. The skeleton now shows one `ginkgo.It` with `ginkgo.By` steps and a namespace for each spec.
+- `Ordered` conventions: the kueuectl suites do not use `Ordered`. The two single-cluster `Ordered` containers on main are "Job partial preemption" and the SparkApplication partial scale-up suite.
+- Cluster-scoped fixtures: the kueuectl pass-through suite is not a table. It has one `ginkgo.It` for each kind, with a `DeferCleanup` that calls `behavioral.ExpectObjectToBeDeleted`.
+
 ### Audit of labels-and-annotations against kueue@0d9e89905
 
 Audit of labels-and-annotations.md against kueue@0d9e89905: 125 claims checked, 9 fixed.
