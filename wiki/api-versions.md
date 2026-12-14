@@ -49,7 +49,7 @@ sources:
   - id: pr-16035
     resource: https://github.com/kubernetes-sigs/kueue/pull/16035
   - id: apis-config-v1beta2-configuration_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go
   - id: pr-18411
     resource: https://github.com/kubernetes-sigs/kueue/pull/18411
   - id: CHANGELOG-CHANGELOG-0.15.md
@@ -88,8 +88,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/client-go/clientset/versioned/clientset.go
   - id: client-go-informers-externalversions-factory.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/client-go/informers/externalversions/factory.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-11T09:40:52Z" }
-x-code-commit: "d97b6344bf8baae7875cad5427a01dcea451d787"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:24:05Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # API versions: v1beta1 → v1beta2
@@ -128,10 +128,10 @@ The v0.15.0 changelog lists the API changes[^CHANGELOG-CHANGELOG-0.15.md]. The o
 Concretely:
 
 - **Deprecated `v1beta1` API versions are no longer served.** The API server rejects reads and writes at that version.
-- **Deprecated `v1beta1` configuration options and the v1beta1 conversion support are removed.** There is no in-cluster conversion path left to lean on.
+- **Deprecated `v1beta1` configuration options and the v1beta1 conversion support are removed.** There is no in-cluster conversion path left to lean on. Exception: v0.20.6 registers the `/convert` webhook again (see "v0.20.6: `/convert` restored" below)[^pr-18411].
 - All examples and docs (English and Chinese) reference `v1beta2`.
 
-Individual API changes still landed in *both* versions while v1beta1 existed — e.g. the `PodSet.minCount >= 0` relaxation ([PR #14720](https://github.com/kubernetes-sigs/kueue/pull/14720)) and the `maximumExecutionTimeSeconds` CEL message fix (pr-14449) were applied to v1beta1 and v1beta2. **Correction (2026-10-21)**: `scheduling.quotaReleaseStrategy` ([PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224)), previously cited here as such an example, was **reverted before v0.20 code freeze** by pr-15371 and never shipped in a release; KEP-10076 moved the design to a per-integration `integrations.frameworkConfigs[].quotaReleaseStrategy`, which is not in the Configuration API at the kueue@8922c563e snapshot[^pr-15371][^apis-config-v1beta2-configuration_types.go] — but new fields are increasingly added to `v1beta2` only, deliberately, to nudge migration (the MultiKueue `incrementalDispatcherConfig.stepSize` field is an earlier example).
+Individual API changes still landed in *both* versions while v1beta1 existed — e.g. the `PodSet.minCount >= 0` relaxation ([PR #14720](https://github.com/kubernetes-sigs/kueue/pull/14720)) and the `maximumExecutionTimeSeconds` CEL message fix (pr-14449) were applied to v1beta1 and v1beta2. **Correction (2026-10-21)**: `scheduling.quotaReleaseStrategy` ([PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224)), previously cited here as such an example, was **reverted before v0.20 code freeze** by pr-15371 and never shipped in a release; KEP-10076 moved the design to a per-integration `integrations.frameworkConfigs[].quotaReleaseStrategy`, which is not in the Configuration API at kueue@0d9e89905[^pr-15371][^apis-config-v1beta2-configuration_types.go] — but new fields are increasingly added to `v1beta2` only, deliberately, to nudge migration (the MultiKueue `incrementalDispatcherConfig.stepSize` field is an earlier example).
 
 ## Alpha APIs (`kueue.x-k8s.io/v1alpha1`) added in v0.20 and v0.21
 
@@ -246,7 +246,7 @@ CEL validation rules are attached per version, and a rule written for `v1beta1` 
 - [admission-fair-sharing](admission-fair-sharing.md) — the AFS config fields whose validation messages were fixed.
 
 [^pr-15371]: [PR #15371](https://github.com/kubernetes-sigs/kueue/pull/15371)
-[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/config/v1beta2/configuration_types.go)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go)
 [^pr-17528]: [PR #17528](https://github.com/kubernetes-sigs/kueue/pull/17528)
 [^pr-18411]: [PR #18411](https://github.com/kubernetes-sigs/kueue/pull/18411)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)

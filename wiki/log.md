@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of api-versions against kueue@0d9e89905
+
+Audit of api-versions against kueue@0d9e89905: 46 claims checked, 2 fixed.
+
+- [api-versions](api-versions.md): the v0.20 text said that no conversion path is left. It now says that v0.20.6 registers the `/convert` webhook again (PR #18411).
+- [api-versions](api-versions.md): the claim that `quotaReleaseStrategy` is not in the Configuration API now cites `configuration_types.go` at kueue@0d9e89905, not the old kueue@8922c563e snapshot.
+
 ### Audit of workload-max-execution-time against kueue@0d9e89905
 
 Audit of workload-max-execution-time.md against kueue@0d9e89905: 24 claims checked, 3 fixed.
