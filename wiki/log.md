@@ -4,6 +4,23 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of testing-e2e against kueue@a3b839e52
+
+Audit of testing-e2e against kueue@a3b839e52: 74 claims checked, 12 fixed.
+
+- [testing-e2e](testing-e2e.md): the HA specs (`feature:ha`) are in `test/e2e/sequential/baseline/`, not in the singlecluster baseline suite. The baseline row lists the areas that the specs use.
+- [testing-e2e](testing-e2e.md): `test-tas-e2e-deepintegration` runs all of `test/e2e/singlecluster/tasapi/` with the label filter `feature:was-deepintegration`. A `deepintegration` subfolder alone is not the target.
+- [testing-e2e](testing-e2e.md): the list of targets that depend on `helm` now has `test-multikueue-e2e-extended` (and `-shard-0`) and `test-e2e-dra-tas`. `test-e2e-multikueue-dra-helm` gets `helm` through its parent target.
+- [testing-e2e](testing-e2e.md): `test-e2e-was-deep-tas-extended` and its shards also enable `GenericWorkload=true`.
+- [testing-e2e](testing-e2e.md): the singlecluster baseline taxonomy comment lists `certs` and `ha`, but no spec in that folder uses them. The page now names the labels that the specs use.
+- [testing-e2e](testing-e2e.md): the sequential baseline taxonomy comment lists `certs` and `reconcile`, but no spec uses them. The page now names the labels that the specs use.
+- [testing-e2e](testing-e2e.md): `e2e-test.sh` runs all compiled `*.test` binaries under the target folder. `e2e-multikueue-test.sh` is no longer unchanged: it compiles in the background to warm the cache, then runs `ginkgo run` from source.
+- [testing-e2e](testing-e2e.md): the dev-mode operator install skips only when the installed version is the requested version. It installs again when the version is different.
+- [testing-e2e](testing-e2e.md): the MultiKueue `ginkgo run --junit-report` command is history. The current command has no JUnit report.
+- [testing-e2e](testing-e2e.md): only the `test-multikueue-e2e-extended*` targets export operator versions from `deps.mk`. The baseline target exports none.
+- [testing-e2e](testing-e2e.md): `WaitForKueueAvailability` calls `WaitForWebhookDataPath`, then waits for leader election and the garbage collector. It does not end with it.
+- [testing-e2e](testing-e2e.md): the `baseline` and `extended` e2e configs run 1 Kueue replica, not 2. The site guide says 2; the code differs. The `kueue@` commits in the "does not exist" notes now name a3b839e52.
+
 ### Audit of workload-aware-scheduling against kueue@a3b839e52
 
 Audit of workload-aware-scheduling against kueue@a3b839e52: 62 claims checked, 9 fixed.

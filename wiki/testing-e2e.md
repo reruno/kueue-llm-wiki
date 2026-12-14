@@ -5,13 +5,21 @@ description: "E2E tests run Kueue against a real (Kind-based) Kubernetes cluster
 tags: [developer-workflow]
 sources:
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk
   - id: hack-testing-e2e-common.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing/e2e-common.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/testing/e2e-common.sh
   - id: hack-testing-e2e-test.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing/e2e-test.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/testing/e2e-test.sh
   - id: hack-testing-e2e-multikueue-test.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/hack/testing/e2e-multikueue-test.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/testing/e2e-multikueue-test.sh
+  - id: test-util-behavioral-e2e-components.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/util/behavioral/e2e/components.go
+  - id: test-e2e-sequential-baseline-ha_test.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/sequential/baseline/ha_test.go
+  - id: test-e2e-config-baseline-kustomization.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/config/baseline/kustomization.yaml
+  - id: test-e2e-config-default-kustomization.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/config/default/kustomization.yaml
   - id: test-e2e
     resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/test/e2e
   - id: site-content-en-community-contribution_guidelines-testing.md
@@ -53,7 +61,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17847
   - id: pr-17629
     resource: https://github.com/kubernetes-sigs/kueue/pull/17629
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:51:16Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # E2E tests
@@ -63,7 +72,7 @@ generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
 - Real `kubelet` + real `kube-scheduler`. Pod placement actually happens.
 - External operator reconciliation — JobSet, KubeRay, Kubeflow Training, LeaderWorkerSet, AppWrapper, cert-manager, Prometheus Operator are installed and run.
 - Image loading, RBAC, CRD apply paths — things that are bypassed by envtest.
-- Upgrade / downgrade behavior (historical: an `upgrade` suite installed a prior release, then upgraded to the current build; there is no upgrade make target or `test/e2e/upgrade/` folder at kueue@3bbb8cce4, although `pull-kueue-test-e2e-upgrade-main` and `pull-kueue-test-e2e-certmanager-upgrade-main` appear in the CI corpus, e.g. issue-12444.md, issue-11792.md).
+- Upgrade / downgrade behavior (historical: an `upgrade` suite installed a prior release, then upgraded to the current build; there is no upgrade make target or `test/e2e/upgrade/` folder at kueue@a3b839e52, although `pull-kueue-test-e2e-upgrade-main` and `pull-kueue-test-e2e-certmanager-upgrade-main` appear in the CI corpus, e.g. issue-12444.md, issue-11792.md).
 
 Because each e2e suite spins up its own Kind cluster(s), each suite is expensive. The MultiKueue suite was ~19 min sequential / ~22 min parallel when it was last benchmarked ([issue #10200](https://github.com/kubernetes-sigs/kueue/issues/10200)).
 
@@ -73,14 +82,14 @@ Every target below is in `hack/make/test.mk` (formerly `Makefile-test.mk`; see [
 
 | Make target | E2E folder | What it covers |
 |---|---|---|
-| `test-e2e-baseline` | `test/e2e/singlecluster/baseline/` | Core singlecluster e2e: certs, batch Job, Pod, Deployment, StatefulSet, fair sharing, kueuectl, metrics, visibility, HA. |
+| `test-e2e-baseline` | `test/e2e/singlecluster/baseline/` | Core singlecluster e2e: batch Job, Pod, Deployment, StatefulSet, fair sharing, kueuectl, metrics, Prometheus, visibility, provisioning, TAS, RBAC. The HA specs (`feature:ha`) are in `test/e2e/sequential/baseline/`, not in this folder[^test-e2e-sequential-baseline-ha_test.go]. |
 | `test-e2e-extended` (+ `-shard-0/1/2`) | `test/e2e/singlecluster/extended/` | Job-framework integrations against real operators: AppWrapper, CapacityBuffer, JAX, JobSet, KubeRay, LeaderWorkerSet, DisaggregatedSet, PyTorch, TrainJob, MPI. The shards split KubeRay (shards 0 and 2, selected by `shard:kuberay-a` and `shard:kuberay-b`) from the other operators (shard 1). |
 | `test-multikueue-e2e-baseline` | `test/e2e/multikueue/baseline/` | Manager + worker Kind clusters; [multikueue](multikueue.md) dispatch flow. |
 | `test-multikueue-e2e-extended` (+ `-shard-0/1`, `-ray-autoscaling`) | `test/e2e/multikueue/extended/` | MultiKueue with external job integrations; shard 1 is KubeRay, `-ray-autoscaling` is KubeRay autoscaling. |
 | `test-multikueue-e2e-sequential` (+ `-shard-0/1`) | `test/e2e/multikueue/sequential/` | Disruptive MultiKueue specs that cannot run in parallel ([issue #10200](https://github.com/kubernetes-sigs/kueue/issues/10200)). |
 | `test-e2e-multikueue-dra` | `test/e2e/multikueue/dra/` | MultiKueue + DynamicResourceAllocation. |
 | `test-tas-e2e-baseline` / `test-tas-e2e-extended` (+ `-shard-0/1`) | `test/e2e/singlecluster/tasapi/{baseline,extended}/` | Topology-aware scheduling end-to-end; uses `kind-cluster-tas.yaml`. `test-e2e-tas-*` are aliases; `test-e2e-was-tas-*` run the same suites with `WAS_ENABLED=true`. |
-| `test-tas-e2e-deepintegration` | `test/e2e/singlecluster/tasapi/deepintegration/` | TAS deep-integration specs (used by `test-e2e-was-deep-tas-baseline-basic-fit`). |
+| `test-tas-e2e-deepintegration` | `test/e2e/singlecluster/tasapi/` (all of it), config `tasapi/deepintegration` | TAS deep-integration specs. The default label filter is `feature:was-deepintegration`. `test-e2e-was-deep-tas-baseline-basic-fit` uses it with `feature:tas-basic-fit`[^hack-make-test.mk]. |
 | `test-e2e-dra-baseline` / `test-e2e-dra-counter` / `test-e2e-dra-capacity` / `test-e2e-dra-tas` | `test/e2e/dra/{whole-device,counter,capacity,tas}/` | DRA support path; `test-e2e-dra-tas` runs DRA together with TAS. |
 | `test-e2e-certmanager` | `test/e2e/certmanager/` | cert-manager-backed webhooks. |
 | `test-e2e-networkpolicy` | `test/e2e/networkpolicy/` | The opt-in NetworkPolicies (pr-14142): asserts the controller-manager policy by name, selector and exact port set, and checks that a listed port is reachable and an unlisted one denied, using a labelled listener Pod. Run with `E2E_NETWORK_POLICIES=true`. See [security-authn-authz: Opt-in NetworkPolicies (pr-14142)](security-authn-authz.md#opt-in-networkpolicies-pr-14142). |
@@ -91,13 +100,13 @@ Every target below is in `hack/make/test.mk` (formerly `Makefile-test.mk`; see [
 
 **NetworkPolicies in the baseline suites.** `run-test-e2e-baseline-%` and `run-test-e2e-sequential-baseline-%` set `E2E_NETWORK_POLICIES=true`, so admission, metrics and visibility run under the policies. With kustomize, `kueue_deploy` applies `config/networkpolicy` after Kueue; with Helm, the chart's `networkPolicy.enabled` is set. kind's default CNI enforces NetworkPolicy, so no extra agent is installed. The baseline run also sets `E2E_EXTRA_TARGET_FOLDER=networkpolicy`, so `e2e-test.sh` runs `test/e2e/networkpolicy/...` after the main suite. That second run clears `GINKGO_ARGS` and writes `networkpolicy.json`. A change that adds a Kueue listener port, or moves one in the e2e configs, must update the policy too. pr-14142 had to do this for the sequential-baseline visibility-port test[^pr-14142][^hack-make-test.mk][^hack-testing-e2e-test.sh][^hack-testing-e2e-common.sh].
 
-There is no `test-e2e`, `test-multikueue-e2e-main`, `test-tas-e2e`, `test-e2e-dra`, `test-e2e-upgrade`, `test-e2e-certmanager-upgrade` or `test-e2e-customconfigs` target at kueue@3bbb8cce4; use the baseline/extended targets above.
+There is no `test-e2e`, `test-multikueue-e2e-main`, `test-tas-e2e`, `test-e2e-dra`, `test-e2e-upgrade`, `test-e2e-certmanager-upgrade` or `test-e2e-customconfigs` target at kueue@a3b839e52; use the baseline/extended targets above.
 
-Add `-helm` to any supported target (`test-e2e-baseline-helm`, `test-e2e-extended-helm`, `test-tas-e2e-baseline-helm`, `test-tas-e2e-extended-helm`, `test-e2e-sequential-baseline-helm`, `test-e2e-sequential-extended-helm`) to install via Helm instead of kustomize. Or set `E2E_USE_HELM=true`. MultiKueue has its own Helm variants: `test-multikueue-e2e-baseline-helm`, `-extended-helm`, `-sequential-helm`, `-extended-ray-autoscaling-helm` and `test-e2e-multikueue-dra-helm`. The old `test-multikueue-e2e-helm` target, which depended on an undefined target, no longer exists[^hack-make-test.mk]. **Helm is built on demand** (pr-17882): `setup-e2e-env` no longer depends on `helm` unless `E2E_USE_HELM=true`, and every `-helm` target, `test-e2e-sequential-extended` (and `-shard-1`, Spark operator) and the DRA targets (`test-e2e-dra-baseline`, `-counter`, `-capacity`, `test-e2e-multikueue-dra`, DRA example driver) list `helm` themselves. A new target that installs a chart must do the same, or it fails with `helm` missing on a fresh checkout.
+Add `-helm` to any supported target (`test-e2e-baseline-helm`, `test-e2e-extended-helm`, `test-tas-e2e-baseline-helm`, `test-tas-e2e-extended-helm`, `test-e2e-sequential-baseline-helm`, `test-e2e-sequential-extended-helm`) to install via Helm instead of kustomize. Or set `E2E_USE_HELM=true`. MultiKueue has its own Helm variants: `test-multikueue-e2e-baseline-helm`, `-extended-helm`, `-sequential-helm`, `-extended-ray-autoscaling-helm` and `test-e2e-multikueue-dra-helm`. The old `test-multikueue-e2e-helm` target, which depended on an undefined target, no longer exists[^hack-make-test.mk]. **Helm is built on demand** (pr-17882): `setup-e2e-env` no longer depends on `helm` unless `E2E_USE_HELM=true`, and these targets list `helm` themselves: the `-helm` targets (`test-e2e-multikueue-dra-helm` gets it through `test-e2e-multikueue-dra`, and the `test-e2e-tas-*-helm` aliases through their targets), `test-e2e-sequential-extended` (and `-shard-1`, Spark operator), `test-multikueue-e2e-extended` (and `-shard-0`), and the DRA targets (`test-e2e-dra-baseline`, `-counter`, `-capacity`, `-tas`, `test-e2e-multikueue-dra`, DRA example driver)[^hack-make-test.mk]. A new target that installs a chart must do the same, or it fails with `helm` missing on a fresh checkout.
 
 **Helm and kustomize e2e now test the same configuration.** The Helm path used to carry its own copy of the manager configuration in `test/e2e/config/{default,certmanager}/values.yaml`. Nobody kept it in sync, so Helm e2e ran with **no feature gates enabled** and some settings missing. `helm_install` in `hack/testing/e2e-common.sh` now takes the kustomization directory as a third argument (`test/e2e/config/${E2E_CONFIG_FOLDER:-default}` or `test/e2e/config/certmanager`), runs `kustomize build`, and derives the manager configuration and replica count from it. Edit only the kustomize config[^pr-16348]. It also sets the chart's `enableAlphaAPIs` to `true` exactly when the kustomize build contains a CRD from `config/components/crd/alpha`. Without this, the 4 PreemptionConfig RBAC specs failed under Helm because the chart skipped the alpha CRDs[^pr-17050].
 
-**WAS deep-integration TAS targets.** `test-e2e-was-deep-tas-*` (baseline, extended, and two shards) run the `singlecluster/tasapi` suites with `SchedulerLibraryIntegration=true` and `SchedulerLibraryDeepIntegration=true` passed via `E2E_EXTRA_KUEUE_FEATURE_GATES`[^pr-16753] (part of [#15333](https://github.com/kubernetes-sigs/kueue/issues/15333)).
+**WAS deep-integration TAS targets.** `test-e2e-was-deep-tas-*` (baseline, extended, and two shards) run the `singlecluster/tasapi` suites with `SchedulerLibraryIntegration=true` and `SchedulerLibraryDeepIntegration=true` passed via `E2E_EXTRA_KUEUE_FEATURE_GATES`[^pr-16753]. The extended target and its two shards also pass `GenericWorkload=true`[^hack-make-test.mk] (part of [#15333](https://github.com/kubernetes-sigs/kueue/issues/15333)).
 
 **When to write an e2e test at all.** Per the writing-tests guide, only when the behaviour needs real kubelets, kube-scheduler, kube-controller-manager or a real operator. Specs that change shared Kueue configuration belong in a sequential suite[^pr-16723] (see [testing: Community test-writing guidelines](testing.md#community-test-writing-guidelines)).
 
@@ -138,19 +147,19 @@ GINKGO_ARGS="--label-filter=feature:spark" make test-e2e-sequential-extended
 
 ### E2E singlecluster label taxonomy
 
-- Baseline (`test-e2e-baseline`): `certs, deployment, job, fairsharing, kueuectl, metrics, pod, statefulset, visibility, ha`.
+- Baseline (`test-e2e-baseline`): the taxonomy comment in `test.mk` lists `certs, deployment, job, fairsharing, kueuectl, metrics, pod, statefulset, visibility, ha`. The specs in `test/e2e/singlecluster/baseline/` do not use `certs` or `ha`. They also use `capacitybuffer`, `cohort`, `concurrent-admission`, `prometheus`, `provisioning`, `rbac` and `tas`.
 - Extended (`test-e2e-extended`): `appwrapper, capacitybuffer, jaxjob, jobset, kuberay, leaderworkerset, disaggregatedset, pytorchjob, trainjob, mpijob`. The taxonomy comment in `test.mk` lists only eight of them; the shard label filters are the full list.
 
 [^hack-make-test.mk]
 
 ### E2E customconfigs label taxonomy
 
-- Baseline (`test-e2e-sequential-baseline`): `admissionfairsharing, certs, failurerecoverypolicy, localqueuemetrics, managejobswithoutqueuename, objectretentionpolicies, podintegrationautoenablement, reconcile, visibility, waitforpodsready`.
+- Baseline (`test-e2e-sequential-baseline`): the taxonomy comment in `test.mk` lists `admissionfairsharing, certs, failurerecoverypolicy, localqueuemetrics, managejobswithoutqueuename, objectretentionpolicies, podintegrationautoenablement, reconcile, visibility, waitforpodsready`. No spec uses `certs` or `reconcile`: `reconcile_test.go` uses `feature:managedjobsnamespaceselectoralwaysrespected`. The specs also use `ha`, `pod`, `configurablepreemption`, `configurablepreemptionlimits`, `dqolocalcapacityprovider`, `quotacheckstrategy` and `workloadpriorityclassdefaulting`.
 - Extended (`test-e2e-sequential-extended`): `managejobswithoutqueuename, workloadidentifierannotations, disaggregatedset, spark`.
 
 ### What `e2e-test.sh` does, in order (and how to read its timing)
 
-Since pr-17822 (main, 2026-10-28) the singlecluster script starts `ginkgo build ./test/e2e/<E2E_TARGET_FOLDER>` **in the background** as soon as it starts. It then builds the kind node image, creates the cluster (in the background) while preparing images, deploys Kueue, waits for the compile, and runs the compiled `<folder>/<basename>.test` binary instead of `ginkgo run` compiling from source. Compilation used to start only after Kueue was ready, while most of the job's CPU sat idle during cluster bring-up. In CI this cut about 42–44 s from time-to-first-spec on the baseline and extended jobs. `e2e-multikueue-test.sh` is unchanged[^pr-17822][^hack-testing-e2e-test.sh].
+Since pr-17822 (main, 2026-10-28) the singlecluster script starts `ginkgo build ./test/e2e/<E2E_TARGET_FOLDER>` **in the background** as soon as it starts. It then builds the kind node image, creates the cluster (in the background) while preparing images, deploys Kueue, waits for the compile, and runs all compiled `*.test` binaries under the target folder (sorted) instead of `ginkgo run` compiling from source. Compilation used to start only after Kueue was ready, while most of the job's CPU sat idle during cluster bring-up. In CI this cut about 42–44 s from time-to-first-spec on the baseline and extended jobs[^pr-17822][^hack-testing-e2e-test.sh]. `e2e-multikueue-test.sh` now also starts `ginkgo build -ldflags="-w -s" -r` in the background. It does not run the binaries: it runs `ginkgo run` on `./test/e2e/<E2E_TARGET_FOLDER>/...` from source, and the compile only warms the build cache[^hack-testing-e2e-multikueue-test.sh].
 
 Every setup step is wrapped in `e2e_timed <label> <cmd>` (`hack/testing/e2e-common.sh`, pr-17704, fixes issue-17702), which logs a line in the same format as the `make-timing` lines:
 
@@ -191,7 +200,7 @@ These env vars are ignored in `ci` mode. They only take effect with `E2E_MODE=de
 
 - **`E2E_SKIP_REINSTALL=true`** — if the Kueue controller Deployment already exists in the cluster, skip reinstalling it. Useful when you're only changing test code and the controller image is fine as-is. Does not skip reinstall if the Deployment is missing.
 - **`E2E_SKIP_IMAGE_RELOAD=true`** — skip `docker pull` for dependency images (JobSet controller, KubeRay, etc.) that are already in your local Docker cache, and skip loading an image into Kind worker nodes when the image reference is already present in the node's containerd store. Big speedup on multi-node clusters.
-- **`E2E_ENFORCE_OPERATOR_UPDATE=true`** — invert the usual behavior: force re-installing external operators (MPI, KubeRay, JobSet, Kubeflow Trainer, LeaderWorkerSet, AppWrapper, cert-manager) on every run. Default in dev mode is to install operators only once per cluster lifetime.
+- **`E2E_ENFORCE_OPERATOR_UPDATE=true`** — invert the usual behavior: force re-installing external operators (MPI, KubeRay, JobSet, Kubeflow Trainer, LeaderWorkerSet, AppWrapper, cert-manager) on every run. By default, dev mode skips the install of an operator that is already in the cluster with the requested version. It installs again when the version is different[^hack-testing-e2e-common.sh].
 
 Note: the Kueue controller image *is* always reloaded into the cluster unless `E2E_SKIP_REINSTALL=true`, because you may rebuild it with `make kind-image-build` under the same tag.
 
@@ -225,7 +234,7 @@ See [metrics](metrics.md) for what's exposed.
 
 ### Legacy (historical): interactive attach mode
 
-Before `E2E_MODE=dev`, the way to keep a cluster for manual investigation was the following. This is historical: neither `E2E_RUN_ONLY_ENV` nor `test-multikueue-e2e-main` is wired up at kueue@3bbb8cce4.
+Before `E2E_MODE=dev`, the way to keep a cluster for manual investigation was the following. This is historical: neither `E2E_RUN_ONLY_ENV` nor `test-multikueue-e2e-main` is wired up at kueue@a3b839e52.
 
 ```shell
 E2E_RUN_ONLY_ENV=true make kind-image-build test-multikueue-e2e-main
@@ -236,7 +245,7 @@ E2E_RUN_ONLY_ENV=true make kind-image-build test-multikueue-e2e-main
     -r ./test/e2e/multikueue
 ```
 
-`E2E_RUN_ONLY_ENV` is still documented in the site guide but is not read by any `hack/testing` script at kueue@3bbb8cce4; use `E2E_MODE=dev`.
+`E2E_RUN_ONLY_ENV` is still documented in the site guide but is not read by any `hack/testing` script at kueue@a3b839e52; use `E2E_MODE=dev`.
 
 ## The full MultiKueue invocation
 
@@ -264,7 +273,7 @@ E2E_KIND_VERSION="kindest/node:v1.35.0" KIND_CLUSTER_NAME=kind \
   ./hack/testing/e2e-multikueue-test.sh
 ```
 
-Which eventually runs:
+At that time, the script ran this command:
 
 ```shell
 ./bin/ginkgo run --junit-report=junit.xml --json-report=e2e.json \
@@ -272,7 +281,9 @@ Which eventually runs:
   -v ./test/e2e/multikueue/...
 ```
 
-In practice you don't call the script directly — `make test-multikueue-e2e-baseline` fills in the versions from `hack/make/deps.mk`. Reach for the raw invocation when you need to pin a non-default version of a dependency (e.g. reproduce a bug with JobSet `v0.10.x`).
+Today the script runs `ginkgo run <GINKGO_ARGS> --json-report=e2e.json --output-dir=$ARTIFACTS -v ./test/e2e/<E2E_TARGET_FOLDER>/...`, without a JUnit report[^hack-testing-e2e-multikueue-test.sh].
+
+In practice you don't call the script directly. The `test-multikueue-e2e-extended*` targets export the operator versions from `hack/make/deps.mk`. `test-multikueue-e2e-baseline` exports no operator version, so it installs no external job operator. `test-multikueue-e2e-sequential` passes only `CLUSTERPROFILE_VERSION`[^hack-make-test.mk]. Reach for the raw invocation when you need to pin a non-default version of a dependency (e.g. reproduce a bug with JobSet `v0.10.x`).
 
 ## Parallelization
 
@@ -286,7 +297,7 @@ Cluster-scoped object names are suffixed per parallel worker; namespaces are cre
 
 ## Extra images for MultiKueue suites
 
-The MultiKueue `ClusterProfile` plugin specs use the **upstream** secretreader image, `registry.k8s.io/cluster-inventory-api/secretreader:${CLUSTERPROFILE_VERSION}`. It is mounted directly into the Kueue manager Pod (`hack/testing/e2e-common.sh`). pr-17686 (fixes #10390) removed Kueue's custom build of the plugin, the `kind-secretreader-plugin-image-build` dependency of `test-multikueue-e2e-sequential` and `CLUSTERPROFILE_PLUGIN_IMAGE_VERSION`. The custom build existed only for Kubernetes 1.34, which pr-17807 dropped first. The PR verified the specs with `GINKGO_ARGS=--focus=ClusterProfile.*plugins make test-multikueue-e2e-sequential` on 1.35, 1.36 and 1.37. The Ray-mini image is built by `kind-ray-project-mini-image-build` (top-level `Makefile`). There is no `test-multikueue-e2e-parallel-builds` target at kueue@966f00d21.
+The MultiKueue `ClusterProfile` plugin specs use the **upstream** secretreader image, `registry.k8s.io/cluster-inventory-api/secretreader:${CLUSTERPROFILE_VERSION}`. It is mounted directly into the Kueue manager Pod (`hack/testing/e2e-common.sh`). pr-17686 (fixes #10390) removed Kueue's custom build of the plugin, the `kind-secretreader-plugin-image-build` dependency of `test-multikueue-e2e-sequential` and `CLUSTERPROFILE_PLUGIN_IMAGE_VERSION`. The custom build existed only for Kubernetes 1.34, which pr-17807 dropped first. The PR verified the specs with `GINKGO_ARGS=--focus=ClusterProfile.*plugins make test-multikueue-e2e-sequential` on 1.35, 1.36 and 1.37. The Ray-mini image is built by `kind-ray-project-mini-image-build` (top-level `Makefile`). There is no `test-multikueue-e2e-parallel-builds` target at kueue@a3b839e52.
 
 ## Flake patterns
 
@@ -304,7 +315,7 @@ The e2e analogue of the integration pattern. [issue #6525](https://github.com/ku
 
 ### Waiting for webhooks after a restart or `caBundle` change
 
-Sequential specs that restart Kueue or restore the webhook `caBundle` must wait until the **apiserver can actually call the webhooks**, not just for ready Pods or EndpointSlices, which do not mean stale connections have been dropped. Use `e2e.WaitForWebhookDataPath(ctx, k8sClient)`: a dry-run `ResourceFlavor` create retried for `LongTimeout`. `WaitForKueueAvailability` already ends with it. pr-17847 removed `SetLocalQueueStopPolicyWithTimeout`, whose long timeout had been hiding exactly this wait in `default_config_test.go` (fixes issue-17819).
+Sequential specs that restart Kueue or restore the webhook `caBundle` must wait until the **apiserver can actually call the webhooks**, not just for ready Pods or EndpointSlices, which do not mean stale connections have been dropped. Use `e2e.WaitForWebhookDataPath(ctx, k8sClient)`: a dry-run `ResourceFlavor` create retried for `LongTimeout`. `WaitForKueueAvailability` already calls it, after the webhook endpoint check. Then it also waits for leader election and for the garbage collector to watch Workloads[^test-util-behavioral-e2e-components.go]. pr-17847 removed `SetLocalQueueStopPolicyWithTimeout`, whose long timeout had been hiding exactly this wait in `default_config_test.go` (fixes issue-17819).
 
 ### Teardown order
 
@@ -313,7 +324,7 @@ Delete ClusterQueues **before** their LocalQueues in `AfterEach` when Variants o
 ## Reproducing CI failures locally
 
 1. **Copy the CI invocation.** Open the Prow URL (`https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/kubernetes-sigs_kueue/<PR>/<job>/<run>`) and scroll down to find the exact env vars passed to `./hack/testing/e2e-*.sh`. Reproduce locally with the same versions.
-2. **Collect controller logs.** In e2e, Kueue runs as two controller replicas. Logs are at `kind-worker/pods/kueue-system_kueue-controller-manager*/manager/` and `kind-worker2/...`. Each log line includes `file:line`, e.g. `core/clusterqueue_controller.go:341`.
+2. **Collect controller logs.** The replica count of the Kueue controller depends on the e2e config. The `baseline` and `extended` configs use 1 replica. The `default`, DRA and `multikueue/sequential` configs use 2 replicas[^test-e2e-config-baseline-kustomization.yaml][^test-e2e-config-default-kustomization.yaml]. The site testing guide says that e2e always runs 2 replicas; the code differs[^site-content-en-community-contribution_guidelines-testing.md]. Logs are at `kind-worker/pods/kueue-system_kueue-controller-manager*/manager/` and `kind-worker2/...`. Each log line includes `file:line`, e.g. `core/clusterqueue_controller.go:341`.
 3. **Add CPU pressure.** `sudo apt install stress && /usr/bin/stress --cpu 80` alongside the test emulates Prow's resource pressure and surfaces timeout issues faster.
 4. **Repeat.** `GINKGO_ARGS="--repeat=10"` or `--until-it-fails`.
 
@@ -341,3 +352,9 @@ Bot rerun commands (in the PR):
 [^pr-16753]: [PR #16753](https://github.com/kubernetes-sigs/kueue/pull/16753)
 [^pr-16723]: [PR #16723](https://github.com/kubernetes-sigs/kueue/pull/16723)
 [^pr-17822]: [PR #17822](https://github.com/kubernetes-sigs/kueue/pull/17822)
+[^hack-testing-e2e-multikueue-test.sh]: [`hack/testing/e2e-multikueue-test.sh`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/testing/e2e-multikueue-test.sh#L118-L154)
+[^test-util-behavioral-e2e-components.go]: [`test/util/behavioral/e2e/components.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/util/behavioral/e2e/components.go#L244-L251)
+[^test-e2e-sequential-baseline-ha_test.go]: [`test/e2e/sequential/baseline/ha_test.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/sequential/baseline/ha_test.go#L38)
+[^test-e2e-config-baseline-kustomization.yaml]: [`test/e2e/config/baseline/kustomization.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/config/baseline/kustomization.yaml#L7-L9)
+[^test-e2e-config-default-kustomization.yaml]: [`test/e2e/config/default/kustomization.yaml`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/test/e2e/config/default/kustomization.yaml#L11-L13)
+[^site-content-en-community-contribution_guidelines-testing.md]: [Kueue testing guide](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/site/content/en/community/contribution_guidelines/testing.md)
