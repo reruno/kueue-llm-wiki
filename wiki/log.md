@@ -4,6 +4,24 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of dra against kueue@0d9e89905
+
+Audit of dra.md against kueue@0d9e89905: 78 claims checked, 13 fixed.
+
+- Old gate names `DynamicResourceAllocation` and `DRAExtendedResources`: removed on main, not "deprecated and locked". No migration helper exists in the code.
+- Code map: the `ResourceSliceCache` and `ExtendedResourceCache` links now point to the correct lines at kueue@0d9e89905.
+- `flavorassigner` snippet: `Set` takes `resources.NewAmount(...)`.
+- Issue #14563: closed by PR #14822, which keeps the reserved-Workload behaviour as intended. It is a known limitation, not an open issue.
+- PodSets that see each other's devices: removed the "all delegated resources" gap. pr-19729 decides each resource separately.
+- Preprocessing trigger (issue #14393): marked as history. `NeedsDRAReconcile` reads the effective PodSpecs on main.
+- LimitRange DeviceClass events: the backports shipped in v0.20.4 and v0.19.11. Removed "pending the next patch releases".
+- CEL pool check: the backports shipped in v0.20.4 and v0.19.11. The log is now `Skipping ResourceSlice pool` at V(5), and `poolInfo.validate` replaced `isComplete`.
+- Pool eligibility: invalid pools are logged at V(1), not V(4).
+- Requeue at the same generation: Kueue takes the newer `TotalRequests` from the LocalQueue copy.
+- Issue #15953: the dedicated reason `DRAResourcesUnresolved` exists on main. Removed "Open".
+- pr-16857 Warning event: it shipped in v0.21.0. Removed "Main only" and "next minor release".
+- Missing DeviceClass (pr-18809): DeviceClass create and delete requeue all pending Workloads with claim templates, not only Workloads that DRA holds back.
+
 ### Audit of integration-jobset against kueue@0d9e89905
 
 Audit of integration-jobset.md against kueue@0d9e89905: 31 claims checked, 1 fixed.
