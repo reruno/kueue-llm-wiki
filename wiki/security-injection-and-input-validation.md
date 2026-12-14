@@ -101,14 +101,19 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-19444
   - id: CVE-2026-100838
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-100838
-generated: { by: kueue-llm-wiki/agent, at: "2026-11-24T00:00:00Z" }
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1337
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1318
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:12:58Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Security — Injection, Input Validation, Path Traversal, and Code Execution
 
 ## Why this matters for Kueue
 
-Kueue's controller does not execute user-supplied code or shell out (the only `os/exec` is `kueuectl` passthrough, `cmd/kueuectl/app/passthrough/passthrough.go`). It reads files only from admin-controlled paths: the Configuration file (`pkg/config/config.go`) and MultiKueue `locationType: Path` kubeconfigs, which are prefix-confined to `/etc/multikueue/kubeconfigs/` by `MultiKueueKubeConfigPathValidation` (`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`). That keeps CWE-78 command injection and CWE-22 path traversal low, not absent. Four lower-impact attack surfaces remain:
+Kueue's controller does not execute user-supplied code or shell out (the only `os/exec` is `kueuectl` passthrough, `cmd/kueuectl/app/passthrough/passthrough.go`). It reads files only from admin-controlled paths: the Configuration file (`pkg/config/config.go`) and MultiKueue `locationType: Path` kubeconfigs, which are prefix-confined to `/etc/multikueue/kubeconfigs/` by the `MultiKueueKubeConfigPathValidation` feature gate (`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`). The gate is Beta and on by default since v0.20 (Alpha, off, in v0.19). When an admin disables the gate, the controller accepts any path.[^pkg-features-kube_features.go][^pkg-controller-admissionchecks-multikueue-multikueuecluster.go] That keeps CWE-78 command injection and CWE-22 path traversal low, not absent. Four lower-impact attack surfaces remain:
 
 1. **Constructed API requests.** Building label selectors, field paths, or URLs from `workload.Name` or annotation values.
 2. **Template rendering.** Anywhere Kueue formats an output by interpolating a user-supplied string — webhook responses, events, log messages, or future Helm-style template fields.
@@ -161,7 +166,7 @@ Applies to [KueueViz](dashboard.md). The CVE corpus has 11 XSS, 6 CSRF, and 1 op
 
 > Validate and sanitize all user-supplied namespace, name, and label values before using them to construct API requests or YAML payloads. Use the Kubernetes API typed clients rather than string-built URLs. Never pass user-supplied data to `exec.Command` or shell evaluation. Use a strict allowlist for any image or binary references.
 
-For Kueue, the simplified rule is: **validate at the webhook boundary, then trust the typed object thereafter.** Re-validation in the reconciler is fine for defense-in-depth but cannot replace webhook validation, because some objects bypass webhooks (existing CRs at upgrade, `--validate=false`).
+For Kueue, the simplified rule is: **validate at the webhook boundary, then trust the typed object thereafter.** Re-validation in the reconciler is fine for defense-in-depth but cannot replace webhook validation, because some objects bypass webhooks (existing CRs at upgrade, or objects written while the webhook is not registered). Note: `kubectl --validate=false` turns off only schema validation; admission webhooks still run.
 
 ## Specific checks during PR review
 
@@ -295,6 +300,8 @@ Also reinforcing only: CGM CLININET, CVE-2025-30050 (CWE-94), imported a module 
 - [admission](admission.md)
 - [dashboard](dashboard.md)
 
+[^pkg-features-kube_features.go]: [pkg/features/kube_features.go](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1337)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]: [validateKubeConfigPath](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1318)
 [^CVE-2026-80352]: [CVE-2026-80352](https://nvd.nist.gov/vuln/detail/CVE-2026-80352)
 [^CVE-2026-77180]: [CVE-2026-77180](https://nvd.nist.gov/vuln/detail/CVE-2026-77180)
 [^CVE-2026-52831]: [CVE-2026-52831](https://nvd.nist.gov/vuln/detail/CVE-2026-52831)

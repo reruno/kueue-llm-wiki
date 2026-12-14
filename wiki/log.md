@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security-injection-and-input-validation against kueue@0d9e89905
+
+Audit of [security-injection-and-input-validation](security-injection-and-input-validation.md) against kueue@0d9e89905: 14 claims checked, 2 fixed.
+
+- MultiKueue `locationType: Path` confinement: added that `MultiKueueKubeConfigPathValidation` is Beta and on by default since v0.20, and that a disabled gate accepts any path.
+- Webhook bypass examples: removed `kubectl --validate=false`, which turns off only schema validation, not admission webhooks.
+
 ### Audit of security-denial-of-service against kueue@0d9e89905
 
 Audit of security-denial-of-service against kueue@0d9e89905: 12 claims checked, 3 fixed.
