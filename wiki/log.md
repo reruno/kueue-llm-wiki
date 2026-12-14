@@ -4,6 +4,22 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of elastic-jobs against kueue@a3b839e52
+
+Audit of elastic-jobs against kueue@a3b839e52: 58 claims checked, 11 fixed.
+
+- [elastic-jobs](elastic-jobs.md): the elastic scheduling gate goes on the Pod templates of `batch/v1` Job, RayCluster, RayService and the SparkApplication executors. Plain Pods are not an elastic kind. A Job still uses `.spec.suspend` (errata `2026-12-12-elastic-jobs-scheduling-gate-kinds`).
+- [elastic-jobs](elastic-jobs.md): in the residual window, the cache charges only the covering slice of a non-TAS chain (PR #18397). The sum stays only for TAS slices and slices that each charge more of some resource (errata `2026-12-12-elastic-jobs-residual-window-charged-once`).
+- [elastic-jobs](elastic-jobs.md): `waitForPodsReady` is a cluster-wide Configuration setting, not a ClusterQueue setting. Added the per-job override with `WorkloadLevelWaitForPodsReady` (Alpha) (errata `2026-12-12-elastic-jobs-waitforpodsready-not-per-cq`).
+- [elastic-jobs](elastic-jobs.md): `normalizeActiveSlices` counts only replacements that are not evicted, and deletes a pending replacement when the admitted slice has a pending partial-preemption request.
+- [elastic-jobs](elastic-jobs.md): the PR #11327 history notes that an evicted slice now gets `WorkloadSliceReplaced` when a slice that is not evicted replaces it.
+- [elastic-jobs](elastic-jobs.md): the TAS preemption backports #17792 / #17797 shipped in v0.20.4 / v0.19.11. The text "pending the next patch releases" is removed.
+- [elastic-jobs](elastic-jobs.md): the PodsReady backports shipped in v0.20.4 / v0.19.11. The text "pending the next patch releases" is removed.
+- [elastic-jobs](elastic-jobs.md): the scheduling-equivalence backports #17682 / #17688 shipped in v0.20.4 / v0.19.11.
+- [elastic-jobs](elastic-jobs.md): removed the PR state "open" of PR #16778.
+- [elastic-jobs](elastic-jobs.md): removed the PR state of PR #18530. The text now says that it proposes a fix.
+- [elastic-jobs](elastic-jobs.md): removed a duplicate "Related pages" heading.
+
 ### Audit of cohort against kueue@a3b839e52
 
 Audit of cohort against kueue@a3b839e52: 46 claims checked, 5 fixed.
