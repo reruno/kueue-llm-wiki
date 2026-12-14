@@ -42,18 +42,21 @@ sources:
   - id: pr-20118
     resource: https://github.com/kubernetes-sigs/kueue/pull/20118
   - id: apis-kueue-v1beta2-localqueue_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/localqueue_types.go
   - id: pkg-controller-core-localqueue_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/localqueue_controller.go
   - id: pkg-cache-queue-manager.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/manager.go
+  - id: pkg-cache-scheduler-cache.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/scheduler/cache.go
   - id: pr-13885
     resource: https://github.com/kubernetes-sigs/kueue/pull/13885
   - id: pr-7449
     resource: https://github.com/kubernetes-sigs/kueue/pull/7449
   - id: pr-7793
     resource: https://github.com/kubernetes-sigs/kueue/pull/7793
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:13:06Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:19:08Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # LocalQueue
@@ -78,9 +81,9 @@ The Go type is `LocalQueue` in `apis/kueue/v1beta2/localqueue_types.go`[^apis-ku
 
 | Field | Default | Meaning |
 | :--- | :--- | :--- |
-| [`clusterQueue`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go#L37) | none | The name of the backing ClusterQueue. A CEL rule makes it immutable. |
-| [`stopPolicy`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go#L51) | `None` | `None`, `Hold` or `HoldAndDrain`. `Hold` stops new quota reservations, and admitted Workloads run to completion. `HoldAndDrain` also evicts admitted Workloads with reason `LocalQueueStopped`. |
-| [`fairSharing.weight`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go#L57) | `1` | The weight for [admission-fair-sharing](admission-fair-sharing.md). |
+| [`clusterQueue`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/localqueue_types.go#L37) | none | The name of the backing ClusterQueue. A CEL rule makes it immutable. |
+| [`stopPolicy`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/localqueue_types.go#L51) | `None` | `None`, `Hold` or `HoldAndDrain`. `Hold` stops new quota reservations, and admitted Workloads run to completion. `HoldAndDrain` also evicts admitted Workloads with reason `LocalQueueStopped`. |
+| [`fairSharing.weight`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/localqueue_types.go#L57) | `1` | The weight for [admission-fair-sharing](admission-fair-sharing.md). |
 
 ### Status
 
@@ -99,7 +102,7 @@ These fields let tenants see their usage without RBAC on the cluster-scoped Clus
 
 ### Active condition reasons
 
-The LocalQueue reconciler sets the condition[^pkg-controller-core-localqueue_controller.go] ([`localqueue_controller.go:175`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go#L175)):
+The LocalQueue reconciler sets the condition[^pkg-controller-core-localqueue_controller.go] ([`localqueue_controller.go:175`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/localqueue_controller.go#L175)):
 
 | Status | Reason | Cause |
 | :--- | :--- | :--- |
@@ -108,7 +111,7 @@ The LocalQueue reconciler sets the condition[^pkg-controller-core-localqueue_con
 | `False` | `ClusterQueueDoesNotExist` | The reconciler cannot find the ClusterQueue object. |
 | `False` | `ClusterQueueIsInactive` | The `Active` condition of the ClusterQueue is not `True`. |
 
-A LocalQueue whose `stopPolicy` is not `None` is not in the queue manager. The `Create` and `Update` event handlers add it only when the policy is `None`, and remove it when the policy changes away from `None` ([`localqueue_controller.go:252`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go#L252), [`localqueue_controller.go:300`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go#L300)). The scheduler cache keeps it.
+A LocalQueue whose `stopPolicy` is not `None` is not in the queue manager. The `Create` and `Update` event handlers add it only when the policy is `None`, and remove it when the policy changes away from `None` ([`localqueue_controller.go:252`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/localqueue_controller.go#L252), [`localqueue_controller.go:300`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/localqueue_controller.go#L300)). The scheduler cache keeps it.
 
 The namespace of the LocalQueue must match the `namespaceSelector` of the ClusterQueue. Otherwise the Workloads of the LocalQueue are not admitted.
 
@@ -142,7 +145,7 @@ metadata:
 
 ## Moving a LocalQueue to another ClusterQueue
 
-The API rejects a change of `spec.clusterQueue` (CEL rule `self == oldSelf`). To move tenants to another ClusterQueue, delete the LocalQueue and create it again with the new `spec.clusterQueue`. The queue manager also handles a ClusterQueue change in `Manager.UpdateLocalQueue`[^pkg-cache-queue-manager.go] ([`manager.go:628`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go#L628)).
+The API rejects a change of `spec.clusterQueue` (CEL rule `self == oldSelf`). To move tenants to another ClusterQueue, delete the LocalQueue and create it again with the new `spec.clusterQueue`. The queue manager also handles a ClusterQueue change in `Manager.UpdateLocalQueue`[^pkg-cache-queue-manager.go] ([`manager.go:628`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/manager.go#L628)).
 
 A LocalQueue move used to leave the **previous** ClusterQueue counting the moved Workloads as pending. The inflight cleanup now happens inside `Manager.RequeueWorkload`, before `info.Update` clears the source ClusterQueue, which fixes both the move and the `requeueAndUpdate` path ([PR #13885](https://github.com/kubernetes-sigs/kueue/pull/13885))[^pr-13885]. See [scheduler-internals: Popped heads must survive a snapshot failure](scheduler-internals.md#popped-heads-must-survive-a-snapshot-failure).
 
@@ -168,7 +171,7 @@ Other AFS accounting fixes that show up in LocalQueue `status.fairSharing` (`adm
 
 ## Metrics lifecycle across stop and delete (v0.21.0)
 
-- **Stop keeps counters, delete clears everything.** Stopping a LocalQueue (`stopPolicy: Hold`/`HoldAndDrain`) used to call `ClearLocalQueueMetrics()`, wiping cumulative counters (`kueue_local_queue_admitted_workloads_total`, `finished_workloads_total`, `evicted_workloads_total`) and histograms, and a later `kubectl delete` returned early from `Manager.DeleteLocalQueue()` (the queue was already out of the manager map), leaking counters recorded while stopped. `clearLQMetrics()` now calls `ClearLocalQueueGaugeMetrics()` (gauge scope only), and `LocalQueueReconciler.Delete()` explicitly calls `ClearLocalQueueMetrics()`[^pr-17968].
+- **Stop keeps counters, delete clears everything.** Stopping a LocalQueue (`stopPolicy: Hold`/`HoldAndDrain`) used to call `ClearLocalQueueMetrics()`, wiping cumulative counters (`kueue_local_queue_admitted_workloads_total`, `finished_workloads_total`, `evicted_workloads_total`) and histograms, and a later `kubectl delete` returned early from `Manager.DeleteLocalQueue()` (the queue was already out of the manager map), leaking counters recorded while stopped. `clearLQMetrics()` now calls `ClearLocalQueueGaugeMetrics()` (gauge scope only)[^pr-17968]. On main, `LocalQueueReconciler.Delete()` calls `Manager.DeleteLocalQueue()` first and then `Cache.DeleteLocalQueue()`. The cache calls `ClearLocalQueueMetrics()` under its write lock[^pkg-controller-core-localqueue_controller.go][^pkg-cache-scheduler-cache.go] ([`localqueue_controller.go:285`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/localqueue_controller.go#L285), [`cache.go:801`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/scheduler/cache.go#L801)). PR #17968 put a direct `ClearLocalQueueMetrics()` call in `Delete()`. A later change moved the call into the cache.
 - **Deleted queues are not resurrected.** Records for a Workload (e.g. `kueue_local_queue_evicted_workloads_total`) were checked against the scheduler cache, lock released, then recorded; nine call sites in `Evict` checked before the status write and recorded after, so a record after the clear recreated the series. They now go through `Cache.RecordLocalQueueMetricsForWorkload`, which checks the LocalQueue and `localQueueSelector` and records under one read lock; deletion clears under the write lock[^pr-18325] (fixes [issue #18322](https://github.com/kubernetes-sigs/kueue/issues/18322)).
 - **Unadmitted gauge.** `kueue_local_queue_unadmitted_workloads` could be reported after delete or stop: `DeleteLocalQueue` (also run on stop) cleared metrics before removing queued Workloads from the unadmitted tracker, whose removals re-reported the gauge, and updates checked the LocalQueue the Workload names now rather than the one in its old status. The manager now drops the LocalQueue first and each status checks its own LocalQueue[^pr-18608].
 - **Creation latency.** `kueue_local_queue_workload_creation_latency_seconds` (labels `name`, `namespace`, `job_kind`, `replica_role` plus LocalQueue custom labels) is recorded only while the LocalQueue exists and is not stopped, honouring `LocalQueueMetrics` and `metrics.localQueueMetrics`; the queue manager (keyed by LocalQueue) is consulted because a new Workload has no admission yet. The global histogram keeps only `job_kind` and `replica_role`[^pr-18295] (fixes [issue #18283](https://github.com/kubernetes-sigs/kueue/issues/18283)).
@@ -194,9 +197,10 @@ LocalQueue `status.pendingWorkloads` and `kueue_local_queue_pending_workloads` c
 [^pr-18608]: [PR #18608](https://github.com/kubernetes-sigs/kueue/pull/18608)
 [^pr-18295]: [PR #18295](https://github.com/kubernetes-sigs/kueue/pull/18295)
 [^pr-18806]: [PR #18806](https://github.com/kubernetes-sigs/kueue/pull/18806)
-[^apis-kueue-v1beta2-localqueue_types.go]: [`apis/kueue/v1beta2/localqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/localqueue_types.go)
-[^pkg-controller-core-localqueue_controller.go]: [`pkg/controller/core/localqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localqueue_controller.go)
-[^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/manager.go)
+[^apis-kueue-v1beta2-localqueue_types.go]: [`apis/kueue/v1beta2/localqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/localqueue_types.go)
+[^pkg-controller-core-localqueue_controller.go]: [`pkg/controller/core/localqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/localqueue_controller.go)
+[^pkg-cache-queue-manager.go]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/manager.go)
+[^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/scheduler/cache.go)
 [^pr-13885]: [PR #13885](https://github.com/kubernetes-sigs/kueue/pull/13885)
 [^pr-7449]: [PR #7449](https://github.com/kubernetes-sigs/kueue/pull/7449)
 [^pr-7793]: [PR #7793](https://github.com/kubernetes-sigs/kueue/pull/7793)

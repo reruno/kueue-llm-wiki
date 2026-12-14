@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of local-queue against kueue@0d9e89905
+
+Audit of local-queue.md against kueue@0d9e89905: 34 claims checked, 1 fixed.
+
+- Metrics lifecycle: `LocalQueueReconciler.Delete()` does not call `ClearLocalQueueMetrics()` directly now. `Cache.DeleteLocalQueue()` calls it under the cache write lock, after `Manager.DeleteLocalQueue()`.
+- Moved the code links from commit `272f3f31d96b` to `0d9e89905562`. The cited line numbers did not change.
+
 ### Audit of security-information-disclosure against kueue@0d9e89905
 
 Audit of security-information-disclosure.md against kueue@0d9e89905: 22 claims checked, 6 fixed.
