@@ -4,6 +4,21 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of dynamic-quota-orchestration against kueue@0d9e89905
+
+Audit of dynamic-quota-orchestration.md against kueue@0d9e89905: 92 claims checked, 9 fixed.
+
+- PR #16767: removed "no backport". The cherry-pick PR #18293 is in v0.20.5. The main fix is in v0.21.0.
+- PR #17698: removed "no backport". The fix is in v0.20.6 and v0.21.0.
+- PR #17709: removed "pending the next patch release". It is in v0.20.4.
+- The capacity-limit checks are no longer main-only. They came to release-0.20 in v0.20.5 and v0.20.6.
+- Effective quota expiration: the DQO requeues when half the TTL remains before the earliest `expirationTime`, not at that time.
+- Effective quota expiration: the DQO watch of ClusterQueues and Cohorts passes generation and `orchestratorRef` changes, not only generation changes.
+- Issues #18548 and #18593: removed the "open" state. They are known limitations on main.
+- PR #18594 is in v0.21.0. Its backport PR #19978 is in v0.20.10.
+- PR #19936 is in v0.20.10. Its cherry-pick PR #20270 is in v0.21.1.
+- Updated the code links to commit 0d9e899. The cited lines did not change.
+
 ### Audit of borrowing-and-lending against kueue@0d9e89905
 
 Audit of borrowing-and-lending.md against kueue@0d9e89905: 34 claims checked, 6 fixed.

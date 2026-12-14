@@ -27,19 +27,19 @@ sources:
   - id: issue-16356
     resource: https://github.com/kubernetes-sigs/kueue/issues/16356
   - id: pkg-util-resourcegroups-effective.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/resourcegroups/effective.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go
   - id: keps-12382-dynamic-quota-orchestration-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/keps/12382-dynamic-quota-orchestration/README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/keps/12382-dynamic-quota-orchestration/README.md
   - id: apis-kueue-v1alpha1-dynamicquotaorchestrator_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go
   - id: apis-kueue-v1alpha1-capacityprovider_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/capacityprovider_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1alpha1/capacityprovider_types.go
   - id: pkg-controller-core-dqo
-    resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo
+    resource: https://github.com/kubernetes-sigs/kueue/tree/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo
   - id: pr-16767
     resource: https://github.com/kubernetes-sigs/kueue/pull/16767
   - id: pkg-controller-core-dqo-discovery.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/discovery.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/discovery.go
   - id: pr-17698
     resource: https://github.com/kubernetes-sigs/kueue/pull/17698
   - id: issue-17697
@@ -51,7 +51,7 @@ sources:
   - id: issue-17522
     resource: https://github.com/kubernetes-sigs/kueue/issues/17522
   - id: pkg-controller-core-dqo-reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/reconciler.go
   - id: pr-18111
     resource: https://github.com/kubernetes-sigs/kueue/pull/18111
   - id: pr-18314
@@ -85,28 +85,31 @@ sources:
   - id: issue-18570
     resource: https://github.com/kubernetes-sigs/kueue/issues/18570
   - id: pkg-controller-core-localcapacity-capacity.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/localcapacity/capacity.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/localcapacity/capacity.go
   - id: pkg-controller-admissionchecks-multikueue-capacityprovider-reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/admissionchecks/multikueue/capacityprovider/reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/capacityprovider/reconciler.go
   - id: CHANGELOG-CHANGELOG-0.20.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.20.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
   - id: pkg-util-dqo-effective.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/dqo/effective.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go
   - id: pkg-controller-core-dqo-distribution.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go
   - id: pr-19936
     resource: https://github.com/kubernetes-sigs/kueue/pull/19936
   - id: apis-kueue-v1beta2-clusterqueue_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go
   - id: apis-kueue-v1alpha1-multikueuecapacityproviderconfig_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/multikueuecapacityproviderconfig_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1alpha1/multikueuecapacityproviderconfig_types.go
   - id: pkg-controller-core-indexer-indexer.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/indexer/indexer.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/indexer/indexer.go
   - id: pkg-controller-core-core.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/core.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/core.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:15:08Z" }
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:27:13Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Dynamic Quota Orchestration (DQO, CapacityProvider)
@@ -188,22 +191,22 @@ The object has one field, `spec.managerSubtreeRootRef` (`kind` and `name`). A CE
 
 | Code | Role |
 | :--- | :--- |
-| [`Reconciler.SetupWithManager`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/reconciler.go#L100) | Registers the watches (see below). |
-| [`Reconciler.Reconcile`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/reconciler.go#L240) | Runs discovery, then distribution, then writes the DQO status. |
-| [`reconcileDiscovery`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/discovery.go#L62) | Phase 1. Reads each provider, checks readiness and limits, and writes `status.effectiveCapacity`. |
-| [`providerNotReadyMessage`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/discovery.go#L49) | The readiness check of one provider. |
-| [`aggregateProviderCapacity`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/discovery.go#L137) | Adds one provider, with its multiplier, to the sum. |
-| [`reconcileDistribution`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L47) | Phase 2. Checks conflicts, resolves the subtree and writes the effective quota. |
-| [`findConflictingDistributingDQO`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L112) | Precedence between DQOs (ancestor root, or older DQO on the same root). |
-| [`checkManagedConflict`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L174) | Ownership check of one target, with the takeover rules. |
-| [`resolveSubtree`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L566) | A ClusterQueue root gives one target. A Cohort root gives a breadth-first walk over the `spec.cohortName` and `spec.parentName` indexes. |
-| [`calculateAllocations`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L272) | Splits each `(flavor, resource)` pair over the participants. |
-| [`distributeCapacityProportionally`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L440) | The largest-remainder method. |
-| [`buildEffectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L515) | Copies `spec.resourceGroups` and puts in the allocated `nominalQuota`. |
-| [`applyEffectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L299) | Writes the status of each ClusterQueue, then each Cohort, and returns the renewal time. |
-| [`nextExpirationTime`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go#L368) | Keeps or renews `expirationTime`. |
-| [`resourcegroups.EffectiveResourceGroups`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/resourcegroups/effective.go#L27) | The switch between effective and spec quota for all consumers. |
-| [`dqo.SetActiveCondition`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/dqo/effective.go#L51) | Sets `EffectiveQuotaActive` on a ClusterQueue or Cohort. |
+| [`Reconciler.SetupWithManager`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/reconciler.go#L100) | Registers the watches (see below). |
+| [`Reconciler.Reconcile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/reconciler.go#L240) | Runs discovery, then distribution, then writes the DQO status. |
+| [`reconcileDiscovery`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/discovery.go#L62) | Phase 1. Reads each provider, checks readiness and limits, and writes `status.effectiveCapacity`. |
+| [`providerNotReadyMessage`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/discovery.go#L49) | The readiness check of one provider. |
+| [`aggregateProviderCapacity`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/discovery.go#L137) | Adds one provider, with its multiplier, to the sum. |
+| [`reconcileDistribution`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L47) | Phase 2. Checks conflicts, resolves the subtree and writes the effective quota. |
+| [`findConflictingDistributingDQO`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L112) | Precedence between DQOs (ancestor root, or older DQO on the same root). |
+| [`checkManagedConflict`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L174) | Ownership check of one target, with the takeover rules. |
+| [`resolveSubtree`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L566) | A ClusterQueue root gives one target. A Cohort root gives a breadth-first walk over the `spec.cohortName` and `spec.parentName` indexes. |
+| [`calculateAllocations`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L272) | Splits each `(flavor, resource)` pair over the participants. |
+| [`distributeCapacityProportionally`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L440) | The largest-remainder method. |
+| [`buildEffectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L515) | Copies `spec.resourceGroups` and puts in the allocated `nominalQuota`. |
+| [`applyEffectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L299) | Writes the status of each ClusterQueue, then each Cohort, and returns the renewal time. |
+| [`nextExpirationTime`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L368) | Keeps or renews `expirationTime`. |
+| [`resourcegroups.EffectiveResourceGroups`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go#L27) | The switch between effective and spec quota for all consumers. |
+| [`dqo.SetActiveCondition`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go#L51) | Sets `EffectiveQuotaActive` on a ClusterQueue or Cohort. |
 
 The DQO controller watches these objects:[^pkg-controller-core-dqo-reconciler.go][^pkg-controller-core-indexer-indexer.go]
 
@@ -287,13 +290,13 @@ Omit `capacityDistribution` to validate what capacity a DQO computes (`status.ef
 
 **Correction (2026-10-21)**: this page said exceeding the limits deactivates the DQO. That is the KEP intent, but per issue-16356 discovery could aggregate more than 128 distinct flavors from valid providers (e.g. 64 + 64 + 1), and the `status.effectiveCapacity.flavors` update (`MaxItems=128`) was then **rejected by the API server**, leaving effective capacity unavailable[^issue-16356].
 
-**Fixed on main by pr-16767 (merged 2026-10-19; no backport in this snapshot).** `reconcileDiscovery` aggregates provider capacity, then, if the number of distinct flavors exceeds `maxEffectiveCapacityFlavors = 128` (a constant that must match the `MaxItems` marker on `EffectiveCapacity.Flavors`), sets `EffectiveCapacityComputed=False` with reason **`AggregationFailed`** and message "Aggregated capacity covers N distinct flavors, which exceeds the supported limit of 128", clears `status.effectiveCapacity`, and returns without attempting the invalid status update. Exactly 128 flavors is accepted. The maintainers chose this soft validation over raising `MaxItems`; the API comment and generated CRDs now describe the limit. Release note: "DQO: when the referenced CapacityProviders orchestrate more than 128 distinct flavors in total, the DQO now sets EffectiveCapacityComputed=False with reason AggregationFailed instead of failing to update its status."[^pr-16767][^pkg-controller-core-dqo-discovery.go][^apis-kueue-v1alpha1-dynamicquotaorchestrator_types.go]
+**Fixed on main by pr-16767 (released in v0.21.0; the release-0.20 cherry-pick [PR #18293](https://github.com/kubernetes-sigs/kueue/pull/18293) is in v0.20.5).**[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.21.md] `reconcileDiscovery` aggregates provider capacity, then, if the number of distinct flavors exceeds `maxEffectiveCapacityFlavors = 128` (a constant that must match the `MaxItems` marker on `EffectiveCapacity.Flavors`), sets `EffectiveCapacityComputed=False` with reason **`AggregationFailed`** and message "Aggregated capacity covers N distinct flavors, which exceeds the supported limit of 128", clears `status.effectiveCapacity`, and returns without attempting the invalid status update. Exactly 128 flavors is accepted. The maintainers chose this soft validation over raising `MaxItems`; the API comment and generated CRDs now describe the limit. Release note: "DQO: when the referenced CapacityProviders orchestrate more than 128 distinct flavors in total, the DQO now sets EffectiveCapacityComputed=False with reason AggregationFailed instead of failing to update its status."[^pr-16767][^pkg-controller-core-dqo-discovery.go][^apis-kueue-v1alpha1-dynamicquotaorchestrator_types.go]
 
-**Per-flavor resource limit (pr-17698, fixes issue-17697; merged on main 2026-10-23; no backport in the raw files).** The same overflow existed one level down. Each provider may report up to 64 resources per flavor, but the DQO sums providers per flavor, and `status.effectiveCapacity.flavors[].resources` has a CEL size rule of 64. Example (issue-17697.md): provider A reports `example.com/r-00` to `r-63` for `f1`, and provider B switches from `r-00` to `example.com/extra`, giving 65 resources. The API server rejected the status update (`resource capacity must have at most 64 entries`) and the reconciler kept retrying. Meanwhile the DQO kept its old `effectiveCapacity` with `EffectiveCapacityComputed=True`, so it looked healthy while its capacity was stale. Now `reconcileDiscovery` checks each flavor, in sorted order and after the 128-flavor check, against `maxEffectiveCapacityResourcesPerFlavor = 64`. This constant must match the CEL rule on `EffectiveCapacityFlavor.Resources`. On overflow it sets `EffectiveCapacityComputed=False`, reason `AggregationFailed`, message `Aggregated capacity for flavor "<f>" covers N distinct resources, which exceeds the supported limit of 64`, and clears `status.effectiveCapacity`. Exactly 64 is accepted. The KEP had named a `TooManyResourcesInAggregatedCapacity` reason for this case; `AggregationFailed` was chosen to match pr-16767. Release note: "DQO: when the referenced CapacityProviders together report more than 64 distinct resources for a flavor, the DQO now sets EffectiveCapacityComputed=False with reason AggregationFailed instead of failing to update its status."[^pr-17698][^issue-17697][^pkg-controller-core-dqo-discovery.go]
+**Per-flavor resource limit (pr-17698, fixes issue-17697; released in v0.20.6 and v0.21.0).**[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.21.md] The same overflow existed one level down. Each provider may report up to 64 resources per flavor, but the DQO sums providers per flavor, and `status.effectiveCapacity.flavors[].resources` has a CEL size rule of 64. Example (issue-17697.md): provider A reports `example.com/r-00` to `r-63` for `f1`, and provider B switches from `r-00` to `example.com/extra`, giving 65 resources. The API server rejected the status update (`resource capacity must have at most 64 entries`) and the reconciler kept retrying. Meanwhile the DQO kept its old `effectiveCapacity` with `EffectiveCapacityComputed=True`, so it looked healthy while its capacity was stale. Now `reconcileDiscovery` checks each flavor, in sorted order and after the 128-flavor check, against `maxEffectiveCapacityResourcesPerFlavor = 64`. This constant must match the CEL rule on `EffectiveCapacityFlavor.Resources`. On overflow it sets `EffectiveCapacityComputed=False`, reason `AggregationFailed`, message `Aggregated capacity for flavor "<f>" covers N distinct resources, which exceeds the supported limit of 64`, and clears `status.effectiveCapacity`. Exactly 64 is accepted. The KEP had named a `TooManyResourcesInAggregatedCapacity` reason for this case; `AggregationFailed` was chosen to match pr-16767. Release note: "DQO: when the referenced CapacityProviders together report more than 64 distinct resources for a flavor, the DQO now sets EffectiveCapacityComputed=False with reason AggregationFailed instead of failing to update its status."[^pr-17698][^issue-17697][^pkg-controller-core-dqo-discovery.go]
 
 ## Stale CapacityProvider status is not ready (pr-17523)
 
-Source: pr-17523.md (fixes issue-17522.md); manual backport pr-17709 (release-0.20), merged 2026-10-26, so pending the next patch release. Release note: "DynamicQuotaOrchestrator: Fixed a bug where stale CapacityProvider status could drive effective-capacity computation after a provider specification update. DQO now waits for current-generation synchronization."
+Source: pr-17523.md (fixes issue-17522.md); manual backport pr-17709 (release-0.20), released in v0.20.4. The main fix is in v0.21.0.[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.21.md] Release note: "DynamicQuotaOrchestrator: Fixed a bug where stale CapacityProvider status could drive effective-capacity computation after a provider specification update. DQO now waits for current-generation synchronization."
 
 A CapacityProvider spec update bumps `metadata.generation` but does not clear the previous `CapacitySynchronized` condition or `status.capacity`. Discovery accepted any `CapacitySynchronized=True`, so capacity published for the old spec drove effective capacity until the provider caught up. Now `providerNotReadyMessage(cp)` (`pkg/controller/core/dqo/discovery.go`) reports a provider as not ready in two cases:
 
@@ -302,28 +305,28 @@ A CapacityProvider spec update bumps `metadata.generation` but does not clear th
 
 Either case sets `EffectiveCapacityComputed=False` with reason `ProviderNotReady` and clears `status.effectiveCapacity`. Distribution then sets `Distributed=False` with reason `EffectiveCapacityNotComputed` ("Capacity discovery not ready") and leaves already-applied `effectiveQuotas` in force; they are not revoked automatically[^pkg-controller-core-dqo-reconciler.go]. Discovery resumes once the provider reports `True` for the current generation.
 
-**Contract for provider implementations** (API comment on the CapacityProvider status, KEP README): when publishing capacity for the current spec, set the `CapacitySynchronized` condition's `ObservedGeneration` to `metadata.generation`. DQO treats a missing, zero or mismatched value as not ready for any nonzero current generation, even when the condition is `True`. So a provider that never sets `ObservedGeneration` now keeps every DQO that references it in `ProviderNotReady`. The release-0.20 backport leaves out the main-only capacity-limit checks (pr-16767, pr-17698)[^pr-17709].
+**Contract for provider implementations** (API comment on the CapacityProvider status, KEP README): when publishing capacity for the current spec, set the `CapacitySynchronized` condition's `ObservedGeneration` to `metadata.generation`. DQO treats a missing, zero or mismatched value as not ready for any nonzero current generation, even when the condition is `True`. So a provider that never sets `ObservedGeneration` now keeps every DQO that references it in `ProviderNotReady`. The release-0.20 backport pr-17709 did not include the capacity-limit checks of pr-16767 and pr-17698.[^pr-17709] These checks came to release-0.20 later, in v0.20.5 and v0.20.6.[^CHANGELOG-CHANGELOG-0.20.md]
 
 ## Effective quota expiration (opt-in; main / v0.21)
 
 Source: pr-18314.md (implements the KEP-12382 update pr-18111.md). Problem: after a DQO is deleted, `capacityDistribution` is removed, or a provider stops reporting (`Distributed` goes False), the last `status.effectiveQuotas` stayed in force indefinitely.
 
 - **API.** `spec.capacityDistribution.effectiveQuotasTTLSeconds` on the DQO (`*int32`, no default, 60 to 604800 = 7 days; a seconds integer because `make lint-api` rejects `Duration` fields). `status.effectiveQuotas.expirationTime` on ClusterQueue and Cohort. `status.conditions` is **new on CohortStatus**.
-- **DQO side.** With the TTL set, every successful distribution sets `expirationTime = now + TTL`; it keeps the current value while the quota is unchanged and more than half the TTL remains, and requeues for that time. Without the TTL the DQO writes no `expirationTime` and **removes** an existing one. If one target's status update fails the DQO returns the error and retries with backoff; targets already written keep their new `expirationTime`.
-- **Condition.** The ClusterQueue and Cohort controllers set `EffectiveQuotaActive`: `True` with reason `Issued` or `Renewed`, or `False` with reason `Expired` once `expirationTime` passes, and requeue at `expirationTime`. A condition is used (not a clock check in the cache) because the DQO watches ClusterQueues/Cohorts only for generation changes and the Cohort update handler skips events unless spec or effective groups change, so nothing would fire when the time passes.
+- **DQO side.** With the TTL set, every successful distribution sets `expirationTime = now + TTL`, truncated to whole seconds. It keeps the current value while the quota is unchanged and more than half the TTL (and at most the TTL) remains. The DQO requeues when half the TTL remains before the earliest `expirationTime` of the subtree.[^pkg-controller-core-dqo-distribution.go] Without the TTL the DQO writes no `expirationTime` and **removes** an existing one. If one target's status update fails the DQO returns the error and retries with backoff; targets already written keep their new `expirationTime`.
+- **Condition.** The ClusterQueue and Cohort controllers set `EffectiveQuotaActive`: `True` with reason `Issued` or `Renewed`, or `False` with reason `Expired` once `expirationTime` passes, and requeue at `expirationTime`. A condition is used (not a clock check in the cache) because the DQO watches ClusterQueues/Cohorts only for generation changes and `orchestratorRef` changes (not for the passing of time)[^pkg-controller-core-dqo-reconciler.go], and the Cohort update handler skips events unless spec or effective groups change, so nothing would fire when the time passes.
 - **Consumers.** The scheduler cache, queue manager, metrics and MultiKueue capacity provider fall back to `spec.resourceGroups` **only when the condition is `False`**; they read the condition, not the clock. An effective quota without `expirationTime` never expires, so external writers keep today's behaviour.
 - **Gotchas.** Falling back to spec after an outage can grant more quota than the last reported capacity; leave the TTL unset or long to avoid that. The Cohort update filter now also passes an orchestrator change (fixes a skipped cache refresh when another orchestrator takes over an equal quota). Expiration is off by default; a Beta item re-evaluates a default TTL.
 
 ## Distribution condition reporting
 
-- **`DistributionIncomplete` ([PR #18552](https://github.com/kubernetes-sigs/kueue/pull/18552); v0.20.6 via pr-18675).** If a participant's status update fails mid-redistribution, the reconcile errors but used to keep `Distributed=True` although persisted quotas were a mix of old and new. It now sets `Distributed=Unknown` with reason `DistributionIncomplete` (Unknown, not False, so DQO ownership/takeover rules, which key off `Distributed=False`, are unaffected) and restores `True/QuotasDistributed` after a successful reconcile. This does **not** make redistribution atomic or admission-safe: briefly, reservations can exceed discovered capacity (issue-18548, open).
+- **`DistributionIncomplete` ([PR #18552](https://github.com/kubernetes-sigs/kueue/pull/18552); v0.20.6 via pr-18675).** If a participant's status update fails mid-redistribution, the reconcile errors but used to keep `Distributed=True` although persisted quotas were a mix of old and new. It now sets `Distributed=Unknown` with reason `DistributionIncomplete` (Unknown, not False, so DQO ownership/takeover rules, which key off `Distributed=False`, are unaffected) and restores `True/QuotasDistributed` after a successful reconcile. This does **not** make redistribution atomic or admission-safe: briefly, reservations can exceed discovered capacity. This is a known limitation on main ([issue #18548](https://github.com/kubernetes-sigs/kueue/issues/18548)).
 - **Message truncation ([PR #18578](https://github.com/kubernetes-sigs/kueue/pull/18578), fixes issue-18570; v0.20.6).** `setDistributionCondition` passes messages through `api.TruncateConditionMessage`; messages over 32 KiB were rejected by the API server. `setDiscoveryCondition` was not changed in that PR.
 
 ## Handoff after subtree changes ([PR #18594](https://github.com/kubernetes-sigs/kueue/pull/18594))
 
-A ClusterQueue or Cohort moved between two active DQO subtrees kept its `orchestratorRef`, so the destination DQO reported `EffectiveQuotasConflict` and blocked updates for **every** participant of its subtree. Now the destination can take over once the previous owner's **resolved subtree no longer covers the target**, and also when the previous owner changes its root. Foreign owners are protected; missing owner roots, missing targets and cycles are treated conservatively (no takeover); a referenced Cohort without an object is an implicit root and does not block a handoff elsewhere; hierarchy read errors **retry** instead of surfacing a conflict. Precedence between overlapping DQOs is unchanged. The membership check uses the controller cache, so an in-flight reconcile may briefly see an older subtree. An object moved outside every eligible DQO's subtree **keeps its last effective quota** (not cleared)[^pr-18594] ([issue #18593](https://github.com/kubernetes-sigs/kueue/issues/18593) open). Backported to release-0.20 as pr-19978 (merged 2026-11-30, +836/-54 over 5 files; release note: "DynamicQuotaOrchestrator: Fixed a bug where moving a ClusterQueue or Cohort between managed subtrees could block effective quota updates for the destination subtree.")[^pr-19978].
+A ClusterQueue or Cohort moved between two active DQO subtrees kept its `orchestratorRef`, so the destination DQO reported `EffectiveQuotasConflict` and blocked updates for **every** participant of its subtree. Now the destination can take over once the previous owner's **resolved subtree no longer covers the target**, and also when the previous owner changes its root. Foreign owners are protected; missing owner roots, missing targets and cycles are treated conservatively (no takeover); a referenced Cohort without an object is an implicit root and does not block a handoff elsewhere; hierarchy read errors **retry** instead of surfacing a conflict. Precedence between overlapping DQOs is unchanged. The membership check uses the controller cache, so an in-flight reconcile may briefly see an older subtree. An object moved outside every eligible DQO's subtree **keeps its last effective quota** (not cleared)[^pr-18594] ([issue #18593](https://github.com/kubernetes-sigs/kueue/issues/18593)). PR #18594 is in v0.21.0. It was backported to release-0.20 as pr-19978, released in v0.20.10[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.21.md] (+836/-54 over 5 files; release note: "DynamicQuotaOrchestrator: Fixed a bug where moving a ClusterQueue or Cohort between managed subtrees could block effective quota updates for the destination subtree.")[^pr-19978].
 
-## Requeue after an external release of effective quota (pr-19936, v0.21 pick pr-20270)
+## Requeue after an external release of effective quota (pr-19936; v0.20.10, and v0.21.1 via pr-20270)
 
 An orchestrator that was blocked with `EffectiveQuotasConflict` stayed blocked after an external controller released the `status.effectiveQuotas` ownership of a [cluster-queue](cluster-queue.md) or [cohort](cohort.md) in its subtree, because nothing re-enqueued it. The ClusterQueue and Cohort watches passed only generation changes, and a status update does not change the generation. PR #19936 (fixes issue #19935) replaced the filter with `participantUpdatePredicate`. It also passes an update where `status.effectiveQuotas.orchestratorRef` appears, goes away or changes. A renewal by the same owner stays filtered. The event enqueues all distributing DQOs, so the conflict is evaluated again and distribution continues.[^pr-19936][^pr-20270][^pkg-controller-core-dqo-reconciler.go]
 
@@ -362,27 +365,29 @@ Source: pr-18382.md (KEP-17401), raw/kueue/pkg/controller/admissionchecks/multik
 [^pr-15283]: [PR #15283](https://github.com/kubernetes-sigs/kueue/pull/15283)
 [^pr-15286]: [PR #15286](https://github.com/kubernetes-sigs/kueue/pull/15286)
 [^pr-16349]: [PR #16349](https://github.com/kubernetes-sigs/kueue/pull/16349)
-[^pkg-controller-core-dqo-reconciler.go]: [`pkg/controller/core/dqo/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/reconciler.go)
-[^pkg-util-dqo-effective.go]: [`pkg/util/dqo/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/dqo/effective.go)
-[^keps-12382-dynamic-quota-orchestration-README.md]: [`keps/12382-dynamic-quota-orchestration/README.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/keps/12382-dynamic-quota-orchestration/README.md)
-[^pkg-util-resourcegroups-effective.go]: [`pkg/util/resourcegroups/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/resourcegroups/effective.go)
-[^pkg-controller-core-dqo-distribution.go]: [`pkg/controller/core/dqo/distribution.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/distribution.go)
+[^pkg-controller-core-dqo-reconciler.go]: [`pkg/controller/core/dqo/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/reconciler.go)
+[^pkg-util-dqo-effective.go]: [`pkg/util/dqo/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go)
+[^keps-12382-dynamic-quota-orchestration-README.md]: [`keps/12382-dynamic-quota-orchestration/README.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/keps/12382-dynamic-quota-orchestration/README.md)
+[^pkg-util-resourcegroups-effective.go]: [`pkg/util/resourcegroups/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go)
+[^pkg-controller-core-dqo-distribution.go]: [`pkg/controller/core/dqo/distribution.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go)
 [^pr-16168]: [PR #16168](https://github.com/kubernetes-sigs/kueue/pull/16168)
 [^issue-16356]: [issue #16356](https://github.com/kubernetes-sigs/kueue/issues/16356)
 [^pr-16767]: [PR #16767](https://github.com/kubernetes-sigs/kueue/pull/16767)
-[^pkg-controller-core-dqo-discovery.go]: [`pkg/controller/core/dqo/discovery.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/dqo/discovery.go)
-[^apis-kueue-v1alpha1-dynamicquotaorchestrator_types.go]: [`apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go)
+[^pkg-controller-core-dqo-discovery.go]: [`pkg/controller/core/dqo/discovery.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/discovery.go)
+[^apis-kueue-v1alpha1-dynamicquotaorchestrator_types.go]: [`apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1alpha1/dynamicquotaorchestrator_types.go)
 [^pr-17698]: [PR #17698](https://github.com/kubernetes-sigs/kueue/pull/17698)
 [^issue-17697]: [issue #17697](https://github.com/kubernetes-sigs/kueue/issues/17697)
 [^pr-19936]: [PR #19936](https://github.com/kubernetes-sigs/kueue/pull/19936)
 [^pr-18382]: [PR #18382](https://github.com/kubernetes-sigs/kueue/pull/18382)
-[^apis-kueue-v1alpha1-capacityprovider_types.go]: [`apis/kueue/v1alpha1/capacityprovider_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/capacityprovider_types.go)
-[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/clusterqueue_types.go)
-[^apis-kueue-v1alpha1-multikueuecapacityproviderconfig_types.go]: [`apis/kueue/v1alpha1/multikueuecapacityproviderconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1alpha1/multikueuecapacityproviderconfig_types.go)
-[^pkg-controller-core-indexer-indexer.go]: [`pkg/controller/core/indexer/indexer.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/indexer/indexer.go)
-[^pkg-controller-core-core.go]: [`pkg/controller/core/core.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/core.go)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^apis-kueue-v1alpha1-capacityprovider_types.go]: [`apis/kueue/v1alpha1/capacityprovider_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1alpha1/capacityprovider_types.go)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go)
+[^apis-kueue-v1alpha1-multikueuecapacityproviderconfig_types.go]: [`apis/kueue/v1alpha1/multikueuecapacityproviderconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1alpha1/multikueuecapacityproviderconfig_types.go)
+[^pkg-controller-core-indexer-indexer.go]: [`pkg/controller/core/indexer/indexer.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/indexer/indexer.go)
+[^pkg-controller-core-core.go]: [`pkg/controller/core/core.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/core.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go)
 [^pr-17709]: [PR #17709](https://github.com/kubernetes-sigs/kueue/pull/17709)
 [^pr-18594]: [PR #18594](https://github.com/kubernetes-sigs/kueue/pull/18594)
 [^pr-19978]: [PR #19978](https://github.com/kubernetes-sigs/kueue/pull/19978)
 [^pr-20270]: [PR #20270](https://github.com/kubernetes-sigs/kueue/pull/20270)
+[^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md)
