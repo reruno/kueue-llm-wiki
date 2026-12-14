@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of configuration-api against kueue@0d9e89905
+
+Audit of configuration-api against kueue@0d9e89905: 96 claims checked, 5 fixed.
+
+- [configuration-api](configuration-api.md): stale: `LoadAndValidateFeatureGates` is now in `pkg/features`, not `pkg/config` (PR #20963).
+- [configuration-api](configuration-api.md): stale: `config.Validate` starts at `pkg/config/validation.go:102`, not line 103. All code links now use the audit commit.
+- [configuration-api](configuration-api.md): wrong: the manager logs the encoded Configuration right after `config.Load`, before it loads the gates, not after validation.
+- [configuration-api](configuration-api.md): wrong: the Workload controller reads `objectRetentionPolicies` through `pkg/controller/core/core.go`; `server.go:576` passes it to the job reconcilers.
+- [configuration-api](configuration-api.md): imprecise: `ReservedResourceNameValidation` refuses `pods` as a DRA mapping name only when `KueueDRAIntegration` is also on.
+
 ### Audit of importer against kueue@0d9e89905
 
 Audit of importer against kueue@0d9e89905: 41 claims checked, 3 fixed.

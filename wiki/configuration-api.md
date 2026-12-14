@@ -5,27 +5,27 @@ description: "The Kueue manager Configuration (`config.kueue.x-k8s.io/v1beta2`):
 tags: [operator-tooling]
 sources:
   - id: apis-config-v1beta2-configuration_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go
   - id: apis-config-v1beta2-defaults.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/defaults.go
   - id: apis-config-v1beta2-groupversion_info.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/groupversion_info.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/groupversion_info.go
   - id: pkg-config-config.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/config.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/config.go
   - id: pkg-config-validation.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/validation.go
   - id: pkg-config-metrics.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/metrics.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/metrics.go
   - id: cmd-kueue-app-server.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go
   - id: pkg-visibility-server.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/visibility/server.go
   - id: pkg-util-waitforpodsready-waitforpodsready.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/waitforpodsready/waitforpodsready.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/waitforpodsready/waitforpodsready.go
   - id: config-components-manager-controller_manager_config.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/manager/controller_manager_config.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/manager/controller_manager_config.yaml
   - id: CHANGELOG-CHANGELOG-0.21.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
   - id: pr-16485
     resource: https://github.com/kubernetes-sigs/kueue/pull/16485
   - id: pr-13224
@@ -34,7 +34,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/15371
   - id: pr-19384
     resource: https://github.com/kubernetes-sigs/kueue/pull/19384
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:40:00Z" }
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go
+  - id: pr-20963
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20963
+  - id: pkg-controller-core-core.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/core.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:00:48Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Configuration API
@@ -47,12 +54,12 @@ The API group is `config.kueue.x-k8s.io`. The only version is `v1beta2` (`apis/c
 
 `loadAndValidateConfig` in `cmd/kueue/app/server.go` does these steps:[^cmd-kueue-app-server.go]
 
-1. `config.Load` (`pkg/config/config.go:250`) decodes the file with a strict decoder (`serializer.EnableStrict`), so an unknown field is an error. The decoder applies the defaults. Without `--config`, `Load` only applies the defaults.[^pkg-config-config.go]
+1. `config.Load` (`pkg/config/config.go:250`) decodes the file with a strict decoder (`serializer.EnableStrict`), so an unknown field is an error. The decoder applies the defaults. Without `--config`, `Load` only applies the defaults.[^pkg-config-config.go] Then the manager logs the encoded Configuration at `V(1)`, before it loads the gates.[^cmd-kueue-app-server.go]
 2. `addTo` copies the manager fields (leader election, metrics and health bind addresses, pprof, controller concurrency, cache sync timeout) into the controller-runtime `ctrl.Options`. It also limits the cache of Secrets to the Kueue namespace and strips `managedFields` from all cached objects.[^pkg-config-config.go]
-3. `config.LoadAndValidateFeatureGates` sets the gates from `featureGates` or from `--feature-gates`, not both. See [feature-gates](feature-gates.md#how-kueue-registers-loads-and-checks-gates).
+3. `features.LoadAndValidateFeatureGates` (`pkg/features/kube_features.go`) sets the gates from `featureGates` or from `--feature-gates`, not both.[^pkg-features-kube_features.go] PR #20963 moved this function from `pkg/config` to `pkg/features`.[^pr-20963] See [feature-gates](feature-gates.md#how-kueue-registers-loads-and-checks-gates).
 4. `scheme.Default(&cfg)` runs again. Defaults that depend on a gate now see the configured gates.
-5. `config.Validate` (`pkg/config/validation.go:103`) checks the object. On an error the manager exits.[^pkg-config-validation.go]
-6. The manager logs the encoded Configuration and the gates at `V(1)`.
+5. `config.Validate` (`pkg/config/validation.go:102`) checks the object. On an error the manager exits.[^pkg-config-validation.go]
+6. The manager logs the version and the gates at `V(1)`.
 
 ## Top-level fields
 
@@ -74,7 +81,7 @@ The table lists each field of `Configuration` (`apis/config/v1beta2/configuratio
 | `inadmissibleWorkloadRequeuer` | `batchPeriod: 1s`, only when `ConfigurableInadmissibleWorkloadRequeuer` is on | `qcache.NewRequeuer` (`server.go:292`) | [queueing-strategy](queueing-strategy.md) |
 | `resources` | `transformations[].strategy: Retain` | Scheduler cache, queue manager, DRA mapper (`server.go:231`-`260`) | [resource-transformer](resource-transformer.md), [dra](dra.md) |
 | `featureGates` | None | `LoadAndValidateFeatureGates` | [feature-gates](feature-gates.md) |
-| `objectRetentionPolicies` | None (nil means no automatic deletion) | Workload controller (`server.go:576`) | [workload-garbage-collection](workload-garbage-collection.md) |
+| `objectRetentionPolicies` | None (nil means no automatic deletion) | Workload controller (`pkg/controller/core/core.go:131`), job reconcilers (`server.go:576`)[^pkg-controller-core-core.go] | [workload-garbage-collection](workload-garbage-collection.md) |
 | `visibilityServer` | `bindPort: 8082`; the bind address stays empty (all interfaces) | `pkg/visibility/server.go:148`[^pkg-visibility-server.go] | [visibility-api](visibility-api.md) |
 
 The default manifest (`config/components/manager/controller_manager_config.yaml`) sets values that differ from the code defaults. For example, it sets `clientConnection.qps: 300` and `burst: 500`, and enables many more `integrations.frameworks`.[^config-components-manager-controller_manager_config.yaml] When you read a default, check if it comes from the code or from the manifest.
@@ -137,7 +144,7 @@ The field `quotaReleaseStrategy` (or `scheduling.quotaReleaseStrategy`) is not i
 
 ## Validation
 
-`config.Validate` calls one function for each section (`pkg/config/validation.go:103`).[^pkg-config-validation.go] The important rules:
+`config.Validate` calls one function for each section (`pkg/config/validation.go:102`).[^pkg-config-validation.go] The important rules:
 
 - **`integrations`**: `frameworks` must not be empty. Each name must be a registered integration, with no duplicate GVK. Each `externalFrameworks` entry must be `Kind.version.group` and must not repeat a built-in GVK. `annotationKeysToCopy` must not use the `kueue.x-k8s.io` domain or its subdomains, also when the `AnnotationKeysToCopy` gate is off.
 - **`managedJobsNamespaceSelector`**: must be a valid selector and must not match `kube-system` or the Kueue namespace. With the `pod` integration, it is required.
@@ -147,7 +154,7 @@ The field `quotaReleaseStrategy` (or `scheduling.quotaReleaseStrategy`) is not i
 - **`clientConnection`**: `qps: 0` is an error. A negative `qps` turns rate limiting off. With a positive `qps`, `burst` must be positive.
 - **`internalCertManagement`**: the Service name must be a DNS-1035 label and the Secret name a DNS-1123 subdomain.
 - **`multiKueue`**: durations must not be negative. `incrementalDispatcherConfig` is valid only with the incremental dispatcher.
-- **`resources`**: see the table above and [resource-transformer](resource-transformer.md). With `ReservedResourceNameValidation` on, `pods` is not allowed as a transformation resource or a DRA mapping name.
+- **`resources`**: see the table above and [resource-transformer](resource-transformer.md). With `ReservedResourceNameValidation` on (Beta, on by default), `pods` is not allowed as a transformation resource. It is also not allowed as a DRA mapping name when `KueueDRAIntegration` is on too.
 - **`metrics`**: custom label names must match `^[a-zA-Z][a-zA-Z0-9_]*$`. `sourceLabelKey` and `sourceAnnotationKey` are mutually exclusive. A Workload label needs 1 to 12 `trackedValues`; other kinds allow at most 16.
 - **`inadmissibleWorkloadRequeuer.batchPeriod`**: greater than `0s` and at most `10m` (pr-19384).[^pr-19384]
 - **`visibilityServer`**: `bindAddress` must be an IP address; `bindPort` must be 1 to 65535.
@@ -164,18 +171,21 @@ A validation error stops the manager with `os.Exit`. This is why Kueue adds a ga
 - [wait-for-pods-ready](wait-for-pods-ready.md), [multikueue](multikueue.md), [fair-sharing](fair-sharing.md), [admission-fair-sharing](admission-fair-sharing.md), [dra](dra.md), [metrics](metrics.md), [workload-garbage-collection](workload-garbage-collection.md), [visibility-api](visibility-api.md).
 - [labels-and-annotations](labels-and-annotations.md) — the Kueue-owned keys that some fields name, for example the MultiKueue origin label.
 
-[^apis-config-v1beta2-groupversion_info.go]: [`apis/config/v1beta2/groupversion_info.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/groupversion_info.go#L30)
+[^apis-config-v1beta2-groupversion_info.go]: [`apis/config/v1beta2/groupversion_info.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/groupversion_info.go#L30)
 [^pr-16485]: [PR #16485](https://github.com/kubernetes-sigs/kueue/pull/16485)
-[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
-[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L772)
-[^pkg-config-config.go]: [`pkg/config/config.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/config.go#L250)
-[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go#L103)
-[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L35)
-[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go#L77)
-[^config-components-manager-controller_manager_config.yaml]: [`config/components/manager/controller_manager_config.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/manager/controller_manager_config.yaml)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go#L772)
+[^pkg-config-config.go]: [`pkg/config/config.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/config.go#L250)
+[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/validation.go#L102)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go#L35)
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/defaults.go#L77)
+[^config-components-manager-controller_manager_config.yaml]: [`config/components/manager/controller_manager_config.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/manager/controller_manager_config.yaml)
 [^pr-13224]: [PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224)
 [^pr-15371]: [PR #15371](https://github.com/kubernetes-sigs/kueue/pull/15371)
-[^pkg-config-metrics.go]: [`pkg/config/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/metrics.go#L30)
-[^pkg-util-waitforpodsready-waitforpodsready.go]: [`pkg/util/waitforpodsready/waitforpodsready.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/waitforpodsready/waitforpodsready.go#L32)
+[^pkg-config-metrics.go]: [`pkg/config/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/metrics.go#L30)
+[^pkg-util-waitforpodsready-waitforpodsready.go]: [`pkg/util/waitforpodsready/waitforpodsready.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/waitforpodsready/waitforpodsready.go#L32)
 [^pr-19384]: [PR #19384](https://github.com/kubernetes-sigs/kueue/pull/19384)
-[^pkg-visibility-server.go]: [`pkg/visibility/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/server.go#L148)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1742)
+[^pr-20963]: [PR #20963](https://github.com/kubernetes-sigs/kueue/pull/20963)
+[^pkg-controller-core-core.go]: [`pkg/controller/core/core.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/core.go#L131)
+[^pkg-visibility-server.go]: [`pkg/visibility/server.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/visibility/server.go#L148)
