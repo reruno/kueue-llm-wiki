@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of resource-transformer against kueue@0d9e89905
+
+Audit of resource-transformer against kueue@0d9e89905: 34 claims checked, 4 fixed.
+
+- [resource-transformer](resource-transformer.md): `ResourceTransformation` is at `configuration_types.go:706`, not 705.
+- [resource-transformer](resource-transformer.md): `validateResourceTransformations` is at `validation.go:553`, not 554. The `Retain` default is at `defaults.go:168`, not 166.
+- [resource-transformer](resource-transformer.md): `totalRequestsFromPodSets` is at `workload.go:828`, not 827. Code citations now use commit `0d9e899`.
+- [resource-transformer](resource-transformer.md): Removed the "open" state of issue #15979.
+
 ### Audit of configuration-api against kueue@0d9e89905
 
 Audit of configuration-api against kueue@0d9e89905: 96 claims checked, 5 fixed.

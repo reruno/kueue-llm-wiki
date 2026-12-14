@@ -27,15 +27,15 @@ sources:
   - id: pr-12962
     resource: https://github.com/kubernetes-sigs/kueue/pull/12962
   - id: pkg-workload-workload.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go
   - id: apis-config-v1beta2-configuration_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go
   - id: apis-config-v1beta2-defaults.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/defaults.go
   - id: pkg-config-validation.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/validation.go
   - id: cmd-kueue-app-server.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go
   - id: site-data-featuregates-removed_feature_list.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml
   - id: pr-3026
@@ -44,7 +44,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/3616
   - id: pr-6599
     resource: https://github.com/kubernetes-sigs/kueue/pull/6599
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:40:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:02:34Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Resource Transformer
@@ -66,7 +67,7 @@ A `ResourceTransformation` list in Kueue's global `Configuration` defines per-re
 
 ## Transformation rules
 
-The rules are the `resources.transformations` list of the Kueue Configuration (`ResourceTransformation`, `apis/config/v1beta2/configuration_types.go:705`). Each rule has these fields:[^apis-config-v1beta2-configuration_types.go]
+The rules are the `resources.transformations` list of the Kueue Configuration (`ResourceTransformation`, `apis/config/v1beta2/configuration_types.go:706`). Each rule has these fields:[^apis-config-v1beta2-configuration_types.go]
 
 | Field | Description |
 |---|---|
@@ -79,9 +80,9 @@ The rules are the `resources.transformations` list of the Kueue Configuration (`
 
 ## Configuration, validation and wiring
 
-- **Validation.** `validateResourceTransformations` (`pkg/config/validation.go:554`) checks the strategy, rejects a duplicate `input`, and, with `ReservedResourceNameValidation` on, rejects `pods` in `input`, `multiplyBy` or `outputs`.[^pkg-config-validation.go] A validation error stops the manager at startup. See [configuration-api](configuration-api.md).
+- **Validation.** `validateResourceTransformations` (`pkg/config/validation.go:553`) checks the strategy, rejects a duplicate `input`, and, with `ReservedResourceNameValidation` on, rejects `pods` in `input`, `multiplyBy` or `outputs`.[^pkg-config-validation.go] A validation error stops the manager at startup. See [configuration-api](configuration-api.md).
 - **Wiring.** At startup, `cmd/kueue/app/server.go:238` passes the list to the scheduler cache (`schdcache.WithResourceTransformations`) and to the queue manager (`qcache.WithResourceTransformations`). Both add `workload.WithResourceTransformations` to their `workload.Info` options, so the queue and the scheduler compute the same effective requests.[^cmd-kueue-app-server.go]
-- **Code.** `WithResourceTransformations` (`pkg/workload/workload.go:140`) stores the rules in a map keyed by `input`. `applyResourceTransformations` (`pkg/workload/workload.go:682`) applies them, and `totalRequestsFromPodSets` (`pkg/workload/workload.go:827`) calls it for each PodSet (see [Order of operations](#order-of-operations-transformations-first-exclusions-on-what-is-retained)).[^pkg-workload-workload.go]
+- **Code.** `WithResourceTransformations` (`pkg/workload/workload.go:140`) stores the rules in a map keyed by `input`. `applyResourceTransformations` (`pkg/workload/workload.go:682`) applies them, and `totalRequestsFromPodSets` (`pkg/workload/workload.go:828`) calls it for each PodSet (see [Order of operations](#order-of-operations-transformations-first-exclusions-on-what-is-retained)).[^pkg-workload-workload.go]
 - **Gate history.** The feature was behind the `ConfigurableResourceTransformations` gate: Alpha in 0.9 (pr-3026), Beta in 0.10 (pr-3616), GA in 0.14 (pr-6599). The removed list gives 0.16 as the last version with the gate, so the feature is now unconditional.[^site-data-featuregates-removed_feature_list.yaml][^pr-3026][^pr-3616][^pr-6599]
 
 ## Use case 1: MIG GPU slicing (Replace)
@@ -183,7 +184,7 @@ Why this order (both bugs let a tenant bypass ClusterQueue quota):
 
 - **Excluded multiplier** (pr-15954; the bug report is issue-14007.md, closed once pr-15954 and pr-16041 landed): with `excludeResourcePrefixes: [acme.io/vgpu-count]` and `input: acme.io/cores-per-vgpu, multiplyBy: acme.io/vgpu-count`, exclusions used to run first, so `multiplyBy` could not find `vgpu-count` and 2 vGPUs x 20 cores were accounted as 20 cores instead of 40. Excluded resources stay out of direct CQ accounting but remain available to transformations.
 - **Excluded input** (pr-16041, backports pr-16053/0.19, pr-16054/0.18): with `excludeResourcePrefixes: [acme.io/]` and `input: acme.io/vgpu-count`, the input was removed before it could generate `quota.acme.io/total-vgpu-cores`, so usage recorded 0. Now the input is transformed first and only then excluded.
-- **No validation error for the overlap.** pr-15926 tried to reject configurations where a transformation `input` matches an exclude prefix (KEP-2937 graduation criterion; issue-14204.md). It was **reverted before release (pr-15974)** because such configurations can be sensible (an input that is `Replace`d, so the exclusion just keeps the raw resource out of quota) and because the docs themselves show `excludeResourcePrefixes: ["example.com"]` next to a transformation on `example.com/gpu-type1`; rejecting it would turn a running cluster into one that fails to start (config errors call `os.Exit(1)`). Validation rules for transformations are to be defined separately (issue-15979.md, open). If a KEP text still says "raise a config error", treat it as not implemented.
+- **No validation error for the overlap.** pr-15926 tried to reject configurations where a transformation `input` matches an exclude prefix (KEP-2937 graduation criterion; issue-14204.md). It was **reverted before release (pr-15974)** because such configurations can be sensible (an input that is `Replace`d, so the exclusion just keeps the raw resource out of quota) and because the docs themselves show `excludeResourcePrefixes: ["example.com"]` next to a transformation on `example.com/gpu-type1`; rejecting it would turn a running cluster into one that fails to start (config errors call `os.Exit(1)`). Issue #15979 is about separate validation rules for transformations. If a KEP text still says "raise a config error", treat it as not implemented.
 - **Negative output factors** are how an "allowance" is written: outputs from different inputs are summed so they can cancel each other, but the per-resource generated total is clamped to zero and can never reduce an ordinary request under the same name or the DRA charge merged afterwards.
 
 ## Milli-valued inputs are not rounded before multiplication
@@ -210,15 +211,15 @@ A transformation may not name `pods` in `input`, `multiplyBy`, or as an `outputs
 
 [^keps-2937-resource-transformer-kep.yaml]: [`keps/2937-resource-transformer/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/kep.yaml)
 [^keps-2937-resource-transformer-README.md]: [`keps/2937-resource-transformer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/2937-resource-transformer/README.md)
-[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L827)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L828)
 [^pr-15954]: [PR #15954](https://github.com/kubernetes-sigs/kueue/pull/15954)
 [^pr-16041]: [PR #16041](https://github.com/kubernetes-sigs/kueue/pull/16041)
 [^issue-14204]: [issue #14204](https://github.com/kubernetes-sigs/kueue/issues/14204)
 [^issue-14007]: [issue #14007](https://github.com/kubernetes-sigs/kueue/issues/14007)
-[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L705)
-[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go#L166)
-[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go#L554)
-[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L238)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go#L706)
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/defaults.go#L168)
+[^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/config/validation.go#L553)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go#L238)
 [^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)
 [^pr-3026]: [PR #3026](https://github.com/kubernetes-sigs/kueue/pull/3026)
 [^pr-3616]: [PR #3616](https://github.com/kubernetes-sigs/kueue/pull/3616)
