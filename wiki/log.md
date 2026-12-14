@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of workload-max-execution-time against kueue@0d9e89905
+
+Audit of workload-max-execution-time.md against kueue@0d9e89905: 24 claims checked, 3 fixed.
+
+- Issue #19931 is closed by PR #19932. A suspended job that changes the label now gets the value check. The known-limitation section is now history.
+- The PR #18218 section said that the update path only checks immutability. It now says that a changed value on a suspended job gets the value check.
+- `maximumExecutionTimeSeconds ≤ 0` is rejected by the CRD schema (`Minimum=1`), not by a webhook. The page notes that KEP-3125 says webhook.
+
 ### Audit of failure-recovery against kueue@0d9e89905
 
 Audit of failure-recovery.md against kueue@0d9e89905: 31 claims checked, 1 fixed.

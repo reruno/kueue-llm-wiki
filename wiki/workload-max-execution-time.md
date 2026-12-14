@@ -31,8 +31,13 @@ sources:
   - id: issue-19931
     resource: https://github.com/kubernetes-sigs/kueue/issues/19931
   - id: pkg-controller-jobframework-validation.go-maxexec
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L362
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go#L362-L374
+  - id: pr-19932
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19932
+  - id: apis-kueue-v1beta2-workload_types.go-maxexec
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L79-L86
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:22:21Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Workload Maximum Execution Time
@@ -85,7 +90,7 @@ When the time limit expires the workload is **deactivated**, meaning `spec.activ
 
 ## Webhook validation
 
-The webhook rejects workloads with `maximumExecutionTimeSeconds ≤ 0`.[^keps-3125-maximum-execution-time-README.md]
+The API server rejects workloads with `maximumExecutionTimeSeconds ≤ 0`. The CRD schema sets `Minimum=1` on the field. No Kueue webhook checks this field.[^apis-kueue-v1beta2-workload_types.go-maxexec] The KEP says that the webhook does this check.[^keps-3125-maximum-execution-time-README.md]
 
 **Correction (2026-10-21)**: the field is not immutable after creation. A CRD CEL rule on the Workload makes `spec.maximumExecutionTimeSeconds` immutable **only while the Workload is `Admitted=True`** in both the old and new object (an absent field compares as 0); a Workload that has reserved quota but is not yet admitted, or one that was evicted, may still change it. This matches KEP-3125 ("immutable, while the workload is admitted") and `reconcileMaxExecutionTime`, which enforces the limit only once admitted. The rejection message was corrected by pr-14449 to `maximumExecutionTimeSeconds is immutable while the workload is admitted` (it used to say "while workload quota reserved")[^pr-14449][^apis-kueue-v1beta2-workload_types.go].
 
@@ -101,13 +106,15 @@ Check `status.accumulatedPastExecutionTimeSeconds` to see how much time has been
 
 ## Label value is bounded by int32 (pr-18218)
 
-For the `kueue.x-k8s.io/max-exec-time-seconds` job label, the creation webhook now rejects values above 2147483647 (`should be less than or equal to 2147483647`). Before, a larger value passed validation (`strconv.Atoi`) but the reader `MaximumExecutionTimeSecondsForObject` parses 32 bits, so the Workload silently got no `maximumExecutionTimeSeconds` and the job ran unlimited. Non-numeric and non-positive errors are unchanged; objects that already exist are unaffected and the update path only checks immutability[^pr-18218][^issue-18217].
+For the `kueue.x-k8s.io/max-exec-time-seconds` job label, the creation webhook now rejects values above 2147483647 (`should be less than or equal to 2147483647`). Before, a larger value passed validation (`strconv.Atoi`) but the reader `MaximumExecutionTimeSecondsForObject` parses 32 bits, so the Workload silently got no `maximumExecutionTimeSeconds` and the job ran unlimited. Non-numeric and non-positive errors are unchanged; objects that already exist are unaffected[^pr-18218][^issue-18217]. On update, the same value check runs when a suspended job changes the label (see the next section).[^pkg-controller-jobframework-validation.go-maxexec]
 
 Per-admission run-duration limits (pr-18489) were closed without merging and are not part of the shipped behaviour[^pr-18489].
 
-## Known limitation: a suspended job can change the label to an invalid value (issue-19931)
+## Label changes on a suspended job (issue-19931)
 
-`validateUpdateForMaxExecTime` makes the `kueue.x-k8s.io/max-exec-time-seconds` label immutable only while the job runs. It returns no error while the old and the new job are both suspended.[^pkg-controller-jobframework-validation.go-maxexec] The value check is in `validateCreateForMaxExecTime`. On update, only the webhooks that run `ValidateJobOnCreate` again use it: Job, JobSet, MPIJob, Ray, TrainJob and SparkApplication. `BaseWebhook` and the Pod webhook do not. Thus a suspended Pod, AppWrapper or Kubeflow job (PyTorchJob, TFJob, PaddleJob, XGBoostJob, JAXJob) can change the label to `0`, a negative or non-numeric value, or a value above int32. `MaximumExecutionTimeSecondsForObject` then ignores the label, and the job runs without a limit and without a warning.[^issue-19931]
+`validateUpdateForMaxExecTime` makes the `kueue.x-k8s.io/max-exec-time-seconds` label immutable while the job runs. While the old and the new job are both suspended, the label can change. Then the function checks the new value with `validateCreateForMaxExecTime`. It checks only a changed value, so a job that already has an invalid value stays updatable.[^pkg-controller-jobframework-validation.go-maxexec]
+
+History: before PR #19932, the update path did not check the new value for all job types. A suspended Pod, AppWrapper or Kubeflow job could change the label to an invalid value. `MaximumExecutionTimeSecondsForObject` then ignored the label, and the job ran without a limit.[^issue-19931][^pr-19932]
 
 ## Related pages
 
@@ -134,4 +141,6 @@ Per-admission run-duration limits (pr-18489) were closed without merging and are
 [^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go)
 [^pkg-scheduler-preemption-config-filters-time_filters.go]: [`pkg/scheduler/preemption/config/filters/time_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/filters/time_filters.go)
 [^issue-19931]: [Issue #19931](https://github.com/kubernetes-sigs/kueue/issues/19931)
-[^pkg-controller-jobframework-validation.go-maxexec]: [`pkg/controller/jobframework/validation.go#L362`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L362)
+[^pkg-controller-jobframework-validation.go-maxexec]: [`pkg/controller/jobframework/validation.go#L362-L374`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go#L362-L374)
+[^pr-19932]: [PR #19932](https://github.com/kubernetes-sigs/kueue/pull/19932)
+[^apis-kueue-v1beta2-workload_types.go-maxexec]: [`apis/kueue/v1beta2/workload_types.go#L79-L86`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L79-L86)
