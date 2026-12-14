@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of unadmitted-workloads-observability against kueue@0d9e89905
+
+Audit of unadmitted-workloads-observability.md against kueue@0d9e89905: 32 claims checked, 3 fixed.
+
+- Deprecated reasons: the API marks `Pending` and `Waiting` as deprecated, not `Inadmissible`. The code still uses `Inadmissible` when the gate is off.
+- Log keys: pr-17782 renamed `prevLocalQueue` to `previousLocalQueue`. On main the keys are `localQueue` and `previousLocalQueue`.
+- Reason tiers: added a note that the tier list is from the KEP. The workload controller checks the reasons in a different order and does not set `NoMatchingFlavor`.
+
 ### Audit of workload-priority against kueue@0d9e89905
 
 Audit of workload-priority.md against kueue@0d9e89905: 42 claims checked, 7 fixed.

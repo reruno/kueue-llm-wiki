@@ -52,7 +52,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L306
   - id: pkg-cache-queue-unadmitted_workloads.go-L159
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L159
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+  - id: pr-17782
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17782
+  - id: pkg-controller-core-workload_controller.go-L2864
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L2864
+  - id: pkg-controller-core-workload_controller.go-L1770
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1770
+  - id: apis-kueue-v1beta2-workload_types.go-L1205
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1205
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:08:18Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Unadmitted workloads observability (tiered QuotaReserved reasons)
@@ -74,7 +83,9 @@ Precedence, strongest first (KEP README, `workload_types.go`):
 2. **Nominated flavor**: `ExceedsMaxQuota`, `WaitingForQuota`, `TopologyPlacementFailed` (TAS only), `WaitingForPreemptedWorkloads`, and since v0.21.0 `UnrecordableResourceUsage` (pr-17195: a PodSet total that fits quota but cannot be stored in `resourceUsage`, see [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety)). With several PodSet groups the most severe reason among the evaluated groups wins. The flavor assigner's severity order, least to most severe: `SchedulingSimulationFailed` < `TopologyPlacementFailed` < `WaitingForQuota` < `ExceedsMaxQuota` < `UnrecordableResourceUsage` < `NoMatchingFlavor`[^pkg-scheduler-flavorassigner-flavorassigner.go].
 3. **`PendingEvaluation`**: active in the queue, not yet evaluated by the scheduler.
 
-`Admitted=False` uses `NoReservation`, `UnsatisfiedAdmissionChecks`, `PendingDelayedTopologyRequests`; the hybrid `NoReservationUnsatisfiedChecks` is deliberately not used. The legacy reasons `Pending` and `Inadmissible` are deprecated in the API; with the gate off `requeueAndUpdate` collapses every scheduler verdict to `Pending`.
+The tier list above comes from the KEP. The workload controller code uses a different order: `Deactivated`, `OnHold`, the queue blockers (`Misconfigured` or `Suspended` for a missing or inactive LocalQueue or ClusterQueue), the namespace selector and admissibility checks (`Misconfigured`), `AdmissionGated`, the equivalence-hash bypass, and then the kept scheduler reasons. The controller does not set `NoMatchingFlavor`. The scheduler sets it[^pkg-controller-core-workload_controller.go-L2864].
+
+`Admitted=False` uses `NoReservation`, `UnsatisfiedAdmissionChecks`, `PendingDelayedTopologyRequests`; the hybrid `NoReservationUnsatisfiedChecks` is deliberately not used. The API marks the legacy reasons `Pending` and `Waiting` as deprecated. It does not mark `Inadmissible` as deprecated, and the code still uses `Inadmissible` when the gate is off[^apis-kueue-v1beta2-workload_types.go-L1205]. With the gate off, `requeueAndUpdate` collapses every scheduler verdict to `Pending`.
 
 Controller behaviour (`resolveGranularUnadmittedQuotaReservedCondition`, `schedulerSetReasons`): the workload controller keeps scheduler-set reasons (`WaitingForQuota`, `NoMatchingFlavor`, `ExceedsMaxQuota`, `UnrecordableResourceUsage` (v0.21.0, pr-17195), `TopologyPlacementFailed`, `WaitingForPreemptedWorkloads`, `WaitingForPodsReady`, `PendingEvaluation`, `SchedulingSimulationFailed`, `PreemptionGated`) until the next scheduler cycle, but deliberately re-evaluates `Suspended` and `Misconfigured` so they can return to `PendingEvaluation` once the blockage is fixed. A Workload whose scheduling hash is in the no-fit set is given the recorded no-fit reason with message "Bypassed scheduling evaluation because an equivalent workload recently failed"; this can leave a stale reason until a cluster event clears the hashes ([scheduler-internals: Scheduling-equivalence hash: what it does and does not include](scheduler-internals.md#scheduling-equivalence-hash-what-it-does-and-does-not-include)).
 
@@ -116,7 +127,7 @@ Read from `apis/kueue/v1beta2/workload_types.go` at the snapshot and the v0.20 c
 
 ## Logging of reason changes (pr-17093)
 
-The workload controller logs each `QuotaReserved` reason change as `Workload status updated` with `reason` and `message` at **V(3)**, and only **after** the status write succeeds, so a failed write does not produce a misleading log line. DRA validation failures no longer log an error on every reconcile. The `queue`/`prevQueue` log keys were renamed to `localQueue`/`prevLocalQueue` and now include the namespace (`klog.KRef(namespace, name)`). A follow-up (pr-17294) replaced the Warning Events that pr-17093 had added for these transitions with logs, before either was released[^pr-17093][^pr-17294][^pkg-controller-core-workload_controller.go]. Backported to release-0.20 (pr-17332) and release-0.19 (pr-17410) after v0.20.2 / v0.19.9, so the log-key rename reaches users in the next patch releases.
+The workload controller logs each `QuotaReserved` reason change as `Workload status updated` with `reason` and `message` at **V(3)**, and only **after** the status write succeeds, so a failed write does not produce a misleading log line. DRA validation failures no longer log an error on every reconcile. pr-17093 renamed the `queue`/`prevQueue` log keys to `localQueue`/`prevLocalQueue` and added the namespace (`klog.KRef(namespace, name)`). Later, pr-17782 renamed `prevLocalQueue` to `previousLocalQueue`. On main, the keys are `localQueue` and `previousLocalQueue`[^pr-17782][^pkg-controller-core-workload_controller.go-L1770]. A follow-up (pr-17294) replaced the Warning Events that pr-17093 had added for these transitions with logs, before either was released[^pr-17093][^pr-17294][^pkg-controller-core-workload_controller.go]. Backported to release-0.20 (pr-17332) and release-0.19 (pr-17410) after v0.20.2 / v0.19.9, so the log-key rename reaches users in the next patch releases.
 
 ## A `reason` label on `kueue_pending_workloads`?
 
@@ -145,3 +156,7 @@ issue-11843 asked for one; it was closed in favour of this feature's `kueue_unad
 [^pkg-cache-queue-unadmitted_workloads.go-L270]: [`pkg/cache/queue/unadmitted_workloads.go#L270`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L270)
 [^pkg-cache-queue-unadmitted_workloads.go-L306]: [`pkg/cache/queue/unadmitted_workloads.go#L306`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L306)
 [^pkg-cache-queue-unadmitted_workloads.go-L159]: [`pkg/cache/queue/unadmitted_workloads.go#L159`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L159)
+[^pr-17782]: [PR #17782](https://github.com/kubernetes-sigs/kueue/pull/17782)
+[^pkg-controller-core-workload_controller.go-L2864]: [`pkg/controller/core/workload_controller.go#L2864`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L2864)
+[^pkg-controller-core-workload_controller.go-L1770]: [`pkg/controller/core/workload_controller.go#L1770`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1770)
+[^apis-kueue-v1beta2-workload_types.go-L1205]: [`apis/kueue/v1beta2/workload_types.go#L1205`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1205)
