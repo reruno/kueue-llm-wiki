@@ -38,7 +38,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L432
   - id: test-integration-singlecluster-controller-failurerecovery-suite_test.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/singlecluster/controller/failurerecovery/suite_test.go#L63
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:21:02Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Failure Recovery
@@ -131,7 +132,7 @@ Only pods carrying this annotation are affected. Without it, Kueue leaves the po
 
 ## Grace period
 
-The controller force-deletes a pod 1 minute after its `deletionTimestamp` (the end of `deletionGracePeriodSeconds`). The default of `forcefulTerminationGracePeriod` is `time.Minute`. `WithForcefulTerminationGracePeriod` can change it, but only tests use that option: `SetupControllers` does not pass it, and the Configuration API has no field for it. A configurable value is planned for Beta.[^keps-6757-failure-recovery-README.md][^pkg-controller-failurerecovery-pod_termination_controller.go]
+The controller force-deletes a pod 1 minute after its `deletionTimestamp` (the end of `deletionGracePeriodSeconds`). The default of `forcefulTerminationGracePeriod` is `time.Minute`. `WithForcefulTerminationGracePeriod` can change it, but only tests use that option: `SetupControllers` does not pass it, and the Configuration API has no field for it. KEP-6757 does not promise a configurable value for Beta. It only says that Beta will "re-evaluate the introduction of the `FailureRecoveryPolicy` API". This is a KEP plan, not implemented.[^keps-6757-failure-recovery-README.md][^pkg-controller-failurerecovery-pod_termination_controller.go]
 
 ## Interaction with gang scheduling
 

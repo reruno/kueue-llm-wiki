@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of failure-recovery against kueue@0d9e89905
+
+Audit of failure-recovery.md against kueue@0d9e89905: 31 claims checked, 1 fixed.
+
+- Grace period: KEP-6757 does not plan a configurable grace period for Beta. It only plans to re-evaluate a `FailureRecoveryPolicy` API. The page now marks this as a KEP plan.
+
 ### Audit of local-queue against kueue@0d9e89905
 
 Audit of local-queue.md against kueue@0d9e89905: 34 claims checked, 1 fixed.
