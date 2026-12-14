@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of provisioning-request against kueue@a3b839e52
+
+Audit of provisioning-request against kueue@a3b839e52: 62 claims checked, 3 fixed.
+
+- [provisioning-request](provisioning-request.md): `createProvisioningRequest` returns the new request, not the PodTemplates. `ensurePodTemplates` returns the PodTemplates for the ownership transfer.
+- [provisioning-request](provisioning-request.md): the code map and the inline code links had stale line numbers. They now point to `a3b839e52`. The `SetupWithManager` link points to the `Owns` line.
+- [provisioning-request](provisioning-request.md): the `CapacityBufferName` link had a wrong line range (`L736-L744`, not `L736-L750`).
+- [provisioning-request](provisioning-request.md): the lint finding for PR #14408 (now merged) needs no change. The page already gives the behaviour of main, and the code at `podSetUpdates` confirms it.
+
 ### Audit of release-process against kueue@a3b839e52
 
 Audit of release-process against kueue@a3b839e52: 48 claims checked, 3 fixed.
