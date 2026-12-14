@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of pod-group against kueue@0d9e89905
+
+Audit of pod-group.md against kueue@0d9e89905: 84 claims checked, 4 fixed.
+
+- Pod group users: the DisaggregatedSet integration (gate `DisaggregatedSetIntegration`, Alpha, off) also makes pod groups, one for each slice. Changed "Three users" to "Four users".
+- Code map: the DisaggregatedSet integration also enables the Pod integration implicitly (`ImplicitlyEnabledFrameworkNames`).
+- Group metadata: the DisaggregatedSet webhook also sets `kueue.x-k8s.io/pod-suspending-parent`.
+- TAS: the webhook rejects a bad Pod index label only when `TopologyAwareScheduling` is also on (`validatePodGroupPodIndexLabel`).
+
 ### Audit of integration-plain-pod against kueue@0d9e89905
 
 Audit of integration-plain-pod.md against kueue@0d9e89905: 52 claims checked, 7 fixed.

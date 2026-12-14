@@ -78,18 +78,28 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21038
   - id: pr-21039
     resource: https://github.com/kubernetes-sigs/kueue/pull/21039
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pkg-controller-jobs-disaggregatedset-disaggregatedset_pods.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/disaggregatedset/disaggregatedset_pods.go#L301
+  - id: pkg-controller-jobs-disaggregatedset-disaggregatedset_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/disaggregatedset/disaggregatedset_controller.go#L50
+  - id: pkg-features-kube_features.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1693
+  - id: pkg-controller-jobs-pod-pod_webhook.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L337
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:19:58Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Pod groups
 
 A pod group is a set of Pods that Kueue admits, evicts and finishes as one Workload. The Pod integration in `pkg/controller/jobs/pod` handles both single Pods and pod groups. This page covers pod groups. [integration-plain-pod](integration-plain-pod.md) covers single Pods, the Pod webhook gate and MultiKueue for single Pods.
 
-Three users make pod groups[^pkg-controller-jobs-pod-pod_controller.go]:
+Four users make pod groups[^pkg-controller-jobs-pod-pod_controller.go]:
 
 - A person who sets the group name and the total-count annotation on plain Pods.
 - The [StatefulSet integration](integration-statefulset.md): one group for each StatefulSet.
 - The [LeaderWorkerSet integration](integration-leaderworkerset.md): one group for each LWS replica (one leader and its workers).
+- The DisaggregatedSet integration: one group for each slice. The `DisaggregatedSetIntegration` gate (Alpha, off) controls it. `setPodDefaults` sets the group name, the prebuilt Workload name, the total count and the role hash on each Pod[^pkg-controller-jobs-disaggregatedset-disaggregatedset_pods.go][^pkg-features-kube_features.go-0d9e].
 
 A Deployment does not make a group. Each Deployment Pod gets its own single-Pod Workload.
 
@@ -100,7 +110,7 @@ All links are at commit `272f3f31`.
 | Item | Code |
 | :--- | :--- |
 | Package | `pkg/controller/jobs/pod` (framework name `pod`) |
-| Feature gate of the integration | None. Enable `pod` in `integrations.frameworks`. The StatefulSet, LWS and Deployment integrations enable it implicitly (`ImplicitlyEnabledFrameworkNames`). |
+| Feature gate of the integration | None. Enable `pod` in `integrations.frameworks`. The StatefulSet, LWS, Deployment and DisaggregatedSet integrations enable it implicitly (`ImplicitlyEnabledFrameworkNames`)[^pkg-controller-jobs-disaggregatedset-disaggregatedset_controller.go]. |
 | Job type | [`Pod` struct](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L180) |
 | Interfaces | `GenericJob`, `JobWithFinalize`, `JobWithSkip`, `ComposableJob`, `JobWithCustomWorkloadConditions`, `TopLevelJob`, `JobWithCustomQueueNameChange`, `JobWithCustomQueueNameChangePreparation` ([pod_controller.go:198](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L198)) |
 | Framework contract | [`ComposableJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/interface.go#L192) |
@@ -128,7 +138,7 @@ The constants are in `pkg/controller/jobs/pod/constants`[^pkg-controller-jobs-po
 | `kueue.x-k8s.io/pod-group-max-not-ready-count` | annotation | user | With `WaitForPodsReadyMaxNotReady` (Alpha, off), the group is `PodsReady` with this number of not-ready Pods. The lowest value in the group wins. A missing or bad value counts as 0. |
 | `kueue.x-k8s.io/pod-group-pod-index-label` | annotation | user, StatefulSet | For TAS: the name of the label that holds the Pod index. The webhook copies the index to the `kueue.x-k8s.io/pod-group-pod-index` label. |
 | `kueue.x-k8s.io/prebuilt-workload-name` | label, or annotation | user, StatefulSet, LWS | If it is set, it must be equal to the group name. |
-| `kueue.x-k8s.io/pod-suspending-parent` | annotation | StatefulSet, LWS, Deployment webhooks | The parent manages the Pod. The Pod webhook gates the Pod but does not add the Kueue finalizer. |
+| `kueue.x-k8s.io/pod-suspending-parent` | annotation | StatefulSet, LWS, Deployment, DisaggregatedSet webhooks | The parent manages the Pod. The Pod webhook gates the Pod but does not add the Kueue finalizer. |
 | `kueue.x-k8s.io/is-group-workload: "true"` | Workload annotation | `NewGroupWorkload` | Marks a Workload that the pod group framework made. |
 
 The role hash is the first 8 hex characters of a SHA-256 of the scheduling shape ([`GenerateRoleHash`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/pod/pod.go#L151)). The shape has the requests and ports of each container and init container, `nodeSelector`, `affinity`, `tolerations`, `runtimeClassName`, `priority`, `topologySpreadConstraints`, `overhead` and `resourceClaims`. Pod-level requests are in the shape only when they are set, so older hashes stay the same[^pkg-util-pod-pod.go]. The StatefulSet reconciler writes `main`. The LWS reconciler writes `leader` and `worker`, or `main` when the LWS has no leader template[^pkg-controller-jobs-statefulset-statefulset_reconciler.go][^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go].
@@ -250,7 +260,7 @@ These paths remove the `kueue.x-k8s.io/managed` finalizer from group Pods:
 
 ## Special cases
 
-- **TAS.** `constructPodSet` adds a topology request with the Pod index label `kueue.x-k8s.io/pod-group-pod-index` ([pod_controller.go:967](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L967)). With `TASRejectInvalidPodIndexLabel` (Beta, on), the webhook rejects, on create, a Pod whose index label does not hold a valid index below the total count.
+- **TAS.** `constructPodSet` adds a topology request with the Pod index label `kueue.x-k8s.io/pod-group-pod-index` ([pod_controller.go:967](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L967)). With `TASRejectInvalidPodIndexLabel` (Beta, on) and `TopologyAwareScheduling` on, the webhook rejects, on create, a Pod whose index label does not hold a valid index below the total count[^pkg-controller-jobs-pod-pod_webhook.go-0d9e].
 - **MultiKueue.** `syncPodGroup` creates each remote Pod of the group. `DeleteRemoteObject` deletes all remote Pods of the group. Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), `ResetLocalStatus` lists all local Pods of the group (`listLocalPods`) and resets each one with `resetPodStatus`. It joins the errors of the Pods. The rules for one Pod are the same as for a single Pod (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Before the fix, the gated manager Pods kept the copied phase `Running` after an eviction on the worker. `PodActivity` counted them as active, so the evicted Workload kept its quota and was not requeued[^issue-17485]. Backports: PR #21038 (release-0.21) and PR #21039 (release-0.20)[^pr-21038][^pr-21039].
 - **Elastic jobs.** The Pod integration does not use WorkloadSlices.
 - **Queue change.** A serving group keeps its queue (`CustomQueueNameChange` and `PrepareQueueNameChange` do nothing).
@@ -453,3 +463,7 @@ A Pod group that ends because a Pod has `kueue.x-k8s.io/retriable-in-group: "fal
 [^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]: [`pkg/controller/jobs/pod/pod_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L111)
 [^pr-21038]: [PR #21038](https://github.com/kubernetes-sigs/kueue/pull/21038)
 [^pr-21039]: [PR #21039](https://github.com/kubernetes-sigs/kueue/pull/21039)
+[^pkg-controller-jobs-disaggregatedset-disaggregatedset_pods.go]: [`pkg/controller/jobs/disaggregatedset/disaggregatedset_pods.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/disaggregatedset/disaggregatedset_pods.go#L301)
+[^pkg-controller-jobs-disaggregatedset-disaggregatedset_controller.go]: [`pkg/controller/jobs/disaggregatedset/disaggregatedset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/disaggregatedset/disaggregatedset_controller.go#L50)
+[^pkg-features-kube_features.go-0d9e]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1693)
+[^pkg-controller-jobs-pod-pod_webhook.go-0d9e]: [`pkg/controller/jobs/pod/pod_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L337)
