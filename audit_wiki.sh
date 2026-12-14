@@ -84,9 +84,9 @@ READ_TOOLS="Read,Grep,Glob,Bash(git -C raw/kueue log*),Bash(git -C raw/kueue sho
 if [[ -n "$CHECK_DIR" ]]; then
     mkdir -p "$CHECK_DIR"
     CHECK_DIR="$(cd "$CHECK_DIR" && pwd)"
-    ALLOWED_TOOLS="${READ_TOOLS},Write(${CHECK_DIR}/**)"
+    ALLOWED_TOOLS="${READ_TOOLS},Edit(/${CHECK_DIR}/**)"  # "//path": an absolute path
 else
-    ALLOWED_TOOLS="${READ_TOOLS},Edit(wiki/**),Write(wiki/**),Edit(errata/**),Bash(python3 scripts/lint_wiki.py*)"
+    ALLOWED_TOOLS="${READ_TOOLS},Edit(wiki/**),Edit(errata/**),Bash(python3 scripts/lint_wiki.py*)"
 fi
 source scripts/agent.sh
 

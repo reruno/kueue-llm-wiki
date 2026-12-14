@@ -70,7 +70,7 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-ALLOWED_TOOLS="Read,Grep,Glob,Edit(wiki/**),Write(wiki/**),Write(errata/**),Bash(python3 scripts/lint_wiki.py*),Bash(git -C raw/kueue log*),Bash(git -C raw/kueue show*),Bash(git -C raw/kueue rev-parse*),Bash(git -C raw/kueue grep*)"
+ALLOWED_TOOLS="Read,Grep,Glob,Edit(wiki/**),Edit(errata/**),Bash(python3 scripts/lint_wiki.py*),Bash(git -C raw/kueue log*),Bash(git -C raw/kueue show*),Bash(git -C raw/kueue rev-parse*),Bash(git -C raw/kueue grep*)"
 source scripts/agent.sh
 
 # Find the [data-collection] commits that no [wiki-update] commit covers.

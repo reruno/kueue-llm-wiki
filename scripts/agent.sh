@@ -12,7 +12,9 @@ run_agent() {
     local prompt="$1"
     case "$AGENT" in
         claude)
-            local args=(--print --model "${MODEL:-opus}" --permission-mode bypassPermissions
+            # dontAsk refuses each tool call that ALLOWED_TOOLS does not allow.
+            # bypassPermissions would ignore ALLOWED_TOOLS.
+            local args=(--print --model "${MODEL:-opus}" --permission-mode dontAsk
                 --allowedTools "$ALLOWED_TOOLS")
             [[ -n "${MAX_BUDGET:-}" ]] && args+=(--max-budget-usd "$MAX_BUDGET")
             [[ -n "${EFFORT:-}" ]] && args+=(--effort "$EFFORT")
