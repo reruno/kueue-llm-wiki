@@ -5,41 +5,42 @@ description: "How to install Kueue: the kustomize overlays under config/, the He
 tags: [developer-workflow]
 sources:
   - id: config-default-kustomization.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/default/kustomization.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/default/kustomization.yaml
   - id: config-alpha-enabled-manager_config_patch.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/alpha-enabled/manager_config_patch.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/alpha-enabled/manager_config_patch.yaml
   - id: Makefile-artifacts
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L413-L426
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L416-L430
   - id: charts-kueue-values.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/charts/kueue/values.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/values.yaml
   - id: charts-kueue-templates-manager-manager-config.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/charts/kueue/templates/manager/manager-config.yaml#L25-L37
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/manager/manager-config.yaml#L25-L37
   - id: charts-kueue-templates-_helpers.tpl
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/charts/kueue/templates/_helpers.tpl#L116-L125
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/_helpers.tpl#L116-L125
   - id: apis-config-v1beta2-defaults.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go#L98-L103
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/defaults.go#L98-L103
   - id: apis-config-v1beta2-configuration_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L108-L112
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go#L108-L112
   - id: cmd-kueue-app-server.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L177-L211
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go#L178-L213
   - id: pkg-util-cert-cert.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/cert/cert.go#L63-L134
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/cert/cert.go#L63-L132
   - id: site-content-en-docs-tasks-manage-productization-cert_manager.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/tasks/manage/productization/cert_manager.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/site/content/en/docs/tasks/manage/productization/cert_manager.md
   - id: config-components-prometheus-monitor.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/prometheus/monitor.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/prometheus/monitor.yaml
   - id: config-components-visibility
-    resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/visibility
+    resource: https://github.com/kubernetes-sigs/kueue/tree/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/visibility
   - id: hack-processing-plan.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/processing-plan.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/processing-plan.yaml
   - id: pr-16312
     resource: https://github.com/kubernetes-sigs/kueue/pull/16312
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:17Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:29:57Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Deployment
 
-Kueue has two install paths: kustomize manifests under `config/` and the Helm chart under `charts/kueue`. Both come from the same generated files, so they install the same objects. This page describes the layout and the options of each path. All references are at commit `272f3f31d`.
+Kueue has two install paths: kustomize manifests under `config/` and the Helm chart under `charts/kueue`. Both come from the same generated files, so they install the same objects. This page describes the layout and the options of each path. All references are at commit `0d9e89905`.
 
 ## Where the manifests come from
 
@@ -158,18 +159,18 @@ The visibility API is an aggregated API server inside the manager. It starts whe
 - [dashboard](dashboard.md) — KueueViz, which the `kueueviz` overlays install.
 - [release-process](release-process.md) — how releases build and publish these files.
 
-[^config-default-kustomization.yaml]: [`config/default/kustomization.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/default/kustomization.yaml)
-[^config-alpha-enabled-manager_config_patch.yaml]: [`config/alpha-enabled/manager_config_patch.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/alpha-enabled/manager_config_patch.yaml)
-[^Makefile-artifacts]: [`Makefile` L413-L426](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L413-L426)
-[^charts-kueue-values.yaml]: [`charts/kueue/values.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/charts/kueue/values.yaml)
-[^charts-kueue-templates-manager-manager-config.yaml]: [`charts/kueue/templates/manager/manager-config.yaml` L25-L37](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/charts/kueue/templates/manager/manager-config.yaml#L25-L37)
-[^charts-kueue-templates-_helpers.tpl]: [`charts/kueue/templates/_helpers.tpl` L116-L125](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/charts/kueue/templates/_helpers.tpl#L116-L125)
-[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go` L98-L103](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/defaults.go#L98-L103)
-[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go` L108-L112](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/config/v1beta2/configuration_types.go#L108-L112)
-[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go` L177-L211](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L177-L211)
-[^pkg-util-cert-cert.go]: [`pkg/util/cert/cert.go` L63-L134](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/cert/cert.go#L63-L134)
-[^site-content-en-docs-tasks-manage-productization-cert_manager.md]: [`site/content/en/docs/tasks/manage/productization/cert_manager.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/tasks/manage/productization/cert_manager.md)
-[^config-components-prometheus-monitor.yaml]: [`config/components/prometheus/monitor.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/prometheus/monitor.yaml)
-[^config-components-visibility]: [`config/components/visibility`](https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/visibility)
-[^hack-processing-plan.yaml]: [`hack/processing-plan.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/processing-plan.yaml)
+[^config-default-kustomization.yaml]: [`config/default/kustomization.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/default/kustomization.yaml)
+[^config-alpha-enabled-manager_config_patch.yaml]: [`config/alpha-enabled/manager_config_patch.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/alpha-enabled/manager_config_patch.yaml)
+[^Makefile-artifacts]: [`Makefile` L416-L430](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L416-L430)
+[^charts-kueue-values.yaml]: [`charts/kueue/values.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/values.yaml)
+[^charts-kueue-templates-manager-manager-config.yaml]: [`charts/kueue/templates/manager/manager-config.yaml` L25-L37](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/manager/manager-config.yaml#L25-L37)
+[^charts-kueue-templates-_helpers.tpl]: [`charts/kueue/templates/_helpers.tpl` L116-L125](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/templates/_helpers.tpl#L116-L125)
+[^apis-config-v1beta2-defaults.go]: [`apis/config/v1beta2/defaults.go` L98-L103](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/defaults.go#L98-L103)
+[^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go` L108-L112](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/config/v1beta2/configuration_types.go#L108-L112)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go` L178-L213](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueue/app/server.go#L178-L213)
+[^pkg-util-cert-cert.go]: [`pkg/util/cert/cert.go` L63-L132](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/cert/cert.go#L63-L132)
+[^site-content-en-docs-tasks-manage-productization-cert_manager.md]: [`site/content/en/docs/tasks/manage/productization/cert_manager.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/site/content/en/docs/tasks/manage/productization/cert_manager.md)
+[^config-components-prometheus-monitor.yaml]: [`config/components/prometheus/monitor.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/prometheus/monitor.yaml)
+[^config-components-visibility]: [`config/components/visibility`](https://github.com/kubernetes-sigs/kueue/tree/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/visibility)
+[^hack-processing-plan.yaml]: [`hack/processing-plan.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/processing-plan.yaml)
 [^pr-16312]: [PR #16312](https://github.com/kubernetes-sigs/kueue/pull/16312)

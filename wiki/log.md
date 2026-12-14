@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of deployment against kueue@0d9e89905
+
+Audit of deployment.md against kueue@0d9e89905: 58 claims checked, 0 fixed.
+
+- All claims are correct at kueue@0d9e89905. No wrong, stale or KEP-only claims.
+- Moved all code links from commit `272f3f31d` to commit `0d9e89905`.
+- Updated the line ranges that moved: `Makefile` (L416-L430), `cmd/kueue/app/server.go` (L178-L213) and `pkg/util/cert/cert.go` (L63-L132).
+
 ### Audit of dynamic-quota-orchestration against kueue@0d9e89905
 
 Audit of dynamic-quota-orchestration.md against kueue@0d9e89905: 92 claims checked, 9 fixed.
