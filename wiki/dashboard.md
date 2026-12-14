@@ -112,7 +112,7 @@ sources:
   - id: cmd-kueueviz-backend
     resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/backend
   - id: cmd-kueueviz-OWNERS
-    resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/OWNERS
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/OWNERS
   - id: charts-kueue-templates-networkpolicy
     resource: https://github.com/kubernetes-sigs/kueue/tree/aa00a0998da23adec342d11458b302b8c270c213/charts/kueue/templates/networkpolicy
   - id: pr-17906
@@ -195,7 +195,18 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38
   - id: pr-21040
     resource: https://github.com/kubernetes-sigs/kueue/pull/21040
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: cmd-kueueviz-backend-handlers-workloads_dashboard.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/backend/handlers/workloads_dashboard.go#L338
+  - id: OWNERS_ALIASES
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/OWNERS_ALIASES#L22
+  - id: issue-17531
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17531
+  - id: pr-17538
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17538
+  - id: cmd-kueueviz-frontend-src-WorkloadDetail.jsx
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/WorkloadDetail.jsx#L93
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:37:39Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Dashboard (KueueViz)
@@ -346,7 +357,7 @@ Review rule from this fix: authorizing a route is not enough. **Every informer t
 - **Helm values schema validates the auth mode** (pr-17908, 2026-11-16): `kueueViz.backend.auth.mode` accepts only `Disabled` and `TokenReview`. A misspelling such as `tokenreview`, an empty string, `null` or a non-string now fails `helm template`/install, instead of silently serving requests without authentication. This complements the backend fix that fails startup on an unknown `KUEUEVIZ_AUTH_MODE`.
 - **Taint/toleration labels** (pr-18014, shipped v0.20.5 / v0.19.12): `utils/taints.js` `formatTaint` / `formatToleration` follow `kubectl describe` (`key=value:Effect`, `key:Effect`, `op=Exists`, `for 300s`) so omitted optional fields no longer print `undefined`. Used for flavor taints, flavor tolerations and node taints.
 - **YAML dialogs** no longer switch resources across namespaces (#18028 / #18030) and **"Pod Sets Count"** shows the number of pod sets rather than the first pod set's pod count (pr-18678 / pr-18679, v0.20.6 / v0.19.13).
-- **Ownership:** a `kueueviz-reviewers` alias (akram, danylott, mykysha) covers `cmd/kueueviz` and `test/e2e/kueueviz` (pr-18349). KueueViz CI was trimmed to reuse test setup and race compilation (pr-18633, pr-18667); `cmd/kueueviz/backend` depends on `sigs.k8s.io/kueue`, which Dependabot bumps with each patch release.
+- **Ownership:** pr-18349 added a `kueueviz-reviewers` alias (akram, danylott, mykysha) for `cmd/kueueviz` and `test/e2e/kueueviz`. On main, the alias lists danylott and mykysha[^OWNERS_ALIASES]. KueueViz CI was trimmed to reuse test setup and race compilation (pr-18633, pr-18667); `cmd/kueueviz/backend` depends on `sigs.k8s.io/kueue`, which Dependabot bumps with each patch release.
 
 [^pr-17906][^pr-17908][^pr-18014][^pr-18349][^pr-18678][^pr-18633][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]
 
@@ -377,7 +388,7 @@ Rule for new handlers: initialise result slices with `make([]T, 0)` (or a litera
 
 The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handlers/workloads_dashboard.go`) indexes Pods by their `controller-uid` label and looks up each Workload by its `kueue.x-k8s.io/job-uid` label. Pods without `controller-uid` (anything not created by a batch Job) all shared the empty key, and Workloads without a job UID (pod groups, for example) looked up that same key, so they showed **every unlabelled Pod in the namespace**. Pods without `controller-uid` are now skipped when building the index[^pr-16696] (backports [PR #16702](https://github.com/kubernetes-sigs/kueue/pull/16702), [PR #16707](https://github.com/kubernetes-sigs/kueue/pull/16707)).
 
-**Pod-group Workloads now show their Pods** (feature, v0.20.2 / v0.19.9): `buildWorkloadPodsIndex` also indexes Pods by pod-group name, read from the `kueue.x-k8s.io/pod-group-name` annotation or label, and when no Pod matches a Workload's job UID it looks the Workload up **by its own name**. This covers plain pod groups and the StatefulSet and LeaderWorkerSet Workloads built on them[^pr-16849] (fixes [issue #16694](https://github.com/kubernetes-sigs/kueue/issues/16694); backports [PR #17186](https://github.com/kubernetes-sigs/kueue/pull/17186), [PR #17189](https://github.com/kubernetes-sigs/kueue/pull/17189)).
+**Pod-group Workloads now show their Pods** (feature, v0.20.2 / v0.19.9): `buildWorkloadPodsIndex` also indexes Pods by pod-group name, read from the `kueue.x-k8s.io/pod-group-name` annotation or label, and when no Pod matches a Workload's job UID it looks the Workload up **by its own name**. This covers plain pod groups and the StatefulSet and LeaderWorkerSet Workloads built on them[^pr-16849] (fixes [issue #16694](https://github.com/kubernetes-sigs/kueue/issues/16694); backports [PR #17186](https://github.com/kubernetes-sigs/kueue/pull/17186), [PR #17189](https://github.com/kubernetes-sigs/kueue/pull/17189)). On main, `podWorkloadName` reads the `kueue.x-k8s.io/prebuilt-workload-name` annotation, then the label of the same name, and then the pod-group name. A Pod without a `controller-uid` label and without a Workload name is skipped[^cmd-kueueviz-backend-handlers-workloads_dashboard.go].
 
 ## Workload detail: ClusterQueue and preemption restored
 
@@ -403,11 +414,11 @@ Cleanup: the unused `WorkloadsList.jsx`, whose link lacked the namespace, was re
 
 Rule for frontend links: Workload and LocalQueue names are unique only within a namespace, so every route, React key and lookup map must use `<namespace>/<name>`. Related rule from pr-17536: Kubernetes object fields such as `ownerReferences`, `name` and `uid` live under `metadata`. A frontend that reads them from the top level gets `undefined` and silently falls back to "N/A". React keys should use `metadata.uid`.
 
-Still open (issues with open PRs): pages show the previous object's data after switching objects (issue-17531), Pod Sets Count shows the first PodSet's count (issue-17534). The owner-reference bug (issue-17532) is fixed by pr-17536 (above).
+Known limitation on main: pages show the data of the previous object after a switch to another object[^issue-17531]. PR #17535 proposes a fix. Pod Sets Count showed the Pod count of the first PodSet (issue-17534). PR #17538 fixed it: the Workloads page and the Workload detail page show `spec.podSets.length`[^pr-17538][^cmd-kueueviz-frontend-src-WorkloadDetail.jsx]. The owner-reference bug (issue-17532) is fixed by pr-17536 (above).
 
 ## Ownership
 
-`cmd/kueueviz/OWNERS` and `test/e2e/kueueviz/OWNERS` list scoped **reviewers** `akram` (since #5248) and `danylott` (added by pr-17791, 2026-10-27). Approval still comes from the root aliases. danylott's nomination cites 18 KueueViz PRs as assigned reviewer, including the authorization fixes above (pr-17088, pr-17143, pr-17207, pr-17246, pr-17249)[^pr-17791][^cmd-kueueviz-OWNERS]. See [review-practices](review-practices.md#owners-files-and-aliases).
+`cmd/kueueviz/OWNERS` and `test/e2e/kueueviz/OWNERS` list one scoped **reviewers** entry: the `kueueviz-reviewers` alias. On main, the alias has `danylott` and `mykysha`[^cmd-kueueviz-OWNERS][^OWNERS_ALIASES]. History: `akram` was a reviewer since #5248, and pr-17791 added `danylott` (2026-10-27). pr-18349 replaced the names with the alias. Approval still comes from the root aliases. danylott's nomination cites 18 KueueViz PRs as assigned reviewer, including the authorization fixes above (pr-17088, pr-17143, pr-17207, pr-17246, pr-17249)[^pr-17791][^cmd-kueueviz-OWNERS]. See [review-practices](review-practices.md#owners-files-and-aliases).
 
 ## ClusterQueue detail: LocalQueues without reservation data (pr-19063)
 
@@ -474,7 +485,7 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^pr-16905]: [PR #16905](https://github.com/kubernetes-sigs/kueue/pull/16905)
 [^pr-16257]: [PR #16257](https://github.com/kubernetes-sigs/kueue/pull/16257)
 [^pr-17791]: [PR #17791](https://github.com/kubernetes-sigs/kueue/pull/17791)
-[^cmd-kueueviz-OWNERS]: [`cmd/kueueviz/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/kueueviz/OWNERS)
+[^cmd-kueueviz-OWNERS]: [`cmd/kueueviz/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/OWNERS)
 [^pr-19063]: [PR #19063](https://github.com/kubernetes-sigs/kueue/pull/19063)
 [^pr-20468]: [PR #20468](https://github.com/kubernetes-sigs/kueue/pull/20468)
 [^pr-20469]: [PR #20469](https://github.com/kubernetes-sigs/kueue/pull/20469)
@@ -496,3 +507,8 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^issue-16276]: [Issue #16276](https://github.com/kubernetes-sigs/kueue/issues/16276)
 [^cmd-kueueviz-frontend-src-utils-workloadStatus.js]: [`cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38)
 [^pr-21040]: [PR #21040](https://github.com/kubernetes-sigs/kueue/pull/21040)
+[^cmd-kueueviz-backend-handlers-workloads_dashboard.go]: [`cmd/kueueviz/backend/handlers/workloads_dashboard.go#L338`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/backend/handlers/workloads_dashboard.go#L338)
+[^OWNERS_ALIASES]: [`OWNERS_ALIASES#L22`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/OWNERS_ALIASES#L22)
+[^issue-17531]: [Issue #17531](https://github.com/kubernetes-sigs/kueue/issues/17531)
+[^pr-17538]: [PR #17538](https://github.com/kubernetes-sigs/kueue/pull/17538)
+[^cmd-kueueviz-frontend-src-WorkloadDetail.jsx]: [`cmd/kueueviz/frontend/src/WorkloadDetail.jsx#L93`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/WorkloadDetail.jsx#L93)

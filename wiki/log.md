@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of dashboard against kueue@a3b839e52
+
+Audit of dashboard against kueue@a3b839e52: 64 claims checked, 4 fixed.
+
+- [dashboard](dashboard.md): the dashboard Pod index also matches Pods by the `kueue.x-k8s.io/prebuilt-workload-name` annotation or label, before the pod-group name (`podWorkloadName`).
+- [dashboard](dashboard.md): the `kueueviz-reviewers` alias on main lists danylott and mykysha. The alias no longer has akram.
+- [dashboard](dashboard.md): `cmd/kueueviz/OWNERS` and `test/e2e/kueueviz/OWNERS` list the `kueueviz-reviewers` alias, not the names `akram` and `danylott`.
+- [dashboard](dashboard.md): removed the stale "Still open" text. PR #17538 fixed Pod Sets Count on main. Issue #17531 stays as a known limitation, and PR #17535 proposes a fix.
+
 ### Audit of scheduler-internals against kueue@a3b839e52
 
 Audit of scheduler-internals against kueue@a3b839e52: 112 claims checked, 13 fixed.
