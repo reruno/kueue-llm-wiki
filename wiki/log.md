@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security-supply-chain against kueue@0d9e89905
+
+Audit of security-supply-chain.md against kueue@0d9e89905: 27 claims checked, 4 fixed.
+
+- CWE-295: MultiKueue already rejects kubeconfigs with `insecure-skip-tls-verify: true` (`validateKubeconfig`, reason `InsecureKubeConfig`). The page said that it "should".
+- SBOM and OpenVEX: the `create-draft-release` job runs the `generate-sbom` and `generate-openvex` actions. `sbom.yaml` and `openvex.yaml` are manual `workflow_dispatch` workflows. The OpenVEX file is `kueue.vex.json`.
+- File modes: `pkg/` and `cmd/` have `os.WriteFile` calls only in `_test.go` files.
+- `sync-dependabot.yaml`: since PR #17981, a read-only `generate` job runs the PR code, and a git-only `push` job with `contents: write` checks a file allowlist and pushes. Also added the title condition, and noted that the concurrency group is on the `generate` job.
+
 ### Audit of admission-check against kueue@0d9e89905
 
 Audit of admission-check.md against kueue@0d9e89905: 48 claims checked, 2 fixed.
