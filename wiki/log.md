@@ -4,6 +4,19 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of configurable-preemptions against kueue@0d9e89905
+
+Audit of configurable-preemptions.md against kueue@0d9e89905: 62 claims checked, 8 fixed.
+
+- Numeric labels: removed the cherry-pick state "backports pending the next patch".
+- Bad rules: `PreemptionEvaluator.Candidates` does not exist. On main, `candidatesFor` collects the build errors and `orderedCandidates` logs them. An invalid label selector can pass CRD validation.
+- Follow-ups: issue #16203 is closed. The section no longer says that it is open.
+- Timed requeue: the `Generic` requeue reason also arms the delayed retry (`mayNeedDelayedInadmissibleNotify`).
+- Timed requeue: the retry time ignores a candidate that another selector of the same rule matched, not of the same trigger.
+- PreemptionConfig controller: with `ConfigurablePreemptionLimits`, a label-only update also retries the inadmissible Workloads.
+- PreemptionLimit scheduler: `setDeferredFitMessage`, not `processEntry`, sets the deferred message. It has a separate case for limits.
+- PreemptionLimit: removed the issue states. Kueue has no metric for limit recomputations (issue #19855).
+
 ### Audit of integration-batchjob against kueue@0d9e89905
 
 Audit of integration-batchjob.md against kueue@0d9e89905: 34 claims checked, 3 fixed.

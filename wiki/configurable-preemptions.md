@@ -102,7 +102,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21079
   - id: pr-21031
     resource: https://github.com/kubernetes-sigs/kueue/pull/21031
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
+  - id: pkg-scheduler-preemption-config-evaluator.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/preemption/config/evaluator.go#L301-L380
+  - id: pkg-scheduler-scheduler.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go
+  - id: pkg-controller-core-preemptionconfig_controller.go-0d9e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/preemptionconfig_controller.go#L73-L84
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:42:15Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Configurable preemptions (PreemptionConfig)
@@ -159,7 +166,7 @@ Each candidate selector (`PreemptionConfigPreemptionCandidateSelector`):
 Numeric-label semantics worth remembering[^pkg-scheduler-preemption-config-filters-numeric_label_filters.go]:
 
 - Labels are parsed as int32 base 10. A missing or unparsable label uses `fallbackValue`; **without a fallback the candidate is excluded**. Kubernetes label values cannot start with `-`, so a negative `fallbackValue` is how you make unlabeled workloads compare smaller than every labeled one.
-- If the *preemptor* lacks the label and there is no fallback, a `comparison` matches no candidate. This is logged at V(2) on v0.20.x releases; on main pr-17746 moved it to V(4), with a parse failure at V(5) and an unsupported comparison at V(1) (backports pending the next patch).
+- If the *preemptor* lacks the label and there is no fallback, a `comparison` matches no candidate. This is logged at V(2) on v0.20.x releases; on main pr-17746 moved it to V(4), with a parse failure at V(5) and an unsupported comparison at V(1).
 - Labels are not copied from the job to the Workload automatically; add them to the Kueue configuration's label-copy list first.
 - With none of `comparison`/`minValue`/`maxValue`, the constraint only requires the key to exist with a valid integer.
 - A CEL rule rejects `minValue > maxValue` ("minValue must be less than or equal to maxValue"); `minValue`/`maxValue` are `>= 0`[^pr-16124]. This validation is done by the API server (CRD), not a webhook.
@@ -221,7 +228,7 @@ If `ConfigurablePreemptionReasonData` is nil the code falls back to the generic 
 
 ## Error handling for bad rules (pr-16269)
 
-Candidate-filter compilation used to return a `rejectAll` boolean and silently skip the selector. Now `NewCandidateFilters` returns typed `FilterBuildError`s (unsupported scope, invalid label selector, unsupported comparison or priority mode) and `PreemptionEvaluator.Candidates` **fails fast**: any build error for a matching rule makes that trigger return no candidates and logs the errors, consistent with an invalid `preemptorSelector`[^pr-16269][^issue-16147]. Because the API has enums, this only triggers for objects that bypassed CRD validation.
+Candidate-filter compilation used to return a `rejectAll` boolean and silently skip the selector. Now `NewCandidateFilters` returns typed `FilterBuildError`s (unsupported scope, invalid label selector, unsupported comparison or priority mode) and the candidate evaluation **fails fast**: any build error for a matching rule makes that trigger return no candidates and logs the errors, consistent with an invalid `preemptorSelector`[^pr-16269][^issue-16147]. On main, `PreemptionEvaluator.candidatesFor` collects these errors, and `orderedCandidates` logs them[^pkg-scheduler-preemption-config-evaluator.go-0d9e]. The API enums block an unsupported scope, comparison, mode or operator. Thus, these errors occur only for objects that bypassed CRD validation. An invalid label selector can pass CRD validation (see the example below).
 
 **Build errors now stop the whole evaluation (pr-16374, main 2026-09-30, release note NONE).** `orderedCandidates` still logged the error but returned `nil` candidates, so its caller could read a broken `Always` rule as "no Workloads matched" and go on to evaluate the `InsufficientQuota` / topology triggers under that wrong baseline. The error is now propagated and the configurable-preemption evaluation for that attempt stops. Example that reaches it: a `labelSelector.matchExpressions` entry with `operator: In` and `values: []`, which is detected only when the filter is built[^pr-16374]. pr-16390 only clarified the related tests (fixes issue-16386).
 
@@ -242,21 +249,21 @@ With `TASHandleOverlappingFlavors`, TAS flavors whose lowest level is `kubernete
 
 Targets with reason `ConfigurablePreemption` are exempt from the `FairSharingVerifyFinalTargets` check that fair sharing applies after fill-back ([fair-sharing: Final-target verification stops the "own-workload" preemption loop (`FairSharingVerifyFinalTargets`)](fair-sharing.md#final-target-verification-stops-the-own-workload-preemption-loop-fairsharingverifyfinaltargets))[^pkg-scheduler-preemption-fair_strategy.go].
 
-## Open follow-ups (not shipped)
+## Follow-up issues
 
-Defragmentation test isolation (issue-16207) and review follow-ups (issue-16203) remain open; the umbrella is issue-16367. **Update (2026-10-21)**: issue-16141 (overlapping TAS flavors) and issue-16210 (typed identifiers) are now fixed, see above.
+Issue-16207 tracks the defragmentation test isolation. The umbrella issue is issue-16367. Issue-16203 (review follow-ups) is closed. Issue-16141 (overlapping TAS flavors) and issue-16210 (typed identifiers) are fixed, see above.
 
 ## Timed requeue when no candidate matches yet (pr-18271)
 
-Part 1 of the time-based-filter work (issue-13396): plumbing so a Workload is retried at the moment skipped candidates become eligible. Pieces: `WorkloadTimeFilter` and `CandidateFilters.WLTimeFilters`; `PreemptionEvaluator.RetryAt()`; `Preemptor.TakeRetryAt()`; `NotifyRetryInadmissibleAfter` on the queue `Manager`/`workqueueRequeuer`; armed in `Scheduler.requeueAndUpdate` for `PreemptionNoCandidates` or `NoFit`.
+Part 1 of the time-based-filter work (issue-13396): plumbing so a Workload is retried at the moment skipped candidates become eligible. Pieces: `WorkloadTimeFilter` and `CandidateFilters.WLTimeFilters`; `PreemptionEvaluator.RetryAt()`; `Preemptor.TakeRetryAt()`; `NotifyRetryInadmissibleAfter` on the queue `Manager`/`workqueueRequeuer`; armed in `Scheduler.requeueAndUpdate`. On main, the requeue reasons that arm it are `PreemptionNoCandidates`, `NoFit` and `Generic` (`entry.mayNeedDelayedInadmissibleNotify`)[^pkg-scheduler-scheduler.go-0d9e].
 
-- Within one `CandidateSelector`, `matchesWorkload` evaluates static `WLFilters` first, then takes the *latest* retry time across failing `WLTimeFilters` (all filters in a selector must hold simultaneously). Candidates already matched by another selector of the same trigger are ignored; `cmputil.EarliestTime` keeps the earliest across remaining candidates.
+- Within one `CandidateSelector`, `matchesWorkload` evaluates static `WLFilters` first, then takes the *latest* retry time across failing `WLTimeFilters` (all filters in a selector must hold simultaneously). A candidate that another selector of the same rule already matched is ignored. A candidate that only a different rule matched still counts[^pkg-scheduler-preemption-config-evaluator.go-0d9e]; `cmputil.EarliestTime` keeps the earliest across remaining candidates.
 - The retry time is recorded only when all strategies are exhausted without the caller stopping early, so a successful preemption leaves no stale timestamp; covers oracle flavor probes, `nativePlanner` and `wasPlanner`.
 - The delay is `max(delay, batchPeriod)`[^pr-18271].
 
 ## Retry inadmissible Workloads when a PreemptionConfig changes (pr-19011)
 
-A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`); label- and annotation-only updates are ignored. It only touches in-memory queues, so it runs on every replica (`NeedLeaderElection: false`)[^pr-19011].
+A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`). It only touches in-memory queues, so it runs on every replica (`NeedLeaderElection: false`)[^pr-19011]. On main, a label-only update also triggers a retry when `ConfigurablePreemptionLimits` is enabled, because `PreemptionLimit` objects select `PreemptionConfig` objects by label. An annotation-only update is ignored[^pkg-controller-core-preemptionconfig_controller.go-0d9e].
 
 ## Time constraints (`timeConstraints`, Alpha, v0.21 development; pr-17600, pr-19673, docs pr-19686)
 
@@ -273,10 +280,10 @@ The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `Preemptio
 
 The runtime pieces merged on 2026-11-25..27 (KEP #16925; source: pr-19756.md, pr-19777.md, pr-19762.md, issue-19763.md, issue-19800.md, issue-19855.md). The gate is Alpha and defaults to `false`; the CRD needs the alpha CRDs as above.
 
-- **Controller (pr-19756).** A `PreemptionLimit` reconciler syncs the objects into an in-memory tracker, prunes expired events on a periodic interval and writes per-limit event counts to status. The tracker is created in `main` and passed to both controller setup and the scheduler (`preemption.New` takes it). RBAC for `preemptionlimits` and `preemptionlimits/status` was added to the Helm chart and config manifests. **Gotcha (open, issue-19763):** the controller runs on the leader only, so after a leader change the new leader's in-memory state may be unpopulated and preemptions can briefly violate limits stored in the API server.
-- **Evaluator and `Preemptor` (pr-19777).** `NewEvaluatorForPreemptionConfig` **fails closed** when the gate is on and the limits snapshot is nil or contains an invalid `PreemptionLimit`. `FindCandidates` shares one `PreemptionLimitBudget` across candidate iteration, attaches `ConsumedLimits` to selected targets, and records the earliest `RetryAt()` and the `BlockingLimit()` when candidates are skipped because of limits. `IssuePreemptions` records confirmed configurable preemptions in both the tracker and the cycle's snapshot. Constructor errors only reach the logs (open, issue-19800: not visible to end users).
-- **Scheduler (pr-19762).** The limits are snapshotted once per scheduling cycle. When a limit blocked candidate selection and the Workload cannot fit, `BlockingPreemptionLimit.Message()` is appended to the inadmissible message while `retryAt` still drives the delayed requeue. If earlier preemptions in the same cycle exhaust a limit, `updateAssignmentIfNeeded` recomputes the entry's assignment: it can fall back to another flavor, and defers via `DeferredFit` when the recomputed fit still relies on in-flight preemptions. `processEntry` has a dedicated `waitingForOverlappingPreemptions` branch so the `default` branch keeps a caller-set `inadmissibleMsg`.
-- Metrics for limit recomputations are only requested (issue-19855, open).
+- **Controller (pr-19756).** A `PreemptionLimit` reconciler syncs the objects into an in-memory tracker, prunes expired events on a periodic interval and writes per-limit event counts to status. The tracker is created in `main` and passed to both controller setup and the scheduler (`preemption.New` takes it). RBAC for `preemptionlimits` and `preemptionlimits/status` was added to the Helm chart and config manifests. **Known limitation (issue-19763):** the controller runs on the leader only, so after a leader change the new leader's in-memory state may be unpopulated and preemptions can briefly violate limits stored in the API server.
+- **Evaluator and `Preemptor` (pr-19777).** `NewEvaluatorForPreemptionConfig` **fails closed** when the gate is on and the limits snapshot is nil or contains an invalid `PreemptionLimit`. `FindCandidates` shares one `PreemptionLimitBudget` across candidate iteration, attaches `ConsumedLimits` to selected targets, and records the earliest `RetryAt()` and the `BlockingLimit()` when candidates are skipped because of limits. `IssuePreemptions` records confirmed configurable preemptions in both the tracker and the cycle's snapshot. Constructor errors only reach the logs. End users do not see them (known limitation, issue-19800).
+- **Scheduler (pr-19762).** The limits are snapshotted once per scheduling cycle. When a limit blocked candidate selection and the Workload cannot fit, `BlockingPreemptionLimit.Message()` is appended to the inadmissible message while `retryAt` still drives the delayed requeue. If earlier preemptions in the same cycle exhaust a limit, `updateAssignmentIfNeeded` recomputes the entry's assignment: it can fall back to another flavor, and defers via `DeferredFit` when the recomputed fit still relies on in-flight preemptions. On main, `setDeferredFitMessage` sets the message of a deferred entry. It has a `waitingForOverlappingPreemptions` case and a `waitingForOtherPreemptionsBlockedByPreemptionLimits` case. The second case gives the message "Workload's preemption targets exceed remaining preemption limits, but it will fit after earlier preemptions complete". The `default` case keeps a caller-set `inadmissibleMsg`[^pkg-scheduler-scheduler.go-0d9e].
+- Kueue has no metric for limit recomputations. `preemption_target_recomputations_total` counts only the overlap recomputations. Issue-19855 asks for a metric[^pkg-scheduler-scheduler.go-0d9e].
 
 ## The blocking `PreemptionLimit` is deterministic (pr-20336 pick pr-20608)
 
@@ -335,3 +342,6 @@ With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionL
 [^pkg-scheduler-preemption-limits-tracker.go-a3b8]: [`pkg/scheduler/preemption/limits/tracker.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/preemption/limits/tracker.go#L183-L194)
 [^issue-21079]: [Issue #21079](https://github.com/kubernetes-sigs/kueue/issues/21079)
 [^pr-21031]: [PR #21031](https://github.com/kubernetes-sigs/kueue/pull/21031)
+[^pkg-scheduler-preemption-config-evaluator.go-0d9e]: [`pkg/scheduler/preemption/config/evaluator.go#L301-L380`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/preemption/config/evaluator.go#L301-L380)
+[^pkg-scheduler-scheduler.go-0d9e]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go): `mayNeedDelayedInadmissibleNotify` (L369), `setDeferredFitMessage` (L690), `updateAssignmentIfNeeded` (L1102)
+[^pkg-controller-core-preemptionconfig_controller.go-0d9e]: [`pkg/controller/core/preemptionconfig_controller.go#L73-L84`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/preemptionconfig_controller.go#L73-L84)
