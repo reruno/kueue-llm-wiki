@@ -4,6 +4,25 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of debugging-guide against kueue@0d9e89905
+
+Audit of debugging-guide.md against kueue@0d9e89905: 78 claims checked, 14 fixed.
+
+- Root cause 3: the field is `status.admissionChecks`, not `status.admissionCheckStates`.
+- Root cause 3: Kueue creates the ProvisioningRequest in the Workload namespace, not in `kueue-system`. The commands use `-n <namespace>`.
+- Root cause 5: the TAS example message now uses the real text (`topology "<name>" doesn't allow to fit any of <n> pod(s)`).
+- Step 4: main and v0.21 log the scheduler cycle messages at V(3). The old text said "v0.21 dev".
+- Step 4: the scheduler has no `Workload is inadmissible` message. The bullet now names `Workload re-queued` with `requeueReason` and `status`.
+- Step 4: `Loaded feature gates` is logged at V(1), not V(2).
+- Step 4: pr-17782 backports (pr-17828 / pr-17826) are merged. Removed the "pending the next patch" state.
+- Step 4: pr-17746 backports shipped in v0.20.4 / v0.19.11. There, per-Workload scheduler messages stay at V(2) unless `LogLevelForSchedulerMainLoop` is on.
+- Common pitfalls: a `RunWithPodSetsInfo` error shows as `Reconciler error` of the job controller. `Failed to admit workload` is a scheduler message.
+- Metrics table: issue-17356 is fixed by pr-19026 (v0.21.0). It is no longer open.
+- Metrics table: pr-17856 is in v0.21.0 and pr-17868 in v0.20.4. Removed the "pending the next patch" state.
+- 2026-10 batch: pr-17195 is in v0.21.0, with backports in v0.20.4 / v0.19.11.
+- 2026-10 batch: `Discarding preemption targets: strategy verification failed` is logged at V(5), not V(6).
+- 2026-10 batch: since pr-17680, the scheduler-library planner (`SchedulerLibraryDeepIntegration`, Alpha since v0.21) handles preemption. `AssignmentError` means an unexpected error.
+
 ### Audit of workload against kueue@0d9e89905
 
 Audit of workload.md against kueue@0d9e89905: 74 claims checked, 5 fixed.
