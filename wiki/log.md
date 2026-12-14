@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of multikueue-orchestrated-preemption against kueue@0d9e89905
+
+Audit of multikueue-orchestrated-preemption.md against kueue@0d9e89905: 28 claims checked, 6 fixed.
+
+- Stage banner: removed the wrong claim that issue #9852 plans a timeout Configuration API, and its merge state. Issue #9852 is about an opt-in API for single-cluster preemptions.
+- Orchestration step 1: the copy without a gate is for a job with several Workloads that already has a worker cluster (`syncToSingleCluster`), not for an elastic Workload.
+- Orchestration step 3: `openNextPreemptionGate` runs only when no reachable remote copy is admitted, not "after it handles an admitted remote".
+- Timeout section: the constant is `singleClusterPreemptionTimeout`, not `SingleClusterPreemptionTimeout`.
+- Release history of PR #17157: the fix is in v0.20.3, v0.19.10 and v0.21.0 (CHANGELOG).
+- Updated the stale code links from commit 272f3f31d to 0d9e89905 (`cloneForCreate` L2020, `openNextPreemptionGate` L1084, `workloadToOpenPreemptionGate` L1961).
+
 ### Audit of integration-argo-workflow against kueue@0d9e89905
 
 Audit of integration-argo-workflow.md against kueue@0d9e89905: 16 claims checked, 1 fixed.
