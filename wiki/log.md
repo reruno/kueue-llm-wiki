@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of fair-sharing against kueue@0d9e89905
+
+Audit of fair-sharing.md against kueue@0d9e89905: 74 claims checked, 6 fixed.
+
+- AlmostLCA: the child of the LCA is a ClusterQueue on each side whose parent is the LCA, not only when both ClusterQueues have the same parent.
+- Strategies and AlmostLCA: `AlmostLCA(x, y)` "can be" a Cohort in a deep tree. It is not always a Cohort.
+- `+Inf` skip: the preemptor share is the DRS of the preemptor-side AlmostLCA with weight 0, not of "its cohort".
+- Nominal claim: `requestedFlavorResources` reads `preemptionCtx.requestedQuota` since PR #18598, not `workloadUsage.Quota.Assigned`.
+- pr-13307 backports: removed "pending the next patch release". The fix shipped in v0.20.4 and v0.19.11.
+- issue-16529: replaced the issue state "open as of this snapshot" with "known limitation on main".
+
 ### Audit of configurable-preemptions against kueue@0d9e89905
 
 Audit of configurable-preemptions.md against kueue@0d9e89905: 62 claims checked, 8 fixed.
