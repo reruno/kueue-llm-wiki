@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of workload-lifecycle against kueue@0d9e89905
+
+Audit of workload-lifecycle.md against kueue@0d9e89905: 58 claims checked, 4 fixed.
+
+- `Reconcile` order: not each write ends the pass. `pruneOrphanedPreemptionGateStates` and `syncAdmittedCondition` continue after a write. `reconcileRequeueAtUpdate` ends the pass also without a change.
+- `Requeued` writers: added `Requeued=False` for single-Pod-owned Workloads (`SkipReassignmentForPodOwnedWorkloads`, Beta, on since 0.19), for owner-less Workloads, and for rejected DRA Workloads.
+- Eviction section: added the `SkipReassignmentForPodOwnedWorkloads` exception to `IsRequeuedOnEviction`.
+- Line links: `clearAdmissionAfterEviction` is at line 976, `backoffWaitingTimeExpired` at line 475. Moved all code links to commit 0d9e89905.
+- Set `x-code-commit` to 0d9e89905562e440c7d9bd2e6c784a57ea82238d.
+
 ### Audit of cluster-queue against kueue@0d9e89905
 
 Audit of cluster-queue.md against kueue@0d9e89905: 62 claims checked, 7 fixed.

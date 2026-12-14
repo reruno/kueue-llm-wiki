@@ -5,26 +5,29 @@ description: The states of a Workload (pending, quota reserved, admitted, finish
 tags: [admission-and-scheduling]
 sources:
   - id: pkg-controller-core-workload_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go
   - id: pkg-workload-workload.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go
   - id: pkg-workload-evict.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/evict.go
   - id: pkg-workload-admissionchecks.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/admissionchecks.go
   - id: apis-kueue-v1beta2-workload_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go
   - id: pkg-scheduler-scheduler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go
   - id: pkg-scheduler-preemption-preemption.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/preemption/preemption.go
   - id: pkg-controller-jobframework-reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go
   - id: pkg-cache-queue-cluster_queue.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go
   - id: pkg-controller-core-core.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/core.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/core.go
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1291
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:00:14Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Workload Lifecycle
@@ -33,7 +36,7 @@ A [workload](workload.md) goes through a small set of states. Conditions in `sta
 
 ## The status string
 
-`workload.Status` ([`pkg/workload/workload.go:95`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L95)) reduces the conditions to one of four strings. It examines them in this order[^pkg-workload-workload.go]:
+`workload.Status` ([`pkg/workload/workload.go:95`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L95)) reduces the conditions to one of four strings. It examines them in this order[^pkg-workload-workload.go]:
 
 | Status | Rule |
 | :--- | :--- |
@@ -74,15 +77,15 @@ In this diagram, "Evicted" means `Evicted=True` while `QuotaReserved=True`. Afte
 
 ## Conditions and their writers
 
-The condition types are in [`apis/kueue/v1beta2/workload_types.go:1029`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L1029)[^apis-kueue-v1beta2-workload_types.go].
+The condition types are in [`apis/kueue/v1beta2/workload_types.go:1029`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1029)[^apis-kueue-v1beta2-workload_types.go].
 
 | Condition | Set to `True` by | Set to `False` or cleared by |
 | :--- | :--- | :--- |
-| `QuotaReserved` | Scheduler, `prepareWorkload` → `SetQuotaReservation` ([`pkg/scheduler/scheduler.go:1417`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go#L1417)) | Scheduler (reasons on a failed attempt); Workload reconciler (`markUnadmitted` for a missing or stopped queue); job reconciler after an eviction (`ReleaseQuotaAfterEviction`) |
+| `QuotaReserved` | Scheduler, `prepareWorkload` → `SetQuotaReservation` ([`pkg/scheduler/scheduler.go:1417`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L1417)) | Scheduler (reasons on a failed attempt); Workload reconciler (`markUnadmitted` for a missing or stopped queue); job reconciler after an eviction (`ReleaseQuotaAfterEviction`) |
 | `Admitted` | Scheduler, in the same write as the reservation when the Workload has all required checks; else the Workload reconciler, `syncAdmittedCondition` | `SyncAdmittedCondition`, which every release of the reservation calls |
 | `Evicted` | Preemptor (`workload.Evict`, reason `Preempted`); Workload reconciler (`PodsReadyTimeout`, `AdmissionCheck`, `ClusterQueueStopped`, `LocalQueueStopped`, `Deactivated`); other controllers (for example `NodeFailures`) | `SetQuotaReservation` on the next reservation |
 | `Preempted` | Preemptor, with the trigger as the reason | `SetQuotaReservation` |
-| `Requeued` | Job reconciler at quota release, for `Preempted` and `NodeFailures` only; Workload reconciler after backoff, reactivation or a queue restart | Job reconciler at quota release, for all other eviction reasons |
+| `Requeued` | Job reconciler at quota release, for `Preempted` and `NodeFailures` only; Workload reconciler after backoff, reactivation or a queue restart | Job reconciler at quota release, for all other eviction reasons, and for a Workload that one running Pod owns (gate `SkipReassignmentForPodOwnedWorkloads`); Workload reconciler at quota release for a Workload without an owner (the same eviction reasons), and when it rejects a DRA Workload (reason `Inadmissible`) |
 | `PodsReady` | Job reconciler (`reconcilePodsReadyCondition`) | Job reconciler (`WaitForStart`, `WaitForRecovery`, `WaitForScheduling`) |
 | `PodsScheduled` | Unscheduled Pods tracker (Alpha) | The same tracker |
 | `DeactivationTarget` | Workload reconciler (maximum execution time, requeuing limit, rejected check); MultiKueue on a worker (`EvictedOnManagerCluster`) | Workload reconciler, when it evicts or consumes the target |
@@ -94,10 +97,10 @@ Sources: [^pkg-scheduler-scheduler.go][^pkg-scheduler-preemption-preemption.go][
 
 Eviction has two steps, done by two components[^pkg-workload-evict.go][^pkg-controller-jobframework-reconciler.go]:
 
-1. A component calls `workload.Evict` ([`pkg/workload/evict.go:158`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go#L158)). It sets `Evicted=True`, resets the AdmissionChecks to `Pending`, clears the cluster nomination, records the event `EvictedDueTo<Reason>` and increments the eviction metrics. The quota stays reserved.
-2. The job reconciler stops the job. When no Pods are active, `clearAdmissionAfterEviction` ([`pkg/controller/jobframework/reconciler.go:973`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L973)) calls `ReleaseQuotaAfterEviction`. That function sets `QuotaReserved=False`, clears `status.admission` and sets `Requeued`.
+1. A component calls `workload.Evict` ([`pkg/workload/evict.go:158`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/evict.go#L158)). It sets `Evicted=True`, resets the AdmissionChecks to `Pending`, clears the cluster nomination, records the event `EvictedDueTo<Reason>` and increments the eviction metrics. The quota stays reserved.
+2. The job reconciler stops the job. When no Pods are active, `clearAdmissionAfterEviction` ([`pkg/controller/jobframework/reconciler.go:976`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L976)) calls `ReleaseQuotaAfterEviction`. That function sets `QuotaReserved=False`, clears `status.admission` and sets `Requeued`.
 
-`IsRequeuedOnEviction` ([`pkg/workload/evict.go:233`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go#L233)) returns `true` only for `Preempted` and `NodeFailures`. For these reasons, the Workload competes again at once. For the other reasons, `Requeued=False` holds the Workload, and the Workload reconciler releases it later:
+`IsRequeuedOnEviction` ([`pkg/workload/evict.go:233`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/evict.go#L233)) returns `true` only for `Preempted` and `NodeFailures`. For these reasons, the Workload competes again at once. One exception applies in `clearAdmissionAfterEviction`: with the `SkipReassignmentForPodOwnedWorkloads` gate (Beta, on by default since 0.19), the job reconciler sets `Requeued=False` for a Workload that one Pod owns, when the Pod is not suspended. The Workload ends with its Pod[^pkg-controller-jobframework-reconciler.go][^pkg-features-kube_features.go]. For the other reasons, `Requeued=False` holds the Workload, and the Workload reconciler releases it later:
 
 | Eviction reason | What sets `Requeued=True` |
 | :--- | :--- |
@@ -106,7 +109,7 @@ Eviction has two steps, done by two components[^pkg-workload-evict.go][^pkg-cont
 | `Deactivated...` | Workload reconciler, `Reactivated`, when `spec.active` becomes `true` again |
 | `LocalQueueStopped`, `ClusterQueueStopped` | Workload reconciler, `LocalQueueRestarted` or `ClusterQueueRestarted`, when the stop policy returns to `None` |
 
-The queue manager reads the condition in `backoffWaitingTimeExpired` ([`pkg/cache/queue/cluster_queue.go:474`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go#L474)). If `Requeued=False` or `requeueAt` is in the future, the Workload goes to the inadmissible list, not to the active heap[^pkg-cache-queue-cluster_queue.go]. A Workload without an owner has no job reconciler, so the Workload reconciler releases its quota itself (`reconcileEvictedWithoutOwner`).
+The queue manager reads the condition in `backoffWaitingTimeExpired` ([`pkg/cache/queue/cluster_queue.go:475`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L475)). If `Requeued=False` or `requeueAt` is in the future, the Workload goes to the inadmissible list, not to the active heap[^pkg-cache-queue-cluster_queue.go]. A Workload without an owner has no job reconciler, so the Workload reconciler releases its quota itself (`reconcileEvictedWithoutOwner`).
 
 ## Deactivation
 
@@ -119,7 +122,7 @@ Deactivation sets `spec.active: false`. A user can do it. Kueue does it in two s
 
 ## The Workload reconciler
 
-`NewWorkloadReconciler` gets the queue manager, the scheduler cache, an event recorder and the options from `core.SetupControllers`: the `waitForPodsReady` timeouts and backoff, the `afterFinished` retention, the role tracker, preemption expectations, custom labels, AFS, and the DRA mapper[^pkg-controller-core-core.go]. `SetupWithManager` ([`pkg/controller/core/workload_controller.go:2172`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L2172)) builds the controller[^pkg-controller-core-workload_controller.go]:
+`NewWorkloadReconciler` gets the queue manager, the scheduler cache, an event recorder and the options from `core.SetupControllers`: the `waitForPodsReady` timeouts and backoff, the `afterFinished` retention, the role tracker, preemption expectations, custom labels, AFS, and the DRA mapper[^pkg-controller-core-core.go]. `SetupWithManager` ([`pkg/controller/core/workload_controller.go:2172`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L2172)) builds the controller[^pkg-controller-core-workload_controller.go]:
 
 - The Workload source goes through `cache.TrackInitialSync`, so the scheduler waits until the handler processed the initial list.
 - `NeedLeaderElection: false`: the event handlers run on every replica. `WithLeadingManager` makes `Reconcile` write only on the leader.
@@ -131,15 +134,15 @@ The handlers run before the request goes into the work queue. They update the in
 
 | Event | Handler | Action |
 | :--- | :--- | :--- |
-| Create | `handleCreate` ([`:1633`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1633)) | A finished Workload goes to the finished set. An admissible Workload goes to the queue manager. All others go to the scheduler cache. DRA Workloads wait for `Reconcile`. |
-| Update | `handleUpdate` ([`:1711`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1711)) | Finished or inactive: remove from the queue and the cache, then requeue the inadmissible Workloads of the ClusterQueue. Pending to pending: update the queue entry, or remove it if the Workload is on hold. Pending to reserved or admitted: move from the queue to the cache. Reserved or admitted to pending: remove from the cache, requeue at once if no backoff is left. Other updates: refresh the cache entry. |
-| Delete | `handleDelete` ([`:1670`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L1670)) | Forget the Workload in the cache (also an assumed one) and in the queues, mark the preemption expectation as observed, and requeue the inadmissible Workloads. |
+| Create | `handleCreate` ([`:1633`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1633)) | A finished Workload goes to the finished set. An admissible Workload goes to the queue manager. All others go to the scheduler cache. DRA Workloads wait for `Reconcile`. |
+| Update | `handleUpdate` ([`:1711`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1711)) | Finished or inactive: remove from the queue and the cache, then requeue the inadmissible Workloads of the ClusterQueue. Pending to pending: update the queue entry, or remove it if the Workload is on hold. Pending to reserved or admitted: move from the queue to the cache. Reserved or admitted to pending: remove from the cache, requeue at once if no backoff is left. Other updates: refresh the cache entry. |
+| Delete | `handleDelete` ([`:1670`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1670)) | Forget the Workload in the cache (also an assumed one) and in the queues, mark the preemption expectation as observed, and requeue the inadmissible Workloads. |
 
 Each handler then notifies the watchers: the LocalQueue and ClusterQueue reconcilers.
 
 ### `Reconcile`: one pass in a fixed order
 
-`Reconcile` ([`pkg/controller/core/workload_controller.go:470`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L470)) calls a chain of steps. Each step returns `done`. The first step that writes or fails ends the pass, and the write starts a new reconcile[^pkg-controller-core-workload_controller.go].
+`Reconcile` ([`pkg/controller/core/workload_controller.go:470`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L470)) calls a chain of steps. Each step returns `done`. The first step that returns `done=true` ends the pass. Most steps return `done=true` when they write or fail, and the write starts a new reconcile. Some steps continue after a write: `pruneOrphanedPreemptionGateStates` and `syncAdmittedCondition` end the pass only when the patch fails. `reconcileRequeueAtUpdate` ends the pass each time that a retry time is due, also when the patch changes nothing[^pkg-controller-core-workload_controller.go].
 
 1. `finalizeOrphanedWorkload`: for a Workload without an owner, finish it with `OwnerNotFound` (gate `FinishOrphanedWorkloads`) and remove the finalizer.
 2. `pruneOrphanedPreemptionGateStates`: remove gate states whose gate is gone (`MultiKueueOrchestratedPreemption`).
@@ -155,11 +158,11 @@ Each handler then notifies the watchers: the LocalQueue and ClusterQueue reconci
 12. `queueDRAPreprocessedWorkload`: queue a DRA Workload with its resolved resources.
 13. `reconcileQuotaReserved`, when `QuotaReserved=True`: evict or deactivate on a `Retry` or `Rejected` check, evict on a `HoldAndDrain` queue, then run the PodsReady timeout and the maximum execution time. It returns the earlier of the two recheck times as `RequeueAfter`.
 
-The scheduler keeps some `QuotaReserved=False` reasons that only it can compute (`schedulerSetReasons`, [`pkg/controller/core/workload_controller.go:99`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L99)). The reconciler does not overwrite them until the next scheduling attempt. `Suspended` and `Misconfigured` are not in the set, because the reconciler must clear them when the queue comes back[^pkg-controller-core-workload_controller.go].
+The scheduler keeps some `QuotaReserved=False` reasons that only it can compute (`schedulerSetReasons`, [`pkg/controller/core/workload_controller.go:99`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L99)). The reconciler does not overwrite them until the next scheduling attempt. `Suspended` and `Misconfigured` are not in the set, because the reconciler must clear them when the queue comes back[^pkg-controller-core-workload_controller.go].
 
 ## Execution time accounting
 
-`SyncAdmittedCondition` ([`pkg/workload/admissionchecks.go:39`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go#L39)) adds the admitted time to `status.accumulatedPastExecutionTimeSeconds` when `Admitted` goes from `True` to `False`[^pkg-workload-admissionchecks.go]. `reconcileMaxExecutionTime` compares that sum and the current admitted time with `spec.maximumExecutionTimeSeconds`. See [workload-max-execution-time](workload-max-execution-time.md).
+`SyncAdmittedCondition` ([`pkg/workload/admissionchecks.go:39`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/admissionchecks.go#L39)) adds the admitted time to `status.accumulatedPastExecutionTimeSeconds` when `Admitted` goes from `True` to `False`[^pkg-workload-admissionchecks.go]. `reconcileMaxExecutionTime` compares that sum and the current admitted time with `spec.maximumExecutionTimeSeconds`. See [workload-max-execution-time](workload-max-execution-time.md).
 
 ## Related pages
 
@@ -173,13 +176,14 @@ The scheduler keeps some `QuotaReserved=False` reasons that only it can compute 
 - [cache-architecture](cache-architecture.md) — what the event handlers update.
 - [controller-manager](controller-manager.md) — where the reconciler is set up.
 
-[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
-[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go)
-[^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go)
-[^pkg-workload-admissionchecks.go]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go)
-[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go)
-[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
-[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go)
-[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go)
-[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)
-[^pkg-controller-core-core.go]: [`pkg/controller/core/core.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/core.go)
+[^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go)
+[^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/evict.go)
+[^pkg-workload-admissionchecks.go]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/admissionchecks.go)
+[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go)
+[^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/preemption/preemption.go)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go#L1291`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1291)
+[^pkg-controller-core-core.go]: [`pkg/controller/core/core.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/core.go)
