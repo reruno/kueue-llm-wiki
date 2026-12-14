@@ -118,7 +118,10 @@ for PAGE in "${PAGES[@]}"; do
     ERRATA=""
     REPORTS=()
     for REPORT_FILE in errata/*.md; do
-        [[ -f "$REPORT_FILE" ]] && grep -qF "$PAGE" "$REPORT_FILE" || continue
+        # The first wiki/<page>.md in the report (its title or "Page" section)
+        # is its page, as in lint_wiki.py. Other pages in the proof do not count.
+        [[ -f "$REPORT_FILE" ]] || continue
+        [[ "$(grep -oE 'wiki/[A-Za-z0-9_.-]+\.md' "$REPORT_FILE" | head -1)" == "$PAGE" ]] || continue
         grep -qE '^status:[[:space:]]*(fixed|rejected)' "$REPORT_FILE" && continue
         REPORTS+=("$REPORT_FILE")
         ERRATA+="### \`${REPORT_FILE}\`"$'\n\n'"$(cat "$REPORT_FILE")"$'\n\n'
