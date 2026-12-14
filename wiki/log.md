@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of release-process against kueue@a3b839e52
+
+Audit of release-process against kueue@a3b839e52: 48 claims checked, 3 fixed.
+
+- [release-process](release-process.md): `image-pushing-postsubmit` runs its five targets with `make -j2`, not all at the same time.
+- [release-process](release-process.md): `verify-git-tag` also accepts `vX.Y.Z-devel`, `git describe` suffixes and `-dirty`. The page now gives the regex.
+- [release-process](release-process.md): the v0.20.10 changelog lists the DQO handoff backport (#19978), which the v0.20.9 changelog does not list. Issue #20099 (v0.21.1) is closed, and the page already says so.
+
 ### Audit of feature-gates against kueue@a3b839e52
 
 Audit of feature-gates against kueue@a3b839e52: 214 claims checked, 6 fixed.
