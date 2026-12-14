@@ -4,6 +4,19 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of gang-scheduling against kueue@0d9e89905
+
+Audit of gang-scheduling.md against kueue@0d9e89905: 34 claims checked, 8 fixed.
+
+- Per-Workload annotation override: added the Alpha gate `WorkloadLevelWaitForPodsReady` (0.20, off) to the description and to `maxTimeoutOnWorkload`.
+- Replacement Pod case: the quote from issue #2732 now says that `recoveryTimeout` (PR #4301) handles it.
+- Integrations: issue #2594 is closed. Each integration implements `GenericJob.PodsReady`.
+- AdmissionChecks: the timer does not run while a check is pending. It starts at the `Admitted` transition. Issue #3231 is closed as not planned.
+- TAS and `UnhealthyNodes`: issue #10660 is history, fixed by PR #10666.
+- WAS gate: no longer "main only". v0.21.0 ships `SchedulerLibraryDeepIntegration`.
+- WAS single virtual PodGroup: now reads as history. `NoFit` with `SchedulingSimulationFailed` happens only after the planner tries preemption.
+- Virtual PodGroup hierarchy: added the shared leaf PodGroup for a PodSet group with one shared required topology.
+
 ### Audit of workload-lifecycle against kueue@0d9e89905
 
 Audit of workload-lifecycle.md against kueue@0d9e89905: 58 claims checked, 4 fixed.
