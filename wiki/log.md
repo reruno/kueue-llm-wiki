@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of workload-garbage-collection against kueue@0d9e89905
+
+Audit of workload-garbage-collection against kueue@0d9e89905: 32 claims checked, 3 fixed.
+
+- [workload-garbage-collection](workload-garbage-collection.md): stale: the code link of `handleWorkloadAfterDeactivatedPolicy` pointed to line 1083. That line is now `shouldHandleDeletionOfDeactivatedWorkload`. The function is at line 1087.
+- [workload-garbage-collection](workload-garbage-collection.md): stale: the code link of `workload.Delete` pointed to line 1654. The function is at line 1655.
+- [workload-garbage-collection](workload-garbage-collection.md): wrong: Kueue makes a `DeactivatedDueTo<cause>` reason for four causes, not three. MultiKueue also sets `EvictedOnManagerCluster` on the remote Workload.
+
 ### Audit of controller-manager against kueue@0d9e89905
 
 Audit of controller-manager against kueue@0d9e89905: 62 claims checked, 4 fixed.

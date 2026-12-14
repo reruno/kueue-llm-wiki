@@ -22,9 +22,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go
   - id: site-data-featuregates-removed_feature_list.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml
+  - id: pkg-controller-admissionchecks-multikueue-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/workload.go
   - id: pr-11181
     resource: https://github.com/kubernetes-sigs/kueue/pull/11181
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:53:51Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Workload Garbage Collection
@@ -42,7 +45,7 @@ The Kueue `Configuration` API has an `objectRetentionPolicies` section[^keps-161
 | Field | Controller | Code | What it deletes |
 | :--- | :--- | :--- | :--- |
 | `afterFinished` | Workload reconciler | `reconcileFinished` ([`pkg/controller/core/workload_controller.go:651`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go#L651)) | the Workload |
-| `afterDeactivatedByKueue` | job reconciler of the integration | `handleWorkloadAfterDeactivatedPolicy` ([`pkg/controller/jobframework/reconciler.go:1083`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go#L1083)) | the job, with background propagation |
+| `afterDeactivatedByKueue` | job reconciler of the integration | `handleWorkloadAfterDeactivatedPolicy` ([`pkg/controller/jobframework/reconciler.go:1087`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L1087)) | the job, with background propagation |
 
 `core.SetupControllers` gives only `afterFinished` to the Workload reconciler (`workloadRetention`). `cmd/kueue/app/server.go` gives the policy to the job reconcilers through `jobframework.WithObjectRetentionPolicies`, which reads only `afterDeactivatedByKueue`[^pkg-controller-core-core.go][^pkg-controller-jobframework-reconciler.go].
 
@@ -58,7 +61,7 @@ objectRetentionPolicies:
 ```
 
 - `afterFinished`: the time after the `lastTransitionTime` of `Finished=True`.
-- `afterDeactivatedByKueue`: the time after the `lastTransitionTime` of the `Evicted` condition, for a Workload with `spec.active: false` that Kueue deactivated. "Deactivated by Kueue" means that the `Evicted` reason starts with `DeactivatedDueTo` (`IsEvictedDueToDeactivationByKueue`). Kueue makes this reason for three causes: `MaximumExecutionTimeExceeded`, `RequeuingLimitExceeded` (the `waitForPodsReady` backoff limit), and `AdmissionCheck` (a `Rejected` check). A user who sets `spec.active: false` makes the plain reason `Deactivated`, which the policy ignores[^pkg-workload-evict.go][^pkg-controller-jobframework-reconciler.go]. See [workload-lifecycle: Deactivation](workload-lifecycle.md#deactivation).
+- `afterDeactivatedByKueue`: the time after the `lastTransitionTime` of the `Evicted` condition, for a Workload with `spec.active: false` that Kueue deactivated. "Deactivated by Kueue" means that the `Evicted` reason starts with `DeactivatedDueTo` (`IsEvictedDueToDeactivationByKueue`). Kueue makes this reason for four causes: `MaximumExecutionTimeExceeded`, `RequeuingLimitExceeded` (the `waitForPodsReady` backoff limit), `AdmissionCheck` (a `Rejected` check), and `EvictedOnManagerCluster`. MultiKueue sets the last cause on the remote Workload in the worker cluster, after an eviction on the manager cluster[^pkg-controller-core-workload_controller.go][^pkg-controller-admissionchecks-multikueue-workload.go]. A user who sets `spec.active: false` makes the plain reason `Deactivated`, which the policy ignores[^pkg-workload-evict.go][^pkg-controller-jobframework-reconciler.go]. See [workload-lifecycle: Deactivation](workload-lifecycle.md#deactivation).
 - `0s` deletes at once.
 - An absent field turns off that deletion. This is the default.
 - Startup validation rejects a negative duration for either field[^pkg-config-validation.go].
@@ -67,7 +70,7 @@ objectRetentionPolicies:
 
 1. **Startup**: the code has no separate scan. The initial list of the informer makes a create event for each Workload, and `Reconcile` runs for each one. `reconcileFinished` deletes a Workload whose window is over, and returns `RequeueAfter` with the remaining time for the others[^pkg-controller-core-workload_controller.go]. The KEP calls this the startup scan[^keps-1618-optional-gc-of-workloads-README.md].
 2. **Run time**: `reconcileFinished` is step 4 of `Reconcile`. For a finished Workload, it always ends the pass. If `afterFinished` is set, it requeues the Workload until the window is over, then calls `workload.Delete` and records the event `Deleted` ("Deleted finished workload due to elapsed retention") on the Workload.
-3. **Finalizers**: `workload.Delete` ([`pkg/workload/workload.go:1654`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/workload.go#L1654)) removes the `kueue.x-k8s.io/resource-in-use` finalizer first, then deletes. It removes only the Kueue finalizer. A finalizer of another controller still keeps the object until that controller removes it[^pkg-workload-workload.go].
+3. **Finalizers**: `workload.Delete` ([`pkg/workload/workload.go:1655`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L1655)) removes the `kueue.x-k8s.io/resource-in-use` finalizer first, then deletes. It removes only the Kueue finalizer. A finalizer of another controller still keeps the object until that controller removes it[^pkg-workload-workload.go].
 4. **Deactivated jobs**: the job reconciler deletes the job when the `afterDeactivatedByKueue` window is over, records the event `Deleted` ("Deleted job: deactivation retention period expired") on the job, and finalizes the job. Else it requeues the job for the remaining time[^pkg-controller-jobframework-reconciler.go].
 
 ## Gotcha: WorkloadSlices stuck after retention (v0.18 fix)
@@ -105,4 +108,5 @@ If a large number of Workloads have expired retention windows when Kueue starts,
 [^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go)
 [^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go)
 [^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)
+[^pkg-controller-admissionchecks-multikueue-workload.go]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/workload.go#L1035)
 [^pr-11181]: [PR #11181](https://github.com/kubernetes-sigs/kueue/pull/11181)
