@@ -11,7 +11,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17910
   - id: site-content-en-docs-tasks-run-external_workloads-argo_workflow.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/tasks/run/external_workloads/argo_workflow.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
+  - id: pkg-controller-admissionchecks-multikueue-externalframeworks-adapter.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/externalframeworks/adapter.go#L194-L256
+  - id: pkg-features-kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1330-L1333
+  - id: site-content-en-docs-tasks-run-multikueue-external-frameworks.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/site/content/en/docs/tasks/run/multikueue/external-frameworks.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:36:34Z" }
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Integration: Argo Workflows
@@ -27,7 +34,8 @@ Kueue has **no Argo Workflows integration code**. There is no package under `pkg
 | PodSets | One single-Pod Workload for each step Pod (PodSet `main`, `count: 1`). |
 | Suspend and resume | The Pod webhook gate, as for any plain Pod. Kueue does not use the Workflow `suspend` flag. |
 | Queue | `spec.podMetadata` labels for the whole Workflow, or `spec.templates[].metadata` labels for one template. |
-| MultiKueue, TAS, elastic | As for plain Pods. There is no Workflow-level support. |
+| TAS, elastic | As for plain Pods. There is no Workflow-level support. |
+| MultiKueue | As for plain Pods. The generic MultiKueue adapter can also take the `Workflow.v1alpha1.argoproj.io` GVK in `multikueue.externalFrameworks` (gate `MultiKueueAdaptersForCustomJobs`, Beta, on by default since v0.15). The adapter needs `.spec.managedBy: kueue.x-k8s.io/multikueue` and a prebuilt Workload (label `kueue.x-k8s.io/prebuilt-workload-name`). Kueue has no Argo controller that creates this Workload.[^pkg-controller-admissionchecks-multikueue-externalframeworks-adapter.go][^pkg-features-kube_features.go][^site-content-en-docs-tasks-run-multikueue-external-frameworks.md] |
 
 ## Why Pod-level gating
 
@@ -55,4 +63,7 @@ The Argo guide wrongly said `suspend`, `http` and `resource` templates create no
 - [pod-group](pod-group.md) — the Pod integration can also admit a set of Pods as one Workload.
 
 [^pr-17910]: [PR #17910](https://github.com/kubernetes-sigs/kueue/pull/17910)
+[^pkg-controller-admissionchecks-multikueue-externalframeworks-adapter.go]: [`pkg/controller/admissionchecks/multikueue/externalframeworks/adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/multikueue/externalframeworks/adapter.go#L194-L256)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1330-L1333)
+[^site-content-en-docs-tasks-run-multikueue-external-frameworks.md]: [`site/content/en/docs/tasks/run/multikueue/external-frameworks.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/site/content/en/docs/tasks/run/multikueue/external-frameworks.md)
 [^site-content-en-docs-tasks-run-external_workloads-argo_workflow.md]: [`site/content/en/docs/tasks/run/external_workloads/argo_workflow.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/content/en/docs/tasks/run/external_workloads/argo_workflow.md)

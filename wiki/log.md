@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of integration-argo-workflow against kueue@0d9e89905
+
+Audit of integration-argo-workflow.md against kueue@0d9e89905: 16 claims checked, 1 fixed.
+
+- Code map, MultiKueue row: "There is no Workflow-level support" was incomplete. Added the generic MultiKueue external-framework adapter (`MultiKueueAdaptersForCustomJobs`, Beta), which accepts the Argo `Workflow` GVK with `.spec.managedBy` and a prebuilt Workload.
+
 ### Audit of performance-and-scale against kueue@0d9e89905
 
 Audit of performance-and-scale.md against kueue@0d9e89905: 42 claims checked, 2 fixed.
