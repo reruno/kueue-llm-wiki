@@ -76,7 +76,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go
   - id: pkg-cache-queue-cluster_queue.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:28:40Z" }
+  - id: pr-19114
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19114
+  - id: pkg-cache-queue-variant_pending_resources.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/variant_pending_resources.go#L34
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Concurrent Admission
@@ -310,6 +314,19 @@ Each reservation obtained by a more-preferred Variant can settle another entry p
 - **`RetainFirstAdmission` must never migrate (pr-19860, fixes issue-19809).** `isMigrationAllowed` in the scheduler checked only `LastAcceptableFlavorName` and never `Migration.Mode`; `RetainFirstAdmission` does not set `LastAcceptableFlavorName`, so migration looked allowed. When a less preferred Variant was admitted first and the scheduler picked up a more preferred sibling before `concurrent-admission-controller` had deactivated it, the scheduler evicted the admitted Variant with `EvictedDueToFlavorMigration` while the controller deactivated the other, and neither stayed admitted. `isMigrationAllowed` now returns false for this mode and the check runs earlier in `processEntry`; the entry stays `notNominated` in `inadmissibleWorkloads`[^pr-19860].
 - **Known gap (open, issue-19794):** a `waitForPodsReady` timeout evicts only the parent Workload, so the Job restarts immediately.
 
+### Pending resources count each Parent once (pr-19114)
+
+The pending Workload counts count each Parent once (see above). Before pr-19114, the pending resources still added the requests of each Variant. For one Job with a 100 CPU request and two flavors, `kueue_pending_workloads` was 1, but `kueue_cluster_queue_resource_pending` was 200 CPU.[^pr-19114]
+
+Now `variantPendingResources` (`pkg/cache/queue/variant_pending_resources.go`) keeps the pending and inflight Variants of each Parent. The Variants copy the spec of their Parent, so the total holds the requests of one Variant for each Parent:[^pkg-cache-queue-variant_pending_resources.go]
+
+- The total holds the requests of the pending Variant that the queue added last. When the queue adds or updates another Variant of the same Parent, its requests replace the old requests. Thus an update of the requests shows in the metric.
+- When the last pending Variant of a Parent leaves the queue, the queue subtracts the same requests.
+- The queue adds an inflight Variant only when its Parent has no pending Variant and no other inflight Variant.
+- Workloads that are not Variants keep the accounting for each Workload. With the `ConcurrentAdmission` gate (Alpha, off) disabled, the queue counts each Workload, as before.
+
+An admitted Parent whose Variants wait for a migration to a better flavor counts one time, as in the pending Workload counts. Issue #18747 discusses whether such a Parent is pending at all.[^pr-19114]
+
 ## Related pages
 
 - [admission](admission.md)
@@ -343,3 +360,5 @@ Each reservation obtained by a more-preferred Variant can settle another entry p
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
 [^pkg-controller-constants-constants.go]: [`pkg/controller/constants/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go)
 [^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)
+[^pr-19114]: [PR #19114](https://github.com/kubernetes-sigs/kueue/pull/19114)
+[^pkg-cache-queue-variant_pending_resources.go]: [`pkg/cache/queue/variant_pending_resources.go#L34`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/variant_pending_resources.go#L34)

@@ -115,7 +115,19 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20895
   - id: pkg-controller-jobs-rayjob-rayjob_webhook.go-68f4
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/rayjob/rayjob_webhook.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
+  - id: pr-12405
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12405
+  - id: pr-16094
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16094
+  - id: issue-20995
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20995
+  - id: pkg-controller-jobs-raycluster-common.go-autoscaler
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L129
+  - id: pkg-controller-jobs-rayservice-rayservice_webhook.go-upgrade
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_webhook.go#L181
+  - id: pkg-controller-jobs-raycluster-common.go-restore
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L400
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Integration: RayJob and RayCluster
@@ -320,6 +332,27 @@ With `ElasticJobsViaWorkloadSlicesWithTAS`, only unconstrained topology is suppo
 
 Locked to `true`; it was Beta and default-on since v0.18. See [integration-spark](integration-spark.md)[^pr-18038].
 
+## The head PodSet counts the autoscaler sidecar (pr-12405, action required)
+
+With `enableInTreeAutoscaling: true`, KubeRay adds an `autoscaler` container to the head Pod when it builds the Pod. The container is not in `headGroupSpec.template`. Before pr-12405, Kueue did not count it, so a ClusterQueue could admit a head Pod with too little quota.[^pr-12405]
+
+Now `BuildPodSets` adds a container named `autoscaler` to the head PodSet when in-tree autoscaling is on. It uses `spec.autoscalerOptions.resources` when set. Else it uses the KubeRay defaults: `500m` CPU and `512Mi` memory, as request and limit. RayCluster and RayJob both use `BuildPodSets`, so both get the change.[^pkg-controller-jobs-raycluster-common.go-autoscaler] After the upgrade, a ClusterQueue can need 500m more CPU and 512Mi more memory for each autoscaling head Pod. In-tree autoscaling is allowed only for elastic jobs (`ElasticJobsViaWorkloadSlices`).[^pr-12405]
+
+## RayService: zero-downtime upgrades need workload slicing (`RayServiceValidateUpgradeStrategy`, Beta)
+
+A zero-downtime upgrade starts a second RayCluster. Without a workload-slice replacement, the quota of Kueue does not count both clusters. `validateUpgradeStrategy` in the RayService webhook rejects a Kueue-managed RayService with `Forbidden` on `spec.upgradeStrategy.type`, unless one of these is true:[^pkg-controller-jobs-rayservice-rayservice_webhook.go-upgrade][^pr-16094]
+
+- `spec.upgradeStrategy.type` is `None`. An unset strategy or type follows the KubeRay default, which is zero-downtime, so it is rejected.
+- The RayService is an elastic job: the `ElasticJobsViaWorkloadSlices` gate is on and the annotation `kueue.x-k8s.io/elastic-job: "true"` is set.
+
+The `RayServiceValidateUpgradeStrategy` gate (Beta, on since v0.20) controls the check. Set it to `false` to turn the check off. The v0.20 release note marks this change as action required.[^pr-16094][^pkg-features-kube_features.go]
+
+## Known limitation: `RestorePodSetsInfo` matches worker groups by position (issue-20995)
+
+`raycluster.RestorePodSetsInfo` restores the head from `podSetsInfo[0]` and worker group `i` from `podSetsInfo[i+1]`. It checks only that the count of PodSets is the same. It does not compare the group names. RayCluster, RayJob and RayService all use it.[^pkg-controller-jobs-raycluster-common.go-restore]
+
+`podset.RestorePodSpec` replaces the template annotations, labels, node selector, tolerations and scheduling gates with the stored copy. Thus, if a user reorders `workerGroupSpecs` after admission and Kueue then stops the object, each worker group gets the metadata of the group that was at its position before. The webhook accepts the reorder, and Kueue keeps the same Workload. The reporter reproduced it with an elastic RayCluster and the `partial` scale-up strategy. The expected fix matches each group to its stored `PodSetInfo` by `Name`.[^issue-20995]
+
 ## Related pages
 
 - [integrations](integrations.md) — integration mechanics.
@@ -374,3 +407,9 @@ Locked to `true`; it was Beta and default-on since v0.18. See [integration-spark
 [^issue-18504]: [Issue #18504](https://github.com/kubernetes-sigs/kueue/issues/18504)
 [^pr-20895]: [PR #20895](https://github.com/kubernetes-sigs/kueue/pull/20895)
 [^pkg-controller-jobs-rayjob-rayjob_webhook.go-68f4]: [`pkg/controller/jobs/rayjob/rayjob_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/rayjob/rayjob_webhook.go#L142-L158)
+[^pr-12405]: [PR #12405](https://github.com/kubernetes-sigs/kueue/pull/12405)
+[^pr-16094]: [PR #16094](https://github.com/kubernetes-sigs/kueue/pull/16094)
+[^issue-20995]: [Issue #20995](https://github.com/kubernetes-sigs/kueue/issues/20995)
+[^pkg-controller-jobs-raycluster-common.go-autoscaler]: [`pkg/controller/jobs/raycluster/common.go#L129`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L129)
+[^pkg-controller-jobs-rayservice-rayservice_webhook.go-upgrade]: [`pkg/controller/jobs/rayservice/rayservice_webhook.go#L181`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_webhook.go#L181)
+[^pkg-controller-jobs-raycluster-common.go-restore]: [`pkg/controller/jobs/raycluster/common.go#L400`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L400)

@@ -485,7 +485,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20870
   - id: pkg-util-waitforpodsready-waitforpodsready.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/util/waitforpodsready/waitforpodsready.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
+  - id: issue-21120
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21120
+  - id: pkg-cache-scheduler-tas_flavor_snapshot.go-findleader
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1370
+  - id: pkg-controller-jobframework-tas-tas_validation.go-grouping
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/tas/tas_validation.go#L260
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Topology-Aware Scheduling (TAS)
@@ -1072,6 +1078,12 @@ The scan over all bound Pods stays. Issue #20705 is still open. It proposes to k
 
 With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an elastic Workload could stay gated forever. This occurred when `ElasticJobUngater` and `TopologyUngater` selected different Pods to ungate. The fix is on release-0.21 and release-0.20[^pr-20591][^pr-20592]. For how the elastic ungater selects Pods, see the `pod-index-offset` paragraph in [Rank-based ungating](#rank-based-ungating-topology-ungater).
 
+## Known limitation: a PodSet group with more than two PodSets panics the scheduler (issue-21120)
+
+A `podSetGroupName` group is a leader and workers, so it must have two PodSets. `findLeaderAndWorkers` reads only `trs[0]` and `trs[1]`.[^pkg-cache-scheduler-tas_flavor_snapshot.go-findleader] When a Workload has three or more PodSets with the same group name on a flavor with `topologyName`, the assignment of the third PodSet is nil. `assignPodSetGroup` then calls `addAssumedUsageForCycle` for each member, and `ComputeUsagePerDomain(nil)` panics. The `kueue-controller-manager` process exits.[^issue-21120]
+
+`ValidatePodSetGroupingTopology` rejects groups that do not have exactly two PodSets.[^pkg-controller-jobframework-tas-tas_validation.go-grouping] The issue reports that only the JobSet, MPIJob, LeaderWorkerSet, DisaggregatedSet and Ray webhooks call it. The Pod, TrainJob, Kubeflow job and AppWrapper paths, the Workload webhook and the CRD do not check the group size. Thus a user who can create Pods in a managed namespace can make the scheduler panic with a Pod group of 3 Pods with different requests and the same `kueue.x-k8s.io/podset-group-name` and `kueue.x-k8s.io/podset-required-topology` annotations. TAS is Beta and on by default.[^issue-21120]
+
 ## Related pages
 
 - [dra](dra.md) — per-node device feasibility runs inside TAS.
@@ -1233,3 +1245,6 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` enabled, the replacement Pods of an e
 [^pkg-cache-scheduler-tas_nodes_cache.go-68f4]: [`pkg/cache/scheduler/tas_nodes_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_nodes_cache.go#L31-L171)
 [^pkg-cache-scheduler-tas_flavor.go-68f4]: [`pkg/cache/scheduler/tas_flavor.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor.go#L218-L263)
 [^pkg-cache-scheduler-tas_flavor_snapshot.go-68f4]: [`pkg/cache/scheduler/tas_flavor_snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor_snapshot.go#L2445-L2684)
+[^issue-21120]: [Issue #21120](https://github.com/kubernetes-sigs/kueue/issues/21120)
+[^pkg-cache-scheduler-tas_flavor_snapshot.go-findleader]: [`pkg/cache/scheduler/tas_flavor_snapshot.go#L1370`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1370)
+[^pkg-controller-jobframework-tas-tas_validation.go-grouping]: [`pkg/controller/jobframework/tas/tas_validation.go#L260`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/tas/tas_validation.go#L260)

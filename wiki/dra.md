@@ -200,7 +200,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/14206
   - id: pkg-dra-claims.go-68f4
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/dra/claims.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:13:27Z" }
+  - id: issue-21042
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21042
+  - id: pkg-cache-scheduler-tas_non_tas_pod_cache.go-owns
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_non_tas_pod_cache.go#L497
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Dynamic Resource Allocation (DRA)
@@ -553,7 +557,7 @@ A LimitRange-derived device request depends on the Workload and LimitRange watch
 
 Five follow-ups to the per-node check[^pr-19695][^pr-19702][^pr-19703][^pr-19710][^pr-19729][^pr-19829][^issue-19728]. All are behind `KueueDRADeviceFeasibility` (Alpha, off); part of #17753. They supersede the *Preemption limitation* bullet above and the "leaf publishes every delegated resource" wording of the *Extended-resource delegation* bullet.
 
-- **Preemption gives devices back (pr-19702).** The preemption simulation used to keep a victim's devices taken, so a Workload needing them stayed pending even when preemption would free them. The simulation now releases the victim's devices. Limit: a JobSet, TrainJob or RayJob owns its Pods through a child object, so preempting the Workload frees no devices in the simulation yet (the KEP lists this for Beta; the docs list it as a limitation).
+- **Preemption gives devices back (pr-19702).** The preemption simulation used to keep a victim's devices taken, so a Workload needing them stayed pending even when preemption would free them. The simulation now releases the victim's devices. Limit: a JobSet, TrainJob or RayJob owns its Pods through a child object, so preempting the Workload frees no devices in the simulation yet (the KEP lists this for Beta; the docs list it as a limitation). The cause is `tasReservationOwnerIndex.owns()`: it gives a claim's devices back only when the Pod's controller (kind and UID) is an owner of the Workload[^pkg-cache-scheduler-tas_non_tas_pod_cache.go-owns]. A RayJob owns the Workload, but the RayCluster controls the Pods. This applies to the preemption simulation and to `SimulateResidualTASPodRelease`. The result: a Workload that needs the GPUs of lower-priority RayJobs stays pending with `draNoFit` and preempts nothing. Issue #21042 tracks it; PR #21043 proposes to let the Workload name on the Pod decide when no owner of the Workload has the kind of the Pod's controller[^issue-21042].
 - **Devices of PodSets moved off a failed node (pr-19695).** During node replacement Kueue moves a Workload's Pods one PodSet at a time. It booked their CPU and memory but not their DRA devices, so a PodSet moved afterwards could land on the same GPU. Each moved PodSet's devices are now taken, leader first.
 - **Each device is counted once when informers disagree (pr-19703).** Pods and ResourceClaims come from different informers and can be seen out of order. A Pod seen bound before its claim is seen allocated used to leave the device counted by nothing, so another Workload could be admitted onto it; a claim seen reserved before its Pod is seen bound counted the device twice. Both cases now count it once.
 - **Same-name replacement Pods (pr-19829, tests only).** A Pod deleted and recreated under the same name (for example by a StatefulSet) leaves the claim's `reservedFor` listing the old Pod. Only the **UID** tells them apart, so all four Pod-to-`reservedFor` matches (`untrackedPod`, `claimWorkloads`, `podsGone`, `claimIsFreeing`) compare UIDs; a claim counts as freed only when both `podsGone` and `claimIsFreeing` agree. Do not drop the UID comparison.
@@ -652,3 +656,5 @@ Two queues can hold a DRA Workload back. They react to a ResourceSlice event in 
 [^pkg-cache-scheduler-cache.go]: [`pkg/cache/scheduler/cache.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/cache.go)
 [^issue-14206]: [Issue #14206](https://github.com/kubernetes-sigs/kueue/issues/14206)
 [^pkg-dra-claims.go-68f4]: [`pkg/dra/claims.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/dra/claims.go#L160-L164)
+[^issue-21042]: [Issue #21042](https://github.com/kubernetes-sigs/kueue/issues/21042)
+[^pkg-cache-scheduler-tas_non_tas_pod_cache.go-owns]: [`pkg/cache/scheduler/tas_non_tas_pod_cache.go#L497`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_non_tas_pod_cache.go#L497)

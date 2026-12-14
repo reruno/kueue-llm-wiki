@@ -2,6 +2,23 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-14
+
+### Ingest of data-collection ff5a1f35d910..6ea7b2b2eb5a (part 1/6)
+
+Data-collection commits ff5a1f35d910..6ea7b2b2eb5a, code checked at kueue@a3b839e52. Sources used: pr-19114, pr-13729, pr-12405, pr-16094, pr-14408, pr-19219, pr-19250, pr-19388, pr-20921, issue-19524, issue-16276, issue-21042, issue-20997, issue-20989, issue-20995, issue-21120, issue-19931. The other files of this part are dependency bumps, CI and test changes, open PRs, KEP and proposal items, or items that the wiki already covers (pr-13989, pr-16169, pr-19702, pr-13307, pr-16067, pr-16259, pr-16315, pr-16780, pr-16870, pr-16884, pr-16897, pr-17464, pr-17591, pr-17643, pr-17690, pr-17719, pr-17774, pr-18064, issue-18606, issue-20866). pr-13605 removed only a dead write of `raycluster-podset-replica-sizes`; MultiKueue still uses the annotation, so no page changed.
+
+- [concurrent-admission](concurrent-admission.md): new section on `kueue_cluster_queue_resource_pending`, which now counts the requests of each Parent once (pr-19114).
+- [fair-sharing](fair-sharing.md): new section on the `FairSharingRefill` gate (Alpha): conditions, the budget of 8, and admission on `Fit` only (pr-13729).
+- [integration-rayjob](integration-rayjob.md): new sections on the autoscaler sidecar in the head PodSet (pr-12405), the RayService upgrade-strategy check (`RayServiceValidateUpgradeStrategy`, pr-16094), and the known limitation of `RestorePodSetsInfo` by position (issue-20995).
+- [provisioning-request](provisioning-request.md): new section on `podSetUpdates` for every PodSet of a merged group, with the trust rules (pr-14408).
+- [elastic-jobs](elastic-jobs.md): new sections on a suspended job that starts on the admitted slice of a pending probe (pr-19219), and the known over-commit of `effectiveReducerPodSets` (issue-20997).
+- [integration-spark](integration-spark.md): pr-19250 citation for the all-or-nothing first slice; known limitation of the partial-preemption annotation check (issue-20989).
+- [dashboard](dashboard.md): details of the dashboard pages (pr-19388); the "Preempted" column fix replaces the stale "still open" note (pr-20921, issue-16276).
+- [dra](dra.md): the cause of the device give-back limit for RayJob, JobSet and TrainJob (`owns()`, issue-21042).
+- [topology-aware-scheduling](topology-aware-scheduling.md): known scheduler panic for a PodSet group with more than two PodSets (issue-21120).
+- [workload-max-execution-time](workload-max-execution-time.md): known limitation: a suspended job can change the label to an invalid value (issue-19931).
+
 ## 2026-12-11
 
 ### Audit of api-versions

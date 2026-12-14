@@ -111,7 +111,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/strategy.go
   - id: pkg-scheduler-fair_sharing_iterator.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:17:19Z" }
+  - id: pr-13729
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13729
+  - id: pkg-scheduler-refill.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L65
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Fair sharing
@@ -363,6 +367,19 @@ In a Cohort tree the target search walks down from the root and enters the child
 
 When the final fair sharing check (`FairSharingVerifyFinalTargets`) rejects the targets, Kueue runs the same search again on the Workloads of the preemptor ClusterQueue only, as `withinClusterQueue` allows. It does this only if the eviction of all of those Workloads frees enough quota. The gate depends on `FairSharingVerifyFinalTargets`. On main (pr-19009) the gate is **Beta, on, since 0.21**. The release-0.20 pick (pr-19567) registers it as **Alpha, off**[^pr-19567][^pkg-features-kube_features.go][^pkg-scheduler-preemption-fair_strategy.go].
 
+## Refill: more Workloads from one ClusterQueue in one cycle (`FairSharingRefill`, Alpha)
+
+Without refill, a ClusterQueue gives one head Workload to each scheduling cycle. When it admits that Workload, its next Workload waits for the next cycle. Thus free capacity can take many cycles to reach a ClusterQueue that is below its fair share (issue #9345). PR #13729 added the `FairSharingRefill` gate (Alpha, off by default, v0.20) to fix this.[^pr-13729][^pkg-features-kube_features.go]
+
+Behaviour in the code:[^pkg-scheduler-refill.go]
+
+- `newRefillPass` returns nil, and refill does not run, when the gate is off, when the iterator is not the fair-sharing iterator (classical ordering), or when the cache tracks PodsReady (`waitForPodsReady.blockAdmission`).
+- After a ClusterQueue admits an entry, `tryRefill` takes the next Workload of the same ClusterQueue and puts it in the tournament. It then competes with the other ClusterQueues under the new DRS order.
+- The budget is 8 refilled Workloads for each cycle (`defaultRefillBudget`). The scheduler option `WithRefillBudget` changes it; 0 disables refill.
+- A refilled Workload is admitted only when its flavor assignment mode is `Fit`. Preemption and other modes wait for a later cycle.
+
+The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in its benchmark.[^pr-13729] The steps inside the cycle are in [scheduler-internals](scheduler-internals.md). Under Concurrent Admission, refill stops after it admits a Variant (see [concurrent-admission](concurrent-admission.md)).
+
 ## Related pages
 
 - [configurable-preemptions](configurable-preemptions.md) — **[Alpha]** Kueue appends the configurable candidates after both fair sharing strategies fail.
@@ -415,3 +432,5 @@ When the final fair sharing check (`FairSharingVerifyFinalTargets`) rejects the 
 [^pkg-cache-scheduler-fair_sharing.go]: [`pkg/cache/scheduler/fair_sharing.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go)
 [^pkg-scheduler-preemption-fairsharing-least_common_ancestor.go]: [`pkg/scheduler/preemption/fairsharing/least_common_ancestor.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go)
 [^pkg-scheduler-preemption-fairsharing-ordering.go]: [`pkg/scheduler/preemption/fairsharing/ordering.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go)
+[^pr-13729]: [PR #13729](https://github.com/kubernetes-sigs/kueue/pull/13729)
+[^pkg-scheduler-refill.go]: [`pkg/scheduler/refill.go#L65`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L65)

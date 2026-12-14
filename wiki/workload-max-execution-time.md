@@ -28,7 +28,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go
   - id: pkg-scheduler-preemption-config-filters-time_filters.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/filters/time_filters.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
+  - id: issue-19931
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19931
+  - id: pkg-controller-jobframework-validation.go-maxexec
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L362
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Workload Maximum Execution Time
@@ -101,6 +105,10 @@ For the `kueue.x-k8s.io/max-exec-time-seconds` job label, the creation webhook n
 
 Per-admission run-duration limits (pr-18489) were closed without merging and are not part of the shipped behaviour[^pr-18489].
 
+## Known limitation: a suspended job can change the label to an invalid value (issue-19931)
+
+`validateUpdateForMaxExecTime` makes the `kueue.x-k8s.io/max-exec-time-seconds` label immutable only while the job runs. It returns no error while the old and the new job are both suspended.[^pkg-controller-jobframework-validation.go-maxexec] The value check is in `validateCreateForMaxExecTime`. On update, only the webhooks that run `ValidateJobOnCreate` again use it: Job, JobSet, MPIJob, Ray, TrainJob and SparkApplication. `BaseWebhook` and the Pod webhook do not. Thus a suspended Pod, AppWrapper or Kubeflow job (PyTorchJob, TFJob, PaddleJob, XGBoostJob, JAXJob) can change the label to `0`, a negative or non-numeric value, or a value above int32. `MaximumExecutionTimeSecondsForObject` then ignores the label, and the job runs without a limit and without a warning.[^issue-19931]
+
 ## Related pages
 
 - [workload](workload.md)
@@ -125,3 +133,5 @@ Per-admission run-duration limits (pr-18489) were closed without merging and are
 [^pkg-workload-admissionchecks.go]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go)
 [^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go)
 [^pkg-scheduler-preemption-config-filters-time_filters.go]: [`pkg/scheduler/preemption/config/filters/time_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/filters/time_filters.go)
+[^issue-19931]: [Issue #19931](https://github.com/kubernetes-sigs/kueue/issues/19931)
+[^pkg-controller-jobframework-validation.go-maxexec]: [`pkg/controller/jobframework/validation.go#L362`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L362)

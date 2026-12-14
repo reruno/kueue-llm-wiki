@@ -185,7 +185,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/main.go#L121
   - id: cmd-kueueviz-backend-middleware-cors.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/middleware/cors.go#L63
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:30:00Z" }
+  - id: pr-19388
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19388
+  - id: pr-20921
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20921
+  - id: issue-16276
+    resource: https://github.com/kubernetes-sigs/kueue/issues/16276
+  - id: cmd-kueueviz-frontend-src-utils-workloadStatus.js
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Dashboard (KueueViz)
@@ -224,7 +232,13 @@ The routes are in `handlers/handlers.go` (L62 to L201)[^cmd-kueueviz-backend-han
 3. Each event starts a debounce timer of 200 ms. When the timer ends, the handler runs the data fetcher again and writes the result to the socket.
 4. A ticker sends a WebSocket ping every 30 s, also when no data changed[^cmd-kueueviz-backend-handlers-websocket_handler.go-L43][^cmd-kueueviz-backend-handlers-handlers.go-L56].
 
-The dashboard Workload view has pages: the default page size is 25 and the maximum is 100[^cmd-kueueviz-backend-handlers-dashboard_pagination.go].
+The dashboard Workload view has pages: the default page size is 25 and the maximum is 100[^cmd-kueueviz-backend-handlers-dashboard_pagination.go]. PR #19388 added the pages (fixes issue #19387). Details:[^pr-19388]
+
+- `/ws/workloads/dashboard` reads the query parameters `page` (from 0) and `pageSize`. Each one must occur one time and be a non-negative integer, and `pageSize` must be 1 to 100. Else the handler returns HTTP 400, or closes the WebSocket with a bad-request code.
+- A request without `page` and `pageSize` gets the old response without pages. Thus the frontend and the backend can be upgraded in either order. The frontend shows no page controls for an old backend.
+- The backend sorts the Workloads by namespace and name, and selects the page before it adds the Pod details. `selectPage` moves a page that is past the end to the last page, for example after deletions.
+- Totals and preemption alerts cover all Workloads of the selected namespace scope. The Pod details cover only the visible page.
+- The UI offers 25, 50 and 100 rows. A change of namespace or page size goes back to the first page.
 
 ### Authentication and limits
 
@@ -367,7 +381,7 @@ The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handl
 
 After the move to the typed client (pr-7663) the handlers returned bare objects. The workload detail handler `fetchWorkloadDetails` dropped `clusterQueueName` and `preemption`, so the page showed no ClusterQueue and linked to `/cluster-queue/undefined` ([issue #16275](https://github.com/kubernetes-sigs/kueue/issues/16275)). Fixed by #16279, shipped in v0.20.1 and v0.19.8[^pr-16608][^pr-16905][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
-Still open at this snapshot: the `/ws/workloads` list returns the raw `WorkloadList`, so the "Preempted" column always shows "No" ([issue #16276](https://github.com/kubernetes-sigs/kueue/issues/16276)). **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724).
+**Update (2026-12-14):** the "Preempted" column of the Workloads page always showed "No", and "Preemption Reason" always showed "N/A", because the frontend read `workload.preemption`, which a Workload does not have. PR #20921 fixes issue #16276: the columns now read the `Preempted` condition in `status.conditions`. `getPreemptionReason` returns the reason of the first `Preempted` condition with status `True`[^pr-20921][^issue-16276][^cmd-kueueviz-frontend-src-utils-workloadStatus.js]. **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724).
 
 ## UI fixes in this window (2026-10)
 
@@ -475,3 +489,7 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^cmd-kueueviz-backend-config-server.go]: [`cmd/kueueviz/backend/config/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/config/server.go)
 [^cmd-kueueviz-backend-main.go-L121]: [`cmd/kueueviz/backend/main.go#L121`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/main.go#L121)
 [^cmd-kueueviz-backend-middleware-cors.go]: [`cmd/kueueviz/backend/middleware/cors.go#L63`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueueviz/backend/middleware/cors.go#L63)
+[^pr-19388]: [PR #19388](https://github.com/kubernetes-sigs/kueue/pull/19388)
+[^pr-20921]: [PR #20921](https://github.com/kubernetes-sigs/kueue/pull/20921)
+[^issue-16276]: [Issue #16276](https://github.com/kubernetes-sigs/kueue/issues/16276)
+[^cmd-kueueviz-frontend-src-utils-workloadStatus.js]: [`cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38)

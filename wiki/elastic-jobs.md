@@ -205,7 +205,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/validation.go
   - id: pkg-controller-jobs-job-job_webhook.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_webhook.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:52:20Z" }
+  - id: pr-19219
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19219
+  - id: issue-19524
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19524
+  - id: issue-20997
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20997
+  - id: pkg-controller-jobframework-reconciler.go-probe
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L852
+  - id: pkg-scheduler-scheduler.go-reducer
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1975
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Elastic jobs
@@ -526,6 +536,18 @@ With the `partial` strategy a pending scale-up slice (the probe after a partial 
 
 A scheduler panic when an elastic group's leader scales up from zero while the workers keep or reduce their count is fixed in [topology-aware-scheduling: Elastic PodSet group: leader scaling up from zero no longer panics (pr-20392)](topology-aware-scheduling.md#elastic-podset-group-leader-scaling-up-from-zero-no-longer-panics-pr-20392)[^pr-20392].
 
+## A suspended job starts on the admitted slice that a pending probe replaces (pr-19219, fixes issue-19524)
+
+With the `partial` strategy, the job reconciler gets the pending scale-up probe as the Workload of the job, while the slice that the probe replaces holds the admission. Before pr-19219, a suspended job stayed suspended in this state, and the admitted slice held quota. Example: a slice is evicted, then admitted again partially, and Kueue creates a new probe for it.[^pr-19219][^issue-19524]
+
+Now `reconcileSuspendedJob` first calls `admittedSliceReplacedByProbe`. When workload slicing is on for the job, the Workload has `kueue.x-k8s.io/workload-slice-replacement-for` and no quota reservation, and the latest active slice is the replaced slice, is admitted, and has no `deletionTimestamp`, the job starts on that slice. A slice that is being deleted never starts the job. In that case the job starts when the scheduler admits the probe.[^pkg-controller-jobframework-reconciler.go-probe] Gate: `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` (Alpha, off).
+
+## Known limitation: a second scale-up over a reserved, unadmitted slice can over-commit quota (issue-20997)
+
+`effectiveReducerPodSets` (`pkg/scheduler/scheduler.go`) uses the granted counts of the replaced slice as the floor of the reducer only when `mustGrow` is true. `mustGrow` is true only when the replaced slice is admitted.[^pkg-scheduler-scheduler.go-reducer]
+
+Scenario: slice `B` replaces admitted slice `A1`. `B` reserves quota and waits for AdmissionChecks (`QuotaReserved=True`, `Admitted=False`). The scheduler finishes `A1`, but the Pods of `A1` keep running. The job scales up again, and slice `C` replaces `B`. When the scheduler schedules `C`, `B` is not admitted, so the floor is the stored `minCount` of `C`. With two or more PodSets, the reducer can move quota away from a PodSet that has running Pods. The issue example runs 9 Pods on 6 CPUs of quota. The expected fix uses the granted counts of a reserved replacement slice as the floor too.[^issue-20997]
+
 ## Related pages
 
 - [workload](workload.md) — gets sliced when elastic.
@@ -614,3 +636,8 @@ A scheduler panic when an elastic group's leader scales up from zero while the w
 [^pr-16921]: [PR #16921](https://github.com/kubernetes-sigs/kueue/pull/16921)
 [^pkg-controller-jobs-job-job_controller.go-L497]: [`pkg/controller/jobs/job/job_controller.go#L497`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L497)
 [^pkg-controller-jobframework-utils.go-L349]: [`pkg/controller/jobframework/utils.go#L349`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/utils.go#L349)
+[^pr-19219]: [PR #19219](https://github.com/kubernetes-sigs/kueue/pull/19219)
+[^issue-19524]: [Issue #19524](https://github.com/kubernetes-sigs/kueue/issues/19524)
+[^issue-20997]: [Issue #20997](https://github.com/kubernetes-sigs/kueue/issues/20997)
+[^pkg-controller-jobframework-reconciler.go-probe]: [`pkg/controller/jobframework/reconciler.go#L852`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L852)
+[^pkg-scheduler-scheduler.go-reducer]: [`pkg/scheduler/scheduler.go#L1975`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1975)

@@ -74,7 +74,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/18107
   - id: CHANGELOG-CHANGELOG-0.21.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:41:00Z" }
+  - id: pr-19250
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19250
+  - id: issue-20989
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20989
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 ---
 
 # Integration: SparkApplication
@@ -178,7 +182,7 @@ Elastic SparkApplication support (#17127, KEP-77) shipped in **v0.21.0**. It nee
 - **Re-admission under a new slice (pr-18701).** First admission writes `kueue.x-k8s.io/workload` and the workload-slice name into `spec.{driver,executor}.annotations`. After preemption, a later admission under another Workload made `PodSetInfo.Merge` report a permanent conflict and the job reconciler finished the Workload as `FailedToStart` (`invalid admission check PodSetUpdate: conflict for annotations ...`), leaving the application suspended for good. `RunWithPodSetsInfo` now merges through `podset.Merge` like the other integrations, replacing stale Kueue-managed annotations for elastic admissions; user annotation, label and node selector conflicts are still reported[^pr-18701][^issue-18606].
 - **Topology (pr-18569).** With `ElasticJobsViaWorkloadSlicesWithTAS`, required/preferred topology on the driver or executor is rejected at creation (only unconstrained is supported) using the shared `jobframework.ValidateElasticJobTopologyRequest`; create-only, read from the merged driver/executor Pod metadata[^pr-18569][^issue-18566].
 
-- **First slice is all-or-nothing (pr-19250, fixes issue-19226; needs pr-19249).** `PodSets` used `minExecutors` as the executor `minCount` on every slice, so with the `partial` strategy the first slice could be admitted partially: Kueue created a scale-up probe and selected it as the active slice, the SparkApplication was never unsuspended, and the admitted slice held quota. The executor `minCount` is now the **initial executor count** (as batch/Job `podsCount()` and Ray `effectiveWorkerCount` do), and later scale-up slices copy that floor. With dynamic allocation the driver may shrink idle executors below the floor while a probe is pending; that path works because the pending slice's `minCount` now follows scale-down (see [elastic-jobs](elastic-jobs.md)).
+- **First slice is all-or-nothing (pr-19250, fixes issue-19226; needs pr-19249).** `PodSets` used `minExecutors` as the executor `minCount` on every slice, so with the `partial` strategy the first slice could be admitted partially: Kueue created a scale-up probe and selected it as the active slice, the SparkApplication was never unsuspended, and the admitted slice held quota. The executor `minCount` is now the **initial executor count** (as batch/Job `podsCount()` and Ray `effectiveWorkerCount` do), and later scale-up slices copy that floor. With dynamic allocation the driver may shrink idle executors below the floor while a probe is pending; that path works because the pending slice's `minCount` now follows scale-down (see [elastic-jobs](elastic-jobs.md)). The application stays suspended and holds no quota until all initial executors fit[^pr-19250].
 - **Partial preemption (Alpha, `PartialPreemption`, pr-19078, KEP-975; merged in the v0.21 milestone; the v0.21.0 changelog lists partial preemption only in general, #14590).** The executor PodSet floor (`MinRetainedCount`) comes from the executor template annotation `kueue.x-k8s.io/podset-partial-preemption-min-retained-count`. `PodsToReclaim` evicts only executors, youngest first by `creationTimestamp`, skipping gated, terminating and terminated Pods; replacements stay gated and the app regrows through a scale-up slice. `PodsReady` caps the expected executor count at `retainedCount`. The webhook rejects it on a non-elastic app and validates the annotation. Kueue does not set Spark decommission confs. Known race noted in the PR: Spark can lower the Workload spec count before the ungater lowers the admitted count, leaving `podSetAssignments[executor].count`/`resourceUsage` stale while quota accounting stays correct. RayCluster, RayJob and RayService got the same per-worker-group annotation (never on the head group or multi-host groups, which the webhooks reject) in pr-19224; eviction order is not-yet-scheduled, lowest `pod-deletion-cost`, newest (`jobframework.PodsAboveTargets`). Two follow-up fixes (Alpha): with Fair Sharing, whole-eviction targets are searched with their own copy of the candidates (pr-19254); a shrunk Workload may grow back through partial scale-up because the scheduler no longer prechecks the copied minimum (pr-19259).
 
 ## `ValidateRayAndSparkJobUpdates` is GA (pr-18038)
@@ -196,6 +200,10 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 ## PodsReady counts running and ready executor Pods (pr-18547)
 
 `PodsReady` used to rely on the operator's `status.executorState`. Applications whose executors the Spark Operator no longer tracks there were evicted although running, and completed executors were counted as ready. Kueue now counts executor Pods that are running and ready. Pick: pr-20460 (release-0.20)[^pr-20460].
+
+## Known limitation: adding the queue-name label skips the partial-preemption floor check (issue-20989)
+
+`ValidateCreate` checks the executor annotation `kueue.x-k8s.io/podset-partial-preemption-min-retained-count` only for a SparkApplication that Kueue manages. On update, `ValidateUpdate` checks it only when the annotation changes, or when the executor maximum drops while the application stays suspended. Thus, with `manageJobsWithoutQueueName` off, a suspended application can get the annotation first and the `kueue.x-k8s.io/queue-name` label later, and the webhook never checks the value. `podSetPreemptionMinRetainedCount` then drops a malformed or negative value without an error. batch/Job and the Ray webhooks do not have this gap[^issue-20989].
 
 ## Old section names
 
@@ -243,3 +251,5 @@ This section is now [Elastic SparkApplication (v0.21.0)](#elastic-sparkapplicati
 [^pr-20214]: [PR #20214](https://github.com/kubernetes-sigs/kueue/pull/20214)
 [^issue-18107]: [Issue #18107](https://github.com/kubernetes-sigs/kueue/issues/18107)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
+[^pr-19250]: [PR #19250](https://github.com/kubernetes-sigs/kueue/pull/19250)
+[^issue-20989]: [Issue #20989](https://github.com/kubernetes-sigs/kueue/issues/20989)

@@ -83,7 +83,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/core/workload_controller.go
   - id: pr-10666
     resource: https://github.com/kubernetes-sigs/kueue/pull/10666
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
+  - id: pr-14408
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14408
+  - id: pkg-controller-admissionchecks-provisioning-controller.go-podsetupdates
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/provisioning/controller.go#L955
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T11:33:01Z" }
 x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
 ---
 
@@ -257,6 +261,20 @@ All links are at commit `272f3f31d`.
 
 [^pkg-controller-admissionchecks-provisioning-provisioning.go-272f]
 
+## Every merged PodSet gets the PodSetUpdate (pr-14408)
+
+With `podSetMergePolicy` set, `mergePodSets` puts the equivalent PodSets in one PodTemplate of the ProvisioningRequest, under the name of the first PodSet. Before pr-14408, `podSetUpdates` gave an update only to the PodSet that each PodTemplate is named after. The job framework finds updates by exact PodSet name, so the Pods of the other merged PodSets started without the ProvisioningRequest annotations and without the configured node selector. They could run on nodes outside the provisioned capacity.[^pr-14408]
+
+Now `podSetUpdates` merges the PodSets again when the request is provisioned, because the request does not record the groups. Rules:[^pkg-controller-admissionchecks-provisioning-controller.go-podsetupdates]
+
+1. Without `podSetMergePolicy`, it does not merge again. Each PodSet that a PodTemplate is named after gets the update, as before.
+2. A group is trusted only when it has two or more PodSets, its count is the count in the request, and `podTemplateUnchanged` finds that the stored PodTemplate is still the one that the group gets. This catches a change of `podSetMergePolicy`, or of the node labels of a flavor. If the stored PodTemplate is gone, the group is not trusted.
+3. If a group is not trusted, only the PodSet that the PodTemplate is named after gets the update.
+4. A permanent merge error, for example a flavor that now conflicts with a PodSet, is logged, and Kueue falls back to rule 3. Other errors, for example a failed read of a flavor, a PodTemplate or the slices, return an error, and the check stays pending.
+5. With `ElasticJobsViaWorkloadSlicesForProvisioningRequests` (Alpha, off), the request of an elastic slice covers only the increase over the latest admitted slice. If that slice is not the one in `kueue.x-k8s.io/workload-slice-replacement-for` (for example, `objectRetentionPolicies` deleted it), Kueue does not merge again.[^pr-14408]
+
+The merge policy also keeps PodSets that need different capacity apart (limits-only GPUs, native sidecars, Pod overhead), so a PodSet cannot get the update of a request for smaller Pods. See the sections above.
+
 ## Related pages
 
 - [admission-check](admission-check.md) — the general admission-check framework this check plugs into.
@@ -301,3 +319,5 @@ All links are at commit `272f3f31d`.
 [^pkg-util-equality-podset.go-631b]: [`pkg/util/equality/podset.go` at `631bb41e4`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/util/equality/podset.go)
 [^pkg-controller-core-workload_controller.go-631b]: [`pkg/controller/core/workload_controller.go` at `631bb41e4`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/core/workload_controller.go)
 [^pr-10666]: [PR #10666](https://github.com/kubernetes-sigs/kueue/pull/10666)
+[^pr-14408]: [PR #14408](https://github.com/kubernetes-sigs/kueue/pull/14408)
+[^pkg-controller-admissionchecks-provisioning-controller.go-podsetupdates]: [`pkg/controller/admissionchecks/provisioning/controller.go#L955`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/admissionchecks/provisioning/controller.go#L955)
