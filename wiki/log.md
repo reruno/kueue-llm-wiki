@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of borrowing-and-lending against kueue@0d9e89905
+
+Audit of borrowing-and-lending.md against kueue@0d9e89905: 34 claims checked, 6 fixed.
+
+- Reclaim: preemption of borrowers happens only when `reclaimWithinCohort` is not `Never`. The default is `Never`.
+- Blocking: issue #1036 is fixed by PR #1039 (2023). The section now reads as history.
+- Validation: the webhook `validateLimit` checks both `borrowingLimit` and `lendingLimit`, not only `lendingLimit`.
+- pr-13307 backports: "pending the next patch" changed to "shipped in v0.20.4 and v0.19.11"; main released in v0.21.0.
+- `LendingLimit` gate: added its stage history from `removed_feature_list.yaml`.
+- `PreemptionConfig`: named the feature gate `ConfigurablePreemptions` (Alpha, v0.20).
+- Code links moved to the audit commit; all cited lines match.
+
 ### Audit of preemption-cost against kueue@0d9e89905
 
 Audit of preemption-cost.md against kueue@0d9e89905: 42 claims checked, 5 fixed.
