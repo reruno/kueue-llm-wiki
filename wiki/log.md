@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of architecture against kueue@a3b839e52
+
+Audit of architecture against kueue@a3b839e52: 46 claims checked, 4 fixed.
+
+- [architecture](architecture.md): the LocalQueue status has Workload counts and `flavorsReservation` and `flavorsUsage` of its own Workloads, not the flavors of its ClusterQueue. The LocalQueue controller also watches ClusterQueues and Workload updates.
+- [architecture](architecture.md): PR #16312 (Helm structured overrides) shipped in v0.21.0. It is not "main only".
+- [architecture](architecture.md): the chart notes also warn on an upgrade when the manager image tag is different from the chart version. The notes do not warn only for ignored configuration.
+- [architecture](architecture.md): the Cohort and ClusterQueue status write fix (#18205) shipped in v0.19.13 (#18682), not v0.19.12.
+
 ### Audit of code-quality against kueue@a3b839e52
 
 Audit of code-quality against kueue@a3b839e52: 38 claims checked, 1 fixed.

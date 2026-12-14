@@ -57,7 +57,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go
   - id: pkg-workload-evict.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T20:18:22Z" }
+  - id: pkg-controller-core-localqueue_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/localqueue_controller.go#L673-L689
+  - id: apis-kueue-v1beta2-localqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/localqueue_types.go#L77-L122
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md
+  - id: charts-kueue-templates-NOTES.txt
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/charts/kueue/templates/NOTES.txt#L30-L35
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:55:58Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Architecture
@@ -100,7 +109,7 @@ The event handlers of the reconcilers keep these structures in sync with the API
 |---|---|---|
 | ClusterQueue | ClusterQueue, plus updates from ResourceFlavor, AdmissionCheck, Cohort and Workload | Status: `Active` condition, pending and admitted counts, fair sharing |
 | Cohort | Cohort | Status: fair sharing; notifies the ClusterQueues below it |
-| LocalQueue | LocalQueue | Status of the LocalQueue: counts and flavors of its ClusterQueue |
+| LocalQueue | LocalQueue, ClusterQueue, Workload updates[^pkg-controller-core-localqueue_controller.go] | Status of the LocalQueue: conditions, Workload counts, and `flavorsReservation` and `flavorsUsage` of its Workloads[^apis-kueue-v1beta2-localqueue_types.go] |
 | Workload | Workload, LimitRange, RuntimeClass, ClusterQueue, LocalQueue | Conditions: `Admitted` (with checks), `QuotaReserved=False` reasons, `Evicted` (PodsReady timeout, checks, stop policies, deactivation), `Requeued`, `DeactivationTarget` |
 | Job integrations (one for each type) | `batch/v1` Job, JobSet, RayJob, PyTorchJob, ... | `.spec.suspend`, scheduling gates, the owned Workload, `PodsReady`, `Finished`, quota release after eviction |
 | Scheduler loop (leader only) | queue manager and cache | `QuotaReserved=True`, `status.admission`, `Admitted` (no checks); `Evicted` and `Preempted` on victims[^pkg-scheduler-scheduler.go] |
@@ -112,7 +121,7 @@ On main (pr-16630, fixes issue-16624), and **shipped in v0.20.3 / v0.19.10** thr
 
 ## Configuring the manager through Helm
 
-The manager reads one Configuration object (`config.kueue.x-k8s.io/v1beta2`) from a ConfigMap. With Helm, pr-16312 (fixes issue-16232, main only) adds structured overrides so users no longer copy the whole YAML to change one field[^pr-16312][^charts-kueue-values.yaml]:
+The manager reads one Configuration object (`config.kueue.x-k8s.io/v1beta2`) from a ConfigMap. With Helm, pr-16312 (fixes issue-16232, shipped in v0.21.0) adds structured overrides so users no longer copy the whole YAML to change one field[^pr-16312][^charts-kueue-values.yaml][^CHANGELOG-CHANGELOG-0.21.md]:
 
 | `managerConfig` input (mode omitted) | Configuration used |
 |---|---|
@@ -130,7 +139,7 @@ The manager reads one Configuration object (`config.kueue.x-k8s.io/v1beta2`) fro
 **Null inputs (pr-18139, merged 2026-11-13, fixes #17717):** `mode`, `controllerManagerConfigYaml` and `structuredOverrides` set to `null` are treated as absent in both the Kueue and Populator charts (schemas, config selection, tests and migration docs updated). Before, migrating from the old chart's `controllerManagerConfigYaml: null` with `--reuse-values` worked once, but Helm saved the null and the next upgrade failed schema validation. An explicit empty string keeps its legacy meaning, and wrong non-null types and unknown keys are still rejected. Docs now explain what `--reuse-values`, `--reset-then-reuse-values` and `--reset-values` do with inherited defaults and saved overrides. Related: the KueueViz auth mode is validated in the values schema ([dashboard](dashboard.md)).
 
 
-**Install notes (pr-19275, v0.21).** The chart now ships `NOTES.txt`: every `helm install`/`upgrade` prints commands to check the controller-manager rollout and view the manager configuration, plus a warning only when part of the configuration is ignored — `structuredOverrides` ignored because `controllerManagerConfigYaml` takes precedence when `managerConfig.mode` is unset (even an empty string, and including YAML kept from an older chart by `--reuse-values`) or because `mode: yaml`; or a note that `mode: structured` ignores YAML, so settings not copied into `structuredOverrides` do not apply. A `kueue.managerConfigSource` helper (`yaml`, `structured` or `defaults`) is shared by `kueue.managerConfig` and the notes, so the notes match the rendered configuration; rendered output is unchanged[^pr-19275].
+**Install notes (pr-19275, v0.21).** The chart now ships `NOTES.txt`: every `helm install`/`upgrade` prints commands to check the controller-manager rollout and view the manager configuration, plus a warning when part of the configuration is ignored — `structuredOverrides` ignored because `controllerManagerConfigYaml` takes precedence when `managerConfig.mode` is unset (even an empty string, and including YAML kept from an older chart by `--reuse-values`) or because `mode: yaml`; or a note that `mode: structured` ignores YAML, so settings not copied into `structuredOverrides` do not apply. A `kueue.managerConfigSource` helper (`yaml`, `structured` or `defaults`) is shared by `kueue.managerConfig` and the notes, so the notes match the rendered configuration; rendered output is unchanged[^pr-19275]. On main, the notes also give a warning on an upgrade when the manager image tag is a release version that is different from the chart version. The tag can come from the previous release[^charts-kueue-templates-NOTES.txt].
 
 ## Shipping status of fixes (patch releases, 2026-10-29 to 2026-11-12)
 
@@ -140,7 +149,7 @@ Details per release are in [release-process](release-process.md). Architecture-r
 |---|---|---|
 | API / CRDs | CRD conversion restored for unserved `v1beta1` APIs, so kube-apiserver can initialise watch caches for ClusterQueue, Cohort, LocalQueue, MultiKueueCluster, Workload (#18411; see [api-versions](api-versions.md)) | v0.20.6 |
 | Admission / scheduling | Pod node selectors deterministic when flavors conflict on a label (first flavor in sorted resource-name order, #18369); preemption capacity reservation no longer negative (#18618); FairSharing second-pass workloads no longer skipped (#18674); PodSet totals past the largest Quantity no longer stored as MaxInt64 | v0.20.6 / v0.19.13; PodSet overflow v0.20.4 / v0.19.11 |
-| Cache / controllers | Cohort and ClusterQueue status writes no longer fan out to every CQ in the Cohort tree (#18205); RuntimeClass events requeue only Workloads using that class (#17386); namespace-creation race for Jobs | v0.20.5 / v0.19.12; RuntimeClass v0.20.6 / v0.19.13; namespace race v0.20.4 / v0.19.11 |
+| Cache / controllers | Cohort and ClusterQueue status writes no longer fan out to every CQ in the Cohort tree (#18205); RuntimeClass events requeue only Workloads using that class (#17386); namespace-creation race for Jobs | v0.20.5 / v0.19.13; RuntimeClass v0.20.6 / v0.19.13; namespace race v0.20.4 / v0.19.11 |
 | Elastic jobs | slice plus replacement no longer double-charged (#18648); rank-based Pod ungating (#18269) | v0.20.6 / v0.19.13; v0.20.5 / v0.19.12 |
 | MultiKueue | resync on worker reconnect (v0.20.4), skip finished Workloads in resync and skip remote reads for replaced slices (v0.20.5), retry when no worker is connected, late ClusterProfile CRD, richer pending message (v0.20.6) | as listed |
 | TAS | LWS hot swap keeps group in domain (v0.20.5); `TASAncestorCapacityTieBreak` (v0.20.6); gate-off/on requeue (v0.20.6) | as listed |
@@ -176,3 +185,7 @@ Details per release are in [release-process](release-process.md). Architecture-r
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
 [^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobframework/reconciler.go)
 [^pkg-workload-evict.go]: [`pkg/workload/evict.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/evict.go)
+[^pkg-controller-core-localqueue_controller.go]: [`pkg/controller/core/localqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/core/localqueue_controller.go#L673-L689)
+[^apis-kueue-v1beta2-localqueue_types.go]: [`apis/kueue/v1beta2/localqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/localqueue_types.go#L77-L122)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.21.md)
+[^charts-kueue-templates-NOTES.txt]: [`charts/kueue/templates/NOTES.txt`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/charts/kueue/templates/NOTES.txt#L30-L35)
