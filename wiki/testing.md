@@ -5,7 +5,17 @@ description: "How to run, focus, and debug Kueue's three test tiers (unit, integ
 tags: [developer-workflow]
 sources:
   - id: hack-make-test.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/test.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk
+  - id: OWNERS_ALIASES
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/OWNERS_ALIASES
+  - id: hack-tools-go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod
+  - id: pr-19455
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19455
+  - id: pr-19556
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19556
+  - id: pr-21111
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21111
   - id: hack-testing
     resource: https://github.com/kubernetes-sigs/kueue/tree/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/testing
   - id: site-content-en-community-contribution_guidelines-testing.md
@@ -139,8 +149,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go
   - id: test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-10T10:09:13Z" }
-x-code-commit: "68f405c260572a8b28ed433bc545282287fe7688"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:30:48Z" }
+x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
 # Testing
@@ -172,7 +182,7 @@ For e2e (any suite):
 
 - Docker (Kind needs it).
 - Kind — `make kind` fetches the pinned version.
-- `kubectl`, `kustomize`, `yq`, `ginkgo` (plus `ginkgo-top`, `kind` and the dependency CRDs) are vendored into `./bin/` by `make setup-e2e-env`, so you do not need global installs. **`helm` is built only when a target needs it** (pr-17882): the `*-helm` targets, `test-e2e-sequential-extended` and its `-shard-1` (Spark operator install), `test-multikueue-e2e-extended` and its `-shard-0`, and the DRA targets (`test-e2e-dra-*`, `test-e2e-multikueue-dra`) depend on `helm` directly[^hack-make-test.mk], and `setup-e2e-env` adds it only for an `E2E_USE_HELM=true` override. The 28 e2e presubmits that never run helm skip a 35–64 s `go install` (about 60 s less per job on average). A new target that runs helm must list `helm` as a prerequisite itself.
+- `kubectl`, `yq`, `ginkgo` (plus `ginkgo-top`, `kind` and the dependency CRDs) are vendored into `./bin/` by `make setup-e2e-env`, so you do not need global installs. There is no separate `kustomize` tool: the make targets use `kubectl kustomize`[^hack-make-test.mk]. **`helm` is built only when a target needs it** (pr-17882): the `*-helm` targets, `test-e2e-sequential-extended` and its `-shard-1` (Spark operator install), `test-multikueue-e2e-extended` and its `-shard-0`, and the DRA targets (`test-e2e-dra-*`, `test-e2e-multikueue-dra`) depend on `helm` directly[^hack-make-test.mk], and `setup-e2e-env` adds it only for an `E2E_USE_HELM=true` override. The 28 e2e presubmits that never run helm skip a 35–64 s `go install` (about 60 s less per job on average). A new target that runs helm must list `helm` as a prerequisite itself.
 - For `E2E_USE_HELM=true` flow, Helm is used to install Kueue instead of kustomize-rendered manifests.
 
 ## Build loop
@@ -212,7 +222,7 @@ go test ./pkg/scheduler/preemption/ -race         # explicit race detector
 Other unit-test knobs:
 
 - `UNIT_TEST_TIMEOUT` (default `11m`) and `GO_TEST_FLAGS` (default `-race`).
-- `UNIT_TOTAL_SHARDS` and `UNIT_SHARD_INDEX` (0-based): `hack/testing/shard-unit-tests.sh` gives each shard a round-robin part of the packages. Each output file then has a `-shard-<n>` suffix. `make test-unit-coverage-merge` merges the coverage of the Prow shards.
+- `UNIT_TOTAL_SHARDS` and `UNIT_SHARD_INDEX` (0-based): `hack/testing/shard-unit-tests.sh` gives each shard a round-robin part of the packages. The `junit`, `cover` and `race` files then have a `-shard-<n>` suffix. `filtered.cov` and `filtered.html` have no suffix, so a local sharded run overwrites them[^hack-make-test.mk]. `make test-unit-coverage-merge` merges the coverage of the Prow shards.
 - `make test-fuzz` runs each `Fuzz*` function with `go test -fuzz` for `FUZZTIME` (default `1000x`, a fixed iteration count until golang/go#75804 is fixed).
 
 ### Integration
@@ -237,7 +247,7 @@ See [testing-integration](testing-integration.md) for the full label taxonomy an
 
 ### E2E
 
-The common targets, all backed by `hack/testing/e2e-test.sh` or `hack/testing/e2e-multikueue-test.sh`:
+The common targets. All except `test-e2e-kueueviz` use `hack/testing/e2e-test.sh` or `hack/testing/e2e-multikueue-test.sh`. `test-e2e-kueueviz` uses `hack/testing/e2e-kueueviz-backend.sh`[^hack-make-test.mk]:
 
 ```shell
 make kind-image-build          # (once per code change)
@@ -252,7 +262,7 @@ make test-e2e-certmanager            # cert-manager-backed webhooks
 make test-e2e-networkpolicy          # opt-in NetworkPolicies (pr-14142)
 make test-e2e-sequential-baseline    # customconfigs baseline
 make test-e2e-sequential-extended    # customconfigs extended
-make test-e2e-dra-baseline           # DynamicResourceAllocation path (also -counter, -capacity, -tas)
+make test-e2e-dra-baseline           # DynamicResourceAllocation path (also test-e2e-dra-counter, test-e2e-dra-capacity, test-e2e-dra-tas)
 make test-e2e-kueueviz               # KueueViz dashboard, see dashboard.md
 ```
 
@@ -297,7 +307,7 @@ Taxonomies come from `hack/make/test.mk`:
 - Integration jobs: `job:{batch,pod,jobset,pytorch,tensorflow,mpi,paddle,xgboost,jax,train,ray,appwrapper,sparkapplication}`.
 - Integration features: `feature:{tas,multikueue,provisioning,fairsharing,admissionfairsharing}`.
 - Integration areas: `area:{core,jobs,admissionchecks,multikueue}`.
-- E2E singlecluster features: baseline (`test-e2e-baseline`): `certs, deployment, job, fairsharing, kueuectl, metrics, pod, statefulset, visibility, ha`. Extended (`test-e2e-extended`): `appwrapper, capacitybuffer, jaxjob, jobset, kuberay, leaderworkerset, disaggregatedset, pytorchjob, trainjob, mpijob` (the label filter of `test-e2e-extended-shard-1` plus KubeRay; the taxonomy comment in `test.mk` lists only the first eight).
+- E2E singlecluster features: baseline (`test-e2e-baseline`): `certs, deployment, job, fairsharing, kueuectl, metrics, pod, statefulset, visibility, ha`. Extended (`test-e2e-extended`): `appwrapper, capacitybuffer, jaxjob, jobset, kuberay, leaderworkerset, disaggregatedset, pytorchjob, trainjob, mpijob` (the label filter of `test-e2e-extended-shard-1` plus KubeRay). The taxonomy comment in `test.mk` lists eight of them. It does not list `capacitybuffer` and `disaggregatedset`[^hack-make-test.mk].
 - E2E customconfigs features (baseline): `admissionfairsharing, certs, failurerecoverypolicy, localqueuemetrics, managejobswithoutqueuename, objectretentionpolicies, podintegrationautoenablement, reconcile, visibility, waitforpodsready`. Extended: `managejobswithoutqueuename, workloadidentifierannotations, disaggregatedset, spark`.
 
 ### 2. Ginkgo `--focus`
@@ -446,7 +456,7 @@ Related maintainer hygiene seen in this window: many tests were converted to the
 
 ## Test review ownership
 
-A `test-reviewers` alias (ivnovakov, mykysha, reruno, vladikkuzn) is requested as reviewer for `test/`, `hack/testing/`, `pkg/util/testing/`, `pkg/util/testingjobs/`, `*_test.go`, test/verification makefiles and linter configs; approval still comes from `test-approvers` (pr-18308). See [review-practices](review-practices.md#owners-files-and-aliases).
+A `test-reviewers` alias (ekam-walia, henry3260, ivnovakov, mykysha, reruno, vladikkuzn) is requested as reviewer for `test/`, `hack/testing/`, `pkg/util/testing/`, `pkg/util/testingjobs/`, `*_test.go`, test/verification makefiles and linter configs; approval still comes from `test-approvers` (pr-18308). PR #19455 and PR #19556 later added henry3260 and ekam-walia to the alias[^OWNERS_ALIASES][^pr-19455][^pr-19556]. See [review-practices](review-practices.md#owners-files-and-aliases).
 
 ## Debugging flakes
 
@@ -502,7 +512,7 @@ Other verify-workflow changes in this window:
 - `verify-e2e-common-test` (`hack/testing/e2e-common_test.sh`, which fakes `docker` and `kind`) prints its output only when it fails. Its expected `net/http: TLS handshake timeout` for `registry.example.com` used to appear in **every** verify log and was repeatedly mistaken for a registry flake while the real failure was a lint or typecheck error[^pr-17283] (fixes [issue #16959](https://github.com/kubernetes-sigs/kueue/issues/16959)). If you see a TLS timeout in a verify log now, it is real.
 - `verify-skills-lint` runs skillsaw (0.22.0+) with `-q`: a clean run prints nothing; the full report is in `$ARTIFACTS/skillsaw-summary.html`. Its config is `cmd/experimental/skills/.skillsaw.yaml`, owned by the skills sub-approvers, and the container runs with rootless-Podman user-namespace options[^pr-17352][^pr-17477][^pr-17487].
 - The standalone `make skills-lint` and `make ray-version-verify` targets were removed; use `make verify-skills-lint` and `make verify-ray-version`. Convention: a separate `X` target exists next to `verify-X` only when `verify-X` depends on `verify-tree-prereqs`[^pr-17431].
-- golangci-lint was pinned to **v2.14.0** in `hack/tools/go.mod`, because Go 1.27.2 writes export data v5, which v2.13.x cannot read: every package failed with `typecheck`[^pr-17148]. Dependabot later moved the pin to v2.15.0[^pr-17694]. The custom API linter (`make golangci-lint-kal`) is built with `GOTOOLCHAIN=$(go env GOVERSION)`; otherwise an older local Go could build it and it refused to analyse Kueue (`built with go1.26.x`)[^pr-17377].
+- golangci-lint was pinned to **v2.14.0** in `hack/tools/go.mod`, because Go 1.27.2 writes export data v5, which v2.13.x cannot read: every package failed with `typecheck`[^pr-17148]. Dependabot later moved the pin to v2.15.0[^pr-17694]. The pin on main is now v2.16.0[^pr-21111][^hack-tools-go.mod]. The custom API linter (`make golangci-lint-kal`) is built with `GOTOOLCHAIN=$(go env GOVERSION)`; otherwise an older local Go could build it and it refused to analyse Kueue (`built with go1.26.x`)[^pr-17377].
 
 ## Related pages
 
@@ -539,6 +549,11 @@ Other verify-workflow changes in this window:
 [^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)
 [^pr-20500]: [PR #20500](https://github.com/kubernetes-sigs/kueue/pull/20500)
 [^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go)
-[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/hack/make/test.mk#L122-L134)
+[^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk#L121-L134): the `test` target (L121-L134), the e2e extended label taxonomy (L316-L338), `setup-e2e-env` (L1117-L1120) and `test-e2e-kueueviz` (L1138-L1150).
+[^OWNERS_ALIASES]: [`OWNERS_ALIASES`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/OWNERS_ALIASES#L84-L93)
+[^pr-19455]: [PR #19455](https://github.com/kubernetes-sigs/kueue/pull/19455)
+[^pr-19556]: [PR #19556](https://github.com/kubernetes-sigs/kueue/pull/19556)
+[^pr-21111]: [PR #21111](https://github.com/kubernetes-sigs/kueue/pull/21111)
+[^hack-tools-go.mod]: [`hack/tools/go.mod`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod#L26)
 [^test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go]: [`job_controller_partial_preemption_test.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go#L90)
 [^test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go]: [`sparkapplication_controller_partial_scaleup_test.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go#L42)

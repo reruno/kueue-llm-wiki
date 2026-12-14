@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of testing against kueue@a3b839e52
+
+Audit of testing against kueue@a3b839e52: 64 claims checked, 7 fixed.
+
+- [testing](testing.md): `setup-e2e-env` does not install a `kustomize` tool. The make targets use `kubectl kustomize`.
+- [testing](testing.md): only the `junit`, `cover` and `race` files of a unit shard have the `-shard-<n>` suffix. `filtered.cov` and `filtered.html` have no suffix.
+- [testing](testing.md): `test-e2e-kueueviz` uses `hack/testing/e2e-kueueviz-backend.sh`, not `e2e-test.sh` or `e2e-multikueue-test.sh`.
+- [testing](testing.md): the DRA targets are `test-e2e-dra-counter`, `test-e2e-dra-capacity` and `test-e2e-dra-tas`, not suffixes of `test-e2e-dra-baseline`.
+- [testing](testing.md): the e2e extended taxonomy comment in `test.mk` leaves out `capacitybuffer` and `disaggregatedset`. The text said that it lists "the first eight".
+- [testing](testing.md): the `test-reviewers` alias now also has ekam-walia and henry3260 (PR #19455, PR #19556).
+- [testing](testing.md): the golangci-lint pin in `hack/tools/go.mod` is now v2.16.0 (PR #21111).
+
 ### Audit of elastic-jobs against kueue@a3b839e52 (second pass)
 
 Audit of elastic-jobs against kueue@a3b839e52: 62 claims checked, 3 fixed.
