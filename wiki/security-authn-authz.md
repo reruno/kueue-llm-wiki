@@ -216,7 +216,7 @@ sources:
   - id: CVE-2026-127080
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-127080
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
-x-code-commit: "631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113"
+x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
 # Security — Authentication, Authorization, RBAC, and Privilege Escalation

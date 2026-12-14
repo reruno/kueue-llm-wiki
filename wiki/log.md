@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of security-authn-authz against kueue@0d9e89905
+
+Audit of security-authn-authz.md against kueue@0d9e89905: 44 claims checked, 0 fixed.
+
+- No stale or wrong claims. The code confirms the webhook TLS options, the visibility server delegation, the RBAC manifests, the queue-name update rules, the MultiKueue kubeconfig checks, the KueueViz authorization, the metrics access control and the NetworkPolicies.
+- Set `x-code-commit` to 0d9e89905562e440c7d9bd2e6c784a57ea82238d.
+
 ### Audit of wait-for-pods-ready against kueue@0d9e89905
 
 Audit of wait-for-pods-ready.md against kueue@0d9e89905: 58 claims checked, 9 fixed.
