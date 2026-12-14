@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of admission-fair-sharing against kueue@0d9e89905
+
+Audit of admission-fair-sharing.md against kueue@0d9e89905: 46 claims checked, 3 fixed.
+
+- Sub-milli usage: `MulByFloat` text is now history. PR #19950 removed `MulByFloat`. On main, `afs.Usage.MulFloatRoundDown` rounds down and panics on a non-finite factor.
+- Entry-penalty fixes (PR #12786): the `AfsEntryPenalties.Sub` clamp is history. On main, the per-Workload records of `AfsUsageLedger` replace it.
+- Known problem (issue #20454): the Workload controller settles the penalty at the AFS anchor (quota reservation by default), not at admission.
+
 ### Audit of integrations against kueue@0d9e89905
 
 Audit of integrations.md against kueue@0d9e89905: 48 claims checked, 7 fixed.
