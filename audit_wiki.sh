@@ -86,7 +86,7 @@ if [[ -n "$CHECK_DIR" ]]; then
     CHECK_DIR="$(cd "$CHECK_DIR" && pwd)"
     ALLOWED_TOOLS="${READ_TOOLS},Edit(/${CHECK_DIR}/**)"  # "//path": an absolute path
 else
-    ALLOWED_TOOLS="${READ_TOOLS},Edit(wiki/**),Edit(errata/**),Bash(python3 scripts/lint_wiki.py*)"
+    ALLOWED_TOOLS="${READ_TOOLS},Edit(/${REPO_ROOT}/wiki/**),Edit(/${REPO_ROOT}/errata/**),Bash(python3 scripts/lint_wiki.py*)"
 fi
 source scripts/agent.sh
 lock_wiki

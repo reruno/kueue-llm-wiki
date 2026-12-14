@@ -24,7 +24,9 @@ run_agent() {
     case "$AGENT" in
         claude)
             # dontAsk refuses each tool call that ALLOWED_TOOLS does not allow.
-            # bypassPermissions would ignore ALLOWED_TOOLS.
+            # bypassPermissions would ignore ALLOWED_TOOLS. Give file rules as
+            # absolute paths ("//path"): a relative rule follows the current
+            # directory, and it stops matching after the agent runs `cd`.
             local args=(--print --model "${MODEL:-opus}" --permission-mode dontAsk
                 --allowedTools "$ALLOWED_TOOLS")
             [[ -n "${MAX_BUDGET:-}" ]] && args+=(--max-budget-usd "$MAX_BUDGET")
