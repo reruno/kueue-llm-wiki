@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of concurrent-admission against kueue@a3b839e52
+
+Audit of concurrent-admission against kueue@a3b839e52: 96 claims checked, 6 fixed.
+
+- [concurrent-admission](concurrent-admission.md): a Variant has no `AdmissionConstraints` field. The `workload-allowed-resource-flavors` annotation names its one flavor. The field is a KEP alternative only.
+- [concurrent-admission](concurrent-admission.md): `syncVariantEvictionStatus` acts on an evicted Variant that still has a quota reservation, not only on an admitted Variant. It stops the reconcile after it evicts the Parent.
+- [concurrent-admission](concurrent-admission.md): `firstCandidateVariant` skips Variants with an open gate, and picks no Variant when a more favorable Variant is not evaluated yet.
+- [concurrent-admission](concurrent-admission.md): the pr-17144 backports are in v0.20.3 and v0.19.10 (from the CHANGELOGs). The page gave merge dates only.
+- [concurrent-admission](concurrent-admission.md): the pr-17176 pick pr-20180 is in v0.20.10, and pr-17176 is in v0.21.0. The page gave a merge date.
+- [concurrent-admission](concurrent-admission.md): the issue #19794 limitation no longer gives an issue state. It names PR #20727 as the proposed fix.
+
 ### Audit of topology-aware-scheduling against kueue@a3b839e52
 
 Audit of topology-aware-scheduling against kueue@a3b839e52: 152 claims checked, 11 fixed.

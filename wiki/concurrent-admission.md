@@ -90,7 +90,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1368-L1371
   - id: pkg-controller-concurrentadmission-controller.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L282-L323
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T12:53:43Z" }
+  - id: pkg-controller-concurrentadmission-controller.go-generatevariant-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L454-L469
+  - id: pkg-controller-concurrentadmission-controller.go-syncvarianteviction-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L492-L526
+  - id: pkg-controller-concurrentadmission-controller.go-firstcandidate-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L949-L971
+  - id: CHANGELOG-CHANGELOG-0.20.md-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
+  - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
+    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:25:07Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
@@ -114,7 +124,7 @@ Kueue's current admission model evaluates one [resource-flavor](resource-flavor.
 Concurrent Admission introduces two new Workload roles:
 
 - **Parent Workload**: the original Workload. It is excluded from Kueue's scheduling loop; it acts only as an owner and status aggregator.
-- **Variant Workload**: a clone of the parent with specific `AdmissionConstraints` restricting it to a subset of ResourceFlavors. Variants are scheduled independently by Kueue's regular scheduling loop.
+- **Variant Workload**: a clone of the parent that can use only one ResourceFlavor. The annotation `kueue.x-k8s.io/workload-allowed-resource-flavors` names this flavor. The Workload API has no `AdmissionConstraints` field: that field is a KEP alternative only.[^pkg-controller-concurrentadmission-controller.go-generatevariant-a3b8] Variants are scheduled independently by Kueue's regular scheduling loop.
 
 A Parent has a 1:N relationship with its Variants. Each Variant is a distinct Kubernetes object in etcd.[^keps-8691-concurrent-admission-README.md]
 
@@ -195,10 +205,10 @@ The Parent never enters the scheduling loop. `ClusterQueue.PushOrUpdate` and `Ad
 2. If the Parent is finished, it runs `syncFinished` on the Variants and stops. If the Parent is being deleted, it stops.
 3. `createVariants` ([line 375](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L375)) creates the missing Variants with `generateVariant` ([line 454](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L454)). A Variant copies the spec, labels, annotations and status of the Parent, removes the Parent label, adds the closed preemption gate and sets the flavor annotation.
 4. `deleteStaleVariants` deletes the Variants of flavors that the ClusterQueue no longer has, and stale reserved Variants of a queued Parent that changed (pr-18797).
-5. `syncVariantEvictionStatus` ([line 492](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L492)): if an admitted Variant is evicted, it evicts the Parent (`Evicted` reason `VariantEvicted`). When the Parent has no quota reservation, it clears the admission of the Variant.
+5. `syncVariantEvictionStatus` ([line 492](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L492)): if a Variant has the `Evicted` condition and still has a quota reservation, and the Parent has a quota reservation, it evicts the Parent (`Evicted` reason `VariantEvicted`) and stops the reconcile. When the Parent has no quota reservation, it clears the admission of the Variant.[^pkg-controller-concurrentadmission-controller.go-syncvarianteviction-a3b8]
 6. `deactivateVariants` ([line 572](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L572)) and `activateVariants` ([line 642](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L642)) apply the migration mode.
 7. `syncAdmissionStatus` ([line 760](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L760)) copies `status.admission`, `Admitted` and the AdmissionChecks of the admitted Variant to the Parent. If no Variant is admitted and the Parent is admitted, it evicts the Parent (`Evicted` reason `ConcurrentAdmission`, message "No variant is running").
-8. `selectVariantToOpenPreemptionGate` ([line 912](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L912)) picks the first Variant in flavor order that the scheduler evaluated and that needs preemption (it has the `BlockedOnPreemptionGates` condition). It opens the gate of that Variant only when no gate opened in the last 5 minutes, and only when every more favorable flavor has a Variant that is not being deleted. The reconcile requeues itself after the remaining wait.
+8. `selectVariantToOpenPreemptionGate` ([line 912](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L912)) examines the admissible Variants in flavor order and skips the Variants with an open gate. It picks the first Variant that needs preemption (it has the `BlockedOnPreemptionGates` condition). It skips a Variant that the scheduler evaluated and that needs no preemption. If it finds a Variant that the scheduler did not evaluate yet (no `QuotaReserved` condition, or reason `PendingEvaluation`), it picks no Variant.[^pkg-controller-concurrentadmission-controller.go-firstcandidate-a3b8] It opens the gate of that Variant only when no gate opened in the last 5 minutes, and only when every more favorable flavor has a Variant that is not being deleted. The reconcile requeues itself after the remaining wait.
 
 In the scheduler, three places handle Variants ([scheduler-internals: Phase 5](scheduler-internals.md#phase-5-process-each-entry)):
 
@@ -272,7 +282,7 @@ Current behaviour of `variantReconciler.syncAdmissionStatus` when a flavor is re
 - `deleteStaleVariants` deletes the Variant of the removed flavor (behaviour since #12501). If that Variant was the admitted one, no admitted Variant is left, and the parent is evicted with `Evicted` reason `ConcurrentAdmission`, message "No variant is running". This is the case reported in issue-15838 (against v0.20.0-rc.1; the issue is still open, and a reviewer of pr-17144 described the eviction as existing behaviour covered by the integration test "Should evict the parent when the admitted variant's flavor is removed").
 - **New branch (pr-17144, fixes the flake issue-16872).** If the scheduler had already admitted **another** Variant (for example `spot`) before the Variant reconciler saw the ClusterQueue update, the controller took the "Parent and Variant admitted" branch, which only syncs `PodsReady`, so the parent stayed admitted on a flavor the ClusterQueue no longer offers. Now, when `admittedVariant != nil`, the parent is admitted, and `hasRemovedAdmissionFlavor(parent, flavorOrder)` finds a `status.admission.podSetAssignments[].flavors` value missing from the ClusterQueue's flavor order, the parent gets `Evicted` reason `ConcurrentAdmission`, message "The admitted flavor is no longer in the ClusterQueue" (V(3) log "Evicted parent because its admitted flavor is no longer in the ClusterQueue"[^pkg-controller-concurrentadmission-controller.go-a3b8]). An existing eviction is preserved while the parent releases quota. The parent can then be re-admitted on a remaining flavor.
 
-Note that this differs from non-ConcurrentAdmission ClusterQueues, where removing a flavor does not evict running Workloads; a maintainer raised this in review. Release note: "ConcurrentAdmission: Fixed a bug where a parent `Workload` could remain admitted on a flavor removed from its `ClusterQueue` when a surviving variant was already admitted..." Backports pr-17337 (0.20) and pr-17338 (0.19), merged 2026-10-16, after v0.20.2 / v0.19.9[^pr-17144][^pr-17337][^pr-17338].
+Note that this differs from non-ConcurrentAdmission ClusterQueues, where removing a flavor does not evict running Workloads; a maintainer raised this in review. Release note: "ConcurrentAdmission: Fixed a bug where a parent `Workload` could remain admitted on a flavor removed from its `ClusterQueue` when a surviving variant was already admitted..." The fix is in v0.21.0. The backports are in v0.20.3 (pr-17337) and v0.19.10 (pr-17338)[^pr-17144][^pr-17337][^pr-17338][^CHANGELOG-CHANGELOG-0.20.md-a3b8][^CHANGELOG-CHANGELOG-0.19.md-a3b8].
 
 ### Preemption gate states are no longer written as `Closed` (pr-17157)
 
@@ -305,7 +315,7 @@ Adding a flavor to a ClusterQueue enqueues all its Parents; `Reconcile` created 
 
 The webhook and controller already treated an empty `Mode` as `TryPreferredFlavors`, but the Go field was `+required` without a default, so the CRD rejected `concurrentAdmissionPolicy.migration` without `mode`. `ConcurrentAdmissionMigration.Mode` is now `*ConcurrentAdmissionMigrationMode` with `+kubebuilder:default=TryPreferredFlavors`. ACTION REQUIRED for Go consumers of `apis/kueue/v1beta2`: pass a pointer and handle nil when reading[^pr-17012].
 
-### Admission checks of the admitted Variant are mirrored onto the Parent (pr-17176; release-0.20 pick pr-20180, merged 2026-12-01)
+### Admission checks of the admitted Variant are mirrored onto the Parent (pr-17176, v0.21.0; release-0.20 pick pr-20180, v0.20.10)
 
 Admission checks run on Variants, but the job starts from the Parent, which had no checks, so pod set updates (e.g. ProvisioningRequest `consume-provisioning-request` / `provisioning-class-name` annotations, node selectors) never reached the pods (pods unschedulable on DWS pools). `syncAdmissionStatus` now copies the admitted Variant's admission checks onto the Parent in the same patch that gives it its quota reservation and `Admitted`; stale checks from a Variant on another flavor are replaced, and they are reset when the Parent is evicted. The job reconciler reads the Parent's own checks. The workload controller already skips Parents when syncing/evicting on checks, and the **ProvisioningRequest controller now skips Parents** too (the requests belong to Variants; otherwise deleting the ProvisioningRequestConfig would flip the Parent's mirrored check to Pending and create a second request)[^pr-17176].
 
@@ -330,7 +340,7 @@ Each reservation obtained by a more-preferred Variant can settle another entry p
 
 - **Moving a pending Workload into a ConcurrentAdmission queue (pr-19070; cherry-picks pr-19787 to 0.20, pr-19789 to 0.19).** If a pending Workload was moved to a LocalQueue whose ClusterQueue has `concurrentAdmissionPolicy`, it stayed queued in its previous LocalQueue and ClusterQueue (`pkg/cache/queue/manager.go`). The previous ClusterQueue could admit it and briefly start the Job before Kueue evicted it. The Workload is now removed from the old queue on the move[^pr-19787].
 - **`RetainFirstAdmission` must never migrate (pr-19860, fixes issue-19809).** `isMigrationAllowed` in the scheduler checked only `LastAcceptableFlavorName` and never `Migration.Mode`; `RetainFirstAdmission` does not set `LastAcceptableFlavorName`, so migration looked allowed. When a less preferred Variant was admitted first and the scheduler picked up a more preferred sibling before `concurrent-admission-controller` had deactivated it, the scheduler evicted the admitted Variant with `EvictedDueToFlavorMigration` while the controller deactivated the other, and neither stayed admitted. `isMigrationAllowed` now returns false for this mode and the check runs earlier in `processEntry`; the entry stays `notNominated` in `inadmissibleWorkloads`[^pr-19860].
-- **Known gap (open, issue-19794):** a `waitForPodsReady` timeout evicts only the parent Workload, so the Job restarts immediately.
+- **Known limitation ([issue #19794](https://github.com/kubernetes-sigs/kueue/issues/19794)):** a `waitForPodsReady` timeout evicts only the parent Workload, so the Job restarts immediately. [PR #20727](https://github.com/kubernetes-sigs/kueue/pull/20727) proposes a fix.
 
 ### Pending resources count each Parent once (pr-19114)
 
@@ -389,3 +399,8 @@ An admitted Parent whose Variants wait for a migration to a better flavor counts
 [^pkg-scheduler-scheduler.go-ismigrationallowed]: [`pkg/scheduler/scheduler.go#L1828-L1868`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1828-L1868)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go#L1368-L1371`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1368-L1371)
 [^pkg-controller-concurrentadmission-controller.go-a3b8]: [`pkg/controller/concurrentadmission/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L282-L323)
+[^pkg-controller-concurrentadmission-controller.go-generatevariant-a3b8]: [`generateVariant` in `pkg/controller/concurrentadmission/controller.go#L454-L469`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L454-L469)
+[^pkg-controller-concurrentadmission-controller.go-syncvarianteviction-a3b8]: [`syncVariantEvictionStatus` in `pkg/controller/concurrentadmission/controller.go#L492-L526`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L492-L526)
+[^pkg-controller-concurrentadmission-controller.go-firstcandidate-a3b8]: [`firstCandidateVariant` in `pkg/controller/concurrentadmission/controller.go#L949-L971`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L949-L971)
+[^CHANGELOG-CHANGELOG-0.20.md-a3b8]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md)
+[^CHANGELOG-CHANGELOG-0.19.md-a3b8]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md)
