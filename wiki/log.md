@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-14
 
+### Audit of workload-resource-adjustment against kueue@0d9e89905
+
+Audit of workload-resource-adjustment.md against kueue@0d9e89905: 46 claims checked, 5 fixed.
+
+- Stale: `ResolveAdjustmentInputs` reads the RuntimeClass of each PodSet with `runtimeClassName`, also with an explicit `overhead`. The effective overhead is the per-resource maximum of the class and the PodSet values.
+- Stale: issue #14965 is closed by the merged PR #14967. The text that said both were open is removed.
+- Stale: the pr-17803 backports are not pending. pr-17864 shipped in v0.20.4 and pr-17867 in v0.19.11.
+- Wrong: pr-16479 shipped in v0.21.0, not in v0.20.1 / v0.19.8.
+- Wrong: the pr-18931 backports were swapped. pr-19256 is release-0.20 (v0.20.8) and pr-19257 is release-0.19 (v0.19.15).
+
 ### Audit of queueing-strategy against kueue@0d9e89905
 
 Audit of queueing-strategy.md against kueue@0d9e89905: 32 claims checked, 4 fixed.
