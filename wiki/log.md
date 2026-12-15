@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-15
 
+### Audit of multikueue against kueue@bb9d0e8ab
+
+Audit of multikueue against kueue@bb9d0e8ab: 30 claims checked, 3 fixed.
+
+- [multikueue](multikueue.md): the child-job suspension race of issue #19572 was a known limitation with a proposed fix. PR #20212 merged. The page now says that `shouldSuspendChildJob` does not suspend the child while an admitted slice of the prebuilt slice chain exists. It keeps the old behaviour as history.
+- [multikueue](multikueue.md): the page said that `MultiKueueRayInTreeAutoscaling` depends on `SkipChildJobSuspension`. PR #20212 removed this dependency on `main`. The page now gives the dependency as v0.20.1-v0.21 history.
+- [multikueue](multikueue.md): `admittedReplacementOfPrebuiltSlice` now calls `workloadslicing.FindLatestAdmittedWorkload`, not `FindLatestAdmittedWorkloadForSlice`.
+
 ### Audit of scheduler-internals against kueue@bb9d0e8ab
 
 Audit of scheduler-internals against kueue@bb9d0e8ab: 31 claims checked, 1 fixed.
