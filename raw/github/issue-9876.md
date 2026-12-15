@@ -69,3 +69,4 @@ The artifacts should be linked in subsequent comments.
 - 2026-10-17T10:53:58Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9876#issuecomment-6233052223)
 - 2026-10-17T10:54:04Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9876#issuecomment-6233053261)
 - 2026-10-17T10:54:04Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-15T09:53:05Z · @Nilsachy referenced in PR [#20701](https://github.com/kubernetes-sigs/kueue/pull/20701)
