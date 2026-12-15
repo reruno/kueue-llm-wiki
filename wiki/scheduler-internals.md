@@ -212,6 +212,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L354-L374
   - id: issue-18653
     resource: https://github.com/kubernetes-sigs/kueue/issues/18653
+  - id: pr-18654
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18654
+  - id: pkg-cache-queue-cluster_queue.go-addfromlq-bb9d
+    resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/cache/queue/cluster_queue.go#L354-L382
   - id: pkg-cache-scheduler-clusterqueue.go-determineplanner-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/clusterqueue.go#L266-L277
   - id: pkg-scheduler-flavorassigner-flavorassigner.go-newpodsetassignment-a3b8
@@ -222,8 +226,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:32:59Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-15T10:29:40Z" }
+x-code-commit: "bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe"
 ---
 
 # Scheduler Internals
@@ -477,7 +481,7 @@ Gate **`FlavorFungibilityPreserveScanProgress`** (Beta, default on, v0.20; the P
 **Known problems with StrictFIFO heads.** A StrictFIFO ClusterQueue requeues its head immediately for each reason except `NamespaceMismatch` ([cluster_queue.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/queue/cluster_queue.go#L851-L855)). Thus, the head is evaluated again in each cycle, also after an ordinary `NoFit`.
 - With `FlavorFungibilityPreserveScanProgress` on, `IsOutdated` returns `false` for state from the current or the preceding cycle before it compares `AllocatableResourceGeneration` ([flavor_scan_state.go](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/workload/flavor_scan_state.go#L81-L101)). `markSkipped` keeps the state. A StrictFIFO head that is evaluated in each cycle therefore always has state that is one cycle old. [Issue #20868](https://github.com/kubernetes-sigs/kueue/issues/20868) reports a head on v0.20.7 that skipped its first flavor for more than 3 hours, with free quota on that flavor; a controller restart cleared the in-memory state. The `QuotaReserved` message named only the second flavor. The reporter's workaround is to set `FlavorFungibilityPreserveScanProgress: false`. A contributor reproduced the skip of a tried flavor after an attempt that ends in `NoFit`, but not the indefinite part ([comment](https://github.com/kubernetes-sigs/kueue/issues/20868#issuecomment-7573452476)). [PR #20882](https://github.com/kubernetes-sigs/kueue/pull/20882) proposes a fix[^issue-20868].
 - [Issue #18521](https://github.com/kubernetes-sigs/kueue/issues/18521) reports that a StrictFIFO head with an unchanged `NoFit` goes back to the active heap and is evaluated again about every 10 ms (the global backoff cap). Each attempt can record the same `Pending` event. A BestEffortFIFO queue moves such a Workload to the inadmissible stage after one attempt. [PR #18522](https://github.com/kubernetes-sigs/kueue/pull/18522) proposes a fix[^issue-18521].
-- **Requeue backoff is skipped when a queue is added (issue-18653).** `ClusterQueue.AddFromLocalQueue` pushes each Workload of the LocalQueue that is not already tracked to the active heap with `PushActiveIfNotPresent`. It does not check `status.requeueState.requeueAt`[^pkg-cache-queue-cluster_queue.go-addfromlq-a3b8]. `PushOrUpdate` checks the backoff only for Workloads that are not in the heap yet, so a later event does not correct it. Thus, after a restart of kueue-controller-manager, a Workload evicted for `PodsReadyTimeout` can be admitted again before its `requeueAt`. The reporter saw a re-admission 8 minutes early[^issue-18653]. [PR #18654](https://github.com/kubernetes-sigs/kueue/pull/18654) proposes a fix.
+- **Requeue backoff when a queue is added (issue-18653, fixed by pr-18654).** `ClusterQueue.AddFromLocalQueue` calls `backoffWaitingTimeExpired` for each Workload of the LocalQueue. If the backoff did not expire, it puts the Workload in the inadmissible set, unless the ClusterQueue already tracks it. Only a Workload whose backoff expired goes to the active heap with `PushActiveIfNotPresent`[^pkg-cache-queue-cluster_queue.go-addfromlq-bb9d][^pr-18654]. History: before PR #18654, `AddFromLocalQueue` did not check `status.requeueState.requeueAt`[^pkg-cache-queue-cluster_queue.go-addfromlq-a3b8]. `PushOrUpdate` checks the backoff only for Workloads that are not in the heap yet, so a later event did not correct it. Thus, after a restart of kueue-controller-manager, a Workload evicted for `PodsReadyTimeout` could be admitted again before its `requeueAt`. The reporter saw a re-admission 8 minutes early[^issue-18653].
 - [Issue #13974](https://github.com/kubernetes-sigs/kueue/issues/13974) asked to replace the index-based scan state with an explicit model. It was closed as mostly done: the tried set (above) replaced the index[^issue-13974].
 
 ### PodSet groups are keyed by name, not position (pr-16658, fixes issue-16661)
@@ -749,6 +753,8 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^issue-13974]: [Issue #13974](https://github.com/kubernetes-sigs/kueue/issues/13974)
 [^pkg-cache-queue-cluster_queue.go-addfromlq-a3b8]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L354-L374)
 [^issue-18653]: [Issue #18653](https://github.com/kubernetes-sigs/kueue/issues/18653)
+[^pr-18654]: [PR #18654](https://github.com/kubernetes-sigs/kueue/pull/18654)
+[^pkg-cache-queue-cluster_queue.go-addfromlq-bb9d]: [`pkg/cache/queue/cluster_queue.go` (`AddFromLocalQueue`)](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/cache/queue/cluster_queue.go#L354-L382)
 [^pkg-cache-scheduler-clusterqueue.go-determineplanner-a3b8]: [`pkg/cache/scheduler/clusterqueue.go` (`determinePlanner`)](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/clusterqueue.go#L266-L277)
 [^pkg-scheduler-flavorassigner-flavorassigner.go-newpodsetassignment-a3b8]: [`pkg/scheduler/flavorassigner/flavorassigner.go` (`newPodSetAssignment`)](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/flavorassigner.go#L409-L451)
 [^pkg-scheduler-refill.go-a3b8]: [`pkg/scheduler/refill.go` (`defaultRefillBudget`)](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L32-L36)

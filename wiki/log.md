@@ -2,6 +2,14 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-15
+
+### Audit of scheduler-internals against kueue@bb9d0e8ab
+
+Audit of scheduler-internals against kueue@bb9d0e8ab: 31 claims checked, 1 fixed.
+
+- [scheduler-internals](scheduler-internals.md): the requeue-backoff item said that `AddFromLocalQueue` does not check the backoff and that PR #18654 proposes a fix. PR #18654 merged and closed issue #18653. The page now says that `AddFromLocalQueue` puts a Workload whose backoff did not expire in the inadmissible set, and keeps the old behaviour as history.
+
 ## 2026-12-14
 
 ### Audit of api-versions against kueue@0d9e89905
