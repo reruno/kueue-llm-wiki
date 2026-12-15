@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-15
 
+### Audit of feature-gates against kueue@bb9d0e8ab
+
+Audit of feature-gates against kueue@bb9d0e8ab: 205 claims checked, 5 fixed. The 145 stage rows were checked by the diff of `pkg/features/` after kueue@a3b839e5 (no spec changes) and 8 spot checks. The 39 dependency rows and about 20 other claims were checked by hand.
+
+- [feature-gates](feature-gates.md): `MultiKueueRayInTreeAutoscaling` no longer depends on `SkipChildJobSuspension` on main (PR #20212). The gate bullet and the dependency table give that dependency as v0.20.1 to v0.21 history (errata report fixed).
+- [feature-gates](feature-gates.md): the `SkipChildJobSuspension` row of the 2026-10 new-gates table now gives the Ray dependency as history, with PR #20212.
+- [feature-gates](feature-gates.md): the gate loader is now `features.LoadAndValidateFeatureGates` in `pkg/features/kube_features.go`, not `config.LoadAndValidateFeatureGates` (PR #20963).
+- [feature-gates](feature-gates.md): `parseFlagsAndInitLogger` runs before `loadAndValidateConfig`, not in it.
+- [feature-gates](feature-gates.md): PR #18179 (GA of `PrioritySortingWithinCohort`) was closed without a merge. The text now reads as history.
+
 ### Audit of multikueue against kueue@bb9d0e8ab
 
 Audit of multikueue against kueue@bb9d0e8ab: 30 claims checked, 3 fixed.

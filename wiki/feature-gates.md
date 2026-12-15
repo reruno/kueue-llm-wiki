@@ -14,7 +14,13 @@ sources:
   - id: site-data-featuregates-removed_feature_list.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go
+  - id: pkg-controller-jobframework-reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/controller/jobframework/reconciler.go#L1056-L1078
+  - id: pr-20212
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20212
+  - id: pr-20963
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20963
   - id: pr-15889
     resource: https://github.com/kubernetes-sigs/kueue/pull/15889
   - id: pr-15562
@@ -146,7 +152,7 @@ sources:
   - id: pr-19806
     resource: https://github.com/kubernetes-sigs/kueue/pull/19806
   - id: cmd-kueue-app-server.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/cmd/kueue/app/server.go#L772-L800
   - id: pkg-config-validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go
   - id: pkg-metrics-metrics.go
@@ -195,8 +201,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/clusterqueue_types.go#L636-L665
   - id: apis-kueue-v1beta2-workload_types.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/workload_types.go#L918-L933
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T12:59:41Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-15T10:33:32Z" }
+x-code-commit: "bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe"
 ---
 
 # Feature gates
@@ -221,11 +227,11 @@ All Kueue gates live in `pkg/features/kube_features.go`. The file has three part
 
 `init()` registers both maps in the process-wide registry with `AddVersioned` and `AddDependencies`.[^pkg-features-kube_features.go] Code reads a gate with `features.Enabled(features.Foo)`. `features.KueueFeatureGates()` returns only the Kueue gates, because the registry also holds gates of the Kubernetes libraries that Kueue links.
 
-The manager sets the gates at startup in `loadAndValidateConfig` (`cmd/kueue/app/server.go`):[^cmd-kueue-app-server.go]
+The manager sets the gates at startup (`cmd/kueue/app/server.go`). Step 1 runs before `loadAndValidateConfig`. Steps 2 to 6 run in `loadAndValidateConfig`.[^cmd-kueue-app-server.go]
 
 1. `parseFlagsAndInitLogger` reads `--config` and `--feature-gates`.
 2. `apply` calls `config.Load`, which decodes the Configuration file (or uses the defaults).
-3. `config.LoadAndValidateFeatureGates` applies either the `--feature-gates` string or the `featureGates` map of the Configuration. If you set both, the manager stops with the error "feature gates for CLI and configuration cannot both specified".[^pkg-config-validation.go] The two sources are not merged.
+3. `features.LoadAndValidateFeatureGates` (`pkg/features/kube_features.go`) applies either the `--feature-gates` string or the `featureGates` map of the Configuration. If you set both, the manager stops with the error "feature gates for CLI and configuration cannot both specified".[^pkg-features-kube_features.go] The two sources are not merged. History: before PR #20963, this function was `config.LoadAndValidateFeatureGates` in `pkg/config/validation.go`.[^pr-20963]
 4. `scheme.Default(&cfg)` runs a second time, so that defaults that depend on a gate (for example `metrics.accessControlMode` and `inadmissibleWorkloadRequeuer.batchPeriod`) see the configured gates. See [configuration-api](configuration-api.md).
 5. `config.Validate` checks the Configuration. Some checks read gates (see [configuration-api: Validation](configuration-api.md#validation)).
 6. `features.LogFeatureGates` logs all Kueue gates at `V(1)`.
@@ -362,7 +368,7 @@ Stages below are read from `pkg/features/kube_features.go` and the generated lis
 - **`DynamicQuotaOrchestration`** — **Alpha, off, new in 0.20**. Registers the DynamicQuotaOrchestrator controller and makes `status.effectiveQuotas` effective. See [dynamic-quota-orchestration](dynamic-quota-orchestration.md).
 - **`MultiKueueOrchestratedPreemption`** — graduated to **Beta/on in 0.20** ([multikueue-orchestrated-preemption](multikueue-orchestrated-preemption.md)).
 - **`MultiKueueReuseClientConnectionConfigForWorkers`** — **Beta, on, new in 0.20**, depends on `MultiKueue`. Applies `clientConnection` QPS/Burst to worker-cluster clients ([multikueue](multikueue.md)).
-- **`MultiKueueRayInTreeAutoscaling`** — **Alpha, off, new in 0.20**, depends on `MultiKueue`, `ElasticJobsViaWorkloadSlices` and, since v0.20.1, `SkipChildJobSuspension` (pr-16470; KEP-13243). Enabling it without `SkipChildJobSuspension` is a startup configuration error. See [multikueue](multikueue.md).
+- **`MultiKueueRayInTreeAutoscaling`** — **Alpha, off, new in 0.20** (KEP-13243). On main, it depends on `MultiKueue` and `ElasticJobsViaWorkloadSlices`.[^pkg-features-kube_features.go] History: in v0.20.1 to v0.21, it also depends on `SkipChildJobSuspension` (#16814, pr-16470), and the manager does not start without it.[^CHANGELOG-CHANGELOG-0.21.md] PR #20212 removed this dependency on main. When the ancestor job owns no unfinished Workload, `shouldSuspendChildJob` now looks for an admitted slice of the prebuilt Workload chain. It does not suspend the child job while such a slice exists.[^pr-20212][^pkg-controller-jobframework-reconciler.go] See [multikueue](multikueue.md).
 - **`MultiKueueRemoteSpecSync`** — **Beta, on, new in 0.20**. Forwards manager-side spec edits (RayService `serveConfigV2`) to the worker copy.
 - **`WorkloadLevelWaitForPodsReady`** — **Alpha, off, 0.20**. Per-Workload `kueue.x-k8s.io/wait-for-pods-ready` override (pr-15503). See [wait-for-pods-ready](wait-for-pods-ready.md).
 - **`WaitForPodsReadyUnscheduledTimeout`** — **Alpha, off, 0.20** (KEP-13502): separate timeout for unscheduled Pods.
@@ -400,7 +406,7 @@ Stages verified against `kube_features.go` at kueue@8922c563e (main, v0.21 dev) 
 |---|---|---|
 | `MultiKueueReuseClientConnectionConfigForWorkers` | Beta/on 0.20 (pr-15280, fixes #14973); depends on `MultiKueue` | applies `clientConnection` QPS/Burst to worker-cluster REST clients instead of client-go's 5/10 fallback. Was drafted as `MultiKueueClientConnection` Alpha; review (@kshalot) made it Beta/on for 0.20 and off in 0.18/0.19 cherry-picks — the release-note history shows both stage names, so trust the code ([multikueue](multikueue.md)) |
 | `HighMaxParallelismWithinReconcile` | Beta/on 0.20 (#16336); also shipped in v0.19.7 (#16387) and v0.18.11 (#16388) | max concurrent API updates per reconcile 8 → 32 ([performance-and-scale](performance-and-scale.md)) |
-| `SkipChildJobSuspension` | **Alpha/off 0.20** (#16370, then pr-16436 downgraded it "to have more time to evaluate") | when on, Kueue no longer suspends managed child jobs based on the ancestor Workload's state and leaves that to the ancestor's controller — avoids suspending a running child during MultiKueue workload-slice replacement when the owner lookup briefly finds no unfinished ancestor Workload. Backported to 0.19/0.18 (pr-16460, pr-16461) with the spec rewritten to `0.19` Alpha; shipped in v0.19.8. `MultiKueueRayInTreeAutoscaling` now **depends on it** (v0.20.1, #16814): enabling the Ray gate without it is a startup error ([job-framework-interface](job-framework-interface.md)) |
+| `SkipChildJobSuspension` | **Alpha/off 0.20** (#16370, then pr-16436 downgraded it "to have more time to evaluate") | when on, Kueue no longer suspends managed child jobs based on the ancestor Workload's state and leaves that to the ancestor's controller — avoids suspending a running child during MultiKueue workload-slice replacement when the owner lookup briefly finds no unfinished ancestor Workload. Backported to 0.19/0.18 (pr-16460, pr-16461) with the spec rewritten to `0.19` Alpha; shipped in v0.19.8. History: in v0.20.1 to v0.21, `MultiKueueRayInTreeAutoscaling` **depends on it** (#16814, pr-16470), and enabling the Ray gate without it is a startup error. PR #20212 removed this dependency on main ([job-framework-interface](job-framework-interface.md)) |
 | `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` | Alpha/off 0.20 (#16400) | a replacement slice may get a different ResourceFlavor for a PodSet that had zero Pods in the replaced slice (otherwise the Workload stayed Pending forever) ([elastic-jobs](elastic-jobs.md)) |
 | `KueueDRAIntegrationPrioritizedList` | Alpha/off 0.20 (#14130); **Beta/on in v0.21 (pr-19158; requires `KueueDRAIntegration`, else the manager fails to start)** | charges a DRA `firstAvailable` request once when every alternative asks for the same count on one logical resource; other shapes are refused; MultiKueue unsupported ([dra](dra.md)) |
 | `RayServiceValidateUpgradeStrategy` | Beta/on 0.20 (#16094), **ACTION REQUIRED** | Kueue-managed RayServices using zero-downtime upgrades must enable `ElasticJobsViaWorkloadSlices` and set `kueue.x-k8s.io/elastic-job: "true"`, or set `spec.upgradeStrategy.type: None` ([integration-rayjob](integration-rayjob.md)) |
@@ -458,7 +464,7 @@ Merged PRs only. Versions are the registration version on main unless noted. Def
 | `TASProfileMixed` | Beta/on since 0.15 | pr-18193 (2026-11-03). |
 | `TASHandleOverlappingFlavors` | Beta/on since 0.18 | pr-18193. A locked GA gate cannot depend on a Beta gate, and `TopologyAwareScheduling` is still Beta, so both TAS gates were **removed from `defaultFeatureGateDependencies`**; their code paths stay inactive when TAS is off. |
 
-Not graduated: `PrioritySortingWithinCohort` is Beta/on since 0.6 at the fixed commit.[^pkg-features-kube_features.go] PR #18179 proposes GA. Its review links the GA to #16824, because a user still depends on the gate.[^pr-18179]
+Not graduated: `PrioritySortingWithinCohort` is Beta/on since 0.6 at the fixed commit.[^pkg-features-kube_features.go] PR #18179 proposed GA. Its review linked the GA to #16824, because a user still depends on the gate. The PR was closed without a merge.[^pr-18179]
 
 **Removed:** `ManagedJobsNamespaceSelectorAlwaysRespected` (pr-17989, 2026-10-29). It was GA/locked since v0.19 (pr-13021 removed all `features.Enabled` checks), so two releases later nothing read it. Any `--feature-gates` still naming it will now fail as an unknown gate. `MultiKueueManagerQuotaAutomation` and its CQ condition and the `multikueue_cluster_status` metric were removed in pr-18382 (2026-11-06); the replacement is DQO with a MultiKueue capacity provider (`DynamicQuotaOrchestration` + `DQOMultiKueueCapacityProvider`, a `MultiKueueCapacityProviderConfig`, a CapacityProvider and a DynamicQuotaOrchestrator). `MultiKueueConfig.spec.quotaManagement` is deprecated and ignored (action required).
 
@@ -703,7 +709,7 @@ The `to` field is not always the last version. Five gates have `to: "0.20"`, but
 
 ### Gate dependencies at the fixed commit
 
-`defaultFeatureGateDependencies` lists 39 gates that require other gates. If a required gate is off while the dependent gate is on, the manager does not start.[^pkg-features-kube_features.go] The map leaves out GA TAS gates (`TASProfileMixed`, `TASHandleOverlappingFlavors`), because a locked GA gate cannot depend on the Beta `TopologyAwareScheduling`. Their code stays inactive when TAS is off.
+This table is at kueue@bb9d0e8ab. `defaultFeatureGateDependencies` lists 39 gates that require other gates. If a required gate is off while the dependent gate is on, the manager does not start.[^pkg-features-kube_features.go] The map leaves out GA TAS gates (`TASProfileMixed`, `TASHandleOverlappingFlavors`), because a locked GA gate cannot depend on the Beta `TopologyAwareScheduling`. Their code stays inactive when TAS is off.
 
 | Gate | Requires |
 |---|---|
@@ -724,7 +730,7 @@ The `to` field is not always the last version. Five gates have `to: "0.20"`, but
 | `KueueDRAIntegrationExtendedResource` | `KueueDRAIntegration` |
 | `KueueDRAIntegrationPartitionableDevices` | `KueueDRAIntegration` |
 | `KueueDRAIntegrationPrioritizedList` | `KueueDRAIntegration` |
-| `MultiKueueRayInTreeAutoscaling` | `MultiKueue`, `ElasticJobsViaWorkloadSlices`, `SkipChildJobSuspension` |
+| `MultiKueueRayInTreeAutoscaling` | `MultiKueue`, `ElasticJobsViaWorkloadSlices` (v0.20.1 to v0.21 also `SkipChildJobSuspension`; PR #20212 removed it on main) |
 | `MultiKueueReuseClientConnectionConfigForWorkers` | `MultiKueue` |
 | `SchedulerLibraryDeepIntegration` | `SchedulerLibraryIntegration` |
 | `SchedulerLibraryIntegration` | `TopologyAwareScheduling` |
@@ -778,12 +784,15 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^pr-13719]: [PR #13719](https://github.com/kubernetes-sigs/kueue/pull/13719)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^issue-12927]: [issue #12927](https://github.com/kubernetes-sigs/kueue/issues/12927)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go)
+[^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go` L1056-L1078](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/controller/jobframework/reconciler.go#L1056-L1078)
+[^pr-20212]: [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212)
+[^pr-20963]: [PR #20963](https://github.com/kubernetes-sigs/kueue/pull/20963)
 [^pr-18179]: [PR #18179](https://github.com/kubernetes-sigs/kueue/pull/18179)
 [^pr-16460]: [PR #16460](https://github.com/kubernetes-sigs/kueue/pull/16460)
 [^pr-19806]: [PR #19806](https://github.com/kubernetes-sigs/kueue/pull/19806)
 [^pr-19990]: [PR #19990](https://github.com/kubernetes-sigs/kueue/pull/19990)
-[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go)
+[^cmd-kueue-app-server.go]: [`cmd/kueue/app/server.go` L772-L800](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/cmd/kueue/app/server.go#L772-L800)
 [^pkg-config-validation.go]: [`pkg/config/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/config/validation.go)
 [^pkg-metrics-metrics.go]: [`pkg/metrics/metrics.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/metrics/metrics.go)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
