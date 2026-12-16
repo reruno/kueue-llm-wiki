@@ -108,8 +108,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go
   - id: pkg-controller-core-preemptionconfig_controller.go-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/preemptionconfig_controller.go#L73-L84
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:42:15Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pkg-scheduler-preemption-partial_preemption.go-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/preemption/partial_preemption.go#L156-L257
+  - id: pkg-scheduler-preemption-classical_strategy.go-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/preemption/classical_strategy.go#L91-L100
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:47:00Z" }
+x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
 # Configurable preemptions (PreemptionConfig)
@@ -297,7 +301,7 @@ Now the tracker gives the snapshot the timestamp from `earliestEventAllowingPree
 
 ## Known limitation: `PartialPreemption` consumes limits twice (issue-21079)
 
-With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionLimits` all on, `partialPlan.shrinkPass` walks all candidates of the strategy, also those of `configurableEvaluator.FindCandidates`. A configurable-preemption candidate is never shrunk, so `shrinkPass` puts it back in the snapshot. When `FindCandidates` then goes from the `Always` tier to the next tier, it sees the same candidate again and calls `budget.TryConsume` a second time. This can exhaust a `PreemptionLimit` falsely, and the incoming Workload gets a wrong "preemptions blocked by PreemptionLimit" message and retry time[^issue-21079]. [PR #21080](https://github.com/kubernetes-sigs/kueue/pull/21080) proposes a fix.
+With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionLimits` all on, `partialPlan.shrinkPass` walks all candidates of the strategy, also those of `configurableEvaluator.FindCandidates`. A configurable-preemption candidate is never shrunk, so `shrinkPass` puts it back in the snapshot. When `FindCandidates` then goes from the `Always` tier to the next tier, it sees the same candidate again and calls `budget.TryConsume` a second time. This can exhaust a `PreemptionLimit` falsely, and the incoming Workload gets a wrong "preemptions blocked by PreemptionLimit" message and retry time[^issue-21079]. Issue #21079 is closed, but the code on main does not have a fix. `shrinkablePodSet` still rejects `ConfigurablePreemption` candidates, and `shrinkPass` still walks all candidates of the strategy. The classical strategy still calls `FindCandidates` without a check of `shrinkingPlan`[^pkg-scheduler-preemption-partial_preemption.go-2d1f][^pkg-scheduler-preemption-classical_strategy.go-2d1f]. [PR #21080](https://github.com/kubernetes-sigs/kueue/pull/21080) proposed a fix: skip `FindCandidates` during `shrinkPass`. It did not merge.
 
 ## Related pages
 
@@ -345,3 +349,5 @@ With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionL
 [^pkg-scheduler-preemption-config-evaluator.go-0d9e]: [`pkg/scheduler/preemption/config/evaluator.go#L301-L380`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/preemption/config/evaluator.go#L301-L380)
 [^pkg-scheduler-scheduler.go-0d9e]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go): `mayNeedDelayedInadmissibleNotify` (L369), `setDeferredFitMessage` (L690), `updateAssignmentIfNeeded` (L1102)
 [^pkg-controller-core-preemptionconfig_controller.go-0d9e]: [`pkg/controller/core/preemptionconfig_controller.go#L73-L84`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/preemptionconfig_controller.go#L73-L84)
+[^pkg-scheduler-preemption-partial_preemption.go-2d1f]: [`pkg/scheduler/preemption/partial_preemption.go#L156-L257`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/preemption/partial_preemption.go#L156-L257)
+[^pkg-scheduler-preemption-classical_strategy.go-2d1f]: [`pkg/scheduler/preemption/classical_strategy.go#L91-L100`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/preemption/classical_strategy.go#L91-L100)

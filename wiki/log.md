@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-16
 
+### Audit of configurable-preemptions against kueue@2d1f9f681
+
+Audit of configurable-preemptions against kueue@2d1f9f681: 34 claims checked, 1 fixed.
+
+- [configurable-preemptions](configurable-preemptions.md): issue #21079 limitation. The issue is closed and PR #21080 did not merge. Main still evaluates configurable candidates in `shrinkPass`. The text now says this, with code links at 2d1f9f681.
+
 ### Audit of concurrent-admission against kueue@2d1f9f681
 
 Audit of concurrent-admission against kueue@2d1f9f681: 46 claims checked, 2 fixed.
