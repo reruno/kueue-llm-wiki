@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-16
 
+### Audit of concurrent-admission against kueue@2d1f9f681
+
+Audit of concurrent-admission against kueue@2d1f9f681: 46 claims checked, 2 fixed.
+
+- [concurrent-admission](concurrent-admission.md): issue #21083 limitation. PR #21084 proposed a fix but did not merge. The ClusterQueue watch still ignores create events on main. The text now says this, with a code link at 2d1f9f681.
+- [concurrent-admission](concurrent-admission.md): removed the state of issue #15838 ("still open").
+
 ### Audit of job-framework-interface against kueue@2d1f9f681
 
 Audit of job-framework-interface against kueue@2d1f9f681: 74 claims checked, 4 fixed.

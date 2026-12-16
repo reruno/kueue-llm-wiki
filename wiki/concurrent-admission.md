@@ -80,10 +80,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19114
   - id: pkg-cache-queue-variant_pending_resources.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/variant_pending_resources.go#L34
-  - id: pkg-controller-concurrentadmission-controller.go-watch-a3b8
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L120-L158
   - id: issue-21083
     resource: https://github.com/kubernetes-sigs/kueue/issues/21083
+  - id: pr-21084
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21084
+  - id: pkg-controller-concurrentadmission-controller.go-watch-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/concurrentadmission/controller.go#L123-L158
   - id: pkg-scheduler-scheduler.go-ismigrationallowed
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1828-L1868
   - id: pkg-features-kube_features.go
@@ -100,8 +102,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:25:07Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:45:38Z" }
+x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
 # Concurrent Admission
@@ -279,7 +281,7 @@ Kueue-generated Workload names always end in `-<hash>`, but a user-created (e.g.
 
 Current behaviour of `variantReconciler.syncAdmissionStatus` when a flavor is removed from a ClusterQueue with `concurrentAdmissionPolicy`[^pkg-controller-concurrentadmission-controller.go][^pr-17144]:
 
-- `deleteStaleVariants` deletes the Variant of the removed flavor (behaviour since #12501). If that Variant was the admitted one, no admitted Variant is left, and the parent is evicted with `Evicted` reason `ConcurrentAdmission`, message "No variant is running". This is the case reported in issue-15838 (against v0.20.0-rc.1; the issue is still open, and a reviewer of pr-17144 described the eviction as existing behaviour covered by the integration test "Should evict the parent when the admitted variant's flavor is removed").
+- `deleteStaleVariants` deletes the Variant of the removed flavor (behaviour since #12501). If that Variant was the admitted one, no admitted Variant is left, and the parent is evicted with `Evicted` reason `ConcurrentAdmission`, message "No variant is running". This is the case reported in issue-15838 (against v0.20.0-rc.1; a reviewer of pr-17144 described the eviction as existing behaviour covered by the integration test "Should evict the parent when the admitted variant's flavor is removed").
 - **New branch (pr-17144, fixes the flake issue-16872).** If the scheduler had already admitted **another** Variant (for example `spot`) before the Variant reconciler saw the ClusterQueue update, the controller took the "Parent and Variant admitted" branch, which only syncs `PodsReady`, so the parent stayed admitted on a flavor the ClusterQueue no longer offers. Now, when `admittedVariant != nil`, the parent is admitted, and `hasRemovedAdmissionFlavor(parent, flavorOrder)` finds a `status.admission.podSetAssignments[].flavors` value missing from the ClusterQueue's flavor order, the parent gets `Evicted` reason `ConcurrentAdmission`, message "The admitted flavor is no longer in the ClusterQueue" (V(3) log "Evicted parent because its admitted flavor is no longer in the ClusterQueue"[^pkg-controller-concurrentadmission-controller.go-a3b8]). An existing eviction is preserved while the parent releases quota. The parent can then be re-admitted on a remaining flavor.
 
 Note that this differs from non-ConcurrentAdmission ClusterQueues, where removing a flavor does not evict running Workloads; a maintainer raised this in review. Release note: "ConcurrentAdmission: Fixed a bug where a parent `Workload` could remain admitted on a flavor removed from its `ClusterQueue` when a surviving variant was already admitted..." The fix is in v0.21.0. The backports are in v0.20.3 (pr-17337) and v0.19.10 (pr-17338)[^pr-17144][^pr-17337][^pr-17338][^CHANGELOG-CHANGELOG-0.20.md-a3b8][^CHANGELOG-CHANGELOG-0.19.md-a3b8].
@@ -357,7 +359,7 @@ An admitted Parent whose Variants wait for a migration to a better flavor counts
 
 ## Known limitation: a re-created ClusterQueue does not reconcile old parents (issue-21083)
 
-`spec.concurrentAdmissionPolicy` of a ClusterQueue is immutable. Thus, to turn off Concurrent Admission or to change the flavors across a re-create, you delete the ClusterQueue and make it again. The `variantReconciler` watches ClusterQueues with an `UpdateFunc` handler only, and the `clusterQueueFlavorsChanged` predicate returns `false` for create events[^pkg-controller-concurrentadmission-controller.go-watch-a3b8]. Thus, the create event of the new ClusterQueue does not enqueue the existing parent Workloads. When the new ClusterQueue has no `concurrentAdmissionPolicy`, `cleanupParentAndVariants` does not run. The `concurrent-admission-parent` label and the Variant Workloads stay until another event reconciles the parent[^issue-21083]. [PR #21084](https://github.com/kubernetes-sigs/kueue/pull/21084) proposes a fix.
+`spec.concurrentAdmissionPolicy` of a ClusterQueue is immutable. Thus, to turn off Concurrent Admission or to change the flavors across a re-create, you delete the ClusterQueue and make it again. The `variantReconciler` watches ClusterQueues with an `UpdateFunc` handler only, and the `clusterQueueFlavorsChanged` predicate returns `false` for create events[^pkg-controller-concurrentadmission-controller.go-watch-2d1f]. Thus, the create event of the new ClusterQueue does not enqueue the existing parent Workloads. When the new ClusterQueue has no `concurrentAdmissionPolicy`, `cleanupParentAndVariants` does not run. The `concurrent-admission-parent` label and the Variant Workloads stay until another event reconciles the parent[^issue-21083]. [PR #21084](https://github.com/kubernetes-sigs/kueue/pull/21084) proposed a fix that handles create events.[^pr-21084] The code on main does not have this fix: the predicate still ignores create events[^pkg-controller-concurrentadmission-controller.go-watch-2d1f].
 
 ## Related pages
 
@@ -394,8 +396,9 @@ An admitted Parent whose Variants wait for a migration to a better flavor counts
 [^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)
 [^pr-19114]: [PR #19114](https://github.com/kubernetes-sigs/kueue/pull/19114)
 [^pkg-cache-queue-variant_pending_resources.go]: [`pkg/cache/queue/variant_pending_resources.go#L34`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/variant_pending_resources.go#L34)
-[^pkg-controller-concurrentadmission-controller.go-watch-a3b8]: [`pkg/controller/concurrentadmission/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L120-L158)
 [^issue-21083]: [Issue #21083](https://github.com/kubernetes-sigs/kueue/issues/21083)
+[^pr-21084]: [PR #21084](https://github.com/kubernetes-sigs/kueue/pull/21084)
+[^pkg-controller-concurrentadmission-controller.go-watch-2d1f]: [`pkg/controller/concurrentadmission/controller.go#L123-L158`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/concurrentadmission/controller.go#L123-L158)
 [^pkg-scheduler-scheduler.go-ismigrationallowed]: [`pkg/scheduler/scheduler.go#L1828-L1868`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1828-L1868)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go#L1368-L1371`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/features/kube_features.go#L1368-L1371)
 [^pkg-controller-concurrentadmission-controller.go-a3b8]: [`pkg/controller/concurrentadmission/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/concurrentadmission/controller.go#L282-L323)
