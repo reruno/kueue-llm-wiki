@@ -2,6 +2,16 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-16
+
+### Audit of debugging-guide against kueue@2d1f9f681
+
+Audit of debugging-guide against kueue@2d1f9f681: about 75 claims checked, 3 fixed. Most release rows are history from the changelogs. The audit checked the gate, reason, log, metric and field claims in the code.
+
+- [debugging-guide](debugging-guide.md): the `MultiKueueRayInTreeAutoscaling` row gives the `SkipChildJobSuspension` dependency as v0.20.1 to v0.21 history. On main, PR #20212 removed it (errata report fixed).
+- [debugging-guide](debugging-guide.md): `Failed to admit workload` is the pending message when the scheduler cannot assume the Workload in its cache. A failed admission write logs `Could not admit Workload and assign flavors in apiserver`.
+- [debugging-guide](debugging-guide.md): the pr-17746 log bullet says that `LogLevelForSchedulerMainLoop` exists only on release-0.20 and release-0.19, not on main (lint finding).
+
 ## 2026-12-15
 
 ### Audit of feature-gates against kueue@bb9d0e8ab

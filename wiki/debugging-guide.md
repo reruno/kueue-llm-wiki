@@ -181,8 +181,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17680
   - id: pr-19026
     resource: https://github.com/kubernetes-sigs/kueue/pull/19026
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:30:41Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pr-20212
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20212
+  - id: pkg-features-kube_features.go-L1153
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1153
+  - id: pkg-scheduler-scheduler.go-L1301
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/scheduler.go#L1301
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:38:54Z" }
+x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
 # Debugging Guide
@@ -412,7 +418,7 @@ Log facts worth knowing on v0.20+ (CHANGELOG-0.20.md unless noted):
 - **Node hot swap / evictions**: Workload update events carry an `unhealthyNodes` field listing `status.unhealthyNodes` names (pr-13271, cherry-picked to 0.18/0.17)[^pr-13271].
 - **Fair-sharing preemption at `V(4)`**: one `Evaluating FairSharing strategy` entry per *candidate ClusterQueue* with a `strategyEvaluations` array (`targetWorkload`, `targetNewShare`, `strategyPassed`), instead of one entry per candidate Workload; DRS values are strings (`"+Inf"` included), because a raw `+Inf` float made zap drop the whole array (pr-14348)[^pr-14348]. See [fair-sharing](fair-sharing.md).
 - **Workload controller log keys** (pr-17093; shipped in v0.20.3 (#17332) / v0.19.10 (#17410)): `queue`/`prevQueue` became `localQueue`/`prevLocalQueue` and carry the namespace. **pr-17782** (fixes issue-17761; backports pr-17828 / pr-17826 to release-0.20 / release-0.19, without a release note) then spelled out the update-event keys: `prevLocalQueue`, `prevStatus`, `prevClusterQueue` became `previousLocalQueue`, `previousStatus`, `previousClusterQueue`. So v0.20.3 / v0.19.10 log `prevLocalQueue`, while main and v0.21 log `previousLocalQueue`. Also with pr-17093, QuotaReserved reason changes are logged as `Workload status updated` (`reason`, `message`) at `V(3)` after the write succeeds; routine per-Workload messages moved from V(2) to V(3) or higher. Update log filters that matched the old keys[^pr-17093][^pr-17782][^pkg-controller-core-workload_controller.go].
-- **Scheduler, flavor-assignment and preemption logs (pr-17746; in v0.21.0; backports in v0.20.4 (#17835) and v0.19.11 (#17839); ACTION REQUIRED in the release note).** Only logs change; events and scheduling are unchanged. The levels below are the levels on main. On v0.20.4 and v0.19.11, the scheduler per-Workload messages stay at `V(2)` unless the `LogLevelForSchedulerMainLoop` gate is on[^pr-17746][^pkg-scheduler-scheduler.go][^pkg-scheduler-preemption-preemption.go][^CHANGELOG-CHANGELOG-0.20.md]:
+- **Scheduler, flavor-assignment and preemption logs (pr-17746; in v0.21.0; backports in v0.20.4 (#17835) and v0.19.11 (#17839); ACTION REQUIRED in the release note).** Only logs change; events and scheduling are unchanged. The levels below are the levels on main. On v0.20.4 and v0.19.11, the scheduler per-Workload messages stay at `V(2)` unless the `LogLevelForSchedulerMainLoop` gate is on. This gate exists only on release-0.20 and release-0.19. Main does not register it[^pr-17746][^pkg-scheduler-scheduler.go][^pkg-scheduler-preemption-preemption.go][^CHANGELOG-CHANGELOG-0.20.md]:
   - **V(2) to V(3)**: `Saved Workload admission status`, `Workload assumed in the cache`, `Workload not admitted because it was deleted`, `Re-computing the assignment as preemption targets overlap`, `Re-computing the assignment as it doesn't fit for TAS`, `Workload requires preemption, but there are no candidate workloads allowed for preemption`, `Popped head was not requeued after a failed snapshot`, and the second-pass requeue record. `Saved Workload admission status` was `Workload successfully admitted and assigned flavors` and now has an `admitted` field, because the write may save only a quota reservation while admission checks are still pending.
   - **V(0) to V(3)**: `Workload skipped from admission because it's already accounted in cache, and it does not need second pass`.
   - **V(2) to V(1)**: `Cache event handlers synced, starting the scheduling loop`.
@@ -446,7 +452,7 @@ Key metrics for triage (see [metrics](metrics.md)):
 | Job is not managed by Kueue at all | Missing `kueue.x-k8s.io/queue-name` label AND `manageJobsWithoutQueueName=false` |
 | Workload stuck with no conditions | The workload controller is not running or there's a watch error |
 | Job starts immediately without queuing | Kueue is not managing this namespace (check [manage-jobs-selectively](manage-jobs-selectively.md)) |
-| Workload admitted but job stays suspended | `RunWithPodSetsInfo` error; the job reconciler returns it, so look for `Reconciler error` of the job controller in the manager logs. `Failed to admit workload` is a scheduler message for a failed admission write, not for this error[^pkg-controller-jobframework-reconciler.go-L2188][^pkg-scheduler-scheduler.go-L606] |
+| Workload admitted but job stays suspended | `RunWithPodSetsInfo` error; the job reconciler returns it, so look for `Reconciler error` of the job controller in the manager logs. `Failed to admit workload` is not for this error: it is the pending message when the scheduler cannot assume the Workload in its cache. A failed admission write logs `Could not admit Workload and assign flavors in apiserver`[^pkg-controller-jobframework-reconciler.go-L2188][^pkg-scheduler-scheduler.go-L606][^pkg-scheduler-scheduler.go-L1301] |
 | Re-queue loop (admit → evict → admit) | PodsReady timeout is too short; or failing admission check with `Retry` state |
 
 ---
@@ -584,7 +590,7 @@ Before v0.20.0, a single pending Workload with nil `spec.priority` (typically a 
 | JobSet whose TAS group members are not adjacent: Pods stuck `SchedulingGated` after admission, or carrying another ReplicatedJob's node selectors | admission info was applied by PodSet position; fixed by pr-17052 (matches by name). See [topology-aware-scheduling](topology-aware-scheduling.md) |
 | Job stays suspended with no Workload; it carries a priority-class label | look for the Warning event `WorkloadPriorityClassNotFound` (v0.20.0, pr-13775). Creating the class is picked up only on the next backoff retry (no WorkloadPriorityClass watch). See [workload-priority](workload-priority.md) |
 | Pod-group member stuck `SchedulingGated` with event `PodExceedsRoleRequests` | the Pod requests more than the PodSet its `role-hash` names (`PodIntegrationVerifyRoleRequests`). See [integration-plain-pod](integration-plain-pod.md) |
-| Manager fails at startup with `MultiKueueRayInTreeAutoscaling` enabled | since v0.20.1 the gate depends on `SkipChildJobSuspension`; enable both (pr-16470). See [feature-gates](feature-gates.md) |
+| Manager fails at startup with `MultiKueueRayInTreeAutoscaling` enabled | Release-only (v0.20.1 to v0.21): the gate depends on `SkipChildJobSuspension`, so enable both (pr-16470). On main, PR #20212 removed this dependency. The gate needs only `MultiKueue` and `ElasticJobsViaWorkloadSlices`[^pr-20212][^pkg-features-kube_features.go-L1153]. See [feature-gates](feature-gates.md) |
 | Suspending a RayService creates a second, suspended RayCluster while the old one keeps running | `KubeRayServiceUsingTopLevelSuspend` is off (Alpha/off on release-0.20 from v0.20.1; Beta/on on main), so Kueue writes the template field `spec.rayClusterConfig.suspend`, which KubeRay treats as a zero-downtime upgrade. Turning the gate on needs KubeRay v1.7.0+ for the top-level `spec.suspend` (pr-16870, pr-16882). See [integration-rayjob](integration-rayjob.md) |
 | SparkApplication cannot be stopped; the API rejects `executor.instances: 0` | Kueue wrote back `instances: 0` for an unset field; fixed by #15610, shipped in v0.20.2 (#16968) and v0.19.9 (#16967). See [integration-spark](integration-spark.md) |
 
@@ -667,3 +673,6 @@ Before v0.20.0, a single pending Workload with nil `spec.priority` (typically a 
 [^pkg-scheduler-assignment-was-was_planner.go-L140]: [`pkg/scheduler/assignment/was/was_planner.go#L140`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/assignment/was/was_planner.go#L140)
 [^pr-17680]: [PR #17680](https://github.com/kubernetes-sigs/kueue/pull/17680)
 [^pr-19026]: [PR #19026](https://github.com/kubernetes-sigs/kueue/pull/19026)
+[^pr-20212]: [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212)
+[^pkg-features-kube_features.go-L1153]: [`pkg/features/kube_features.go#L1153`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1153)
+[^pkg-scheduler-scheduler.go-L1301]: [`pkg/scheduler/scheduler.go#L1301`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/scheduler.go#L1301) (`admit` returns the `assumeWorkload` error; the asynchronous write failure logs `errCouldNotAdmitWL` at L1354)
