@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-16
 
+### Audit of job-framework-interface against kueue@2d1f9f681
+
+Audit of job-framework-interface against kueue@2d1f9f681: 74 claims checked, 4 fixed.
+
+- [job-framework-interface](job-framework-interface.md): `MultiKueueRayInTreeAutoscaling` depends on `MultiKueue` and `ElasticJobsViaWorkloadSlices` only. The `SkipChildJobSuspension` dependency (PR #16470) is history, because PR #20212 removed it (errata report fixed).
+- [job-framework-interface](job-framework-interface.md): the child-job suspension race under MultiKueue autoscaling is history. Since PR #20212, `shouldSuspendChildJob` does not suspend the child while an admitted slice of the ancestor's prebuilt slice chain exists.
+- [job-framework-interface](job-framework-interface.md): `JobWithSkip` implementers are Pod and RayJob. `RayService` does not implement it on main.
+- [job-framework-interface](job-framework-interface.md): `finalizeWorkloads` finalizes only the Workloads with a deletion timestamp while the job still exists with a deletion timestamp.
+
 ### Audit of integration-rayjob against kueue@2d1f9f681
 
 Audit of integration-rayjob against kueue@2d1f9f681: 62 claims checked, 2 fixed.

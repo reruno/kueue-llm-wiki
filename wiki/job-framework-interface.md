@@ -112,8 +112,6 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13573
   - id: pr-15851
     resource: https://github.com/kubernetes-sigs/kueue/pull/15851
-  - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
   - id: pr-19088
     resource: https://github.com/kubernetes-sigs/kueue/pull/19088
   - id: pr-19270
@@ -170,8 +168,18 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L1354-L1372
   - id: pkg-controller-jobframework-events.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/events.go#L38-L39
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:46:46Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pr-20212
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20212
+  - id: pkg-features-kube_features.go-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1153
+  - id: pkg-controller-jobframework-reconciler.go-childjob-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobframework/reconciler.go#L1056-L1090
+  - id: pkg-controller-jobframework-reconciler.go-finalize-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobframework/reconciler.go#L909-L946
+  - id: pkg-controller-jobs-rayjob-rayjob_controller.go-skip-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobs/rayjob/rayjob_controller.go#L97
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:43:23Z" }
+x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
 # Job Framework Interface
@@ -218,7 +226,7 @@ The reconciler and the webhooks test the job with a Go type assertion. If the jo
 | `JobWithPartialPreemption` (`interface.go:125`) | `PodsToReclaim(ctx, c, wl, targets)` | `reconcilePartialPreemption` evicts the Pods that this method returns, through the Eviction API. Without it, Kueue evicts no Pods. Gate `PartialPreemption` (Alpha, off, v0.21).[^pr-14590] | Job, RayCluster, RayJob, RayService, SparkApplication |
 | `JobWithCustomStop` (`interface.go:134`) | `Stop(ctx, c, info, reason, msg) (bool, error)` | `stopJob` calls it instead of `Suspend` + `RestorePodSetsInfo`. It must be idempotent and make no API call if the job is already stopped. | Job, TrainJob |
 | `JobWithFinalize` (`interface.go:143`) | `Finalize(ctx, c)` | `finalizeJob` calls it when the job or its Workload finishes, when the job is deleted, and when the deactivation retention deletes the job. | Pod |
-| `JobWithSkip` (`interface.go:149`) | `Skip(ctx) bool` | `ReconcileGenericJob` returns at once if it returns `true`. | Pod, RayJob, RayService |
+| `JobWithSkip` (`interface.go:149`) | `Skip(ctx) bool` | `ReconcileGenericJob` returns at once if it returns `true`. | Pod, RayJob[^pkg-controller-jobs-rayjob-rayjob_controller.go-skip-2d1f] |
 | `JobWithOnHold` (`interface.go:155`) | `IsOnHold() bool` | `reconcileOnHold` releases the quota with reason `OnHold` (see below). | RayJob |
 | `JobWithPriorityClass` (`interface.go:162`) | `PriorityClass() string` | `getCustomPriorityClassFuncFromJob` uses it as the priority class source. | Kubeflow v1 jobs, MPIJob |
 | `JobWithCustomValidation` (`interface.go:169`) | `ValidateOnCreate`, `ValidateOnUpdate` | `BaseWebhook` adds the errors to its own validation. | Kubeflow v1 jobs |
@@ -272,7 +280,7 @@ Since [pr-18520](#reconcilegenericjob-is-split-into-step-helpers-pr-18520), the 
 1. **Error filter** (`reconciler.go:414`). A deferred function drops unretryable errors (`ignoreUnretryableError`) and adds the GVK to the returned error.
 2. **Load the job** (`reconciler.go:420`, `loadJob` at `:534`). A `ComposableJob` loads all its members. Otherwise, the reconciler gets the object. If the object is gone or has a deletion timestamp, `ShouldFinalize` is `true`.
 3. **Skip** (`reconciler.go:425`). If the job implements `JobWithSkip` and `Skip` returns `true`, the reconcile stops.
-4. **Finalize** (`reconciler.go:431`, `finalize` at `:550`). For a deleted or missing job, the reconciler calls `finalizeJob` (`JobWithFinalize`) and `finalizeWorkloads`. `finalizeWorkloads` (`:912`) calls `workload.FinalizeOrphanedWorkload` for each Workload of the job. With gate `FinishOrphanedWorkloads`, that function first marks the Workload `Finished` with reason `OwnerNotFound`. Then it removes the `kueue.x-k8s.io/resource-in-use` finalizer. A pod group with a live Kueue-managed owner only clears its admission. This step runs before the namespace and queue-name checks, so cleanup works for every job.
+4. **Finalize** (`reconciler.go:431`, `finalize` at `:550`). For a deleted or missing job, the reconciler calls `finalizeJob` (`JobWithFinalize`) and `finalizeWorkloads`. `finalizeWorkloads` (`:912`) calls `workload.FinalizeOrphanedWorkload` for each Workload of the job. If the job still exists with a deletion timestamp, it does this only for the Workloads that also have a deletion timestamp. This prevents a deadlock with foreground cascading deletion.[^pkg-controller-jobframework-reconciler.go-finalize-2d1f] With gate `FinishOrphanedWorkloads`, that function first marks the Workload `Finished` with reason `OwnerNotFound`. Then it removes the `kueue.x-k8s.io/resource-in-use` finalizer. A pod group with a live Kueue-managed owner only clears its admission. This step runs before the namespace and queue-name checks, so cleanup works for every job.
 5. **Namespace selector** (`reconciler.go:438`, `reconcileNamespaceSelector` at `:559`). The reconciler reads the Namespace. If the Namespace is not in the cache, it returns the `NotFound` error and controller-runtime requeues ([pr-16982](#a-namespace-missing-from-the-cache-requeues-the-job)). If `managedJobsNamespaceSelector` does not match, the reconcile stops.
 6. **Find the top-level ancestor** (`reconciler.go:442`, `findTopLevelAncestor` at `:581`). A `TopLevelJob` that returns `true` skips this walk. Otherwise, `FindAncestorJobManagedByKueue` (`reconciler.go:1174`) walks the owner references to the highest Kueue-managed ancestor. If the chain is too deep, it records a `JobNestingTooDeep` Warning event.
 7. **Queue-name filter** (`reconciler.go:447`, `shouldIgnoreJobWithoutQueueName` at `:602`). If `manageJobsWithoutQueueName` is off, a job without `kueue.x-k8s.io/queue-name` is ignored, unless an ancestor has one. If the option is on, a job without a queue name is ignored only when its namespace does not match the selector.
@@ -453,11 +461,13 @@ When a reconciler resolves a Workload from a **client-supplied** label or annota
 
 A *non-top-level* job is one whose ancestor is a Kueue-managed job, for example a JobSet's child `batch/v1 Job` or a RayJob's RayCluster. For such a job, `ReconcileGenericJob` calls `reconcileChildJob` after the queue-name check and returns (step 8 above). Unless `SkipChildJobSuspension` is on, `reconcileChildJob` first **suspends the child** if the child is not finished, not suspended, and the latest unfinished ancestor Workload is missing or not admitted (`shouldSuspendChildJob` → `getLatestNotFinishedWorkloadForObject(ancestor)`). With workload slicing, it suspends only when that ancestor Workload is evicted. This dates from early integrations. Every supported parent controller (JobSet, Kubeflow Trainer v2, KubeRay ≥ 1.7) now suspends or deletes its own children, so the code mostly generated extra API traffic[^pr-16370][^pkg-controller-jobframework-reconciler.go].
 
-It is also **racy with elastic Workload slices under MultiKueue** (Ray autoscaling). Suppose a worker scales W0 → W1 → W2. Slice W1 is already finished, while W2 does not yet have an owner reference to the worker-side RayJob. In that window the ancestor lookup returns nil, and the generic reconciler suspends the running child RayCluster, even though W2 is already admitted.
+History: this check was **racy with elastic Workload slices under MultiKueue** (Ray autoscaling). Suppose a worker scales W0 → W1 → W2. Slice W1 is already finished, while W2 does not yet have an owner reference to the worker-side RayJob. In that window the ancestor lookup returned nil, and the generic reconciler suspended the running child RayCluster, even though W2 was already admitted.
 
-- Gate **`SkipChildJobSuspension`**: when enabled, `shouldSuspendChildJob` returns `false` and the child's lifecycle is left to the ancestor's controller. When disabled, the old behaviour applies. #16370 introduced it as Beta and on; #16436 downgraded it to **Alpha, off by default** (versioned 0.20) "to have more time to evaluate". Issue-16457 asked to graduate the gate to Beta. It was closed on 2026-12-02, and the gate stays Alpha: the author wrote that the gate will not graduate because of #19572. At this commit the gate is Alpha, off (`kube_features.go:1564`)[^pr-16436][^issue-16457][^pkg-features-kube_features.go].
+Since [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212), when the ancestor has no unfinished Workload, `shouldSuspendChildJob` calls `admittedSliceOfPrebuiltWorkload(ancestor)`. For a workload-slice ancestor, that function finds the latest admitted, unfinished slice in the slice chain of the ancestor's prebuilt Workload. The ancestor does not have to own the slice. The reconciler suspends the child only if no such slice exists.[^pr-20212][^pkg-controller-jobframework-reconciler.go-childjob-2d1f]
+
+- Gate **`SkipChildJobSuspension`**: when enabled, `shouldSuspendChildJob` returns `false` and the child's lifecycle is left to the ancestor's controller. When disabled, the old behaviour applies. #16370 introduced it as Beta and on; #16436 downgraded it to **Alpha, off by default** (versioned 0.20) "to have more time to evaluate". Issue-16457 asked to graduate the gate to Beta. It was closed on 2026-12-02, and the gate stays Alpha: the author wrote that the gate will not graduate because of #19572. On main, the gate is Alpha, off ([`kube_features.go:1550`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1550-L1551))[^pr-16436][^issue-16457][^pkg-features-kube_features.go-2d1f].
 - Backports: release-0.19 ([PR #16460](https://github.com/kubernetes-sigs/kueue/pull/16460), **v0.19.8**) and release-0.18 ([PR #16461](https://github.com/kubernetes-sigs/kueue/pull/16461)), both Alpha/off, with the gate version adjusted to the branch[^pr-16460][^CHANGELOG-CHANGELOG-0.19.md].
-- **Dependency**: `MultiKueueRayInTreeAutoscaling` now requires `MultiKueue`, `ElasticJobsViaWorkloadSlices` **and `SkipChildJobSuspension`**. Startup validation rejects the combination if the last one is disabled or omitted ([PR #16470](https://github.com/kubernetes-sigs/kueue/pull/16470), v0.20.1 via pr-16814). **Action required** if you enable Ray in-tree autoscaling under MultiKueue[^pr-16470][^pkg-features-kube_features.go].
+- **Dependency**: on main, `MultiKueueRayInTreeAutoscaling` depends on `MultiKueue` and `ElasticJobsViaWorkloadSlices` only[^pkg-features-kube_features.go-2d1f]. History: [PR #16470](https://github.com/kubernetes-sigs/kueue/pull/16470) (v0.20.1 via pr-16814) added `SkipChildJobSuspension` as a third dependency, and startup validation failed without it[^pr-16470]. [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212) (milestone v0.22) removed this dependency, and added the admitted-slice check above[^pr-20212].
 - RayService caveat raised in review: KubeRay < 1.7 relied on Kueue to suspend a RayService's child. With KubeRay ≥ 1.7, suspending a RayService deletes its children[^pr-16370]. See [integration-rayjob: RayService suspend uses the top-level `spec.suspend` (KubeRay ≥ 1.7)](integration-rayjob.md#rayservice-suspend-uses-the-top-level-specsuspend-kuberay--17).
 
 ## Internal labels and annotations are never inherited
@@ -592,7 +602,6 @@ History: before [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914)
 [^pr-15851]: [PR #15851](https://github.com/kubernetes-sigs/kueue/pull/15851)
 [^pr-16370]: [PR #16370](https://github.com/kubernetes-sigs/kueue/pull/16370)
 [^pr-16436]: [PR #16436](https://github.com/kubernetes-sigs/kueue/pull/16436)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
 [^pr-16460]: [PR #16460](https://github.com/kubernetes-sigs/kueue/pull/16460)
 [^pr-16470]: [PR #16470](https://github.com/kubernetes-sigs/kueue/pull/16470)
 [^pr-16773]: [PR #16773](https://github.com/kubernetes-sigs/kueue/pull/16773)
@@ -642,3 +651,8 @@ History: before [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914)
 [^pkg-controller-jobframework-reconciler.go-start-0d9e]: [`pkg/controller/jobframework/reconciler.go#L819-L836`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L819-L836)
 [^pkg-controller-jobframework-reconciler.go-prebuilt-0d9e]: [`pkg/controller/jobframework/reconciler.go#L1354-L1372`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L1354-L1372)
 [^pkg-controller-jobframework-events.go]: [`pkg/controller/jobframework/events.go#L38-L39`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/events.go#L38-L39)
+[^pr-20212]: [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212)
+[^pkg-features-kube_features.go-2d1f]: [`pkg/features/kube_features.go#L1153`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1153)
+[^pkg-controller-jobframework-reconciler.go-childjob-2d1f]: [`pkg/controller/jobframework/reconciler.go#L1056-L1090`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobframework/reconciler.go#L1056-L1090)
+[^pkg-controller-jobframework-reconciler.go-finalize-2d1f]: [`pkg/controller/jobframework/reconciler.go#L909-L946`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobframework/reconciler.go#L909-L946)
+[^pkg-controller-jobs-rayjob-rayjob_controller.go-skip-2d1f]: [`pkg/controller/jobs/rayjob/rayjob_controller.go#L97`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobs/rayjob/rayjob_controller.go#L97)
