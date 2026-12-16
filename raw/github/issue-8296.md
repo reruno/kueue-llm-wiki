@@ -7,9 +7,9 @@ state: open
 author: mimowo
 author_association: MEMBER
 created: 2025-12-17T10:05:10Z
-updated: 2026-09-16T16:08:24Z
+updated: 2026-12-15T17:00:13Z
 closed: null
-labels: ["kind/bug", "priority/important-soon", "kind/cleanup"]
+labels: ["kind/bug", "priority/important-soon", "lifecycle/stale", "kind/cleanup"]
 milestone: null
 assignees: ["NarayanaSabari"]
 participants: ["andreyvelich", "henry3260", "kaisoz", "mimowo", "NarayanaSabari", "tenzen-y"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 20
+comments: 21
 ---
 
 # Issue #8296: TrainJob integration: Job should be unsuspended and updated in a single API request
@@ -199,3 +199,6 @@ Two caveats though:
 
    The start path has no such constraint, so that's where the redundant request
    actually is.
+
+- 2026-12-15T17:00:10Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/8296#issuecomment-7742929195)
+- 2026-12-15T17:00:13Z · @kubernetes-prow labels: added `lifecycle/stale`

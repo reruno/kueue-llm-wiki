@@ -3,12 +3,13 @@ kind: issue
 number: 1896
 title: "Use a released cluster-autoscaler/apis module"
 url: "https://github.com/kubernetes-sigs/kueue/issues/1896"
-state: open
+state: closed
+state_reason: not_planned
 author: "tenzen-y"
 author_association: MEMBER
 created: 2024-03-25T14:53:06Z
-updated: 2026-11-16T07:02:02Z
-closed: null
+updated: 2026-12-16T08:01:32Z
+closed: 2026-12-16T08:01:31Z
 labels: ["kind/cleanup", "lifecycle/rotten"]
 milestone: null
 assignees: ["vladikkuzn"]
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 22
+comments: 24
 ---
 
 # Issue #1896: Use a released cluster-autoscaler/apis module
@@ -129,3 +130,6 @@ Unfortunately not yet, the `apis` are a module but there are no apis specific ta
 - 2026-10-17T06:19:12Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-16T07:01:58Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1896#issuecomment-6909751787)
 - 2026-11-16T07:02:01Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-16T08:01:25Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1896#issuecomment-7763484878)
+- 2026-12-16T08:01:31Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-16T08:01:32Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1896#issuecomment-7763487718)
