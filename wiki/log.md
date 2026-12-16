@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-16
 
+### Audit of release-process against kueue@2d1f9f681
+
+Audit of release-process against kueue@2d1f9f681: 46 claims checked, 2 fixed.
+
+- [release-process](release-process.md): `image-pushing-periodic` pushes only the importer and Ray-mini images. The page also named a debug image.
+- [release-process](release-process.md): `cluster-autoscaler/apis` is still pinned to an unreleased pseudo-version on main. The page called it history. Issue #1896 is now closed as "not planned".
+
 ### Audit of configurable-preemptions against kueue@2d1f9f681
 
 Audit of configurable-preemptions against kueue@2d1f9f681: 34 claims checked, 1 fixed.

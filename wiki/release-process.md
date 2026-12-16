@@ -241,8 +241,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20915
   - id: Makefile-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:08:58Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+  - id: Makefile-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/Makefile
+  - id: go.mod
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/go.mod
+  - id: issue-1896
+    resource: https://github.com/kubernetes-sigs/kueue/issues/1896
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:48:26Z" }
+x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
 # Release process
@@ -357,7 +363,7 @@ flowchart TD
 
 What each build step produces:
 
-- **Staging images.** A pushed tag (or a branch push) starts the image-pushing postsubmit. It runs Cloud Build with `cloudbuild.yaml` on an `E2_HIGHCPU_32` machine, which calls `make image-pushing-postsubmit`[^cloudbuild.yaml]. That target runs `image-push`, `helm-chart-push`, `kueueviz-image-push`, `kueue-populator-image-push` and `kueue-priority-booster-image-push` with `make -j2`, so at most two run at the same time[^Makefile-a3b8]. The images go to `us-central1-docker.pkg.dev/k8s-staging-images/kueue` with two tags: `$(GIT_TAG)` and `$(RELEASE_BRANCH)` (for example `main`)[^Makefile]. `cloudbuild-periodic.yaml` runs `make image-pushing-periodic` for the debug, importer and Ray-mini images.
+- **Staging images.** A pushed tag (or a branch push) starts the image-pushing postsubmit. It runs Cloud Build with `cloudbuild.yaml` on an `E2_HIGHCPU_32` machine, which calls `make image-pushing-postsubmit`[^cloudbuild.yaml]. That target runs `image-push`, `helm-chart-push`, `kueueviz-image-push`, `kueue-populator-image-push` and `kueue-priority-booster-image-push` with `make -j2`, so at most two run at the same time[^Makefile-a3b8]. The images go to `us-central1-docker.pkg.dev/k8s-staging-images/kueue` with two tags: `$(GIT_TAG)` and `$(RELEASE_BRANCH)` (for example `main`)[^Makefile]. `cloudbuild-periodic.yaml` runs `make image-pushing-periodic` for the importer and Ray-mini images only[^Makefile-2d1f].
 - **Helm charts.** `hack/helm-chart-package.sh` packages the `kueue`, `kueue-populator` and `kueue-priority-booster` charts and pushes them to `<staging registry>/charts` as OCI artifacts. If `GIT_TAG` matches `^v[0-9]+(\.[0-9]+){1,2}$` (a final release, not `-rc` or `-devel`), the script writes `registry.k8s.io/kueue` into the chart values, because the promotion copies those images there[^hack-helm-chart-package.sh].
 - **Release artifacts.** `make release-artifacts` runs `artifacts` with `ARTIFACTS=release-artifacts`. `verify-git-tag` first rejects a `GIT_TAG` that does not match `^vX.Y.Z(-rc.N|-devel)?(-<n>-g<sha>)?(-dirty)?$`. Thus it also accepts `git describe` output such as `vX.Y.Z-<n>-g<sha>` and a `-dirty` suffix[^Makefile-a3b8]. The target then writes the packaged charts, `manifests.yaml` (`config/default`), `manifests-dev.yaml`, `manifests-alpha-enabled.yaml`, `prometheus.yaml`, `visibility-apf.yaml`, `kueueviz.yaml`, `kueueviz-single-host.yaml`, `network-policies.yaml`, `kueue-populator.yaml`, `kueue-priority-booster.yaml`, `workload-map.yaml`, `alpha-crds.yaml`, and the `kubectl-kueue` binaries for `CLI_PLATFORMS`[^Makefile]. See [deployment](deployment.md) for what each overlay contains.
 - **Security data.** `/create-draft-release` also runs the `generate-openvex` and `generate-sbom` actions. The `sbom.yaml` and `openvex.yaml` workflows run the same actions by hand (`workflow_dispatch` with a `tag` input). `make update-security-insights` writes the release, commit and SBOM URL into `SECURITY-INSIGHTS.yaml`.
@@ -412,7 +418,7 @@ Kueue supports a rolling window of Kubernetes minor versions (typically the curr
 
 ## Dependency management
 
-Kueue depends on `cluster-autoscaler/apis` for the ProvisioningRequest types; historically these were sometimes pinned to unreleased commits ([issue #1194](https://github.com/kubernetes-sigs/kueue/issues/1194), [issue #1896](https://github.com/kubernetes-sigs/kueue/issues/1896) — use a released cluster-autoscaler/apis module). Similar for KubeRay ([issue #1634](https://github.com/kubernetes-sigs/kueue/issues/1634)).
+Kueue depends on `cluster-autoscaler/apis` for the ProvisioningRequest types ([issue #1194](https://github.com/kubernetes-sigs/kueue/issues/1194)). On main, `go.mod` still pins this module to an unreleased commit (the pseudo-version `v0.0.0-20260811123120-5e07dd519b9e`)[^go.mod]. [Issue #1896](https://github.com/kubernetes-sigs/kueue/issues/1896) asked for a released module. It was closed as "not planned" on 2026-12-16 after it became rotten[^issue-1896]. Similar for KubeRay ([issue #1634](https://github.com/kubernetes-sigs/kueue/issues/1634)).
 
 ## v0.18.6 and v0.19.2 (paired patch releases, 2026-08)
 
@@ -577,3 +583,6 @@ A manual cherry-pick is also required whenever the bot's automated pick fails on
 [^pr-20916]: [PR #20916](https://github.com/kubernetes-sigs/kueue/pull/20916)
 [^pr-20915]: [PR #20915](https://github.com/kubernetes-sigs/kueue/pull/20915)
 [^Makefile-a3b8]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L298-L300) (`image-pushing-postsubmit`; `verify-git-tag` at [L410-L414](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L410-L414))
+[^Makefile-2d1f]: [`Makefile` `image-pushing-periodic`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/Makefile#L294-L296)
+[^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/go.mod#L35)
+[^issue-1896]: [issue #1896](https://github.com/kubernetes-sigs/kueue/issues/1896)
