@@ -153,8 +153,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/tas/tas_validation.go#L502
   - id: pkg-controller-jobs-rayjob-rayjob_controller.go-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/rayjob/rayjob_controller.go#L63
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:04:38Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pr-21198
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21198
+  - id: pr-20212
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20212
+  - id: pkg-controller-jobs-rayservice-rayservice_controller.go-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobs/rayservice/rayservice_controller.go#L90-L95
+  - id: pkg-features-kube_features.go-2d1f
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1153
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:41:17Z" }
+x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
 # Integration: RayJob and RayCluster
@@ -227,7 +235,9 @@ In `SidecarMode`, KubeRay adds the submitter as a container of the head Pod, not
 
 With KubeRay v1.6.2 or later, a deleted RayService stays with a `deletionTimestamp` under the KubeRay finalizer. With GCS fault tolerance, KubeRay then runs the Redis cleanup Job, a Kueue-managed child of the RayService. Before [PR #12778](https://github.com/kubernetes-sigs/kueue/pull/12778), the generic reconciler finalized the RayService Workload at once (`OwnerNotFound`). `shouldSuspendChildJob` then found no unfinished ancestor Workload and suspended the cleanup Job forever[^pr-12778].
 
-`RayService` implements `JobWithSkip`. `Skip` returns true when the gate `DeferRayServiceFinalizationForRedisCleanup` is on, the RayService has a `deletionTimestamp`, and GCS fault tolerance is on. While it is true, the reconciler does nothing, so the Workload stays admitted and the cleanup Job runs in its quota[^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8]. The gate is Beta and on in 0.19, and **Deprecated and off since 0.20** (a code comment says "remove in 0.22"). With the default off, this workaround does not run. The code names [issue #12820](https://github.com/kubernetes-sigs/kueue/issues/12820) (a generic owner-deletion check in `FinishOrphanedWorkloads`) as the planned replacement[^pkg-features-kube_features.go-a3b8][^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8].
+History: PR #12778 made `RayService` implement `JobWithSkip`. `Skip` returned true when the gate `DeferRayServiceFinalizationForRedisCleanup` was on, the RayService had a `deletionTimestamp`, and GCS fault tolerance was on. While it was true, the reconciler did nothing, so the Workload stayed admitted and the cleanup Job ran in its quota[^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8]. The gate was Beta and on in 0.19, and Deprecated and off in 0.20 and 0.21. A code comment named [issue #12820](https://github.com/kubernetes-sigs/kueue/issues/12820) (a generic owner-deletion check in `FinishOrphanedWorkloads`) as the planned replacement[^pkg-features-kube_features.go-a3b8][^pkg-controller-jobs-rayservice-rayservice_controller.go-a3b8].
+
+[PR #21198](https://github.com/kubernetes-sigs/kueue/pull/21198) removed the gate and the `Skip` method. On main, `RayService` does not implement `JobWithSkip`, and this workaround does not exist[^pkg-controller-jobs-rayservice-rayservice_controller.go-2d1f][^pr-21198].
 
 ## Redis cleanup Job accounting (GCS fault tolerance, v0.19)
 
@@ -268,7 +278,7 @@ v1.7.0 is the first KubeRay release shipping the top-level `RayService.Spec.Susp
 
 ## Elastic RayCluster specifics
 
-- **MultiKueue + in-tree autoscaling is rejected at admission** ([PR #14061](https://github.com/kubernetes-sigs/kueue/pull/14061), [PR #13244](https://github.com/kubernetes-sigs/kueue/pull/13244)). The reason was a mismatch in autoscaler-sidecar accounting between manager and worker, which finished the Workload right after admission. Opt-in through `MultiKueueRayInTreeAutoscaling`, which now also requires `SkipChildJobSuspension`. See [multikueue: Elastic RayCluster with in-tree autoscaling](multikueue.md#elastic-raycluster-with-in-tree-autoscaling) and [elastic-jobs: MultiKueue rejects an autoscaling elastic RayCluster](elastic-jobs.md#multikueue-rejects-an-autoscaling-elastic-raycluster).
+- **MultiKueue + in-tree autoscaling is rejected at admission** ([PR #14061](https://github.com/kubernetes-sigs/kueue/pull/14061), [PR #13244](https://github.com/kubernetes-sigs/kueue/pull/13244)). The reason was a mismatch in autoscaler-sidecar accounting between manager and worker, which finished the Workload right after admission. Opt-in through `MultiKueueRayInTreeAutoscaling` (Alpha, off). On main, the gate depends on `MultiKueue` and `ElasticJobsViaWorkloadSlices` only[^pkg-features-kube_features.go-2d1f]. History: [PR #16470](https://github.com/kubernetes-sigs/kueue/pull/16470) added a dependency on `SkipChildJobSuspension`. [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212) removed it[^pr-20212]. See [multikueue: Elastic RayCluster with in-tree autoscaling](multikueue.md#elastic-raycluster-with-in-tree-autoscaling) and [elastic-jobs: MultiKueue rejects an autoscaling elastic RayCluster](elastic-jobs.md#multikueue-rejects-an-autoscaling-elastic-raycluster).
 - **Non-elastic autoscaling error message** ([PR #13996](https://github.com/kubernetes-sigs/kueue/pull/13996)) now names the fix: enable `ElasticJobsViaWorkloadSlices` and set `kueue.x-k8s.io/elastic-job: "true"`. The text is built from the constants[^pr-13996].
 - **Partial scale-up (Alpha)** — with `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` on and the `kueue.x-k8s.io/elastic-job-scale-up-strategy: partial` annotation set, `BuildPodSets` sets the `MinCount` of each worker PodSet to `effectiveWorkerCount` of the group. It does not need `minReplicas`. No effect with the gate off[^pkg-controller-jobs-raycluster-common.go-0d9e]. History: [PR #14909](https://github.com/kubernetes-sigs/kueue/pull/14909) added the feature with `MinCount` set from `minReplicas`. Later PRs changed it (see [Elastic partial scale-up and MultiKueue autoscaling](#elastic-partial-scale-up-and-multikueue-autoscaling)).
 
@@ -476,3 +486,7 @@ With `ElasticJobsViaWorkloadSlices`, only the RayCluster webhook both adds `kueu
 [^pkg-features-kube_features.go-0d9e]: [`pkg/features/kube_features.go#L1582-L1585`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1582-L1585)
 [^pkg-controller-jobframework-tas-tas_validation.go-0d9e]: [`pkg/controller/jobframework/tas/tas_validation.go#L502`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/tas/tas_validation.go#L502)
 [^pkg-controller-jobs-rayjob-rayjob_controller.go-0d9e]: [`pkg/controller/jobs/rayjob/rayjob_controller.go#L63`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/rayjob/rayjob_controller.go#L63)
+[^pr-21198]: [PR #21198](https://github.com/kubernetes-sigs/kueue/pull/21198)
+[^pr-20212]: [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212)
+[^pkg-controller-jobs-rayservice-rayservice_controller.go-2d1f]: [`pkg/controller/jobs/rayservice/rayservice_controller.go#L90-L95`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobs/rayservice/rayservice_controller.go#L90-L95)
+[^pkg-features-kube_features.go-2d1f]: [`pkg/features/kube_features.go#L1153`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1153)

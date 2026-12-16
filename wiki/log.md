@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-16
 
+### Audit of integration-rayjob against kueue@2d1f9f681
+
+Audit of integration-rayjob against kueue@2d1f9f681: 62 claims checked, 2 fixed.
+
+- [integration-rayjob](integration-rayjob.md): the `DeferRayServiceFinalizationForRedisCleanup` section is now history. PR #21198 removed the gate and `RayService.Skip`, so `RayService` does not implement `JobWithSkip` on main.
+- [integration-rayjob](integration-rayjob.md): `MultiKueueRayInTreeAutoscaling` depends on `MultiKueue` and `ElasticJobsViaWorkloadSlices` only. The `SkipChildJobSuspension` dependency (PR #16470) is history, because PR #20212 removed it (errata report fixed).
+
 ### Audit of debugging-guide against kueue@2d1f9f681
 
 Audit of debugging-guide against kueue@2d1f9f681: about 75 claims checked, 3 fixed. Most release rows are history from the changelogs. The audit checked the gate, reason, log, metric and field claims in the code.
