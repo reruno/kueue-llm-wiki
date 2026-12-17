@@ -100,3 +100,5 @@ A few small suggestions to keep the reviews easy:
 - Add a `tsc --noEmit` check to the frontend CI script when you set up TypeScript, since `vite build` does not check types.
 - Migrate files from JS to TS in small PRs (for example `types/` + `utils/` + hooks first, then pages/components) using `allowJs` during the transition.
 - Keep WebSocket payload types explicit per endpoint so TypeScript actually catches field mismatches like #16276.
+
+- 2026-12-16T15:31:16Z · @unaimeds referenced in PR [#21284](https://github.com/kubernetes-sigs/kueue/pull/21284)

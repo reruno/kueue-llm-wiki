@@ -3,12 +3,13 @@ kind: issue
 number: 1602
 title: "Support Kubeflow Pipelines"
 url: "https://github.com/kubernetes-sigs/kueue/issues/1602"
-state: open
+state: closed
+state_reason: not_planned
 author: "tenzen-y"
 author_association: MEMBER
 created: 2024-01-17T17:45:17Z
-updated: 2026-11-16T20:07:58Z
-closed: null
+updated: 2026-12-16T20:10:34Z
+closed: 2026-12-16T20:10:33Z
 labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: []
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 8
-comments: 23
+comments: 25
 ---
 
 # Issue #1602: Support Kubeflow Pipelines
@@ -127,3 +128,6 @@ This would be cool.
 - 2026-10-17T19:29:15Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-16T20:07:54Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/1602#issuecomment-6927821219)
 - 2026-11-16T20:07:57Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-16T20:10:25Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/1602#issuecomment-7784202861)
+- 2026-12-16T20:10:33Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-16T20:10:34Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/1602#issuecomment-7784207269)

@@ -99,3 +99,4 @@ I understand the desire to improve UX, but maybe better idea is to do https://gi
 - 2026-03-19T08:44:23Z · @k8s-ci-robot labels: added `lifecycle/stale`
 - 2026-04-18T09:13:53Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8156#issuecomment-4273308860)
 - 2026-04-18T09:13:55Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-16T17:02:10Z · @payjain referenced in issue [#7716](https://github.com/kubernetes-sigs/kueue/issues/7716)

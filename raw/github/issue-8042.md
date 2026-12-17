@@ -7,19 +7,19 @@ state: open
 author: "hdp617"
 author_association: CONTRIBUTOR
 created: 2025-12-02T21:39:24Z
-updated: 2026-11-19T14:40:02Z
+updated: 2026-12-16T17:23:49Z
 closed: null
 labels: ["kind/feature", "priority/important-soon", "lifecycle/rotten", "area/multikueue"]
 milestone: null
 assignees: []
-participants: ["corentone", "hdp617", "kannon92", "mimowo", "qiujian16", "tenzen-y"]
-mentioned: ["corentone", "kannon92", "knee-berts", "mimowo", "zhang-xuebin"]
+participants: ["corentone", "hdp617", "kannon92", "mimowo", "payjain", "qiujian16", "tenzen-y"]
+mentioned: ["corentone", "hdp617", "kannon92", "knee-berts", "mimowo", "qiujian16", "tenzen-y", "zhang-xuebin"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 17
+comments: 18
 ---
 
 # Issue #8042: MultiKueue via ClusterProfile: Standardize credentials plugins distribution
@@ -161,3 +161,24 @@ https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/4639-oci-vo
 - 2026-10-20T13:50:19Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-19T14:39:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8042#issuecomment-7012329843)
 - 2026-11-19T14:40:01Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+
+### 2026-12-16T17:02:11Z · @payjain commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/8042#issuecomment-7778940735)
+
+Here's a summary of where this stands, to check what is left before I propose a PR.
+
+**What the discussion settled on (Dec 2025)**
+- Kueue shouldn't compile or maintain plugins; it should use images built elsewhere (@mimowo). @tenzen-y first suggested shipping plugins for the major clouds, then agreed it would be better if cluster-inventory-api managed them.
+- cluster-inventory-api won't manage vendor plugins. Each provider publishes its own plugin image (@corentone, @qiujian16).
+- Plugins are mounted at run time, either with an init container or with an image volume. The `noexec` concern about image volumes was dropped in KEP-4639 (@tenzen-y).
+
+**What exists today (at db45dea75)**
+- The setup guide documents three ways to provide a plugin: an init container, an image volume on Kubernetes 1.35+, and a custom manager image ([setup_multikueue.md#L311-L394](https://github.com/kubernetes-sigs/kueue/blob/db45dea75cf111cdbadedb98326109bf0ad32d28/site/content/en/docs/tasks/manage/setup_multikueue.md#L311-L394)).
+- The Helm chart has no way to add volumes, volume mounts or init containers to the controller manager. Its `volumes` and `volumeMounts` are fixed in the template ([manager.yaml#L95-L111](https://github.com/kubernetes-sigs/kueue/blob/db45dea75cf111cdbadedb98326109bf0ad32d28/charts/kueue/templates/manager/manager.yaml#L95-L111), [manager.yaml#L136](https://github.com/kubernetes-sigs/kueue/blob/db45dea75cf111cdbadedb98326109bf0ad32d28/charts/kueue/templates/manager/manager.yaml#L136)), so Helm users can't follow the guide without post-rendering or patching the Deployment. I checked this with `helm template` (Helm v4.1.1) at that commit: passing `extraVolumes`, `volumes`, `initContainers` or `extraVolumeMounts` values leaves the manager Deployment unchanged.
+
+**Proposal:** add optional `controllerManager.manager.extraVolumeMounts`, `controllerManager.extraVolumes` and `controllerManager.initContainers` values, all empty by default so the rendered chart is unchanged. Include Helm unit tests and a Helm example in the setup guide.
+
+**Questions**
+- Would that close this issue? Or do you still want a design doc here, for example a recommended plugin image layout and mount path that providers should follow?
+- Should the chart instead have a dedicated value for ClusterProfile plugins, such as a list of plugin images that the chart turns into image volumes?
+
+cc @hdp617

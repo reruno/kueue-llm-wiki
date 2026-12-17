@@ -61,3 +61,4 @@ https://github.com/kubernetes-sigs/kueue/pull/9615 - shown here as an e2e test
 - 2026-03-02T07:31:47Z · @j-skiba referenced in PR [#9615](https://github.com/kubernetes-sigs/kueue/pull/9615)
 - 2026-03-13T11:13:00Z · @olekzabl referenced in PR [#9710](https://github.com/kubernetes-sigs/kueue/pull/9710)
 - 2026-03-18T10:16:38Z · @k8s-ci-robot closed this (completed)
+- 2026-12-17T00:40:13Z · @vincent0426 referenced in PR [#21312](https://github.com/kubernetes-sigs/kueue/pull/21312)

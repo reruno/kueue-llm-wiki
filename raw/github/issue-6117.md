@@ -7,19 +7,19 @@ state: open
 author: gbenhaim
 author_association: NONE
 created: 2025-07-21T13:04:39Z
-updated: 2026-12-11T16:22:08Z
+updated: 2026-12-16T19:18:39Z
 closed: null
 labels: ["kind/feature", "priority/important-longterm", "area/multikueue"]
 milestone: null
 assignees: []
-participants: ["gbenhaim", "khrm", "mimowo", "ravisantoshgudimetla", "wongma7"]
-mentioned: ["tenzen-y"]
+participants: ["gbenhaim", "khrm", "mimowo", "payjain", "ravisantoshgudimetla", "wongma7"]
+mentioned: ["gbenhaim", "ivnovakov", "mbobrovskyi", "mimowo", "ravisantoshgudimetla", "reruno", "tenzen-y", "wongma7"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 18
+comments: 22
 ---
 
 # Issue #6117: Make MultiKueue Admission Check Controller Reusable by External Frameworks
@@ -190,3 +190,34 @@ I would suggest extending this KEP https://github.com/kubernetes-sigs/kueue/pull
 
 - 2026-12-11T16:22:08Z · @kubernetes-prow labels: removed `lifecycle/rotten`
 - 2026-12-11T17:10:25Z · @mimowo referenced in issue [#20918](https://github.com/kubernetes-sigs/kueue/issues/20918)
+
+### 2026-12-16T17:42:09Z · @payjain commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6117#issuecomment-7780094360)
+
+Following up on @mimowo's direction in this thread. In July 2025: keep one MultiKueue admission check and let an external controller create and sync the job. In October 2025: do it as a KEP update with a `controllerType: External` mode. Here is where that stands on main (`279a7f443`):
+
+- The design is written down but deferred. KEP-2349 has it as Alternative 5, "Configurable Controller Type for External Frameworks", deferred "to simplify the initial implementation" and to be "revisited in the future if there is a strong demand" ([README.md#L215-L256](https://github.com/kubernetes-sigs/kueue/blob/279a7f4432725e79cf711692652b93c6dfaccc11/keps/2349-multikueue-external-custom-job-support/README.md#L215-L256)). Re-evaluating it is listed under Beta ([#L162-L168](https://github.com/kubernetes-sigs/kueue/blob/279a7f4432725e79cf711692652b93c6dfaccc11/keps/2349-multikueue-external-custom-job-support/README.md#L162-L168)), and Beta graduated on 2025-11-11 without revisiting it; the Beta PR #7669 doesn't discuss it ([#L180](https://github.com/kubernetes-sigs/kueue/blob/279a7f4432725e79cf711692652b93c6dfaccc11/keps/2349-multikueue-external-custom-job-support/README.md#L180)).
+- `MultiKueueExternalFramework` still has only `Name` ([configuration_types.go#L441-L446](https://github.com/kubernetes-sigs/kueue/blob/279a7f4432725e79cf711692652b93c6dfaccc11/apis/config/v1beta2/configuration_types.go#L441-L446)).
+- The generic adapter always creates the job on the worker and copies `status` back through the status subresource ([adapter.go#L83-L150](https://github.com/kubernetes-sigs/kueue/blob/279a7f4432725e79cf711692652b93c6dfaccc11/pkg/controller/admissionchecks/multikueue/externalframeworks/adapter.go#L83-L150)). It also requires `.spec.managedBy` ([#L206-L213](https://github.com/kubernetes-sigs/kueue/blob/279a7f4432725e79cf711692652b93c6dfaccc11/pkg/controller/admissionchecks/multikueue/externalframeworks/adapter.go#L206-L213)). A CRD without that field is reported as not managed, which the existing unit test asserts ([adapter_test.go#L81-L90](https://github.com/kubernetes-sigs/kueue/blob/279a7f4432725e79cf711692652b93c6dfaccc11/pkg/controller/admissionchecks/multikueue/externalframeworks/adapter_test.go#L81-L90); `go test ./pkg/controller/admissionchecks/multikueue/externalframeworks/` passes on main). That is the case @wongma7 described for a CRD without `spec.managedBy` or a status subresource.
+- I found no open or closed PR for this KEP update.
+
+Besides the original request from @gbenhaim, @ravisantoshgudimetla wrote "Forked kueue and modified the admission controller" (Aug 2025), and @wongma7 wrote they are "maintaining a fork of kueue with my own MultiKueueAdapter implementation" (Oct 2025), both because of this gap. That looks like the "strong demand" the KEP asked for.
+
+@ravisantoshgudimetla @wongma7, are either of you planning to write the KEP-2349 update? If not, I'd like to draft it. It would move Alternative 5 into the proposal and cover user stories from this thread.
+
+One question for @mimowo and @tenzen-y: should the update also cover @wongma7's second point, deciding "managed by Kueue" without a `spec.managedBy` field? Or should it stay limited to `controllerType: External`?
+
+### 2026-12-16T18:26:37Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6117#issuecomment-7781329590)
+
+cc @reruno @ivnovakov @mbobrovskyi
+
+### 2026-12-16T18:29:22Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6117#issuecomment-7781403636)
+
+> One question for @mimowo and @tenzen-y: should the update also cover @wongma7's second point, deciding "managed by Kueue" without a spec.managedBy field? Or should it stay limited to controllerType: External?
+
+I would prefer to use the ` controllerType: External` as the main solution. This is where we settled eventually after brainstorming multiple ideas. If nothing has changes I think this is the right approach. Hope it can cover @wongma7 case too, because this is the most flexible design AFAIk (from those considered so far).
+
+- 2026-12-16T19:17:37Z · @payjain referenced in PR [#21304](https://github.com/kubernetes-sigs/kueue/pull/21304)
+
+### 2026-12-16T19:17:52Z · @payjain commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6117#issuecomment-7782739184)
+
+Thanks @mimowo. I've drafted the KEP-2349 update with `controllerType: External` as the main solution, written so it also covers @wongma7's case (no `spec.managedBy`, no status subresource): #21304. Three open questions are listed in the PR description.

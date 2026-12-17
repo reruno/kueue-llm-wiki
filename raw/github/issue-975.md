@@ -7,19 +7,19 @@ state: open
 author: "ahg-g"
 author_association: MEMBER
 created: 2023-07-11T17:25:03Z
-updated: 2026-12-04T17:19:20Z
+updated: 2026-12-16T18:54:48Z
 closed: null
 labels: ["kind/feature"]
 milestone: null
 assignees: ["zhengchenyu"]
 participants: ["ahg-g", "gu-san", "kerthcet", "mimowo", "mukund-wayve", "reruno", "sohankunkerkar", "tenzen-y", "yaroslava-serdiuk", "zhengchenyu"]
-mentioned: ["ahg-g", "amy", "mimowo", "reruno", "sohankunkerkar", "sweinberg-netflix", "tenzen-y", "zhengchenyu"]
+mentioned: ["ahg-g", "amy", "dkaluza", "mimowo", "nilsachy", "pradeep39", "reruno", "sohankunkerkar", "sweinberg-netflix", "tenzen-y", "zhengchenyu"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: [14589, 14590, 18851, 19426, 19519]
 reactions: 14
-comments: 40
+comments: 42
 ---
 
 # Issue #975: ☂️ Partial preemption of workloads
@@ -324,3 +324,140 @@ diff: https://github.com/kubernetes-sigs/kueue/compare/main...reruno:kueue:issue
 I think my prototype roughly matches (a) approach that @zhengchenyu proposed here https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7365713902
 
 cc @mimowo @zhengchenyu @sweinberg-netflix
+
+### 2026-12-16T18:49:56Z · @mimowo commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7781974523)
+
+Folks, the more I think about the "buckets / bands" idea for partial preemption the more I like to use the new ConfigurablePreemptions idea of `passess` rather than hard-coding the behavior. I think it could be really powerful; see https://github.com/kubernetes-sigs/kueue/pull/20701.
+
+I suppose it will not cover all cases day one, but I think we could define rules corresponding to buckets, and then just define passes within the buckets. Here, the passes have one of the options:
+- `ShrinkOnly` - shrink only - needed for the next phases of the Deployment requirements: https://github.com/kubernetes-sigs/kueue/pull/20211#issuecomment-7782031215
+- `ShrinkThenEvict` - shrink then evict - current default when "partial preemption" is enabled -  and the main building block
+- `EvictOnly` - only whole evict - current default when "partial preemption" is disabled
+
+Initial idea:
+
+```yaml
+spec:
+  rules:
+    - name: local
+      role: Standard
+      candidateSelectors:
+        - scope: WithinClusterQueue
+          priority:
+            mode: Boosted
+            comparison: LessThan
+
+    - name: reclaim
+      role: Standard
+      candidateSelectors:
+        - scope: WithinCohortTree
+          excludeScope: WithinClusterQueue
+      whileBorrowing:
+        priority:
+          mode: Boosted
+          comparison: LessThan
+          maxValue: 300
+
+  passes:
+    - name: borrowing
+      ruleNames: [local, reclaim]
+      preemptorBorrowing: Allowed
+      disruptionPolicy: ShrinkThenEvict
+
+    - name: non-borrowing
+      ruleNames: [local, reclaim]
+      preemptorBorrowing: Forbidden
+      disruptionPolicy: ShrinkThenEvict
+```
+Now use case "prefer shrinking before full eviction" gets simple:
+
+```yaml
+passes:
+  - name: shrink-borrowing
+    ruleNames: [local, reclaim]
+    preemptorBorrowing: Allowed
+    disruptionPolicy: ShrinkOnly
+
+  - name: shrink-reclaim
+    ruleNames: [local, reclaim]
+    preemptorBorrowing: Forbidden
+    disruptionPolicy: ShrinkOnly
+
+  - name: borrowing
+    ruleNames: [local, reclaim]
+    preemptorBorrowing: Allowed
+    disruptionPolicy: ShrinkThenEvict
+
+  - name: non-borrowing
+    ruleNames: [local, reclaim]
+    preemptorBorrowing: Forbidden
+    disruptionPolicy: ShrinkThenEvict
+```
+Another use case: shrink equal priority peers, evict lower priority:
+
+```yaml
+spec:
+  rules:
+    - name: local
+      role: Standard
+      candidateSelectors:
+        - scope: WithinClusterQueue
+          priority:
+            mode: Boosted
+            comparison: LessThan
+
+    - name: peers
+      role: Additional
+      activationPolicy:
+        trigger: InsufficientQuota
+      candidateSelectors:
+        - scope: WithinClusterQueue
+          priority:
+            mode: Boosted
+            comparison: LessThanOrEqual
+
+  passes:
+    - name: share-capacity
+      ruleNames: [local, peers]
+      disruptionPolicy: ShrinkOnly
+
+    - name: lower-priority-fallback
+      ruleNames: [local]
+      disruptionPolicy: ShrinkThenEvict
+```
+Or FairSharing with protection from whole evictions:
+
+```yaml
+spec:
+  rules:
+    - name: local
+      role: Standard
+      candidateSelectors:
+        - scope: WithinClusterQueue
+          priority:
+            mode: Boosted
+            comparison: LessThan
+
+    - name: reclaim
+      role: Standard
+      candidateSelectors:
+        - scope: WithinCohortTree
+          excludeScope: WithinClusterQueue
+
+  passes:
+    - name: fair-shrink
+      ruleNames: [local, reclaim]
+      disruptionPolicy: ShrinkOnly
+```
+
+cc @zhengchenyu @sweinberg-netflix @Pradeep39 @dkaluza @reruno @Nilsachy 
+
+So, if this is not top priority, I would suggest to let @dkaluza and @Nilsachy finalize the "passes" idea in 0.22, then "partial preemption" could extend it for 0.23, wdyt? 
+
+We could already start working in parallel, but for now the foundations are my focus. I think if we do the foundations right it will be easy to reuse here - in the mvp only `disruptionPolicy` is the new extension needed here. Please flag use cases which cannot be covered by the "passes" idea, at least in the naked form.
+
+### 2026-12-16T18:50:11Z · @mimowo commented · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-7781981158)
+
+cc @sohankunkerkar
+
+- 2026-12-16T18:57:13Z · @mimowo referenced in PR [#20701](https://github.com/kubernetes-sigs/kueue/pull/20701)

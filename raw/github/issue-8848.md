@@ -3,12 +3,13 @@ kind: issue
 number: 8848
 title: "Add support for OTLP metrics export"
 url: "https://github.com/kubernetes-sigs/kueue/issues/8848"
-state: open
+state: closed
+state_reason: not_planned
 author: "kimminw00"
 author_association: CONTRIBUTOR
 created: 2026-01-28T07:04:25Z
-updated: 2026-11-16T13:04:00Z
-closed: null
+updated: 2026-12-16T13:04:38Z
+closed: 2026-12-16T13:04:36Z
 labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: ["yashnib"]
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 3
-comments: 17
+comments: 19
 ---
 
 # Issue #8848: Add support for OTLP metrics export
@@ -196,3 +197,6 @@ We could also make the exporter configurable, so users can choose either the [Pr
 - 2026-11-16T13:03:55Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8848#issuecomment-6917196325)
 - 2026-11-16T13:03:59Z · @kubernetes-prow labels: removed `lifecycle/stale`
 - 2026-11-16T13:04:00Z · @kubernetes-prow labels: added `lifecycle/rotten`
+- 2026-12-16T13:04:27Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/8848#issuecomment-7771596818)
+- 2026-12-16T13:04:36Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-16T13:04:38Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/8848#issuecomment-7771602401)
