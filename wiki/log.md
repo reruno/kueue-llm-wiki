@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-17
 
+### Audit of topology-aware-scheduling against kueue@4deb3fef7
+
+Audit of topology-aware-scheduling against kueue@4deb3fef7: 48 claims checked, 1 fixed.
+
+- [topology-aware-scheduling](topology-aware-scheduling.md): PR #21157 merged and closed issue #21120. A PodSet group with more than two PodSets now fails TAS placement with a reason (`findGroupAssignments`). It does not panic the scheduler. The panic text is now history.
+
 ### Audit of fair-sharing against kueue@4deb3fef7
 
 Audit of fair-sharing against kueue@4deb3fef7: 62 claims checked, 4 fixed.

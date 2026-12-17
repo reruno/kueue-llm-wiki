@@ -487,6 +487,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/util/waitforpodsready/waitforpodsready.go
   - id: issue-21120
     resource: https://github.com/kubernetes-sigs/kueue/issues/21120
+  - id: pr-21157
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21157
+  - id: pkg-cache-scheduler-tas_flavor_snapshot.go-groupsize
+    resource: https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/cache/scheduler/tas_flavor_snapshot.go#L1031-L1045
   - id: pkg-cache-scheduler-tas_flavor_snapshot.go-findleader
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1370
   - id: pkg-controller-jobframework-tas-tas_validation.go-grouping
@@ -549,8 +553,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:21:20Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-17T09:44:59Z" }
+x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
 ---
 
 # Topology-Aware Scheduling (TAS)
@@ -1195,11 +1199,15 @@ With `ElasticJobsViaWorkloadSlicesWithTAS` (Alpha, off), the topology ungater tr
 
 If one sliced PodSet cannot be trimmed, the other PodSets still shrink. Kueue patches `status.admission` only when an assignment changes[^pkg-controller-tas-topology_ungater.go-shrink-a3b8]. Backport: PR #20976 (release-0.21)[^pr-20976].
 
-## Known limitation: a PodSet group with more than two PodSets panics the scheduler (issue-21120)
+## A PodSet group with more than two PodSets fails placement (pr-21157, fixes issue-21120)
 
-A `podSetGroupName` group is a leader and workers, so it must have two PodSets. `findLeaderAndWorkers` reads only `trs[0]` and `trs[1]`.[^pkg-cache-scheduler-tas_flavor_snapshot.go-findleader] When a Workload has three or more PodSets with the same group name on a flavor with `topologyName`, the assignment of the third PodSet is nil. `assignPodSetGroup` then calls `addAssumedUsageForCycle` for each member, and `ComputeUsagePerDomain(nil)` panics. The `kueue-controller-manager` process exits.[^issue-21120]
+A `podSetGroupName` group is a leader and workers, so it must have two PodSets. `findLeaderAndWorkers` reads only `trs[0]` and `trs[1]`.[^pkg-cache-scheduler-tas_flavor_snapshot.go-findleader]
 
-`ValidatePodSetGroupingTopology` rejects groups that do not have exactly two PodSets.[^pkg-controller-jobframework-tas-tas_validation.go-grouping] The issue reports that only the JobSet, MPIJob, LeaderWorkerSet, DisaggregatedSet and Ray webhooks call it. The Pod, TrainJob, Kubeflow job and AppWrapper paths, the Workload webhook and the CRD do not check the group size. Thus a user who can create Pods in a managed namespace can make the scheduler panic with a Pod group of 3 Pods with different requests and the same `kueue.x-k8s.io/podset-group-name` and `kueue.x-k8s.io/podset-required-topology` annotations. TAS is Beta and on by default.[^issue-21120]
+History: before [PR #21157](https://github.com/kubernetes-sigs/kueue/pull/21157), a Workload with three or more PodSets with the same group name on a flavor with `topologyName` panicked the scheduler. The assignment of the third PodSet was nil. `assignPodSetGroup` then called `addAssumedUsageForCycle` for each member, and `ComputeUsagePerDomain(nil)` panicked. The `kueue-controller-manager` process exited.[^issue-21120]
+
+Now `findGroupAssignments` checks the group size before all placement paths (node replacement, elastic and normal placement). If the group has more than two PodSets, each PodSet of the group gets the failure reason `PodSet group has <n> PodSets, exceeding the TAS limit of 2`. Kueue does not place the group on that flavor.[^pkg-cache-scheduler-tas_flavor_snapshot.go-groupsize][^pr-21157]
+
+`ValidatePodSetGroupingTopology` rejects groups that do not have exactly two PodSets.[^pkg-controller-jobframework-tas-tas_validation.go-grouping] The issue reports that only the JobSet, MPIJob, LeaderWorkerSet, DisaggregatedSet and Ray webhooks call it. The Pod, TrainJob, Kubeflow job and AppWrapper paths, the Workload webhook and the CRD do not check the group size. PR #21157 adds no webhook check. Thus such a Workload is accepted and stays pending with the placement failure.[^issue-21120][^pr-21157]
 
 ## Related pages
 
@@ -1364,6 +1372,8 @@ A `podSetGroupName` group is a leader and workers, so it must have two PodSets. 
 [^pkg-cache-scheduler-tas_flavor_snapshot.go-68f4]: [`pkg/cache/scheduler/tas_flavor_snapshot.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/cache/scheduler/tas_flavor_snapshot.go#L2445-L2684)
 [^issue-21120]: [Issue #21120](https://github.com/kubernetes-sigs/kueue/issues/21120)
 [^pkg-cache-scheduler-tas_flavor_snapshot.go-findleader]: [`pkg/cache/scheduler/tas_flavor_snapshot.go#L1370`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_flavor_snapshot.go#L1370)
+[^pkg-cache-scheduler-tas_flavor_snapshot.go-groupsize]: [`pkg/cache/scheduler/tas_flavor_snapshot.go#L1031-L1045`](https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/cache/scheduler/tas_flavor_snapshot.go#L1031-L1045)
+[^pr-21157]: [PR #21157](https://github.com/kubernetes-sigs/kueue/pull/21157)
 [^pkg-controller-jobframework-tas-tas_validation.go-grouping]: [`pkg/controller/jobframework/tas/tas_validation.go#L260`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/tas/tas_validation.go#L260)
 [^pr-15575]: [PR #15575](https://github.com/kubernetes-sigs/kueue/pull/15575)
 [^issue-14304]: [Issue #14304](https://github.com/kubernetes-sigs/kueue/issues/14304)
