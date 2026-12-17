@@ -115,12 +115,20 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13729
   - id: pkg-scheduler-refill.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L65
-  - id: pkg-scheduler-scheduler.go-refill-a3b8
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L630-L650
-  - id: pkg-cache-queue-cluster_queue.go-requeue-a3b8
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L552-L570
+  - id: pkg-scheduler-scheduler.go-refill-4dee
+    resource: https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/scheduler/scheduler.go#L638-L654
+  - id: pkg-cache-queue-cluster_queue.go-requeue-4dee
+    resource: https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/cache/queue/cluster_queue.go#L572-L586
   - id: issue-19933
     resource: https://github.com/kubernetes-sigs/kueue/issues/19933
+  - id: pr-19934
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19934
+  - id: issue-10872
+    resource: https://github.com/kubernetes-sigs/kueue/issues/10872
+  - id: pkg-cache-scheduler-fair_sharing.go-zwb-4dee
+    resource: https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/cache/scheduler/fair_sharing.go#L97-L100
+  - id: pkg-scheduler-preemption-preemption.go-accepts-4dee
+    resource: https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/scheduler/preemption/preemption.go#L685-L732
   - id: pr-18598
     resource: https://github.com/kubernetes-sigs/kueue/pull/18598
   - id: pkg-scheduler-preemption-fairsharing-least_common_ancestor.go-0d9e
@@ -135,8 +143,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md#L377-L404
   - id: CHANGELOG-CHANGELOG-0.19.md-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L256-L282
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:45:00Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-17T09:42:17Z" }
+x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
 ---
 
 # Fair sharing
@@ -232,7 +240,7 @@ For each target ClusterQueue, `ComputeShares` gives share(P) and share(T). `Comp
 - The **cohort weight** governs how the parent cohort's headroom is split among its **child cohorts**.
 - The **CQ weight** governs how a leaf cohort's headroom is split among its **child ClusterQueues**.
 
-Reading the comparison goes top-down. At each Cohort, the tournament compares the DRS of each child after the simulated admission of the child's nominee, and the lowest DRS wins (see [Admission order: the tournament](#admission-order-the-tournament)). If you set a weight on a ClusterQueue but leave the Cohort weight unset, the Cohort has weight 1. Then sibling Cohorts compete with equal weights, whatever the weights of their ClusterQueues are. To get the expected behaviour in a multi-level tree, set the weights at each level that you care about ([issue #10872](https://github.com/kubernetes-sigs/kueue/issues/10872) tracks the documentation gap).
+Reading the comparison goes top-down. At each Cohort, the tournament compares the DRS of each child after the simulated admission of the child's nominee, and the lowest DRS wins (see [Admission order: the tournament](#admission-order-the-tournament)). If you set a weight on a ClusterQueue but leave the Cohort weight unset, the Cohort has weight 1. Then sibling Cohorts compete with equal weights, whatever the weights of their ClusterQueues are. To get the expected behaviour in a multi-level tree, set the weights at each level that you care about. [Issue #10872](https://github.com/kubernetes-sigs/kueue/issues/10872) asked about this difference. The triage bot closed it as not planned[^issue-10872].
 
 ## `FairSharingPrioritizeNonBorrowing`
 
@@ -273,7 +281,7 @@ A preemptor share that is `+Inf` is ranked above **every** finite-share target b
 
 The zero-vs-zero case (target also `+Inf`) is **not** skipped: `CompareDRS` falls back to the raw ratio there and preemption can still succeed.
 
-Follow-up [PR #14765](https://github.com/kubernetes-sigs/kueue/pull/14765) (fixes [issue #14675](https://github.com/kubernetes-sigs/kueue/issues/14675)) replaced the ad-hoc `math.IsInf(PreciseWeightedShare(...))` test with the cache's own predicate, exported as `ZeroWeightBorrows()`. `PreciseWeightedShare` returns `+Inf` exactly when `isWeightZero() && !IsZero()`, which is what `zeroWeightBorrows` already checked.
+Follow-up [PR #14765](https://github.com/kubernetes-sigs/kueue/pull/14765) (fixes [issue #14675](https://github.com/kubernetes-sigs/kueue/issues/14675)) replaced the ad-hoc `math.IsInf(PreciseWeightedShare(...))` test with the cache's own predicate, exported as `ZeroWeightBorrows()`. At that time, `PreciseWeightedShare` returned `+Inf` exactly when `isWeightZero() && !IsZero()`, which is what `zeroWeightBorrows` checked. Since pr-16488, `ZeroWeightBorrows()` is `isWeightZero() && IsBorrowing()`, and `PreciseWeightedShare` returns `+Inf` when it is true[^pkg-cache-scheduler-fair_sharing.go-zwb-4dee].
 
 ## Re-evaluating candidates after preempting from the preemptor's own CQ
 
@@ -289,7 +297,7 @@ Under the `FairSharingReevaluatePreemptionCandidates` gate, the first strategy i
 
 Counter-example from the PR analysis: Cohort of 100 CPU, `QP` and `QT` both with nominal 0 and weight 1, default strategies `[LessThanOrEqualToFinalShare, LessThanInitialShare]`. `QP` runs `P_small` (30 CPU) and receives `P_hero` (60 CPU), so its share with `P_hero` is 0.90; `QT` runs `T_hero` (70 CPU, share 0.70). `QP` cannot preempt `T_hero` at 0.90, so it evicts `P_small` (share drops to 0.60), now `0.60 < 0.70` passes and `T_hero` is chosen; fill-back then restores `P_small`, leaving `QP` at 0.90 against an empty `QT`, and `T_hero` preempts `P_hero` on the next cycle[^pr-16343].
 
-**The fix ("fast path").** `fairPreemptionStrategy` now attaches a `verify` callback to its `PreemptionStrategy` (`withVerify`). In `Preemptor.getTargets`, after a candidate set fits and `fillBackWorkloads` has run, `verifyFairSharingTargets` re-simulates the incoming Workload's usage and checks **every surviving cross-CQ target** against the **final** state: preemptor share = `AlmostLCA(preemptor, target)` DRS, `TargetNewShare` = target-side AlmostLCA DRS with the target removed, `TargetOldShare` = same with the target's usage temporarily added back. At least one configured strategy must still pass for each target. If any target fails, the whole target set is discarded (V(6) log "Discarding preemption targets: strategy verification failed" with the shares, serialized via `PreciseWeightedShareSerialized`) and no preemption is issued this attempt. At commit 272f3f3 that log line is at V(5), and the check runs in `PreemptionStrategy.accepts`, called from `searchTargets`[^pkg-scheduler-preemption-fair_strategy.go][^pkg-scheduler-preemption-preemption.go].
+**The fix ("fast path").** `fairPreemptionStrategy` now attaches a `verify` callback to its `PreemptionStrategy` (`withVerify`). In `PreemptionStrategy.searchTargets`, after a candidate set fits and `fillBackWorkloads` has run, `PreemptionStrategy.accepts` calls `verifyFairSharingTargets`. It re-simulates the incoming Workload's usage and checks **every surviving cross-CQ target** against the **final** state: preemptor share = `AlmostLCA(preemptor, target)` DRS, `TargetNewShare` = target-side AlmostLCA DRS with the target removed, `TargetOldShare` = same with the target's usage temporarily added back. At least one configured strategy must still pass for each target. If any target fails, the whole target set is discarded (V(5) log "Discarding preemption targets: strategy verification failed" with the shares, serialized via `PreciseWeightedShareSerialized`), and this strategy issues no preemption in this attempt[^pkg-scheduler-preemption-preemption.go-accepts-4dee][^pkg-scheduler-preemption-fair_strategy.go].
 
 Targets that are **not** re-verified: reason `InClusterQueue`, reason `ConfigurablePreemption` ([configurable-preemptions](configurable-preemptions.md)), and `InCohortReclamation` when `FairSharingPreemptWithinNominal` gives the preemptor a nominal claim against **that target** (since pr-13307: `AlmostLCA(preemptor, target)`, with the incoming Workload simulated, does not borrow **any** flavor-resource the Workload requests; pr-17034 had checked the preemptor CQ itself; see the two sections below)[^pkg-scheduler-preemption-fair_strategy.go][^pr-13307].
 
@@ -401,7 +409,7 @@ Behaviour in the code:[^pkg-scheduler-refill.go]
 
 The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in its benchmark.[^pr-13729] The steps inside the cycle are in [scheduler-internals](scheduler-internals.md). Under Concurrent Admission, refill stops after it admits a Variant (see [concurrent-admission](concurrent-admission.md)).
 
-**Known limitation: a deferred refill drops the preemptor record (issue-19933).** `deferRefilledEntry` requeues a refilled entry that is not `Fit` with the reason `FailedAfterNomination`[^pkg-scheduler-scheduler.go-refill-a3b8]. `requeueIfNotPresent` clears the preemptor record of the ClusterQueue for each reason except `PendingPreemption` and `PendingMigration`[^pkg-cache-queue-cluster_queue.go-requeue-a3b8]. Thus, in a StrictFIFO ClusterQueue, this sequence occurs: a preemptor waits for its victims, a higher-priority Workload becomes the head and is admitted, and refill then pops the preemptor and defers it. In the next cycle it is no longer the preemptor, so it loses the `PrioritizePreemptorWorkloads` priority, and another ClusterQueue can take the capacity that its evictions freed. With refill off, the preemptor keeps the record[^issue-19933]. [PR #19934](https://github.com/kubernetes-sigs/kueue/pull/19934) proposes a dedicated requeue reason.
+**A deferred refill keeps the preemptor record (issue-19933, PR #19934).** `deferRefilledEntry` requeues a refilled entry that is not `Fit` with the reason `DeferredMidCycle`[^pkg-scheduler-scheduler.go-refill-4dee]. `requeueIfNotPresent` keeps the preemptor record of the ClusterQueue for this reason, because a mid-cycle deferral does not evaluate the Workload. For each other reason except `PendingPreemption` and `PendingMigration`, it clears the record[^pkg-cache-queue-cluster_queue.go-requeue-4dee]. History: before PR #19934, the deferral used `FailedAfterNomination`, which cleared the record. Thus, in a StrictFIFO ClusterQueue, refill could pop a waiting preemptor behind a higher-priority head and defer it. In the next cycle, the Workload lost the `PrioritizePreemptorWorkloads` priority, and another ClusterQueue could take the capacity that its evictions freed[^issue-19933][^pr-19934]. The PR description names the new reason `RefillDeferred`. The code on main uses `RequeueReasonDeferredMidCycle` (`"DeferredMidCycle"`).
 
 ## Related pages
 
@@ -457,9 +465,13 @@ The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in 
 [^pkg-scheduler-preemption-fairsharing-ordering.go]: [`pkg/scheduler/preemption/fairsharing/ordering.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go)
 [^pr-13729]: [PR #13729](https://github.com/kubernetes-sigs/kueue/pull/13729)
 [^pkg-scheduler-refill.go]: [`pkg/scheduler/refill.go#L65`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L65)
-[^pkg-scheduler-scheduler.go-refill-a3b8]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L630-L650)
-[^pkg-cache-queue-cluster_queue.go-requeue-a3b8]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L552-L570)
+[^pkg-scheduler-scheduler.go-refill-4dee]: [`pkg/scheduler/scheduler.go#L638-L654`](https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/scheduler/scheduler.go#L638-L654)
+[^pkg-cache-queue-cluster_queue.go-requeue-4dee]: [`pkg/cache/queue/cluster_queue.go#L572-L586`](https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/cache/queue/cluster_queue.go#L572-L586)
 [^issue-19933]: [Issue #19933](https://github.com/kubernetes-sigs/kueue/issues/19933)
+[^pr-19934]: [PR #19934](https://github.com/kubernetes-sigs/kueue/pull/19934)
+[^issue-10872]: [Issue #10872](https://github.com/kubernetes-sigs/kueue/issues/10872)
+[^pkg-cache-scheduler-fair_sharing.go-zwb-4dee]: [`pkg/cache/scheduler/fair_sharing.go#L97-L100`](https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/cache/scheduler/fair_sharing.go#L97-L100)
+[^pkg-scheduler-preemption-preemption.go-accepts-4dee]: [`pkg/scheduler/preemption/preemption.go#L685-L732`](https://github.com/kubernetes-sigs/kueue/blob/4deb3fef7556dfb456cbc998e941903886c64cdc/pkg/scheduler/preemption/preemption.go#L685-L732)
 [^pr-18598]: [PR #18598](https://github.com/kubernetes-sigs/kueue/pull/18598)
 [^pkg-scheduler-preemption-fairsharing-least_common_ancestor.go-0d9e]: [`pkg/scheduler/preemption/fairsharing/least_common_ancestor.go#L56-L69`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go#L56-L69)
 [^pkg-scheduler-preemption-fairsharing-target.go-0d9e]: [`pkg/scheduler/preemption/fairsharing/target.go#L56-L59`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/preemption/fairsharing/target.go#L56-L59)

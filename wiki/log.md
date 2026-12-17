@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-17
 
+### Audit of fair-sharing against kueue@4deb3fef7
+
+Audit of fair-sharing against kueue@4deb3fef7: 62 claims checked, 4 fixed.
+
+- [fair-sharing](fair-sharing.md): PR #19934 merged. The refill section now says that a deferred refill uses the reason `DeferredMidCycle` and keeps the preemptor record. The old limitation is history.
+- [fair-sharing](fair-sharing.md): issue #10872 does not track a documentation gap. The bot closed it as not planned.
+- [fair-sharing](fair-sharing.md): `ZeroWeightBorrows()` now checks `IsBorrowing()`, not `!IsZero()`. The PR #14765 text is now history.
+- [fair-sharing](fair-sharing.md): the final-target check runs in `PreemptionStrategy.accepts` from `searchTargets`, and its log is at V(5), not V(6) in `Preemptor.getTargets`.
+
 ### Audit of importer against kueue@4deb3fef7
 
 Audit of importer against kueue@4deb3fef7: 38 claims checked, 6 fixed.
