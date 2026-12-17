@@ -2,6 +2,19 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-17
+
+### Audit of importer against kueue@4deb3fef7
+
+Audit of importer against kueue@4deb3fef7: 38 claims checked, 6 fixed.
+
+- [importer](importer.md): PR #21265 removed `cmd/importer` from Kueue and moved it to `kubernetes-sigs/kueue-addons`. A new "Status on main" section says this and marks the rest of the page as history.
+- [importer](importer.md): the description and the index entry now say that the importer moved to kueue-addons.
+- [importer](importer.md): the flag table, the `run-in-cluster/` manifests and the "plain Pods only" caveat now use the past tense.
+- [importer](importer.md): `LocalQueueForPod` is no longer "the only production caller on main". The text now says "before the removal".
+- [importer](importer.md): each footnote to removed importer code now says "removed by PR #21265".
+- [importer](importer.md): new source `pr-21265`.
+
 ## 2026-12-16
 
 ### Audit of release-process against kueue@2d1f9f681

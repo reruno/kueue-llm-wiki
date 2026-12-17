@@ -81,7 +81,7 @@ license: Apache-2.0
 * [Metrics](metrics.md) - Prometheus metrics surface; Cohort subtree gauges written under the cache read lock; custom metric labels, execution-time histograms, gauge-staleness fixes (relabeled terminating ClusterQueues), **[Alpha]** `MetricsAccessControl` for loopback scraping; TAS second-pass admission-check wait time.
 * [Dashboard (KueueViz)](dashboard.md) - KueueViz web UI; per-user SubjectAccessReview authz on WebSockets, auth-mode validation, shutdown behaviour. Implicit Cohorts shown; `Upgrade: websocket` auth-bypass fix.
 * [Webhooks](webhooks.md) - Validating and mutating admission webhooks.
-* [Importer](importer.md) - The `kueue-importer` tool for onboarding existing workloads; in-cluster `pods/finalizers` RBAC and conflict revalidation; per-namespace `End pods list` logging; `errPodReplaced`.
+* [Importer](importer.md) - The importer was a one-time CLI that created admitted Workloads for existing plain Pods; PR #21265 moved it from Kueue to kueue-addons.
 * [LocalQueue Defaulting](local-queue-defaulting.md) - **[Stable]** Auto-assign a default LocalQueue to jobs that lack a queue-name label.
 * [Managing Jobs Selectively](manage-jobs-selectively.md) - **[Stable]** `manageJobsWithoutQueueName` + `managedJobsNamespaceSelector` for per-namespace control.
 * [Workload Garbage Collection](workload-garbage-collection.md) - **[Stable]** Auto-delete finished or deactivated Workload objects after a retention period.

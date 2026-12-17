@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Importer
-description: "The importer (`cmd/importer`) is a one-time CLI that creates admitted Workloads for plain Pods that ran before Kueue was installed, so that Kueue counts their quota."
+description: "The importer was a one-time CLI that created admitted Workloads for existing plain Pods; PR #21265 moved it from Kueue to kueue-addons."
 tags: [operator-tooling]
 sources:
   - id: kueue-github
@@ -31,6 +31,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20639
   - id: pr-20640
     resource: https://github.com/kubernetes-sigs/kueue/pull/20640
+  - id: pr-21265
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21265
   - id: cmd-importer-README.md-L7
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/README.md#L7
   - id: cmd-importer-main.go-L75
@@ -53,11 +55,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/cache/cache.go#L163
   - id: cmd-importer-pod-check.go-L218
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/check.go#L218
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:59:15Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-17T09:40:39Z" }
+x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
 ---
 
 # Importer
+
+## Status on main
+
+The importer is no longer in the Kueue repository. PR #21265 removed `cmd/importer`, its tests and the `importer-*` Make targets. The importer moved to the `kubernetes-sigs/kueue-addons` repository as `tools/importer`.[^pr-21265] The PR description says that the image path in the staging registry stays the same. This wiki does not check that repository.
+
+The rest of this page is history. It describes the importer code in Kueue before its removal by PR #21265. The code links use fixed commits from before that removal.
 
 ## Why it exists
 
@@ -84,7 +92,7 @@ The importer writes `status.admission` and the `Admitted` condition itself. The 
 
 ## Command-line flags
 
-`cmd/importer/main.go` defines one command, `import`, with these flags[^cmd-importer-main.go-L75]:
+Before its removal, the `main.go` file of the importer defined one command, `import`, with these flags[^cmd-importer-main.go-L75]:
 
 | Flag | Default | Meaning |
 |---|---|---|
@@ -111,13 +119,13 @@ Import and Check share `checkPodWorkload`, so the two commands cannot disagree o
 
 ## Running in the cluster
 
-`cmd/importer/run-in-cluster/` has kustomize manifests. They run the importer as one Pod named `kueue-importer` in the `kueue-importer` namespace, with the `kueue-importer` ServiceAccount and ClusterRole (`deps.yaml`). A `configMapGenerator` makes the `importer-config` ConfigMap from `mapping.yaml`, the rules file[^cmd-importer-run-in-cluster-importer.yaml].
+Before its removal, the `run-in-cluster/` folder of the importer had kustomize manifests. They ran the importer as one Pod named `kueue-importer` in the `kueue-importer` namespace, with the `kueue-importer` ServiceAccount and ClusterRole (`deps.yaml`). A `configMapGenerator` makes the `importer-config` ConfigMap from `mapping.yaml`, the rules file[^cmd-importer-run-in-cluster-importer.yaml].
 
 ## Caveats
 
 - **Priority inference.** A Pod's `priorityClassName` is resolved to its PriorityClass (which must exist); otherwise priority is 0. WorkloadPriorityClass is not read.
 - **Missing LocalQueue.** The check fails for a Pod whose target LocalQueue does not exist, or whose LocalQueue points to a missing ClusterQueue. Create the LocalQueues and ClusterQueues first.
-- **Integration coverage.** The importer handles plain Pods only (`cmd/importer/pod`).
+- **Integration coverage.** The importer handled plain Pods only (the `pod` package of the removed importer).
 
 ## Mapping rules can match on resource requests
 
@@ -136,7 +144,7 @@ The importer selects Pods by `--namespace` and by queue-mapping rules. Rules mat
 - Rules are evaluated in order, so exclusion uses the existing `skip: true`. Filtered-out Pods count in the `skipped` counter of the check and import summaries.
 - Requests are totalled with `resources.NewRequestsFromPodSpec` (init and sidecar containers, pod-level resources and overhead included).
 - Only available through `--queuemapping-file`, not the simple `--queuelabel`/`--queuemapping` pair. To match any-of several resources use one rule per resource.
-- `Rules.QueueFor` now takes the `*corev1.Pod` so requests are computed once per Pod. On main, `cache.ImportCache.LocalQueueForPod` is the only production caller[^cmd-importer-cache-cache.go-L163].
+- `Rules.QueueFor` now takes the `*corev1.Pod` so requests are computed once per Pod. Before the removal of the importer, `cache.ImportCache.LocalQueueForPod` was the only production caller[^cmd-importer-cache-cache.go-L163].
 
 ## Other fixes
 
@@ -170,8 +178,8 @@ A Pod can be deleted and created again with the same name between the listing an
 - [integrations](integrations.md) — the types the importer knows how to wrap.
 - [experimental-tools](experimental-tools.md) — other tools outside the main binary.
 
-[^cmd-importer-README.md]: [`cmd/importer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/README.md)
-[^cmd-importer-pod-import.go]: [`cmd/importer/pod/import.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/pod/import.go)
+[^cmd-importer-README.md]: [`cmd/importer/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/README.md), removed by PR #21265
+[^cmd-importer-pod-import.go]: [`cmd/importer/pod/import.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/cmd/importer/pod/import.go), removed by PR #21265
 [^pr-15573]: [PR #15573](https://github.com/kubernetes-sigs/kueue/pull/15573)
 [^pr-15596]: [PR #15596](https://github.com/kubernetes-sigs/kueue/pull/15596)
 [^pr-15597]: [PR #15597](https://github.com/kubernetes-sigs/kueue/pull/15597)
@@ -182,14 +190,15 @@ A Pod can be deleted and created again with the same name between the listing an
 [^pr-20614]: [PR #20614](https://github.com/kubernetes-sigs/kueue/pull/20614)
 [^pr-20639]: [PR #20639](https://github.com/kubernetes-sigs/kueue/pull/20639)
 [^pr-20640]: [PR #20640](https://github.com/kubernetes-sigs/kueue/pull/20640)
-[^cmd-importer-README.md-L7]: [`cmd/importer/README.md#L7`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/README.md#L7)
-[^cmd-importer-main.go-L75]: [`cmd/importer/main.go#L75`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L75)
-[^cmd-importer-main.go-L204]: [`cmd/importer/main.go#L204`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L204)
-[^cmd-importer-cache-cache.go-L59]: [`cmd/importer/cache/cache.go#L59`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/cache/cache.go#L59)
-[^cmd-importer-pod-check.go-L55]: [`cmd/importer/pod/check.go#L55`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/check.go#L55)
-[^cmd-importer-pod-import.go-L50]: [`cmd/importer/pod/import.go#L50`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L50)
-[^cmd-importer-pod-import.go-L207]: [`cmd/importer/pod/import.go#L207`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L207)
-[^cmd-importer-run-in-cluster-importer.yaml]: [`cmd/importer/run-in-cluster/importer.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/run-in-cluster/importer.yaml)
-[^cmd-importer-pod-import.go-L77]: [`cmd/importer/pod/import.go#L77`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/import.go#L77)
-[^cmd-importer-cache-cache.go-L163]: [`cmd/importer/cache/cache.go#L163`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/cache/cache.go#L163)
-[^cmd-importer-pod-check.go-L218]: [`cmd/importer/pod/check.go#L218`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/check.go#L218)
+[^pr-21265]: [PR #21265](https://github.com/kubernetes-sigs/kueue/pull/21265)
+[^cmd-importer-README.md-L7]: [`cmd/importer/README.md#L7`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/README.md#L7), removed by PR #21265
+[^cmd-importer-main.go-L75]: [`cmd/importer/main.go#L75`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L75), removed by PR #21265
+[^cmd-importer-main.go-L204]: [`cmd/importer/main.go#L204`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/main.go#L204), removed by PR #21265
+[^cmd-importer-cache-cache.go-L59]: [`cmd/importer/cache/cache.go#L59`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/cache/cache.go#L59), removed by PR #21265
+[^cmd-importer-pod-check.go-L55]: [`cmd/importer/pod/check.go#L55`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/check.go#L55), removed by PR #21265
+[^cmd-importer-pod-import.go-L50]: [`cmd/importer/pod/import.go#L50`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L50), removed by PR #21265
+[^cmd-importer-pod-import.go-L207]: [`cmd/importer/pod/import.go#L207`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/pod/import.go#L207), removed by PR #21265
+[^cmd-importer-run-in-cluster-importer.yaml]: [`cmd/importer/run-in-cluster/importer.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/importer/run-in-cluster/importer.yaml), removed by PR #21265
+[^cmd-importer-pod-import.go-L77]: [`cmd/importer/pod/import.go#L77`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/import.go#L77), removed by PR #21265
+[^cmd-importer-cache-cache.go-L163]: [`cmd/importer/cache/cache.go#L163`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/cache/cache.go#L163), removed by PR #21265
+[^cmd-importer-pod-check.go-L218]: [`cmd/importer/pod/check.go#L218`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/importer/pod/check.go#L218), removed by PR #21265
