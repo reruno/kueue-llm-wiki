@@ -102,3 +102,4 @@ For now closing to avoid distractions.
 - 2026-07-29T19:18:54Z · @Vaishnav88sk referenced in issue [#13641](https://github.com/kubernetes-sigs/kueue/issues/13641)
 - 2026-09-17T21:10:31Z · @KR-Ravindra referenced in PR [#15698](https://github.com/kubernetes-sigs/kueue/pull/15698)
 - 2026-12-05T17:45:50Z · @henry3260 referenced in issue [#20452](https://github.com/kubernetes-sigs/kueue/issues/20452)
+- 2026-12-17T10:07:41Z · @ymygogogo referenced in PR [#21330](https://github.com/kubernetes-sigs/kueue/pull/21330)
