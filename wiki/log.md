@@ -4,6 +4,22 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-18
 
+### Audit of build-system against kueue@71dbd206e
+
+Audit of build-system against kueue@71dbd206e: 62 claims checked, 11 fixed.
+
+- [build-system](build-system.md): The `Makefile` includes four fragments, not five. `hack/make/kueue-populator.mk` is gone. A history note names PR #21370, which moved the populator to `kueue-addons`.
+- [build-system](build-system.md): Removed the `make importer-build` row. A history note names PR #21265, which moved the importer to `kueue-addons`.
+- [build-system](build-system.md): `RELEASE_VERSION` is `v0.21.2`, not `v0.21.1`.
+- [build-system](build-system.md): The yq pin is v4.55.1, not v4.54.3.
+- [build-system](build-system.md): The ginkgo pin is v2.37.0, not v2.36.0.
+- [build-system](build-system.md): The hugo pin is v0.172.3, not v0.172.0.
+- [build-system](build-system.md): Removed the `importer-image` and `kueue-populator-image` targets from the image table. `image-presubmit` now lists its three images.
+- [build-system](build-system.md): `image-pushing-postsubmit` no longer pushes a populator image.
+- [build-system](build-system.md): `helm-chart-package` packages only the `kueue` and `kueue-priority-booster` charts.
+- [build-system](build-system.md): `prepare-release-branch` updates only the `kueue-priority-booster` experimental chart. `toc-update` updates all Markdown files under `keps/`, not only the KEP READMEs.
+- [build-system](build-system.md): Moved all code links and line ranges to kueue@71dbd206e.
+
 ### Audit of experimental-tools against kueue@71dbd206e
 
 Audit of experimental-tools against kueue@71dbd206e: 45 claims checked, 6 fixed.
