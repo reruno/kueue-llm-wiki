@@ -5,53 +5,49 @@ description: "A list of the tools in the Kueue repository outside the main binar
 tags: [operator-tooling]
 sources:
   - id: cmd-experimental-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/README.md
-  - id: cmd-experimental-kueue-populator-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-populator/README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/README.md
   - id: cmd-experimental-kueue-priority-booster-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-priority-booster/README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/kueue-priority-booster/README.md
   - id: cmd-experimental-kueue-priority-booster-pkg-config-config.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-priority-booster/pkg/config/config.go#L41-L52
-  - id: cmd-experimental-kueue-populator-Dockerfile
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-populator/Dockerfile#L6-L12
-  - id: pkg-features-kube_features.go-L1394
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1394
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/kueue-priority-booster/pkg/config/config.go#L41-L52
+  - id: cmd-experimental-kueue-priority-booster-Dockerfile
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/kueue-priority-booster/Dockerfile#L6-L12
+  - id: pkg-features-kube_features.go-L1383
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/pkg/features/kube_features.go#L1383-L1385
   - id: cmd-experimental-webhook-conversion-repro-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/webhook-conversion-repro/README.md
-  - id: Makefile-L300
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L300
-  - id: Makefile-L346
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L346
-  - id: Makefile-L615
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L615-L639
-  - id: Makefile-L182
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L182
-  - id: Makefile-L228
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L228
-  - id: Makefile-L492
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L492
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/webhook-conversion-repro/README.md
+  - id: Makefile-L297
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L297
+  - id: Makefile-L347
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L347
+  - id: Makefile-L538
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L538-L562
+  - id: Makefile-L180
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L180-L181
+  - id: Makefile-L226
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L225-L227
   - id: hack-make-test.mk-L191
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/test.mk#L191
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/make/test.mk#L191
   - id: hack-make-test.mk-L1153
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/test.mk#L1153
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/make/test.mk#L1153
   - id: hack-infra-stats-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/infra/stats/README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/infra/stats/README.md
   - id: hack-dump_cache.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/dump_cache.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/dump_cache.sh
   - id: pkg-debugger-debugger.go-L41
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/debugger/debugger.go#L41
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/pkg/debugger/debugger.go#L41
   - id: hack-migrate-to-v1beta2.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/migrate-to-v1beta2.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/migrate-to-v1beta2.sh
   - id: cmd-experimental-skills-README.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/README.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/skills/README.md
   - id: cmd-experimental-skills-OWNERS
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/OWNERS
-  - id: hack-make-verify.mk-L466
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk#L466
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/skills/OWNERS
+  - id: hack-make-verify.mk-L486
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/make/verify.mk#L486-L487
   - id: AGENTS.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/AGENTS.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/AGENTS.md
   - id: .coderabbit.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/.coderabbit.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/.coderabbit.yaml
   - id: pr-10744
     resource: https://github.com/kubernetes-sigs/kueue/pull/10744
   - id: pr-10819
@@ -74,14 +70,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/20938
   - id: pr-20939
     resource: https://github.com/kubernetes-sigs/kueue/pull/20939
-  - id: cmd-experimental-kueue-populator-pkg-controller-controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-populator/pkg/controller/controller.go#L106-L201
   - id: pr-21129
     resource: https://github.com/kubernetes-sigs/kueue/pull/21129
   - id: pr-21131
     resource: https://github.com/kubernetes-sigs/kueue/pull/21131
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:02:10Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pr-21370
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21370
+  - id: pr-21241
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21241
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-18T09:38:24Z" }
+x-code-commit: "71dbd206ee043505f32cd83987c363a1836dc69b"
 ---
 
 # Experimental and developer tools
@@ -96,21 +94,22 @@ The README of `cmd/experimental/` gives the rules for these tools[^cmd-experimen
 
 - The project does not promise to maintain them for a long time. They are also samples for custom integrations.
 - Each tool has its own `go.mod` and an `OWNERS` file. It can import `sigs.k8s.io/kueue` at a fixed version.
-  - The code differs from this rule. `kueue-populator` and `kueue-priority-booster` have no `go.mod`. They are part of the root `sigs.k8s.io/kueue` module, and their images build from the repository root. Only `webhook-conversion-repro` has its own `go.mod`[^cmd-experimental-kueue-populator-Dockerfile][^cmd-experimental-kueue-priority-booster-README.md].
+  - The code differs from this rule. `kueue-priority-booster` has no `go.mod`. It is part of the root `sigs.k8s.io/kueue` module, and its image builds from the repository root. Only `webhook-conversion-repro` has its own `go.mod`[^cmd-experimental-kueue-priority-booster-Dockerfile][^cmd-experimental-kueue-priority-booster-README.md].
 - If a tool breaks and its owners do not answer, the maintainers mark it stale for at most 2 releases. Then they remove it.
 - The maintainers can move a tool into the main binary, based on user feedback.
 
-The README says that releases contain no binaries or images for these tools. The `Makefile` does push staging images of the populator and the priority booster in the postsubmit job, and points their release-branch configs at those images[^Makefile-L300][^Makefile-L346]. Thus, staging images exist, but the release artifacts do not include them.
+The README says that releases contain no binaries or images for these tools. The `Makefile` does push a staging image of the priority booster in the postsubmit job, and points its release-branch config at that image[^Makefile-L297][^Makefile-L347]. Thus, a staging image exists, but the release artifacts do not include it.
 
 | Tool | Path | Status | What it does |
 |---|---|---|---|
-| kueue-populator | `cmd/experimental/kueue-populator` | Experimental; Helm chart and kustomize config | Creates a LocalQueue in each namespace that matches the `namespaceSelector` of a ClusterQueue[^cmd-experimental-kueue-populator-README.md] |
-| kueue-priority-booster | `cmd/experimental/kueue-priority-booster` | Experimental; needs the Alpha `PriorityBoost` gate (off by default) | Time-sharing for Workloads of the same priority (KEP-7990). It leaves `spec.priorityBoost` unset for the time in the `timeSharing.interval` config field. Then it sets a negative boost (`-timeSharing.negativeBoost`), so pending Workloads of the same base priority can preempt with `withinClusterQueue: LowerPriority`[^cmd-experimental-kueue-priority-booster-README.md][^cmd-experimental-kueue-priority-booster-pkg-config-config.go][^pkg-features-kube_features.go-L1394] |
+| kueue-priority-booster | `cmd/experimental/kueue-priority-booster` | Experimental; needs the Alpha `PriorityBoost` gate (off by default) | Time-sharing for Workloads of the same priority (KEP-7990). It leaves `spec.priorityBoost` unset for the time in the `timeSharing.interval` config field. Then it sets a negative boost (`-timeSharing.negativeBoost`), so pending Workloads of the same base priority can preempt with `withinClusterQueue: LowerPriority`[^cmd-experimental-kueue-priority-booster-README.md][^cmd-experimental-kueue-priority-booster-pkg-config-config.go][^pkg-features-kube_features.go-L1383] |
 | webhook-conversion-repro | `cmd/experimental/webhook-conversion-repro` | Test tool; not in the README list | A populator and the `repro.sh` script. They flood the cluster with large `v1beta1` Workloads to reproduce the API server relist and compaction storm of the conversion webhook when `ConcurrentWatchObjectDecode` is off[^cmd-experimental-webhook-conversion-repro-README.md] |
 
-The populator and the booster have make targets for tests and verification in `hack/make/kueue-populator.mk` and `hack/make/kueue-priority-booster.mk`.
+The booster has make targets for tests and verification in `hack/make/kueue-priority-booster.mk`.
 
-**kueue-populator and a nil `namespaceSelector` (pr-20939, fixes issue-20938).** Kueue treats a nil `namespaceSelector` on a ClusterQueue as a selector that matches no namespace, and an empty selector as one that matches all namespaces. The populator used to map nil to `labels.Everything()`. Thus, it made LocalQueues for a ClusterQueue that rejects each Workload of the namespace. In the default `Static` name mode, that ClusterQueue could also take the `default` LocalQueue name before the correct ClusterQueue, and Jobs then stayed pending[^issue-20938]. Now `mapClusterQueueToNamespaces` maps a ClusterQueue with a nil selector to no namespace, and both `Reconcile` and the mapper use `metav1.LabelSelectorAsSelector`, which returns a selector that matches nothing for nil, as Kueue does[^pr-20939][^cmd-experimental-kueue-populator-pkg-controller-controller.go]. Backports: PR #21129 (release-0.21) and PR #21131 (release-0.20)[^pr-21129][^pr-21131].
+**History: kueue-populator.** The `kueue-populator` creates a LocalQueue in each namespace that matches the `namespaceSelector` of a ClusterQueue. It was in `cmd/experimental/kueue-populator` until PR #21370. That PR removed it from the Kueue repository. The tool is now in the `kubernetes-sigs/kueue-addons` repository[^pr-21370].
+
+- Before the move, PR #20939 fixed the populator for a nil `namespaceSelector` (issue #20938). Kueue treats a nil selector as a selector that matches no namespace. The populator mapped nil to all namespaces, and Jobs could stay pending[^issue-20938][^pr-20939]. Backports: PR #21129 (release-0.21) and PR #21131 (release-0.20)[^pr-21129][^pr-21131].
 
 ## Developer tools (`hack/` and `cmd/kueuectl-docs`)
 
@@ -118,13 +117,13 @@ The populator and the booster have make targets for tests and verification in `h
 
 | Tool | Path | Make target | What it does |
 |---|---|---|---|
-| metricsdoc | `hack/tools/metricsdoc` | `generate-metrics-tables` | Reads `pkg/metrics` and writes the metric tables of `site/content/en/docs/reference/metrics.md`. See [metrics](metrics.md)[^Makefile-L615] |
-| compatibility-lifecycle | `hack/tools/compatibility-lifecycle` | `generate-featuregates` | Generates the feature-gate YAML and the site data from the gate specs[^Makefile-L615] |
-| kueuectl-docs | `cmd/kueuectl-docs` | `generate-kueuectl-docs` | Generates the `kubectl-kueue` command reference from templates[^Makefile-L615] |
-| genref | `hack/genref` | `generate-apiref` | Generates the API reference pages[^Makefile-L615] |
+| metricsdoc | `hack/tools/metricsdoc` | `generate-metrics-tables` | Reads `pkg/metrics` and writes the metric tables of `site/content/en/docs/reference/metrics.md`. See [metrics](metrics.md)[^Makefile-L538] |
+| compatibility-lifecycle | `hack/tools/compatibility-lifecycle` | `generate-featuregates` | Generates the feature-gate YAML and the site data from the gate specs[^Makefile-L538] |
+| kueuectl-docs | `cmd/kueuectl-docs` | `generate-kueuectl-docs` | Generates the `kubectl-kueue` command reference from templates[^Makefile-L538] |
+| genref | `hack/genref` | `generate-apiref` | Generates the API reference pages[^Makefile-L538] |
 | code-generator | `hack/tools/code-generator` | `generate-code` | Runs the Kubernetes code generators (clients, listers, applyconfigurations) |
-| yaml-processor | `hack/tools/yaml-processor` | `update-helm` | Generates the Helm chart templates from the kustomize manifests (`hack/processing-plan.yaml`)[^Makefile-L182] |
-| mdtoc | `hack/tools/mdtoc` | `toc-update` | Updates the tables of contents in Markdown files, for example KEPs[^Makefile-L228] |
+| yaml-processor | `hack/tools/yaml-processor` | `update-helm` | Generates the Helm chart templates from the kustomize manifests (`hack/processing-plan.yaml`)[^Makefile-L180] |
+| mdtoc | `hack/tools/mdtoc` | `toc-update` | Updates the tables of contents in Markdown files, for example KEPs[^Makefile-L226] |
 | ruleguard | `hack/tools/ruleguard` | lint | Project-specific `go-ruleguard` rules for the linter |
 
 ### Test and CI tools
@@ -140,10 +139,11 @@ The populator and the booster have make targets for tests and verification in `h
 | Tool | Path | What it does |
 |---|---|---|
 | dump_cache.sh | `hack/dump_cache.sh` | Finds the leader Pod from the Lease. It runs `kubectl debug` with the debug image and sends `SIGUSR2` to the manager. The manager then logs a dump of the scheduler cache and the queues (`pkg/debugger`)[^hack-dump_cache.sh][^pkg-debugger-debugger.go-L41] |
-| debugpod | `hack/debugpod` | The Dockerfile of the debug image. `make debug-image-push` builds and pushes it[^Makefile-L492] |
 | migrate-to-v1beta2.sh | `hack/migrate-to-v1beta2.sh` | Rewrites the stored Kueue objects to the `v1beta2` storage version. See [api-versions](api-versions.md)[^hack-migrate-to-v1beta2.sh] |
 | releasing | `hack/releasing/` | Release automation: release-actor checks, branch and promotion PRs, release notes, krew manifests, image waits. See [release-process](release-process.md) |
 | cherry-pick scripts | `hack/cherry_pick_pull.sh` | Opens cherry-pick PRs to release branches |
+
+The repository does not build the debug image any more. PR #21241 removed the `debugpod` Dockerfile from `hack/` and the debug image make targets. The `kubernetes-sigs/kueue-addons` repository now builds the image and pushes it to the same staging path[^pr-21241]. `dump_cache.sh` still uses `us-central1-docker.pkg.dev/k8s-staging-images/kueue/debug:main` as the default `DEBUG_IMAGE`[^hack-dump_cache.sh].
 
 ## Agent skills and AI-agent files
 
@@ -170,7 +170,7 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 | Cluster debugging | `kueue-who-preempted`, `kueue-lineage` |
 | Test clusters | `kueue-e2e-cluster-singlecluster`, `kueue-e2e-cluster-multikueue`, `was-cluster` |
 
-- `make verify-skills-lint` checks the skills with skillsaw against the agentskills.io specification. The config is `cmd/experimental/skills/.skillsaw.yaml`[^hack-make-verify.mk-L466].
+- `make verify-skills-lint` checks the skills with skillsaw against the agentskills.io specification. The config is `cmd/experimental/skills/.skillsaw.yaml`[^hack-make-verify.mk-L486].
 - The `OWNERS` file uses the aliases `agent-approvers` and `agent-reviewers`[^cmd-experimental-skills-OWNERS].
 - `.coderabbit.yaml` uses `AGENTS.md` as code guidelines for all files, and the KEP skills for `keps/**`. Its PR summary follows the `kueue-release-notes` skill[^.coderabbit.yaml].
 
@@ -197,30 +197,28 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 - [debugging-guide](debugging-guide.md) — the cache dump and other checks.
 - [release-process](release-process.md) — release automation.
 
-[^cmd-experimental-README.md]: [`cmd/experimental/README.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/README.md)
-[^cmd-experimental-kueue-populator-README.md]: [`cmd/experimental/kueue-populator/README.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-populator/README.md)
-[^cmd-experimental-kueue-priority-booster-README.md]: [`cmd/experimental/kueue-priority-booster/README.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-priority-booster/README.md)
-[^cmd-experimental-kueue-priority-booster-pkg-config-config.go]: [`cmd/experimental/kueue-priority-booster/pkg/config/config.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-priority-booster/pkg/config/config.go#L41-L52)
-[^cmd-experimental-kueue-populator-Dockerfile]: [`cmd/experimental/kueue-populator/Dockerfile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-populator/Dockerfile#L6-L12)
-[^pkg-features-kube_features.go-L1394]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1394)
-[^cmd-experimental-webhook-conversion-repro-README.md]: [`cmd/experimental/webhook-conversion-repro/README.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/webhook-conversion-repro/README.md)
-[^Makefile-L300]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L300)
-[^Makefile-L346]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L346)
-[^Makefile-L615]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L615-L639)
-[^Makefile-L182]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L182)
-[^Makefile-L228]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L228)
-[^Makefile-L492]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L492)
-[^hack-make-test.mk-L191]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/test.mk#L191)
-[^hack-make-test.mk-L1153]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/test.mk#L1153)
-[^hack-infra-stats-README.md]: [`hack/infra/stats/README.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/infra/stats/README.md)
-[^hack-dump_cache.sh]: [`hack/dump_cache.sh`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/dump_cache.sh)
-[^pkg-debugger-debugger.go-L41]: [`pkg/debugger/debugger.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/debugger/debugger.go#L41)
-[^hack-migrate-to-v1beta2.sh]: [`hack/migrate-to-v1beta2.sh`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/migrate-to-v1beta2.sh)
-[^cmd-experimental-skills-README.md]: [`cmd/experimental/skills/README.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/README.md)
-[^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/OWNERS)
-[^hack-make-verify.mk-L466]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk#L466)
-[^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/AGENTS.md)
-[^.coderabbit.yaml]: [`.coderabbit.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/.coderabbit.yaml)
+[^cmd-experimental-README.md]: [`cmd/experimental/README.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/README.md)
+[^cmd-experimental-kueue-priority-booster-README.md]: [`cmd/experimental/kueue-priority-booster/README.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/kueue-priority-booster/README.md)
+[^cmd-experimental-kueue-priority-booster-pkg-config-config.go]: [`cmd/experimental/kueue-priority-booster/pkg/config/config.go`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/kueue-priority-booster/pkg/config/config.go#L41-L52)
+[^cmd-experimental-kueue-priority-booster-Dockerfile]: [`cmd/experimental/kueue-priority-booster/Dockerfile`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/kueue-priority-booster/Dockerfile#L6-L12)
+[^pkg-features-kube_features.go-L1383]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/pkg/features/kube_features.go#L1383-L1385)
+[^cmd-experimental-webhook-conversion-repro-README.md]: [`cmd/experimental/webhook-conversion-repro/README.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/webhook-conversion-repro/README.md)
+[^Makefile-L297]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L297)
+[^Makefile-L347]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L347)
+[^Makefile-L538]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L538-L562)
+[^Makefile-L180]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L180-L181)
+[^Makefile-L226]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L225-L227)
+[^hack-make-test.mk-L191]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/make/test.mk#L191)
+[^hack-make-test.mk-L1153]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/make/test.mk#L1153)
+[^hack-infra-stats-README.md]: [`hack/infra/stats/README.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/infra/stats/README.md)
+[^hack-dump_cache.sh]: [`hack/dump_cache.sh`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/dump_cache.sh)
+[^pkg-debugger-debugger.go-L41]: [`pkg/debugger/debugger.go`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/pkg/debugger/debugger.go#L41)
+[^hack-migrate-to-v1beta2.sh]: [`hack/migrate-to-v1beta2.sh`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/migrate-to-v1beta2.sh)
+[^cmd-experimental-skills-README.md]: [`cmd/experimental/skills/README.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/skills/README.md)
+[^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/skills/OWNERS)
+[^hack-make-verify.mk-L486]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/make/verify.mk#L486-L487)
+[^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/AGENTS.md)
+[^.coderabbit.yaml]: [`.coderabbit.yaml`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/.coderabbit.yaml)
 [^pr-10744]: [PR #10744](https://github.com/kubernetes-sigs/kueue/pull/10744)
 [^pr-10819]: [PR #10819](https://github.com/kubernetes-sigs/kueue/pull/10819)
 [^pr-11067]: [PR #11067](https://github.com/kubernetes-sigs/kueue/pull/11067)
@@ -232,6 +230,7 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 [^pr-16258]: [PR #16258](https://github.com/kubernetes-sigs/kueue/pull/16258)
 [^issue-20938]: [Issue #20938](https://github.com/kubernetes-sigs/kueue/issues/20938)
 [^pr-20939]: [PR #20939](https://github.com/kubernetes-sigs/kueue/pull/20939)
-[^cmd-experimental-kueue-populator-pkg-controller-controller.go]: [`cmd/experimental/kueue-populator/pkg/controller/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/kueue-populator/pkg/controller/controller.go#L106-L201)
 [^pr-21129]: [PR #21129](https://github.com/kubernetes-sigs/kueue/pull/21129)
 [^pr-21131]: [PR #21131](https://github.com/kubernetes-sigs/kueue/pull/21131)
+[^pr-21370]: [PR #21370](https://github.com/kubernetes-sigs/kueue/pull/21370)
+[^pr-21241]: [PR #21241](https://github.com/kubernetes-sigs/kueue/pull/21241)

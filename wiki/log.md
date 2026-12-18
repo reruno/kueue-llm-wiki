@@ -2,6 +2,19 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-18
+
+### Audit of experimental-tools against kueue@71dbd206e
+
+Audit of experimental-tools against kueue@71dbd206e: 45 claims checked, 6 fixed.
+
+- [experimental-tools](experimental-tools.md): PR #21370 removed `cmd/experimental/kueue-populator`. The page removed the populator row from the tool table. The populator text is now history that names its move to `kubernetes-sigs/kueue-addons`.
+- [experimental-tools](experimental-tools.md): The `go.mod` note now names only `kueue-priority-booster`. It cites the Dockerfile of the booster.
+- [experimental-tools](experimental-tools.md): The postsubmit job pushes a staging image only for the priority booster. The populator image is no longer in the `Makefile`.
+- [experimental-tools](experimental-tools.md): `hack/make/kueue-populator.mk` is gone. Only `hack/make/kueue-priority-booster.mk` stays.
+- [experimental-tools](experimental-tools.md): PR #21241 removed `hack/debugpod` and the debug image targets. The page removed the debugpod row and added a note: `kueue-addons` builds the image now, and `dump_cache.sh` keeps the same default image.
+- [experimental-tools](experimental-tools.md): Updated the stale line anchors (`Makefile`, `kube_features.go`, `verify.mk`) and moved all code links to kueue@71dbd206e.
+
 ## 2026-12-17
 
 ### Audit of topology-aware-scheduling against kueue@4deb3fef7
