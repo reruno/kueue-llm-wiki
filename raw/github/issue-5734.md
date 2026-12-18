@@ -7,19 +7,19 @@ state: open
 author: "tenzen-y"
 author_association: MEMBER
 created: 2025-06-24T06:15:43Z
-updated: 2026-11-19T14:40:04Z
+updated: 2026-12-18T08:11:25Z
 closed: null
-labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+labels: ["kind/feature", "priority/important-longterm", "area/multikueue"]
 milestone: null
 assignees: []
-participants: ["amy", "mimowo", "tenzen-y"]
-mentioned: ["mimowo"]
+participants: ["amy", "mimowo", "payjain", "tenzen-y"]
+mentioned: ["mimowo", "mrajashree", "tenzen-y"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 14
+comments: 15
 ---
 
 # Issue #5734: MultiKueue: Support cluster colocation for Deployment
@@ -99,3 +99,15 @@ cc @mimowo
 - 2026-10-20T13:50:23Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-19T14:40:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5734#issuecomment-7012331189)
 - 2026-11-19T14:40:03Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+
+### 2026-12-18T08:11:21Z · @payjain commented · [link](https://github.com/kubernetes-sigs/kueue/issues/5734#issuecomment-7834535869)
+
+/remove-lifecycle rotten
+
+KEP-6334 (#20211, native Deployment support) covers this. In native mode a Deployment gets one Workload instead of one per Pod, and its [MultiKueue section](https://github.com/kubernetes-sigs/kueue/blob/e54a74d72bcab551a8e9fcb5da2d3be6cd213d01/keps/6334-native-deployment-support/README.md#L810-L830) says the Deployment runs on one worker cluster, with scale-ups and rollouts staying on that worker. That is the StatefulSet behavior this issue asks for.
+
+Native mode is opt-in per Deployment, so the Pod-based mode keeps today's limitation ("Pods are allocated to any worker" in the [MultiKueue Deployment docs](https://github.com/kubernetes-sigs/kueue/blob/95513ddbbd1839e88f2edbc71ff4edb42e287669/site/content/en/docs/tasks/run/multikueue/deployment.md)).
+
+@mimowo @tenzen-y should this issue be tracked under KEP-6334 and closed when native mode lands? cc @mrajashree
+
+- 2026-12-18T08:11:24Z · @kubernetes-prow labels: removed `lifecycle/rotten`

@@ -150,3 +150,4 @@ For sure
 - 2026-10-30T21:34:42Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-29T22:19:04Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-7263577590)
 - 2026-11-29T22:19:07Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-18T08:11:17Z · @payjain referenced in issue [#6118](https://github.com/kubernetes-sigs/kueue/issues/6118)

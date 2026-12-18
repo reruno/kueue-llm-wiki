@@ -7,19 +7,19 @@ state: open
 author: gbenhaim
 author_association: NONE
 created: 2025-07-21T13:41:01Z
-updated: 2026-04-18T09:13:58Z
+updated: 2026-12-18T08:11:19Z
 closed: null
-labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+labels: ["kind/feature", "priority/important-longterm", "area/multikueue"]
 milestone: null
 assignees: []
-participants: ["gbenhaim", "haoqing0110", "kannon92", "mimowo"]
-mentioned: ["haoqing0110"]
+participants: ["gbenhaim", "haoqing0110", "kannon92", "mimowo", "payjain"]
+mentioned: ["fg91", "haoqing0110", "mimowo"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 2
-comments: 7
+comments: 8
 ---
 
 # Issue #6118: Dynamic Local/Remote Workload Placement in MultiKueue Using Resource Flavors
@@ -199,3 +199,25 @@ In one placement, you can define local and remote clusters into 2 groups, and th
 - 2026-03-19T08:44:27Z · @k8s-ci-robot labels: added `lifecycle/stale`
 - 2026-04-18T09:13:55Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-4273308914)
 - 2026-04-18T09:13:58Z · @k8s-ci-robot labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+
+### 2026-12-18T08:11:16Z · @payjain commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6118#issuecomment-7834533295)
+
+/remove-lifecycle rotten
+
+This asks for the same thing as #8987: one ClusterQueue with a local flavor first and a MultiKueue flavor as fallback. @mimowo's [analysis there](https://github.com/kubernetes-sigs/kueue/issues/8987#issuecomment-3848148821) still matches main:
+
+- A ClusterQueue whose MultiKueue check is limited to some flavors stays inactive ("Cannot specify MultiKueue AdmissionCheck per flavor").
+- `managedBy: kueue.x-k8s.io/multikueue` is set when the Job is created, for any ClusterQueue that has a MultiKueue check ([defaults.go](https://github.com/kubernetes-sigs/kueue/blob/95513ddbbd1839e88f2edbc71ff4edb42e287669/pkg/controller/jobframework/defaults.go#L156-L185)). A unit test against main confirms this also happens when the check is limited to the remote flavor, so a Job admitted on the local flavor would be ignored by its own controller (what @fg91 saw with RayJob). Plain Pods avoid this because MultiKueue keeps the manager Pods gated.
+
+On the Placement decision-groups idea: a dispatcher can only nominate clusters that have a MultiKueueCluster in the config, and remote objects keep the local name and namespace, so the manager can't be one of its own workers without the name mapping described in option 2 on #8987. A scheduler's ordered choice of *remote* clusters is what #21398 proposes (through a SIG Multicluster PlacementDecision), but local-first needs one of the options from #8987.
+
+For option 1 (decide at admission instead of at creation), the open design points I see:
+1. How a Job without `managedBy` stays inert on the manager when it is admitted on the MultiKueue flavor, for kinds that are not plain Pods.
+2. How MultiKueue copies the remote status into that Job without racing the Job's own controller, which `managedBy` prevents today.
+3. Opt-in per ClusterQueue behind an Alpha gate, so existing MultiKueue ClusterQueues keep today's behavior.
+
+Two questions:
+- Should the discussion continue in one issue? #8987 has the analysis, so this one could be closed as a duplicate.
+- Is this ready for a KEP, or should it go to wg-batch first, as suggested on #8987? I can bring it to wg-batch with the points above.
+
+- 2026-12-18T08:11:19Z · @kubernetes-prow labels: removed `lifecycle/rotten`

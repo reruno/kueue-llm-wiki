@@ -7,19 +7,19 @@ state: open
 author: "hdp617"
 author_association: CONTRIBUTOR
 created: 2025-11-17T18:25:28Z
-updated: 2026-12-16T17:23:45Z
+updated: 2026-12-17T16:02:25Z
 closed: null
-labels: ["kind/feature", "priority/important-longterm", "lifecycle/rotten", "area/multikueue"]
+labels: ["kind/feature", "priority/important-longterm", "area/multikueue"]
 milestone: null
-assignees: []
+assignees: ["payjain"]
 participants: ["andrewseif", "hdp617", "mimowo", "payjain", "yashnib"]
-mentioned: ["hdp617", "mimowo", "yashnib"]
+mentioned: ["hdp617", "mbobrovskyi", "mimowo", "yashnib"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 1
-comments: 6
+comments: 8
 ---
 
 # Issue #7716: MultiKueue: support generating MultiKueueCluster from ClusterProfile
@@ -95,3 +95,18 @@ Before any code, here is a design sketch to check the direction. In #6786, @mimo
 - Should this be a section in [KEP-693](https://github.com/kubernetes-sigs/kueue/tree/main/keps/693-multikueue) or a new KEP?
 
 If the direction looks right, I'll open the KEP update first, then the implementation with unit, integration and e2e tests.
+
+### 2026-12-17T15:49:28Z · @payjain commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7716#issuecomment-7811614971)
+
+/remove-lifecycle rotten
+
+Since there's been no reply from @yashnib, I'll pick this up if no one objects. cc @mbobrovskyi: does the design sketch above (one MultiKueueCluster per ClusterProfile, cleaned up by label, opt-in behind a feature gate) look like the right direction before I update KEP-693?
+
+- 2026-12-17T15:49:31Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+
+### 2026-12-17T16:02:22Z · @payjain commented · [link](https://github.com/kubernetes-sigs/kueue/issues/7716#issuecomment-7811984322)
+
+/assign
+
+- 2026-12-17T16:02:25Z · @kubernetes-prow assigned @payjain
+- 2026-12-18T02:51:54Z · @payjain referenced in issue [#21398](https://github.com/kubernetes-sigs/kueue/issues/21398)
