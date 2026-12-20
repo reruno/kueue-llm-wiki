@@ -56,13 +56,17 @@ sources:
   - id: .golangci.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.golangci.yaml
   - id: hack-tools-ruleguard-rules.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/hack/tools/ruleguard/rules.go
   - id: pr-21111
     resource: https://github.com/kubernetes-sigs/kueue/pull/21111
   - id: hack-tools-go.mod
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:54:38Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+  - id: pr-10082
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10082
+  - id: pr-21010
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21010
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-20T20:57:36Z" }
+x-code-commit: "228b26ad08dacbf52323bf1e0847acd7a78bf6e7"
 ---
 
 # Code Quality in Kueue
@@ -250,6 +254,8 @@ From the review of pr-10082:
 
 > "I'm concerned that this will invalidate the original sticky workload fix, as it was an inadmissible, high-priority workload at the front of the queue..."
 
+PR #10082 closed without a merge. Its change to put Workload priority before sticky Workload status is not on main[^pr-10082].
+
 For any change in `pkg/scheduler/` or `pkg/cache/`, list the invariants the system depends on (sticky workloads, preemption-loop avoidance, requeue batching, cache coherency under churn) and check the diff against each.
 
 ### Event-volume scaling
@@ -387,7 +393,7 @@ Enabled linters relevant to review feedback above:
 | `durationcheck` | Multiplying durations incorrectly |
 | `perfsprint` (`errorf: true`) | Bad `fmt.Errorf` formatting |
 | `forbidigo` | Banned APIs: the `sort.Slice`/`Sort`/`Stable`/`String` family (use `slices`), and `ptr.To` (use the Go 1.26 `new(expr)` form)[^.golangci.yaml][^pr-18581] |
-| `gocritic` with `ruleguard` | Kueue rules in `hack/tools/ruleguard/rules.go`: a discarded `context.Context`, slice-based table tests that name subtests with a field (use a map keyed by name), `Eventually`/`Consistently` callbacks without `g gomega.Gomega`, and `Quantity.Cmp(...) == 0` (use `Equal`)[^hack-tools-ruleguard-rules.go][^pr-20500] |
+| `gocritic` with `ruleguard` | Kueue rules in `hack/tools/ruleguard/rules.go`: a discarded `context.Context`, slice-based table tests that name subtests with a field (use a map keyed by name), `Eventually`/`Consistently` callbacks without `g gomega.Gomega`, `Quantity.Cmp(...) == 0` (use `Equal`), and `BeForbiddenError()`/`BeInvalidError()` with a separate message check (use the `*WithMessage` matchers)[^hack-tools-ruleguard-rules.go][^pr-20500][^pr-21010] |
 | `makezero` | `make([]T, n)` followed by `append` (length bug) |
 | `fatcontext` | Context captured by hot-loop variable |
 | `copyloopvar` | Loop-variable capture in goroutines |
@@ -443,4 +449,6 @@ A condensed pre-flight version of everything above:
 [^pr-21111]: [PR #21111](https://github.com/kubernetes-sigs/kueue/pull/21111)
 [^hack-tools-go.mod]: [`hack/tools/go.mod`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod#L26)
 [^.golangci.yaml]: [`.golangci.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/.golangci.yaml#L113-L118)
-[^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go)
+[^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/hack/tools/ruleguard/rules.go#L31-L105)
+[^pr-10082]: [PR #10082](https://github.com/kubernetes-sigs/kueue/pull/10082)
+[^pr-21010]: [PR #21010](https://github.com/kubernetes-sigs/kueue/pull/21010)

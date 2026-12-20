@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-20
 
+### Audit of code-quality against kueue@228b26ad0
+
+Audit of code-quality against kueue@228b26ad0: 34 claims checked, 2 fixed.
+
+- [code-quality](code-quality.md): PR #10082 closed without a merge. The page now says that its priority-before-sticky change is not on main. The review quote stays as an example.
+- [code-quality](code-quality.md): The `ruleguard` row named four Kueue rules. `hack/tools/ruleguard/rules.go` has a fifth rule, `errorMatcherWithMessage` (PR #21010). The row now names it.
+
 ### Audit of workload-aware-scheduling against kueue@228b26ad0
 
 Audit of workload-aware-scheduling against kueue@228b26ad0: 58 claims checked, 3 fixed.
