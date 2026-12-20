@@ -2,6 +2,14 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-20
+
+### Audit of wait-for-pods-ready against kueue@228b26ad0
+
+Audit of wait-for-pods-ready against kueue@228b26ad0: 42 claims checked, 1 fixed.
+
+- [wait-for-pods-ready](wait-for-pods-ready.md): PR #19938 merged and closed issue #19937. The "known limitation" section now says what main does: `ParseWaitForPodsReady` validates the annotation, `NewWorkload` falls back to the cluster-level configuration, and `SyncWaitForPodsReady` keeps the Workload unchanged and records an `InvalidWaitForPodsReady` Warning event. The old behaviour stays as history.
+
 ## 2026-12-18
 
 ### Audit of dashboard against kueue@71dbd206e

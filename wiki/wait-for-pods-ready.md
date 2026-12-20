@@ -116,8 +116,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/utils.go#L258-L272
   - id: issue-19937
     resource: https://github.com/kubernetes-sigs/kueue/issues/19937
-  - id: pkg-controller-jobframework-validation.go-wfpr-a3b8
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L488-L496
+  - id: pr-19938
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19938
+  - id: pkg-controller-jobframework-validation.go-228b-wfpr
+    resource: https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/validation.go#L491-L504
+  - id: pkg-util-waitforpodsready-waitforpodsready.go-228b-parse
+    resource: https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/util/waitforpodsready/waitforpodsready.go#L108-L158
+  - id: pkg-controller-jobframework-utils.go-228b-newworkload
+    resource: https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/utils.go#L258-L287
+  - id: pkg-controller-jobframework-reconciler.go-228b-sync
+    resource: https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/reconciler.go#L1695-L1782
   - id: pkg-features-kube_features.go-0d9e-disable
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1208-L1211
   - id: pkg-scheduler-scheduler.go-0d9e
@@ -148,8 +156,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L279-L280
   - id: CHANGELOG-CHANGELOG-0.19.md-0d9e-pod
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L541
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:51:32Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-20T20:53:34Z" }
+x-code-commit: "228b26ad08dacbf52323bf1e0847acd7a78bf6e7"
 ---
 
 # WaitForPodsReady: timeouts, per-workload overrides, unscheduled timeout, max not-ready
@@ -198,11 +206,16 @@ Rules[^pkg-util-waitforpodsready-waitforpodsready.go][^pkg-controller-jobframewo
 - **Adding a queue-name to an existing object re-validates the annotation (pr-19178; released in v0.21.1 by pr-20284 and in v0.20.10 by pr-20327).** Validation runs on update only when the annotation changed, so an object that was unmanaged (no `kueue.x-k8s.io/queue-name`) could carry an over-limit `kueue.x-k8s.io/wait-for-pods-ready` annotation and become managed when the label was added, bypassing `maxTimeoutOnWorkload`. The check now also runs when the queue-name label is added, even with an unchanged annotation. Affects unmanaged RayJob, RayCluster, RayService and SparkApplication that are later given a queue. Release note is **ACTION REQUIRED**: before adding the label to an object whose annotation exceeds the maximum, lower `timeoutSeconds` / `recoveryTimeoutSeconds` or raise `maxTimeoutOnWorkload`. An unchanged annotation on an object that already has the label is still accepted. Only relevant with `WorkloadLevelWaitForPodsReady` enabled[^pr-20284][^pr-20327].
 - **Huge values no longer wrap (pr-16971, merged 2026-11-02, v0.21; fixes issue-16970).** A very large `timeoutSeconds` or `recoveryTimeoutSeconds` used to overflow into a small duration and pass validation. Now the value saturates, and validation rejects it because it exceeds `maxTimeoutOnWorkload`[^pr-16971].
 
-### Known limitation: a well-formed but invalid annotation blocks the Workload (issue-19937)
+### A well-formed but invalid annotation is ignored (PR #19938, fixes issue-19937)
 
-`ParseAnnotation` rejects only JSON that does not parse. It turns any well-formed JSON into a config, also `{}`, an unknown key, or a timeout of 0 or less. `NewWorkload` and `SyncWaitForPodsReady` copy that config into `spec.waitForPodsReady`[^pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8][^pkg-controller-jobframework-utils.go-newworkload-a3b8]. The Workload CRD then rejects it (`minProperties=1`, `minimum=1`), for example "spec.waitForPodsReady in body should have at least 1 properties". Thus, each reconcile fails, and Kueue does not process the finish or the eviction of the job[^issue-19937].
+The job webhook rejects invalid values, but `ValidateWaitForPodsReadyAnnotation` returns nil while the gate is off[^pkg-controller-jobframework-validation.go-228b-wfpr]. Thus, a job that was made while the gate was off can keep an invalid annotation after the gate is turned on.
 
-The job webhook rejects such values, but `ValidateWaitForPodsReadyAnnotation` returns nil while the gate is off[^pkg-controller-jobframework-validation.go-wfpr-a3b8]. Thus, a job that was made while the gate was off keeps an invalid annotation after the gate is turned on. Malformed JSON does not have this problem: `NewWorkload` logs the parse error and uses the cluster-level configuration. [PR #19938](https://github.com/kubernetes-sigs/kueue/pull/19938) proposes the same fallback for invalid values.
+On main, `ParseWaitForPodsReady` parses the annotation and then checks it with `ValidateWorkloadLevelConfig`, without the `maxTimeoutOnWorkload` check. It returns an error for `{}`, for an object with only unknown keys, and for a timeout of 0 or less[^pkg-util-waitforpodsready-waitforpodsready.go-228b-parse]. When it returns an error:
+
+- `NewWorkload` logs the error and does not set `spec.waitForPodsReady`. The Workload uses the cluster-level configuration[^pkg-controller-jobframework-utils.go-228b-newworkload].
+- `SyncWaitForPodsReady` does not change the existing Workload. `UpdateWaitForPodsReady` records a `Warning` event with reason `InvalidWaitForPodsReady` on the job object ("Ignored invalid WaitForPodsReady annotation: ...")[^pkg-controller-jobframework-reconciler.go-228b-sync].
+
+History: before PR #19938 (merged 2026-12-18), `ParseAnnotation` rejected only JSON that did not parse. `NewWorkload` and `SyncWaitForPodsReady` copied any well-formed config into `spec.waitForPodsReady`[^pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8][^pkg-controller-jobframework-utils.go-newworkload-a3b8]. The Workload CRD then rejected it (`minProperties=1`, `minimum=1`). Thus, each reconcile failed, and Kueue did not process the finish or the eviction of the job[^issue-19937][^pr-19938].
 
 ## Separate timeout for unscheduled Pods: `WaitForPodsReadyUnscheduledTimeout` (KEP-13502)
 
@@ -308,7 +321,11 @@ SparkApplication counts ready executor Pods of the current submission (not `stat
 [^pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8]: [`pkg/util/waitforpodsready/waitforpodsready.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/waitforpodsready/waitforpodsready.go#L65-L120)
 [^pkg-controller-jobframework-utils.go-newworkload-a3b8]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/utils.go#L258-L272)
 [^issue-19937]: [Issue #19937](https://github.com/kubernetes-sigs/kueue/issues/19937)
-[^pkg-controller-jobframework-validation.go-wfpr-a3b8]: [`pkg/controller/jobframework/validation.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/validation.go#L488-L496)
+[^pr-19938]: [PR #19938](https://github.com/kubernetes-sigs/kueue/pull/19938)
+[^pkg-controller-jobframework-validation.go-228b-wfpr]: [`pkg/controller/jobframework/validation.go#L491-L504`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/validation.go#L491-L504)
+[^pkg-util-waitforpodsready-waitforpodsready.go-228b-parse]: [`pkg/util/waitforpodsready/waitforpodsready.go#L108-L158`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/util/waitforpodsready/waitforpodsready.go#L108-L158)
+[^pkg-controller-jobframework-utils.go-228b-newworkload]: [`pkg/controller/jobframework/utils.go#L258-L287`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/utils.go#L258-L287)
+[^pkg-controller-jobframework-reconciler.go-228b-sync]: [`pkg/controller/jobframework/reconciler.go#L1695-L1782`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/reconciler.go#L1695-L1782)
 [^pkg-features-kube_features.go-0d9e-disable]: [`pkg/features/kube_features.go#L1208-L1211`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1208-L1211)
 [^pkg-scheduler-scheduler.go-0d9e]: [`pkg/scheduler/scheduler.go#L890-L904`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L890-L904)
 [^pkg-workload-workload.go-0d9e-fallback]: [`pkg/workload/workload.go#L1858-L1863`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L1858-L1863)
