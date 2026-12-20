@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-20
 
+### Audit of workload-aware-scheduling against kueue@228b26ad0
+
+Audit of workload-aware-scheduling against kueue@228b26ad0: 58 claims checked, 3 fixed.
+
+- [workload-aware-scheduling](workload-aware-scheduling.md): PR #21134 merged and closed issue #21121. The "known limitation" section about a long `podSetGroupName` is now history. The page says what main does: `virtualGroupName` keeps the hash, truncates the Workload name first, then the group ID, and stays at 253 characters or less.
+- [workload-aware-scheduling](workload-aware-scheduling.md): The e2e test text said that all deep targets set `E2E_EXTRA_KUEUE_FEATURE_GATES`. The target `test-e2e-was-deep-tas-baseline-basic-fit` uses the config folder `tasapi/deepintegration` instead.
+- [workload-aware-scheduling](workload-aware-scheduling.md): Moved code links with stale line numbers (feature gates, `getAssignments`, `nativeNodeEvaluator`, `TrackPod`, `SimulatePodRemoval`, `SimulatorFor`, `NewSimulator`, `BuildVirtualPodGroups`, `BuildTopologyAssignmentsForPodSet`) to kueue@228b26ad0.
+
 ### Audit of wait-for-pods-ready against kueue@228b26ad0
 
 Audit of wait-for-pods-ready against kueue@228b26ad0: 42 claims checked, 1 fixed.
