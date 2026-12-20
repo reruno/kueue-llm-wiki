@@ -70,6 +70,7 @@ comments: 2
 - 2026-09-22T08:26:15Z · @hahahaheihei referenced in PR [#14610](https://github.com/kubernetes-sigs/kueue/pull/14610)
 - 2026-10-28T11:32:54Z · @kshalot referenced in PR [#17679](https://github.com/kubernetes-sigs/kueue/pull/17679)
 - 2026-12-08T10:57:55Z · @ekam-walia referenced in issue [#20702](https://github.com/kubernetes-sigs/kueue/issues/20702)
+- 2026-12-18T13:14:10Z · @kenilghetia referenced in PR [#21089](https://github.com/kubernetes-sigs/kueue/pull/21089)
 
 ## Review threads (1, 1 unresolved)
 

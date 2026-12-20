@@ -3,12 +3,13 @@ kind: issue
 number: 8869
 title: "DRAFT: Temporary Nominal Quota Reassignment via ResourceQuotaLease (Alternative to Uber ClusterQueue)"
 url: "https://github.com/kubernetes-sigs/kueue/issues/8869"
-state: open
+state: closed
+state_reason: not_planned
 author: ichekrygin
 author_association: MEMBER
 created: 2026-01-29T01:55:29Z
-updated: 2026-11-18T19:28:02Z
-closed: null
+updated: 2026-12-18T20:25:36Z
+closed: 2026-12-18T20:25:35Z
 labels: ["lifecycle/rotten"]
 milestone: null
 assignees: []
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 3
-comments: 15
+comments: 17
 ---
 
 # Issue #8869: DRAFT: Temporary Nominal Quota Reassignment via ResourceQuotaLease (Alternative to Uber ClusterQueue)
@@ -313,3 +314,6 @@ Indeed I think one of the strengths of the UberClusterQueue KEP currently is tha
 - 2026-10-19T18:41:20Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-18T19:27:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-6989216757)
 - 2026-11-18T19:28:01Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-18T20:25:28Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-7852394429)
+- 2026-12-18T20:25:35Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-18T20:25:36Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/8869#issuecomment-7852397463)

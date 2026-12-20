@@ -272,3 +272,4 @@ In fact, this sounds like https://github.com/kubernetes-sigs/kueue/issues/5235.
 - 2025-07-13T01:07:43Z · @k8s-ci-robot closed this (not_planned)
 - 2025-07-13T01:07:44Z · @k8s-ci-robot (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/4141#issuecomment-3066313002)
 - 2026-11-27T21:12:24Z · @Anvil-Late referenced in PR [#19898](https://github.com/kubernetes-sigs/kueue/pull/19898)
+- 2026-12-18T16:32:37Z · @Anvil-Late referenced in PR [#21432](https://github.com/kubernetes-sigs/kueue/pull/21432)

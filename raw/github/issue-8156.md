@@ -7,11 +7,11 @@ state: open
 author: "hdp617"
 author_association: CONTRIBUTOR
 created: 2025-12-09T19:25:44Z
-updated: 2026-12-18T08:09:30Z
+updated: 2026-12-18T11:21:40Z
 closed: null
 labels: ["kind/feature", "priority/important-longterm", "area/multikueue"]
 milestone: null
-assignees: []
+assignees: ["payjain"]
 participants: ["hdp617", "mimowo", "payjain"]
 mentioned: ["mimowo"]
 issue_type: null
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 7
+comments: 8
 ---
 
 # Issue #8156: MultiKueue: Support label selector in MultiKueueConfig
@@ -144,3 +144,11 @@ I'm happy to write it once the direction is clear.
 1. i would start with mutualliz exlusive. we can relax when use cases show up.
 2. yes, unless you have a better idea, i dont for now
 3. separate
+
+### 2026-12-18T11:21:36Z · @payjain commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8156#issuecomment-7838870837)
+
+Thanks @mimowo, I will write the KEP along those lines.
+
+/assign
+
+- 2026-12-18T11:21:39Z · @kubernetes-prow assigned @payjain

@@ -140,3 +140,4 @@ Let's consider the discussion in a new issue: #5250
 - 2025-05-15T15:46:30Z · @k8s-ci-robot closed this (completed)
 - 2025-05-15T16:25:38Z · @kannon92 referenced in issue [#5260](https://github.com/kubernetes-sigs/kueue/issues/5260)
 - 2026-11-27T21:12:24Z · @Anvil-Late referenced in PR [#19898](https://github.com/kubernetes-sigs/kueue/pull/19898)
+- 2026-12-18T16:32:37Z · @Anvil-Late referenced in PR [#21432](https://github.com/kubernetes-sigs/kueue/pull/21432)
