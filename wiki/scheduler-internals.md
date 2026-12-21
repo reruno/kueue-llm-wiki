@@ -234,7 +234,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L649-L666
   - id: pkg-workload-workload.go-isadmissible-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/workload.go#L1391-L1394
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:33:14Z" }
+  - id: pr-21405
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21405
+  - id: pkg-scheduler-scheduler.go-requeueevents-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1578-L1613
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
 
@@ -390,6 +394,8 @@ After the loop, `finishEntry` ([`pkg/scheduler/scheduler.go:493`](https://github
 3. `Manager.RequeueWorkload` ([`pkg/cache/queue/manager.go:840`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/manager.go#L840)) puts the Workload back. `ClusterQueue.RequeueIfNotPresent` ([`pkg/cache/queue/cluster_queue.go:851`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L851)) decides if the requeue is "immediate" (back to the heap) or not (to `inadmissibleWorkloads`). See the table on [queueing-strategy](queueing-strategy.md#what-happens-to-a-head-that-is-not-admitted).
 4. If the Workload was requeued, has a `retryAt` and has reason `NoFit`, `PreemptionNoCandidates` or generic, it arms a timed retry (`qcache.NotifyRetryInadmissibleAfter`).
 5. For a `notNominated`, `skipped` or `preemptionGated` entry, it writes `QuotaReserved=False` with the reason and message, updates `resourceRequests`, and records a Warning event with the same reason. A `preemptionGated` entry also gets the `BlockedOnPreemptionGates` condition.
+
+Both Warning events (`SecondPassFailed` and the event with the condition reason) pass the truncated message as an argument to the fixed format `"%s"`. Before PR #21405, the message itself was the format string, so a literal `%s` in it showed as `%!s(MISSING)` in the event.[^pkg-scheduler-scheduler.go-requeueevents-354e][^pr-21405]
 
 Requeue reasons that the scheduler sets: `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `PendingPreemption`, `PreemptionFailed`, `PendingMigration`, `NamespaceMismatch`, `FailedAfterNomination`, `SnapshotFailed`, `DeferredMidCycle`, and the generic reason `""` ([`pkg/cache/queue/cluster_queue.go:58`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L58-L72)).
 
@@ -751,6 +757,8 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^pr-18823]: [PR #18823](https://github.com/kubernetes-sigs/kueue/pull/18823)
 [^pr-17962]: [PR #17962](https://github.com/kubernetes-sigs/kueue/pull/17962)
 [^pr-18750]: [PR #18750](https://github.com/kubernetes-sigs/kueue/pull/18750)
+[^pr-21405]: [PR #21405](https://github.com/kubernetes-sigs/kueue/pull/21405)
+[^pkg-scheduler-scheduler.go-requeueevents-354e]: [`pkg/scheduler/scheduler.go` L1578-L1613](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1578-L1613)
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
 [^pr-19167]: [PR #19167](https://github.com/kubernetes-sigs/kueue/pull/19167)
 [^pr-18180]: [PR #18180](https://github.com/kubernetes-sigs/kueue/pull/18180)

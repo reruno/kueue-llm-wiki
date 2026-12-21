@@ -145,6 +145,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/19972
   - id: cmd-kueuectl-app-list-list_workload.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload.go#L505-L523
+  - id: cmd-kueuectl-app-list-list_workload.go-run-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload.go#L261-L365
+  - id: cmd-kueuectl-app-list-list_workload_printer.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload_printer.go#L172-L218
+  - id: pr-21426
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21426
+  - id: pr-21252
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21252
+  - id: pr-21276
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21276
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -280,9 +290,13 @@ The command lists again without the job-uid label when the first query is empty,
 **Search structure after pr-16850.** `WorkloadOptions.Run()` (`cmd/kueuectl/app/list/list_workload.go`) now decides the search once:
 
 1. Without `--for`, a single paginated `listAndPrint` with the user selector.
-2. With `--for`, the selector is `<user -l>,kueue.x-k8s.io/job-uid=<uid>`. The owner-reference fallback (user selector only, filtered by `filterByOwnerReference(ownerUID)`) starts **only if the first page of the job-uid search is empty and has no continue token**. The first page is reused, not listed again, so the API server sees the same requests as before.
+2. With `--for`, the selector is `<user -l>,kueue.x-k8s.io/job-uid=<uid>`. The owner-reference fallback (user selector only, filtered by `filterByOwnerReference(ownerUID)`) starts **only if the job-uid search finds no Workload on any page**. The first page with items is reused, not listed again.
 
-Previously a job-uid search that spanned pages and ended with an empty page could start the fallback and print Workloads twice. Pagination is in `forEachWorkloadPage`/`listWorkloadPage`, printing in `printWorkloadPage`/`listAndPrint`; `filterList` takes `ownerUID *types.UID` (`nil` = no owner filter)[^pr-16850] (fixes [issue #16120](https://github.com/kubernetes-sigs/kueue/issues/16120)).
+Previously a job-uid search that spanned pages and ended with an empty page could start the fallback and print Workloads twice. Pagination is in `forEachWorkloadPage`, printing in `printWorkloadPage`/`listAndPrint`; `filterList` takes `ownerUID *types.UID` (`nil` = no owner filter)[^pr-16850] (fixes [issue #16120](https://github.com/kubernetes-sigs/kueue/issues/16120)).
+
+**Empty pages with a continue token (PR #21426).** Kubernetes allows a filtered list page to be empty and still have a continue token. After PR #16850, the CLI looked only at the first page of the job-uid search. If that page was empty but had a token, and all pages were empty, the CLI did not start the owner-reference fallback.[^pr-21426] Now `nextWorkloadPage` follows the continue tokens. It returns the first page with items, or the last page when no token is left, or an error. `Run` starts the fallback when this page is empty. The fallback lists with the user selector and no continue token. `forEachWorkloadPage` also calls `nextWorkloadPage`, so it skips empty pages in the middle of a list.[^cmd-kueuectl-app-list-list_workload.go-run-354e]
+
+**`JOB TYPE` column.** `apiResourceType(singularName, group)` in `list_workload_printer.go` gives the column value `<singularName>.<group>`, or only `<singularName>` when the group is empty. A value longer than `crdTypeMaxLength` is cut and ends with `...`. An owner without a discovered singular name adds no value. `crdTypes` takes the singular name from the discovered resource, and the group from the `apiVersion` of the owner reference. Discovery leaves `APIResource.Group` empty, which caused the bug that PR #20755 fixed. PR #21252 and PR #21276 changed only the signature and removed a redundant check. They do not change the output.[^pr-21252][^pr-21276][^cmd-kueuectl-app-list-list_workload_printer.go-354e]
 
 **Workloads without `spec.queueName`.** `localQueues()` called `LocalQueues(ns).Get(ctx, "")` for any non-admitted Workload with an empty queue name. client-go rejects an empty name with `resource name may not be empty`, which `IgnoreNotFound` does not filter, so the **whole** `list workload` failed. Such Workloads are now listed with empty LOCALQUEUE and CLUSTERQUEUE columns[^pr-16667] (backports [PR #16986](https://github.com/kubernetes-sigs/kueue/pull/16986), [PR #16978](https://github.com/kubernetes-sigs/kueue/pull/16978)).
 
@@ -369,6 +383,11 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^issue-19873]: [issue #19873](https://github.com/kubernetes-sigs/kueue/issues/19873)
 [^pr-16040]: [PR #16040](https://github.com/kubernetes-sigs/kueue/pull/16040)
 [^pr-16850]: [PR #16850](https://github.com/kubernetes-sigs/kueue/pull/16850)
+[^pr-21426]: [PR #21426](https://github.com/kubernetes-sigs/kueue/pull/21426)
+[^pr-21252]: [PR #21252](https://github.com/kubernetes-sigs/kueue/pull/21252)
+[^pr-21276]: [PR #21276](https://github.com/kubernetes-sigs/kueue/pull/21276)
+[^cmd-kueuectl-app-list-list_workload.go-run-354e]: [`cmd/kueuectl/app/list/list_workload.go` L261-L365](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload.go#L261-L365)
+[^cmd-kueuectl-app-list-list_workload_printer.go-354e]: [`cmd/kueuectl/app/list/list_workload_printer.go` L172-L218](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload_printer.go#L172-L218)
 [^pr-16667]: [PR #16667](https://github.com/kubernetes-sigs/kueue/pull/16667)
 [^pr-15866]: [PR #15866](https://github.com/kubernetes-sigs/kueue/pull/15866)
 [^pr-15963]: [PR #15963](https://github.com/kubernetes-sigs/kueue/pull/15963)

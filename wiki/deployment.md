@@ -38,6 +38,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21339
   - id: charts-kueue-templates-prometheus-monitor.yaml-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/templates/prometheus/monitor.yaml#L31-L40
+  - id: charts-kueue-README.md-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/README.md#L328
+  - id: pr-21301
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21301
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -73,7 +77,7 @@ The flow has three steps. `make manifests` writes the CRDs, the `manager-role` C
 
 ### Overlays
 
-`make artifacts` renders each overlay into one release file. It also renders the experimental `kueue-populator` and `kueue-priority-booster` configs[^Makefile-artifacts]:
+`make artifacts` renders each overlay into one release file. It also renders the experimental `kueue-priority-booster` config[^Makefile-artifacts]. Before PR #21370, it also rendered the `kueue-populator` config. That PR moved the populator to the `kubernetes-sigs/kueue-addons` repository:
 
 | Overlay | Release file | Content |
 |---|---|---|
@@ -117,6 +121,7 @@ The chart is `charts/kueue`. `Chart.yaml` has the chart version (`APP_VERSION`) 
 | `networkPolicy.enabled`, `networkPolicy.extraIngress` | `false`, `[]` | Install the ingress NetworkPolicies. They are skipped for the manager when `hostNetwork` is on. |
 | `webhookService.ipDualStack.enabled` | `false` | Dual-stack webhook Service. |
 | `mutatingWebhook.reinvocationPolicy` | `Never` | The reinvocation policy of the mutating webhooks. |
+| `integrationWebhooks.objectSelector` | `{}` | An `objectSelector` for the mutating and validating webhooks of the job integrations. It does not apply to the webhooks of the Kueue API group or to the Pod webhooks. Empty means no selector. Use it so that objects that Kueue does not manage do not depend on the Kueue webhook server.[^charts-kueue-README.md-354e] Added by [PR #19898](https://github.com/kubernetes-sigs/kueue/pull/19898).[^pr-21301] |
 
 Sources: `charts/kueue/values.yaml`[^charts-kueue-values.yaml]. `charts/kueue/README.md` lists every value; `make generate-helm-docs` generates it.
 
@@ -167,6 +172,8 @@ The visibility API is an aggregated API server inside the manager. It starts whe
 [^config-default-kustomization.yaml]: [`config/default/kustomization.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/default/kustomization.yaml)
 [^issue-21339]: [issue #21339](https://github.com/kubernetes-sigs/kueue/issues/21339)
 [^charts-kueue-templates-prometheus-monitor.yaml-354e]: [`charts/kueue/templates/prometheus/monitor.yaml` L31-L40](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/templates/prometheus/monitor.yaml#L31-L40)
+[^charts-kueue-README.md-354e]: [`charts/kueue/README.md` L328](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/README.md#L328)
+[^pr-21301]: [PR #21301](https://github.com/kubernetes-sigs/kueue/pull/21301) (release-0.21 cherry-pick of PR #19898, with the release note)
 [^config-alpha-enabled-manager_config_patch.yaml]: [`config/alpha-enabled/manager_config_patch.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/alpha-enabled/manager_config_patch.yaml)
 [^Makefile-artifacts]: [`Makefile` L416-L430](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L416-L430)
 [^charts-kueue-values.yaml]: [`charts/kueue/values.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/values.yaml)

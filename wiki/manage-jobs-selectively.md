@@ -46,7 +46,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go
   - id: pkg-cache-queue-cluster_queue.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:40:25Z" }
+  - id: pr-21370
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21370
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -130,6 +132,8 @@ As of v0.18 the integration **webhooks** themselves carry a `namespaceSelector` 
 
 The experimental `kueue-populator` component (`cmd/experimental/kueue-populator/`) used to take its own separate Helm value for the namespace selector. [PR #11218](https://github.com/kubernetes-sigs/kueue/pull/11218) (fixes [issue #7852](https://github.com/kubernetes-sigs/kueue/issues/7852)) makes its Helm chart read Kueue's manager config (`controllerManagerConfigYaml`) and copy `managedJobsNamespaceSelector` into the populator config, so the populator operates on the same namespaces as the controller by default. An explicit `kueuePopulator.config.managedJobsNamespaceSelector` override is still honored to restrict the populator independently.
 
+History: [PR #21370](https://github.com/kubernetes-sigs/kueue/pull/21370) removed `cmd/experimental/kueue-populator` from the Kueue repository. The `kubernetes-sigs/kueue-addons` repository now has the populator and its chart. This wiki does not check that repository. The release note of the PR is "ACTION REQUIRED": a user who installs Kueue through the populator chart with `kueue.enabled: true` must install Kueue from the `kueue` chart before an upgrade past v0.21.[^pr-21370]
+
 ## Defaulting webhooks respect the selector (v0.20.0)
 
 Before [PR #13375](https://github.com/kubernetes-sigs/kueue/pull/13375), LocalQueue defaulting ignored `managedJobsNamespaceSelector` for every integration except Pod. In an excluded namespace that had a `default` LocalQueue, a Job got `queue-name: default`, was suspended, and then was never reconciled. Since v0.20.0 both defaulting paths check the selector: `ApplyDefaultLocalQueue` (#13375) and `ApplyDefaultWorkloadPriorityClass` (#15851, also v0.18.10). Jobs in excluded namespaces are left unchanged. See [local-queue-defaulting](local-queue-defaulting.md) and [workload-priority: Defaulting respects the namespace selector](workload-priority.md#defaulting-respects-the-namespace-selector)[^pr-13375][^CHANGELOG-CHANGELOG-0.20.md].
@@ -187,3 +191,4 @@ This section is about the ClusterQueue `spec.namespaceSelector`, not about `mana
 [^pr-19306]: [PR #19306](https://github.com/kubernetes-sigs/kueue/pull/19306)
 [^pkg-cache-queue-inadmissible_workloads.go]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go#L183-L223)
 [^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L338-L342)
+[^pr-21370]: [PR #21370](https://github.com/kubernetes-sigs/kueue/pull/21370)

@@ -74,7 +74,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L451
   - id: pkg-controller-tas-topology_controller.go-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/topology_controller.go#L126
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T12:05:33Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
@@ -1354,20 +1354,19 @@ See: [kueuectl](kueuectl.md).
 ### kueue-importer
 
 The importer is a tool that brings running Pods under Kueue management.
-Code: `cmd/importer/`.
+It was in `cmd/importer/` until PR #21265. It is now in the `kubernetes-sigs/kueue-addons` repository.
 See: [importer](importer.md).
 
 ### Experimental integrations
 
-The experimental integrations are controllers in `cmd/experimental/` that are not part of the Kueue binary, for example `kueue-populator` and `kueue-priority-booster`.[^cmd-experimental-README.md]
+The experimental integrations are controllers in `cmd/experimental/` that are not part of the Kueue binary, for example `kueue-priority-booster`.[^cmd-experimental-README.md]
 Kueue releases do not include their images, and the project does not promise long-term support for them.
-`kueue-populator` creates a LocalQueue in each namespace that the `namespaceSelector` of a ClusterQueue selects.
 See: [experimental-tools](experimental-tools.md).
 
 ### kueue-populator
 
-`kueue-populator` is an experimental controller that creates a LocalQueue in each namespace that the `namespaceSelector` of a ClusterQueue selects.
-Code: `cmd/experimental/kueue-populator/`.
+`kueue-populator` is a controller that creates a LocalQueue in each namespace that the `namespaceSelector` of a ClusterQueue selects.
+It was in `cmd/experimental/kueue-populator/` until PR #21370. It is now in the `kubernetes-sigs/kueue-addons` repository.
 See: [experimental-tools](experimental-tools.md).
 
 ### kueue-priority-booster

@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 8/9)
+
+Sources used: pr-21271, pr-21368, pr-21325, pr-21405, pr-21426, pr-21252, pr-21276, pr-21370, pr-21265, pr-21241, pr-21301 (cherry-pick of pr-19898), pr-21411. Code checked at kueue@354e0027e. The wiki already covers the main PRs of the cherry-picks pr-21255/pr-21256 (PR #21179), pr-21266/pr-21267 (PR #21178), pr-21282/pr-21283 (PR #21023), pr-21369/pr-21372 (PR #19951) and pr-21423/pr-21424 (PR #21089). pr-21285/pr-21286/pr-21287 are TAS allocation optimizations without a behaviour change. The other files of this part are open PRs (for example pr-21244, pr-21254, pr-21277, pr-21313, pr-21407, pr-21408, pr-21418), PRs closed without a merge, OWNERS and docs-site changes, and test, lint, CI and dependency changes.
+
+- [dynamic-quota-orchestration](dynamic-quota-orchestration.md): New section on scoped ClusterQueue update events: `mapClusterQueueUpdate` enqueues only the DQOs on the old or new Cohort path, the root DQO and the owner DQOs, with the fallbacks to all DQOs (PR #21368). The write-order bullet now gives how `planEffectiveQuotasUpdate` classifies a target, the renew-only exceptions of `renewableQuotas`, and the cases that the order does not protect (PR #21271).
+- [queueing-strategy](queueing-strategy.md): PR #21325 moved the inflight status check into `admissibilityStatusChanged`, added `reclaimablePods`, `requeueState`, `Evicted` and `Requeued`, and made `PushOrUpdate` react only to a gate that opens.
+- [scheduler-internals](scheduler-internals.md): The requeue Warning events use the fixed format `"%s"`, so a literal `%s` in the message is kept (PR #21405).
+- [kueuectl](kueuectl.md): `list workload --for` follows continue tokens past empty pages before it starts the owner-reference fallback (PR #21426). New text on the `JOB TYPE` column and `apiResourceType` (PR #21252, PR #21276). Corrected the stale "first page has no continue token" rule.
+- [deployment](deployment.md): New Helm value `integrationWebhooks.objectSelector` (PR #19898 via pr-21301). `make artifacts` no longer renders the kueue-populator config (PR #21370).
+- [manage-jobs-selectively](manage-jobs-selectively.md): History note that PR #21370 moved the kueue-populator to kueue-addons, with the action-required upgrade note.
+- [glossary](glossary.md): The importer and kueue-populator entries no longer give `cmd/` paths on main; both tools are in kueue-addons (PR #21265, PR #21370).
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 7/9)
 
 Sources used: pr-19419, pr-19550, pr-19557, pr-19909, pr-20829, pr-19951, pr-19952, pr-20069, pr-20628, pr-20737, pr-21144, pr-21176, pr-21179, pr-21068. Code checked at kueue@354e0027e. The wiki already covers these merged PRs: pr-19658, pr-19806, pr-19828, pr-19934, pr-19936, pr-19938, pr-20065, pr-20406, pr-20498, pr-20755, pr-21023, pr-21054, and the backports pr-21026 and pr-21048. The other files of this part are open PRs, PRs closed without a merge, refactors (pr-19921, pr-20112, pr-20114), release-branch cherry-picks, OWNERS changes, and test, lint and dependency changes.

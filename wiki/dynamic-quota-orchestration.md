@@ -112,6 +112,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21262
   - id: pkg-controller-core-dqo-distribution.go-354e002
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution.go#L306-L388
+  - id: pr-21271
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21271
+  - id: pr-21368
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21368
+  - id: pkg-controller-core-dqo-distribution_update_plan.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution_update_plan.go
+  - id: pkg-controller-core-dqo-reconciler.go-354e002
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/reconciler.go#L219-L278
+  - id: pkg-controller-core-dqo-distribution.go-owns
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution.go#L237-L240
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -216,7 +226,19 @@ The DQO controller watches these objects:[^pkg-controller-core-dqo-reconciler.go
 
 - The DQO itself.
 - CapacityProvider. An event enqueues each DQO that lists the provider, through the index `spec.capacityDiscovery.providers.name`.
-- ClusterQueue and Cohort. An event enqueues all distributing DQOs (index `spec.capacityDistribution.isDistributing`). The filter `participantUpdatePredicate` passes a generation change. It also passes a change of `status.effectiveQuotas.orchestratorRef`: the field appears, goes away, or names a different owner.
+- ClusterQueue and Cohort. The filter `participantUpdatePredicate` passes a generation change. It also passes a change of `status.effectiveQuotas.orchestratorRef`: the field appears, goes away, or names a different owner. A Cohort event enqueues all distributing DQOs (index `spec.capacityDistribution.isDistributing`). A ClusterQueue create, delete or generic event also enqueues all distributing DQOs. A ClusterQueue update enqueues only the affected DQOs (see *Scoped ClusterQueue update events*).
+
+### Scoped ClusterQueue update events
+
+Before [PR #21368](https://github.com/kubernetes-sigs/kueue/pull/21368), each ClusterQueue update that passed the filter enqueued every distributing DQO. Unrelated quota trees then also reconciled.[^pr-21368] Now `clusterQueueEventHandler` maps an update through `mapClusterQueueUpdate`:[^pkg-controller-core-dqo-reconciler.go-354e002]
+
+1. It lists the distributing DQOs from the index. If the list fails, it logs the error and enqueues nothing. If the list is empty, it enqueues nothing.
+2. If the old and the new ClusterQueue have different UIDs, it enqueues all distributing DQOs.
+3. It walks the Cohort ancestors of the old `spec.cohortName` with `walkCohortAncestors`. If `spec.cohortName` changed, it also walks the new path, and stops at the first Cohort that it saw before. A Cohort without an object ends the walk as an implicit root.
+4. If a walk fails (a cycle, or a read error other than `NotFound`), it enqueues all distributing DQOs.
+5. Else it enqueues a DQO when one of these is true: the DQO root is this ClusterQueue; the DQO root is a Cohort on the old or the new path; or `ownsEffectiveQuotas` reports that the DQO wrote the old or the new `status.effectiveQuotas`. `ownsEffectiveQuotas` compares the owner name, kind and API group.[^pkg-controller-core-dqo-distribution.go-owns]
+
+The owner check keeps the handoff of [PR #18594](https://github.com/kubernetes-sigs/kueue/pull/18594) and the takeover of [PR #19936](https://github.com/kubernetes-sigs/kueue/pull/19936) working: the previous owner and the new root DQO both get the event.[^pr-21368]
 - Other DQOs. An event enqueues the other distributing DQOs. The filter `otherDQOUpdatePredicate` passes a generation change, the start of deletion, and a change of `Distributed=False`.
 
 ## Reconcile flow
@@ -324,7 +346,11 @@ Source: pr-18314.md (implements the KEP-12382 update pr-18111.md). Problem: afte
 ## Distribution condition reporting
 
 - **`DistributionIncomplete` ([PR #18552](https://github.com/kubernetes-sigs/kueue/pull/18552); v0.20.6 via pr-18675).** If a participant's status update fails mid-redistribution, the reconcile errors but used to keep `Distributed=True` although persisted quotas were a mix of old and new. It now sets `Distributed=Unknown` with reason `DistributionIncomplete` (Unknown, not False, so DQO ownership/takeover rules, which key off `Distributed=False`, are unaffected) and restores `True/QuotasDistributed` after a successful reconcile. This does **not** make redistribution atomic or admission-safe: briefly, reservations can exceed discovered capacity. This is a known limitation on main ([issue #18548](https://github.com/kubernetes-sigs/kueue/issues/18548)).
-- **Write order of a redistribution ([PR #21271](https://github.com/kubernetes-sigs/kueue/pull/21271), fixes [issue #21262](https://github.com/kubernetes-sigs/kueue/issues/21262)).** The DQO writes `status.effectiveQuotas` one object at a time, and the scheduler cache sees each write separately. Before the fix, the DQO wrote all ClusterQueues and then all Cohorts in list order. If a decrease came before its compensating increase, the sum of nominal quota in the subtree went below the usage for a short time. The scheduler then saw a negative available capacity at the root and preempted more Workloads than necessary. The issue example preempts 576 units for a 64-unit Workload.[^issue-21262] Now `applyEffectiveQuotas` puts each target in one of three groups and writes them in this order: targets with only increases, targets with increases and decreases, and targets with only decreases or renewals. If an update that has an increase fails, the DQO does no more quota changes in this reconcile. It continues only the renewals of `expirationTime`, and retries the rest at the next reconcile.[^pkg-controller-core-dqo-distribution.go-354e002] The order accepts a short overcommit, so it does not fix [issue #18548](https://github.com/kubernetes-sigs/kueue/issues/18548). The redistribution is still not atomic.[^issue-21262]
+- **Write order of a redistribution ([PR #21271](https://github.com/kubernetes-sigs/kueue/pull/21271), fixes [issue #21262](https://github.com/kubernetes-sigs/kueue/issues/21262)).** The DQO writes `status.effectiveQuotas` one object at a time, and the scheduler cache sees each write separately. Before the fix, the DQO wrote all ClusterQueues and then all Cohorts in list order. If a decrease came before its compensating increase, the sum of nominal quota in the subtree went below the usage for a short time. The scheduler then saw a negative available capacity at the root and preempted more Workloads than necessary. The issue example preempts 576 units for a 64-unit Workload.[^issue-21262] Now `applyEffectiveQuotas` puts each target in one of three groups and writes them in this order: targets with only increases, targets with increases and decreases, and targets with only decreases or renewals. If an update that has an increase fails, the DQO does no more quota changes in this reconcile. It continues only the renewals of `expirationTime`, and retries the rest at the next reconcile.[^pkg-controller-core-dqo-distribution.go-354e002] A failed update without an increase does not stop the other updates.[^pr-21271]
+  - **How DQO classifies a target.** `planEffectiveQuotasUpdate` compares the new quota with the quota that the scheduler uses now: the active `status.effectiveQuotas`, else `spec.resourceGroups`. It compares only `nominalQuota`, for the object as a whole, not for each flavor and resource. A flavor or resource with a positive quota that the new quota does not list counts as a decrease, and sets `removesQuota`.[^pkg-controller-core-dqo-distribution_update_plan.go]
+  - **Renew-only mode.** After a failed increase, `renewableQuotas` gives a copy of the current effective quota with only a new `expirationTime`. It gives nothing, so DQO does not write the object, when the effective quota is not set, has `EffectiveQuotaActive=False`, has a different `orchestratorRef`, or `removesQuota` is true.[^pkg-controller-core-dqo-distribution_update_plan.go]
+  - **Cases that the order does not protect.** Two or more targets with mixed changes: DQO writes them in list order, so the sum can drop for a short time. An expired effective quota. Quota that moves between a ClusterQueue and a Cohort: the scheduler cache gets the two kinds from separate watches.[^pr-21271]
+  - The order accepts a short overcommit, so it does not fix [issue #18548](https://github.com/kubernetes-sigs/kueue/issues/18548). The redistribution is still not atomic.[^issue-21262]
 - **Message truncation ([PR #18578](https://github.com/kubernetes-sigs/kueue/pull/18578), fixes issue-18570; v0.20.6).** `setDistributionCondition` passes messages through `api.TruncateConditionMessage`; messages over 32 KiB were rejected by the API server. `setDiscoveryCondition` was not changed in that PR.
 
 ## Handoff after subtree changes ([PR #18594](https://github.com/kubernetes-sigs/kueue/pull/18594))
@@ -333,7 +359,7 @@ A ClusterQueue or Cohort moved between two active DQO subtrees kept its `orchest
 
 ## Requeue after an external release of effective quota (pr-19936; v0.20.10, and v0.21.1 via pr-20270)
 
-An orchestrator that was blocked with `EffectiveQuotasConflict` stayed blocked after an external controller released the `status.effectiveQuotas` ownership of a [cluster-queue](cluster-queue.md) or [cohort](cohort.md) in its subtree, because nothing re-enqueued it. The ClusterQueue and Cohort watches passed only generation changes, and a status update does not change the generation. PR #19936 (fixes issue #19935) replaced the filter with `participantUpdatePredicate`. It also passes an update where `status.effectiveQuotas.orchestratorRef` appears, goes away or changes. A renewal by the same owner stays filtered. The event enqueues all distributing DQOs, so the conflict is evaluated again and distribution continues.[^pr-19936][^pr-20270][^pkg-controller-core-dqo-reconciler.go]
+An orchestrator that was blocked with `EffectiveQuotasConflict` stayed blocked after an external controller released the `status.effectiveQuotas` ownership of a [cluster-queue](cluster-queue.md) or [cohort](cohort.md) in its subtree, because nothing re-enqueued it. The ClusterQueue and Cohort watches passed only generation changes, and a status update does not change the generation. PR #19936 (fixes issue #19935) replaced the filter with `participantUpdatePredicate`. It also passes an update where `status.effectiveQuotas.orchestratorRef` appears, goes away or changes. A renewal by the same owner stays filtered. In PR #19936, the event enqueued all distributing DQOs, so the conflict is evaluated again and distribution continues. Since PR #21368, a ClusterQueue update enqueues only the affected DQOs. The DQO that the old or the new `orchestratorRef` names is one of them (see *Scoped ClusterQueue update events*).[^pr-21368][^pr-19936][^pr-20270][^pkg-controller-core-dqo-reconciler.go]
 
 ## Built-in capacity providers (Alpha, v0.21)
 
@@ -398,3 +424,8 @@ Source: pr-18382.md (KEP-17401), raw/kueue/pkg/controller/admissionchecks/multik
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md)
 [^issue-21262]: [issue #21262](https://github.com/kubernetes-sigs/kueue/issues/21262)
 [^pkg-controller-core-dqo-distribution.go-354e002]: [`pkg/controller/core/dqo/distribution.go` L306-L388](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution.go#L306-L388)
+[^pr-21271]: [PR #21271](https://github.com/kubernetes-sigs/kueue/pull/21271)
+[^pr-21368]: [PR #21368](https://github.com/kubernetes-sigs/kueue/pull/21368)
+[^pkg-controller-core-dqo-distribution_update_plan.go]: [`pkg/controller/core/dqo/distribution_update_plan.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution_update_plan.go)
+[^pkg-controller-core-dqo-reconciler.go-354e002]: [`pkg/controller/core/dqo/reconciler.go` L219-L278](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/reconciler.go#L219-L278)
+[^pkg-controller-core-dqo-distribution.go-owns]: [`ownsEffectiveQuotas` in `pkg/controller/core/dqo/distribution.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution.go#L237-L240)
