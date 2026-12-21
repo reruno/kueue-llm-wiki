@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Audit of release-process against kueue@354e0027e
+
+Audit of release-process against kueue@354e0027e: 48 claims checked, 4 fixed.
+
+- [release-process](release-process.md): `image-pushing-postsubmit` no longer pushes the kueue-populator image, and `image-pushing-periodic` builds only the Ray-mini image. PR #21265 and PR #21370 moved the importer and the kueue-populator to `kueue-addons`. The text now says this as history.
+- [release-process](release-process.md): `hack/helm-chart-package.sh` packages only the `kueue` and `kueue-priority-booster` charts. The page now says that the release scripts on main still promote the kueue-populator for release-0.20 and release-0.21.
+- [release-process](release-process.md): The release artifacts no longer include `kueue-populator.yaml`.
+- [release-process](release-process.md): The v0.20.10 tracking issue #20093 is now marked as closed.
+
 ### Audit of review-practices against kueue@354e0027e
 
 Audit of review-practices against kueue@354e0027e: 36 claims checked, 2 fixed.

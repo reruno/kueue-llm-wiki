@@ -223,8 +223,6 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
   - id: cloudbuild.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cloudbuild.yaml
-  - id: hack-helm-chart-package.sh
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/helm-chart-package.sh
   - id: .github-workflows-release-utils.yml
     resource: https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/.github/workflows/release-utils.yml
   - id: CHANGELOG-CHANGELOG-0.21.md
@@ -241,14 +239,20 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20915
   - id: Makefile-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile
-  - id: Makefile-2d1f
-    resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/Makefile
+  - id: Makefile-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/Makefile
+  - id: hack-helm-chart-package.sh-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/helm-chart-package.sh
+  - id: pr-21265
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21265
+  - id: pr-21370
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21370
   - id: go.mod
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/go.mod
   - id: issue-1896
     resource: https://github.com/kubernetes-sigs/kueue/issues/1896
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:48:26Z" }
-x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:43:00Z" }
+x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
 
 # Release process
@@ -363,9 +367,9 @@ flowchart TD
 
 What each build step produces:
 
-- **Staging images.** A pushed tag (or a branch push) starts the image-pushing postsubmit. It runs Cloud Build with `cloudbuild.yaml` on an `E2_HIGHCPU_32` machine, which calls `make image-pushing-postsubmit`[^cloudbuild.yaml]. That target runs `image-push`, `helm-chart-push`, `kueueviz-image-push`, `kueue-populator-image-push` and `kueue-priority-booster-image-push` with `make -j2`, so at most two run at the same time[^Makefile-a3b8]. The images go to `us-central1-docker.pkg.dev/k8s-staging-images/kueue` with two tags: `$(GIT_TAG)` and `$(RELEASE_BRANCH)` (for example `main`)[^Makefile]. `cloudbuild-periodic.yaml` runs `make image-pushing-periodic` for the importer and Ray-mini images only[^Makefile-2d1f].
-- **Helm charts.** `hack/helm-chart-package.sh` packages the `kueue`, `kueue-populator` and `kueue-priority-booster` charts and pushes them to `<staging registry>/charts` as OCI artifacts. If `GIT_TAG` matches `^v[0-9]+(\.[0-9]+){1,2}$` (a final release, not `-rc` or `-devel`), the script writes `registry.k8s.io/kueue` into the chart values, because the promotion copies those images there[^hack-helm-chart-package.sh].
-- **Release artifacts.** `make release-artifacts` runs `artifacts` with `ARTIFACTS=release-artifacts`. `verify-git-tag` first rejects a `GIT_TAG` that does not match `^vX.Y.Z(-rc.N|-devel)?(-<n>-g<sha>)?(-dirty)?$`. Thus it also accepts `git describe` output such as `vX.Y.Z-<n>-g<sha>` and a `-dirty` suffix[^Makefile-a3b8]. The target then writes the packaged charts, `manifests.yaml` (`config/default`), `manifests-dev.yaml`, `manifests-alpha-enabled.yaml`, `prometheus.yaml`, `visibility-apf.yaml`, `kueueviz.yaml`, `kueueviz-single-host.yaml`, `network-policies.yaml`, `kueue-populator.yaml`, `kueue-priority-booster.yaml`, `workload-map.yaml`, `alpha-crds.yaml`, and the `kubectl-kueue` binaries for `CLI_PLATFORMS`[^Makefile]. See [deployment](deployment.md) for what each overlay contains.
+- **Staging images.** A pushed tag (or a branch push) starts the image-pushing postsubmit. It runs Cloud Build with `cloudbuild.yaml` on an `E2_HIGHCPU_32` machine, which calls `make image-pushing-postsubmit`[^cloudbuild.yaml]. That target runs `image-push`, `helm-chart-push`, `kueueviz-image-push` and `kueue-priority-booster-image-push` with `make -j2`, so at most two run at the same time[^Makefile-354e]. The images go to `us-central1-docker.pkg.dev/k8s-staging-images/kueue` with two tags: `$(GIT_TAG)` and `$(RELEASE_BRANCH)` (for example `main`)[^Makefile]. `cloudbuild-periodic.yaml` runs `make image-pushing-periodic`, which builds only the Ray-mini image[^Makefile-354e]. History: until December 2026, the postsubmit also pushed the kueue-populator image, and the periodic target also built the importer image. PR #21265 and PR #21370 moved these two tools to the `kubernetes-sigs/kueue-addons` repository[^pr-21265][^pr-21370].
+- **Helm charts.** `hack/helm-chart-package.sh` packages the `kueue` and `kueue-priority-booster` charts and pushes them to `<staging registry>/charts` as OCI artifacts. If `GIT_TAG` matches `^v[0-9]+(\.[0-9]+){1,2}$` (a final release, not `-rc` or `-devel`), the script writes `registry.k8s.io/kueue` into the chart values, because the promotion copies those images there[^hack-helm-chart-package.sh-354e]. The `kueue-populator` chart left this repository with PR #21370. `promote_pull.sh` and `wait_for_images.sh` on main still handle the kueue-populator image and chart, so that release-0.20 and release-0.21 patch releases still promote it[^pr-21370].
+- **Release artifacts.** `make release-artifacts` runs `artifacts` with `ARTIFACTS=release-artifacts`. `verify-git-tag` first rejects a `GIT_TAG` that does not match `^vX.Y.Z(-rc.N|-devel)?(-<n>-g<sha>)?(-dirty)?$`. Thus it also accepts `git describe` output such as `vX.Y.Z-<n>-g<sha>` and a `-dirty` suffix[^Makefile-a3b8]. The target then writes the packaged charts, `manifests.yaml` (`config/default`), `manifests-dev.yaml`, `manifests-alpha-enabled.yaml`, `prometheus.yaml`, `visibility-apf.yaml`, `kueueviz.yaml`, `kueueviz-single-host.yaml`, `network-policies.yaml`, `kueue-priority-booster.yaml`, `workload-map.yaml`, `alpha-crds.yaml`, and the `kubectl-kueue` binaries for `CLI_PLATFORMS`[^Makefile-354e]. Before PR #21370, the list also had `kueue-populator.yaml`[^pr-21370]. See [deployment](deployment.md) for what each overlay contains.
 - **Security data.** `/create-draft-release` also runs the `generate-openvex` and `generate-sbom` actions. The `sbom.yaml` and `openvex.yaml` workflows run the same actions by hand (`workflow_dispatch` with a `tag` input). `make update-security-insights` writes the release, commit and SBOM URL into `SECURITY-INSIGHTS.yaml`.
 - **krew.** `/update-krew-index` and the `krew-release.yml` workflow (on a published, non-prerelease GitHub release) both call the `update-krew-index` action, which runs `krew-release-bot`.
 
@@ -461,7 +465,7 @@ Dates are when the release-prep PR merged into the release branch.
 | **v0.20.9** | prepare PR merged 2026-11-30 (pr-19979, part of #19796) | pr-19979.md | Bug fixes only, no action required (changelog in `CHANGELOG/CHANGELOG-0.20.md`): `kueuectl` delete order and `--for` errors; ConcurrentAdmission LocalQueue move and `RetainFirstAdmission` flavor migration; DRA mixed device-plugin/DRA extended resources; FairSharing Cohort tie-break; MultiKueue unloadable worker kubeconfig and nomination while evicting; `kueue_admitted_active_workloads` and custom-label gauge fixes; deleted preemption target; Cohort requeue when a borrower leaves. pr-19978 (DQO handoff backport) merged to release-0.20 four hours after the prep PR, and the v0.20.9 changelog does not list it. The v0.20.10 changelog lists it (#19978)[^CHANGELOG-CHANGELOG-0.20.md-a3b8]. main updated via pr-19984. |
 | **v0.21.0** | prepare PR merged 2026-11-30 (pr-19981, part of #18656) | pr-19981.md | First v0.21 release (tentative date was 25 Nov, so about 5 days late). The v0.21.0 changelog does not list pr-20015 (Cohort gauges) or pr-20023 / pr-20024 (message truncation), which merged to `release-0.21` after the prep PR. main updated via pr-20003 (`CHANGELOG/CHANGELOG-0.21.md`). |
 | **v0.21.1** | prepare PR merged 2026-12-10 (pr-20916; tracking issue-20099, closed); main updated by pr-20917 | pr-20916.md | **ACTION REQUIRED:** Helm `--reuse-values` now follows the chart `appVersion` for image tags (#20323; first upgrade from an older chart needs `--reset-then-reuse-values` or explicit tags); kueue-priority-booster fails to start with a negative `timeSharing.negativeBoost` (#20653); SparkApplication counts inline template init containers (#20346); the `wait-for-pods-ready` annotation is checked against `maxTimeoutOnWorkload` when `queue-name` is added (#20284). **Features:** faster classical preemption with the candidate-order cache (#20793); `JobsWatchWorkloadPriorityClasses` (Beta, on) (#20561). Many bug fixes, among them MultiKueue (#20204, #20294, #20877, #20909, #20119) and ProvisioningRequest merge-policy fixes (#20068, #20484, #20490)[^CHANGELOG-CHANGELOG-0.21.md-a3b8][^pr-20916]. |
-| **v0.20.10** | prepare PR merged 2026-12-10 (pr-20915; tracking issue-20093); main updated by pr-20925 | pr-20915.md | Patch release of release-0.20. The changelog has 58 entries[^CHANGELOG-CHANGELOG-0.20.md-a3b8][^pr-20915]. |
+| **v0.20.10** | prepare PR merged 2026-12-10 (pr-20915; tracking issue-20093, closed); main updated by pr-20925 | pr-20915.md | Patch release of release-0.20. The changelog has 58 entries[^CHANGELOG-CHANGELOG-0.20.md-a3b8][^pr-20915]. |
 
 [^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md] (CHANGELOG-0.18.md at kueue@8922c563e; v0.20.2 / v0.19.9 rows at kueue@3bbb8cce4; v0.20.3 / v0.19.10 rows at kueue@966f00d21). **Changelog oddity:** some v0.19.10 entries cite the main PR rather than the release-0.19 backport, for example #16630 (cold-start cache wait) and #17346 (Cohorts in the cache on every replica). Look up the backport when you need the release-0.19 commit. `main` and `website` were re-synced by pr-17261 / pr-17262 (and website pr-17263 / pr-17267). For v0.20.3 / v0.19.10, pr-17616 / pr-17615 updated `main`: the CHANGELOG, version parameters in the English and Chinese docs, and, for the latest minor, the Helm chart and installation examples.
 
@@ -574,7 +578,6 @@ A manual cherry-pick is also required whenever the bot's automated pick fails on
 [^pr-17148]: [PR #17148](https://github.com/kubernetes-sigs/kueue/pull/17148)
 [^cloudbuild.yaml]: [`cloudbuild.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cloudbuild.yaml)
 [^Makefile]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L295-L297) (`image-pushing-postsubmit`; `artifacts` at [L385-L447](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/Makefile#L385-L447))
-[^hack-helm-chart-package.sh]: [`hack/helm-chart-package.sh`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/helm-chart-package.sh#L25-L41)
 [^.github-workflows-release-utils.yml]: [`.github/workflows/release-utils.yml`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/.github/workflows/release-utils.yml#L18-L35)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/CHANGELOG/CHANGELOG-0.21.md)
 [^pkg-config-validation.go]: [`pkg/config/validation.go` on release-0.19](https://github.com/kubernetes-sigs/kueue/blob/98dcc5c9a9f45f074e66caced7a4c50865900819/pkg/config/validation.go#L741)
@@ -583,6 +586,9 @@ A manual cherry-pick is also required whenever the bot's automated pick fails on
 [^pr-20916]: [PR #20916](https://github.com/kubernetes-sigs/kueue/pull/20916)
 [^pr-20915]: [PR #20915](https://github.com/kubernetes-sigs/kueue/pull/20915)
 [^Makefile-a3b8]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L298-L300) (`image-pushing-postsubmit`; `verify-git-tag` at [L410-L414](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/Makefile#L410-L414))
-[^Makefile-2d1f]: [`Makefile` `image-pushing-periodic`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/Makefile#L294-L296)
+[^Makefile-354e]: [`Makefile`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/Makefile#L291-L297) (`image-pushing-periodic` and `image-pushing-postsubmit`; `_artifacts_recipe` at [L411-L439](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/Makefile#L411-L439))
+[^hack-helm-chart-package.sh-354e]: [`hack/helm-chart-package.sh`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/helm-chart-package.sh#L35-L49)
+[^pr-21265]: [PR #21265](https://github.com/kubernetes-sigs/kueue/pull/21265)
+[^pr-21370]: [PR #21370](https://github.com/kubernetes-sigs/kueue/pull/21370)
 [^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/go.mod#L35)
 [^issue-1896]: [issue #1896](https://github.com/kubernetes-sigs/kueue/issues/1896)
