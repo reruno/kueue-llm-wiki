@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 7/9)
+
+Sources used: pr-19419, pr-19550, pr-19557, pr-19909, pr-20829, pr-19951, pr-19952, pr-20069, pr-20628, pr-20737, pr-21144, pr-21176, pr-21179, pr-21068. Code checked at kueue@354e0027e. The wiki already covers these merged PRs: pr-19658, pr-19806, pr-19828, pr-19934, pr-19936, pr-19938, pr-20065, pr-20406, pr-20498, pr-20755, pr-21023, pr-21054, and the backports pr-21026 and pr-21048. The other files of this part are open PRs, PRs closed without a merge, refactors (pr-19921, pr-20112, pr-20114), release-branch cherry-picks, OWNERS changes, and test, lint and dependency changes.
+
+- [admission-check](admission-check.md): CapacityBuffer timeout measured from the quota reservation and checked before buffer creation (PR #19419); a check added to an admitted Workload is `Ready` without a timeout (PR #19557); explicit `Pending` guard and errors that do not stop the loop over checks (PR #19550); `managedResources` matching of Pod-level and DRA logical resources (PR #19909, PR #20829).
+- [configurable-preemptions](configurable-preemptions.md): Corrected the stale text that the scheduler reads the PreemptionConfig with `client.Get`: it reads the snapshot that the controller fills (PR #19951). New text on the generic initialization-error notice in the Workload condition (PR #20069), the `{}` defaults of the selector fields (PR #20628, PR #21144), and citations for PR #19952 and PR #20737.
+- [elastic-jobs](elastic-jobs.md): New section on the 10-character slice-name hash, the collision that stopped scale-ups, and the legacy 5-character name match (PR #21176).
+- [provisioning-request](provisioning-request.md): History of the Pod-level `managedResources` match (PR #19909).
+- [queueing-strategy](queueing-strategy.md): Immediate requeue when an admissibility status field (also the preemption gate) changes while the Workload is inflight (PR #21179); one shared Namespace read for each inadmissible requeue pass (PR #21068).
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 6/9)
 
 Sources used: pr-13116, pr-13497, pr-13514, pr-12697, pr-12891, pr-12510, pr-13154, pr-11872, pr-10463, pr-18627, pr-1554, issue-3279, issue-21489. Code checked at kueue@354e0027e. The wiki already covers these merged PRs and closed issues: pr-1039, pr-11255, pr-11502, pr-12838, pr-13067, pr-13797, pr-13863, pr-14490, pr-14590, pr-14616, pr-14784, pr-15562, pr-15623, pr-16343, pr-16436, pr-16493, pr-16850, pr-17285, pr-17675, pr-18176, pr-18180, pr-18314, pr-18404, pr-18552, pr-18594, pr-18613, pr-18654, pr-18706, pr-18874, pr-18990, pr-19068, issue-21470. The other files of this part are open PRs, KEPs and feature requests, PRs closed without a merge, and CI, test, build and release changes.

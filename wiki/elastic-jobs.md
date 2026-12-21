@@ -265,7 +265,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1955-L1959
   - id: pkg-scheduler-flavorassigner-tas_flavorassigner.go-prev-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/tas_flavorassigner.go#L267-L278
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:28:07Z" }
+  - id: pr-21176
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21176
+  - id: pkg-controller-jobframework-workload_names.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/workload_names.go#L34-L124
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
@@ -326,6 +330,14 @@ The job reconciler calls `Manager.EnsureWorkloadSlices` for an elastic job. It l
 - A scale-up of a slice with quota: the reconciler creates a new slice for the full new size. A partial-preemption request that is still pending defers the scale-up.
 
 `ScaledDown` is true only if at least one PodSet shrinks and no PodSet grows. A change that shrinks one PodSet and grows another is a scale-up.[^pkg-workloadslicing-workloadslicing.go]
+
+### Slice names use a 10-character hash (PR #21176)
+
+A slice name is `<kind>-<job name>-<hash>`. `GetWorkloadNameForOwnerWithGVKAndGeneration` adds the Job generation as the `extra` input of the SHA-1 hash. When `extra` is not empty, `GenerateWorkloadNameWithExtra` uses `extraHashLength = 10` hex characters. Ordinary Workloads and Variant Workloads keep `hashLength = 5`. The prefix is truncated so that the full name stays within 63 characters (`ShortWorkloadNames`) or 253 characters. `GenerateWorkloadNamePrefix` reserves space for the longer hash, so it is a common prefix of all three name formats.[^pkg-controller-jobframework-workload_names.go-354e]
+
+Before PR #21176, slices also used 5 characters (20 bits). Two generations of one Job could get the same name. Example from issue #21171: generations 1 and 3 of one Job both hashed to `9cef2`. The reconciler then tried to create the scale-up slice with the name of the existing slice. `workload.Create` ignores `AlreadyExists`, because it expects an informer delay. No watch event came, and the scale-up stopped with no limit.[^pr-21176]
+
+Slices made by v0.21 still have 5-character names. `MatchesWorkloadSliceName` accepts the 10-character name and the legacy 5-character name. The Job and Ray MultiKueue adapters use it in `needElasticJobSync`, so a scale-up that started before an upgrade still synchronizes. A `TODO(#21171)` marks the legacy match for removal after v0.21 is out of support.[^pkg-controller-jobframework-workload_names.go-354e][^pr-21176]
 
 ```mermaid
 sequenceDiagram
@@ -634,6 +646,8 @@ With `ElasticJobsViaWorkloadSlices`, the RayCluster webhook adds `kueue.ElasticJ
 - [scheduler-internals](scheduler-internals.md) — scheduling-equivalence hash and flavor assignment.
 
 [^pkg-workloadslicing-manager.go]: [`pkg/workloadslicing/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/manager.go)
+[^pr-21176]: [PR #21176](https://github.com/kubernetes-sigs/kueue/pull/21176)
+[^pkg-controller-jobframework-workload_names.go-354e]: [`pkg/controller/jobframework/workload_names.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/workload_names.go#L34-L124)
 [^pr-16189]: [PR #16189](https://github.com/kubernetes-sigs/kueue/pull/16189)
 [^pr-17224]: [PR #17224](https://github.com/kubernetes-sigs/kueue/pull/17224)
 [^pr-16209]: [PR #16209](https://github.com/kubernetes-sigs/kueue/pull/16209)

@@ -120,6 +120,28 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21489
   - id: pkg-scheduler-preemption-config-filters-numeric_label_filters.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/config/filters/numeric_label_filters.go#L37-L84
+  - id: pr-19951
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19951
+  - id: pr-19952
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19952
+  - id: pr-20069
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20069
+  - id: pr-20628
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20628
+  - id: pr-20737
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20737
+  - id: pr-21144
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21144
+  - id: pkg-controller-core-preemptionconfig_controller.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/preemptionconfig_controller.go#L65-L134
+  - id: pkg-scheduler-preemption-preemption.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/preemption.go#L426-L471
+  - id: pkg-scheduler-scheduler.go-candidatesearch-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L335-L354
+  - id: apis-kueue-v1alpha1-preemptionconfig_types.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1alpha1/preemptionconfig_types.go
+  - id: apis-kueue-v1alpha1-preemptionlimit_types.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1alpha1/preemptionlimit_types.go#L90-L110
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
@@ -151,7 +173,11 @@ The candidate selection of the classical and Fair Sharing algorithms is on [pree
 
 In Alpha the link is an **annotation on the ClusterQueue**: `kueue.x-k8s.io/preemption-config-name: <PreemptionConfig name>` (`PreemptionConfigNameAnnotation`, to be removed when it becomes a field in Beta)[^pr-15913]. The cache reads it only when the gate is on and stores it as `ClusterQueueSnapshot.PreemptionConfigName`; ClusterQueue labels are also copied into the snapshot only when the gate is on, to avoid clone overhead otherwise[^pr-16139][^pkg-cache-scheduler-clusterqueue.go].
 
-The `PreemptionConfig` is read with a client `Get` **once per preemption attempt** (`Preemptor.newConfigurableEvaluator` → `NewEvaluatorForPreemptionConfig`); if the gate is off, the annotation is absent, or the object cannot be read, the evaluator is `nil` and the classical/fair-sharing behaviour is untouched[^pkg-scheduler-preemption-config-evaluator.go][^pkg-scheduler-preemption-preemption.go].
+The scheduler reads the `PreemptionConfig` from its snapshot, not from the API client. The PreemptionConfig controller stores each object in the scheduler cache (`AddOrUpdatePreemptionConfig`) or removes it (`DeletePreemptionConfig`). Each `ClusterQueueSnapshot` carries `PreemptionConfig` next to `PreemptionConfigName`, so all Workloads of one scheduling cycle use one version of the rules. `Preemptor.newConfigurableEvaluator` builds the evaluator once per preemption attempt and passes the cached object to `NewEvaluatorForPreemptionConfig`. The evaluator is `nil`, and classical or Fair Sharing preemption runs unchanged, in these cases: the gate is off, the annotation is absent, or the snapshot has no object for the name[^pkg-scheduler-preemption-preemption.go-354e][^pkg-controller-core-preemptionconfig_controller.go-354e].
+
+Before [PR #19951](https://github.com/kubernetes-sigs/kueue/pull/19951), the scheduler read the object with `client.Get` once per attempt, outside the snapshot. An edit during a cycle could make Workloads of the same cycle use different rules. The scheduler does not wait for the initial PreemptionConfigs at startup. Until the controller caches an object, the ClusterQueues that reference it skip configurable preemption. Thus the first cycles after a start can preempt later, but never with other rules[^pr-19951][^pkg-controller-core-preemptionconfig_controller.go-354e].
+
+**Initialization errors in the Workload status (PR #20069).** A missing cached object, or an error from `NewEvaluatorForPreemptionConfig` (for example the fail-closed limits check), sets `candidateSearchFailed` on the `Preemptor`. The log has the PreemptionConfig name and the error. The scheduler reads the flag with `TakeCandidateSearchFailed`, which also clears it. If no assignment plan fits, `appendCandidateSearchMessage` adds this text to the `QuotaReserved` message and the Warning event: "an error occurred while searching for preemption candidates. If the problem persists, contact your cluster administrator." The text does not name the PreemptionConfig, because the readers of the Workload may not have access to it. If a fallback flavor fits, the Workload is admitted without the text[^pr-20069][^pkg-scheduler-scheduler.go-candidatesearch-354e][^pkg-scheduler-preemption-preemption.go-354e].
 
 ## API shape (v1alpha1)
 
@@ -159,7 +185,7 @@ The `PreemptionConfig` is read with a client `Get` **once per preemption attempt
 
 | Field | Meaning |
 |---|---|
-| `preemptorSelector` | Label selector on the *preemptor Workload*. Nil = every Workload (unlike `LabelSelectorAsSelector(nil)`, which matches nothing). |
+| `preemptorSelector` | Label selector on the *preemptor Workload*. Nil = every Workload (unlike `LabelSelectorAsSelector(nil)`, which matches nothing). The CRD default is `{}` (since PR #21144), which also matches every Workload[^pr-21144][^apis-kueue-v1alpha1-preemptionconfig_types.go-354e]. |
 | `preemptorPriorityClassSelector` | (main, v0.21 dev, pr-16684) Priority-class selector on the preemptor, see below. AND-ed with `preemptorSelector`; nil or empty = any priority class. |
 | `activationPolicy.trigger` | Required. `Always`, `InsufficientQuota`, or `QuotaFeasibleAndInsufficientTopology`. |
 | `candidateSelectors[]` | Max 32. Candidates from all selectors are unioned. **No selectors = empty candidate set** (rule disallows preemption). |
@@ -167,8 +193,9 @@ The `PreemptionConfig` is read with a client `Get` **once per preemption attempt
 Each candidate selector (`PreemptionConfigPreemptionCandidateSelector`):
 
 - `scope` (required): `WithinLocalQueue` (same namespace and LocalQueue name), `WithinClusterQueue`, `WithinParentCohort` (same immediate Cohort **plus the preemptor's own CQ even when it has no cohort**), `WithinCohortTree` (same root Cohort, plus own CQ), `AnyClusterQueue`.
-- `clusterQueueSelector`: label selector on candidate ClusterQueues.
-- `labelSelector`: label selector on candidate Workloads.
+- `clusterQueueSelector`: label selector on candidate ClusterQueues. The CRD default is `{}` (PR #20628), which matches all ClusterQueues[^pr-20628].
+- `labelSelector`: label selector on candidate Workloads. The CRD default is `{}` (PR #21144), which matches all Workloads.
+- The same `{}` default applies to `preemptorClusterQueueSelector` and `preempteeClusterQueueSelector` of `PreemptionLimit`. `configSelector` stays required. The behavior does not change: an unset or empty selector matches all objects[^pr-21144][^apis-kueue-v1alpha1-preemptionconfig_types.go-354e][^apis-kueue-v1alpha1-preemptionlimit_types.go-354e]. A review question on PR #21144 asked if a stored `nil` and the new `{}` are different for the recorded preemption events of a limit. The PR does not answer it (not confirmed in the code)[^pr-21144].
 - `numericLabels[]` (max 32, AND-ed): `key`, optional `fallbackValue` (int32), optional `comparison`, `minValue`, `maxValue`.
 - `priority`: `mode` (`Base` = `spec.priority`; `Boosted` = effective priority including [preemption-cost](preemption-cost.md) boost) and `comparison` against the preemptor.
 - `priorityClassSelector` (main, v0.21 dev, pr-16684): priority-class selector on candidates, see below.
@@ -276,9 +303,9 @@ Part 1 of the time-based-filter work (issue-13396): plumbing so a Workload is re
 
 ## Retry inadmissible Workloads when a PreemptionConfig changes (pr-19011)
 
-A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`). It only touches in-memory queues, so it runs on every replica (`NeedLeaderElection: false`)[^pr-19011]. On main, a label-only update also triggers a retry when `ConfigurablePreemptionLimits` is enabled, because `PreemptionLimit` objects select `PreemptionConfig` objects by label. An annotation-only update is ignored[^pkg-controller-core-preemptionconfig_controller.go-0d9e].
+A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`). It only changes in-memory state, so it runs on every replica (`NeedLeaderElection: false`)[^pr-19011]. Since PR #19951, `Reconcile` first stores or removes the object in the scheduler cache, and then retries the Workloads. The predicates only decide if `Reconcile` runs. Thus the retried Workloads see the new rules[^pkg-controller-core-preemptionconfig_controller.go-354e][^pr-19951]. On main, a label-only update also triggers a retry when `ConfigurablePreemptionLimits` is enabled, because `PreemptionLimit` objects select `PreemptionConfig` objects by `configSelector`. Without this, a Workload that a `limit: 0` PreemptionLimit blocked stayed pending after the label was removed (issue #19876, fixed by PR #19952). An annotation-only update is ignored[^pkg-controller-core-preemptionconfig_controller.go-0d9e][^pr-19952].
 
-A change on the ClusterQueue side also retries the inadmissible Workloads. The ClusterQueue `Update` handler calls `preemptionConfigChangedEffectively`. This function returns true when `ConfigurablePreemptions` is enabled and the `kueue.x-k8s.io/preemption-config-name` annotation changed (added, removed or set to a different name). The handler then calls `qManager.UpdateClusterQueue` with `requeueInadmissibleWorkloads=true`, as for a spec or quota change[^pkg-controller-core-clusterqueue_controller.go-354e]. Before [PR #20737](https://github.com/kubernetes-sigs/kueue/pull/20737), an annotation change did not cause a retry. A Workload that the new config can admit stayed pending until an unrelated event[^issue-20730].
+A change on the ClusterQueue side also retries the inadmissible Workloads. The ClusterQueue `Update` handler calls `preemptionConfigChangedEffectively`. This function returns true when `ConfigurablePreemptions` is enabled and the `kueue.x-k8s.io/preemption-config-name` annotation changed (added, removed or set to a different name). The handler then calls `qManager.UpdateClusterQueue` with `requeueInadmissibleWorkloads=true`, as for a spec or quota change[^pkg-controller-core-clusterqueue_controller.go-354e]. Before [PR #20737](https://github.com/kubernetes-sigs/kueue/pull/20737), an annotation change did not cause a retry. A Workload that the new config can admit stayed pending until an unrelated event[^issue-20730][^pr-20737].
 
 ## Time constraints (`timeConstraints`, Alpha, v0.21 development; pr-17600, pr-19673, docs pr-19686)
 
@@ -296,7 +323,7 @@ The alpha CRDs need `alpha-crds.yaml` or Helm `enableAlphaAPIs=true`. `Preemptio
 The runtime pieces merged on 2026-11-25..27 (KEP #16925; source: pr-19756.md, pr-19777.md, pr-19762.md, issue-19763.md, issue-19800.md, issue-19855.md). The gate is Alpha and defaults to `false`; the CRD needs the alpha CRDs as above.
 
 - **Controller (pr-19756).** A `PreemptionLimit` reconciler syncs the objects into an in-memory tracker, prunes expired events on a periodic interval and writes per-limit event counts to status. The tracker is created in `main` and passed to both controller setup and the scheduler (`preemption.New` takes it). RBAC for `preemptionlimits` and `preemptionlimits/status` was added to the Helm chart and config manifests. **Known limitation (issue-19763):** the controller runs on the leader only, so after a leader change the new leader's in-memory state may be unpopulated and preemptions can briefly violate limits stored in the API server.
-- **Evaluator and `Preemptor` (pr-19777).** `NewEvaluatorForPreemptionConfig` **fails closed** when the gate is on and the limits snapshot is nil or contains an invalid `PreemptionLimit`. `FindCandidates` shares one `PreemptionLimitBudget` across candidate iteration, attaches `ConsumedLimits` to selected targets, and records the earliest `RetryAt()` and the `BlockingLimit()` when candidates are skipped because of limits. `IssuePreemptions` records confirmed configurable preemptions in both the tracker and the cycle's snapshot. Constructor errors only reach the logs. End users do not see them (known limitation, issue-19800).
+- **Evaluator and `Preemptor` (pr-19777).** `NewEvaluatorForPreemptionConfig` **fails closed** when the gate is on and the limits snapshot is nil or contains an invalid `PreemptionLimit`. `FindCandidates` shares one `PreemptionLimitBudget` across candidate iteration, attaches `ConsumedLimits` to selected targets, and records the earliest `RetryAt()` and the `BlockingLimit()` when candidates are skipped because of limits. `IssuePreemptions` records confirmed configurable preemptions in both the tracker and the cycle's snapshot. Issue-19800 reported that constructor errors reached only the logs. Since PR #20069, a Workload that cannot be scheduled gets a generic notice in its condition (see *Initialization errors in the Workload status* above). Kueue has no metric for these errors[^pr-20069].
 - **Scheduler (pr-19762).** The limits are snapshotted once per scheduling cycle. When a limit blocked candidate selection and the Workload cannot fit, `BlockingPreemptionLimit.Message()` is appended to the inadmissible message while `retryAt` still drives the delayed requeue. If earlier preemptions in the same cycle exhaust a limit, `updateAssignmentIfNeeded` recomputes the entry's assignment: it can fall back to another flavor, and defers via `DeferredFit` when the recomputed fit still relies on in-flight preemptions. On main, `setDeferredFitMessage` sets the message of a deferred entry. It has a `waitingForOverlappingPreemptions` case and a `waitingForOtherPreemptionsBlockedByPreemptionLimits` case. The second case gives the message "Workload's preemption targets exceed remaining preemption limits, but it will fit after earlier preemptions complete". The `default` case keeps a caller-set `inadmissibleMsg`[^pkg-scheduler-scheduler.go-0d9e].
 - Kueue has no metric for limit recomputations. `preemption_target_recomputations_total` counts only the overlap recomputations. Issue-19855 asks for a metric[^pkg-scheduler-scheduler.go-0d9e].
 
@@ -333,6 +360,17 @@ With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionL
 [^pkg-scheduler-preemption-config-evaluator.go]: [`pkg/scheduler/preemption/config/evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/evaluator.go)
 [^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go)
 [^issue-21489]: [issue #21489](https://github.com/kubernetes-sigs/kueue/issues/21489)
+[^pr-19951]: [PR #19951](https://github.com/kubernetes-sigs/kueue/pull/19951)
+[^pr-19952]: [PR #19952](https://github.com/kubernetes-sigs/kueue/pull/19952)
+[^pr-20069]: [PR #20069](https://github.com/kubernetes-sigs/kueue/pull/20069)
+[^pr-20628]: [PR #20628](https://github.com/kubernetes-sigs/kueue/pull/20628)
+[^pr-20737]: [PR #20737](https://github.com/kubernetes-sigs/kueue/pull/20737)
+[^pr-21144]: [PR #21144](https://github.com/kubernetes-sigs/kueue/pull/21144)
+[^pkg-controller-core-preemptionconfig_controller.go-354e]: [`pkg/controller/core/preemptionconfig_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/preemptionconfig_controller.go#L65-L134)
+[^pkg-scheduler-preemption-preemption.go-354e]: [`pkg/scheduler/preemption/preemption.go` (`TakeCandidateSearchFailed`, `newConfigurableEvaluator`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/preemption.go#L426-L471)
+[^pkg-scheduler-scheduler.go-candidatesearch-354e]: [`pkg/scheduler/scheduler.go` (`appendCandidateSearchMessage`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L335-L354)
+[^apis-kueue-v1alpha1-preemptionconfig_types.go-354e]: [`apis/kueue/v1alpha1/preemptionconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1alpha1/preemptionconfig_types.go)
+[^apis-kueue-v1alpha1-preemptionlimit_types.go-354e]: [`apis/kueue/v1alpha1/preemptionlimit_types.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1alpha1/preemptionlimit_types.go#L90-L110)
 [^pkg-scheduler-preemption-config-filters-numeric_label_filters.go-354e]: [`pkg/scheduler/preemption/config/filters/numeric_label_filters.go#L37-L84`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/config/filters/numeric_label_filters.go#L37-L84)
 [^pkg-scheduler-preemption-config-filters-numeric_label_filters.go]: [`pkg/scheduler/preemption/config/filters/numeric_label_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/numeric_label_filters.go)
 [^pr-16124]: [PR #16124](https://github.com/kubernetes-sigs/kueue/pull/16124)

@@ -23,7 +23,17 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:35:31Z" }
+  - id: pr-21179
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21179
+  - id: pr-21068
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21068
+  - id: pkg-cache-queue-manager.go-requeue-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/manager.go#L850-L958
+  - id: pkg-cache-queue-cluster_queue.go-statuschanged-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L443-L459
+  - id: pkg-cache-queue-inadmissible_workloads.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/inadmissible_workloads.go#L176-L244
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -90,6 +100,8 @@ StrictFIFO tests are often timing-sensitive — "should schedule workloads by th
 
 - **Inadmissible retry after Namespace lookup failure.** The requeue worker retries failed Namespace lookups (incl. `NotFound`) with 5 s to 2 min exponential delay instead of dropping the notification[^pr-18592].
 - **PreemptionConfig changes retry inadmissible Workloads.** Creating, deleting or editing a referenced `PreemptionConfig` retries the inadmissible Workloads of the ClusterQueues that reference it (see [configurable-preemptions](configurable-preemptions.md))[^pr-19011]. PreemptionConfig is part of the `ConfigurablePreemptions` feature gate (Alpha, off by default)[^pkg-features-kube_features.go].
+- **A status change during the checkout makes the requeue immediate.** While the scheduler evaluates a Workload (inflight), `ClusterQueue.PushOrUpdate` skips its updates. `Manager.requeueWorkloadLocked` then reads the newest Workload and puts it back. Before it replaces `info.Obj`, it calls `admissibilityStatusChanged(info.Obj, &w)`. This is true when `reclaimablePods`, `requeueState`, the `Evicted` or `Requeued` condition changed, or when the preemption gate opened (`HasClosedPreemptionGate` went from true to false). Status updates do not change `metadata.generation`, so `LastEvaluatedGeneration` cannot find them. If the result is true (or DRA requests were refreshed), and the reason is not `NamespaceMismatch`, the Workload goes back to the heap (immediate). Else `RequeueIfNotPresent` applies the table above[^pkg-cache-queue-manager.go-requeue-354e][^pkg-cache-queue-cluster_queue.go-statuschanged-354e]. PR #21179 added the preemption-gate case (issue #21082). Before it, a Workload whose gate opened while inflight went to `inadmissibleWorkloads` in a `BestEffortFIFO` ClusterQueue (reason `PreemptionGated` is not immediate). The update event was already used, so the Workload stayed there until an unrelated cluster event[^pr-21179].
+- **One Namespace read for each requeue pass.** `queueInadmissibleWorkloadsWithRetry` checks the `namespaceSelector` of the ClusterQueue for each eligible Workload. It gets the Namespace labels from a `namespaceLookup` that the pass shares across a standalone ClusterQueue or a full Cohort tree. A failed read is also shared until the next pass. A Workload still in backoff is skipped before the lookup. The manager lock is held during the scan[^pkg-cache-queue-inadmissible_workloads.go-354e]. PR #21068 added the shared lookup. Before it, the worker read the same Namespace once for each Workload. The PR benchmark with 5,000 Workloads in 10 Namespaces went from 5,000 reads to 10 reads for each pass[^pr-21068].
 - **Timed retry** for entries with reason `PreemptionNoCandidates`, `NoFit` or the generic reason, when candidates become eligible at a known time. The scheduler calls `NotifyRetryInadmissibleAfter` with the `retryAt` time from the `ConfigurablePreemptions` evaluator[^pr-18271][^pkg-scheduler-scheduler.go].
 
 ## Related pages
@@ -107,3 +119,8 @@ StrictFIFO tests are often timing-sensitive — "should schedule workloads by th
 [^pkg-cache-queue-inadmissible_workloads.go]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go#L177-L229)
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L1565-L1566)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1611-L1613)
+[^pr-21179]: [PR #21179](https://github.com/kubernetes-sigs/kueue/pull/21179)
+[^pr-21068]: [PR #21068](https://github.com/kubernetes-sigs/kueue/pull/21068)
+[^pkg-cache-queue-manager.go-requeue-354e]: [`pkg/cache/queue/manager.go` (`requeueWorkloadLocked`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/manager.go#L850-L958)
+[^pkg-cache-queue-cluster_queue.go-statuschanged-354e]: [`pkg/cache/queue/cluster_queue.go` (`admissibilityStatusChanged`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L443-L459)
+[^pkg-cache-queue-inadmissible_workloads.go-354e]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/inadmissible_workloads.go#L176-L244)
