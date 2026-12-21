@@ -2,6 +2,16 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-21
+
+### Audit of scheduler-internals against kueue@354e0027e
+
+Audit of scheduler-internals against kueue@354e0027e: 62 claims checked, 3 fixed.
+
+- [scheduler-internals](scheduler-internals.md): The list of events that move inadmissible Workloads back to the heaps said "a Workload finishes or is evicted". The write of `Evicted=True` alone does not move them. The list now names the transitions that `handleUpdate` and `handleDelete` use (errata `2026-12-21-scheduler-internals-eviction-requeue-trigger`).
+- [scheduler-internals](scheduler-internals.md): The list of scheduler requeue reasons did not have `DeferredMidCycle` (PR #19934). The page now names it and its effect on the preemptor record.
+- [scheduler-internals](scheduler-internals.md): The requeue guard said that `IsAdmissible` is false when the owner is gone. The code does not check the owner. The page now gives the conditions of `IsAdmissible`, with the deletion timestamp check of PR #21023.
+
 ## 2026-12-20
 
 ### Audit of code-quality against kueue@228b26ad0

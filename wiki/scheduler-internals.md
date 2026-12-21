@@ -226,8 +226,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-15T10:29:40Z" }
-x-code-commit: "bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe"
+  - id: pkg-controller-core-workload_controller.go-handleupdate-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/workload_controller.go#L1711-L1920
+  - id: pkg-cache-queue-cluster_queue.go-deferredmidcycle-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L576-L598
+  - id: pkg-scheduler-scheduler.go-deferrefilledentry-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L649-L666
+  - id: pkg-workload-workload.go-isadmissible-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/workload.go#L1391-L1394
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:33:14Z" }
+x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
 
 # Scheduler Internals
@@ -383,7 +391,9 @@ After the loop, `finishEntry` ([`pkg/scheduler/scheduler.go:493`](https://github
 4. If the Workload was requeued, has a `retryAt` and has reason `NoFit`, `PreemptionNoCandidates` or generic, it arms a timed retry (`qcache.NotifyRetryInadmissibleAfter`).
 5. For a `notNominated`, `skipped` or `preemptionGated` entry, it writes `QuotaReserved=False` with the reason and message, updates `resourceRequests`, and records a Warning event with the same reason. A `preemptionGated` entry also gets the `BlockedOnPreemptionGates` condition.
 
-Requeue reasons that the scheduler sets: `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `PendingPreemption`, `PreemptionFailed`, `PendingMigration`, `NamespaceMismatch`, `FailedAfterNomination`, `SnapshotFailed`, and the generic reason `""` ([`pkg/cache/queue/cluster_queue.go:58`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/queue/cluster_queue.go#L58)).
+Requeue reasons that the scheduler sets: `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `PendingPreemption`, `PreemptionFailed`, `PendingMigration`, `NamespaceMismatch`, `FailedAfterNomination`, `SnapshotFailed`, `DeferredMidCycle`, and the generic reason `""` ([`pkg/cache/queue/cluster_queue.go:58`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L58-L72)).
+
+`deferRefilledEntry` sets `DeferredMidCycle` for a refilled entry that is not `Fit`. A BestEffortFIFO ClusterQueue requeues this reason immediately. The reason does not clear the preemptor record of the ClusterQueue, because the deferral did not evaluate the Workload (PR #19934)[^pkg-cache-queue-cluster_queue.go-deferredmidcycle-354e][^pkg-scheduler-scheduler.go-deferrefilledentry-354e].
 
 A preemption-gated entry writes `QuotaReserved=False` with reason `PreemptionGated` (not `AdmissionGated`, which the Workload controller rewrote to `PendingEvaluation`). Its `QuotaReserved` and `resourceRequests` updates are no longer dropped when `BlockedOnPreemptionGates` is already set ([preemption: Preemption-gated Workloads report `PreemptionGated` (pr-16627)](preemption.md#preemption-gated-workloads-report-preemptiongated-pr-16627)).
 
@@ -393,11 +403,13 @@ A preemption-gated entry writes `QuotaReserved=False` with reason `PreemptionGat
 
 `schedule` returns `KeepGoing` if at least one entry ended `assumed` or `evicted`, and `SlowDown` otherwise. It also returns `SlowDown` after a snapshot error. `UntilWithBackoff` ([`pkg/util/wait/backoff.go:63`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/wait/backoff.go#L63)) runs the next cycle at once after `KeepGoing`. After `SlowDown` it waits with an exponential backoff from 1 ms to 10 ms (`maxBackoff`; the function comment says 100 ms, but the constant is 10 ms)[^pkg-util-wait-backoff.go].
 
-The loop does not wait for events. `Manager.Heads` blocks only when no active ClusterQueue has a Workload in its heap. These events move inadmissible Workloads back to the heaps, so that they get a head slot again: a Workload finishes or is evicted, ClusterQueue or Cohort quota changes, a ResourceFlavor or Topology changes, a LimitRange or PreemptionConfig changes, the backoff of a Workload expires, or a timed retry (`retryAt`) fires.
+The loop does not wait for events. `Manager.Heads` blocks only when no active ClusterQueue has a Workload in its heap. These events move inadmissible Workloads back to the heaps, so that they get a head slot again: a Workload finishes, becomes inactive, is deleted, or goes back to pending (for example, after its eviction completes and the job reconciler clears its quota reservation), the priority or the reclaimable Pods of an admitted Workload change, an elastic Workload scales down, ClusterQueue or Cohort quota changes, a ResourceFlavor or Topology changes, a LimitRange or PreemptionConfig changes, the backoff of a Workload expires, or a timed retry (`retryAt`) fires.
+
+The write of `Evicted=True` alone does not move the inadmissible Workloads. The eviction of an admitted Workload is an update from admitted to admitted, and `handleUpdate` puts it in the `default` case. Only the transitions above call `QueueAssociatedInadmissibleWorkloadsAfter`[^pkg-controller-core-workload_controller.go-handleupdate-354e].
 
 ### Inadmissible-workload requeue guard
 
-`Manager.RequeueWorkload` is called from many places (eviction, condition flips, finished-cleanup). It must refuse to enqueue Workloads that have already become inadmissible — specifically, anything where `workload.IsAdmissible(&w)` is false (e.g. `Finished=True`, deactivated, owner gone). Without this guard, a Workload that is concurrently marked Finished can be re-added to the queue and then keep winning the fair-sharing tournament in subsequent cycles, blocking other Workloads from making progress (the scheduler skips it once it sees the Finished condition, but the head-slot is consumed). [PR #11014](https://github.com/kubernetes-sigs/kueue/pull/11014) tightens `RequeueWorkload` to drop inadmissible Workloads. Part of [issue #10901](https://github.com/kubernetes-sigs/kueue/issues/10901).
+`Manager.RequeueWorkload` is called from many places (eviction, condition flips, finished-cleanup). It must refuse to enqueue Workloads that have already become inadmissible — specifically, anything where `workload.IsAdmissible(&w)` is false. On main, `IsAdmissible` is false when the Workload has a deletion timestamp (since PR #21023), has an admission gate, is finished, is inactive, has a quota reservation, is on hold, or has `WaitingForReplacementPods=True`[^pkg-workload-workload.go-isadmissible-354e]. `IsAdmissible` does not check the owner of the Workload. Without this guard, a Workload that is concurrently marked Finished can be re-added to the queue and then keep winning the fair-sharing tournament in subsequent cycles, blocking other Workloads from making progress (the scheduler skips it once it sees the Finished condition, but the head-slot is consumed). [PR #11014](https://github.com/kubernetes-sigs/kueue/pull/11014) tightens `RequeueWorkload` to drop inadmissible Workloads. Part of [issue #10901](https://github.com/kubernetes-sigs/kueue/issues/10901).
 
 The same issue motivated the [failure-recovery](failure-recovery.md)-related FG **`FinishOrphanedWorkloads`** to be downgraded to Alpha in [PR #11010](https://github.com/kubernetes-sigs/kueue/pull/11010) (release note: "Fix the bug that Kueue may mark workloads as finished immediately after their creation, which could result in blocking the queues by such a workload"). The root cause is that `workload_controller` queries owners via `PartialObjectMetadata`, which has its own informer separate from the structured per-kind informer used by the JobReconciler — the JobReconciler can already see the JobSet and create the Workload before the metadata informer has caught up, so the workload controller sees an absent owner and finishes the Workload as orphaned. The structural fix landed in [PR #11296](https://github.com/kubernetes-sigs/kueue/pull/11296) (`ReconcileGenericJob` only *finishes* an orphaned Workload under the proper conditions instead of finishing it right after owner creation), and the gate was re-graduated to **Beta, default-on at v0.18** as part of the same PR. See [workload-garbage-collection](workload-garbage-collection.md) and [feature-gates](feature-gates.md).
 
@@ -760,3 +772,7 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^pkg-scheduler-refill.go-a3b8]: [`pkg/scheduler/refill.go` (`defaultRefillBudget`)](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/refill.go#L32-L36)
 [^CHANGELOG-CHANGELOG-0.20.md-a3b8]: [`CHANGELOG/CHANGELOG-0.20.md` (v0.20.4)](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.19.md-a3b8]: [`CHANGELOG/CHANGELOG-0.19.md` (v0.19.11)](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md)
+[^pkg-controller-core-workload_controller.go-handleupdate-354e]: [`pkg/controller/core/workload_controller.go` (`handleUpdate`, `shouldRequeueInadmissibleWorkloads`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/workload_controller.go#L1711-L1920)
+[^pkg-cache-queue-cluster_queue.go-deferredmidcycle-354e]: [`pkg/cache/queue/cluster_queue.go` (`requeueIfNotPresent`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L576-L598)
+[^pkg-scheduler-scheduler.go-deferrefilledentry-354e]: [`pkg/scheduler/scheduler.go` (`deferRefilledEntry`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L649-L666)
+[^pkg-workload-workload.go-isadmissible-354e]: [`pkg/workload/workload.go` (`IsAdmissible`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/workload.go#L1391-L1394)
